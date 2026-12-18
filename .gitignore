@@ -1,0 +1,18 @@
+# macOS
+.DS_Store
+
+# Secrets (keys live in ~/.dsh/.env and ~/.gemini/.env, never here)
+.env
+.env.*
+*.pem
+*.key
+
+# Rendered media (explainer videos are uploaded to S3)
+*.mp4
+explainers/*/build/audio/
+
+# Python / Node
+__pycache__/
+*.pyc
+.venv/
+node_modules/

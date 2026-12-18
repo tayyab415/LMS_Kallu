@@ -1,0 +1,295 @@
+1
+00:00:00,500 --> 00:00:04,564
+This is a short explainer on the product we are pitching, and on the market around it.
+
+2
+00:00:04,584 --> 00:00:06,353
+First, who is the buyer?
+
+3
+00:00:06,373 --> 00:00:10,335
+Most likely, a government training institute, with about 22 sites.
+
+4
+00:00:10,355 --> 00:00:13,162
+It trains government staff in classrooms, and online.
+
+5
+00:00:13,182 --> 00:00:18,255
+It works next to iGOT Karmayogi, the national online training platform for civil servants.
+
+6
+00:00:18,275 --> 00:00:25,308
+iGOT is free, and every officer must use it. But it does not run the institute's own classes. That gap is our space.
+
+7
+00:00:26,333 --> 00:00:29,344
+LMS stands for learning management system.
+
+8
+00:00:29,364 --> 00:00:32,754
+Think of it as the school office and the library, in one app.
+
+9
+00:00:32,774 --> 00:00:36,608
+It knows who is in which class, who turned up, and where the study material is.
+
+10
+00:00:36,628 --> 00:00:38,560
+The client's spec has two lines.
+
+11
+00:00:38,580 --> 00:00:42,913
+Line one asks for an AI-based LMS that manages training sessions.
+
+12
+00:00:42,933 --> 00:00:49,841
+With chat by text and voice, spoken explanations, an archive of classes and study material, and links to other systems.
+
+13
+00:00:49,861 --> 00:00:52,836
+They want 22 of it, as a yearly subscription.
+
+14
+00:00:52,856 --> 00:01:00,390
+Line two asks for cloud hosting, on a cloud approved by India's IT ministry, or a state data centre. Quantity: 3.
+
+15
+00:01:00,410 --> 00:01:07,999
+We don't know yet what 22 and 3 count. Probably 22 sites, and 3 years or 3 setups. We ask before we price.
+
+16
+00:01:09,033 --> 00:01:12,085
+The product the client most likely wants has five pieces.
+
+17
+00:01:12,105 --> 00:01:17,094
+One: sessions. Classroom, live online, and mixed batches, with attendance.
+
+18
+00:01:17,114 --> 00:01:22,423
+Two: a class archive. Every recording becomes a transcript, a summary, and a quiz.
+
+19
+00:01:22,443 --> 00:01:28,376
+Three: a grounded tutor. Grounded means it answers only from the institute's own files and recordings.
+
+20
+00:01:28,396 --> 00:01:32,398
+Each answer points to its source: a page number, or a minute in a class video.
+
+21
+00:01:32,418 --> 00:01:36,553
+If the material is silent, it says: "Not in your material." It does not guess.
+
+22
+00:01:36,573 --> 00:01:43,379
+Four: Hindi voice. Trainees ask in Hindi, or Hinglish, which is Hindi mixed with English, and hear the answer spoken.
+
+23
+00:01:43,399 --> 00:01:48,466
+It also makes audio overviews: two voices talking through a module, like a short podcast.
+
+24
+00:01:48,486 --> 00:01:54,570
+Five: India hosting. All data stays in India, and one admin view covers all 22 sites.
+
+25
+00:01:55,600 --> 00:01:57,619
+Here is how it works on a normal day.
+
+26
+00:01:57,639 --> 00:02:00,330
+A trainer schedules a class for Monday at 10.
+
+27
+00:02:00,350 --> 00:02:06,195
+Trainees walk in and scan a QR code on the screen with their phones. That is their attendance. No paper register.
+
+28
+00:02:06,215 --> 00:02:09,039
+The class is recorded, and the recording is uploaded.
+
+29
+00:02:09,059 --> 00:02:13,198
+The system writes a transcript with timestamps, a short summary, and a quiz.
+
+30
+00:02:13,218 --> 00:02:18,132
+The trainer checks the quiz and taps approve. Nothing reaches trainees without that check.
+
+31
+00:02:19,167 --> 00:02:22,198
+Now take Priya, a trainee. She missed the class.
+
+32
+00:02:22,218 --> 00:02:25,930
+That evening she opens the app, and asks aloud, in Hinglish:
+
+33
+00:02:25,950 --> 00:02:28,562
+"RTI fee waiver ke baare mein sir ne kya bataya tha?"
+
+34
+00:02:28,582 --> 00:02:33,967
+It means: what did sir say about the RTI fee waiver? RTI is the Right to Information Act.
+
+35
+00:02:33,987 --> 00:02:36,434
+She hears the answer, spoken in Hindi.
+
+36
+00:02:36,454 --> 00:02:42,095
+And the class video jumps to 23:14. The exact moment the trainer explained it.
+
+37
+00:02:42,115 --> 00:02:45,493
+On the bus home, she plays the audio overview of the module.
+
+38
+00:02:46,500 --> 00:02:50,335
+At head office, the admin sees all 22 sites on one dashboard.
+
+39
+00:02:50,355 --> 00:02:53,112
+Which classes ran, who attended, and who passed.
+
+40
+00:02:53,132 --> 00:03:00,030
+With one button, completions are sent to iGOT Karmayogi. So the institute's work also counts on the national platform.
+
+41
+00:03:01,033 --> 00:03:04,443
+Part two: who else is out there, and what each one misses.
+
+42
+00:03:04,463 --> 00:03:09,163
+iGOT Karmayogi is free and mandatory, with over 1.7 crore users.
+
+43
+00:03:09,183 --> 00:03:16,524
+Its AI tutor works only on its own course catalogue, and it runs no classes. So we connect to it. We do not compete with it.
+
+44
+00:03:16,544 --> 00:03:21,324
+Zoho Classes 2.0 is free for government education, and covers 22 languages.
+
+45
+00:03:21,344 --> 00:03:28,295
+But its launch material shows no voice, no citations, and no live classes. Its threat is price. Free is hard to beat.
+
+46
+00:03:29,300 --> 00:03:35,432
+Global LMS products, like Docebo, Absorb and Cornerstone, have tutors grounded in course content.
+
+47
+00:03:35,452 --> 00:03:40,442
+But none of them documents a Hindi voice tutor. They are expensive, and few host in India.
+
+48
+00:03:40,462 --> 00:03:45,520
+Google's NotebookLM has the best cited chat. It even makes Hindi audio overviews.
+
+49
+00:03:45,540 --> 00:03:47,693
+But its India region cannot make them.
+
+50
+00:03:47,713 --> 00:03:54,600
+Microsoft Teams with Copilot records classes and writes recaps. But Hindi is missing from its multilingual recaps.
+
+51
+00:03:54,620 --> 00:04:01,412
+Sarvam builds sovereign Hindi voice, and wins big state deals. But it sells no LMS. It is a partner, not a rival.
+
+52
+00:04:02,433 --> 00:04:05,539
+Now put them all in one grid, against the five pieces.
+
+53
+00:04:05,559 --> 00:04:11,549
+A green tick means yes. A half circle means partly. A grey cross means no, or not documented.
+
+54
+00:04:11,569 --> 00:04:16,195
+Every rival falls short on at least two pieces. Nobody ticks all five.
+
+55
+00:04:16,215 --> 00:04:18,366
+The last row is the product we are building.
+
+56
+00:04:19,400 --> 00:04:21,871
+Now, prices. There are four bands.
+
+57
+00:04:21,891 --> 00:04:27,154
+Free: iGOT, Zoho for government education, and open-source tools like Moodle.
+
+58
+00:04:27,174 --> 00:04:31,507
+Generic LMS software: about ₹20,000 to ₹2 lakh a year.
+
+59
+00:04:31,527 --> 00:04:36,224
+Global enterprise suites: roughly $20,000 to $110,000 a year.
+
+60
+00:04:36,244 --> 00:04:43,273
+And sovereign AI for officials. Sarvam's Maharashtra deal works out to about ₹22,500 per user per year.
+
+61
+00:04:43,293 --> 00:04:49,541
+Our own AI running cost is small next to these. Transcribing one hour of class costs about ₹35.
+
+62
+00:04:50,567 --> 00:04:52,789
+How good is Hindi speech recognition today?
+
+63
+00:04:52,809 --> 00:04:59,336
+This chart shows word error rate on real, everyday Hindi speech, from 102 districts. Lower is better.
+
+64
+00:04:59,356 --> 00:05:03,979
+Word error rate means: out of 100 words, how many come out wrong.
+
+65
+00:05:03,999 --> 00:05:12,558
+Gemini 3.1 Pro scores 19. Sarvam Saaras v3, 19.5. The open model IndicConformer, 20.
+
+66
+00:05:12,578 --> 00:05:19,554
+Google Chirp 3, 22.5. Azure, 26.6. Whisper comes last, at almost 33.
+
+67
+00:05:19,574 --> 00:05:25,726
+Even two human transcribers disagree on 10 to 13 words in 100. So the top tier is close to the floor.
+
+68
+00:05:25,746 --> 00:05:29,951
+The lesson: good Hindi speech now comes off the shelf. Anyone can add it.
+
+69
+00:05:30,967 --> 00:05:36,012
+So what keeps us ahead? Hindi voice on its own will be copied within 12 to 24 months.
+
+70
+00:05:36,032 --> 00:05:41,364
+The lasting edge is Hinglish search over class recordings, with answers that cite the exact minute.
+
+71
+00:05:41,384 --> 00:05:47,155
+And it lives inside the institute's daily work: sessions, attendance, the archive, and reports.
+
+72
+00:05:47,175 --> 00:05:53,109
+Once 22 sites keep their classes in it, and it feeds iGOT, it is hard to replace.
+
+73
+00:05:53,129 --> 00:06:00,227
+Next step: agree the MVP scope. MVP means minimum viable product, the smallest version that proves the idea.
+
+74
+00:06:00,247 --> 00:06:02,689
+Then about 6 weeks to build the demo.

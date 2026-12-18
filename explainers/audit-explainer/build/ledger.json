@@ -1,0 +1,450 @@
+{
+ "tts_chars": 6205,
+ "stt_seconds": 373.28,
+ "lines": {
+  "s01:4": {
+   "hash": "e624bdb476",
+   "text": "It works next to i-GOT Karmayogi, the national online training platform for civil servants.",
+   "dur": 5.28,
+   "stt": "It works next to IGOT Karmayogi, the national online training platform for civil servants."
+  },
+  "s05:2": {
+   "hash": "52efb32bd9",
+   "text": "R T I fee waiver ke baare mein sir ne kya bataya tha?",
+   "dur": 2.56,
+   "stt": "आरटीआई फी वेवर के बारे में सर ने क्या बताया था?"
+  },
+  "s01:0": {
+   "hash": "e9bebc6140",
+   "text": "This is a short explainer on the product we are pitching, and on the market around it.",
+   "dur": 4.16,
+   "stt": "This is a short explainer on the product we are pitching and on the market around it."
+  },
+  "s01:1": {
+   "hash": "c68ef487df",
+   "text": "First, who is the buyer?",
+   "dur": 1.68,
+   "stt": "First, who is the buyer?"
+  },
+  "s01:2": {
+   "hash": "cb505de8b7",
+   "text": "Most likely, a government training institute, with about twenty two sites.",
+   "dur": 4.08,
+   "stt": "Most likely a government training institute, with about 22 sites."
+  },
+  "s01:3": {
+   "hash": "409b92caa6",
+   "text": "It trains government staff in classrooms, and online.",
+   "dur": 2.8,
+   "stt": "It trains government staff in classrooms and online."
+  },
+  "s01:5": {
+   "hash": "1583c25a04",
+   "text": "i-GOT is free, and every officer must use it. But it does not run the institute's own classes. That gap is our space.",
+   "dur": 7.44,
+   "stt": "I got is free and every officer must use it, but it does not run the institute's own classes; that gap is our space."
+  },
+  "s02:0": {
+   "hash": "b23f56cad4",
+   "text": "L M S stands for learning management system.",
+   "dur": 3.04,
+   "stt": "LMS stands for Learning Management System."
+  },
+  "s02:1": {
+   "hash": "da9182f794",
+   "text": "Think of it as the school office and the library, in one app.",
+   "dur": 3.44,
+   "stt": "Think of it as the school office and the library in one app."
+  },
+  "s02:2": {
+   "hash": "9b66772228",
+   "text": "It knows who is in which class, who turned up, and where the study material is.",
+   "dur": 3.92,
+   "stt": "It knows who is in which class, who turned up, and where the study material is."
+  },
+  "s02:3": {
+   "hash": "3e3811fdcb",
+   "text": "The client's spec has two lines.",
+   "dur": 1.84,
+   "stt": "The client spec has 2 lines."
+  },
+  "s02:4": {
+   "hash": "41aa1d3212",
+   "text": "Line one asks for an A I based L M S that manages training sessions.",
+   "dur": 4.48,
+   "stt": "Line 1 asks for an AI-based LMS that manages training sessions."
+  },
+  "s02:5": {
+   "hash": "f566d82d14",
+   "text": "With chat by text and voice, spoken explanations, an archive of classes and study material, and links to other systems.",
+   "dur": 7.28,
+   "stt": "With chat by text and voice, spoken explanations, an archive of classes and study material, and links to other systems."
+  },
+  "s02:6": {
+   "hash": "8c9d30fc84",
+   "text": "They want twenty two of it, as a yearly subscription.",
+   "dur": 2.96,
+   "stt": "They want 22 of it as a yearly subscription."
+  },
+  "s02:7": {
+   "hash": "3959d6a5d5",
+   "text": "Line two asks for cloud hosting, on a cloud approved by India's I T ministry, or a state data centre. Quantity: three.",
+   "dur": 8.0,
+   "stt": "Line 2 asks for cloud hosting, on a cloud approved by India's IT Ministry, or a state data center. Quantity 3."
+  },
+  "s02:8": {
+   "hash": "9e17f3e282",
+   "text": "We don't know yet what twenty two and three count. Probably twenty two sites, and three years or three setups. We ask before we price.",
+   "dur": 8.08,
+   "stt": "We do not know yet what 22 and 3 count. Probably 22 sites and 3 years or 3 setups. We ask before we price."
+  },
+  "s03:0": {
+   "hash": "354d6757e9",
+   "text": "The product the client most likely wants has five pieces.",
+   "dur": 3.04,
+   "stt": "The product the client most likely wants has 5 pieces."
+  },
+  "s03:1": {
+   "hash": "f1b8ac4797",
+   "text": "One: sessions. Classroom, live online, and mixed batches, with attendance.",
+   "dur": 5.2,
+   "stt": "1. Sessions: Classroom, Live Online and Mixed Batches with attendance."
+  },
+  "s03:2": {
+   "hash": "e584994450",
+   "text": "Two: a class archive. Every recording becomes a transcript, a summary, and a quiz.",
+   "dur": 5.52,
+   "stt": "2, a class archive. Every recording becomes a transcript, a summary, and a quiz."
+  },
+  "s03:3": {
+   "hash": "c71324dff2",
+   "text": "Three: a grounded tutor. Grounded means it answers only from the institute's own files and recordings.",
+   "dur": 6.24,
+   "stt": "3, a grounded tutor. Grounded means it answers only from the institute's own files and recordings."
+  },
+  "s03:4": {
+   "hash": "1fec2d1404",
+   "text": "Each answer points to its source: a page number, or a minute in a class video.",
+   "dur": 4.08,
+   "stt": "Each answer points to its source, a page number or a minute in a class video."
+  },
+  "s03:5": {
+   "hash": "e5f726dbb2",
+   "text": "If the material is silent, it says: not in your material. It does not guess.",
+   "dur": 4.24,
+   "stt": "If the material is silent, it says, \"Not in your material.\" It does not guess."
+  },
+  "s03:6": {
+   "hash": "cb83fdce7f",
+   "text": "Four: Hindi voice. Trainees ask in Hindi, or Hinglish, which is Hindi mixed with English, and hear the answer spoken.",
+   "dur": 7.2,
+   "stt": "4, Hindi voice. Trainees ask in Hindi or Hinglish, which is Hindi mixed with English, and hear the answer spoken."
+  },
+  "s03:7": {
+   "hash": "a297b37e3c",
+   "text": "It also makes audio overviews: two voices talking through a module, like a short podcast.",
+   "dur": 5.28,
+   "stt": "It also makes audio overviews, 2 voices talking through a module, like a short podcast."
+  },
+  "s03:8": {
+   "hash": "c859b5b63e",
+   "text": "Five: India hosting. All data stays in India, and one admin view covers all twenty two sites.",
+   "dur": 6.4,
+   "stt": "5, India Hosting, all data stays in India and one admin view covers all 22 sites."
+  },
+  "s04:0": {
+   "hash": "0c2aa6546f",
+   "text": "Here is how it works on a normal day.",
+   "dur": 1.92,
+   "stt": "Here is how it works on a normal day."
+  },
+  "s04:1": {
+   "hash": "18690096bd",
+   "text": "A trainer schedules a class for Monday at ten.",
+   "dur": 2.64,
+   "stt": "A trainer schedules a class for Monday at 10."
+  },
+  "s04:2": {
+   "hash": "44c48a6b81",
+   "text": "Trainees walk in and scan a QR code on the screen with their phones. That is their attendance. No paper register.",
+   "dur": 6.16,
+   "stt": "Trainees walk in and scan a QR code on the screen with their phones. That is their attendance. No paper register."
+  },
+  "s04:3": {
+   "hash": "e9b8f57104",
+   "text": "The class is recorded, and the recording is uploaded.",
+   "dur": 2.8,
+   "stt": "The class is recorded and the recording is uploaded."
+  },
+  "s04:4": {
+   "hash": "20758d2a8f",
+   "text": "The system writes a transcript with timestamps, a short summary, and a quiz.",
+   "dur": 4.24,
+   "stt": "The system writes a transcript with time stamps, a short summary, and a quiz."
+  },
+  "s04:5": {
+   "hash": "a5f111907d",
+   "text": "The trainer checks the quiz and taps approve. Nothing reaches trainees without that check.",
+   "dur": 5.12,
+   "stt": "The trainer checks the quiz and taps approve. Nothing reaches trainees without that check."
+  },
+  "s05:0": {
+   "hash": "11b390c69a",
+   "text": "Now take Priya, a trainee. She missed the class.",
+   "dur": 3.04,
+   "stt": "Now take Priya, a trainee. She missed the class."
+  },
+  "s05:1": {
+   "hash": "6af345a588",
+   "text": "That evening she opens the app, and asks aloud, in Hinglish:",
+   "dur": 3.76,
+   "stt": "That evening she opens the app and asks aloud in Hinglish."
+  },
+  "s05:3": {
+   "hash": "d00cb3c7b0",
+   "text": "It means: what did sir say about the R T I fee waiver? R T I is the Right to Information Act.",
+   "dur": 5.6,
+   "stt": "It means, what did sir say about the RTI fee waiver? RTI is the Right to Information Act."
+  },
+  "s05:4": {
+   "hash": "d7f7733ba1",
+   "text": "She hears the answer, spoken in Hindi.",
+   "dur": 2.4,
+   "stt": "She hears the answer, spoken in Hindi."
+  },
+  "s05:5": {
+   "hash": "e9aad6fff9",
+   "text": "And the class video jumps to twenty three minutes, fourteen seconds. The exact moment the trainer explained it.",
+   "dur": 5.92,
+   "stt": "And the class video jumps to 23 minutes 14 seconds, the exact moment the trainer explained it."
+  },
+  "s05:6": {
+   "hash": "0793573766",
+   "text": "On the bus home, she plays the audio overview of the module.",
+   "dur": 3.44,
+   "stt": "On the bus home, she plays the audio overview of the module."
+  },
+  "s06:0": {
+   "hash": "a9c90b84d6",
+   "text": "At head office, the admin sees all twenty two sites on one dashboard.",
+   "dur": 3.92,
+   "stt": "At head office, the admin sees all 22 sites on one dashboard."
+  },
+  "s06:1": {
+   "hash": "ec41af00ae",
+   "text": "Which classes ran, who attended, and who passed.",
+   "dur": 2.72,
+   "stt": "Which classes ran, who attended, and who passed?"
+  },
+  "s06:2": {
+   "hash": "68423929e9",
+   "text": "With one button, completions are sent to i-GOT Karmayogi. So the institute's work also counts on the national platform.",
+   "dur": 7.28,
+   "stt": "With one button, completions are sent to IGOT Karmayogi, so the institute's work also counts on the national platform."
+  },
+  "s07:0": {
+   "hash": "6fb2850a49",
+   "text": "Part two: who else is out there, and what each one misses.",
+   "dur": 3.44,
+   "stt": "Part 2: Who else is out there, and what each one misses."
+  },
+  "s07:1": {
+   "hash": "5bb4e3eeef",
+   "text": "i-GOT Karmayogi is free and mandatory, with over one point seven crore users.",
+   "dur": 4.88,
+   "stt": "I Got Karma Yogi is free and mandatory, with over 1.7 crore users."
+  },
+  "s07:2": {
+   "hash": "92b254c7e6",
+   "text": "Its A I tutor works only on its own course catalogue, and it runs no classes. So we connect to it. We do not compete with it.",
+   "dur": 7.76,
+   "stt": "Its AI tutor works only on its own course catalog, and it runs no classes. So we connect to it, we do not compete with it."
+  },
+  "s07:3": {
+   "hash": "c375cde16a",
+   "text": "Zoho Classes two point oh is free for government education, and covers twenty two languages.",
+   "dur": 4.96,
+   "stt": "Zoho Classes 2.0 is free for government education and covers 22 languages."
+  },
+  "s07:4": {
+   "hash": "a4339fb875",
+   "text": "But its launch material shows no voice, no citations, and no live classes. Its threat is price. Free is hard to beat.",
+   "dur": 7.36,
+   "stt": "But its launch material shows no voice, no citations, and no live classes. Its threat is price. Free is hard to beat."
+  },
+  "s08:0": {
+   "hash": "16e2293103",
+   "text": "Global L M S products, like Docebo, Absorb and Cornerstone, have tutors grounded in course content.",
+   "dur": 6.48,
+   "stt": "Global LMS products, like Docebo, Absorb and Cornerstone, have tutors grounded in course content."
+  },
+  "s08:1": {
+   "hash": "853e815b88",
+   "text": "But none of them documents a Hindi voice tutor. They are expensive, and few host in India.",
+   "dur": 5.2,
+   "stt": "But none of them documents a Hindi voice tutor. They are expensive and few host in India."
+  },
+  "s08:2": {
+   "hash": "1d74e6cd1f",
+   "text": "Google's Notebook L M has the best cited chat. It even makes Hindi audio overviews.",
+   "dur": 5.28,
+   "stt": "Google's Notebook LM has the best cited chat. It even makes Hindi audio overviews."
+  },
+  "s08:3": {
+   "hash": "849f5604b4",
+   "text": "But its India region cannot make them.",
+   "dur": 2.08,
+   "stt": "But its India region cannot make them."
+  },
+  "s08:4": {
+   "hash": "b172aa3bee",
+   "text": "Microsoft Teams with Copilot records classes and writes recaps. But Hindi is missing from its multilingual recaps.",
+   "dur": 7.28,
+   "stt": "Microsoft Teams with Copilot records classes and writes recaps, but Hindi is missing from its multilingual recaps."
+  },
+  "s08:5": {
+   "hash": "ab7f710155",
+   "text": "Sarvam builds sovereign Hindi voice, and wins big state deals. But it sells no L M S. It is a partner, not a rival.",
+   "dur": 7.2,
+   "stt": "Sarvam builds sovereign Hindi voice and wins big state deals, but it sells no LMS. It is a partner, not a rival."
+  },
+  "s09:0": {
+   "hash": "0a6f5aff98",
+   "text": "Now put them all in one grid, against the five pieces.",
+   "dur": 3.12,
+   "stt": "Now put them all in one grid against the 5 pieces."
+  },
+  "s09:1": {
+   "hash": "64441f6f9d",
+   "text": "A green tick means yes. A half circle means partly. A grey cross means no, or not documented.",
+   "dur": 6.32,
+   "stt": "A green tick means yes. A half circle means partly. A grey cross means no or not documented."
+  },
+  "s09:2": {
+   "hash": "ee50a99226",
+   "text": "Every rival falls short on at least two pieces. Nobody ticks all five.",
+   "dur": 4.8,
+   "stt": "Every rival falls short on at least 2 pieces; nobody ticks all 5."
+  },
+  "s09:3": {
+   "hash": "f363274044",
+   "text": "The last row is the product we are building.",
+   "dur": 2.08,
+   "stt": "The last row is the product we are building."
+  },
+  "s10:0": {
+   "hash": "bbe1e62aff",
+   "text": "Now, prices. There are four bands.",
+   "dur": 2.4,
+   "stt": "Now, prices. There are 4 bands."
+  },
+  "s10:1": {
+   "hash": "e126e16190",
+   "text": "Free: i-GOT, Zoho for government education, and open source tools like Moodle.",
+   "dur": 5.52,
+   "stt": "Free, I got Zoho for government education and open source tools like Moodle."
+  },
+  "s10:2": {
+   "hash": "9c7150042e",
+   "text": "Generic L M S software: about twenty thousand rupees to two lakh rupees a year.",
+   "dur": 4.48,
+   "stt": "Generic LMS software, about twenty thousand rupees to two lakh rupees a year."
+  },
+  "s10:3": {
+   "hash": "3fc3e5148d",
+   "text": "Global enterprise suites: roughly twenty thousand to one hundred and ten thousand dollars a year.",
+   "dur": 4.88,
+   "stt": "Global Enterprise Suites, roughly $20000 to $110000 a year."
+  },
+  "s10:4": {
+   "hash": "09077963f1",
+   "text": "And sovereign A I for officials. Sarvam's Maharashtra deal works out to about twenty two thousand five hundred rupees per user per year.",
+   "dur": 7.44,
+   "stt": "And sovereign AI for officials. Sarvam's Maharashtra deal works out to about ₹22500 per user per year."
+  },
+  "s10:5": {
+   "hash": "9b4e8b1aff",
+   "text": "Our own A I running cost is small next to these. Transcribing one hour of class costs about thirty five rupees.",
+   "dur": 6.56,
+   "stt": "Our own AI running cost is small next to these. Transcribing one hour of class costs about 35 rupees."
+  },
+  "s11:0": {
+   "hash": "05d7f8bbfb",
+   "text": "How good is Hindi speech recognition today?",
+   "dur": 2.16,
+   "stt": "How good is Hindi speech recognition today?"
+  },
+  "s11:1": {
+   "hash": "249132b0dc",
+   "text": "This chart shows word error rate on real, everyday Hindi speech, from one hundred and two districts. Lower is better.",
+   "dur": 6.88,
+   "stt": "This chart shows word error rate on real everyday Hindi speech from 102 districts. Lower is better."
+  },
+  "s11:2": {
+   "hash": "0983f58464",
+   "text": "Word error rate means: out of one hundred words, how many come out wrong.",
+   "dur": 4.8,
+   "stt": "Word error rate means, out of 100 words, how many come out wrong."
+  },
+  "s11:3": {
+   "hash": "a37f6c2711",
+   "text": "Gemini three point one Pro scores nineteen. Sarvam Saaras version three, nineteen and a half. The open model Indic Conformer, twenty.",
+   "dur": 9.12,
+   "stt": "Gemini 3.1 Pro, Scos 19, Sarvam Saras Version 3, 19.5, The Open Model Indic Conformer 20,"
+  },
+  "s11:4": {
+   "hash": "462f79d5cf",
+   "text": "Google Chirp three, twenty two and a half. Azure, twenty six point six. Whisper comes last, at almost thirty three.",
+   "dur": 7.36,
+   "stt": "Google Chirp 3, 22.5, Azure, 26.6, Whisper comes last at almost 33."
+  },
+  "s11:5": {
+   "hash": "7a2ac94071",
+   "text": "Even two human transcribers disagree on ten to thirteen words in a hundred. So the top tier is close to the floor.",
+   "dur": 6.48,
+   "stt": "Even 2 human transcribers disagree on 10 to 13 words in a hundred, so the top tier is close to the floor."
+  },
+  "s11:6": {
+   "hash": "242d28cb8d",
+   "text": "The lesson: good Hindi speech now comes off the shelf. Anyone can add it.",
+   "dur": 4.32,
+   "stt": "The lesson, good Hindi speech now comes off the shelf. Anyone can add it."
+  },
+  "s12:0": {
+   "hash": "5444e2767b",
+   "text": "So what keeps us ahead? Hindi voice on its own will be copied within twelve to twenty four months.",
+   "dur": 5.28,
+   "stt": "So what keeps us ahead? Hindi voice on its own will be copied within 12 to 24 months."
+  },
+  "s12:1": {
+   "hash": "fae1b97554",
+   "text": "The lasting edge is Hinglish search over class recordings, with answers that cite the exact minute.",
+   "dur": 5.6,
+   "stt": "The lasting edge is Hinglish search over class recordings, with answers that cite the exact minute."
+  },
+  "s12:2": {
+   "hash": "3c8a7d49ab",
+   "text": "And it lives inside the institute's daily work: sessions, attendance, the archive, and reports.",
+   "dur": 6.08,
+   "stt": "And it lives inside the institute's daily work, sessions, attendance, the archive and reports."
+  },
+  "s12:3": {
+   "hash": "0e7200e29e",
+   "text": "Once twenty two sites keep their classes in it, and it feeds i-GOT, it is hard to replace.",
+   "dur": 6.24,
+   "stt": "Once 22 sites keep their classes in it, and it feeds Igot, it is hard to replace."
+  },
+  "s12:4": {
+   "hash": "1277ca17aa",
+   "text": "Next step: agree the M V P scope. M V P means minimum viable product, the smallest version that proves the idea.",
+   "dur": 7.52,
+   "stt": "Next step, agree the MVP scope. MVP means Minimum Viable Product, the smallest version that proves the idea."
+  },
+  "s12:5": {
+   "hash": "ede5072a48",
+   "text": "Then about six weeks to build the demo.",
+   "dur": 2.4,
+   "stt": "Then about 6 weeks to build the demo."
+  }
+ }
+}
