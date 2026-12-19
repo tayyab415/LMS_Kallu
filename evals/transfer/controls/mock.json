@@ -1,0 +1,78 @@
+{
+  "id": "transfer-mock",
+  "title": "Original micro-lessons for transfer checks",
+  "lessons": [
+    {
+      "id": "dry",
+      "title": "Why some washing dries faster",
+      "source": "original",
+      "duration": 48,
+      "chapters": [
+        {
+          "title": "Open it out",
+          "start": 0,
+          "end": 22,
+          "text": "Water leaves wet cloth only from the surface that touches the air. A bath towel folded in four hides most of its wet surface inside the folds. Hang the same towel open over a line and every part of it can lose water at once, so it dries sooner.",
+          "visual": "Two identical towels: one folded on a chair, one hanging open on a line.",
+          "source": "original"
+        },
+        {
+          "title": "Moving air",
+          "start": 22,
+          "end": 48,
+          "text": "Still air next to wet cloth slowly fills with water vapour. Once that thin layer is damp, drying slows down. A breeze carries the damp layer away and brings drier air in its place. That is why a shirt on a line dries faster on a breezy day than on a still day with the same temperature.",
+          "visual": "",
+          "source": "original"
+        }
+      ]
+    },
+    {
+      "id": "shelf",
+      "title": "Putting books back in order",
+      "source": "original",
+      "duration": 55,
+      "chapters": [
+        {
+          "title": "Reading the number",
+          "start": 0,
+          "end": 27,
+          "text": "Each library book has a number on its spine, such as 641.5. Shelve books from the smallest number to the largest. Compare the part after the dot one digit at a time, starting from the left. So 641.25 comes before 641.3, because the first digit after the dot, 2, is smaller than 3.",
+          "visual": "Three spines in order: 641.25, 641.3, 641.5.",
+          "source": "original"
+        },
+        {
+          "title": "Too tall for the row",
+          "start": 27,
+          "end": 55,
+          "text": "There is one exception. A book marked with a plus sign before its number is too tall for the normal shelves. It goes on the bottom shelf of the same bay, still in number order with the other tall books. Leave a card in its usual place that says where it went.",
+          "visual": "A bay of shelves. The bottom shelf holds tall books labelled +598.2 and +641.4, and a card sits between 641.3 and 641.5 on the shelf above.",
+          "source": "original"
+        }
+      ]
+    },
+    {
+      "id": "paint",
+      "title": "How much paint to buy",
+      "source": "original",
+      "duration": 58,
+      "chapters": [
+        {
+          "title": "Area to cover",
+          "start": 0,
+          "end": 30,
+          "text": "Start with the area you will actually paint. This wall is 4 metres wide and 2.5 metres high, so it is 10 square metres. The door takes away 2 square metres, leaving 8. Two coats mean covering those 8 square metres twice, so plan for 16 square metres of painting.",
+          "visual": "A wall 4 m wide and 2.5 m high with a shaded 2 m² door. A label reads: 8 m² × 2 coats = 16 m².",
+          "source": "original"
+        },
+        {
+          "title": "Whole tins",
+          "start": 30,
+          "end": 58,
+          "text": "Suppose a job needs 16 square metres of painting. The label says one litre covers 10 square metres. Divide 16 by 10 and you need 1.6 litres. The shop sells only 1-litre tins, and you cannot buy part of a tin. Round up, not to the nearest number: buy two tins.",
+          "visual": "A 1-litre tin beside a bar marked 1.6 litres, which reaches into a second tin.",
+          "source": "original"
+        }
+      ]
+    }
+  ]
+}

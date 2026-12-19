@@ -1,0 +1,326 @@
+{
+  "shutter.0.quiz": [
+    [
+      null,
+      "A shorter opening gives the sensor less time to gather light, so the dim room comes out even darker.",
+      "With no extra lamps and the same timing, the sensor gathers the same light, so the photo stays dark."
+    ],
+    [
+      "Light keeps arriving the whole time the shutter is open, so extra time adds brightness instead of balancing it.",
+      "Compare a quick snap with a slow one in the same place. The slower one gathers more light and looks brighter.",
+      null
+    ]
+  ],
+  "shutter.1.quiz": [
+    [
+      null,
+      "Equal time does not mean equal distance. In the same time, the faster light covers more ground, so its streak stretches further.",
+      "Picture both lights during the same moment. The slower one covers less distance, so it leaves the shorter trail."
+    ],
+    [
+      "Speed is equal, but time open is not. Blur grows with how far the car travels while the shutter stays open.",
+      null,
+      "1/500 second is far shorter than 1/30 second, so the car barely moves while that shutter is open."
+    ]
+  ],
+  "shutter.2.quiz": [
+    [
+      null,
+      "A shorter exposure lets light in for less time, so the picture tends to get darker, not brighter.",
+      "Exposure time sets how long light reaches the sensor. Cut the time and less light arrives, so brightness drops."
+    ],
+    [
+      null,
+      "Cutting the time also cuts the light reaching the sensor, and dusk is already dim, so the dog looks dark.",
+      "A long exposure does gather light, but the running dog crosses the frame meanwhile and turns into a streak."
+    ]
+  ],
+  "aperture.0.quiz": [
+    [
+      null,
+      "A narrower opening cuts the light reaching the sensor, so a dark indoor photo would only get darker.",
+      "Exposing longer would brighten the photo, but the question rules it out because a longer exposure brings back the blur."
+    ],
+    [
+      "The photo is already too light, and a longer exposure adds more light. The question also keeps the time fixed.",
+      "A wider opening lets more light through in the same time, pushing a bright beach photo further towards white.",
+      null
+    ]
+  ],
+  "aperture.1.quiz": [
+    [
+      "Treat the number as the bottom of a fraction. 1/11 is smaller than 1/5.6, so f/11 is the narrower opening.",
+      "Different numbers on the same lens mean different openings. A quick check shows 1/5.6 and 1/11 are not equal.",
+      null
+    ],
+    [
+      "Cut a cake into 8 pieces instead of 4 and each piece gets smaller. The opening at f/8 shrinks the same way.",
+      null,
+      "The lesson shows f/4 and f/8 as two different circles on one lens, so the number describes the opening size."
+    ]
+  ],
+  "aperture.2.quiz": [
+    [
+      "Narrowing the opening further lets even less light through, which deepens the darkness instead of recovering it.",
+      "A shorter exposure gives the sensor less time to collect light, so the image would darken further.",
+      null
+    ],
+    [
+      "More time open adds light, so a longer exposure brightens the shot. The risk to the outline comes from movement.",
+      "The sensor collects light at any opening size. A narrow aperture still gathers more light the longer the shutter stays open.",
+      null
+    ]
+  ],
+  "framing.0.quiz": [
+    [
+      "The person faces left, away from the right edge. Eyes tend to follow a gaze, so they move into the picture.",
+      null,
+      "Nothing in the scene points upwards. Trace a line along the person's gaze and it runs sideways across the frame."
+    ],
+    [
+      "A subject facing right sends viewers' eyes towards the right edge, which is away from a temple on the left.",
+      "A subject facing the lens points their gaze out at the viewer, so it leads eyes nowhere near the temple.",
+      null
+    ]
+  ],
+  "framing.1.quiz": [
+    [
+      "Even spacing treats both sides alike, but a moving cyclist needs more room on the side they are heading towards.",
+      null,
+      "The left side is where the cyclist has already been. Space there shows the past path, not where the cyclist can go."
+    ],
+    [
+      "Notice the bow almost touching the left edge. The boat seems about to sail out of the picture, whatever space sits behind.",
+      null,
+      "Filling the frame also removes the room ahead, so the boat would seem about to leave the picture."
+    ]
+  ],
+  "framing.2.quiz": [
+    [
+      "Wide space ahead gives the runner somewhere to go, which feels open and easy rather than tense.",
+      null,
+      "A centred runner still has a fair amount of space ahead. Tension comes from shrinking that space, not from balance."
+    ],
+    [
+      null,
+      "A walker touching the edge ahead seems ready to step out of the picture, which builds tension instead of calm.",
+      "With every gap behind, the walker is crowded against the edge ahead. That squeezed look reads as tense, not relaxed."
+    ]
+  ],
+  "winds.0.quiz": [
+    [
+      "West is where this air is heading. Wind names point back to the starting side, so check where the air began.",
+      "This air moves along an east to west line and never involves the south, so a south name cannot fit.",
+      null
+    ],
+    [
+      null,
+      "Wind names give the starting side. A north wind heads south, so a south wind must head the other way.",
+      "A wind name does carry direction, the side it starts from. The lesson's north wind arrives from the north and heads south."
+    ]
+  ],
+  "winds.1.quiz": [
+    [
+      "Air from the west would push the free end east, not north. Turn the flag's direction around to find the starting side.",
+      "An east wind carries a flag westwards. This flag points north, so look at the compass point directly behind it.",
+      null
+    ],
+    [
+      "Nothing in the scene pushes the smoke sideways. Smoke and the flag ride the same moving air.",
+      null,
+      "Air arriving from the west carries smoke away from the west. Downwind is where the flag's free end points."
+    ]
+  ],
+  "winds.2.quiz": [
+    [
+      "The arrow runs north to south, so its tail is on the north side. East is not on that line.",
+      null,
+      "South is where the air is going, as the key says. Trace back to the arrow's tail to find its start."
+    ],
+    [
+      "Maps do not all follow one rule. If this key shows where air is going, every reading would come out backwards.",
+      "This swaps one untested rule for another. On a map whose arrows show where air comes from, reversing turns every reading around.",
+      null
+    ]
+  ],
+  "clouds.0.quiz": [
+    [
+      null,
+      "Pressure falls with height, so rising air is squeezed less, not more. Air gets squeezed and warmer as it sinks.",
+      "Lower pressure lets rising air spread out, and spreading air cools, so neither its size nor its warmth stays fixed."
+    ],
+    [
+      "Only the pocket that stays put keeps its conditions. The rising one meets lower pressure, so something about it changes.",
+      "Rising air expands into lower pressure and cools. Warming happens to air coming down, as on a mountain's far side.",
+      null
+    ]
+  ],
+  "clouds.1.quiz": [
+    [
+      null,
+      "Glass does not let water pass through. A cold, empty metal can collects drops too, so the water is not from inside.",
+      "Any ice sits inside the glass, not on its outside. The drops gather where humid air touches the cold surface."
+    ],
+    [
+      null,
+      "Glass does not leak, and the same glass is used both days. Only the surrounding air changes, so look there.",
+      "Melting speed does not explain where drops come from. The glass is equally cold both days, so look at the air."
+    ]
+  ],
+  "clouds.2.quiz": [
+    [
+      "Sunlight makes droplets show up, as a bright cloud does. Without droplets there is nothing for the light to scatter off.",
+      "Clouds often float for hours with no rain. Rain comes later, when droplets grow large enough to fall.",
+      null
+    ],
+    [
+      "If vapour looked white by itself, the clear gap near the spout would look white too. It stays see-through.",
+      null,
+      "The plume comes straight out of the kettle, so it is made of water. The question is what form it takes."
+    ]
+  ],
+  "rain.0.quiz": [
+    [
+      null,
+      "Air crossing the top starts to descend and warm, so the cooling happens on the way up the slope, before the ridge.",
+      "Air coming down the far side warms, which makes droplets less likely. Look for the slope where the air is climbing."
+    ],
+    [
+      "Wind from the east would climb the east slope first. Droplets on the west slope mean the wind meets that side.",
+      "Wind running along the ridge would not push air up either slope. Droplets on one slope show air climbing it.",
+      null
+    ]
+  ],
+  "rain.1.quiz": [
+    [
+      null,
+      "Little rain means the air kept most of its moisture. That air crosses the top still fairly wet.",
+      "The same incoming wind can leave with different amounts of water. Count how much rain each slope removed from the air."
+    ],
+    [
+      "The far side is the drier one. Heavy rain on the wind-facing slope already shows that side gets plenty.",
+      null,
+      "Rain that falls reaches the ground on that slope. It cannot travel on with the air over the top."
+    ]
+  ],
+  "rain.2.quiz": [
+    [
+      "The west side gets the climbing, cooling air that drops rain. That makes it the wetter side, not the drier one.",
+      "The same air does cross, but it changes on the way. It loses water as rain in the west and arrives drier.",
+      null
+    ],
+    [
+      "Air cannot cross a mountain without rising and falling. It also leaves water behind as rain on the windward side.",
+      null,
+      "Rising, cooling air is what forms droplets and rain. It makes a slope wetter, so it cannot explain a dry one."
+    ]
+  ],
+  "baseline.0.quiz": [
+    [
+      "12 is only 4 more than 8, which makes it one and a half times. Doubling means adding another full 8.",
+      "A bar reaching 8 would match the first bar exactly, which shows an equal amount rather than twice as much.",
+      null
+    ],
+    [
+      null,
+      "15 and 30 are different values, so equal bars would hide the gap. From zero, each height should track its value.",
+      "If larger values were stretched more, readers could not compare lengths. Check that 30 divided by 15 is 2, not 3."
+    ]
+  ],
+  "baseline.1.quiz": [
+    [
+      "The bars begin at 40, so each shows only its part above 40. Compare the labels, 60 against 50.",
+      null,
+      "A shared line helps only when it sits at zero. Here it sits at 40 and hides that much of each bar."
+    ],
+    [
+      "Moving the starting line changes the visible lengths. Subtract 85 from each value to find the new lengths.",
+      "Raising the start from 80 to 85 trims more from both bars, so the gap looks bigger, not smaller.",
+      null
+    ]
+  ],
+  "baseline.2.quiz": [
+    [
+      "Colour can draw the eye, but it cannot double a bar's length. Look at where each bar begins.",
+      "Width does not change how tall a bar looks. The puzzle is a gap of 10 drawn as double the length.",
+      null
+    ],
+    [
+      "The labels still read 90 and 100. Only the starting line moved, so no value was corrected.",
+      "The gap is still 10, since 100 minus 90 has not changed. The bars look closer because both now start from zero.",
+      null
+    ]
+  ],
+  "rates.0.quiz": [
+    [
+      "More finishers can come from a bigger group. Divide each count by its group size before comparing.",
+      null,
+      "Even totals say nothing about the share. Check 6 out of 12 against 8 out of 20 as fractions."
+    ],
+    [
+      null,
+      "A larger club can have more finishers and a lower rate. 30 of 300 is a smaller share than 20 of 40.",
+      "Time measures speed, not how often people finished. A rate needs finishers counted against starters."
+    ]
+  ],
+  "rates.1.quiz": [
+    [
+      "Raw wins ignore that one team played twice as many games. Divide each win count by games played first.",
+      null,
+      "Losses are still raw counts tied to different numbers of games, so they carry the same problem as wins."
+    ],
+    [
+      "Size alone does not set the rate. Work out each share, 3 divided by 5 and 30 divided by 50.",
+      null,
+      "The larger group also had ten times as many people. Scale 3 of 5 up by ten to get 30 of 50."
+    ]
+  ],
+  "rates.2.quiz": [
+    [
+      "Group size alone says nothing about how many finished. A huge group could still have very few finishers.",
+      "18 is more than 12, but it comes from a group three times bigger. Raw counts favour larger groups.",
+      null
+    ],
+    [
+      "A rate tells what share finished, not how many certificates to print. Each certificate goes to one person.",
+      "Class size includes students who did not finish. The 42 non-finishers in the bigger class need no certificates.",
+      null
+    ]
+  ],
+  "trend.0.quiz": [
+    [
+      null,
+      "The labels jump from 1 March to 8 March in a single step. Subtract neighbouring dates to get the gap.",
+      "21 days runs from the first date to the last, across three steps. Divide it by the number of steps."
+    ],
+    [
+      "Only the first step, 1 to 2 March, is one day. Subtract each pair of neighbouring dates to check the rest.",
+      "Spacing on paper does not fix time. The step from 2 to 10 March covers eight days, while the first covers one.",
+      null
+    ]
+  ],
+  "trend.1.quiz": [
+    [
+      "22 comes from adding 7 and 15, which gives a total. A change needs the gap between end and start.",
+      "The line rises, so the change should be positive. A negative result comes from taking the end away from the start.",
+      null
+    ],
+    [
+      "A falling line gives a negative change. Ending minus starting here is 16 minus 25, which is below zero.",
+      null,
+      "Adding gives 41, yet the line never got near 41. A change measures the gap between 25 and 16."
+    ]
+  ],
+  "trend.2.quiz": [
+    [
+      "One dip does not decide the whole path. Compare only the first and last points to judge the overall direction.",
+      null,
+      "Moving both ways is normal for a line. No change would need the end to match the start, but this ends higher."
+    ],
+    [
+      "Recovering to 45 still leaves the line 5 below where it began. No change would need a return to 50.",
+      null,
+      "The last stretch rises, but the period runs from 50 to 45. Judge by the end points, not the final move."
+    ]
+  ]
+}

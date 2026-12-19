@@ -1,0 +1,420 @@
+{
+  "rows": [
+    {
+      "lesson": "rotation",
+      "topic": 0,
+      "ms": 890.59,
+      "cached_ms": 1.165,
+      "bytes": 159870
+    },
+    {
+      "lesson": "rotation",
+      "topic": 1,
+      "ms": 568.4774,
+      "cached_ms": 1.0469,
+      "bytes": 400406
+    },
+    {
+      "lesson": "rotation",
+      "topic": 2,
+      "ms": 711.0982,
+      "cached_ms": 1.367,
+      "bytes": 507161
+    },
+    {
+      "lesson": "phases",
+      "topic": 0,
+      "ms": 564.4535,
+      "cached_ms": 1.0545,
+      "bytes": 318298
+    },
+    {
+      "lesson": "phases",
+      "topic": 1,
+      "ms": 564.7701,
+      "cached_ms": 0.861,
+      "bytes": 299626
+    },
+    {
+      "lesson": "phases",
+      "topic": 2,
+      "ms": 560.7899,
+      "cached_ms": 0.8137,
+      "bytes": 311656
+    },
+    {
+      "lesson": "eclipse",
+      "topic": 0,
+      "ms": 511.3295,
+      "cached_ms": 0.9368,
+      "bytes": 115952
+    },
+    {
+      "lesson": "eclipse",
+      "topic": 1,
+      "ms": 549.5011,
+      "cached_ms": 0.8456,
+      "bytes": 149207
+    },
+    {
+      "lesson": "eclipse",
+      "topic": 2,
+      "ms": 511.7807,
+      "cached_ms": 0.8307,
+      "bytes": 149019
+    },
+    {
+      "lesson": "scale",
+      "topic": 0,
+      "ms": 509.4991,
+      "cached_ms": 1.0459,
+      "bytes": 110649
+    },
+    {
+      "lesson": "scale",
+      "topic": 1,
+      "ms": 514.1522,
+      "cached_ms": 0.8493,
+      "bytes": 106653
+    },
+    {
+      "lesson": "scale",
+      "topic": 2,
+      "ms": 599.002,
+      "cached_ms": 0.8395,
+      "bytes": 123591
+    },
+    {
+      "lesson": "contours",
+      "topic": 0,
+      "ms": 507.0242,
+      "cached_ms": 0.8174,
+      "bytes": 136511
+    },
+    {
+      "lesson": "contours",
+      "topic": 1,
+      "ms": 510.9665,
+      "cached_ms": 0.902,
+      "bytes": 122676
+    },
+    {
+      "lesson": "contours",
+      "topic": 2,
+      "ms": 495.148,
+      "cached_ms": 0.885,
+      "bytes": 138065
+    },
+    {
+      "lesson": "bearing",
+      "topic": 0,
+      "ms": 507.6041,
+      "cached_ms": 0.8895,
+      "bytes": 138458
+    },
+    {
+      "lesson": "bearing",
+      "topic": 1,
+      "ms": 518.1131,
+      "cached_ms": 0.8206,
+      "bytes": 150418
+    },
+    {
+      "lesson": "bearing",
+      "topic": 2,
+      "ms": 517.8237,
+      "cached_ms": 1.1649,
+      "bytes": 168282
+    },
+    {
+      "lesson": "mirror",
+      "topic": 0,
+      "ms": 508.6039,
+      "cached_ms": 0.9833,
+      "bytes": 104213
+    },
+    {
+      "lesson": "mirror",
+      "topic": 1,
+      "ms": 492.2141,
+      "cached_ms": 0.7889,
+      "bytes": 110099
+    },
+    {
+      "lesson": "mirror",
+      "topic": 2,
+      "ms": 501.8241,
+      "cached_ms": 0.8121,
+      "bytes": 145827
+    },
+    {
+      "lesson": "prism",
+      "topic": 0,
+      "ms": 653.783,
+      "cached_ms": 0.9146,
+      "bytes": 111795
+    },
+    {
+      "lesson": "prism",
+      "topic": 1,
+      "ms": 510.564,
+      "cached_ms": 0.8492,
+      "bytes": 131859
+    },
+    {
+      "lesson": "prism",
+      "topic": 2,
+      "ms": 507.1029,
+      "cached_ms": 0.8744,
+      "bytes": 105217
+    },
+    {
+      "lesson": "mixing",
+      "topic": 0,
+      "ms": 510.9923,
+      "cached_ms": 0.8909,
+      "bytes": 154845
+    },
+    {
+      "lesson": "mixing",
+      "topic": 1,
+      "ms": 520.532,
+      "cached_ms": 0.914,
+      "bytes": 153122
+    },
+    {
+      "lesson": "mixing",
+      "topic": 2,
+      "ms": 497.3514,
+      "cached_ms": 0.8138,
+      "bytes": 146950
+    },
+    {
+      "lesson": "shutter",
+      "topic": 0,
+      "ms": 523.779,
+      "cached_ms": 0.9403,
+      "bytes": 204872
+    },
+    {
+      "lesson": "shutter",
+      "topic": 1,
+      "ms": 510.9069,
+      "cached_ms": 0.9196,
+      "bytes": 128524
+    },
+    {
+      "lesson": "shutter",
+      "topic": 2,
+      "ms": 722.0232,
+      "cached_ms": 1.0057,
+      "bytes": 120273
+    },
+    {
+      "lesson": "aperture",
+      "topic": 0,
+      "ms": 614.4835,
+      "cached_ms": 0.9761,
+      "bytes": 209326
+    },
+    {
+      "lesson": "aperture",
+      "topic": 1,
+      "ms": 507.9225,
+      "cached_ms": 0.9244,
+      "bytes": 106323
+    },
+    {
+      "lesson": "aperture",
+      "topic": 2,
+      "ms": 584.3347,
+      "cached_ms": 0.8686,
+      "bytes": 201953
+    },
+    {
+      "lesson": "framing",
+      "topic": 0,
+      "ms": 544.1996,
+      "cached_ms": 0.9837,
+      "bytes": 104505
+    },
+    {
+      "lesson": "framing",
+      "topic": 1,
+      "ms": 520.5153,
+      "cached_ms": 0.9997,
+      "bytes": 99385
+    },
+    {
+      "lesson": "framing",
+      "topic": 2,
+      "ms": 494.686,
+      "cached_ms": 0.9915,
+      "bytes": 131765
+    },
+    {
+      "lesson": "winds",
+      "topic": 0,
+      "ms": 651.4728,
+      "cached_ms": 0.9108,
+      "bytes": 112105
+    },
+    {
+      "lesson": "winds",
+      "topic": 1,
+      "ms": 601.961,
+      "cached_ms": 0.9729,
+      "bytes": 125141
+    },
+    {
+      "lesson": "winds",
+      "topic": 2,
+      "ms": 514.4596,
+      "cached_ms": 0.8788,
+      "bytes": 119193
+    },
+    {
+      "lesson": "clouds",
+      "topic": 0,
+      "ms": 512.914,
+      "cached_ms": 0.9175,
+      "bytes": 167083
+    },
+    {
+      "lesson": "clouds",
+      "topic": 1,
+      "ms": 513.3699,
+      "cached_ms": 0.9523,
+      "bytes": 120430
+    },
+    {
+      "lesson": "clouds",
+      "topic": 2,
+      "ms": 592.6093,
+      "cached_ms": 0.9735,
+      "bytes": 268187
+    },
+    {
+      "lesson": "rain",
+      "topic": 0,
+      "ms": 556.5845,
+      "cached_ms": 0.8941,
+      "bytes": 118580
+    },
+    {
+      "lesson": "rain",
+      "topic": 1,
+      "ms": 552.468,
+      "cached_ms": 0.9635,
+      "bytes": 150290
+    },
+    {
+      "lesson": "rain",
+      "topic": 2,
+      "ms": 509.8104,
+      "cached_ms": 1.0413,
+      "bytes": 126398
+    },
+    {
+      "lesson": "baseline",
+      "topic": 0,
+      "ms": 566.8671,
+      "cached_ms": 1.202,
+      "bytes": 118243
+    },
+    {
+      "lesson": "baseline",
+      "topic": 1,
+      "ms": 529.349,
+      "cached_ms": 0.8838,
+      "bytes": 120519
+    },
+    {
+      "lesson": "baseline",
+      "topic": 2,
+      "ms": 570.0065,
+      "cached_ms": 1.088,
+      "bytes": 121753
+    },
+    {
+      "lesson": "rates",
+      "topic": 0,
+      "ms": 576.6461,
+      "cached_ms": 1.1682,
+      "bytes": 125472
+    },
+    {
+      "lesson": "rates",
+      "topic": 1,
+      "ms": 516.6301,
+      "cached_ms": 1.0042,
+      "bytes": 122836
+    },
+    {
+      "lesson": "rates",
+      "topic": 2,
+      "ms": 523.086,
+      "cached_ms": 1.8197,
+      "bytes": 124189
+    },
+    {
+      "lesson": "trend",
+      "topic": 0,
+      "ms": 538.3111,
+      "cached_ms": 0.9653,
+      "bytes": 109703
+    },
+    {
+      "lesson": "trend",
+      "topic": 1,
+      "ms": 515.2993,
+      "cached_ms": 0.9204,
+      "bytes": 159197
+    },
+    {
+      "lesson": "trend",
+      "topic": 2,
+      "ms": 646.939,
+      "cached_ms": 0.9644,
+      "bytes": 164201
+    }
+  ],
+  "first_ms": {
+    "median": 520.52,
+    "p95": 711.1,
+    "maximum": 890.59
+  },
+  "repeat_ms": {
+    "median": 0.92,
+    "p95": 1.2,
+    "maximum": 1.82
+  },
+  "bytes": 8550871,
+  "ffmpeg": "ffmpeg version 8.1.2 Copyright (c) 2000-2026 the FFmpeg developers",
+  "source": {
+    "learning/server.py": "7e23d32ca4a5f7ce3459e5d6de30625fa3eadb77223d6aec099baa337633db0f",
+    "learning/clips.py": "753b2c5a594a447f53617ccf1f156e640aa38c92833abb4c5519dc8b6b237b21",
+    "learning/materials.py": "f5a0e20528966aead6ca7a55c8ccfc64271726174fb6dff619a8e1d44439de2a",
+    "content/study.json": "09842ef3748dcd51eb208fbeea6e67ce6487394d566f53fb53baa8d9d37e91bc",
+    "content/catalog.json": "5bd87fe074391d2069a310b0b967c1c8fbb0d1476bb1e626ea1589e2fc2f5d8a",
+    "evals/profiles/replays.py": "d65cfca4876c2e45e095a922e2be8f79a388a3fd98034b26271b00908707d164",
+    "media/rotation.mp4": "488b8e286d03db95d49df582025cba3c18782661d4a9f4c7b702edc9b0fbc54e",
+    "media/phases.mp4": "b900b140ba92949d9ebbbd84e73e8d951bd30d5a4c2d07d28c8241de8b0d7a18",
+    "media/eclipse.mp4": "a1aa98b90bdb6519ce423a8e5e9742e2e54cee6c999047f128c53c13c57354d3",
+    "media/scale.mp4": "6785c045b32c4fc39095e7a6e5a61bf3bb2b0a40ce51688297fad667748fec7e",
+    "media/contours.mp4": "148a78479bcbf5a4e7266c43c140913af682cfb3240a6b7790352799dc47af66",
+    "media/bearing.mp4": "f934689c986bb451a726661606370ff2e2786d8a03ae12c3d096e98b318fb4a3",
+    "media/mirror.mp4": "c7cb0687bca91fcebe5cd9ad7862897d58d4c22aa3c05db225e7376fd83b84a3",
+    "media/prism.mp4": "77428aaa6a860eefcfa74cc1c93c6479c5cc01b41118071f10ffa90878abbcb7",
+    "media/mixing.mp4": "8bfcb552b1f7c9df4b92c33896a4f46c4af65140b2cfe2721245d9eb20cefa6f",
+    "media/shutter.mp4": "5e081a239a191c3330174240a784d7216b5c99bae7849db9342f4ed0a587877e",
+    "media/aperture.mp4": "40ea67c65c9dda88069592d77bd5154f753c7f7b1a0441c2e9a2a85642a19535",
+    "media/framing.mp4": "81d78f64954fb62c381bed067afb8e1705abf658a7e822896e582ee6cb392e87",
+    "media/winds.mp4": "633dbe85aa15b8e2950912fd85b1f1e5f583e5f338eb66b37f9158a109e146e4",
+    "media/clouds.mp4": "61db7931158be1a80d3798768f0ff5816b5019877f3ef4eff1a663d415f61251",
+    "media/rain.mp4": "eee5c0a054832377de926bcc884c0485085b71c1bd6ec4fd4a5cf32a582cdcf4",
+    "media/baseline.mp4": "c24810e1b51b176efc8a071369734d1e8afef37e23866941530be2582b98dd61",
+    "media/rates.mp4": "8c337c541d2e130f28ebf6cd76106051316935223e9aad9217713c631de7f00b",
+    "media/trend.mp4": "0904dbaa67f26e0abc5046c0e5be91960cc36d288d2edd6b2aaf4906c01f3104"
+  }
+}

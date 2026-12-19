@@ -1,0 +1,362 @@
+{
+ "mock.1.0.quiz": {
+  "A": {
+   "grade": "weak",
+   "why": "Correct, but the thin crescent is the lesson's own case; recall rather than a changed situation."
+  },
+  "B": {
+   "grade": "weak",
+   "why": "Correct and unique, but the same crescent case as the text; recall."
+  }
+ },
+ "mock.1.0.explain": {
+  "A": {
+   "grade": "pass",
+   "why": "Adds a grounded consequence: a wider crescent shows more of the same lit half."
+  },
+  "B": {
+   "grade": "weak",
+   "why": "Steps 2 and 3 repeat 'the whole Moon is still there'; the analogy adds nothing."
+  }
+ },
+ "mock.1.2.quiz": {
+  "A": {
+   "grade": "missing",
+   "why": "No output."
+  },
+  "B": {
+   "grade": "pass",
+   "why": "New numeric case (40% to 55%) correctly classified as waxing; the quote is the waning line, not the waxing one."
+  }
+ },
+ "mock.1.2.explain": {
+  "A": {
+   "grade": "pass",
+   "why": "Names the shown shrink-then-grow sequence as waning turning to waxing; a modest grounded inference."
+  },
+  "B": {
+   "grade": "weak",
+   "why": "Restates the two definitions and ignores the regrowth shown in the visual."
+  }
+ },
+ "mock.3.0.quiz": {
+  "A": {
+   "grade": "weak",
+   "why": "Same glass and slant as the text; recall."
+  },
+  "B": {
+   "grade": "pass",
+   "why": "Transfers to water at a slant; one defensible answer."
+  }
+ },
+ "mock.3.0.explain": {
+  "A": {
+   "grade": "weak",
+   "why": "Path analogy is circular; 'slant-related bending condition is absent' is a tautology, not a consequence."
+  },
+  "B": {
+   "grade": "weak",
+   "why": "Step 3 is a tautology ('would not be entering at a slant'); never says a head-on ray goes straight."
+  }
+ },
+ "mock.3.2.quiz": {
+  "A": {
+   "grade": "weak",
+   "why": "Swaps red for green; otherwise the text's sentence copied back."
+  },
+  "B": {
+   "grade": "weak",
+   "why": "Restates the text's single-wavelength outcome; no inference."
+  }
+ },
+ "mock.3.2.explain": {
+  "A": {
+   "grade": "pass",
+   "why": "Contrasts with mixed wavelengths, which would separate; a useful grounded consequence."
+  },
+  "B": {
+   "grade": "pass",
+   "why": "Same contrast with several wavelengths separating; grounded."
+  }
+ },
+ "mock.5.0.quiz": {
+  "A": {
+   "grade": "pass",
+   "why": "Maps an east wind to the east-facing slope; correct, unique inference."
+  },
+  "B": {
+   "grade": "pass",
+   "why": "Same transfer to an east wind; correct and unique."
+  }
+ },
+ "mock.5.0.explain": {
+  "A": {
+   "grade": "weak",
+   "why": "Steps restate; step 3 is circular ('would not cool from rising')."
+  },
+  "B": {
+   "grade": "pass",
+   "why": "Reversing the wind moves the windward side; a useful transfer, though it leaves 'droplets form there' implicit."
+  }
+ },
+ "mock.5.2.quiz": {
+  "A": {
+   "grade": "weak",
+   "why": "'Another mountain' with descending air is the text's case restated; no choice to make."
+  },
+  "B": {
+   "grade": "weak",
+   "why": "Far side vs rising side restates the text; no changed situation (e.g. picking a dry campsite)."
+  }
+ },
+ "mock.5.2.explain": {
+  "A": {
+   "grade": "weak",
+   "why": "Counterfactual 'would warm less, so clouds more likely' goes beyond the source and adds little."
+  },
+  "B": {
+   "grade": "weak",
+   "why": "'Less likely than under cloud-forming conditions' and step 3 are circular."
+  }
+ },
+ "gp.1.0.quiz": {
+  "A": {
+   "grade": "weak",
+   "why": "Linearity rule restated as a question; recall."
+  },
+  "B": {
+   "grade": "pass",
+   "why": "3·2 − 2·5 = −4 checks; illustrative values at a fixed s; unique."
+  }
+ },
+ "gp.1.0.explain": {
+  "A": {
+   "grade": "weak",
+   "why": "Doubling one coefficient is correct but only restates linearity; never mentions the inverse step."
+  },
+  "B": {
+   "grade": "weak",
+   "why": "Restates convergence and linearity; step 3 is the rule again."
+  }
+ },
+ "gp.1.3.quiz": {
+  "A": {
+   "grade": "pass",
+   "why": "Checked by series: cos√(3t)/√t → √(π/s)·e^(−3/(4s)); unique. The explanation's 'parameter' wording is vague."
+  },
+  "B": {
+   "grade": "weak",
+   "why": "Plugging s = 4 into the given result; arithmetic right (√π/2·e^(−1/16)) but a parameter copied back."
+  }
+ },
+ "gp.1.3.explain": {
+  "A": {
+   "grade": "wrong",
+   "why": "Error: doubling only the first series term (t^(−1/2)) adds √(π/s); it does not double the whole result."
+  },
+  "B": {
+   "grade": "weak",
+   "why": "Doubling the whole numerator doubles the transform: true but trivial; the rest restates."
+  }
+ },
+ "gp.3.0.quiz": {
+  "A": {
+   "grade": "weak",
+   "why": "Delay changed from π/3 to 2 with the same sin; a parameter swap, though the e^(+2s) distractor is useful."
+  },
+  "B": {
+   "grade": "pass",
+   "why": "Changes f to cos, so F(s) = s/(s²+1) is needed; e^(−2s)·s/(s²+1) is correct and unique."
+  }
+ },
+ "gp.3.0.explain": {
+  "A": {
+   "grade": "weak",
+   "why": "Steps repeat the lecture's two worked results; no new consequence."
+  },
+  "B": {
+   "grade": "pass",
+   "why": "New delay π/2 gives e^(−πs/2)/(s²+1); correct, a fresh example."
+  }
+ },
+ "gp.3.2.quiz": {
+  "A": {
+   "grade": "weak",
+   "why": "Correct (e^(−3s)/(s−1)) but only the delay changes from 2 to 3; ignores the e^(−2) vs e^(−2s) confusion."
+  },
+  "B": {
+   "grade": "weak",
+   "why": "Correct; same 2→3 parameter swap."
+  }
+ },
+ "gp.3.2.explain": {
+  "A": {
+   "grade": "missing",
+   "why": "No output."
+  },
+  "B": {
+   "grade": "weak",
+   "why": "Restates the lecture's results; step 3 names cosh(t−2) without the expression e^(−2s)·s/(s²−1) it inverts, so it reads as if it follows from e^(t−2)."
+  }
+ },
+ "gp.5.0.quiz": {
+  "A": {
+   "grade": "weak",
+   "why": "Correct (π/2 − tan⁻¹2) but repeats the lecture's s = 1 substitution with s = 2."
+  },
+  "B": {
+   "grade": "weak",
+   "why": "Correct, with a useful 'diverges' distractor, but the same s = 2 substitution."
+  }
+ },
+ "gp.5.0.explain": {
+  "A": {
+   "grade": "weak",
+   "why": "Restates the three lecture facts in order."
+  },
+  "B": {
+   "grade": "pass",
+   "why": "s = 0 gives π/2, i.e. ∫₀^∞ sin t/t dt; correct and a fresh consequence."
+  }
+ },
+ "gp.5.2.quiz": {
+  "A": {
+   "grade": "pass",
+   "why": "Re-derived: ∫ₛ^∞[1/(u+3) − 1/(u−1)]du = log((s−1)/(s+3)), s > 1; unique."
+  },
+  "B": {
+   "grade": "pass",
+   "why": "New exponents; s > 1 is set by e^t; correct and unique."
+  }
+ },
+ "gp.5.2.explain": {
+  "A": {
+   "grade": "weak",
+   "why": "Restates the combined ratio and the plus-sign remark; no new consequence."
+  },
+  "B": {
+   "grade": "weak",
+   "why": "Same three facts restated."
+  }
+ },
+ "threeblue.1.0.quiz": {
+  "A": {
+   "grade": "pass",
+   "why": "−4 → 2 is +6, six units right; correct and unique."
+  },
+  "B": {
+   "grade": "pass",
+   "why": "−4 → −1 is three right, no vertical change; correct and unique."
+  }
+ },
+ "threeblue.1.0.explain": {
+  "A": {
+   "grade": "weak",
+   "why": "Step 3 restates the sign rule."
+  },
+  "B": {
+   "grade": "weak",
+   "why": "Restatement; 'points right… second stays positive' is ambiguous for a purely rightward arrow."
+  }
+ },
+ "threeblue.1.2.quiz": {
+  "A": {
+   "grade": "pass",
+   "why": "−2·[3,2] = [−6,−4], reversed; components and direction both tested."
+  },
+  "B": {
+   "grade": "pass",
+   "why": "−2·[3,−2] = [−6,4]; good sign-error distractors."
+  }
+ },
+ "threeblue.1.2.explain": {
+  "A": {
+   "grade": "weak",
+   "why": "Restates the text's 2, 1/3 and −1.8 examples."
+  },
+  "B": {
+   "grade": "pass",
+   "why": "Combines the component rule with 1/3 to get [x/3, y/3]; a small fresh consequence (skips the negative case)."
+  }
+ },
+ "threeblue.3.0.quiz": {
+  "A": {
+   "grade": "weak",
+   "why": "Straight lines with a moved origin is the shown counterexample; recall."
+  },
+  "B": {
+   "grade": "weak",
+   "why": "Same shown counterexample; recall."
+  }
+ },
+ "threeblue.3.0.explain": {
+  "A": {
+   "grade": "weak",
+   "why": "Restates the two conditions; no new case such as rotation or a curved diagonal."
+  },
+  "B": {
+   "grade": "weak",
+   "why": "Restatement of the same two conditions."
+  }
+ },
+ "threeblue.3.3.quiz": {
+  "A": {
+   "grade": "weak",
+   "why": "Uses the exact columns shown on screen; recall of the visual."
+  },
+  "B": {
+   "grade": "pass",
+   "why": "New columns [2,1], [−4,−2] require spotting −2×; correct and unique."
+  }
+ },
+ "threeblue.3.3.explain": {
+  "A": {
+   "grade": "pass",
+   "why": "New column [4,2] still spans the same line; correct fresh example."
+  },
+  "B": {
+   "grade": "pass",
+   "why": "An off-line column stops the collapse; a correct, useful consequence."
+  }
+ },
+ "threeblue.5.0.quiz": {
+  "A": {
+   "grade": "weak",
+   "why": "The answer [3,0,0] is given in the question; a parameter copied back."
+  },
+  "B": {
+   "grade": "wrong",
+   "why": "Two true choices: changing [2,0,0] to [3,0,0] alters only entry (1,1), so 'only the first row changes' is also true."
+  }
+ },
+ "threeblue.5.0.explain": {
+  "A": {
+   "grade": "weak",
+   "why": "Copying [1,0,−1] into the first column restates the column rule."
+  },
+  "B": {
+   "grade": "weak",
+   "why": "Generic; 'like three entries grouped together' adds nothing."
+  }
+ },
+ "threeblue.5.2.quiz": {
+  "A": {
+   "grade": "weak",
+   "why": "Asks for the stated rule directly; recall."
+  },
+  "B": {
+   "grade": "pass",
+   "why": "Applies the rule: A first, then B, gives BA; unique."
+  }
+ },
+ "threeblue.5.2.explain": {
+  "A": {
+   "grade": "weak",
+   "why": "Step 3 is a tautology ('applied in a different order')."
+  },
+  "B": {
+   "grade": "weak",
+   "why": "'Swap and the second acts first' is circular; never says the result generally differs."
+  }
+ }
+}

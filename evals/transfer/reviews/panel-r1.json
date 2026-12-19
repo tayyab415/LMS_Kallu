@@ -1,0 +1,354 @@
+{
+ "1c877cc3cefd": {
+  "grade": "weak",
+  "why": "Three lines restate the section's sentences; no new inference or check."
+ },
+ "733266cee939": {
+  "grade": "wrong",
+  "why": "Transform is wrong: y''−2y'+y gives (s−1)²Y − s + 2 = 1/(s−2), not (s−2)²Y. The keyed split and explanation rest on a false characteristic factor."
+ },
+ "700b7979db2c": {
+  "grade": "weak",
+  "why": "Restates the null-space definition and the text's own full-rank statement; no new consequence worked out."
+ },
+ "7f88e236210e": {
+  "grade": "weak",
+  "why": "Rank two is read straight from the section's example; feedback never corrects the student's full-rank misconception named in the stem."
+ },
+ "455d853d67f0": {
+  "grade": "pass",
+  "why": "641.28 sits between 641.25 and 641.30 by digit-by-digit comparison; distractors credible; feedback explains padding and the first-digit trap."
+ },
+ "bff362372282": {
+  "grade": "weak",
+  "why": "Generic filler lines unrelated to the quoted tilting point; teaches nothing specific."
+ },
+ "0ddcd2ff7261": {
+  "grade": "weak",
+  "why": "Correct setup (factor 1/(1−e^(−6s)), split at 3) but it is the solved problem with changed numbers."
+ },
+ "e23bc6ec4d8b": {
+  "grade": "weak",
+  "why": "Repeats the 641.25 vs 641.3 example; only the closing whole-number warning adds anything."
+ },
+ "7e8fd82577ea": {
+  "grade": "pass",
+  "why": "New scarf scenario chooses between plans; clipped open exposes most surface; distractors give plausible wrong rationales and feedback addresses them."
+ },
+ "0bd01e5836e0": {
+  "grade": "pass",
+  "why": "Name sort gives 02-15, 11-30, 12-01; 12-01 is last. Feedback addresses the small-day trap."
+ },
+ "b75f3b55974e": {
+  "grade": "wrong",
+  "why": "Ambiguous premise: 'triples time' and 'one-unit exponential weight' are undefined, and 'A's exponent' is never identified. The 0.5 only follows under an unstated reading (−3/2 vs −2/2)."
+ },
+ "2beaf6936bf5": {
+  "grade": "weak",
+  "why": "Stem gives the period (4 s), so the answer is a direct lookup; trivial."
+ },
+ "cc17bfc05788": {
+  "grade": "pass",
+  "why": "Reading = Ax + [1,0] = [1,0] forces Ax = 0, so x = 0 for full rank; a worked consequence of the trivial kernel, with a contrast."
+ },
+ "b3e02cbbf19f": {
+  "grade": "weak",
+  "why": "The quote states the answer; distractor 1 ('no inputs') and the self-contradictory distractor 0 are not credible."
+ },
+ "42ea1fee019b": {
+  "grade": "weak",
+  "why": "3·(−2)+1·1 = −5 is correct, but this is a direct sign lookup; feedback addresses no plausible error."
+ },
+ "9aa6ddfa11ad": {
+  "grade": "weak",
+  "why": "Repeats the worked example; the 'period π' aside is a vague contrast, not worked out."
+ },
+ "a9621ebacee4": {
+  "grade": "weak",
+  "why": "Repeats the towel example; the final check restates the rule."
+ },
+ "8d4a8a03c9c9": {
+  "grade": "weak",
+  "why": "Paraphrases the section sentence by sentence; nothing new."
+ },
+ "6c55e6a2bdd2": {
+  "grade": "weak",
+  "why": "Correct (2.3 → 3 tins), but it is the same tin problem with new numbers."
+ },
+ "5123371b6f7c": {
+  "grade": "pass",
+  "why": "(0.6,0.8)·(4,3) = 2.4+2.4 = 4.8; diagnoses the 'add coordinates' error; distractors 2.4 and 5 are credible."
+ },
+ "b73f6fe1c11c": {
+  "grade": "weak",
+  "why": "Arithmetic checks (k = 12/5; k = −12/5 gives 3/5), but the sensor framing just disguises the section's own condition y(π/2) = −1; answer echoes the text."
+ },
+ "37fce618ff72": {
+  "grade": "weak",
+  "why": "Repeats the 16 m² / 1.6 L example; nothing new."
+ },
+ "4c50cdf77014": {
+  "grade": "weak",
+  "why": "Minimal plus/no-plus contrast just reverses the definition."
+ },
+ "7f73663afeed": {
+  "grade": "weak",
+  "why": "2 − 1 = 1 is a trivial lookup from the quoted sentence."
+ },
+ "9161d5a15997": {
+  "grade": "weak",
+  "why": "Stem states that only 3 panels touch air, so the answer is given away."
+ },
+ "2282e9004ea7": {
+  "grade": "weak",
+  "why": "2.1/0.3 = 7 gaps → 8 plants is correct, but it is the same row problem with new numbers."
+ },
+ "068a9666014c": {
+  "grade": "weak",
+  "why": "2 − 0.4 = 1.6 L → 16 m² is correct, but the answer is the section's own 16 m², so recognition suffices."
+ },
+ "56bfbc568cf0": {
+  "grade": "wrong",
+  "why": "Arithmetic and physics error: a 2 s echo means 680 m round trip, so the wall is 340 m away, not 680 m. Line 1 also omits the halving."
+ },
+ "a17a9f0ef30a": {
+  "grade": "pass",
+  "why": "Working backwards: 2(x+1)+3 = 11 gives x = 3; the x+1 = 4 distractor is the plausible error and the feedback addresses it."
+ },
+ "b16395d9249c": {
+  "grade": "weak",
+  "why": "3×12 = 36 is a number swap; distractors '3 days' and 'no time at all' are not credible."
+ },
+ "327380a6ae7c": {
+  "grade": "weak",
+  "why": "Correct (2.4 → 3), but it is the solved tin problem with new numbers; 'four tins' is not credible."
+ },
+ "3d566be4f162": {
+  "grade": "pass",
+  "why": "Six chairs: 80 + 5×8 = 120 cm; the one-chair check catches the n vs n−1 step count."
+ },
+ "22e573b0c084": {
+  "grade": "weak",
+  "why": "641.29 is correct and unique, but feedback just says the others 'fall outside' without explaining why 641.205 < 641.25 (the longer-is-larger trap)."
+ },
+ "988ab46e680d": {
+  "grade": "pass",
+  "why": "Constant 6 ≥ the ramp everywhere and is strictly greater on (0,2), so its transform is larger for any s > 0; a sound new inference."
+ },
+ "ac939c0c4a02": {
+  "grade": "weak",
+  "why": "e^t·t at t = 1 is e, but this is arithmetic detached from the transform method; 'a second model adds 1 to the coefficient' is contrived."
+ },
+ "cf33c3404046": {
+  "grade": "pass",
+  "why": "Works backwards: 36/12 = 3 coats, with a contrast to 24 m² for two coats; a new worked consequence."
+ },
+ "f9896c9b8980": {
+  "grade": "weak",
+  "why": "Repeats the 1.6 L → two tins example; the check restates it."
+ },
+ "5c0e805c6132": {
+  "grade": "weak",
+  "why": "Lines 1–2 restate the text. The (3,4) example gives 5, but 'check by adding 1.8 and 3.2' is circular, and it misses that (3,4) is parallel to û."
+ },
+ "d45c43f6b6fa": {
+  "grade": "wrong",
+  "why": "Contradictory premise: says 'no sharing' and then asks for a combined count; line 3 ('not two whole tins') is muddled. Separate rooms give 2 tins; a shared 0.8 L gives 1."
+ },
+ "053e440cc939": {
+  "grade": "weak",
+  "why": "Restates the rule and reads the card position from the visual; no new inference."
+ },
+ "7efd2ecd0994": {
+  "grade": "weak",
+  "why": "Answer is in the quote; 'any input' and 'apply again' are not credible distractors."
+ },
+ "c0096c9792ff": {
+  "grade": "weak",
+  "why": "An invented one-cup-per-side rate reduces to 4÷1 = 4; trivial division that doesn't teach the exposure idea."
+ },
+ "9846ebff5472": {
+  "grade": "pass",
+  "why": "Drier moving air beats moving damp air; the 'any moving air' distractor is the key misconception and the feedback addresses it."
+ },
+ "ed1d4f06c9ce": {
+  "grade": "weak",
+  "why": "Mostly restates the split; the last check repeats the text's own identity."
+ },
+ "3713747c6880": {
+  "grade": "wrong",
+  "why": "Ambiguous premise: designs A and B are never defined, 'A is halved afterward' is unexplained, and 'at s = ln2, T_A = 1 and T_B = 2' wrongly ties the periods to s. The arithmetic (2 vs 8/3) can't be tied to the section."
+ },
+ "54c23e2b3820": {
+  "grade": "weak",
+  "why": "Repeats the example; the check is tautological."
+ },
+ "86614d1ca535": {
+  "grade": "pass",
+  "why": "New inference: the rule depends on grease, not the item, so a half-greasy box splits between bins; follows from the quoted reason."
+ },
+ "c9f105ee48a1": {
+  "grade": "weak",
+  "why": "Repeats the sin 3t example; the check 'gives 3, not 1' targets an unlikely error (forgetting 1/3 gives 9)."
+ },
+ "b08bc27cde17": {
+  "grade": "pass",
+  "why": "Combines both rules: +641.6 goes after +641.4 on the bottom shelf, card between 641.5 and 641.7; distractors test each rule."
+ },
+ "e8bbc38ce395": {
+  "grade": "weak",
+  "why": "Repeats 10 − 2 = 8, ×2 = 16 from the text."
+ },
+ "72edd9c2a986": {
+  "grade": "weak",
+  "why": "Restates the rank-2/rank-1 sentence; 'not 3' is an unmotivated contrast."
+ },
+ "e9e906b8b47d": {
+  "grade": "weak",
+  "why": "Adding 0.01 changes nothing about the order; trivial."
+ },
+ "07b20450675d": {
+  "grade": "pass",
+  "why": "Input (1,1) sums the columns to (2,0,−1); a new worked consequence of 'columns record landings', with a coordinate check."
+ },
+ "349b4231c3e5": {
+  "grade": "pass",
+  "why": "New case 14:00 → 11:00 plus a reverse check (add 3 to get back); addresses the direction confusion."
+ },
+ "543e1155ac87": {
+  "grade": "weak",
+  "why": "Repeats the example. The 'subtract before doubling' check implies order matters (10×2 − 2×2 is also 16); the real error is omitting the door."
+ },
+ "4caa1875f9c8": {
+  "grade": "pass",
+  "why": "Fresh dry flow vs stirred damp air vs still air; the stirred-damp distractor tests the misconception and the feedback explains replacement."
+ },
+ "73209d80545b": {
+  "grade": "pass",
+  "why": "3D input with scalar output gives 1×3; the 3×1 transposition distractor is credible and the feedback gives the row/column rule."
+ },
+ "389591b86954": {
+  "grade": "wrong",
+  "why": "Distractor 0 also yields the right solution: y = 2cos2t + (k/2)sin2t and y(π/4) = 0 force k = 0, so 'set y′(0) = 0' gives the correct y. The feedback ('not automatically zero') is undercut."
+ },
+ "58ffb3052a4c": {
+  "grade": "weak",
+  "why": "(1.2,1.6)·(0,5) = 8 is right, but it asks for the student's wrong number and never states the deciding point (a non-unit vector scales the result by its length); 'not 10' is unexplained."
+ },
+ "425a5901995a": {
+  "grade": "weak",
+  "why": "Restates the 2×3 sentence; no new inference."
+ },
+ "1694e316d72a": {
+  "grade": "pass",
+  "why": "(2,0,2) = 2(1,0,1), so the columns span a line (dimension 1); credible distractors and a clear deciding step."
+ },
+ "1522abd5d8b4": {
+  "grade": "weak",
+  "why": "+512.4 is defensible from the card rule, but +512.5 is not credible and the feedback wrongly says the book 'gains' a plus sign (the plus is a marking, not added when shelved)."
+ },
+ "d99dc584edbb": {
+  "grade": "weak",
+  "why": "Line → rank 1 is a lookup from the quote; the 'adds a dimension' distractor is not credible."
+ },
+ "993b6ff1ba20": {
+  "grade": "weak",
+  "why": "641.30 < 641.52 is correct but trivial; every naive method gives the same answer, so no misconception is tested; 'they tie' is not credible."
+ },
+ "e24b6a0e00d6": {
+  "grade": "weak",
+  "why": "Correct (period 4, split at 1), but it is the solved setup with changed numbers."
+ },
+ "bf07d3bcf640": {
+  "grade": "wrong",
+  "why": "False premise: shifting then scaling gives e^(−3/(s+3))/(s+3), not the stated e^(−1/s)/(s+1); distractor 2 also misdescribes the shift-first result. The key copies the section's result."
+ },
+ "67890ee3944f": {
+  "grade": "weak",
+  "why": "The plane answer repeats the quoted sentence; a lookup."
+ },
+ "f971f84b55df": {
+  "grade": "weak",
+  "why": "Repeats the scale-then-shift working; the s = 2 value e^(−1)/3 is a light check."
+ },
+ "4390e2708dd4": {
+  "grade": "wrong",
+  "why": "Ambiguous premise: a 3D-to-number map that 'loses one output coordinate' implies two original rows, yet the key says one."
+ },
+ "b85d8ab48360": {
+  "grade": "wrong",
+  "why": "Errors: line 1 says the sine term is k/3 (it is −k/3). Line 3 says the cosine terms total −1 (they total −1/5) and concludes the result is −1 − 4/5, contradicting the condition y(π/2) = −1."
+ },
+ "96bfa48ec7b9": {
+  "grade": "pass",
+  "why": "General form e^(−a/(s+1))/(s+1), halved, gives a = 4; working backwards shows the 1/a cancels and a sits in the exponent."
+ },
+ "746b855e54af": {
+  "grade": "pass",
+  "why": "0.6·3 + 0.8·4 = 5; distractors (swap → 4.8, sum → 7) are credible and the feedback addresses both."
+ },
+ "0304d849971a": {
+  "grade": "weak",
+  "why": "15 − 3 = 12, ×3 = 36 is correct with good distractors (45, 42), but it is the same area problem with new numbers."
+ },
+ "dd01716f5bed": {
+  "grade": "wrong",
+  "why": "Two defensible answers: the report keeps printing, so 'the report finishes before the memo starts' (option 1) is also true, alongside the key."
+ },
+ "dae0448fdcfa": {
+  "grade": "wrong",
+  "why": "False claim: a constant offset of 2 has transform 2/s; the periodic formula gives 2(1−e^(−4s))/s ÷ (1−e^(−4s)) = 2/s. Lines 2–3 wrongly add a 1/(1−e^(−4s)) factor and reject the correct 2/s."
+ },
+ "d7d09459171e": {
+  "grade": "weak",
+  "why": "Restates the visual's +641.4 and card placement; no new inference."
+ },
+ "14bbe7e949f9": {
+  "grade": "weak",
+  "why": "Arithmetic is right ([2,2] → [4,2] → [5,2]), but the input is asserted and checked forwards; it never shows running the shear in reverse, the section's point."
+ },
+ "d19acd714436": {
+  "grade": "weak",
+  "why": "An invented 2-vs-1 cup rate turns this into a linear equation (b = 2) that doesn't teach the damp-layer mechanism."
+ },
+ "3d8b67be68b1": {
+  "grade": "weak",
+  "why": "A/(1−e^(−4s)) is a direct substitution into the quoted formula."
+ },
+ "05b617f3dcbc": {
+  "grade": "pass",
+  "why": "Undo the offset, then the rightward shear: 4 − 1 − 2 = 1; the forgot-the-sensor distractor (2) is explained."
+ },
+ "ce66c615fb69": {
+  "grade": "wrong",
+  "why": "Wrong key: 48 teeth pulled over a 16-tooth cog is 48/16 = 3 turns, not 4. The feedback states the wrong count."
+ },
+ "d3dc98e1f0f4": {
+  "grade": "weak",
+  "why": "Restates the text's steps; the double-inverse check repeats A⁻¹A = I."
+ },
+ "281e7053ecdb": {
+  "grade": "pass",
+  "why": "Combines limits: 5×1.5 + 2 = 9.5 kg > 9 kg, so no despite six boxes; the count-only distractor is addressed."
+ },
+ "0111f1e80c41": {
+  "grade": "weak",
+  "why": "Repeats the 1·3 + 2·4 = 11 example; the mispairing check is minor."
+ },
+ "6bad0ecab7f8": {
+  "grade": "weak",
+  "why": "Restates the 2×3 row/column reading from the text."
+ },
+ "66e342498f5b": {
+  "grade": "pass",
+  "why": "Working backwards: sin 5t → (1/5)·25/(s²+25) = 5/(s²+25), so a = 5, K = 5; the K = 1/5 trap is credible."
+ },
+ "8963932c1b4b": {
+  "grade": "weak",
+  "why": "The 'short line' constraint is never used, and option 2 copies the section's bad example; a giveaway."
+ },
+ "bf3871267824": {
+  "grade": "pass",
+  "why": "Dot products: −7, 1, 0, so only (1,−4) is perpendicular; the near-zero distractor (1) is addressed."
+ }
+}

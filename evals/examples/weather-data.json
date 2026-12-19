@@ -1,0 +1,164 @@
+{
+ "baseline.0.explain": {
+  "topic": 0,
+  "quote": "Start both bars at zero, and a bar for twenty is twice the height of a bar for ten.",
+  "steps": [
+   "Suppose zero-based bars show 10 beside 20, and 30 beside 40.",
+   "Both gaps are 10, but 40 is only a third longer than 30.",
+   "So the 20 bar looks doubled, but the 40 bar only slightly taller."
+  ]
+ },
+ "baseline.1.explain": {
+  "topic": 1,
+  "quote": "The visible lengths become ten and twenty, so the taller bar looks twice as long.",
+  "steps": [
+   "Suppose bars for 120 and 130 are drawn from a baseline of 110.",
+   "Visible lengths are 10 and 20, so the drawn gap stays 10.",
+   "So the gap still reads true, but the doubled look is false."
+  ]
+ },
+ "baseline.2.explain": {
+  "topic": 2,
+  "quote": "The same numbers now look much closer.",
+  "steps": [
+   "Suppose a zero-based chart draws 90 as 9 cm, 100 as 10 cm.",
+   "The taller bar is only 1 cm longer, about one ninth more.",
+   "That fits the numbers, as 100 is only about 11 percent above 90."
+  ]
+ },
+ "clouds.0.explain": {
+  "topic": 0,
+  "quote": "As it rises into lower pressure it expands and cools.",
+  "steps": [
+   "Suppose a student says warm air rises, so high air must be warm.",
+   "But a rising pocket meets lower pressure, expands and cools as it climbs.",
+   "So warm air can rise yet be cold once it is high up."
+  ]
+ },
+ "clouds.1.explain": {
+  "topic": 1,
+  "quote": "Cool moist air enough and some water vapour turns into tiny liquid droplets.",
+  "steps": [
+   "Suppose moist air cools just enough for its first droplets to form.",
+   "Only some of the vapour changes, so the rest stays an invisible gas.",
+   "So droplets do not mean all the air's water has become liquid."
+  ]
+ },
+ "clouds.2.explain": {
+  "topic": 2,
+  "quote": "The tiny droplets scatter sunlight, so together they make a cloud you can see.",
+  "steps": [
+   "Suppose only a few tiny droplets float in a large, clear room.",
+   "Each droplet scatters very little sunlight, far too little to see alone.",
+   "A visible cloud needs huge numbers, so their scattered light adds up."
+  ]
+ },
+ "rain.0.explain": {
+  "topic": 0,
+  "quote": "Wind pushes moist air up a mountain.",
+  "steps": [
+   "Suppose the same moist wind crosses a flat plain with no mountain.",
+   "Nothing pushes the air upward, so it does not rise and cool this way.",
+   "The slope matters because it forces air up, where droplets can form."
+  ]
+ },
+ "rain.1.explain": {
+  "topic": 1,
+  "quote": "When droplets grow large enough, some water falls as rain.",
+  "steps": [
+   "Suppose moist air carries 10 units of water up a slope.",
+   "If 4 units fall as rain, only 6 units can cross the ridge.",
+   "Droplets too small to fall stay airborne, inside those 6 units."
+  ]
+ },
+ "rain.2.explain": {
+  "topic": 2,
+  "quote": "Clouds are less likely to form there.",
+  "steps": [
+   "Suppose a town in a rain shadow has one cloudy afternoon.",
+   "Clouds are less likely there, not impossible, so this can happen.",
+   "So one cloudy day does not disprove the rain shadow."
+  ]
+ },
+ "rates.0.explain": {
+  "topic": 0,
+  "quote": "To compare how often people finished, we also need each group's size.",
+  "steps": [
+   "Suppose both walking groups had exactly 20 people.",
+   "Then 8 of 20 is a larger share than 6 of 20.",
+   "Counts alone compare fairly only when the group sizes are equal."
+  ]
+ },
+ "rates.1.explain": {
+  "topic": 1,
+  "quote": "Rates put these groups on a common scale.",
+  "steps": [
+   "Suppose 9 of 25 trainees pass, and we want a percentage.",
+   "Multiply both numbers by 4, giving 36 out of 100, or 36 percent.",
+   "Check by reversing, since 36 percent of 25 trainees is 9."
+  ]
+ },
+ "rates.2.explain": {
+  "topic": 2,
+  "quote": "Choose the measure that answers your question.",
+  "steps": [
+   "Suppose Red has 12 finishers of 15, and Blue has 12 of 24.",
+   "Red's finishing rate is 80 percent and Blue's is 50 percent.",
+   "Ask who had more finishers and it is a tie, yet rates differ."
+  ]
+ },
+ "trend.0.explain": {
+  "topic": 0,
+  "quote": "With evenly spaced days, each step to the right covers the same amount of time.",
+  "steps": [
+   "Suppose a line rises 4 in its first step and 4 in its last.",
+   "Each step covers equal time, so both rises had the same pace.",
+   "If the last step covered twice the days, that rise would be slower."
+  ]
+ },
+ "trend.1.explain": {
+  "topic": 1,
+  "quote": "Subtract the starting value from the ending value.",
+  "steps": [
+   "Suppose a line goes from 20 to 26, then on to 31.",
+   "The two step changes are 6 and 5, which add to 11.",
+   "Check with end minus start, since 31 minus 20 is also 11."
+  ]
+ },
+ "trend.2.explain": {
+  "topic": 2,
+  "quote": "One falling stretch can be part of an overall rise.",
+  "steps": [
+   "Suppose a pond starts 14 cm deep, drops 5 cm, then gains 3 cm.",
+   "It now sits at 12 cm, still 2 cm below where it started.",
+   "It needs over 2 cm more rise to end in an overall rise."
+  ]
+ },
+ "winds.0.explain": {
+  "topic": 0,
+  "quote": "We name a wind for the direction it comes from.",
+  "steps": [
+   "Suppose air moves from the north-east towards the south-west.",
+   "Name it from its starting side, so it is a north-east wind.",
+   "Calling it a south-west wind names where it heads, which is backwards."
+  ]
+ },
+ "winds.1.explain": {
+  "topic": 1,
+  "quote": "The free end of a flag moves downwind.",
+  "steps": [
+   "Suppose a flag streams east in the morning and south by noon.",
+   "Morning air comes from the west, but noon air comes from the north.",
+   "So a note saying the wind came from the west all day is wrong."
+  ]
+ },
+ "winds.2.explain": {
+  "topic": 2,
+  "quote": "If an arrow shows where air is going, trace backwards along it to find the direction the wind comes from.",
+  "steps": [
+   "Suppose an arrow's tip touches a town, and its tail sits at sea.",
+   "If arrows show where air goes, tracing back leads to the sea.",
+   "So the wind comes from the sea, though the arrow points inland."
+  ]
+ }
+}

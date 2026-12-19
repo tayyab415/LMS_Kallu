@@ -1,0 +1,26 @@
+{
+ "item_k": 5,
+ "C": {
+  "item": 10.0,
+  "last": 10.0,
+  "counts": 0.1,
+  "lr": 10.0,
+  "lr_help": 10.0,
+  "lr_help_nofail": 10.0,
+  "lr_help_nosucc": 10.0,
+  "elo": 10.0
+ },
+ "elo_K": 1.6,
+ "gru": {
+  "hidden": 64,
+  "lr": 0.003,
+  "epochs": 9
+ },
+ "gru0": {
+  "hidden": 32,
+  "lr": 0.01,
+  "epochs": 4
+ },
+ "best_logistic": "lr_help",
+ "best_history": "gru"
+}

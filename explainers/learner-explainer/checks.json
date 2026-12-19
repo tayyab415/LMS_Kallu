@@ -1,0 +1,124 @@
+{
+  "sha256": "d5ba099aa3d7f82be51ad0e7c5890e5faa9c90b0ffb9fcb4ae0d889612f6a4df",
+  "duration": 107.03333333333333,
+  "frames": 3211,
+  "bytes": 15221093,
+  "cues": 23,
+  "sync": [
+    {
+      "id": "brief",
+      "offset_ms": 0.0,
+      "similarity": 0.9996
+    },
+    {
+      "id": "asha",
+      "offset_ms": 0.0,
+      "similarity": 0.9997
+    },
+    {
+      "id": "resume",
+      "offset_ms": 0.0,
+      "similarity": 0.9996
+    },
+    {
+      "id": "plan",
+      "offset_ms": 0.0,
+      "similarity": 0.9997
+    },
+    {
+      "id": "check",
+      "offset_ms": 0.0,
+      "similarity": 0.9997
+    },
+    {
+      "id": "pause",
+      "offset_ms": 0.0,
+      "similarity": 0.9994
+    },
+    {
+      "id": "boundary",
+      "offset_ms": 0.0,
+      "similarity": 0.9993
+    },
+    {
+      "id": "moon",
+      "offset_ms": 0.0,
+      "similarity": 0.9995
+    },
+    {
+      "id": "mistake",
+      "offset_ms": 0.0,
+      "similarity": 0.999
+    },
+    {
+      "id": "light",
+      "offset_ms": 0.0,
+      "similarity": 0.9991
+    },
+    {
+      "id": "view",
+      "offset_ms": 0.0,
+      "similarity": 0.9987
+    },
+    {
+      "id": "recheck",
+      "offset_ms": 0.0,
+      "similarity": 0.9992
+    },
+    {
+      "id": "profile",
+      "offset_ms": 0.0,
+      "similarity": 0.9992
+    },
+    {
+      "id": "skip",
+      "offset_ms": 0.0,
+      "similarity": 0.9992
+    },
+    {
+      "id": "lab",
+      "offset_ms": 0.0,
+      "similarity": 0.999
+    },
+    {
+      "id": "error",
+      "offset_ms": 0.0,
+      "similarity": 0.9991
+    },
+    {
+      "id": "practice",
+      "offset_ms": 0.0,
+      "similarity": 0.9987
+    },
+    {
+      "id": "rank",
+      "offset_ms": 0.0,
+      "similarity": 0.9988
+    },
+    {
+      "id": "before",
+      "offset_ms": 0.0,
+      "similarity": 0.9993
+    },
+    {
+      "id": "after",
+      "offset_ms": 0.0,
+      "similarity": 0.9991
+    },
+    {
+      "id": "control",
+      "offset_ms": 0.0,
+      "similarity": 0.9995
+    },
+    {
+      "id": "research",
+      "offset_ms": 0.0,
+      "similarity": 0.9993
+    },
+    {
+      "id": "learning",
+      "offset_ms": 0.0,
+      "similarity": 0.9989
+    }
+  ]
+}

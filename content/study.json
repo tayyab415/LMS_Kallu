@@ -1,0 +1,1136 @@
+{
+  "aperture.0.explain": {
+    "quote": "A wider opening lets more light through in the same time.",
+    "steps": [
+      "Watch the blades swing apart as the bright centre grows.",
+      "A larger opening lets in more light each second, like a wider window.",
+      "So a wider opening brightens a photo without a longer wait."
+    ],
+    "topic": 0
+  },
+  "aperture.0.quiz": {
+    "answer": 0,
+    "choices": [
+      "Use a wider aperture opening",
+      "Use a narrower aperture opening",
+      "Keep the opening and expose longer"
+    ],
+    "explanation": "A wider opening lets more light through in the same time, so the photo brightens without a longer exposure.",
+    "question": "Indoors, your photo is too dark. You must keep the short exposure to avoid blur. What should you change?",
+    "quote": "A wider opening lets more light through in the same time.",
+    "topic": 0
+  },
+  "aperture.1.explain": {
+    "quote": "The aperture number works like a fraction.",
+    "steps": [
+      "Compare the two circles: f/4 is wider than f/8.",
+      "Read f/4 as a quarter and f/8 as an eighth.",
+      "A quarter is bigger, so a smaller f-number means a wider opening."
+    ],
+    "topic": 1
+  },
+  "aperture.1.quiz": {
+    "answer": 2,
+    "choices": [
+      "f/11 gives the wider opening.",
+      "Both settings give equally wide openings.",
+      "f/5.6 gives the wider opening."
+    ],
+    "explanation": "The aperture number works like a fraction, so the smaller f-number gives the wider opening.",
+    "question": "You need a wider opening for a dim room. Your lens offers f/5.6 and f/11. Which setting should you choose?",
+    "quote": "The aperture number works like a fraction.",
+    "topic": 1
+  },
+  "aperture.2.explain": {
+    "quote": "If the scene stays still, a longer exposure can help you collect the light you lost.",
+    "steps": [
+      "Watch the opening shrink while the exposure time grows.",
+      "Less light each second, but more seconds: the total can match.",
+      "If something moves, though, the longer exposure may blur it."
+    ],
+    "topic": 2
+  },
+  "aperture.2.quiz": {
+    "answer": 2,
+    "choices": [
+      "Narrow the aperture a little more",
+      "Use a shorter exposure time",
+      "Use a longer exposure time"
+    ],
+    "explanation": "A longer exposure collects more light, which can offset the smaller aperture when the scene stays still.",
+    "question": "You narrow the aperture for a still scene and the image gets darker. What change could help recover the lost light?",
+    "quote": "If the scene stays still, a longer exposure can help you collect the light you lost.",
+    "topic": 2
+  },
+  "baseline.0.explain": {
+    "quote": "Start both bars at zero, and a bar for twenty is twice the height of a bar for ten.",
+    "steps": [
+      "Notice both bars start from the same zero line.",
+      "From zero, length matches value, so the 20 bar is twice the 10.",
+      "Lengths compare fairly only when both bars share that zero start."
+    ],
+    "topic": 0
+  },
+  "baseline.0.quiz": {
+    "answer": 2,
+    "choices": [
+      "12",
+      "8",
+      "16"
+    ],
+    "explanation": "Starting both bars at zero makes their lengths comparable. Twice 8 is 16, so the second bar should reach 16.",
+    "question": "Two bars both start at zero. If one reaches 8, how long should the other be to show twice as much?",
+    "quote": "Start both bars at zero, and a bar for twenty is twice the height of a bar for ten.",
+    "topic": 0
+  },
+  "baseline.1.explain": {
+    "quote": "The visible lengths become ten and twenty, so the taller bar looks twice as long.",
+    "steps": [
+      "Notice both bars start at 80, not zero.",
+      "From 80, the bars extend 10 and 20 units, making one look twice as long.",
+      "Start at zero and the bars look much closer in height."
+    ],
+    "topic": 1
+  },
+  "baseline.1.quiz": {
+    "answer": 1,
+    "choices": [
+      "Yes, since its bar is twice as long",
+      "No, 60 is only 20% more than 50",
+      "Yes, since both bars start at one line"
+    ],
+    "explanation": "From 40, the visible lengths are 10 and 20, so one bar looks twice as long. But 60 is only 10 more than 50, a 20% rise.",
+    "question": "A chart's axis starts at 40. Bars show 50 and 60, and the 60 bar looks twice as long. Is 60 twice 50?",
+    "quote": "The visible lengths become ten and twenty, so the taller bar looks twice as long.",
+    "topic": 1
+  },
+  "baseline.2.explain": {
+    "quote": "Move the starting line back to zero.",
+    "steps": [
+      "Notice both bars start at the same zero line.",
+      "From zero, 90 and 100 look close because their heights differ by only 10.",
+      "If the axis starts above zero, that small gap can look much larger."
+    ],
+    "topic": 2
+  },
+  "baseline.2.quiz": {
+    "answer": 2,
+    "choices": [
+      "Which bar is the brighter colour",
+      "Whether the bars are equally wide",
+      "Whether the axis starts at zero"
+    ],
+    "explanation": "A starting line above zero can make a gap of 10 look huge. Read the axis before you compare the bars.",
+    "question": "A news chart shows sales of 90 and 100, and the taller bar looks twice as long. What should you check first?",
+    "quote": "Read the axis before you compare the bars.",
+    "topic": 2
+  },
+  "bearing.0.explain": {
+    "quote": "Maps can be rotated, so the top edge need not point north.",
+    "steps": [
+      "Watch the map turn, and the north arrow turn with it.",
+      "The top edge now points elsewhere, but the arrow still marks north.",
+      "So read north from the arrow every time, not from the page."
+    ],
+    "topic": 0
+  },
+  "bearing.0.quiz": {
+    "answer": 1,
+    "choices": [
+      "The well, near the top edge",
+      "The temple, near the bottom edge",
+      "You cannot tell without a compass"
+    ],
+    "explanation": "North is wherever the arrow points. Here it points to the bottom edge, so the temple, near the bottom, is farther north.",
+    "question": "On a map, the north arrow points to the bottom edge. A well is near the top edge. A temple is near the bottom. Which is farther north?",
+    "quote": "Maps can be rotated, so the top edge need not point north.",
+    "topic": 0
+  },
+  "bearing.1.explain": {
+    "quote": "Turn the map clockwise by a quarter turn and east points down the page.",
+    "steps": [
+      "Watch east move from the right edge to the bottom.",
+      "A clockwise quarter turn carries the right side down to the bottom.",
+      "Every direction turns too: north, once at the top, now points right."
+    ],
+    "topic": 1
+  },
+  "bearing.1.quiz": {
+    "answer": 0,
+    "choices": [
+      "Away from you",
+      "Towards you",
+      "To your left"
+    ],
+    "explanation": "An anticlockwise quarter turn moves the right side to the top, so east points up.",
+    "question": "Your map shows east to your right. Turn the map anticlockwise a quarter turn while you stay still. Where does the east arrow point now?",
+    "quote": "Turn the map clockwise by a quarter turn and east points down the page.",
+    "topic": 1
+  },
+  "bearing.2.explain": {
+    "quote": "turn the map until the line between them points the same way as it does on the ground.",
+    "steps": [
+      "Look at the line joining the two landmarks on the map.",
+      "Turn the map until each point faces its matching landmark.",
+      "Now every direction on the map matches the ground, not just this one."
+    ],
+    "topic": 2
+  },
+  "bearing.2.quiz": {
+    "answer": 1,
+    "choices": [
+      "Ahead of you, towards the tower",
+      "Behind you, towards the bridge",
+      "To your right, across the path"
+    ],
+    "explanation": "On the ground, the line from tower to bridge points behind you. On the map it points up the page. So turn the top edge to face behind you.",
+    "question": "A tower is straight ahead of you and a bridge is straight behind you. On your map, the bridge is above the tower. Where should the map's top edge face?",
+    "quote": "turn the map until the line between them points the same way as it does on the ground.",
+    "topic": 2
+  },
+  "clouds.0.explain": {
+    "quote": "As it rises into lower pressure it expands and cools.",
+    "steps": [
+      "Watch the warm pocket swell as it rises from the ground.",
+      "Higher up, the pressure is lower, so the pocket expands.",
+      "Expanding makes it cool, so rising air gets colder."
+    ],
+    "topic": 0
+  },
+  "clouds.0.quiz": {
+    "answer": 0,
+    "choices": [
+      "It spreads out and cools down",
+      "It is squeezed smaller and warms up",
+      "It keeps the same size and warmth"
+    ],
+    "explanation": "Higher up the pressure is lower, so rising air expands. As it expands, it cools.",
+    "question": "Sun-warmed air rises from a field and climbs high above it. What happens to that air as it climbs?",
+    "quote": "As it rises into lower pressure it expands and cools.",
+    "topic": 0
+  },
+  "clouds.1.explain": {
+    "quote": "Cool moist air enough and some water vapour turns into tiny liquid droplets.",
+    "steps": [
+      "Notice the small droplets gathering as the air rises.",
+      "Cooled enough, some invisible vapour turns to liquid: condensation.",
+      "Without enough cooling, the vapour stays a gas and no droplets form."
+    ],
+    "topic": 1
+  },
+  "clouds.1.quiz": {
+    "answer": 0,
+    "choices": [
+      "Water vapour in the air, cooled by the glass",
+      "Water seeping out through the glass",
+      "Ice melting on the outside of the glass"
+    ],
+    "explanation": "Air touching the cold glass cools. Cool moist air enough and some of its water vapour turns into tiny liquid droplets: condensation.",
+    "question": "A glass of ice-cold water sits in a humid room. Tiny drops form on its outside. Where did they come from?",
+    "quote": "Cool moist air enough and some water vapour turns into tiny liquid droplets.",
+    "topic": 1
+  },
+  "clouds.2.explain": {
+    "quote": "The tiny droplets scatter sunlight, so together they make a cloud you can see.",
+    "steps": [
+      "Look at the many tiny droplets forming the bright cloud.",
+      "Like many small reflectors, the droplets scatter sunlight together so the cloud is visible.",
+      "Without droplets, water vapour is invisible, so you would not see a cloud."
+    ],
+    "topic": 2
+  },
+  "clouds.2.quiz": {
+    "answer": 2,
+    "choices": [
+      "Bright sunlight hides the vapour from view",
+      "Clouds only form when rain is falling",
+      "Water vapour is invisible until droplets form"
+    ],
+    "explanation": "Water vapour is invisible. When it turns into many tiny droplets, they scatter sunlight and a cloud becomes visible.",
+    "question": "The air is humid, but no droplets have formed. Why can you see straight through it?",
+    "quote": "The tiny droplets scatter sunlight, so together they make a cloud you can see.",
+    "topic": 2
+  },
+  "contours.0.explain": {
+    "quote": "Every point along one contour line is at the same height.",
+    "steps": [
+      "Follow the closed contour traced around the hill.",
+      "Every point on it is at the same height, however it bends.",
+      "So walking along it circles the hill without climbing at all."
+    ],
+    "topic": 0
+  },
+  "contours.0.quiz": {
+    "answer": 0,
+    "choices": [
+      "They are at the same height",
+      "The one drawn nearer the top of the page",
+      "The one closer to the hilltop"
+    ],
+    "explanation": "Every point along one contour line is at the same height. Where the points sit on the page or around the hill does not change that.",
+    "question": "Points A and B sit on the same contour line, on opposite sides of a hill. Which point is higher?",
+    "quote": "Every point along one contour line is at the same height.",
+    "topic": 0
+  },
+  "contours.1.explain": {
+    "quote": "The interval is the height difference between neighbouring lines.",
+    "steps": [
+      "Read the labels on neighbouring lines: 20, 30 and 40 metres.",
+      "Subtract neighbouring labels: 30 minus 20 gives a ten-metre interval.",
+      "From the 20 line to the 40 line is two intervals: 20 metres up."
+    ],
+    "topic": 1
+  },
+  "contours.1.quiz": {
+    "answer": 0,
+    "choices": [
+      "30 metres",
+      "45 metres",
+      "15 metres"
+    ],
+    "explanation": "Each interval is 15 metres, so two intervals are 30 metres higher.",
+    "question": "A hillside has neighbouring contour lines at 100 and 115 metres. How much higher is the land two intervals uphill from 100 metres?",
+    "quote": "The interval is the height difference between neighbouring lines.",
+    "topic": 1
+  },
+  "contours.2.explain": {
+    "quote": "Close contours mean the height changes over a short distance.",
+    "steps": [
+      "Notice how the contour lines crowd together on the hill’s right side.",
+      "Crowded lines mean height changes quickly, so that side is steep.",
+      "With wider gaps instead, the climb would be gentler."
+    ],
+    "topic": 2
+  },
+  "contours.2.quiz": {
+    "answer": 1,
+    "choices": [
+      "Either slope, because contour spacing does not show steepness.",
+      "The west slope, where the contour lines have wider gaps.",
+      "The east slope, where height changes over a short distance."
+    ],
+    "explanation": "Wider gaps indicate a gentler climb; close contours mark a steep slope.",
+    "question": "On a trail map, contour lines are crowded on the east slope and widely spaced on the west slope. Which side should you choose for a gentler climb?",
+    "quote": "For a gentler climb, look for wider gaps on the same map.",
+    "topic": 2
+  },
+  "eclipse.0.explain": {
+    "quote": "Light goes past its edges, but the ball blocks a patch behind it.",
+    "steps": [
+      "Notice the shadow cone stretching behind Earth, away from the Sun.",
+      "Light slips past Earth's edges, but the space behind it gets none.",
+      "Move the lamp, and the ball's shadow stays on the far side."
+    ],
+    "topic": 0
+  },
+  "eclipse.0.quiz": {
+    "answer": 0,
+    "choices": [
+      "Towards the east, away from the Sun",
+      "Towards the west, where the Sun is",
+      "Straight down, right under the tree"
+    ],
+    "explanation": "A shadow forms on the side away from the light. With the Sun in the west, the tree blocks light and its shadow stretches east.",
+    "question": "At sunset, the Sun is low in the west. Which way does a tall tree's shadow stretch?",
+    "quote": "A cone of shadow extends behind Earth, away from the Sun.",
+    "topic": 0
+  },
+  "eclipse.1.explain": {
+    "quote": "When Earth sits between the Sun and Moon, the full Moon can travel through Earth's shadow.",
+    "steps": [
+      "Watch the small Moon slide into the shadow behind Earth.",
+      "Earth sits between the Sun and the Moon, blocking the sunlight.",
+      "A crescent Moon cannot pass through this shadow. It is on the wrong side."
+    ],
+    "topic": 1
+  },
+  "eclipse.1.quiz": {
+    "answer": 1,
+    "choices": [
+      "On the far side of the Moon, away from the Sun",
+      "Between the Sun and the Moon",
+      "Off to one side of the Sun and the Moon"
+    ],
+    "explanation": "A lunar eclipse needs the Moon inside Earth's shadow. That shadow lies behind Earth, away from the Sun, so Earth must sit between them.",
+    "question": "A lunar eclipse is happening tonight. Where must Earth be?",
+    "quote": "When Earth sits between the Sun and Moon, the full Moon can travel through Earth's shadow.",
+    "topic": 1
+  },
+  "eclipse.2.explain": {
+    "quote": "Most months the full Moon passes above or below the shadow.",
+    "steps": [
+      "Notice how the tilted track passes above the shadow.",
+      "Like two paths at different heights, most full Moons miss the shadow.",
+      "If the full Moon passes through the shadow, an eclipse can occur."
+    ],
+    "topic": 2
+  },
+  "eclipse.2.quiz": {
+    "answer": 0,
+    "choices": [
+      "Only in May, when the Moon enters the shadow",
+      "In both months, since each has a full Moon",
+      "Only in June, when the Moon rides higher"
+    ],
+    "explanation": "A full Moon alone is not enough. The Moon must also pass through Earth's shadow, and that happens only in May.",
+    "question": "In May, the full Moon's path crosses Earth's shadow. In June, the full Moon passes just above it. When can a lunar eclipse happen?",
+    "quote": "A full Moon alone is not enough for an eclipse.",
+    "topic": 2
+  },
+  "framing.0.explain": {
+    "quote": "Your eyes often follow that direction across the picture.",
+    "steps": [
+      "Notice the arrow pointing right from the moving subject.",
+      "Like following a pointing finger, your eyes follow the subject’s direction.",
+      "If the subject faced left, your eyes would follow left instead."
+    ],
+    "topic": 0
+  },
+  "framing.0.quiz": {
+    "answer": 1,
+    "choices": [
+      "Off the right edge of the photo",
+      "Across the photo towards the kite",
+      "Straight up to the top edge"
+    ],
+    "explanation": "Eyes often follow the direction a subject faces. The person looks left, so viewers' eyes travel left, across to the kite.",
+    "question": "A photo shows a person at the right edge, looking left at a kite. Where will viewers' eyes likely travel?",
+    "quote": "Your eyes often follow that direction across the picture.",
+    "topic": 0
+  },
+  "framing.1.explain": {
+    "quote": "Leave some space in front of a subject that is moving.",
+    "steps": [
+      "Notice the subject on the left, with open space to its right.",
+      "That space ahead, called lead room, shows where it can go.",
+      "If it moved left, lead room would be on its left."
+    ],
+    "topic": 1
+  },
+  "framing.1.quiz": {
+    "answer": 1,
+    "choices": [
+      "Equally on both sides of the cyclist",
+      "In front of the cyclist, on the right",
+      "Behind the cyclist, on the left"
+    ],
+    "explanation": "Lead room is the empty space in front of a moving subject. For a cyclist moving right, that space belongs on the right.",
+    "question": "A photo shows a cyclist moving to the right. Where should the photographer leave open space?",
+    "quote": "Leave some space in front of a subject that is moving.",
+    "topic": 1
+  },
+  "framing.2.explain": {
+    "quote": "Cut that space away and the same subject can feel close to leaving the frame.",
+    "steps": [
+      "Notice the right edge moving closer to the subject.",
+      "With less space, the subject can feel closer to leaving the frame.",
+      "Move the edge farther away, and that tension can ease."
+    ],
+    "topic": 2
+  },
+  "framing.2.quiz": {
+    "answer": 1,
+    "choices": [
+      "Leave wide space in front of the runner",
+      "Crop close in front of the runner",
+      "Place the runner in the exact centre"
+    ],
+    "explanation": "Cutting away the space in front makes the runner feel close to leaving the frame. That tension suits a chase.",
+    "question": "A runner races towards the right edge in a chase photo. You want the picture to feel tense. How should you crop?",
+    "quote": "That tension can be useful if it fits the story.",
+    "topic": 2
+  },
+  "mirror.0.explain": {
+    "quote": "Draw a line straight out from the mirror, at a right angle to its surface.",
+    "steps": [
+      "Focus on the dashed line where it meets the mirror.",
+      "It meets the mirror at a right angle, like a square corner.",
+      "Tilt the mirror, and its normal tilts too, staying square to it."
+    ],
+    "topic": 0
+  },
+  "mirror.0.quiz": {
+    "answer": 1,
+    "choices": [
+      "A line running straight up the wall",
+      "A level line pointing straight out from the wall",
+      "A line slanting down to the floor"
+    ],
+    "explanation": "The normal is at a right angle to the mirror's surface. On an upright wall, that line points straight out, level with the floor.",
+    "question": "A mirror hangs flat on an upright wall. Which line is its normal?",
+    "quote": "Draw a line straight out from the mirror, at a right angle to its surface.",
+    "topic": 0
+  },
+  "mirror.1.explain": {
+    "quote": "A ray that arrives thirty degrees from the normal leaves thirty degrees from it on the other side.",
+    "steps": [
+      "Notice the incoming and reflected rays make matching angles.",
+      "Like two equal turns from the normal, each ray is thirty degrees away.",
+      "If the incoming angle changes, the reflected angle changes to match it."
+    ],
+    "topic": 1
+  },
+  "mirror.1.quiz": {
+    "answer": 1,
+    "choices": [
+      "It leaves 24° from the surface on the same side.",
+      "It leaves 24° from the normal on the other side.",
+      "It leaves 48° from the normal on the other side."
+    ],
+    "explanation": "The reflected ray makes the same angle with the normal, but on the opposite side.",
+    "question": "A ray reaches a mirror 24° from the normal. Which reflected path follows the rule?",
+    "quote": "A ray that arrives thirty degrees from the normal leaves thirty degrees from it on the other side.",
+    "topic": 1
+  },
+  "mirror.2.explain": {
+    "quote": "The two angles still match.",
+    "steps": [
+      "Watch both rays swing towards the guide line together.",
+      "Whatever the incoming angle, the reflected angle copies it.",
+      "Aim straight along the normal and the ray reflects straight back."
+    ],
+    "topic": 2
+  },
+  "mirror.2.quiz": {
+    "answer": 2,
+    "choices": [
+      "It stays at 50° from the normal.",
+      "It moves out to 80° from the normal.",
+      "It moves in to 20° from the normal."
+    ],
+    "explanation": "The two angles always match. As the incoming ray moves closer to the normal, the reflected ray follows, to 20° on the other side.",
+    "question": "A ray strikes a mirror 50° from the normal. You move it to 20° from the normal. Where does the reflected ray go?",
+    "quote": "The two angles still match.",
+    "topic": 2
+  },
+  "mixing.0.explain": {
+    "quote": "Where the beams overlap, the extra light can make the patch look yellow.",
+    "steps": [
+      "Focus on the patch where the red and green beams overlap.",
+      "That patch gets light from both lamps, so it looks yellow.",
+      "Switch off the green lamp, and the patch turns plain red."
+    ],
+    "topic": 0
+  },
+  "mixing.0.quiz": {
+    "answer": 2,
+    "choices": [
+      "A red lamp and a blue lamp",
+      "A green lamp and a blue lamp",
+      "A red lamp and a green lamp"
+    ],
+    "explanation": "Where red and green light overlap, the extra light can make a patch look yellow. So a red and a green lamp fit.",
+    "question": "A patch on a white wall looks yellow, though no yellow lamp is on. Which two lamps could be lighting it?",
+    "quote": "Where the beams overlap, the extra light can make the patch look yellow.",
+    "topic": 0
+  },
+  "mixing.1.explain": {
+    "quote": "With the right balance of red, green and blue, the centre looks white.",
+    "steps": [
+      "Notice the white centre where all three beams meet.",
+      "Screens use this: balanced red, green and blue light looks white.",
+      "Dim one beam, and the centre takes on a tint instead of white."
+    ],
+    "topic": 1
+  },
+  "mixing.1.quiz": {
+    "answer": 0,
+    "choices": [
+      "Red, green and blue light, balanced",
+      "Red and green light, balanced",
+      "Only white light from white lamps"
+    ],
+    "explanation": "A screen makes colours by combining light. With the right balance of red, green and blue, it looks white. Red and green alone look yellow.",
+    "question": "A phone screen shows a plain white page. Which light is it most likely giving out?",
+    "quote": "A screen makes colours by combining light this way.",
+    "topic": 1
+  },
+  "mixing.2.explain": {
+    "quote": "The remaining green and blue overlap to make cyan.",
+    "steps": [
+      "Watch the red circle fade until only green and blue overlap.",
+      "The centre loses its red light, so white turns to cyan.",
+      "Switch off blue instead, and red with green gives yellow."
+    ],
+    "topic": 2
+  },
+  "mixing.2.quiz": {
+    "answer": 1,
+    "choices": [
+      "Cyan",
+      "Yellow",
+      "White"
+    ],
+    "explanation": "Check which lights remain: red and green. Their overlap looks yellow, so the centre turns yellow.",
+    "question": "Red, green and blue lamps make a white centre. You switch off the blue lamp. What colour is the centre now?",
+    "quote": "You can predict the result by checking which lights remain.",
+    "topic": 2
+  },
+  "phases.0.explain": {
+    "quote": "Even when we see a thin crescent, the whole Moon is still there.",
+    "steps": [
+      "Watch the bright surface narrow to a thin crescent.",
+      "The dark part is still there. It faces away from the Sun.",
+      "Like a ball beside one lamp, half stays lit whatever we see."
+    ],
+    "topic": 0
+  },
+  "phases.0.quiz": {
+    "answer": 2,
+    "choices": [
+      "The whole Moon is there, but sunlight reaches only the crescent.",
+      "Only the visible crescent exists, and sunlight reaches all of it.",
+      "The whole Moon is there, and sunlight reaches half of it."
+    ],
+    "explanation": "The crescent is how much of the sunlit half we see; the rest of the Moon is still there.",
+    "question": "On another clear night, the Moon looks like a thin crescent. What should you conclude?",
+    "quote": "Even when we see a thin crescent, the whole Moon is still there.",
+    "topic": 0
+  },
+  "phases.1.explain": {
+    "quote": "As the Moon orbits Earth, we see the sunlit half from different angles.",
+    "steps": [
+      "Watch the bright area grow from a sliver to almost a full circle.",
+      "The Sun keeps lighting half the Moon. Our viewing angle changes.",
+      "Like walking around a lamp-lit ball: its lit half shows more or less."
+    ],
+    "topic": 1
+  },
+  "phases.1.quiz": {
+    "answer": 1,
+    "choices": [
+      "The Sun now lights more than half of the Moon.",
+      "We now see more of the Moon's sunlit half.",
+      "The Moon itself has grown larger."
+    ],
+    "explanation": "The Sun lights half the Moon all along. As the Moon orbits Earth, our viewing angle changes, so more of that sunlit half faces us.",
+    "question": "Over several nights, the Moon's bright part grows from a thin sliver to nearly a full circle. What has changed?",
+    "quote": "As the Moon orbits Earth, we see the sunlit half from different angles.",
+    "topic": 1
+  },
+  "phases.2.explain": {
+    "quote": "When the bright part grows from night to night, we call that waxing.",
+    "steps": [
+      "Watch the bright area shrink, then start growing again.",
+      "Shrinking is waning. Growing is waxing. The change gives the name.",
+      "A crescent of one size can be either, so compare two nights."
+    ],
+    "topic": 2
+  },
+  "phases.2.quiz": {
+    "answer": 2,
+    "choices": [
+      "Waxing, since crescents come before half Moons.",
+      "You cannot tell, since a half Moon can wax or wane.",
+      "Waning, since the bright part shrank between the two nights."
+    ],
+    "explanation": "Compare the two nights. The bright part went from half to a thin crescent, so it shrank. A shrinking bright part is waning.",
+    "question": "On Monday the Moon looks half lit. On Saturday it is a thin crescent. What is it doing?",
+    "quote": "When it shrinks, we call it waning.",
+    "topic": 2
+  },
+  "prism.0.explain": {
+    "quote": "A light ray entering glass at a slant can change direction.",
+    "steps": [
+      "Watch the ray change direction just as it enters the glass.",
+      "The turn happens at the boundary, where air meets glass.",
+      "Send the ray in straight-on instead, and it passes without turning."
+    ],
+    "topic": 0
+  },
+  "prism.0.quiz": {
+    "answer": 0,
+    "choices": [
+      "It changes direction as it enters the water.",
+      "It goes straight on, since only glass bends light.",
+      "It bends only after reaching the bottom."
+    ],
+    "explanation": "A slanted ray can change direction where it crosses a boundary, like air into water. That bending is refraction.",
+    "question": "A torch beam shines into a pond at a slant. What should you predict at the water's surface?",
+    "quote": "This bending at a boundary is called refraction.",
+    "topic": 0
+  },
+  "prism.1.explain": {
+    "quote": "In an ordinary glass prism, violet light bends more than red light.",
+    "steps": [
+      "Look at the white beam fanning into a band of colours.",
+      "Violet bends more than red, so the colours spread apart.",
+      "If red and violet bent equally, they would not spread apart."
+    ],
+    "topic": 1
+  },
+  "prism.1.quiz": {
+    "answer": 2,
+    "choices": [
+      "Violet, since it bends the most",
+      "Every colour equally, since all bend alike",
+      "Red, since it bends the least"
+    ],
+    "explanation": "In ordinary glass, violet bends more than red. So red is turned the least and stays nearest the beam's original direction.",
+    "question": "White light passes through an ordinary glass prism. Which colour ends up closest to the beam's original, unbent path?",
+    "quote": "In an ordinary glass prism, violet light bends more than red light.",
+    "topic": 1
+  },
+  "prism.2.explain": {
+    "quote": "It still bends, but there are no other colours to separate into a rainbow.",
+    "steps": [
+      "Watch the single red ray leave the prism.",
+      "Like one note, one wavelength bends without splitting into a rainbow.",
+      "Add other wavelengths, and their colours can separate into a rainbow."
+    ],
+    "topic": 2
+  },
+  "prism.2.quiz": {
+    "answer": 0,
+    "choices": [
+      "A green beam bent to a new direction",
+      "A green beam in its original direction",
+      "A small rainbow of colours"
+    ],
+    "explanation": "A single wavelength still bends at the glass. With no other colours mixed in, there is nothing to spread into a rainbow.",
+    "question": "A pure green beam with just one wavelength enters a prism at a slant. What comes out?",
+    "quote": "It still bends, but there are no other colours to separate into a rainbow.",
+    "topic": 2
+  },
+  "rain.0.explain": {
+    "quote": "The air cools as it rises and droplets can form on the side facing the wind.",
+    "steps": [
+      "Notice the air rising up the ridge's left side.",
+      "Rising air cools, and cooling lets droplets form.",
+      "Reverse the moist wind and the other slope gets the rising air."
+    ],
+    "topic": 0
+  },
+  "rain.0.quiz": {
+    "answer": 0,
+    "choices": [
+      "On the east side, where the air rises and cools",
+      "At the ridge only, because air cools after crossing it",
+      "On the west side, where the air descends"
+    ],
+    "explanation": "Rising moist air cools, so droplets can form on the side facing the wind.",
+    "question": "Moist air is pushed up the east side of a ridge by the wind. Where are droplets most likely to form?",
+    "quote": "The air cools as it rises and droplets can form on the side facing the wind.",
+    "topic": 0
+  },
+  "rain.1.explain": {
+    "quote": "When droplets grow large enough, some water falls as rain.",
+    "steps": [
+      "Notice rain falling on the windward slope.",
+      "As rain falls, the air crossing the ridge loses some of its water.",
+      "With smaller droplets, less water falls as rain and more moisture can cross the ridge."
+    ],
+    "topic": 1
+  },
+  "rain.1.quiz": {
+    "answer": 0,
+    "choices": [
+      "The first ridge, where more rain fell",
+      "The second ridge, where less rain fell",
+      "Both equally, since the wind is the same"
+    ],
+    "explanation": "Rain that falls on the wind-facing slope is water the air loses. More rain there leaves less moisture to travel over the ridge.",
+    "question": "Two ridges face the same moist wind. Much rain falls on the first ridge's wind-facing slope, little on the second's. Which sends drier air over the top?",
+    "quote": "Less moisture travels over the ridge.",
+    "topic": 1
+  },
+  "rain.2.explain": {
+    "quote": "Air descending the far side warms.",
+    "steps": [
+      "Follow the air as it sinks down the dry right-hand slope.",
+      "Sinking air warms, so clouds are less likely to form there.",
+      "Having dropped rain on the way up, it leaves a dry rain shadow."
+    ],
+    "topic": 2
+  },
+  "rain.2.quiz": {
+    "answer": 2,
+    "choices": [
+      "The west side, facing the wind",
+      "Neither, since the same air crosses both",
+      "The east side, beyond the ridge"
+    ],
+    "explanation": "Air rises and loses water as rain on the west side. Descending the east side, it warms, so clouds are less likely: a rain shadow.",
+    "question": "Moist wind usually blows from the west across a mountain range. A farmer can buy land on either side. Which side is likely drier?",
+    "quote": "This drier area is called a rain shadow.",
+    "topic": 2
+  },
+  "rates.0.explain": {
+    "quote": "To compare how often people finished, we also need each group's size.",
+    "steps": [
+      "Notice the bars: one group has 6 finishers, the other has 8.",
+      "To compare how often people finished, compare each count with its group’s size.",
+      "If group sizes differ, the larger finisher count alone may not mean a higher rate."
+    ],
+    "topic": 0
+  },
+  "rates.0.quiz": {
+    "answer": 1,
+    "choices": [
+      "Group B, because 8 finishers is more",
+      "Group A, because 6 of 12 is a larger share",
+      "They had the same share, since both totals are even"
+    ],
+    "explanation": "Compare finishers with each group's size: 6/12 is 1/2, while 8/20 is 2/5. Group A had the higher share.",
+    "question": "In group A, 6 of 12 people finish a race. In group B, 8 of 20 finish. Which group has a higher finishing rate?",
+    "quote": "To compare how often people finished, we also need each group's size.",
+    "topic": 0
+  },
+  "rates.1.explain": {
+    "quote": "Rates put these groups on a common scale.",
+    "steps": [
+      "Notice the two rates: 60 percent and 40 percent.",
+      "Percent means out of a hundred, so both groups share one scale.",
+      "Six of ten beats eight of twenty, though eight is the bigger count."
+    ],
+    "topic": 1
+  },
+  "rates.1.quiz": {
+    "answer": 1,
+    "choices": [
+      "Compare their wins: 9 and 12.",
+      "Compare their percentages: 60% and 40%.",
+      "Compare their losses: 6 and 18."
+    ],
+    "explanation": "Rates convert different group sizes to a common scale. The win rates are 9/15 = 60% and 12/30 = 40%.",
+    "question": "A team wins 9 of 15 games, while another wins 12 of 30. Which comparison puts them on a common scale?",
+    "quote": "Rates put these groups on a common scale.",
+    "topic": 1
+  },
+  "rates.2.explain": {
+    "quote": "Choose the measure that answers your question.",
+    "steps": [
+      "Notice the first group's percentage bar is taller.",
+      "The second group was bigger, so its larger count meant a smaller share.",
+      "Ask who had more finishers, and the answer switches to the second group."
+    ],
+    "topic": 2
+  },
+  "rates.2.quiz": {
+    "answer": 2,
+    "choices": [
+      "The total number of participants in each group",
+      "The number of finishers in each group",
+      "The finishing rate in each group"
+    ],
+    "explanation": "Finishing rates compare finishers with each group’s size, which answers how likely a participant was to finish.",
+    "question": "Group A had 12 finishers out of 20. Group B had 18 out of 60. To compare how likely a participant was to finish, what should you compare?",
+    "quote": "Choose the measure that answers your question.",
+    "topic": 2
+  },
+  "rotation.0.explain": {
+    "quote": "The room seems to move around you, even though the walls stay still.",
+    "steps": [
+      "Watch the viewing direction sweep past the fixed points on the circle.",
+      "The points never move. Only the direction you face is turning.",
+      "So when still things seem to move, check whether you are turning."
+    ],
+    "topic": 0
+  },
+  "rotation.0.quiz": {
+    "answer": 1,
+    "choices": [
+      "The tree is circling around the ride.",
+      "Your view turns past a tree that stays still.",
+      "The ground under the tree is slowly moving."
+    ],
+    "explanation": "The tree stays put. You turn with the ride, so your viewpoint sweeps past it, just as a room seems to move when you turn.",
+    "question": "On a slowly turning merry-go-round, you see a tree sweep past again and again. What explains this?",
+    "quote": "The room seems to move around you, even though the walls stay still.",
+    "topic": 0
+  },
+  "rotation.1.explain": {
+    "quote": "Our planet turns from west to east. As we turn with it, stars seem to move across the sky in the opposite direction.",
+    "steps": [
+      "Notice how the star trails sweep around a common centre.",
+      "Like trees seeming to slide backwards from a moving train, stars drift opposite Earth's turn.",
+      "If Earth turned the other way, the stars would seem to move the other way."
+    ],
+    "topic": 1
+  },
+  "rotation.1.quiz": {
+    "answer": 1,
+    "choices": [
+      "From east to west",
+      "From west to east",
+      "In circles around the horizon"
+    ],
+    "explanation": "Stars appear to move opposite to Earth's rotation. Reversing Earth's direction would reverse their apparent motion.",
+    "question": "If Earth rotated from east to west instead, which way would stars appear to move across the sky?",
+    "quote": "As we turn with it, stars seem to move across the sky in the opposite direction.",
+    "topic": 1
+  },
+  "rotation.2.explain": {
+    "quote": "A longer exposure records more of that apparent motion, so the trails grow longer.",
+    "steps": [
+      "Watch each star's arc lengthen while the shutter stays open.",
+      "Each extra minute adds more of the sky's apparent turn to the arc.",
+      "Close the shutter after a moment, and each star stays nearly a dot."
+    ],
+    "topic": 2
+  },
+  "rotation.2.quiz": {
+    "answer": 0,
+    "choices": [
+      "The shutter stayed open for longer.",
+      "The stars moved faster across the sky.",
+      "The sky was darker when it was taken."
+    ],
+    "explanation": "Stars seem to move at a steady pace as Earth turns. A longer exposure records more of that motion, so the trails grow longer.",
+    "question": "Two photos show the same stars from the same still camera. One has short trails, the other long trails. What best explains the long trails?",
+    "quote": "A longer exposure records more of that apparent motion, so the trails grow longer.",
+    "topic": 2
+  },
+  "scale.0.explain": {
+    "quote": "Here, one bar stands for two kilometres on the ground.",
+    "steps": [
+      "Look at the scale bar marked from 0 to 2 km.",
+      "Like a ruler, its full length stands for two kilometres on the ground.",
+      "So half the bar's length on paper stands for one kilometre."
+    ],
+    "topic": 0
+  },
+  "scale.0.quiz": {
+    "answer": 2,
+    "choices": [
+      "5 kilometres",
+      "10 kilometres",
+      "2.5 kilometres"
+    ],
+    "explanation": "The scale bar works like a ruler. One full bar stands for 5 kilometres, so half a bar stands for 2.5 kilometres.",
+    "question": "A map's scale bar is marked 0 to 5 km. A lake on the map is half a bar wide. How wide is the real lake?",
+    "quote": "The little bar at the foot of a map is a ruler.",
+    "topic": 0
+  },
+  "scale.1.explain": {
+    "quote": "Each bar represents two kilometres, so the road covers six kilometres.",
+    "steps": [
+      "Notice the road has three equal bar-lengths.",
+      "Each bar is two kilometres, so three bars make six kilometres.",
+      "With one fewer bar, the road would cover four kilometres."
+    ],
+    "topic": 1
+  },
+  "scale.1.quiz": {
+    "answer": 2,
+    "choices": [
+      "7 kilometres",
+      "4 kilometres",
+      "12 kilometres"
+    ],
+    "explanation": "Multiply the number of bars by the distance each represents: 4 × 3 = 12 kilometres.",
+    "question": "A straight path is four bars long, and each bar represents 3 kilometres. How long is the path?",
+    "quote": "Each bar represents two kilometres, so the road covers six kilometres.",
+    "topic": 1
+  },
+  "scale.2.explain": {
+    "quote": "A path that bends is longer than the straight line between its ends.",
+    "steps": [
+      "Focus on the broken path and follow each stretch around the bend.",
+      "Adding the stretches gives more distance than taking the straight shortcut.",
+      "If the path were straight, it would match the shorter line between its ends."
+    ],
+    "topic": 2
+  },
+  "scale.2.quiz": {
+    "answer": 0,
+    "choices": [
+      "7 km",
+      "5 km",
+      "12 km"
+    ],
+    "explanation": "Add the stretches you actually walk: 3 + 4 = 7 km. The 5 km straight line is a shortcut the path does not take.",
+    "question": "A bent path has two straight stretches of 3 km and 4 km. The straight line between its ends is 5 km. How far will you walk along the path?",
+    "quote": "Follow each stretch with the ruler and add the distances together.",
+    "topic": 2
+  },
+  "shutter.0.explain": {
+    "quote": "The longer the shutter stays open, the more light reaches the sensor under the same conditions.",
+    "steps": [
+      "Notice the bright circle as the shutter opens.",
+      "Like a door held open longer, more time lets in more light.",
+      "So in dim light, keep it open longer to gather enough."
+    ],
+    "topic": 0
+  },
+  "shutter.0.quiz": {
+    "answer": 0,
+    "choices": [
+      "Keep the shutter open longer",
+      "Close the shutter sooner",
+      "Keep the same shutter time"
+    ],
+    "explanation": "Under the same lighting, the longer the shutter stays open, the more light reaches the sensor, so the photo gets brighter.",
+    "question": "A photo of a dim room comes out too dark. You cannot add any lights. What shutter change should help?",
+    "quote": "The longer the shutter stays open, the more light reaches the sensor under the same conditions.",
+    "topic": 0
+  },
+  "shutter.1.explain": {
+    "quote": "A moving object travels farther while a long exposure is being taken.",
+    "steps": [
+      "Focus on the streak left by the moving point.",
+      "A longer exposure lets it travel farther, spreading its image more than a shorter exposure.",
+      "At the same speed, halving the exposure halves the distance the point travels."
+    ],
+    "topic": 1
+  },
+  "shutter.1.quiz": {
+    "answer": 0,
+    "choices": [
+      "The image of the faster-moving light",
+      "Both images will have equally long streaks",
+      "The image of the slower-moving light"
+    ],
+    "explanation": "During equal exposures, the faster light travels farther, so its image spreads along a longer path.",
+    "question": "Two lights move at different speeds during equal-length exposures. Which image will have the longer streak?",
+    "quote": "A moving object travels farther while a long exposure is being taken.",
+    "topic": 1
+  },
+  "shutter.2.explain": {
+    "quote": "Shorten the exposure and the object has less time to move.",
+    "steps": [
+      "Watch the streak shrink to a single dot.",
+      "Less time open means less distance moved, so the outline sharpens.",
+      "The catch: less time also means less light, so it may darken."
+    ],
+    "topic": 2
+  },
+  "shutter.2.quiz": {
+    "answer": 0,
+    "choices": [
+      "More light, as less reaches the sensor",
+      "Less light, as the picture gets too bright",
+      "Nothing, as exposure time does not change brightness"
+    ],
+    "explanation": "A shorter exposure gives the cyclist less time to move, so the outline sharpens. But less light reaches the sensor, so you may need more light.",
+    "question": "Your photo of a cyclist is blurred, so you shorten the exposure. What else might you need?",
+    "quote": "Its outline looks sharper, but you may need more light.",
+    "topic": 2
+  },
+  "trend.0.explain": {
+    "quote": "With evenly spaced days, each step to the right covers the same amount of time.",
+    "steps": [
+      "Notice the four dates sit at equal gaps along the bottom.",
+      "Equal gaps mean each step right covers the same number of days.",
+      "Check the dates first: uneven gaps would make steps cover different times."
+    ],
+    "topic": 0
+  },
+  "trend.0.quiz": {
+    "answer": 0,
+    "choices": [
+      "7 days",
+      "1 day",
+      "21 days"
+    ],
+    "explanation": "The dates rise by 7 each time. With even spacing, every step to the right covers the same 7 days.",
+    "question": "A chart's horizontal axis shows 1, 8, 15 and 22 March, evenly spaced. How much time does each step right cover?",
+    "quote": "With evenly spaced days, each step to the right covers the same amount of time.",
+    "topic": 0
+  },
+  "trend.1.explain": {
+    "quote": "Subtract the starting value from the ending value.",
+    "steps": [
+      "Focus on the line rising from 10 to 18.",
+      "Like counting up from 10 to 18, subtracting gives a change of 8.",
+      "If the ending value were 19, the change would be 9."
+    ],
+    "topic": 1
+  },
+  "trend.1.quiz": {
+    "answer": 2,
+    "choices": [
+      "22",
+      "−8",
+      "8"
+    ],
+    "explanation": "Subtract the starting value from the ending value: 15 − 7 = 8.",
+    "question": "A line rises from 7 to 15. What change would you report?",
+    "quote": "Subtract the starting value from the ending value.",
+    "topic": 1
+  },
+  "trend.2.explain": {
+    "quote": "One falling stretch can be part of an overall rise.",
+    "steps": [
+      "Notice the path dips, but ends above where it starts.",
+      "Like a hill with a valley, one dip can sit within an overall climb.",
+      "If the final point ended below the start, the overall path would be a fall."
+    ],
+    "topic": 2
+  },
+  "trend.2.quiz": {
+    "answer": 1,
+    "choices": [
+      "An overall fall, because it went down at one point",
+      "An overall rise, despite the temporary fall",
+      "No overall change, because it moved both ways"
+    ],
+    "explanation": "The ending point determines the overall direction: it is higher than the starting point, so the path rises overall.",
+    "question": "A graph falls midway, then ends higher than it began. How would you describe its overall direction?",
+    "quote": "One falling stretch can be part of an overall rise.",
+    "topic": 2
+  },
+  "winds.0.explain": {
+    "quote": "We name a wind for the direction it comes from.",
+    "steps": [
+      "Follow the arrow from north to south.",
+      "The wind is named for where it starts, not where it heads.",
+      "Reverse the arrow, and it comes from the south: a south wind."
+    ],
+    "topic": 0
+  },
+  "winds.0.quiz": {
+    "answer": 2,
+    "choices": [
+      "A west wind",
+      "A south wind",
+      "An east wind"
+    ],
+    "explanation": "Winds are named for where they come from, so a wind moving westward from the east is an east wind.",
+    "question": "A wind blows from east toward west. What would you call it?",
+    "quote": "We name a wind for the direction it comes from.",
+    "topic": 0
+  },
+  "winds.1.explain": {
+    "quote": "A flag streaming east tells you the air is arriving from the west.",
+    "steps": [
+      "Notice the flag streaming towards the east.",
+      "Its free end moves with the air, so the air travels east from the west.",
+      "If the flag streamed west, the air would arrive from the east."
+    ],
+    "topic": 1
+  },
+  "winds.1.quiz": {
+    "answer": 2,
+    "choices": [
+      "From the west",
+      "From the east",
+      "From the south"
+    ],
+    "explanation": "The flag’s free end moves downwind, so air arriving from the south carries it north.",
+    "question": "A flag streams toward the north. From which direction is the air arriving?",
+    "quote": "A flag streaming east tells you the air is arriving from the west.",
+    "topic": 1
+  },
+  "winds.2.explain": {
+    "quote": "If an arrow shows where air is going, trace backwards along it to find the direction the wind comes from.",
+    "steps": [
+      "Focus on the arrow pointing east.",
+      "Trace backward, opposite the arrow: that points west, where the wind comes from.",
+      "If the arrow pointed west, tracing backward would point east."
+    ],
+    "topic": 2
+  },
+  "winds.2.quiz": {
+    "answer": 1,
+    "choices": [
+      "From the east",
+      "From the north",
+      "From the south"
+    ],
+    "explanation": "Trace backwards along the arrow to find where the wind comes from. A southward arrow traces back to the north.",
+    "question": "A map key says arrows show where air is going. One arrow points south. Where does that wind come from?",
+    "quote": "If an arrow shows where air is going, trace backwards along it to find the direction the wind comes from.",
+    "topic": 2
+  }
+}

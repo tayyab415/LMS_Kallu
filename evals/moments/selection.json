@@ -1,0 +1,76 @@
+{
+  "at": "2026-12-18T17:58:16.237607+00:00",
+  "encoder": {
+    "revision": "daa72c51243991dfcaf9f9137d2c573d8f7790c0",
+    "weights": {
+      "config.json": "8d011bfe08b5e345bbe0b81e5c6fd02c381920b345b986047bc2a33ce7b90d1d",
+      "onnx/model_q4.onnx": "f9eeba97acddf139b8ee2ddf04bc30dceafa88de93fadf74d7644e0d61a477a9",
+      "onnx/model_q4.onnx_data": "c3975f2d1ab7a1878ae31a7d7a9b7804a827aff3800b60dfceafce21cac3df49",
+      "onnx/vision_encoder_quantized.onnx": "bb0de2df53a2448a32dc7908a187c168c8afd514d4d6f674f7f46024875fa4e3",
+      "onnx/vision_encoder_quantized.onnx_data": "3dabd69c0a36e9a8771ad82030dde74daa5a0e02b7047a5d3f3382b1137bab89",
+      "processor_config.json": "168f6a08522f3ce5dea596d94d003af2fd691742d4f41fe1f9d8cce76bfbf69c",
+      "tokenizer.json": "4d777ef5bdc1aa36227abdfb77c3e49e7b9c892d16e1b6bda41c393504828be4",
+      "tokenizer_config.json": "17bd5d6e9364ca49a534e1502076593317c298d4a663623091ed45388f004874"
+    }
+  },
+  "experiment": {
+    "code": {
+      "evals/lecture/metal.py": "44ec31b4e780729f260cc62cc7220ed28549d77d83c008d9eda0be3699d3f84b",
+      "evals/lecture/prepare.py": "1ac1fe5ae25524b4667a89842701e653a917a6d1f3a0362debb2067c5ee2ea76",
+      "evals/lecture/queries.py": "9eb595433efb6f2d99612f0ccc26f150851a0519377f7fc92818cff60a78b069",
+      "evals/lecture/vision.py": "1faf0a34638707c4ff6b50911c74b49d4e27c683625684351b513ed380cf63d7",
+      "evals/moments/AUDIT.md": "b95fde8aa01daec24af4dee3bd7eeffa63ac9b7449a17b9f20627ae38604d3b9",
+      "evals/moments/PROTOCOL.md": "8dfcbad392c3ccb425e9b1deef5eaa734f511e25904d84dd355240a2889c58ea",
+      "evals/moments/audit.py": "6e5a378bcc7a986c804cf753cdd9cbe735ff6f9022afd224ef757586ebfc8c3f",
+      "evals/moments/features.py": "ab765ed00fa5ecb46f5a0ee81a8066b7d32943703edf95b7259bdd15138ff966",
+      "evals/moments/generate.py": "b65f1532d51432482221cbb2ec9301877605d872a7e80ca618c02af2bd542ad1",
+      "evals/moments/gp/fetch.py": "21fd4c433cccd76e1f17855436c3686e749d50ec528b37047dca43653bf56f26",
+      "evals/moments/gp/sources.json": "0ce1283fe27c90ff1f44fcd08c732b0569d7a8aa761ca0797142bb30109cfa90",
+      "evals/moments/metrics.py": "a0a758c8a199d02c45917bb6a19affc0d54432336e4473c7bc66144192f3eda5",
+      "evals/moments/probes.py": "9cb610b5f02f50b15f9e18a472b3ca5ee4c6154de7719b0445a83c253f75967c",
+      "evals/moments/receipts/inputs.json": "0760a5196b35302770ee7d7142a712edc14579a57b5695f674b7052f76947c9d",
+      "evals/moments/receipts/pilot-none-start.json": "beab996f504d552f8cef491a83c5b48ceb4918ac8c8d2fc90c7af5c784d2d9d8",
+      "evals/moments/receipts/pilot-none.json": "f494baf1336f348fe84b6c2617f6d7ebf503b6c1c66eaf86ce6e76be2ad2b6b3",
+      "evals/moments/receipts/requests.jsonl": "24a275c77f042924988efac29798a152355b67fbbf97157045482e377de5ea7b",
+      "evals/moments/run.py": "943a3e0a93c364f06fb6942708b83fee31bad35af1721b717dc3d00852746e4a",
+      "evals/moments/smoke.py": "229b2087e094686b3f060dea9bdb6ee7d8d7e17adf89354faeee6e1b520a4e82",
+      "evals/moments/source.py": "9a3859e4ef16ed8bab55eb001f4acd81f346ac741537d2edbd87390fd6fcaa61",
+      "evals/moments/study.py": "d054f39b781e5cd4a50c2e44e320b632ef051d408731eac1c4074e1485f46382",
+      "evals/moments/tb/fetch.py": "64cf99fee8e63b576b696d6fc036c0823536f034d7ee65b5267ea4a892b4a30b",
+      "evals/moments/tb/sources.json": "1d0843c127d7bd92d4c5102888e2c5bfd98efc0ecfa11ebb363e8e14fa86770e",
+      "learning/encoding.py": "c16dc76aa2d7924e5b30e4a8be68c7cb6d55f1e696299ef9e73d023325c7c0b4",
+      "learning/moments.py": "37994364b060638b26e2e3733ce864a1acc49af5ac0688220482c22c28468d28",
+      "learning/passages.py": "4034e716918a5521cf77f3af550d7a9c6df56ca17f92e406756a36733d296708",
+      "learning/provider.py": "72218f755c146f4ae9d7a87a2472c188f85529d3947608b9a29666761362e101",
+      "learning/retrieval.py": "9aba797f4254e59aafa30838e0c48266ea40ae084725230e5610e672128a2da8",
+      "learning/segments.py": "244c0d909ff9498f8e574d5997119327f8116277f6257733684dbabc3dcf052d",
+      "scripts/describe_moment.py": "b423fa7513a1472a8c127979412c97bcc2124e58803bfc8a8eaa2b6ebecff8d6",
+      "scripts/setup_search.py": "f4bfbcd613b3c6b713f3b96170742edefa80178dda61e35115f3483e3c8eb71b"
+    },
+    "dev": "11b80458e877079f0b001e9047f222119b08416f8b4dff0bd33c92d5a6bc83f7",
+    "document_hashes": {
+      "captions": "9c4467322abeecd0c6d5eb0855111ff74b08d938cfe1f91428eeb1a94d0a5c33",
+      "dense": "aa748fff250e344cfa7117b5207c1d6aa88c2973a52726d71395ec08409347fb",
+      "frames": "aa92b4c2e62229975c1dd5cfada4ff0c57d91546423d6e62e12b5d3bf9c608ad",
+      "idea": "bc10fa43a66b12d865c707524b664052d0f8ad1f257fdc8f30a7f52125e71164",
+      "scene": "339c89281f89b52846825ee7309047c53f0c55dd166d73180fc4a58ebde555e6"
+    },
+    "probes": {
+      "m1": "8254c2968693117d64d56ee0fa297874df9890e8e60e3ffa18603a249729ae24",
+      "m2": "0d9b6b622410c979b6b339689f0243ed8131f174613d1ecc288f1b9536177583",
+      "m3": "45cbd1cab8f9f514a8f94d75c274d31673c686fb2a7db25b19e9ab575c09b26a"
+    },
+    "settings": {
+      "selected": "blend",
+      "thresholds": {
+        "blend": 0.7120118737220764,
+        "captions": 0.7261414527893066,
+        "dense": 0.7343084812164307,
+        "frames": 0.7371377944946289,
+        "idea": 0.7412096261978149,
+        "maximum": 0.7502366304397583,
+        "scene": 0.7502366304397583
+      }
+    }
+  }
+}

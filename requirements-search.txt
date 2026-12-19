@@ -1,0 +1,6 @@
+-r requirements.txt
+
+# Optional local chapter search on Python 3.11.
+numpy==2.4.2
+onnxruntime==1.23.2
+tokenizers==0.22.2

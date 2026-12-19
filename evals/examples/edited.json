@@ -1,0 +1,488 @@
+{
+  "bearing.0.explain": {
+    "topic": 0,
+    "quote": "Maps can be rotated, so the top edge need not point north.",
+    "steps": [
+      "Suppose a north-up map shows a village directly above a lake.",
+      "Turn it a quarter turn clockwise. The village now sits right of the lake.",
+      "The arrow now points right too, so the village stays north."
+    ]
+  },
+  "bearing.1.explain": {
+    "topic": 1,
+    "quote": "Turn the map clockwise by a quarter turn and east points down the page.",
+    "steps": [
+      "Turn a north-up map clockwise twice, a quarter turn each time.",
+      "The east arrow points down after one turn and left after two.",
+      "A village east of you now appears on your left. It hasn’t moved."
+    ]
+  },
+  "bearing.2.explain": {
+    "topic": 2,
+    "quote": "Find two places you can see, then turn the map until the line between them points the same way as it does on the ground.",
+    "steps": [
+      "You match a temple and a tank, then check a nearby school.",
+      "The school is on your left. Your map puts it on your right.",
+      "Before setting off, check you matched each landmark to its own symbol."
+    ]
+  },
+  "contours.0.explain": {
+    "topic": 0,
+    "quote": "Every point along one contour line is at the same height.",
+    "steps": [
+      "A mapmaker puts 250 m and 260 m on the same unbroken contour.",
+      "Following that line from one label to the other cannot change your height.",
+      "At least one label is misplaced. Bends cannot explain the extra ten metres."
+    ]
+  },
+  "contours.1.explain": {
+    "topic": 1,
+    "quote": "The interval is the height difference between neighbouring lines.",
+    "steps": [
+      "Suppose a path climbs from the 20 metre line to the 50 metre line.",
+      "It touches four lines, but only three ten-metre gaps lie between them.",
+      "So it climbs 30 metres, not 40, as 50 minus 20 shows."
+    ]
+  },
+  "contours.2.explain": {
+    "topic": 2,
+    "quote": "Close contours mean the height changes over a short distance.",
+    "steps": [
+      "Suppose crowded lines read 60, 50 and 40 metres as you walk.",
+      "The heights fall quickly, so here the crowding means a steep drop.",
+      "Crowding shows steepness. The labels show whether you go up or down."
+    ]
+  },
+  "eclipse.0.explain": {
+    "topic": 0,
+    "quote": "Light goes past its edges, but the ball blocks a patch behind it.",
+    "steps": [
+      "A ball in front of a lamp casts a shadow on white paper.",
+      "Slide the paper sideways while the ball and lamp stay fixed.",
+      "The shadow falls on fresh paper. A stain would move with the sheet."
+    ]
+  },
+  "eclipse.1.explain": {
+    "topic": 1,
+    "quote": "When Earth sits between the Sun and Moon, the full Moon can travel through Earth's shadow.",
+    "steps": [
+      "Picture a full Moon just beginning to enter Earth’s shadow.",
+      "Only the edge that enters first darkens at first.",
+      "A partially dark Moon can therefore be a full Moon during an eclipse."
+    ]
+  },
+  "eclipse.2.explain": {
+    "topic": 2,
+    "quote": "Most months the full Moon passes above or below the shadow. A full Moon alone is not enough for an eclipse.",
+    "steps": [
+      "On paper, the full Moon’s centre passes 2 mm above the shadow’s edge.",
+      "The Moon is drawn as a circle with a 3 mm radius.",
+      "Its lower edge still enters by 1 mm. Checking only the centre misses this eclipse."
+    ]
+  },
+  "phases.0.explain": {
+    "topic": 0,
+    "quote": "Even when we see a thin crescent, the whole Moon is still there.",
+    "steps": [
+      "Imagine an opaque ball in space, lit like a crescent Moon.",
+      "A small light behind the ball’s dark side stays hidden from you.",
+      "It reappears beyond the edge. Even the unlit part can block your view."
+    ]
+  },
+  "phases.1.explain": {
+    "topic": 1,
+    "quote": "As the Moon orbits Earth, we see the sunlit half from different angles.",
+    "steps": [
+      "Imagine two observers on opposite sides of a half-lit ball.",
+      "One sees a bright sliver. The other sees almost the entire bright side.",
+      "Two views can disagree even while the light stays exactly the same."
+    ]
+  },
+  "phases.2.explain": {
+    "topic": 2,
+    "quote": "When it shrinks, we call it waning. Compare two nights to tell which way it is changing.",
+    "steps": [
+      "An album shows the bright part getting smaller across four nights.",
+      "Someone reads the photos backwards. Now the bright part seems to grow.",
+      "Check the dates. The Moon was waning throughout those nights."
+    ]
+  },
+  "rotation.0.explain": {
+    "topic": 0,
+    "quote": "The room seems to move around you, even though the walls stay still.",
+    "steps": [
+      "You turn on a stool. A friend films from a fixed tripod.",
+      "You see the door slide sideways. In the film it stays put.",
+      "The film shows what changed. You turned relative to the door."
+    ]
+  },
+  "rotation.1.explain": {
+    "topic": 1,
+    "quote": "As we turn with it, stars seem to move across the sky in the opposite direction.",
+    "steps": [
+      "Two stars rise above a hill. You mark the gap between them on paper.",
+      "Hours later, the whole pattern looks tilted. Earth’s turn keeps the gap unchanged.",
+      "Turn your paper to match the tilt. The marks still fit both stars."
+    ]
+  },
+  "rotation.2.explain": {
+    "topic": 2,
+    "quote": "A longer exposure records more of that apparent motion, so the trails grow longer.",
+    "steps": [
+      "A cloud briefly hides a star, then clears before the camera shutter closes.",
+      "The camera records the star both before and after the cloud passes.",
+      "One exposure can give two trail segments. The gap marks the hidden time."
+    ]
+  },
+  "scale.0.explain": {
+    "topic": 0,
+    "quote": "The little bar at the foot of a map is a ruler.",
+    "steps": [
+      "Suppose this 2 km scale bar measures 4 cm with your ruler.",
+      "Each centimetre then stands for 2 km ÷ 4, or half a kilometre.",
+      "So 3 cm means 1.5 km, and 4 cm gives back 2 km."
+    ]
+  },
+  "scale.1.explain": {
+    "topic": 1,
+    "quote": "Each bar represents two kilometres, so the road covers six kilometres.",
+    "steps": [
+      "A pupil lays a 2 km bar three times, overlapping two placements by half.",
+      "The pupil’s 6 km estimate counts the same kilometre twice.",
+      "Those placements cover 5 km. Start each new bar where the last one ends."
+    ]
+  },
+  "scale.2.explain": {
+    "topic": 2,
+    "quote": "A path that bends is longer than the straight line between its ends.",
+    "steps": [
+      "Suppose a bent path's stretches are recorded as 3, 4, 2 and 3 km.",
+      "They total 12 km, yet the straight line between its ends is 13 km.",
+      "A bent path cannot be shorter than that line, so one record is wrong."
+    ]
+  },
+  "aperture.0.explain": {
+    "topic": 0,
+    "quote": "A wider opening lets more light through in the same time.",
+    "steps": [
+      "You widen the aperture and brighten the lamp between two shots.",
+      "Both changes can add light, even with equal exposure times.",
+      "To isolate the aperture’s effect, repeat with just the opening changed."
+    ]
+  },
+  "aperture.1.explain": {
+    "topic": 1,
+    "quote": "The aperture number works like a fraction.",
+    "steps": [
+      "For this lens, divide 60 mm by the aperture number to get opening width.",
+      "At f/3 and f/6, the widths are 20 and 10 mm.",
+      "Halfway is 15 mm. The matching setting is f/4 because 60 ÷ 4 equals 15."
+    ]
+  },
+  "aperture.2.explain": {
+    "topic": 2,
+    "quote": "If the scene stays still, a longer exposure can help you collect the light you lost.",
+    "steps": [
+      "Suppose a two-second exposure of a statue collects twelve units of light.",
+      "A narrower opening now lets through three units per second.",
+      "After three seconds you have nine units. After four you have twelve."
+    ]
+  },
+  "framing.0.explain": {
+    "topic": 0,
+    "quote": "Look at the direction a subject faces. Your eyes often follow that direction across the picture.",
+    "steps": [
+      "Imagine a title between two portraits that both face right.",
+      "Only the face on the left looks towards the words.",
+      "Flip the right portrait so both can guide your eye inwards."
+    ]
+  },
+  "framing.1.explain": {
+    "topic": 1,
+    "quote": "Leave some space in front of a subject that is moving. That empty space is called lead room.",
+    "steps": [
+      "Imagine two skaters gliding towards each other on a rink.",
+      "The gap between them gives both skaters lead room.",
+      "If they skate apart instead, that gap lies behind both."
+    ]
+  },
+  "framing.2.explain": {
+    "topic": 2,
+    "quote": "Cut that space away and the same subject can feel close to leaving the frame.",
+    "steps": [
+      "Suppose two editors trim equal strips from a photo of a ferry.",
+      "One trims the sky. The other leaves almost no water ahead.",
+      "The ferry may seem about to sail out of the second picture."
+    ]
+  },
+  "mirror.0.explain": {
+    "topic": 0,
+    "quote": "Draw a line straight out from the mirror, at a right angle to its surface.",
+    "steps": [
+      "Suppose a guide meets a mirror at 84° on one side.",
+      "The angles total 180°, so the other side measures 96°.",
+      "Turn the guide 6° into the larger angle. Both now measure 90°."
+    ]
+  },
+  "mirror.1.explain": {
+    "topic": 1,
+    "quote": "Measure each ray from the normal.",
+    "steps": [
+      "Imagine checking a reflection sketch with both angles marked 32°.",
+      "Fold along the normal. Equal angles should make the paths overlap.",
+      "If they fail to line up, measure both angles from the crease."
+    ]
+  },
+  "mirror.2.explain": {
+    "topic": 2,
+    "quote": "The reflected ray moves closer too. The two angles still match.",
+    "steps": [
+      "Suppose both rays start 25° from the normal, on opposite sides.",
+      "Bring the incoming ray 4° closer. Its reflection moves 4° closer too.",
+      "The angle between them shrinks by 8°, from 50° to 42°."
+    ]
+  },
+  "mixing.0.explain": {
+    "topic": 0,
+    "quote": "Where the beams overlap, the extra light can make the patch look yellow.",
+    "steps": [
+      "Imagine a yellow patch where two beams overlap on a white wall.",
+      "Trace its outline, then move both beams sideways together.",
+      "If the yellow follows, a fixed stain cannot explain it."
+    ]
+  },
+  "mixing.1.explain": {
+    "topic": 1,
+    "quote": "With the right balance of red, green and blue, the centre looks white.",
+    "steps": [
+      "Suppose red, green and blue lamps make a white spot.",
+      "Replace green with two lamps, each supplying half the original green light.",
+      "Both shine on that spot, so four lamps keep it white."
+    ]
+  },
+  "mixing.2.explain": {
+    "topic": 2,
+    "quote": "The remaining green and blue overlap to make cyan.",
+    "steps": [
+      "Imagine the red lamp lighting the ceiling instead of the wall.",
+      "Only the green and blue beams still overlap on the wall.",
+      "The patch can turn cyan with all three lamps still working."
+    ]
+  },
+  "prism.0.explain": {
+    "topic": 0,
+    "quote": "A light ray entering glass at a slant can change direction.",
+    "steps": [
+      "A ray turns 10° clockwise on entering a flat glass slab.",
+      "It travels straight inside. On leaving, it points in its original direction again.",
+      "The exit bend must be 10° anticlockwise. The two turns cancel."
+    ]
+  },
+  "prism.1.explain": {
+    "topic": 1,
+    "quote": "In an ordinary glass prism, violet light bends more than red light.",
+    "steps": [
+      "An artist draws red and violet rays bending equally in an ordinary glass prism.",
+      "The drawing leaves both rays together. No gap opens between them.",
+      "Bend violet further. A screen farther away now shows a wider gap."
+    ]
+  },
+  "prism.2.explain": {
+    "topic": 2,
+    "quote": "Now send in a beam with just one wavelength. It still bends, but there are no other colours to separate into a rainbow.",
+    "steps": [
+      "Place two identical prisms in a row. Send one wavelength through both.",
+      "The second prism receives just the one colour leaving the first.",
+      "Even after both prisms bend the beam, only one spot reaches the screen."
+    ]
+  },
+  "shutter.0.explain": {
+    "topic": 0,
+    "quote": "The longer the shutter stays open, the more light reaches the sensor under the same conditions.",
+    "steps": [
+      "Suppose camera A waits five seconds before a one-second exposure.",
+      "Under identical conditions, camera B starts a two-second exposure straight away.",
+      "B finishes first yet collects more light. A's wait adds none."
+    ]
+  },
+  "shutter.1.explain": {
+    "topic": 1,
+    "quote": "A moving object travels farther while a long exposure is being taken. Its image spreads along that path, making a blur.",
+    "steps": [
+      "Imagine a fixed camera recording a light moving along a ruler.",
+      "During one exposure, it moves 5 cm out and 5 cm back.",
+      "The paths overlap, so the streak spans 5 cm on the ruler."
+    ]
+  },
+  "shutter.2.explain": {
+    "topic": 2,
+    "quote": "Shorten the exposure and the object has less time to move.",
+    "steps": [
+      "Imagine two short exposures of a marble rolling alongside a ruler.",
+      "It looks sharp at 2 cm, then again at 8 cm.",
+      "Each shot hides the motion. Together they show a 6 cm shift."
+    ]
+  },
+  "baseline.0.explain": {
+    "topic": 0,
+    "quote": "Start both bars at zero, and a bar for twenty is twice the height of a bar for ten.",
+    "steps": [
+      "Zero-based bars show 10 beside 20, then 30 beside 40.",
+      "Both gaps are 10. The first pair doubles in height.",
+      "The second grows by one third. Equal gaps can hide different growth rates."
+    ]
+  },
+  "baseline.1.explain": {
+    "topic": 1,
+    "quote": "The visible lengths become ten and twenty, so the taller bar looks twice as long.",
+    "steps": [
+      "On a chart with evenly spaced values, 130 looks twice as tall as 120.",
+      "The ten-unit gap must equal the entire visible height of the shorter bar.",
+      "Subtract ten from 120. The chart starts at 110."
+    ]
+  },
+  "baseline.2.explain": {
+    "topic": 2,
+    "quote": "Move the starting line back to zero. The same numbers now look much closer.",
+    "steps": [
+      "Suppose a zero-based chart draws 90 as 9 cm, 100 as 10 cm.",
+      "The taller bar is only 1 cm longer, about one ninth more.",
+      "That fits the numbers, as 100 is only about 11 percent above 90."
+    ]
+  },
+  "clouds.0.explain": {
+    "topic": 0,
+    "quote": "As it rises into lower pressure it expands and cools.",
+    "steps": [
+      "A warm air pocket rises past two sensors, one above the other.",
+      "It expands on the way up as the pressure falls.",
+      "The upper sensor can record a cooler pocket even though warm air started rising."
+    ]
+  },
+  "clouds.1.explain": {
+    "topic": 1,
+    "quote": "Cool moist air enough and some water vapour turns into tiny liquid droplets.",
+    "steps": [
+      "A closed tank starts with ten grams of water, all as vapour.",
+      "Cooling turns three grams into liquid droplets. No water escapes.",
+      "Collecting those drops recovers only three grams. Seven grams remain in the air."
+    ]
+  },
+  "clouds.2.explain": {
+    "topic": 2,
+    "quote": "The tiny droplets scatter sunlight, so together they make a cloud you can see.",
+    "steps": [
+      "Two sealed jars hold equal amounts of invisible water vapour.",
+      "Cool one until tiny droplets form. In sunlight that jar looks misty.",
+      "Both still hold equal amounts of water. The droplets make the difference."
+    ]
+  },
+  "rain.0.explain": {
+    "topic": 0,
+    "quote": "The air cools as it rises and droplets can form on the side facing the wind.",
+    "steps": [
+      "A moist wind crosses two fields. Beyond one field the ground rises steeply.",
+      "That slope forces air to climb. Above the other field the air stays level.",
+      "Climbing can cool the first stream enough for cloud to trace the hill."
+    ]
+  },
+  "rain.1.explain": {
+    "topic": 1,
+    "quote": "When droplets grow large enough, some water falls as rain. Less moisture travels over the ridge.",
+    "steps": [
+      "Two air streams reach a ridge carrying ten units of water each.",
+      "One drops four units as rain. The other forms tiny droplets that stay airborne.",
+      "With no other changes, six units cross in one stream and ten in the other."
+    ]
+  },
+  "rain.2.explain": {
+    "topic": 2,
+    "quote": "Clouds are less likely to form there.",
+    "steps": [
+      "Two towns record 12 and 3 cloudy days in one month.",
+      "The second town lies in a rain shadow where descending air warms.",
+      "Its three cloudy days still fit the prediction of fewer clouds."
+    ]
+  },
+  "rates.0.explain": {
+    "topic": 0,
+    "quote": "To compare how often people finished, we also need each group's size.",
+    "steps": [
+      "Two teams start with 20 each. Eight finish in Blue and six in Red.",
+      "A scorer loses half the red start list and reports 6 of 10.",
+      "Restoring the list changes Red’s 60% to 30%, below Blue’s 40%."
+    ]
+  },
+  "rates.1.explain": {
+    "topic": 1,
+    "quote": "Rates put these groups on a common scale.",
+    "steps": [
+      "Suppose 9 of 25 trainees pass, and we want a percentage.",
+      "Multiply both numbers by 4, giving 36 out of 100, or 36 percent.",
+      "Check by reversing, since 36 percent of 25 trainees is 9."
+    ]
+  },
+  "rates.2.explain": {
+    "topic": 2,
+    "quote": "Choose the measure that answers your question.",
+    "steps": [
+      "Suppose Red has 12 finishers of 15, and Blue has 12 of 24.",
+      "Red's finishing rate is 80 percent and Blue's is 50 percent.",
+      "Ask who had more finishers and it is a tie, yet rates differ."
+    ]
+  },
+  "trend.0.explain": {
+    "topic": 0,
+    "quote": "With evenly spaced days, each step to the right covers the same amount of time.",
+    "steps": [
+      "A river rises four centimetres twice. Which rise is faster on average?",
+      "Read the dates. The first takes two days and the second four.",
+      "Two centimetres per day beats one. The same gain can hide a different pace."
+    ]
+  },
+  "trend.1.explain": {
+    "topic": 1,
+    "quote": "Subtract the starting value from the ending value.",
+    "steps": [
+      "Suppose a line goes from 20 to 26, then on to 31.",
+      "The two step changes are 6 and 5, which add to 11.",
+      "Check with end minus start, since 31 minus 20 is also 11."
+    ]
+  },
+  "trend.2.explain": {
+    "topic": 2,
+    "quote": "One falling stretch can be part of an overall rise.",
+    "steps": [
+      "A pond starts 14 cm deep, drops 5 cm, then gains 3 cm.",
+      "It now sits at 12 cm, still 2 cm below its starting level.",
+      "Another 2 cm would only draw level. An overall rise takes more."
+    ]
+  },
+  "winds.0.explain": {
+    "topic": 0,
+    "quote": "We name a wind for the direction it comes from.",
+    "steps": [
+      "A west wind carries a balloon east. Later it returns to its exact starting point.",
+      "The return wind carries it west, so it comes from the east.",
+      "The balloon’s final position alone hides the reversal. Trace each leg separately."
+    ]
+  },
+  "winds.1.explain": {
+    "topic": 1,
+    "quote": "The free end of a flag moves downwind.",
+    "steps": [
+      "Suppose a flag streams east in the morning and south by noon.",
+      "Morning air comes from the west, but noon air comes from the north.",
+      "So a note saying the wind came from the west all day is wrong."
+    ]
+  },
+  "winds.2.explain": {
+    "topic": 2,
+    "quote": "If an arrow shows where air is going, trace backwards along it to find the direction the wind comes from.",
+    "steps": [
+      "Suppose an arrow's tip touches a town, and its tail sits at sea.",
+      "If arrows show where air goes, tracing back leads to the sea.",
+      "So the wind comes from the sea, though the arrow points inland."
+    ]
+  }
+}

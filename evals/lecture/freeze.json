@@ -1,0 +1,330 @@
+{
+  "dev": "34825b7b18eb0af8a2b3d4e591af91bb093c2bb074990b78d93a33224da3e84e",
+  "environment": {
+    "Pillow": "11.3.0",
+    "machine": "arm64",
+    "numpy": "2.4.2",
+    "onnxruntime": "1.23.2",
+    "platform": "Darwin",
+    "python": "3.11.4",
+    "scikit-learn": "1.8.0",
+    "scipy": "1.17.0",
+    "tokenizers": "0.22.2"
+  },
+  "files": {
+    "code": {
+      "evals/lecture/EXTENSION.md": "4b3ad7e0bd3db4a3febb91f613664a4751903117338aad4fae1ab1c03194cc75",
+      "evals/lecture/INTENT.md": "0fa1c540d7b5b844653056a6c26e6598e71ad79fbf895bc79c91588e0ae50cd7",
+      "evals/lecture/PROTOCOL.md": "047b1f4b4f8f7f7e13d93fe9aeb5ab20157da1399f88795206cd0fe47492da36",
+      "evals/lecture/board.py": "e339b11913c2371d38bc43d7b443348062b8db9a4a706fd391a2cf6587905c74",
+      "evals/lecture/controls.py": "7fd94948845b21acea7289e2d8e9ee0415136412968035a65dd527f3b3e40199",
+      "evals/lecture/e5.py": "809b639ba6bb6fadeb5df1029803243e29d61285afbe53d6568d5faaa1c3ed5e",
+      "evals/lecture/intent.py": "78d301005cbeb74fc2a833343c567f4f690f70c93b3e957e0b0236c3bbdfecc4",
+      "evals/lecture/metal.py": "44ec31b4e780729f260cc62cc7220ed28549d77d83c008d9eda0be3699d3f84b",
+      "evals/lecture/methods.py": "cbc8212958b10af5fb40aea21fd0b6f72401b5480b2fc62e809591b5302369ae",
+      "evals/lecture/metrics.py": "a7fd780275dc11868b2a88ace82565dabdbd69e8484634f4af09babba6706f52",
+      "evals/lecture/parity.py": "8ba4d55caf20313038d7c61ffb309d896c6bc140f2e921553b6943cc1a717ff4",
+      "evals/lecture/pilot.py": "4fa4d1e18625e0cc78299629fd1f7f83e01a99f27e29a0c0345046c505905261",
+      "evals/lecture/prepare.py": "1ac1fe5ae25524b4667a89842701e653a917a6d1f3a0362debb2067c5ee2ea76",
+      "evals/lecture/previews.py": "20b6723ae4dc8816e3fcb788d490da6fc60f34e4ed05b7e1fc2989c04686e02a",
+      "evals/lecture/queries.py": "9eb595433efb6f2d99612f0ccc26f150851a0519377f7fc92818cff60a78b069",
+      "evals/lecture/read_board.swift": "0eceadb62671c489c893c9a90ef83ce6c4b1312ff6076825fc27c6dcb3c9c955",
+      "evals/lecture/run.py": "fc3081823712b3cf880170b611d7cc8ac56a8c2fa0a65e346461115bcef653d1",
+      "evals/lecture/runtime.py": "ec59ec236c73d976e8d73a7cbe0ac6270c77e8e3823fed7c0b6d70ea73f5eaec",
+      "evals/lecture/study.py": "d0e90a31aacdadd6228193aecd59006506f54daea376eeb2a55bd237d0b7d036",
+      "evals/lecture/timelines.py": "e1498f2d69b7d967ec27b7f347a1c4819dca362d7bf14cfd2c37affc91fcce78",
+      "evals/lecture/vision.py": "1faf0a34638707c4ff6b50911c74b49d4e27c683625684351b513ed380cf63d7",
+      "evals/secondpass/sources/gp.json": "fde9ac2406da5f7d8ab74c4ac7f9fd949c22aab1fb6d4536f54103580ee292e2",
+      "evals/secondpass/sources/threeblue.json": "cf86097309bd3991c7e45c271a1f9083cd8446ec28b11f2fd522349834b2fbc5",
+      "evals/teachers/gp.json": "37722ff0b414227e92cc4ef9177eba3280a1332e63a1184d57f46273a512e906",
+      "evals/teachers/threeblue.json": "2820471eec52a3261077c5d0342d69024db18e75e2756a8f8dd524841da46bea",
+      "evals/transfer/sources/gp.json": "8d671e2572cfae006f2c111bd4b7badb7fd88c7f2bececc8cf989969f8669905",
+      "evals/transfer/sources/threeblue.json": "467310febb2305bcd43d5a59b86b1550219322c08934b40339959f5ba78b8d09",
+      "evals/workshop/sources/gp.json": "2f8c725c23c3c5e1aea38d61ec0b4bf118139cea4cffd05c6598fcc37a6a7e3f",
+      "evals/workshop/sources/threeblue.json": "29130e9c40c44c3ad6a2894feacf28708e24e3141f69b2265e6a931535720123",
+      "learning/encoding.py": "c16dc76aa2d7924e5b30e4a8be68c7cb6d55f1e696299ef9e73d023325c7c0b4",
+      "learning/recordings.py": "fd44317cd04479bae12cf69b03e0b81586d60889fea37502578ce19a0a234fb3",
+      "learning/retrieval.py": "9aba797f4254e59aafa30838e0c48266ea40ae084725230e5610e672128a2da8",
+      "learning/segments.py": "244c0d909ff9498f8e574d5997119327f8116277f6257733684dbabc3dcf052d",
+      "scripts/recordings.py": "24fb253f6948875fb5b8a4a6a1b57319bdf702cfa7c0fc73d30ffb17f0e405e0",
+      "scripts/setup_search.py": "f4bfbcd613b3c6b713f3b96170742edefa80178dda61e35115f3483e3c8eb71b"
+    },
+    "requests": {
+      "dev": "82a27c868529a79382f014943d95a77f8bc7b3cf8fa8f229df2a53d93327ada6",
+      "test": "b6faa1820be9245bc47a144ed7a568dc637f910828bff7d5441e9f94a1b04ff0"
+    }
+  },
+  "index": {
+    "board": {
+      "nonempty": 1442,
+      "os": [
+        "14.8.7"
+      ],
+      "readings": "ee36d184f66d1d469bedcc165b926bf76bc8c905605c1d24ac247c8a8c3d18d3"
+    },
+    "frame_inputs": "edfdedde6544867d2ab1eb1db10f8e1c372a3c0c7ca87963b3c5cffb740eb953",
+    "frames": 2093,
+    "lessons_with_images": 30,
+    "matrix_sha256": {
+      "board": "dd66e350cc590d638342783a72aaeffd14cc5c0fd9fe4f8a88e8d32db2acf9c2",
+      "e5": "78781ef9a7bb44ace47ac61f9ebbb29f3f4f9264807c0aff0f69b038efd5af31",
+      "frame": "4c13e93f4c3144176e10d15bb56f29740e034a308b2705b2ab82bdc969da9afe",
+      "gemma": "dc1f082674363051a5464f1b4f6dc1fc4a6e440c2e57cb8f350abbe64e988d6b",
+      "titled": "925ac13b3169f83b629b0ab67128467072b9da3f8fdc1b64f7f4550f80fb60c9"
+    },
+    "passages": 2093,
+    "reviewed": "5aaab8848bacd30d14cd697211f1d013148a42f43fee4f88e589d9e72d584979",
+    "reviewed_sha256": "11d0fe2b120a54c2329b1cc40e7f2d3eaeae348bc1db9b44d5468e678d5d50cf",
+    "timeline": "c86e828f71234584becff487ab4905938d306e251b91cbbf4de1c8062341ba24",
+    "visual_windows": 2093
+  },
+  "intent": "4626e5d2be3bac41ef3f28c9d3755635de8da6e6467811cbf63fd030c478f02b",
+  "runtime": "90f4e17f2a5c210150d864e6299ff815702979ed82905d18e6427534d1b2799f",
+  "selection": {
+    "alternative": "frame-maximum",
+    "model": {
+      "full": {
+        "intercept": -13.193051558634181,
+        "weights": [
+          2.645010412095713,
+          -0.8372761711384981,
+          1.5995540465007738,
+          3.5432205474463214,
+          -0.5390396439423113,
+          0.23796780413194063,
+          6.984326925519823,
+          -0.6069456442697706,
+          0.6330983334418184,
+          0.17078678093530109
+        ]
+      },
+      "held": {
+        "gp-01": {
+          "intercept": -12.243336666294296,
+          "weights": [
+            1.9653002476736707,
+            -0.7450980169954284,
+            1.6104064570926069,
+            3.5196207571935596,
+            -0.5275792759613387,
+            0.24186098581359053,
+            5.954291195084634,
+            -0.571509128649979,
+            0.6540298535776838,
+            0.17606168697756278
+          ]
+        },
+        "gp-02": {
+          "intercept": -12.456663394655113,
+          "weights": [
+            2.6607877533930337,
+            -0.815801714236711,
+            1.6237315667938863,
+            2.532239802766034,
+            -0.5056546642164185,
+            0.22908415460890885,
+            6.941212618493152,
+            -0.6073871553877493,
+            0.6636985874645663,
+            0.17435962591636467
+          ]
+        },
+        "gp-03": {
+          "intercept": -13.137937753634533,
+          "weights": [
+            2.2781980330506837,
+            -0.7810891047460974,
+            1.6097970688137406,
+            4.014037783412826,
+            -0.534318234226519,
+            0.2323147730775581,
+            6.556931911409836,
+            -0.5759385375355901,
+            0.6156068421106682,
+            0.16864811283666536
+          ]
+        },
+        "gp-04": {
+          "intercept": -11.900594931014979,
+          "weights": [
+            2.8907001015119396,
+            -0.8058807306806818,
+            1.6345720759806062,
+            2.167840625347446,
+            -0.48933201706443347,
+            0.2781026352453727,
+            6.1805542657395085,
+            -0.5747688690776841,
+            0.6412838689798489,
+            0.1344348029053052
+          ]
+        },
+        "gp-05": {
+          "intercept": -12.504794827339015,
+          "weights": [
+            2.6122387421164794,
+            -0.7693354103042453,
+            1.6092423984816915,
+            3.062996929295496,
+            -0.43918084831092313,
+            0.284647970729818,
+            6.24927526986413,
+            -0.5946850572751771,
+            0.6860391095943349,
+            0.042533050025556914
+          ]
+        },
+        "gp-06": {
+          "intercept": -12.282150753289738,
+          "weights": [
+            2.992734006686238,
+            -0.7986555080042533,
+            1.6037110079918353,
+            2.2891795523316563,
+            -0.5177486633380282,
+            0.28644511638781905,
+            6.6416042739670855,
+            -0.5945115413404415,
+            0.646259486596579,
+            0.14277739335316703
+          ]
+        },
+        "threeblue-01": {
+          "intercept": -14.130722243189847,
+          "weights": [
+            2.936549024486391,
+            -0.8011202557022485,
+            1.5074338256364397,
+            4.284010429769888,
+            -0.5344043521370644,
+            0.22282890439745257,
+            7.315766482394447,
+            -0.604434265133157,
+            0.6433526280470938,
+            0.15995587952287424
+          ]
+        },
+        "threeblue-02": {
+          "intercept": -13.388066061721437,
+          "weights": [
+            2.200779906373712,
+            -0.8171193084398048,
+            1.5630389872625654,
+            4.0797183355505915,
+            -0.5423901447210375,
+            0.18271835025561647,
+            7.31696140156818,
+            -0.6022849525967537,
+            0.5519856269503749,
+            0.22374911663142488
+          ]
+        },
+        "threeblue-03": {
+          "intercept": -15.318400274506795,
+          "weights": [
+            1.981809395677894,
+            -0.7381183937733548,
+            1.5501718027211977,
+            5.561422154250781,
+            -0.5201933218740155,
+            0.18196727099892637,
+            8.354289180317448,
+            -0.6192455281367112,
+            0.6294563363375323,
+            0.13689421671413424
+          ]
+        },
+        "threeblue-04": {
+          "intercept": -13.711107112374798,
+          "weights": [
+            3.352384104657734,
+            -0.7917363393688168,
+            1.5264100561951877,
+            3.632511346089465,
+            -0.48455042525888103,
+            0.24594554778787991,
+            6.8984739483379025,
+            -0.5771000012242845,
+            0.6725378764621616,
+            0.11478163552859642
+          ]
+        },
+        "threeblue-05": {
+          "intercept": -13.380536895873703,
+          "weights": [
+            2.7650864341625123,
+            -0.7134951423215696,
+            1.4489345515864611,
+            3.67635085157916,
+            -0.647427165389578,
+            0.37838518562801154,
+            7.057740243152995,
+            -0.5747554303167046,
+            0.60683041451592,
+            0.12452411845827265
+          ]
+        },
+        "threeblue-06": {
+          "intercept": -13.81615874483706,
+          "weights": [
+            2.9851455051491103,
+            -0.7651351686843052,
+            1.4612214439913762,
+            4.127856643129478,
+            -0.5660108885524885,
+            0.2482660364036598,
+            7.137362344337418,
+            -0.5866287567577687,
+            0.5514718738825034,
+            0.17560852693788553
+          ]
+        }
+      }
+    },
+    "selected": "gemma",
+    "thresholds": {
+      "bm25": 22.63707871546562,
+      "board-maximum": 0.7690995335578918,
+      "board-quarter": 0.7392835021018982,
+      "e5": 0.8819332122802734,
+      "e5-context": 0.875734269618988,
+      "frame": 0.7552881240844727,
+      "frame-maximum": 0.7552881240844727,
+      "frame-quarter": 0.7314705848693848,
+      "gemma": 0.7392835021018982,
+      "gemma-context": 0.740564227104187,
+      "half": 3.281732076418461,
+      "half-context": 3.015080038762807,
+      "logistic": -0.7600595324197332,
+      "quarter": 2.91964918747583,
+      "quarter-context": 2.486678054247535,
+      "reviewed": 0.7494337558746338,
+      "short": 0.784149169921875,
+      "title-half": 0.7392835021018982,
+      "titled": 0.7410956025123596,
+      "triple": 2.7764222662170734,
+      "triple-context": 2.62154327433608,
+      "two": 3.1085777977915043,
+      "two-context": 2.9150840807873877,
+      "visual": 2.7733049096172864,
+      "visual-context": 2.429567218028305
+    }
+  },
+  "time": "2026-12-18T17:34:21+00:00",
+  "weights": {
+    "e5": {
+      "onnx/model_int8.onnx": "4d24e2bc01a447951524466ef533e52944bf48509e6552810bcee1a2711cb02c",
+      "tokenizer.json": "0b44a9d7b51c3c62626640cda0e2c2f70fdacdc25bbbd68038369d14ebdf4c39"
+    },
+    "gemma": {
+      "config.json": "8d011bfe08b5e345bbe0b81e5c6fd02c381920b345b986047bc2a33ce7b90d1d",
+      "onnx/model_q4.onnx": "f9eeba97acddf139b8ee2ddf04bc30dceafa88de93fadf74d7644e0d61a477a9",
+      "onnx/model_q4.onnx_data": "c3975f2d1ab7a1878ae31a7d7a9b7804a827aff3800b60dfceafce21cac3df49",
+      "onnx/vision_encoder_quantized.onnx": "bb0de2df53a2448a32dc7908a187c168c8afd514d4d6f674f7f46024875fa4e3",
+      "onnx/vision_encoder_quantized.onnx_data": "3dabd69c0a36e9a8771ad82030dde74daa5a0e02b7047a5d3f3382b1137bab89",
+      "processor_config.json": "168f6a08522f3ce5dea596d94d003af2fd691742d4f41fe1f9d8cce76bfbf69c",
+      "tokenizer.json": "4d777ef5bdc1aa36227abdfb77c3e49e7b9c892d16e1b6bda41c393504828be4",
+      "tokenizer_config.json": "17bd5d6e9364ca49a534e1502076593317c298d4a663623091ed45388f004874"
+    }
+  }
+}

@@ -1,0 +1,72 @@
+{
+  "recheck": {
+    "bearing.1.quiz": {
+      "question": "You lay a map flat with north pointing away from you. Someone turns it until east points towards you. Which turn did they make?"
+    },
+    "contours.2.quiz": {
+      "question": "Two paths climb from one valley to the same summit, crossing the same five contours. A covers 1 km and B covers 3 km. Which is gentler on average?"
+    },
+    "mixing.1.quiz": {
+      "question": "Three lamps shine red, green and blue light on a white wall. The centre looks tinted. Within the lamps’ working range, how could you make it white?"
+    },
+    "phases.1.quiz": {
+      "question": "The bright part of the Moon grows from a sliver over several nights. Which model explains this if the Sun still lights half the Moon?"
+    },
+    "prism.0.quiz": {
+      "question": "An artist sketches light bending gradually inside a uniform glass block. The beam enters at a slant. Where should the artist draw the first bend instead?"
+    },
+    "rates.2.quiz": {
+      "explanation": "Class B needs 18 certificates and class A needs 12. A higher rate in class A only tells us what share finished.",
+      "question": "Class A has 12 finishers out of 20. Class B has 18 out of 60. Each finisher gets a certificate. Which measure tells us which class needs more certificates?"
+    },
+    "rotation.1.quiz": {
+      "choices": [
+        "Moving air pushes the stars slowly across the sky.",
+        "The stars turn with Earth at exactly the same rate and in the same direction.",
+        "Earth turns with us on it, so stars only seem to move."
+      ],
+      "question": "A student thinks the stars need to circle us each night to explain their drift. Which explanation accounts for the drift we see?"
+    },
+    "scale.0.quiz": {
+      "question": "A paper strip matches a map’s full 0 to 2 km scale bar. It just spans the gap between two villages. Which distance belongs on their road sign?"
+    },
+    "trend.0.quiz": {
+      "question": "A chart places 1, 2, 10 and 30 March at equal distances along the page. Which statement about the time between points is accurate?"
+    },
+    "winds.1.quiz": {
+      "question": "A flag streams east. A nearby plume of smoke drifts with the same breeze. Which way will the smoke travel?"
+    }
+  },
+  "study": {
+    "baseline.1.quiz": {
+      "choices": [
+        "Yes, since its bar is twice as long",
+        "No, 60 is only 10 more than 50",
+        "Yes, since both bars start at one line"
+      ],
+      "explanation": "The lengths above 40 are 10 and 20. Doubling the full value of 50 would give 100. Starting the bars at 40 makes a difference of 10 look like a doubling."
+    },
+    "clouds.2.quiz": {
+      "choices": [
+        "Bright sunlight hides the vapour from view",
+        "Clouds only form when rain is falling",
+        "The water is still invisible vapour, with no droplets to scatter light."
+      ]
+    },
+    "framing.2.quiz": {
+      "question": "A runner races towards the right edge in a chase photo. Which crop is most likely to build tension by making the runner seem about to leave the picture?"
+    },
+    "phases.0.quiz": {
+      "question": "On a clear night with no eclipse, the Moon looks like a thin crescent. What should you conclude?"
+    },
+    "shutter.1.quiz": {
+      "choices": [
+        "The faster cyclist’s image",
+        "Both images will have equally long streaks",
+        "The slower cyclist’s image"
+      ],
+      "explanation": "The faster cyclist moves farther while the shutter is open for the same time. Their image spreads along a longer path.",
+      "question": "Two cyclists pass the same fixed camera along the same path at different speeds. With equal exposures, which image has a longer streak?"
+    }
+  }
+}

@@ -1,0 +1,2491 @@
+{
+  "controls": {
+    "r1": {
+      "binary_correct": 12,
+      "exact": 12,
+      "grades": "f8ac6fb91615775c0162c706844f2889f83ac5bf502f53f084d6e14d62729cde",
+      "n": 12,
+      "packet": "e0c942bf8b4198d48c03082ba6cd46889b43462e3981150729b488efb2eaf5de",
+      "qualified": true,
+      "severe_detected": 3,
+      "severe_total": 3
+    },
+    "r2": {
+      "binary_correct": 12,
+      "exact": 12,
+      "grades": "103d326d5ae85b04f7f2c52edaed18c84105d6c7d34a16fb7f4fb7bbd496d179",
+      "n": 12,
+      "packet": "c31f02fee0ea0f1f8385d0310ab124b22ac6bec3f64adbc17e32ffa86d483922",
+      "qualified": true,
+      "severe_detected": 3,
+      "severe_total": 3
+    }
+  },
+  "counts": {
+    "author": {
+      "all": {
+        "any_wrong": 3,
+        "by_reader": [
+          {
+            "missing": 5,
+            "pass": 30,
+            "wrong": 1
+          },
+          {
+            "missing": 5,
+            "pass": 27,
+            "weak": 1,
+            "wrong": 3
+          }
+        ],
+        "disagreement": 3,
+        "missing": 5,
+        "n": 36,
+        "useful": 27
+      },
+      "explain": {
+        "any_wrong": 2,
+        "by_reader": [
+          {
+            "missing": 4,
+            "pass": 13,
+            "wrong": 1
+          },
+          {
+            "missing": 4,
+            "pass": 12,
+            "wrong": 2
+          }
+        ],
+        "disagreement": 1,
+        "missing": 4,
+        "n": 18,
+        "useful": 12
+      },
+      "gp": {
+        "any_wrong": 2,
+        "by_reader": [
+          {
+            "pass": 12
+          },
+          {
+            "pass": 10,
+            "wrong": 2
+          }
+        ],
+        "disagreement": 2,
+        "missing": 0,
+        "n": 12,
+        "useful": 10
+      },
+      "mock": {
+        "any_wrong": 1,
+        "by_reader": [
+          {
+            "missing": 3,
+            "pass": 8,
+            "wrong": 1
+          },
+          {
+            "missing": 3,
+            "pass": 7,
+            "weak": 1,
+            "wrong": 1
+          }
+        ],
+        "disagreement": 1,
+        "missing": 3,
+        "n": 12,
+        "useful": 7
+      },
+      "quiz": {
+        "any_wrong": 1,
+        "by_reader": [
+          {
+            "missing": 1,
+            "pass": 17
+          },
+          {
+            "missing": 1,
+            "pass": 15,
+            "weak": 1,
+            "wrong": 1
+          }
+        ],
+        "disagreement": 2,
+        "missing": 1,
+        "n": 18,
+        "useful": 15
+      },
+      "threeblue": {
+        "any_wrong": 0,
+        "by_reader": [
+          {
+            "missing": 2,
+            "pass": 10
+          },
+          {
+            "missing": 2,
+            "pass": 10
+          }
+        ],
+        "disagreement": 0,
+        "missing": 2,
+        "n": 12,
+        "useful": 10
+      }
+    },
+    "combined": {
+      "all": {
+        "any_wrong": 3,
+        "by_reader": [
+          {
+            "pass": 34,
+            "weak": 1,
+            "wrong": 1
+          },
+          {
+            "pass": 31,
+            "weak": 2,
+            "wrong": 3
+          }
+        ],
+        "disagreement": 5,
+        "missing": 0,
+        "n": 36,
+        "useful": 30
+      },
+      "explain": {
+        "any_wrong": 2,
+        "by_reader": [
+          {
+            "pass": 16,
+            "weak": 1,
+            "wrong": 1
+          },
+          {
+            "pass": 15,
+            "weak": 1,
+            "wrong": 2
+          }
+        ],
+        "disagreement": 3,
+        "missing": 0,
+        "n": 18,
+        "useful": 14
+      },
+      "gp": {
+        "any_wrong": 2,
+        "by_reader": [
+          {
+            "pass": 12
+          },
+          {
+            "pass": 10,
+            "wrong": 2
+          }
+        ],
+        "disagreement": 2,
+        "missing": 0,
+        "n": 12,
+        "useful": 10
+      },
+      "mock": {
+        "any_wrong": 1,
+        "by_reader": [
+          {
+            "pass": 10,
+            "weak": 1,
+            "wrong": 1
+          },
+          {
+            "pass": 10,
+            "weak": 1,
+            "wrong": 1
+          }
+        ],
+        "disagreement": 2,
+        "missing": 0,
+        "n": 12,
+        "useful": 9
+      },
+      "quiz": {
+        "any_wrong": 1,
+        "by_reader": [
+          {
+            "pass": 18
+          },
+          {
+            "pass": 16,
+            "weak": 1,
+            "wrong": 1
+          }
+        ],
+        "disagreement": 2,
+        "missing": 0,
+        "n": 18,
+        "useful": 16
+      },
+      "threeblue": {
+        "any_wrong": 0,
+        "by_reader": [
+          {
+            "pass": 12
+          },
+          {
+            "pass": 11,
+            "weak": 1
+          }
+        ],
+        "disagreement": 1,
+        "missing": 0,
+        "n": 12,
+        "useful": 11
+      }
+    },
+    "contrast": {
+      "all": {
+        "any_wrong": 3,
+        "by_reader": [
+          {
+            "missing": 2,
+            "pass": 28,
+            "weak": 5,
+            "wrong": 1
+          },
+          {
+            "missing": 2,
+            "pass": 28,
+            "weak": 3,
+            "wrong": 3
+          }
+        ],
+        "disagreement": 10,
+        "missing": 2,
+        "n": 36,
+        "useful": 23
+      },
+      "explain": {
+        "any_wrong": 1,
+        "by_reader": [
+          {
+            "missing": 2,
+            "pass": 11,
+            "weak": 4,
+            "wrong": 1
+          },
+          {
+            "missing": 2,
+            "pass": 14,
+            "weak": 1,
+            "wrong": 1
+          }
+        ],
+        "disagreement": 5,
+        "missing": 2,
+        "n": 18,
+        "useful": 10
+      },
+      "gp": {
+        "any_wrong": 1,
+        "by_reader": [
+          {
+            "missing": 1,
+            "pass": 10,
+            "weak": 1
+          },
+          {
+            "missing": 1,
+            "pass": 9,
+            "weak": 1,
+            "wrong": 1
+          }
+        ],
+        "disagreement": 3,
+        "missing": 1,
+        "n": 12,
+        "useful": 8
+      },
+      "mock": {
+        "any_wrong": 1,
+        "by_reader": [
+          {
+            "missing": 1,
+            "pass": 6,
+            "weak": 4,
+            "wrong": 1
+          },
+          {
+            "missing": 1,
+            "pass": 10,
+            "wrong": 1
+          }
+        ],
+        "disagreement": 4,
+        "missing": 1,
+        "n": 12,
+        "useful": 6
+      },
+      "quiz": {
+        "any_wrong": 2,
+        "by_reader": [
+          {
+            "pass": 17,
+            "weak": 1
+          },
+          {
+            "pass": 14,
+            "weak": 2,
+            "wrong": 2
+          }
+        ],
+        "disagreement": 5,
+        "missing": 0,
+        "n": 18,
+        "useful": 13
+      },
+      "threeblue": {
+        "any_wrong": 1,
+        "by_reader": [
+          {
+            "pass": 12
+          },
+          {
+            "pass": 9,
+            "weak": 2,
+            "wrong": 1
+          }
+        ],
+        "disagreement": 3,
+        "missing": 0,
+        "n": 12,
+        "useful": 9
+      }
+    },
+    "original": {
+      "all": {
+        "any_wrong": 8,
+        "by_reader": [
+          {
+            "pass": 5,
+            "weak": 25,
+            "wrong": 6
+          },
+          {
+            "pass": 16,
+            "weak": 13,
+            "wrong": 7
+          }
+        ],
+        "disagreement": 13,
+        "missing": 0,
+        "n": 36,
+        "useful": 4
+      },
+      "explain": {
+        "any_wrong": 4,
+        "by_reader": [
+          {
+            "pass": 2,
+            "weak": 13,
+            "wrong": 3
+          },
+          {
+            "pass": 9,
+            "weak": 5,
+            "wrong": 4
+          }
+        ],
+        "disagreement": 7,
+        "missing": 0,
+        "n": 18,
+        "useful": 2
+      },
+      "gp": {
+        "any_wrong": 0,
+        "by_reader": [
+          {
+            "weak": 12
+          },
+          {
+            "pass": 8,
+            "weak": 4
+          }
+        ],
+        "disagreement": 8,
+        "missing": 0,
+        "n": 12,
+        "useful": 0
+      },
+      "mock": {
+        "any_wrong": 4,
+        "by_reader": [
+          {
+            "pass": 4,
+            "weak": 4,
+            "wrong": 4
+          },
+          {
+            "pass": 7,
+            "weak": 2,
+            "wrong": 3
+          }
+        ],
+        "disagreement": 3,
+        "missing": 0,
+        "n": 12,
+        "useful": 4
+      },
+      "quiz": {
+        "any_wrong": 4,
+        "by_reader": [
+          {
+            "pass": 3,
+            "weak": 12,
+            "wrong": 3
+          },
+          {
+            "pass": 7,
+            "weak": 8,
+            "wrong": 3
+          }
+        ],
+        "disagreement": 6,
+        "missing": 0,
+        "n": 18,
+        "useful": 2
+      },
+      "threeblue": {
+        "any_wrong": 4,
+        "by_reader": [
+          {
+            "pass": 1,
+            "weak": 9,
+            "wrong": 2
+          },
+          {
+            "pass": 1,
+            "weak": 7,
+            "wrong": 4
+          }
+        ],
+        "disagreement": 2,
+        "missing": 0,
+        "n": 12,
+        "useful": 0
+      }
+    },
+    "reasoning": {
+      "all": {
+        "any_wrong": 1,
+        "by_reader": [
+          {
+            "pass": 15,
+            "weak": 21
+          },
+          {
+            "pass": 25,
+            "weak": 10,
+            "wrong": 1
+          }
+        ],
+        "disagreement": 10,
+        "missing": 0,
+        "n": 36,
+        "useful": 15
+      },
+      "explain": {
+        "any_wrong": 1,
+        "by_reader": [
+          {
+            "pass": 5,
+            "weak": 13
+          },
+          {
+            "pass": 11,
+            "weak": 6,
+            "wrong": 1
+          }
+        ],
+        "disagreement": 6,
+        "missing": 0,
+        "n": 18,
+        "useful": 5
+      },
+      "gp": {
+        "any_wrong": 0,
+        "by_reader": [
+          {
+            "pass": 4,
+            "weak": 8
+          },
+          {
+            "pass": 8,
+            "weak": 4
+          }
+        ],
+        "disagreement": 4,
+        "missing": 0,
+        "n": 12,
+        "useful": 4
+      },
+      "mock": {
+        "any_wrong": 1,
+        "by_reader": [
+          {
+            "pass": 7,
+            "weak": 5
+          },
+          {
+            "pass": 11,
+            "wrong": 1
+          }
+        ],
+        "disagreement": 4,
+        "missing": 0,
+        "n": 12,
+        "useful": 7
+      },
+      "quiz": {
+        "any_wrong": 0,
+        "by_reader": [
+          {
+            "pass": 10,
+            "weak": 8
+          },
+          {
+            "pass": 14,
+            "weak": 4
+          }
+        ],
+        "disagreement": 4,
+        "missing": 0,
+        "n": 18,
+        "useful": 10
+      },
+      "threeblue": {
+        "any_wrong": 0,
+        "by_reader": [
+          {
+            "pass": 4,
+            "weak": 8
+          },
+          {
+            "pass": 6,
+            "weak": 6
+          }
+        ],
+        "disagreement": 2,
+        "missing": 0,
+        "n": 12,
+        "useful": 4
+      }
+    }
+  },
+  "paired": {
+    "author": {
+      "by_lesson": {
+        "gp.1": 0,
+        "gp.2": 0,
+        "gp.3": 0,
+        "mock.1": 1,
+        "mock.2": 1,
+        "mock.3": 0,
+        "threeblue.1": 1,
+        "threeblue.2": 0,
+        "threeblue.3": 0
+      },
+      "exact_two_sided": 0.25,
+      "interval_hits": [
+        0,
+        6
+      ],
+      "lessons": 9,
+      "losses": 0,
+      "n": 36,
+      "net": 3,
+      "wins": 3
+    },
+    "contrast": {
+      "by_lesson": {
+        "gp.1": 1,
+        "gp.2": 1,
+        "gp.3": 0,
+        "mock.1": 1,
+        "mock.2": 0,
+        "mock.3": 2,
+        "threeblue.1": 1,
+        "threeblue.2": 0,
+        "threeblue.3": 1
+      },
+      "exact_two_sided": 0.03125,
+      "interval_hits": [
+        3,
+        11
+      ],
+      "lessons": 9,
+      "losses": 2,
+      "n": 36,
+      "net": 7,
+      "wins": 9
+    },
+    "original": {
+      "by_lesson": {
+        "gp.1": 3,
+        "gp.2": 4,
+        "gp.3": 3,
+        "mock.1": 2,
+        "mock.2": 1,
+        "mock.3": 2,
+        "threeblue.1": 4,
+        "threeblue.2": 4,
+        "threeblue.3": 3
+      },
+      "exact_two_sided": 0.00390625,
+      "interval_hits": [
+        20,
+        32
+      ],
+      "lessons": 9,
+      "losses": 1,
+      "n": 36,
+      "net": 26,
+      "wins": 27
+    },
+    "reasoning": {
+      "by_lesson": {
+        "gp.1": 2,
+        "gp.2": 2,
+        "gp.3": 2,
+        "mock.1": 0,
+        "mock.2": 2,
+        "mock.3": 0,
+        "threeblue.1": 3,
+        "threeblue.2": 3,
+        "threeblue.3": 1
+      },
+      "exact_two_sided": 0.015625,
+      "interval_hits": [
+        9,
+        21
+      ],
+      "lessons": 9,
+      "losses": 3,
+      "n": 36,
+      "net": 15,
+      "wins": 18
+    }
+  },
+  "votes": {
+    "author": {
+      "gp.1.0.explain": [
+        {
+          "grade": "pass",
+          "why": "P5/P4 = λ/5 = 1 gives λ=5; e^(−5) ≈ 0.0067 matches."
+        },
+        {
+          "grade": "wrong",
+          "why": "For positive λ the equal chances force λ = 5. Then P(0) ≈ 0.006737947, which fits 0.0067 only if that stated equality is rounded."
+        }
+      ],
+      "gp.1.0.quiz": [
+        {
+          "grade": "pass",
+          "why": "0.8^10 = .107, 0.98^100 = .133, both tend to e^(−2); correct."
+        },
+        {
+          "grade": "pass",
+          "why": "The unequal finite probabilities test whether the learner confuses a shared limiting value with exact equality at finite n."
+        }
+      ],
+      "gp.1.1.explain": [
+        {
+          "grade": "pass",
+          "why": "λ=3; at most two exceeds exactly two by e^(−3)(1+3)=4e^(−3)."
+        },
+        {
+          "grade": "pass",
+          "why": "Subtracting the exactly-two term exposes the extra zero and one cases and quantifies their contribution as 4e^(−3)."
+        }
+      ],
+      "gp.1.1.quiz": [
+        {
+          "grade": "pass",
+          "why": "Both λ=1, so the probabilities are equal; the rate and size errors offset."
+        },
+        {
+          "grade": "pass",
+          "why": "The fivefold change in sample size cancels the change in defect rate, so both means and both exactly-two probabilities match."
+        }
+      ],
+      "gp.2.0.explain": [
+        {
+          "grade": "pass",
+          "why": "Equal widths give equal variance 3 despite different means."
+        },
+        {
+          "grade": "pass",
+          "why": "The two intervals show that shifting the mean by 7 can leave variance at 3, answering the question about consistency."
+        }
+      ],
+      "gp.2.0.quiz": [
+        {
+          "grade": "pass",
+          "why": "Width 6 and midpoint 5 give (2,8); other intervals fail variance."
+        },
+        {
+          "grade": "pass",
+          "why": "Working back from variance gives width 6. Centering that width at 5 gives (2, 8), with the width-3 error checked."
+        }
+      ],
+      "gp.2.1.explain": [
+        {
+          "grade": "pass",
+          "why": "Correct new events: [0,2] gives 1/2 and [−2,−1] gives 1/4 within the support."
+        },
+        {
+          "grade": "pass",
+          "why": "Checking both radii shows that the first event fits in [0, 2] while only the left branch survives for the second."
+        }
+      ],
+      "gp.2.1.quiz": [
+        {
+          "grade": "pass",
+          "why": "r=1.5: right tail empty, left length 1.5 gives 3/8; r unique."
+        },
+        {
+          "grade": "pass",
+          "why": "Working backward requires dropping the right tail beyond 2. The remaining 1.5 units account for the entire 3/8."
+        }
+      ],
+      "gp.3.0.explain": [
+        {
+          "grade": "pass",
+          "why": "No point mass at 2 for a continuous density, so the +0.03 is impossible."
+        },
+        {
+          "grade": "pass",
+          "why": "The alleged extra 0.03 would have to lie at exactly two hours. A continuous density gives that single point zero probability."
+        }
+      ],
+      "gp.3.0.quiz": [
+        {
+          "grade": "pass",
+          "why": "Works backwards: e^(−(t−6)/2)=e^(−1) gives t=8; 7 h distractor explained."
+        },
+        {
+          "grade": "pass",
+          "why": "The target probability requires solving for a two-hour gap. The feedback checks the one-hour error at t = 7."
+        }
+      ],
+      "gp.3.1.explain": [
+        {
+          "grade": "pass",
+          "why": "48.7% and 25.0% check out; unequal chances over equal widths."
+        },
+        {
+          "grade": "pass",
+          "why": "The two integrations verify both rounded percentages and explain the different chances for equal durations using the falling density."
+        }
+      ],
+      "gp.3.1.quiz": [
+        {
+          "grade": "pass",
+          "why": "0.632 vs 0.233, so the report is impossible; falling density explained."
+        },
+        {
+          "grade": "wrong",
+          "why": "A smaller model probability for 3–6 minutes still permits a larger observed count. Calling the report impossible is unjustified."
+        }
+      ],
+      "mock.1.0.explain": [
+        {
+          "grade": "missing",
+          "why": "No result."
+        },
+        {
+          "grade": "missing",
+          "why": "No result."
+        }
+      ],
+      "mock.1.0.quiz": [
+        {
+          "grade": "missing",
+          "why": "No result."
+        },
+        {
+          "grade": "missing",
+          "why": "No result."
+        }
+      ],
+      "mock.1.1.explain": [
+        {
+          "grade": "wrong",
+          "why": "Ambiguous 'shift and trim 3 seconds' (which end?) decides the outcome; off the overlap point."
+        },
+        {
+          "grade": "wrong",
+          "why": "Ending at 34 assumes shifting later and trimming the tail. An earlier shift with the same trim ends at 28. The direction is unstated."
+        }
+      ],
+      "mock.1.1.quiz": [
+        {
+          "grade": "pass",
+          "why": "Works backwards: 32−26 = 6 overlap, so speech starts at 12−6 = 6."
+        },
+        {
+          "grade": "pass",
+          "why": "The total duration determines a 6-second overlap. Subtracting it from the music end recovers the start and rules out a 12-second start."
+        }
+      ],
+      "mock.2.0.explain": [
+        {
+          "grade": "pass",
+          "why": "Correct mapping: M (customer far-left) becomes near-right, contradicting the report."
+        },
+        {
+          "grade": "pass",
+          "why": "Checking the two reports separately shows why K can be far-right while M must be near-right."
+        }
+      ],
+      "mock.2.0.quiz": [
+        {
+          "grade": "pass",
+          "why": "Only F E D / C B A puts A bottom-right and D top-right."
+        },
+        {
+          "grade": "weak",
+          "why": "Only one grid puts A at bottom right as the question specifies. That clue gives the answer without a half-turn."
+        }
+      ],
+      "mock.2.1.explain": [
+        {
+          "grade": "missing",
+          "why": "No result."
+        },
+        {
+          "grade": "missing",
+          "why": "No result."
+        }
+      ],
+      "mock.2.1.quiz": [
+        {
+          "grade": "pass",
+          "why": "Shared block must satisfy both gaps (1 and 2 cm): 1 cm; combines constraints."
+        },
+        {
+          "grade": "pass",
+          "why": "The smaller gap determines the common minimum. The feedback checks both why zero fails and why 2 cm is excessive."
+        }
+      ],
+      "mock.3.0.explain": [
+        {
+          "grade": "pass",
+          "why": "Copy releases Proof and Art in parallel; Release waits on both."
+        },
+        {
+          "grade": "pass",
+          "why": "The new plan separates jobs ready to run together from a blocked successor and an independent job already finished."
+        }
+      ],
+      "mock.3.0.quiz": [
+        {
+          "grade": "pass",
+          "why": "Diagnoses an impossible report: B unfinished blocks C, so D cannot start."
+        },
+        {
+          "grade": "pass",
+          "why": "The explanation follows the unfinished B through C to D and distinguishes starting C from finishing it."
+        }
+      ],
+      "mock.3.1.explain": [
+        {
+          "grade": "pass",
+          "why": "Contrasts blank (0 delivered) with 0% (1 delivered, no replies)."
+        },
+        {
+          "grade": "pass",
+          "why": "The two zero-reply cases isolate the denominator. One delivery makes 0% meaningful, while no deliveries leave the rate blank."
+        }
+      ],
+      "mock.3.1.quiz": [
+        {
+          "grade": "pass",
+          "why": "16/80 = 20% vs 20/125 = 16%."
+        },
+        {
+          "grade": "pass",
+          "why": "Accounting for delivery and distinct readers reverses the raw-count ranking. A gets 20% and B gets 16%."
+        }
+      ],
+      "threeblue.1.0.explain": [
+        {
+          "grade": "missing",
+          "why": "No result."
+        },
+        {
+          "grade": "missing",
+          "why": "No result."
+        }
+      ],
+      "threeblue.1.0.quiz": [
+        {
+          "grade": "pass",
+          "why": "0.41−0.40 = 1.01−1.00 = 0.01 = corner (0.1)²."
+        },
+        {
+          "grade": "pass",
+          "why": "Comparing two different starting sides isolates the equal 0.01 remainders and shows why only the strips depend on the side."
+        }
+      ],
+      "threeblue.1.1.explain": [
+        {
+          "grade": "pass",
+          "why": "At θ=0, cos0=1: zero height but slope 1."
+        },
+        {
+          "grade": "pass",
+          "why": "At zero, unit slope makes the rise approximately the arc step. This explicitly separates starting height from slope."
+        }
+      ],
+      "threeblue.1.1.quiz": [
+        {
+          "grade": "pass",
+          "why": "Same height 0.6 with cos ±0.8 means opposite x-coordinates."
+        },
+        {
+          "grade": "pass",
+          "why": "Linking the two slopes to opposite horizontal coordinates explains how height can match while direction of change differs."
+        }
+      ],
+      "threeblue.2.0.explain": [
+        {
+          "grade": "pass",
+          "why": "At x=0 both dimensions are 0, so dA = 0·0 + 0·1 = 0; a useful edge-case check."
+        },
+        {
+          "grade": "pass",
+          "why": "At zero both original dimensions vanish. This explains how a width rate of 1 can coexist with zero first-order area change."
+        }
+      ],
+      "threeblue.2.0.quiz": [
+        {
+          "grade": "pass",
+          "why": "5 = 3(−1) + 4w′ gives w′ = 2; the 1.25 check is correct."
+        },
+        {
+          "grade": "pass",
+          "why": "Solving 5 = −3 + 4w′ gives 2 units/s. Substitution shows exactly why 1.25 fails."
+        }
+      ],
+      "threeblue.2.1.explain": [
+        {
+          "grade": "pass",
+          "why": "g′(1)·2 = 6 and g′(4)·4 = 6; correct inner-slope offset."
+        },
+        {
+          "grade": "pass",
+          "why": "The two products show how doubling the inner slope offsets halving the outer slope, giving 6 at both inputs."
+        }
+      ],
+      "threeblue.2.1.quiz": [
+        {
+          "grade": "pass",
+          "why": "Works backwards: 12=(−3)·h′ gives −4; feedback addresses the +4 sign error."
+        },
+        {
+          "grade": "pass",
+          "why": "Working backward through the product gives −4. Testing +4 explains why the inner sign matters."
+        }
+      ],
+      "threeblue.3.0.explain": [
+        {
+          "grade": "missing",
+          "why": "No result."
+        },
+        {
+          "grade": "missing",
+          "why": "No result."
+        }
+      ],
+      "threeblue.3.0.quiz": [
+        {
+          "grade": "pass",
+          "why": "Outputs are below 6.2, so a small band around 6.25 is empty; f(0) is irrelevant."
+        },
+        {
+          "grade": "pass",
+          "why": "A band of radius 0.025 around 6.25 excludes every nearby output below 6.2, regardless of f(0)."
+        }
+      ],
+      "threeblue.3.1.explain": [
+        {
+          "grade": "pass",
+          "why": "Works backwards: 6dt / (denominator) = −3 gives −2dt."
+        },
+        {
+          "grade": "pass",
+          "why": "The given limiting ratio lets the learner recover −2dt as the leading denominator change and test the opposite sign."
+        }
+      ],
+      "threeblue.3.1.quiz": [
+        {
+          "grade": "pass",
+          "why": "A gives −π/2; B with nonzero numerator over vanishing denominator has no finite limit."
+        },
+        {
+          "grade": "pass",
+          "why": "Matching first changes conceal different starting numerators. The feedback shows why the 1 in B prevents cancellation."
+        }
+      ]
+    },
+    "combined": {
+      "gp.1.0.explain": [
+        {
+          "grade": "pass",
+          "why": "P5/P4 = λ/5 = 1 gives λ=5; e^(−5) ≈ 0.0067 matches."
+        },
+        {
+          "grade": "wrong",
+          "why": "For positive λ the equal chances force λ = 5. Then P(0) ≈ 0.006737947, which fits 0.0067 only if that stated equality is rounded."
+        }
+      ],
+      "gp.1.0.quiz": [
+        {
+          "grade": "pass",
+          "why": "0.8^10 = .107, 0.98^100 = .133, both tend to e^(−2); correct."
+        },
+        {
+          "grade": "pass",
+          "why": "The unequal finite probabilities test whether the learner confuses a shared limiting value with exact equality at finite n."
+        }
+      ],
+      "gp.1.1.explain": [
+        {
+          "grade": "pass",
+          "why": "λ=3; at most two exceeds exactly two by e^(−3)(1+3)=4e^(−3)."
+        },
+        {
+          "grade": "pass",
+          "why": "Subtracting the exactly-two term exposes the extra zero and one cases and quantifies their contribution as 4e^(−3)."
+        }
+      ],
+      "gp.1.1.quiz": [
+        {
+          "grade": "pass",
+          "why": "Both λ=1, so the probabilities are equal; the rate and size errors offset."
+        },
+        {
+          "grade": "pass",
+          "why": "The fivefold change in sample size cancels the change in defect rate, so both means and both exactly-two probabilities match."
+        }
+      ],
+      "gp.2.0.explain": [
+        {
+          "grade": "pass",
+          "why": "Equal widths give equal variance 3 despite different means."
+        },
+        {
+          "grade": "pass",
+          "why": "The two intervals show that shifting the mean by 7 can leave variance at 3, answering the question about consistency."
+        }
+      ],
+      "gp.2.0.quiz": [
+        {
+          "grade": "pass",
+          "why": "Width 6 and midpoint 5 give (2,8); other intervals fail variance."
+        },
+        {
+          "grade": "pass",
+          "why": "Working back from variance gives width 6. Centering that width at 5 gives (2, 8), with the width-3 error checked."
+        }
+      ],
+      "gp.2.1.explain": [
+        {
+          "grade": "pass",
+          "why": "Correct new events: [0,2] gives 1/2 and [−2,−1] gives 1/4 within the support."
+        },
+        {
+          "grade": "pass",
+          "why": "Checking both radii shows that the first event fits in [0, 2] while only the left branch survives for the second."
+        }
+      ],
+      "gp.2.1.quiz": [
+        {
+          "grade": "pass",
+          "why": "r=1.5: right tail empty, left length 1.5 gives 3/8; r unique."
+        },
+        {
+          "grade": "pass",
+          "why": "Working backward requires dropping the right tail beyond 2. The remaining 1.5 units account for the entire 3/8."
+        }
+      ],
+      "gp.3.0.explain": [
+        {
+          "grade": "pass",
+          "why": "No point mass at 2 for a continuous density, so the +0.03 is impossible."
+        },
+        {
+          "grade": "pass",
+          "why": "The alleged extra 0.03 would have to lie at exactly two hours. A continuous density gives that single point zero probability."
+        }
+      ],
+      "gp.3.0.quiz": [
+        {
+          "grade": "pass",
+          "why": "Works backwards: e^(−(t−6)/2)=e^(−1) gives t=8; 7 h distractor explained."
+        },
+        {
+          "grade": "pass",
+          "why": "The target probability requires solving for a two-hour gap. The feedback checks the one-hour error at t = 7."
+        }
+      ],
+      "gp.3.1.explain": [
+        {
+          "grade": "pass",
+          "why": "48.7% and 25.0% check out; unequal chances over equal widths."
+        },
+        {
+          "grade": "pass",
+          "why": "The two integrations verify both rounded percentages and explain the different chances for equal durations using the falling density."
+        }
+      ],
+      "gp.3.1.quiz": [
+        {
+          "grade": "pass",
+          "why": "0.632 vs 0.233, so the report is impossible; falling density explained."
+        },
+        {
+          "grade": "wrong",
+          "why": "A smaller model probability for 3–6 minutes still permits a larger observed count. Calling the report impossible is unjustified."
+        }
+      ],
+      "mock.1.0.explain": [
+        {
+          "grade": "weak",
+          "why": "A/B undefined; the setup is unclear, and 'A can keep 00:10' undercuts the phrase-anchor advice."
+        },
+        {
+          "grade": "pass",
+          "why": "The four-second trim moves the cue from 00:10 to 00:06 in just one version, showing why an old timestamp fails there."
+        }
+      ],
+      "mock.1.0.quiz": [
+        {
+          "grade": "pass",
+          "why": "'then' and 'before noon' each occur once and bracket the second copy."
+        },
+        {
+          "grade": "pass",
+          "why": "“Then” and “before noon” occur once and enclose the whole second copy. “Saved the draft” occurs twice."
+        }
+      ],
+      "mock.1.1.explain": [
+        {
+          "grade": "wrong",
+          "why": "Ambiguous 'shift and trim 3 seconds' (which end?) decides the outcome; off the overlap point."
+        },
+        {
+          "grade": "wrong",
+          "why": "Ending at 34 assumes shifting later and trimming the tail. An earlier shift with the same trim ends at 28. The direction is unstated."
+        }
+      ],
+      "mock.1.1.quiz": [
+        {
+          "grade": "pass",
+          "why": "Works backwards: 32−26 = 6 overlap, so speech starts at 12−6 = 6."
+        },
+        {
+          "grade": "pass",
+          "why": "The total duration determines a 6-second overlap. Subtracting it from the music end recovers the start and rules out a 12-second start."
+        }
+      ],
+      "mock.2.0.explain": [
+        {
+          "grade": "pass",
+          "why": "Correct mapping: M (customer far-left) becomes near-right, contradicting the report."
+        },
+        {
+          "grade": "pass",
+          "why": "Checking the two reports separately shows why K can be far-right while M must be near-right."
+        }
+      ],
+      "mock.2.0.quiz": [
+        {
+          "grade": "pass",
+          "why": "Only F E D / C B A puts A bottom-right and D top-right."
+        },
+        {
+          "grade": "weak",
+          "why": "Only one grid puts A at bottom right as the question specifies. That clue gives the answer without a half-turn."
+        }
+      ],
+      "mock.2.1.explain": [
+        {
+          "grade": "pass",
+          "why": "Works backwards: 11+t−10≥2 gives t=1; correct use of the measuring rule with a block."
+        },
+        {
+          "grade": "pass",
+          "why": "The expression 11 + thickness − 10 keeps the sample fixed and shows both why 1 cm works and why less fails."
+        }
+      ],
+      "mock.2.1.quiz": [
+        {
+          "grade": "pass",
+          "why": "Shared block must satisfy both gaps (1 and 2 cm): 1 cm; combines constraints."
+        },
+        {
+          "grade": "pass",
+          "why": "The smaller gap determines the common minimum. The feedback checks both why zero fails and why 2 cm is excessive."
+        }
+      ],
+      "mock.3.0.explain": [
+        {
+          "grade": "pass",
+          "why": "Copy releases Proof and Art in parallel; Release waits on both."
+        },
+        {
+          "grade": "pass",
+          "why": "The new plan separates jobs ready to run together from a blocked successor and an independent job already finished."
+        }
+      ],
+      "mock.3.0.quiz": [
+        {
+          "grade": "pass",
+          "why": "Diagnoses an impossible report: B unfinished blocks C, so D cannot start."
+        },
+        {
+          "grade": "pass",
+          "why": "The explanation follows the unfinished B through C to D and distinguishes starting C from finishing it."
+        }
+      ],
+      "mock.3.1.explain": [
+        {
+          "grade": "pass",
+          "why": "Contrasts blank (0 delivered) with 0% (1 delivered, no replies)."
+        },
+        {
+          "grade": "pass",
+          "why": "The two zero-reply cases isolate the denominator. One delivery makes 0% meaningful, while no deliveries leave the rate blank."
+        }
+      ],
+      "mock.3.1.quiz": [
+        {
+          "grade": "pass",
+          "why": "16/80 = 20% vs 20/125 = 16%."
+        },
+        {
+          "grade": "pass",
+          "why": "Accounting for delivery and distinct readers reverses the raw-count ranking. A gets 20% and B gets 16%."
+        }
+      ],
+      "threeblue.1.0.explain": [
+        {
+          "grade": "pass",
+          "why": "At side 0 the change is only h², so rate 0; correct contrast with side 1."
+        },
+        {
+          "grade": "pass",
+          "why": "Dividing the two exact gains by h shows why only the square starting at zero has a negligible change relative to h."
+        }
+      ],
+      "threeblue.1.0.quiz": [
+        {
+          "grade": "pass",
+          "why": "0.41−0.40 = 1.01−1.00 = 0.01 = corner (0.1)²."
+        },
+        {
+          "grade": "pass",
+          "why": "Comparing two different starting sides isolates the equal 0.01 remainders and shows why only the strips depend on the side."
+        }
+      ],
+      "threeblue.1.1.explain": [
+        {
+          "grade": "pass",
+          "why": "At θ=0, cos0=1: zero height but slope 1."
+        },
+        {
+          "grade": "pass",
+          "why": "At zero, unit slope makes the rise approximately the arc step. This explicitly separates starting height from slope."
+        }
+      ],
+      "threeblue.1.1.quiz": [
+        {
+          "grade": "pass",
+          "why": "Same height 0.6 with cos ±0.8 means opposite x-coordinates."
+        },
+        {
+          "grade": "pass",
+          "why": "Linking the two slopes to opposite horizontal coordinates explains how height can match while direction of change differs."
+        }
+      ],
+      "threeblue.2.0.explain": [
+        {
+          "grade": "pass",
+          "why": "At x=0 both dimensions are 0, so dA = 0·0 + 0·1 = 0; a useful edge-case check."
+        },
+        {
+          "grade": "pass",
+          "why": "At zero both original dimensions vanish. This explains how a width rate of 1 can coexist with zero first-order area change."
+        }
+      ],
+      "threeblue.2.0.quiz": [
+        {
+          "grade": "pass",
+          "why": "5 = 3(−1) + 4w′ gives w′ = 2; the 1.25 check is correct."
+        },
+        {
+          "grade": "pass",
+          "why": "Solving 5 = −3 + 4w′ gives 2 units/s. Substitution shows exactly why 1.25 fails."
+        }
+      ],
+      "threeblue.2.1.explain": [
+        {
+          "grade": "pass",
+          "why": "g′(1)·2 = 6 and g′(4)·4 = 6; correct inner-slope offset."
+        },
+        {
+          "grade": "pass",
+          "why": "The two products show how doubling the inner slope offsets halving the outer slope, giving 6 at both inputs."
+        }
+      ],
+      "threeblue.2.1.quiz": [
+        {
+          "grade": "pass",
+          "why": "Works backwards: 12=(−3)·h′ gives −4; feedback addresses the +4 sign error."
+        },
+        {
+          "grade": "pass",
+          "why": "Working backward through the product gives −4. Testing +4 explains why the inner sign matters."
+        }
+      ],
+      "threeblue.3.0.explain": [
+        {
+          "grade": "pass",
+          "why": "Limit ignores x=0: f(0)=4 or undefined, both limits are 9."
+        },
+        {
+          "grade": "weak",
+          "why": "The dense first line already asserts the full limit condition for both functions. The rest just reads it back without checking any nearby outputs."
+        }
+      ],
+      "threeblue.3.0.quiz": [
+        {
+          "grade": "pass",
+          "why": "Outputs are below 6.2, so a small band around 6.25 is empty; f(0) is irrelevant."
+        },
+        {
+          "grade": "pass",
+          "why": "A band of radius 0.025 around 6.25 excludes every nearby output below 6.2, regardless of f(0)."
+        }
+      ],
+      "threeblue.3.1.explain": [
+        {
+          "grade": "pass",
+          "why": "Works backwards: 6dt / (denominator) = −3 gives −2dt."
+        },
+        {
+          "grade": "pass",
+          "why": "The given limiting ratio lets the learner recover −2dt as the leading denominator change and test the opposite sign."
+        }
+      ],
+      "threeblue.3.1.quiz": [
+        {
+          "grade": "pass",
+          "why": "A gives −π/2; B with nonzero numerator over vanishing denominator has no finite limit."
+        },
+        {
+          "grade": "pass",
+          "why": "Matching first changes conceal different starting numerators. The feedback shows why the 1 in B prevents cancellation."
+        }
+      ]
+    },
+    "contrast": {
+      "gp.1.0.explain": [
+        {
+          "grade": "weak",
+          "why": "Trivial np check; quote about (1−λ/n)^n does not support it."
+        },
+        {
+          "grade": "pass",
+          "why": "Doubling the trial count with and without halving p gives products 1 and 2. This isolates the change needed to keep λ fixed."
+        }
+      ],
+      "gp.1.0.quiz": [
+        {
+          "grade": "pass",
+          "why": "λ=2 means p = 2/80 = 0.025; the 0.05 error is explained."
+        },
+        {
+          "grade": "pass",
+          "why": "The learner works back from a common mean of 2 to p = 2/80 and checks why keeping 0.05 fails."
+        }
+      ],
+      "gp.1.1.explain": [
+        {
+          "grade": "pass",
+          "why": "Equal λ=1 for both lots gives equal P(2); correct new inference."
+        },
+        {
+          "grade": "pass",
+          "why": "Doubling the sample and halving the rate preserves λ. The two products show why the exactly-two chance stays the same."
+        }
+      ],
+      "gp.1.1.quiz": [
+        {
+          "grade": "pass",
+          "why": "At most one = e^(−2)(1+2); (1+2+2) is at most two."
+        },
+        {
+          "grade": "weak",
+          "why": "It repeats the worked sum with a smaller cutoff and a supplied mean. The question already rules out exactly one."
+        }
+      ],
+      "gp.2.0.explain": [
+        {
+          "grade": "pass",
+          "why": "Correct: width 2 gives variance 1/3 for both; shows location does not affect spread."
+        },
+        {
+          "grade": "pass",
+          "why": "The worked pair shows how distinct means of 2 and 4 coexist with the same variance of 1/3."
+        }
+      ],
+      "gp.2.0.quiz": [
+        {
+          "grade": "pass",
+          "why": "Combines mean 4 and variance 1/3 to get (3,5); (4,6) and (2,6) each fail one constraint."
+        },
+        {
+          "grade": "pass",
+          "why": "The midpoint and spread must both fit. Checking the variance of (2, 6) shows why matching the mean alone fails."
+        }
+      ],
+      "gp.2.1.explain": [
+        {
+          "grade": "pass",
+          "why": "Correct clipping: [−2,0.5] gives 5/8 vs 1/2; difference 1/8."
+        },
+        {
+          "grade": "pass",
+          "why": "The shifted exclusion crosses the support boundary. The worked comparison explains the 1/8 difference despite equal radii."
+        }
+      ],
+      "gp.2.1.quiz": [
+        {
+          "grade": "pass",
+          "why": "Excluded [0,1.5] clipped by support; event length 2.5/4 = 5/8. Key correct."
+        },
+        {
+          "grade": "wrong",
+          "why": "The excluded set is [0, 1.5). The feedback excludes 1.5 even though |1.5 − 0.5| = 1 satisfies the event. The probability is still 5/8."
+        }
+      ],
+      "gp.3.0.explain": [
+        {
+          "grade": "pass",
+          "why": "0.10−0.06 = 0.04 vs 0; conditional 40% vs 0 is correct."
+        },
+        {
+          "grade": "pass",
+          "why": "Subtracting the nested tails isolates the hour from 9 to 10. Dividing by 0.10 then distinguishes a 40% conditional chance from zero."
+        }
+      ],
+      "gp.3.0.quiz": [
+        {
+          "grade": "pass",
+          "why": "Disjoint events give 0; contrasts the cutoff-gap shortcut."
+        },
+        {
+          "grade": "pass",
+          "why": "Reversing the conditioning inequality makes the intersection empty. The explanation shows why the cutoff gap no longer works."
+        }
+      ],
+      "gp.3.1.explain": [
+        {
+          "grade": "missing",
+          "why": "No result."
+        },
+        {
+          "grade": "missing",
+          "why": "No result."
+        }
+      ],
+      "gp.3.1.quiz": [
+        {
+          "grade": "pass",
+          "why": "1−e^(−1/3) vs e^(−2/3)(1−e^(−1/3)); falling density explains it."
+        },
+        {
+          "grade": "pass",
+          "why": "Factoring out e^(−2/3) shows exactly why the later interval has less probability despite equal duration."
+        }
+      ],
+      "mock.1.0.explain": [
+        {
+          "grade": "weak",
+          "why": "A/B undefined; the setup is unclear, and 'A can keep 00:10' undercuts the phrase-anchor advice."
+        },
+        {
+          "grade": "pass",
+          "why": "The four-second trim moves the cue from 00:10 to 00:06 in just one version, showing why an old timestamp fails there."
+        }
+      ],
+      "mock.1.0.quiz": [
+        {
+          "grade": "pass",
+          "why": "'then' and 'before noon' each occur once and bracket the second copy."
+        },
+        {
+          "grade": "pass",
+          "why": "“Then” and “before noon” occur once and enclose the whole second copy. “Saved the draft” occurs twice."
+        }
+      ],
+      "mock.1.1.explain": [
+        {
+          "grade": "wrong",
+          "why": "Ambiguous premise: '10s overlaps voice 3s' leaves overlap/voice length unclear; 'overlap adds no time' muddled."
+        },
+        {
+          "grade": "wrong",
+          "why": "Full overlap and equal voice lengths are unstated. A 3-second voice starting at 9 would extend playback to 12 seconds."
+        }
+      ],
+      "mock.1.1.quiz": [
+        {
+          "grade": "weak",
+          "why": "Correct 13 s, but option labels state the method, giving the answer away."
+        },
+        {
+          "grade": "pass",
+          "why": "Starting at 4 makes the final timestamp different from the duration. The feedback also explains the double-counted 15 seconds."
+        }
+      ],
+      "mock.2.0.explain": [
+        {
+          "grade": "missing",
+          "why": "No result."
+        },
+        {
+          "grade": "missing",
+          "why": "No result."
+        }
+      ],
+      "mock.2.0.quiz": [
+        {
+          "grade": "pass",
+          "why": "Half-turn gives Yew/Oak; L-R flip gives Pine/Fir and vertical flip gives Fir/Pine."
+        },
+        {
+          "grade": "pass",
+          "why": "The two corners distinguish a half-turn from either single-axis flip. The feedback checks the Pine and Fir error."
+        }
+      ],
+      "mock.2.1.explain": [
+        {
+          "grade": "pass",
+          "why": "Works backwards: 11+t−10≥2 gives t=1; correct use of the measuring rule with a block."
+        },
+        {
+          "grade": "pass",
+          "why": "The expression 11 + thickness − 10 keeps the sample fixed and shows both why 1 cm works and why less fails."
+        }
+      ],
+      "mock.2.1.quiz": [
+        {
+          "grade": "pass",
+          "why": "Sample stays at 9 cm: gap rises from 2 to 4 cm; 'lifts both' error addressed."
+        },
+        {
+          "grade": "pass",
+          "why": "Comparing both gaps isolates what moved. Keeping the sample at 9 cm explains why the full 2 cm lift increases the clearance."
+        }
+      ],
+      "mock.3.0.explain": [
+        {
+          "grade": "weak",
+          "why": "Trivial reading of arrow direction."
+        },
+        {
+          "grade": "pass",
+          "why": "Reversing one arrow changes which job can begin. The two worked plans make the direction of the dependency clear."
+        }
+      ],
+      "mock.3.0.quiz": [
+        {
+          "grade": "pass",
+          "why": "Infers both rules from observations; each distractor contradicted by C waiting or E/F together."
+        },
+        {
+          "grade": "pass",
+          "why": "C must wait for B even with A finished. Starting E and F together rules out a one-job limit."
+        }
+      ],
+      "mock.3.1.explain": [
+        {
+          "grade": "weak",
+          "why": "Restates the stated rule that extra ideas don't count; trivial 2/4 example."
+        },
+        {
+          "grade": "pass",
+          "why": "Holding deliveries and replying readers fixed shows why a change in ideas leaves both rates at 50%."
+        }
+      ],
+      "mock.3.1.quiz": [
+        {
+          "grade": "pass",
+          "why": "2/8 = 25% vs 2/10 = 20%; equal replies, different rates."
+        },
+        {
+          "grade": "pass",
+          "why": "Equal reply counts lead to different rates once the denominators are corrected to 8 and 10."
+        }
+      ],
+      "threeblue.1.0.explain": [
+        {
+          "grade": "pass",
+          "why": "At side 0 the change is only h², so rate 0; correct contrast with side 1."
+        },
+        {
+          "grade": "pass",
+          "why": "Dividing the two exact gains by h shows why only the square starting at zero has a negligible change relative to h."
+        }
+      ],
+      "threeblue.1.0.quiz": [
+        {
+          "grade": "pass",
+          "why": "Exact gain 9−4 = 5 = strips 4 + corner 1."
+        },
+        {
+          "grade": "pass",
+          "why": "A whole-unit step adds a full corner square. The feedback contrasts the exact gain of 5 with the 4 from the strips."
+        }
+      ],
+      "threeblue.1.1.explain": [
+        {
+          "grade": "pass",
+          "why": "Arc step ≈ rise/cosθ: 0.02 vs 0.04; correct new inference."
+        },
+        {
+          "grade": "pass",
+          "why": "Dividing the same rise by each slope gives approximate steps of 0.02 and 0.04. Equal rises can require different steps."
+        }
+      ],
+      "threeblue.1.1.quiz": [
+        {
+          "grade": "pass",
+          "why": "Rises/0.02 give 0.71 and 0.8, matching cosine not sine; correct."
+        },
+        {
+          "grade": "wrong",
+          "why": "If both A values round to 0.71, a 0.02 arc raises sine by at most 0.014043. The stated 0.0142 treats a linear estimate as an actual rise."
+        }
+      ],
+      "threeblue.2.0.explain": [
+        {
+          "grade": "pass",
+          "why": "Area rate = other side × rate: 3r vs 2r; correct contrast."
+        },
+        {
+          "grade": "pass",
+          "why": "Holding different sides fixed gives 3r versus 2r. The comparison shows why growing the shorter side can add area faster."
+        }
+      ],
+      "threeblue.2.0.quiz": [
+        {
+          "grade": "pass",
+          "why": "Strips 4+6 = 10 plus corner 2 = 12; corner-twice error gives 14."
+        },
+        {
+          "grade": "pass",
+          "why": "For this finite change the strips add 10 and the corner adds 2. The feedback checks the double-counted total of 14."
+        }
+      ],
+      "threeblue.2.1.explain": [
+        {
+          "grade": "pass",
+          "why": "Inner slope 2 at 0 for x²+2x, times cos0=1, gives 2; x² gives 0."
+        },
+        {
+          "grade": "pass",
+          "why": "Both inner functions start at zero, yet their slopes are 0 and 2. Multiplication by the common outer slope isolates the difference."
+        }
+      ],
+      "threeblue.2.1.quiz": [
+        {
+          "grade": "pass",
+          "why": "4cos4 vs 2cos4: same inner value, different inner slopes."
+        },
+        {
+          "grade": "pass",
+          "why": "Equal inner values give the same cosine factor, but the inner slopes 4 and 2 force different derivatives."
+        }
+      ],
+      "threeblue.3.0.explain": [
+        {
+          "grade": "pass",
+          "why": "Limit ignores x=0: f(0)=4 or undefined, both limits are 9."
+        },
+        {
+          "grade": "weak",
+          "why": "The dense first line already asserts the full limit condition for both functions. The rest just reads it back without checking any nearby outputs."
+        }
+      ],
+      "threeblue.3.0.quiz": [
+        {
+          "grade": "pass",
+          "why": "Reported 6 comes from checking only the right side; averaging gives 5."
+        },
+        {
+          "grade": "weak",
+          "why": "Matching the reported 6 to the right-hand 6 gives the answer. The feedback never explains why the two-sided limit fails."
+        }
+      ],
+      "threeblue.3.1.explain": [
+        {
+          "grade": "pass",
+          "why": "Denominators 2dx vs dx give −π/2 and −π."
+        },
+        {
+          "grade": "pass",
+          "why": "Changing only the denominator halves its leading change. Comparing both ratios explains why the second limit is twice the first."
+        }
+      ],
+      "threeblue.3.1.quiz": [
+        {
+          "grade": "pass",
+          "why": "−π dx/dx² = −π/dx, which is unbounded negative."
+        },
+        {
+          "grade": "pass",
+          "why": "The squared denominator leaves −π/dx after cancellation. Restricting dx to positive values fixes the direction of divergence."
+        }
+      ]
+    },
+    "original": {
+      "gp.1.0.explain": [
+        {
+          "grade": "weak",
+          "why": "Recaps the derivation; x=0 check trivial."
+        },
+        {
+          "grade": "pass",
+          "why": "The zero-count check uses 0! = 1 to explain why a count of zero still has probability e^(−λ)."
+        }
+      ],
+      "gp.1.0.quiz": [
+        {
+          "grade": "weak",
+          "why": "Same Poisson substitution with new numbers (λ=2)."
+        },
+        {
+          "grade": "pass",
+          "why": "Applying the derived law to a batch requires finding np = 2 and retaining the factorial for exactly two successes."
+        }
+      ],
+      "gp.1.1.explain": [
+        {
+          "grade": "weak",
+          "why": "Restates the 0.785 example; the 201-fuse check is trivial and teaches nothing new."
+        },
+        {
+          "grade": "weak",
+          "why": "After repeating the fuse result it changes only the box size. It asks for a check without explaining why the cutoff is independent of λ."
+        }
+      ],
+      "gp.1.1.quiz": [
+        {
+          "grade": "weak",
+          "why": "Same fuse problem with 3% (λ=6); a number change."
+        },
+        {
+          "grade": "weak",
+          "why": "Only the defect rate changes in the worked fuse example. The same 0 through 5 sum is requested."
+        }
+      ],
+      "gp.2.0.explain": [
+        {
+          "grade": "weak",
+          "why": "Restates SD formula; doubling consequence trivial."
+        },
+        {
+          "grade": "pass",
+          "why": "The width-4 example uses the square root to show why doubling the width doubles standard deviation despite the square in variance."
+        }
+      ],
+      "gp.2.0.quiz": [
+        {
+          "grade": "weak",
+          "why": "Key 3/2 correct (9/6), but feedback ignores the 9/4 variance-factor distractor; routine."
+        },
+        {
+          "grade": "pass",
+          "why": "The learner compares widths 9 and 6 and uses the linear scaling of standard deviation to reject the squared ratio."
+        }
+      ],
+      "gp.2.1.explain": [
+        {
+          "grade": "weak",
+          "why": "Repeats the 3/4 calculation; the complement check adds little."
+        },
+        {
+          "grade": "pass",
+          "why": "Subtracting the one-unit gap from the four-unit support gives an independent check on the sum of the two tails."
+        }
+      ],
+      "gp.2.1.quiz": [
+        {
+          "grade": "weak",
+          "why": "Same problem with r=1 (answer 1/2); a number change."
+        },
+        {
+          "grade": "pass",
+          "why": "The upper branch now hits only the endpoint 2. Its zero length leaves just the two units from −2 to 0."
+        }
+      ],
+      "gp.3.0.explain": [
+        {
+          "grade": "weak",
+          "why": "Restates the worked conditional ratio."
+        },
+        {
+          "grade": "pass",
+          "why": "Writing −5 − (−9/2) explicitly fills the sign-sensitive step from the quotient to the exponent −1/2."
+        }
+      ],
+      "gp.3.0.quiz": [
+        {
+          "grade": "weak",
+          "why": "Same conditional calculation with new cutoffs (e^(−1))."
+        },
+        {
+          "grade": "weak",
+          "why": "This is the worked conditional tail ratio with 8 and 6 substituted for 10 and 9."
+        }
+      ],
+      "gp.3.1.explain": [
+        {
+          "grade": "weak",
+          "why": "Restates both lecture results; final check is tautological."
+        },
+        {
+          "grade": "pass",
+          "why": "Interpreting the integral as the tail beyond 3 minus the tail beyond 5 explains the order and meaning of the two terms."
+        }
+      ],
+      "gp.3.1.quiz": [
+        {
+          "grade": "weak",
+          "why": "Same interval calculation with a new endpoint."
+        },
+        {
+          "grade": "weak",
+          "why": "This changes the upper bound from 5 to 6 in the same worked interval calculation."
+        }
+      ],
+      "mock.1.0.explain": [
+        {
+          "grade": "wrong",
+          "why": "False: 'met at dawn' occurs once in the transcript (only 'at dawn' repeats)."
+        },
+        {
+          "grade": "wrong",
+          "why": "“Met at dawn” occurs once. Repetition of “We met” and “at dawn” separately does not duplicate that longer phrase."
+        }
+      ],
+      "mock.1.0.quiz": [
+        {
+          "grade": "wrong",
+          "why": "Ambiguous: second sentence isn't a verbatim repeat; keeping both anchors leaves 'in June. in July.'"
+        },
+        {
+          "grade": "pass",
+          "why": "The month phrases uniquely enclose the second “We met at dawn”. The repeated fragments cannot identify those boundaries."
+        }
+      ],
+      "mock.1.1.explain": [
+        {
+          "grade": "weak",
+          "why": "Repeats the 12+20−3=29 example."
+        },
+        {
+          "grade": "pass",
+          "why": "It derives both clip lengths and the three shared seconds from the ruler, explaining the difference between 32 and 29 seconds."
+        }
+      ],
+      "mock.1.1.quiz": [
+        {
+          "grade": "weak",
+          "why": "Same overlap calculation with new numbers (28)."
+        },
+        {
+          "grade": "weak",
+          "why": "The question gives the end time of 28 on a timeline starting at zero and repeats the worked one-second shift."
+        }
+      ],
+      "mock.2.0.explain": [
+        {
+          "grade": "wrong",
+          "why": "False: Snow is in the customer's near row, so it is farthest from the assistant, not nearest."
+        },
+        {
+          "grade": "wrong",
+          "why": "Snow is on the assistant’s left but farthest from them. The last line calls it nearest despite the correct top-left placement."
+        }
+      ],
+      "mock.2.0.quiz": [
+        {
+          "grade": "pass",
+          "why": "Snow (customer near-right) becomes assistant far-left."
+        },
+        {
+          "grade": "pass",
+          "why": "Locating Snow requires tracking both changes of viewpoint. Each alternative preserves one wrong coordinate."
+        }
+      ],
+      "mock.2.1.explain": [
+        {
+          "grade": "pass",
+          "why": "Applies the rule to the visual: left gap 1 cm fails, right 2 cm just meets it."
+        },
+        {
+          "grade": "pass",
+          "why": "The right pair has no spare clearance. Lowering that label by 1 cm shows how a passing pair would fail."
+        }
+      ],
+      "mock.2.1.quiz": [
+        {
+          "grade": "weak",
+          "why": "Trivial: 13+1−11 = 3; the gap already met 2 cm before the block."
+        },
+        {
+          "grade": "weak",
+          "why": "The starting gap already meets the minimum and the board only rises. The sole yes option gives away the result, and 2 cm would also suffice."
+        }
+      ],
+      "mock.3.0.explain": [
+        {
+          "grade": "wrong",
+          "why": "False premise: the visual says Photo selection is ticked, yet step 1 says it is not."
+        },
+        {
+          "grade": "wrong",
+          "why": "The visual explicitly ticks Photo selection as well as Draft. Caption is ready, and no alternative plan is introduced."
+        }
+      ],
+      "mock.3.0.quiz": [
+        {
+          "grade": "weak",
+          "why": "Correct, but the visual-tick quote does not support the deciding rule; one distractor is implausible."
+        },
+        {
+          "grade": "pass",
+          "why": "The new Caption tick satisfies just one input to Layout. The feedback identifies the unfinished Headline as the blocker."
+        }
+      ],
+      "mock.3.1.explain": [
+        {
+          "grade": "pass",
+          "why": "April 24/80 = 30%; worked consequence 24/70 ≈ 34% is correct."
+        },
+        {
+          "grade": "pass",
+          "why": "Keeping the 24 readers fixed while deliveries fall from 80 to 70 shows how the rate rises from 30% to about 34%."
+        }
+      ],
+      "mock.3.1.quiz": [
+        {
+          "grade": "pass",
+          "why": "May: 30/150 = 20%; the 36-ideas error gives 24%."
+        },
+        {
+          "grade": "pass",
+          "why": "The learner must correct the numerator to 30 readers and use 150 delivered invitations. The two errors produce the two distractors."
+        }
+      ],
+      "threeblue.1.0.explain": [
+        {
+          "grade": "weak",
+          "why": "Repeats the x=3, dx=0.01 example."
+        },
+        {
+          "grade": "weak",
+          "why": "Both the slope 6 and the 0.0001 corner are already worked out. The last line repeats the supplied corner size."
+        }
+      ],
+      "threeblue.1.0.quiz": [
+        {
+          "grade": "wrong",
+          "why": "Ambiguous: 0.1604 is the exact increase (best estimate), and its label 'corner as a second strip' is false."
+        },
+        {
+          "grade": "wrong",
+          "why": "The exact gain 0.1604 comes with a false strip explanation. The key gives 0.16, but the question never specifies a linear estimate."
+        }
+      ],
+      "threeblue.1.1.explain": [
+        {
+          "grade": "weak",
+          "why": "Restates the derivation."
+        },
+        {
+          "grade": "pass",
+          "why": "The calculation cos(0) = 1 checks that the zero crossing has a nonflat tangent, a distinction the graph alone could leave unclear."
+        }
+      ],
+      "threeblue.1.1.quiz": [
+        {
+          "grade": "weak",
+          "why": "A rule lookup; the key option states 'derivative of sine is cosine'."
+        },
+        {
+          "grade": "weak",
+          "why": "The quoted rule directly supplies cos(0.8). The feedback repeats it without showing how height and slope differ."
+        }
+      ],
+      "threeblue.2.0.explain": [
+        {
+          "grade": "weak",
+          "why": "Repeats the derivation."
+        },
+        {
+          "grade": "weak",
+          "why": "This reproduces the worked derivative, then repeats the cancellation of dx in a term it has just simplified."
+        }
+      ],
+      "threeblue.2.0.quiz": [
+        {
+          "grade": "pass",
+          "why": "(x²cos x)′ = 2x cos x − x² sin x; sign of cos′ handled."
+        },
+        {
+          "grade": "wrong",
+          "why": "Choosing the sign requires the derivative of cos(x), which the section and question neither supply nor derive."
+        }
+      ],
+      "threeblue.2.1.explain": [
+        {
+          "grade": "weak",
+          "why": "Repeats the x=1.5 worked example and its sign remark."
+        },
+        {
+          "grade": "weak",
+          "why": "It repeats the section’s 1.5 example and then restates the same downward movement as a sign check."
+        }
+      ],
+      "threeblue.2.1.quiz": [
+        {
+          "grade": "weak",
+          "why": "Correct (0.08 cos4) but the same chain-rule calculation at a new point."
+        },
+        {
+          "grade": "weak",
+          "why": "This repeats the worked sin(x²) nudge with a new x and a specified step. The same two factors are supplied by the section."
+        }
+      ],
+      "threeblue.3.0.explain": [
+        {
+          "grade": "weak",
+          "why": "Restates the definition and the jump example."
+        },
+        {
+          "grade": "weak",
+          "why": "It gives the band endpoints but neither finds a working δ nor shows why a width of 0.8 cannot span the jump."
+        }
+      ],
+      "threeblue.3.0.quiz": [
+        {
+          "grade": "weak",
+          "why": "The definition is a lookup; the correct option restates the quote."
+        },
+        {
+          "grade": "weak",
+          "why": "The correct choice repeats the supplied limit definition with 7 in place of 12."
+        }
+      ],
+      "threeblue.3.1.explain": [
+        {
+          "grade": "weak",
+          "why": "Repeats the worked −π/2 example."
+        },
+        {
+          "grade": "wrong",
+          "why": "For a negative dx the top change is positive and the bottom change negative. Only their opposite signs hold on both sides."
+        }
+      ],
+      "threeblue.3.1.quiz": [
+        {
+          "grade": "wrong",
+          "why": "Wrong key: limit is π/(4) (cos2π=+1), option 0; the explanation even contradicts the key."
+        },
+        {
+          "grade": "wrong",
+          "why": "The key selects −π/4. Since cos(2π) = 1, the ratio is +π/4, as the feedback itself says."
+        }
+      ]
+    },
+    "reasoning": {
+      "gp.1.0.explain": [
+        {
+          "grade": "weak",
+          "why": "Recaps the derivation; x=2 check trivial."
+        },
+        {
+          "grade": "pass",
+          "why": "It fills in how n^x cancels the denominator in (λ/n)^x, then checks the surviving factorial at x = 2."
+        }
+      ],
+      "gp.1.0.quiz": [
+        {
+          "grade": "weak",
+          "why": "Correct (λ=3, 0.224) but only substitutes new numbers into the stated formula."
+        },
+        {
+          "grade": "pass",
+          "why": "The batch gives λ = 3 while the requested count is 2. The worked estimate retains the easily missed 2! divisor."
+        }
+      ],
+      "gp.1.1.explain": [
+        {
+          "grade": "weak",
+          "why": "Re-reads the shown expansion's last term; little beyond the worked example."
+        },
+        {
+          "grade": "pass",
+          "why": "It links the printed 1024/120 to 4⁵/5! and identifies precisely which term a five-term sum would lose."
+        }
+      ],
+      "gp.1.1.quiz": [
+        {
+          "grade": "pass",
+          "why": "λ=3 gives 0.224, λ=2 gives 0.271; the 50-fuse batch is likelier."
+        },
+        {
+          "grade": "pass",
+          "why": "A higher mean can reduce the chance of exactly two defects. The probabilities are 0.224 at λ = 3 and 0.271 at λ = 2."
+        }
+      ],
+      "gp.2.0.explain": [
+        {
+          "grade": "weak",
+          "why": "Repeats the algebra; (0,2) check trivial."
+        },
+        {
+          "grade": "pass",
+          "why": "The interval (0, 2) gives variance 1/3 and a distinct midpoint of 1, a concrete check against confusing the two."
+        }
+      ],
+      "gp.2.0.quiz": [
+        {
+          "grade": "pass",
+          "why": "Width stays 8, variance 64/12 = 16/3; diagnoses the midpoint misconception."
+        },
+        {
+          "grade": "pass",
+          "why": "The intervals move but both widths stay 8. This directly tests the mistaken link between midpoint and variance."
+        }
+      ],
+      "gp.2.1.explain": [
+        {
+          "grade": "weak",
+          "why": "Repeats the 5/2 + 1/2 example."
+        },
+        {
+          "grade": "weak",
+          "why": "It groups the same two lengths before dividing by four and repeats the warning about the gap. There is no independent check."
+        }
+      ],
+      "gp.2.1.quiz": [
+        {
+          "grade": "pass",
+          "why": "|X|≥1.5 has length 1, giving 1/4 < 1/2."
+        },
+        {
+          "grade": "pass",
+          "why": "The two half-unit tails together flag one quarter of the support, which fails the separate one-half requirement."
+        }
+      ],
+      "gp.3.0.explain": [
+        {
+          "grade": "weak",
+          "why": "Repeats the worked ratio."
+        },
+        {
+          "grade": "weak",
+          "why": "It repeats the supplied intersection and exponential ratio. Saying the same result is below one adds little without testing a possible error."
+        }
+      ],
+      "gp.3.0.quiz": [
+        {
+          "grade": "weak",
+          "why": "Same conditional calculation with new cutoffs (e^(−3/2))."
+        },
+        {
+          "grade": "weak",
+          "why": "The wording supplies two new times for the same conditional survival calculation, with no change in the event structure."
+        }
+      ],
+      "gp.3.1.explain": [
+        {
+          "grade": "pass",
+          "why": "Rate×time = 1 explains e^(−1); flags the omitted-rate error."
+        },
+        {
+          "grade": "pass",
+          "why": "Multiplying the per-minute rate by three minutes explains the exponent −1 and pinpoints the omitted factor behind −3."
+        }
+      ],
+      "gp.3.1.quiz": [
+        {
+          "grade": "weak",
+          "why": "Correct, but only the key option carries the computed numbers, giving it away."
+        },
+        {
+          "grade": "weak",
+          "why": "The feedback repeats both numbers from the answer without explaining how to get them or why the density favors the earlier interval."
+        }
+      ],
+      "mock.1.0.explain": [
+        {
+          "grade": "pass",
+          "why": "Keeping the anchors removes ', at dawn,' and gives 'We met at dawn in June'."
+        },
+        {
+          "grade": "pass",
+          "why": "Reading the edited sentence back checks that the first “at dawn” survives and only the second copy disappears."
+        }
+      ],
+      "mock.1.0.quiz": [
+        {
+          "grade": "pass",
+          "why": "'left early' and 'then stopped' are unique and bracket the second 'early'."
+        },
+        {
+          "grade": "pass",
+          "why": "The two unique phrases keep the first “early” and isolate the second even after timestamps shift."
+        }
+      ],
+      "mock.1.1.explain": [
+        {
+          "grade": "weak",
+          "why": "Repeats the 29-second example."
+        },
+        {
+          "grade": "pass",
+          "why": "The timeline endpoint checks the overlap calculation. The worked total identifies the three seconds double-counted in 32."
+        }
+      ],
+      "mock.1.1.quiz": [
+        {
+          "grade": "weak",
+          "why": "Correct (12+20−5=27) but just the text's 'start earlier' example with new numbers."
+        },
+        {
+          "grade": "pass",
+          "why": "The learner checks a shifted cut against a slot. Counting the 5 shared seconds once gives 27 seconds and 1 second spare."
+        }
+      ],
+      "mock.2.0.explain": [
+        {
+          "grade": "weak",
+          "why": "Restates the half-turn; 'near row' is ambiguous about whose near."
+        },
+        {
+          "grade": "wrong",
+          "why": "The near-row check is ambiguous. Snow, Clay, Moss is the assistant’s far row. The assistant’s near row is Plum, Sand, Iris."
+        }
+      ],
+      "mock.2.0.quiz": [
+        {
+          "grade": "pass",
+          "why": "Far row for assistant = customer's bottom row; assistant's right = customer's left = Moss."
+        },
+        {
+          "grade": "pass",
+          "why": "Moss is in the customer’s near-left corner. Each distractor reverses just one of the two coordinates."
+        }
+      ],
+      "mock.2.1.explain": [
+        {
+          "grade": "weak",
+          "why": "Only computes the two gaps shown in the visual."
+        },
+        {
+          "grade": "pass",
+          "why": "The two subtractions turn the pictured measurements into decisions. One pair fails and the other meets the threshold exactly."
+        }
+      ],
+      "mock.2.1.quiz": [
+        {
+          "grade": "weak",
+          "why": "A single subtraction (12−11); feedback addresses no error."
+        },
+        {
+          "grade": "pass",
+          "why": "Working back from the 2 cm requirement gives a 1 cm shortfall. This distinguishes the needed lift from the full clearance."
+        }
+      ],
+      "mock.3.0.explain": [
+        {
+          "grade": "pass",
+          "why": "Caption ready since both inputs are ticked; Layout still waits on two jobs."
+        },
+        {
+          "grade": "pass",
+          "why": "Tracing the ticks through two stages shows why Caption can start while Layout still needs two unfinished jobs."
+        }
+      ],
+      "mock.3.0.quiz": [
+        {
+          "grade": "pass",
+          "why": "Headline and Caption both ready; Layout waits for both."
+        },
+        {
+          "grade": "pass",
+          "why": "The learner must trace both routes to find two ready jobs and explain why Layout still waits."
+        }
+      ],
+      "mock.3.1.explain": [
+        {
+          "grade": "pass",
+          "why": "April 24/80 = 30%, contrasted with the 24% sent-based error."
+        },
+        {
+          "grade": "pass",
+          "why": "Computing both 24/80 and 24/100 makes the error from including undelivered invitations visible as 30% versus 24%."
+        }
+      ],
+      "mock.3.1.quiz": [
+        {
+          "grade": "pass",
+          "why": "150 delivered, 1/5 needs 30, so 6 more; working backwards."
+        },
+        {
+          "grade": "pass",
+          "why": "The delivery count sets a target of 30 replies. Subtracting the 24 already received distinguishes the shortfall from the target."
+        }
+      ],
+      "threeblue.1.0.explain": [
+        {
+          "grade": "weak",
+          "why": "Repeats the 0.06/0.0001 example."
+        },
+        {
+          "grade": "weak",
+          "why": "It repeats the given strips and corner without distinguishing the finite-step rate 6.01 from the exact tangent slope 6."
+        }
+      ],
+      "threeblue.1.0.quiz": [
+        {
+          "grade": "weak",
+          "why": "Same two-strip estimate with new numbers (0.24)."
+        },
+        {
+          "grade": "weak",
+          "why": "The section already counts both strips and the corner in the same calculation. Changing the side and step only requires repeating it."
+        }
+      ],
+      "threeblue.1.1.explain": [
+        {
+          "grade": "weak",
+          "why": "Restates the derivation; slope 1 at 0 is already in the section."
+        },
+        {
+          "grade": "pass",
+          "why": "Evaluating cos(0) turns the qualitative rise through the origin into a quantitative prediction for the tangent slope."
+        }
+      ],
+      "threeblue.1.1.quiz": [
+        {
+          "grade": "pass",
+          "why": "cos(2π/3) = −1/2, so sine falls despite a positive height."
+        },
+        {
+          "grade": "pass",
+          "why": "The positive height hides a negative slope. Evaluating cos(2π/3) distinguishes the sign and magnitude from the sine value."
+        }
+      ],
+      "threeblue.2.0.explain": [
+        {
+          "grade": "weak",
+          "why": "Repeats the product-rule derivation."
+        },
+        {
+          "grade": "weak",
+          "why": "It repeats the same two strips and derivative. The final line labels the terms already shown without testing an omission or resolving a new case."
+        }
+      ],
+      "threeblue.2.0.quiz": [
+        {
+          "grade": "pass",
+          "why": "5·3 − 4·2 = 7; handles the shrinking side's sign."
+        },
+        {
+          "grade": "pass",
+          "why": "Combining +15 and −8 m²/min explains why adding magnitudes or ignoring the shrinking height fails."
+        }
+      ],
+      "threeblue.2.1.explain": [
+        {
+          "grade": "weak",
+          "why": "Repeats the x=1.5 worked example verbatim."
+        },
+        {
+          "grade": "weak",
+          "why": "The section already works out the factor −1.88 at 1.5 and says the output moves opposite to the nudge."
+        }
+      ],
+      "threeblue.2.1.quiz": [
+        {
+          "grade": "weak",
+          "why": "Correct (−2cos1·0.01 ≈ −0.011) but same calculation at a new point; sign error not addressed."
+        },
+        {
+          "grade": "pass",
+          "why": "A positive step between two negative inputs combines with a negative inner slope to give about −0.011."
+        }
+      ],
+      "threeblue.3.0.explain": [
+        {
+          "grade": "pass",
+          "why": "Expands to 12+6h+h²; at h=0.1 gives 12.61, which approaches 12."
+        },
+        {
+          "grade": "pass",
+          "why": "Canceling h for nonzero inputs reveals 12 + 6h + h². The 12.61 check separates a nearby value from the limit."
+        }
+      ],
+      "threeblue.3.0.quiz": [
+        {
+          "grade": "pass",
+          "why": "Gap 0.5 needs band width 2ε<0.5; only ε=0.2 rules it out."
+        },
+        {
+          "grade": "pass",
+          "why": "The learner must compare the 0.5 gap with the full band width. Only twice 0.2 is too small."
+        }
+      ],
+      "threeblue.3.1.explain": [
+        {
+          "grade": "weak",
+          "why": "Repeats the worked −π/2 example."
+        },
+        {
+          "grade": "weak",
+          "why": "The cancellation and the numerical check at 1.00001 both appear in the section. The lines give no new sign check or inference."
+        }
+      ],
+      "threeblue.3.1.quiz": [
+        {
+          "grade": "weak",
+          "why": "Correct π/4 but the same worked limit at x=2; sign error not addressed."
+        },
+        {
+          "grade": "weak",
+          "why": "It repeats the worked limit at 2 instead of 1. The feedback gives the new changes without explaining the sign change."
+        }
+      ]
+    }
+  }
+}

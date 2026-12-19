@@ -1,0 +1,26 @@
+{
+  "counts": {
+    "seek_without_credit": 54,
+    "premature_requests_blocked": 108,
+    "duplicate_keys_ignored": 54,
+    "unavailable_extras_ungraded": 54,
+    "unrelated_pass_kept_review": 54,
+    "distinct_follow_up_cleared_review": 54,
+    "review_closed_without_pass": 54,
+    "topics": 54,
+    "lessons": 18,
+    "courses": 6
+  },
+  "sha256": {
+    "learning/server.py": "e01e4c18b66269146574261365a7f5bf37675320b0515d739eb78c1e1c247645",
+    "learning/learner.py": "67ab6021ad87e6434b02bbdcf65999616bd27b654cab2c643b2f2f29ddc2eb5d",
+    "learning/practice.py": "c138e02e86737b56d307b04da10617f6ce1a3f29fcace27aae3d483c00524e5a",
+    "learning/recommend.py": "01108c5473daef3c9fd78323c4189f22b4adc7a7dd42e389bc25edb8f45673d4",
+    "learning/tutor.py": "4745d8110d30be43d07b1635c179c768eb0a5dc49e3538589f1518e12e9b3856",
+    "content/catalog.json": "5bd87fe074391d2069a310b0b967c1c8fbb0d1476bb1e626ea1589e2fc2f5d8a",
+    "content/study.json": "09842ef3748dcd51eb208fbeea6e67ce6487394d566f53fb53baa8d9d37e91bc",
+    "content/recheck.json": "3387bab7472f2d64c753c5a0aefbaee93932783ad5eb47effaad48859732d0a2",
+    "content/vectors.json": "9a42ccd8f242eff04db6ee0ef3177d51c3901a4c5e2e58faa08069a2049674a1",
+    "evals/journeys.py": "08784bc061c130a6704e3fc6b781e3c57a6493293b9c27bb4da9eda4f534dde4"
+  }
+}

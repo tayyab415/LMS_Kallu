@@ -1,0 +1,78 @@
+{
+  "id": "workshop-mock",
+  "title": "Original micro-lessons for workshop checks",
+  "lessons": [
+    {
+      "id": "m1",
+      "title": "Why frost forms where it does",
+      "source": "original",
+      "duration": 62,
+      "chapters": [
+        {
+          "title": "Facing the open sky",
+          "start": 0,
+          "end": 30,
+          "text": "On a clear night, every surface gives off heat toward the sky. Clouds send some of that heat back down, but a clear sky sends almost none back. So a car windscreen facing an open sky can cool below freezing and grow frost even when the air around it stays a few degrees above freezing. A car parked under a tree stays clear, because the leaves above it send heat back down, much like a cloud.",
+          "visual": "Two cars on a clear night: one in the open with a frosted windscreen, one under a tree with clear glass.",
+          "source": "original"
+        },
+        {
+          "title": "Thin things cool first",
+          "start": 30,
+          "end": 62,
+          "text": "Surfaces also differ in how much warmth they hold. A thin object, such as a blade of grass or a metal car roof, holds little heat, so it cools quickly once the sun has gone. A thick stone wall soaks up heat during the day and keeps releasing it through the night. On the same clear night, frost can coat the lawn while the stone steps beside it stay free of frost.",
+          "visual": "A frosted lawn beside bare stone steps at dawn.",
+          "source": "original"
+        }
+      ]
+    },
+    {
+      "id": "m2",
+      "title": "How much rain a roof collects",
+      "source": "original",
+      "duration": 60,
+      "chapters": [
+        {
+          "title": "One millimetre on one square metre",
+          "start": 0,
+          "end": 28,
+          "text": "Rainfall is measured in millimetres: the depth of water that would stand on flat ground if none ran away. One millimetre of rain falling on one square metre adds up to one litre of water. So to find how much rain lands on a surface, multiply its area in square metres by the rainfall in millimetres. A 10-millimetre shower on a 6-square-metre patio drops 60 litres.",
+          "visual": "A 1 m by 1 m square holding a 1 mm layer of water, labelled 1 litre.",
+          "source": "original"
+        },
+        {
+          "title": "Measure the roof from above",
+          "start": 28,
+          "end": 60,
+          "text": "For a sloping roof, use the area it covers on the ground, not the area of the tiles. In still air rain falls straight down, so a steep roof catches no more than a flat roof over the same floor. A shed 4 metres long and 2.5 metres wide has a 10-square-metre footprint. A 15-millimetre storm sends about 150 litres into its gutter, whatever the pitch of the roof.",
+          "visual": "Side view of a pitched shed roof, with dashed lines dropping to a 4 m by 2.5 m rectangle on the ground.",
+          "source": "original"
+        }
+      ]
+    },
+    {
+      "id": "m3",
+      "title": "Planning beds with a sun map",
+      "source": "original",
+      "duration": 64,
+      "chapters": [
+        {
+          "title": "Reading the sun map",
+          "start": 0,
+          "end": 30,
+          "text": "This plan shows a back garden seen from above, with the house along the bottom edge and a tall fence down the left side. Each bed is labelled with the hours of direct sun it gets on a summer day, counted by watching the garden from morning to evening. The fence shades the left-hand beds for part of the day, so their numbers are lower even though every bed is the same size.",
+          "visual": "Plan view of four beds in a 2 by 2 grid. Back left A: 4 h. Back right B: 8 h. Front left C: 2 h. Front right D: 5 h. Fence along the left edge; house along the bottom.",
+          "source": "original"
+        },
+        {
+          "title": "Matching plants to beds",
+          "start": 30,
+          "end": 64,
+          "text": "Seed packets use three labels. Full sun means more than 6 hours of direct sun a day. Part shade means 3 to 6 hours. Shade means less than 3 hours. Put each plant in a bed whose hours fall inside its label. If two beds both fit, give the sunnier one to the plant that needs more light. For example, beans need full sun, so they go in B, the only bed with more than 6 hours.",
+          "visual": "Three seed packets: beans (full sun), lettuce (part shade), ferns (shade).",
+          "source": "original"
+        }
+      ]
+    }
+  ]
+}

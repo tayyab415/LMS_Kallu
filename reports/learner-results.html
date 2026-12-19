@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Orbit · Internal evidence, December 2026</title>
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:light dark;--ink:var(--foreground,CanvasText);--dim:color-mix(in srgb,var(--ink) 77%,transparent);--faint:color-mix(in srgb,var(--ink) 11%,transparent);--a:var(--chart-2,#14867e);--b:var(--chart-1,#527ad5)}
+html,body{margin:0;color:var(--ink);font:14px/1.45 var(--font-sans,system-ui,sans-serif)}
+main{max-width:740px;margin-inline:auto}
+.controls{display:flex;flex-wrap:wrap;gap:5px;margin-bottom:14px}
+button{appearance:none;background:transparent;color:var(--dim);font:inherit;font-size:13px;line-height:1.3;border:1px solid var(--border,var(--faint));border-radius:30px;padding:7px 13px;cursor:pointer}
+button:hover{background-color:var(--faint)}
+button[aria-pressed=true]{color:var(--ink);border-color:var(--ink);background-color:var(--faint);font-weight:600}
+button:focus-visible{outline:2px solid var(--ring,var(--ink));outline-offset:2px}
+h2{font-size:17px;margin:0;line-height:1.3;letter-spacing:-.02em}
+p{margin:4px 0;color:var(--dim);font-size:13px;max-width:72ch}
+.legend{display:flex;align-items:center;gap:8px 18px;flex-wrap:wrap;margin:13px 0 10px;color:var(--dim);font-size:12px}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.legend i{display:block;border-radius:2px;width:10px;height:10px}
+.a{background:var(--a)}.b{background:var(--b)}
+.track{display:flex;width:100%;overflow:hidden;border-radius:3px;background:var(--faint);height:11px}
+.track i{display:block;height:100%}
+.teach{display:grid;grid-template-columns:152px minmax(70px,1fr) 69px;align-items:center;gap:13px;min-height:32px;font-size:13px}
+b{font-weight:600;font-variant-numeric:tabular-nums;text-align:right;font-size:13px}
+.pair{display:grid;grid-template-columns:minmax(80px,1fr) 69px;align-items:center;gap:0 10px;margin-top:10px}
+.pair .label{grid-column:1/-1;margin-bottom:2px;font-size:13px;font-weight:500}
+.pair .track{height:9px}
+.note{margin-top:14px;border-top:1px solid var(--border,var(--faint));padding-top:10px}
+@media(max-width:490px){button{font-size:12px;padding:7px 9px}.legend{gap:6px 11px}.teach{grid-template-columns:1fr 66px;gap:4px;margin-top:9px}.teach .track{grid-row:2;grid-column:1/-1}.controls{gap:4px}h2{font-size:16px}.note{margin-top:12px}}
+</style></head>
+<body>
+<main>
+<div class="controls" role="group" aria-label="Comparison">
+<button aria-pressed="true" data-view="teaching">Teaching</button>
+<button aria-pressed="false" data-view="search">Search</button>
+<button aria-pressed="false" data-view="pause">At a pause</button>
+<button aria-pressed="false" data-view="rank">Courses</button>
+</div>
+<section aria-live="polite" aria-atomic="true"></section>
+</main>
+<script>
+const data={"teaching":[["Original",2,2],["More reasoning",10,5],["Write and solve",15,12],["Compare and solve",13,10],["Write, solve, fill gaps",16,14]],"search":[["First author",73,92],["Second author",87,98]],"pause":[["Found after the topic",96,60,33],["Suggestions before the topic",96,59,13],["Suggestions for missing topics",48,25,7]],"rank":[["Interests covered",62.3,71.6],["Any future choice in the top three",67.7,68.4]]}
+const info={
+ teaching:['Activities both AI reviewers passed','Each method received the same 18 teaching points and had to write a question and an explanation for each.','Questions','Explanations','Three more activities passed when a second method filled the blanks. Reviewers still flagged three as wrong. The earlier 11/36 came from a different set.'],
+ search:['Right chapter in the first three results','Two authors wrote separate sets of 108 answerable searches across the same 18 short films.','Word matching','Local search','The second author could see the written picture notes. Local search also offered a suggestion on 3 of 8 and 5 of 30 missing topics.'],
+ pause:['What a stricter filter costs','Eight new long lectures. More hits are better in the first row. Fewer false suggestions are better in the other two.','Existing cutoff','Stricter cutoff','The stricter rule removed 46 early suggestions and lost 27 correct results. We kept the existing cutoff in the developer tool.'],
+ rank:['What learners see in three suggestions','Simulated course choices across 12 new catalogues. Interest coverage uses 1,676 eligible profiles. Future choices use all 2,592.','Earlier ranker','Current ranker','Coverage rose in all 12 catalogues. The change in predicting any future choice was too small to distinguish reliably from chance.']
+}
+const out=document.querySelector('section')
+function bar(a,b,n){
+ return `<div class="track" aria-hidden="true"><i class="a" style="width:${100*a/n}%"></i><i class="b" style="width:${100*b/n}%"></i></div>`
+}
+function show(key){
+ document.querySelectorAll('button').forEach(el=>el.setAttribute('aria-pressed',String(key===el.dataset.view)))
+ const [title,desc,a,b,note]=info[key]
+ let rows=''
+ for(const [label,...values] of data[key]){
+  if(key==='teaching'){
+   const [x,y]=values
+   rows+=`<div class="teach" aria-label="${label}, ${x} questions and ${y} explanations passed" title="${x} questions · ${y} explanations"><span>${label}</span>${bar(x,y,36)}<b>${x+y} / 36</b></div>`
+  }else{
+   const n=key==='pause'?values.shift():key==='search'?108:100
+   const [x,y]=values
+   const unit=v=>key==='rank'?v.toFixed(1)+'%':v+' / '+n
+   rows+=`<div class="pair"><span class="label">${label}</span>${bar(x,0,n)}<b aria-label="${a}, ${unit(x)}">${unit(x)}</b>${bar(0,y,n)}<b aria-label="${b}, ${unit(y)}">${unit(y)}</b></div>`
+  }
+ }
+ out.innerHTML=`<h2>${title}</h2><p>${desc}</p><div class="legend"><span><i class="a"></i>${a}</span><span><i class="b"></i>${b}</span></div>${rows}<p class="note">${note}</p>`
+}
+document.querySelectorAll('button').forEach(el=>el.addEventListener('click',()=>show(el.dataset.view)))
+show('teaching')
+</script>
+</body></html>

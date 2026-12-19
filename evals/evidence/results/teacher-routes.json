@@ -1,0 +1,401 @@
+{
+  "initial": {
+    "mock": {
+      "counts": {
+        "interests": 12,
+        "scenarios": 270,
+        "possible_reviews": 36,
+        "scenarios_with_issues": 4,
+        "missed_review": 4
+      },
+      "issues": [
+        {
+          "lesson": "shutter",
+          "test": "miss_after_watch",
+          "budget": 26,
+          "route": [
+            "prism"
+          ],
+          "faults": [
+            [
+              "missed_review",
+              "shutter"
+            ]
+          ],
+          "warnings": []
+        },
+        {
+          "lesson": "shutter",
+          "test": "correct_then_miss",
+          "budget": 26,
+          "route": [
+            "prism"
+          ],
+          "faults": [
+            [
+              "missed_review",
+              "shutter"
+            ]
+          ],
+          "warnings": []
+        },
+        {
+          "lesson": "rates",
+          "test": "miss_after_watch",
+          "budget": 25,
+          "route": [
+            "prism"
+          ],
+          "faults": [
+            [
+              "missed_review",
+              "rates"
+            ]
+          ],
+          "warnings": []
+        },
+        {
+          "lesson": "rates",
+          "test": "correct_then_miss",
+          "budget": 25,
+          "route": [
+            "prism"
+          ],
+          "faults": [
+            [
+              "missed_review",
+              "rates"
+            ]
+          ],
+          "warnings": []
+        }
+      ]
+    },
+    "gp": {
+      "counts": {
+        "interests": 12,
+        "scenarios": 270,
+        "possible_reviews": 36,
+        "scenarios_with_issues": 12,
+        "missed_review": 12
+      },
+      "issues": [
+        {
+          "lesson": "gp-03",
+          "test": "miss_after_watch",
+          "budget": 751,
+          "route": [
+            "gp-02"
+          ],
+          "faults": [
+            [
+              "missed_review",
+              "gp-03"
+            ]
+          ],
+          "warnings": []
+        },
+        {
+          "lesson": "gp-03",
+          "test": "correct_then_miss",
+          "budget": 751,
+          "route": [
+            "gp-02"
+          ],
+          "faults": [
+            [
+              "missed_review",
+              "gp-03"
+            ]
+          ],
+          "warnings": []
+        },
+        {
+          "lesson": "gp-04",
+          "test": "miss_after_watch",
+          "budget": 830,
+          "route": [
+            "gp-03"
+          ],
+          "faults": [
+            [
+              "missed_review",
+              "gp-04"
+            ]
+          ],
+          "warnings": []
+        },
+        {
+          "lesson": "gp-04",
+          "test": "correct_then_miss",
+          "budget": 830,
+          "route": [
+            "gp-03"
+          ],
+          "faults": [
+            [
+              "missed_review",
+              "gp-04"
+            ]
+          ],
+          "warnings": []
+        },
+        {
+          "lesson": "gp-05",
+          "test": "miss_after_watch",
+          "budget": 872,
+          "route": [
+            "gp-02"
+          ],
+          "faults": [
+            [
+              "missed_review",
+              "gp-05"
+            ]
+          ],
+          "warnings": []
+        },
+        {
+          "lesson": "gp-05",
+          "test": "miss_after_watch",
+          "budget": 1800,
+          "route": [
+            "gp-02",
+            "gp-03"
+          ],
+          "faults": [
+            [
+              "missed_review",
+              "gp-05"
+            ]
+          ],
+          "warnings": []
+        },
+        {
+          "lesson": "gp-05",
+          "test": "correct_then_miss",
+          "budget": 872,
+          "route": [
+            "gp-02"
+          ],
+          "faults": [
+            [
+              "missed_review",
+              "gp-05"
+            ]
+          ],
+          "warnings": []
+        },
+        {
+          "lesson": "gp-05",
+          "test": "correct_then_miss",
+          "budget": 1800,
+          "route": [
+            "gp-02",
+            "gp-03"
+          ],
+          "faults": [
+            [
+              "missed_review",
+              "gp-05"
+            ]
+          ],
+          "warnings": []
+        },
+        {
+          "lesson": "gp-06",
+          "test": "miss_after_watch",
+          "budget": 1014,
+          "route": [
+            "gp-02"
+          ],
+          "faults": [
+            [
+              "missed_review",
+              "gp-06"
+            ]
+          ],
+          "warnings": []
+        },
+        {
+          "lesson": "gp-06",
+          "test": "miss_after_watch",
+          "budget": 1800,
+          "route": [
+            "gp-02",
+            "gp-03"
+          ],
+          "faults": [
+            [
+              "missed_review",
+              "gp-06"
+            ]
+          ],
+          "warnings": []
+        },
+        {
+          "lesson": "gp-06",
+          "test": "correct_then_miss",
+          "budget": 1014,
+          "route": [
+            "gp-02"
+          ],
+          "faults": [
+            [
+              "missed_review",
+              "gp-06"
+            ]
+          ],
+          "warnings": []
+        },
+        {
+          "lesson": "gp-06",
+          "test": "correct_then_miss",
+          "budget": 1800,
+          "route": [
+            "gp-02",
+            "gp-03"
+          ],
+          "faults": [
+            [
+              "missed_review",
+              "gp-06"
+            ]
+          ],
+          "warnings": []
+        }
+      ]
+    },
+    "threeblue": {
+      "counts": {
+        "interests": 12,
+        "scenarios": 270,
+        "possible_reviews": 36,
+        "scenarios_with_issues": 6,
+        "missed_review": 6
+      },
+      "issues": [
+        {
+          "lesson": "threeblue-04",
+          "test": "miss_after_watch",
+          "budget": 603,
+          "route": [
+            "threeblue-01"
+          ],
+          "faults": [
+            [
+              "missed_review",
+              "threeblue-04"
+            ]
+          ],
+          "warnings": []
+        },
+        {
+          "lesson": "threeblue-04",
+          "test": "correct_then_miss",
+          "budget": 603,
+          "route": [
+            "threeblue-01"
+          ],
+          "faults": [
+            [
+              "missed_review",
+              "threeblue-04"
+            ]
+          ],
+          "warnings": []
+        },
+        {
+          "lesson": "threeblue-06",
+          "test": "miss_after_watch",
+          "budget": 603,
+          "route": [
+            "threeblue-01"
+          ],
+          "faults": [
+            [
+              "missed_review",
+              "threeblue-06"
+            ]
+          ],
+          "warnings": []
+        },
+        {
+          "lesson": "threeblue-06",
+          "test": "miss_after_watch",
+          "budget": 1800,
+          "route": [
+            "threeblue-01",
+            "threeblue-04",
+            "threeblue-05"
+          ],
+          "faults": [
+            [
+              "missed_review",
+              "threeblue-06"
+            ]
+          ],
+          "warnings": []
+        },
+        {
+          "lesson": "threeblue-06",
+          "test": "correct_then_miss",
+          "budget": 603,
+          "route": [
+            "threeblue-01"
+          ],
+          "faults": [
+            [
+              "missed_review",
+              "threeblue-06"
+            ]
+          ],
+          "warnings": []
+        },
+        {
+          "lesson": "threeblue-06",
+          "test": "correct_then_miss",
+          "budget": 1800,
+          "route": [
+            "threeblue-01",
+            "threeblue-04",
+            "threeblue-05"
+          ],
+          "faults": [
+            [
+              "missed_review",
+              "threeblue-06"
+            ]
+          ],
+          "warnings": []
+        }
+      ]
+    }
+  },
+  "product": {
+    "mock": {
+      "counts": {
+        "interests": 12,
+        "scenarios": 270,
+        "possible_reviews": 36
+      },
+      "issues": []
+    },
+    "gp": {
+      "counts": {
+        "interests": 12,
+        "scenarios": 270,
+        "possible_reviews": 36
+      },
+      "issues": []
+    },
+    "threeblue": {
+      "counts": {
+        "interests": 12,
+        "scenarios": 270,
+        "possible_reviews": 36
+      },
+      "issues": []
+    }
+  }
+}

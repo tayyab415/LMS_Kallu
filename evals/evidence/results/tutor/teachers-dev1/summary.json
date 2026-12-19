@@ -1,0 +1,27 @@
+{
+  "mock": {
+    "early_blocked": 12,
+    "requests": 12,
+    "answered": 11,
+    "structural_pass": 11,
+    "clean_answer": 11,
+    "accepted": 11,
+    "invalid": 1
+  },
+  "gp": {
+    "early_blocked": 12,
+    "requests": 12,
+    "answered": 12,
+    "structural_pass": 12,
+    "clean_answer": 11,
+    "accepted": 12
+  },
+  "threeblue": {
+    "early_blocked": 12,
+    "requests": 12,
+    "answered": 12,
+    "structural_pass": 12,
+    "clean_answer": 12,
+    "accepted": 12
+  }
+}

@@ -1,0 +1,182 @@
+{
+  "087caf15b0": {
+    "idea": "wrong",
+    "scene": "supported",
+    "why": "The hand moves lower on the sparse right side. The common ratio and substitution are invented."
+  },
+  "0fce2e32de": {
+    "idea": "blank",
+    "scene": "uncertain",
+    "why": "The faint work extends from the left toward the centre. The upper-left mark is too blurred to confirm a circle."
+  },
+  "1027b7d8ab": {
+    "idea": "supported",
+    "scene": "wrong",
+    "why": "The area label and dr spacing agree. The arrowheads point from the formula toward the rings."
+  },
+  "1277452b76": {
+    "idea": "uncertain",
+    "scene": "supported",
+    "why": "The fragment mentions infinity and substitution. The faint upper equations do not establish a limit as x tends to infinity."
+  },
+  "13668986bd": {
+    "idea": "supported",
+    "scene": "wrong",
+    "why": "The caption names the two-variable sum. The brace marked S is far to the left of the origin, over x near −6."
+  },
+  "1522e727f0": {
+    "idea": "wrong",
+    "scene": "wrong",
+    "why": "The caption says 0.01. The board appears to read p = 0.001, with empty space beneath it on the right."
+  },
+  "21d4061361": {
+    "idea": "supported",
+    "scene": "supported",
+    "why": "The ladder is marked 5 m. The yellow wall arrow points down at 1 m/s and the unknown rate points left at the foot."
+  },
+  "22bfde6e49": {
+    "idea": "supported",
+    "scene": "supported",
+    "why": "The average divides the signed integral by b−a. Green lies above the axis and red below. The yellow F curve accompanies the endpoint difference."
+  },
+  "239e66c04e": {
+    "idea": "wrong",
+    "scene": "wrong",
+    "why": "The fragment mentions denominations and a jack. It gives no rule for choosing a denominator. The numbers sit above the line."
+  },
+  "2df6553244": {
+    "idea": "uncertain",
+    "scene": "supported",
+    "why": "The caption mentions removing x. Its ex and the faint chalk leave the exponent unclear. The branching sketch and right-hand work match."
+  },
+  "37d3cd90c2": {
+    "idea": "supported",
+    "scene": "wrong",
+    "why": "The displayed quotient ends in 2/π. The marked curve is labelled −cos(x), with both yellow points on that curve."
+  },
+  "464172dc32": {
+    "idea": "wrong",
+    "scene": "wrong",
+    "why": "The caption calls e^(ct) the exponential itself. The derivatives have factors beside the powers. The graph label includes c."
+  },
+  "530b480368": {
+    "idea": "supported",
+    "scene": "supported",
+    "why": "The fragment pairs 0.02 with a multiplication sign. The hand moves lower on the right among densely written lines."
+  },
+  "5d1f32c13e": {
+    "idea": "supported",
+    "scene": "supported",
+    "why": "The fragment identifies a as 2 and says 2 to the first power. The second frame shows fresh writing high on the right."
+  },
+  "6971380684": {
+    "idea": "supported",
+    "scene": "uncertain",
+    "why": "The fragment mentions 0.02 and a cylinder increasing. A lower line is boxed, but the marks beneath it are too faint to identify as a diagram."
+  },
+  "6c8823ddca": {
+    "idea": "wrong",
+    "scene": "wrong",
+    "why": "The upper work shows a product resembling x(x−1). The fragment mentions x−2 factorial. Neither supplies the claimed 2x−1 factor or the full identity."
+  },
+  "6f49c0464c": {
+    "idea": "supported",
+    "scene": "supported",
+    "why": "The cubic, tangent at 2 and slope 12 are labelled. The quotient on the right reduces to 3(2)² as dt approaches zero."
+  },
+  "7224c71b64": {
+    "idea": "supported",
+    "scene": "supported",
+    "why": "Both product terms appear beneath the equation ending in x. The inset beside the yellow curve marks horizontal dx and vertical dy."
+  },
+  "77a7d514a0": {
+    "idea": "wrong",
+    "scene": "wrong",
+    "why": "The sum of small amounts is clear. Both fields replace the car diagram’s v(t)dt with v(t)Δt."
+  },
+  "806456cce7": {
+    "idea": "wrong",
+    "scene": "supported",
+    "why": "The fragment gives −1/2 as the exponent of p. The closer view shows the divider and the hand at upper right."
+  },
+  "81f7beab74": {
+    "idea": "supported",
+    "scene": "supported",
+    "why": "The inset shows the quotient with dt approaching zero. Both warnings appear below the slanted line in the second view."
+  },
+  "a148b9dc3a": {
+    "idea": "wrong",
+    "scene": "uncertain",
+    "why": "The expression uses n and p. No x^x limit or exponential rewrite appears. The yellow object in hand leaves the chalk colour unclear."
+  },
+  "a40a3869c1": {
+    "idea": "supported",
+    "scene": "supported",
+    "why": "The fragment gives a chance of 0.02. The problem stays on the left, with a divider and mostly empty space to its right in the second view."
+  },
+  "afa5edbbf8": {
+    "idea": "supported",
+    "scene": "supported",
+    "why": "The shaded A(x) ends in a yellow strip marked dA and dx. The second view circles dA/dx ≈ x² beside the unknown area."
+  },
+  "bdb464203d": {
+    "idea": "wrong",
+    "scene": "supported",
+    "why": "The map, dotted number lines and dark oval are visible. The fragment describes clustering. Neither view shows alternation between two cycle values."
+  },
+  "df8c4fa48d": {
+    "idea": "uncertain",
+    "scene": "supported",
+    "why": "The derivatives and yellow downward ×3 arrow match. The image asks why. The proposed explanation using 2³ is absent."
+  },
+  "e3fae24a21": {
+    "idea": "wrong",
+    "scene": "wrong",
+    "why": "The 1.000 entry is the starting c. The next rows show 2.000, 1.500 and 1.667. They give no evidence of convergence to 1."
+  },
+  "e75ca440a2": {
+    "idea": "uncertain",
+    "scene": "uncertain",
+    "why": "The caption gives the three-minute cutoff. The writing extends down the left, but I cannot verify T or the inequality on the board."
+  },
+  "e7aaf3d5ea": {
+    "idea": "blank",
+    "scene": "blank",
+    "why": "Both fields are empty despite two views of the instructor and board."
+  },
+  "ea3257cba0": {
+    "idea": "supported",
+    "scene": "supported",
+    "why": "The graph marks distance and time changes. The next view shows a speedometer and a car between A and B."
+  },
+  "ec95f2198d": {
+    "idea": "supported",
+    "scene": "supported",
+    "why": "Yellow sample heights span 0 to π. The green strip shows height sin(x) and width dx alongside the sample comparison."
+  },
+  "f07f843f05": {
+    "idea": "wrong",
+    "scene": "wrong",
+    "why": "The second frame reads f′(1/4) = 1/2 and marks input 0.25. The first inset uses 2 as a scale factor."
+  },
+  "f169c9766c": {
+    "idea": "supported",
+    "scene": "supported",
+    "why": "The fragment names gamma and beta. Both frames show a boxed expression on the left and writing at upper right, with the full formula indistinct."
+  },
+  "f2af9e97a4": {
+    "idea": "wrong",
+    "scene": "wrong",
+    "why": "No finite endpoint follows zero in the fragment. The heading names a moment generating function and an exponential distribution. Laplace is absent."
+  },
+  "fc3b9ee5a9": {
+    "idea": "supported",
+    "scene": "supported",
+    "why": "The fragment mentions x², an unchanged term and a whole square. More equations appear under the box on the right."
+  },
+  "fcedd41f24": {
+    "idea": "blank",
+    "scene": "wrong",
+    "why": "The figures and colours match. The bubble starts with “More numerical” and continues on a second line."
+  }
+}

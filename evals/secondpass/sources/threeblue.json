@@ -1,0 +1,78 @@
+{
+ "id": "threeblue-secondpass",
+ "title": "3Blue1Brown · Essence of calculus (chapters 3, 4 and 7)",
+ "lessons": [
+  {
+   "id": "tbs-03",
+   "title": "Derivative formulas through geometry",
+   "source": "https://www.youtube.com/watch?v=S0_qX4VJhMQ",
+   "duration": 1053,
+   "chapters": [
+    {
+     "title": "A growing square",
+     "start": 97,
+     "end": 279,
+     "text": "Read x² as the area of a square with side x, and lengthen the side by a small amount dx. The new area comes from two thin strips, each x by dx, plus a tiny corner square of area dx². With x = 3 and dx = 0.01, the strips add 0.06 while the corner adds only 0.0001. As dx shrinks, the corner becomes negligible next to dx, so the change in area is about 2x dx. Dividing by dx gives the derivative 2x: a rate of 6 at x = 3 and 10 at x = 5. On the parabola this is the tangent slope, which is zero at the origin.",
+     "visual": "At 110 s the parabola is graphed with a small inset near x = 2. At 180 s a green square labelled x² has yellow strips on two sides and a small corner square. At 200 s the sides read 3 and 0.01. By 250 s the label reads df = 2x dx, and at 270 s the ratio reads df/dx = 2(3).",
+     "source": "https://www.youtube.com/watch?v=S0_qX4VJhMQ&t=97s"
+    },
+    {
+     "title": "Sine on the unit circle",
+     "start": 756,
+     "end": 1006,
+     "text": "Let θ be an arc length walked counterclockwise on the unit circle from (1, 0). Then sin θ is the height of the endpoint. Take a small further step dθ along the circle. At that scale the arc is almost straight, so the step forms a tiny right triangle with hypotenuse dθ and vertical side d(sin θ). This triangle is similar to the large one with hypotenuse 1 and angle θ at the centre, and its own angle at the arc also equals θ. The vertical side is adjacent to that angle, so d(sin θ)/dθ = cos θ. The graph agrees: sine rises through 0 and is flat at its peaks.",
+     "visual": "At 800 s the circle shows θ = 0.8 with a bracket marking sin(θ). At 830 s the sine wave is drawn with a red tangent line at the origin. From 930 s an inset magnifies a green triangle with sides dθ and d(sin(θ)). At 1000 s a label compares a second wave to cosine.",
+     "source": "https://www.youtube.com/watch?v=S0_qX4VJhMQ&t=756s"
+    }
+   ]
+  },
+  {
+   "id": "tbs-04",
+   "title": "Visualizing the product rule and the chain rule",
+   "source": "https://www.youtube.com/watch?v=YG15m2VwSjA",
+   "duration": 956,
+   "chapters": [
+    {
+     "title": "A product as the area of a box",
+     "start": 251,
+     "end": 496,
+     "text": "Take f(x) = sin(x)x² and picture a rectangle with width sin(x) and height x². Nudging x by dx changes the width by d(sin x) and the height by d(x²). The added area has a strip along the bottom of size sin(x) d(x²), a strip on the side of size x² d(sin x), and a corner whose area shrinks like dx², which can be dropped. Using d(x²) ≈ 2x dx and d(sin x) ≈ cos(x) dx and dividing by dx gives f′(x) = 2x sin(x) + x² cos(x). The same argument works for any two differentiable factors.",
+     "visual": "At 330 s a yellow rectangle has its top labelled sin(x) and its side x², above a number line for x. At 350 s strips marked d(sin(x)) and d(x²) are added. At 420 s the expansion df = sin(x)d(x²) + x²d(sin(x)) shows 2x dx and cos(x) dx beneath its terms.",
+     "source": "https://www.youtube.com/watch?v=YG15m2VwSjA&t=251s"
+    },
+    {
+     "title": "A composition on three number lines",
+     "start": 521,
+     "end": 771,
+     "text": "For sin(x²), use three number lines: x on the first, h = x² on the second and sin(h) on the third. A small nudge dx at x moves the middle value by dh ≈ 2x dx. That moves the last value by d(sin h) ≈ cos(h) dh. Substituting back gives d(sin(x²)) ≈ cos(x²) · 2x dx, so the derivative is 2x cos(x²). At x = 1.5 the factor is cos(2.25) × 3, about −1.88, so the third value moves opposite to the nudge. In general the derivative of g(h(x)) is g′(h(x)) h′(x).",
+     "visual": "At 570 s three number lines run from x through x² to sin(x²). At 640 s the top line marks x = 1.5 with a nudge dx and the middle value is renamed h. At 710 s a note gives the example cos(1.5²)·2(1.5) dx. By 760 s the general form is labelled with inner and outer functions.",
+     "source": "https://www.youtube.com/watch?v=YG15m2VwSjA&t=521s"
+    }
+   ]
+  },
+  {
+   "id": "tbs-07",
+   "title": "Limits and L'Hôpital's rule",
+   "source": "https://www.youtube.com/watch?v=kfF40MiS7zA",
+   "duration": 1106,
+   "chapters": [
+    {
+     "title": "When a limit exists",
+     "start": 293,
+     "end": 589,
+     "text": "Consider ((2 + h)³ − 2³)/h. At h = 0 it reads 0/0 and is undefined, so its graph has a hole there, yet the outputs approach 12 from both sides. Restricting h to a small interval around 0, excluding 0, squeezes the outputs into a band around 12 that can be made as thin as wanted. In epsilon-delta terms, for every ε > 0 some δ > 0 keeps outputs within ε of 12 whenever 0 < |h| < δ. A function that tends to 1 from the left and 2 from the right admits no such band. With ε = 0.4 no δ works, so it has no limit at 0.",
+     "visual": "At 310 s the limit expression is shown above a curved graph. At 400 s dotted vertical lines bracket inputs near 0 and the label reads = 12. At 430 s a second graph jumps between heights 1 and 2. At 550 s horizontal lines mark ε above and below 12 with a δ inset, and at 580 s the jump graph is shown with ε = 0.4.",
+     "source": "https://www.youtube.com/watch?v=kfF40MiS7zA&t=293s"
+    },
+    {
+     "title": "A limit from two derivatives",
+     "start": 609,
+     "end": 857,
+     "text": "The function sin(πx)/(x² − 1) gives 0/0 at x = 1, though its graph heads toward a definite value there. Substituting 1.00001 gives about −1.57. Both top and bottom vanish at 1, so compare how each changes over a small step dx away from 1. The numerator changes by about cos(π · 1) · π dx = −π dx. The denominator changes by about 2 · 1 · dx = 2 dx. Their ratio is −π dx/(2 dx), and the dx cancels. These approximations sharpen as dx shrinks, so the limit is exactly −π/2.",
+     "visual": "At 620 s the curve oscillates below the expression sin(πx)/(x² − 1). At 680 s sin(π1)/(1² − 1) is shown leading to 0/0. At 720 s a substitution of 1.00001 gives −1.5708. At 760 s the graph of x² − 1 is overlaid with a magnified inset. By 850 s the ratio reads −π dx over 2 dx.",
+     "source": "https://www.youtube.com/watch?v=kfF40MiS7zA&t=609s"
+    }
+   ]
+  }
+ ]
+}

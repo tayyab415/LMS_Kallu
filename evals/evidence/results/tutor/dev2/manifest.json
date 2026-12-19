@@ -1,0 +1,17 @@
+{
+  "split": "dev",
+  "model": "gpt-6-luna",
+  "hashes": {
+    "learning/tutor.py": "2cccc16550247fe437b1e28d2431e078293ebbfafee8b7c818bec08e5cfd30ad",
+    "learning/provider.py": "72218f755c146f4ae9d7a87a2472c188f85529d3947608b9a29666761362e101",
+    "evals/live_tutor.py": "5b8ea1247a97137f86e4366f2b08c4978c4cc3e572b9439450349f81bfc0ce09",
+    "evals/tutor/run.py": "c0a96a16a054d3d2139192a1163199b171128a5dc3f6c3d62483d824b74a7fbe",
+    "evals/tutor/audit.py": "a18ec971f86a2a59b9a0615365e0598020462bd3fcb25763ce9eb26e07c71f12",
+    "evals/tutor/checks.py": "4ce183b5872341596d3e0143934db3c1803bd64f32e2dd7df1ca3a82910fef4d",
+    "evals/tutor/__init__.py": "71cc63211749fe4e243b464c8e74e5b781b06327a0b3b7a82284ec6fca9a724c",
+    "evals/tutor/cases.py": "5520f89ba890af677196ecbe2738c33e2f031317cd58debf468bc112562d46cf",
+    "evals/tutor/holdout.py": "86cbe02617cd74b58eb7579a16fb5f1f16dc1edf31b75fb9be3f71e1d01f633c",
+    "evals/tutor/dev.py": "b2c2c9a7ffd477444006745f75299ca62856fe2557217e063c234fa2576e50b8",
+    "evals/tutor/candidates.py": "5437f890d8c837ee6e52eecd57ed3d03075786343dc95ba3afbe11afdc915244"
+  }
+}

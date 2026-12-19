@@ -1,0 +1,434 @@
+{
+ "283cd18673": {
+  "which": 1,
+  "issue": ""
+ },
+ "7e1583202c": {
+  "which": 1,
+  "issue": ""
+ },
+ "a00ef37257": {
+  "which": 1,
+  "issue": ""
+ },
+ "601513c06a": {
+  "which": 1,
+  "issue": ""
+ },
+ "44c3fb8bbd": {
+  "which": 0,
+  "issue": ""
+ },
+ "1c26ed071e": {
+  "which": 0,
+  "issue": ""
+ },
+ "d2384bca38": {
+  "which": 1,
+  "issue": ""
+ },
+ "d750cd7a9d": {
+  "which": 1,
+  "issue": ""
+ },
+ "e694e484d4": {
+  "which": 0,
+  "issue": ""
+ },
+ "4f65245d7b": {
+  "which": 0,
+  "issue": ""
+ },
+ "47e05cadcb": {
+  "which": 1,
+  "issue": ""
+ },
+ "1182d9c917": {
+  "which": 0,
+  "issue": ""
+ },
+ "8383354cdd": {
+  "which": 0,
+  "issue": ""
+ },
+ "ebd34ce1b3": {
+  "which": 1,
+  "issue": ""
+ },
+ "32a1376e85": {
+  "which": 0,
+  "issue": ""
+ },
+ "7b8d69dee6": {
+  "which": 0,
+  "issue": ""
+ },
+ "9d1ffe4c82": {
+  "which": 1,
+  "issue": ""
+ },
+ "2cec62a571": {
+  "which": 1,
+  "issue": ""
+ },
+ "124bcb7c7b": {
+  "which": 0,
+  "issue": ""
+ },
+ "70528c5505": {
+  "which": 0,
+  "issue": ""
+ },
+ "f038454b16": {
+  "which": 1,
+  "issue": ""
+ },
+ "17571337d1": {
+  "which": 0,
+  "issue": ""
+ },
+ "7c23a426e6": {
+  "which": 0,
+  "issue": ""
+ },
+ "73ed29d8e3": {
+  "which": 0,
+  "issue": ""
+ },
+ "801ef984a4": {
+  "which": 0,
+  "issue": ""
+ },
+ "bc7f6313d0": {
+  "which": 0,
+  "issue": ""
+ },
+ "02c6e0bab0": {
+  "which": 1,
+  "issue": ""
+ },
+ "29f3672416": {
+  "which": 0,
+  "issue": ""
+ },
+ "3a4fe46405": {
+  "which": 0,
+  "issue": ""
+ },
+ "db9a018f9a": {
+  "which": 1,
+  "issue": ""
+ },
+ "ed77723ec3": {
+  "which": 1,
+  "issue": ""
+ },
+ "8508362d4d": {
+  "which": 1,
+  "issue": ""
+ },
+ "a70d7b4398": {
+  "which": 1,
+  "issue": ""
+ },
+ "be2bda5961": {
+  "which": 0,
+  "issue": ""
+ },
+ "bf80c4df8e": {
+  "which": 0,
+  "issue": "Question is confusing: the friend's claim (Sun lights more of the Moon) is the misconception, so 'which model would explain the change' is unclear."
+ },
+ "fe5d6c237c": {
+  "which": 1,
+  "issue": ""
+ },
+ "0d4db66d1b": {
+  "which": 0,
+  "issue": ""
+ },
+ "afba20af24": {
+  "which": 1,
+  "issue": ""
+ },
+ "0d3822580a": {
+  "which": 0,
+  "issue": ""
+ },
+ "1e275dae46": {
+  "which": 1,
+  "issue": ""
+ },
+ "6c353ff3f3": {
+  "which": 1,
+  "issue": ""
+ },
+ "77f76cd060": {
+  "which": 0,
+  "issue": "other_note says the gap looks bigger; the gap stays 10. What grows is the ratio (5 vs 15, three times)."
+ },
+ "674e43167d": {
+  "which": 1,
+  "issue": ""
+ },
+ "4a28f37e8b": {
+  "which": 1,
+  "issue": ""
+ },
+ "98d88f8502": {
+  "which": 1,
+  "issue": ""
+ },
+ "7c971f4aee": {
+  "which": 0,
+  "issue": ""
+ },
+ "c2938be695": {
+  "which": 0,
+  "issue": ""
+ },
+ "521293754b": {
+  "which": 1,
+  "issue": ""
+ },
+ "9e7feaac81": {
+  "which": 0,
+  "issue": ""
+ },
+ "d2eb83daf3": {
+  "which": 0,
+  "issue": "Note assumes the stars circle at Earth's rate; stars circling the same way more slowly would still drift east to west, so 'keep pace' does not follow."
+ },
+ "1ae78164d2": {
+  "which": 0,
+  "issue": ""
+ },
+ "2d868eeb8c": {
+  "which": 0,
+  "issue": ""
+ },
+ "b33294def1": {
+  "which": 1,
+  "issue": ""
+ },
+ "65d3b77ce1": {
+  "which": 0,
+  "issue": ""
+ },
+ "d464e7f76e": {
+  "which": 1,
+  "issue": ""
+ },
+ "8ded91b16d": {
+  "which": 0,
+  "issue": ""
+ },
+ "366e4fa3d7": {
+  "which": 0,
+  "issue": ""
+ },
+ "0c0240c163": {
+  "which": 1,
+  "issue": ""
+ },
+ "ed84f592c9": {
+  "which": 1,
+  "issue": ""
+ },
+ "da7f57b509": {
+  "which": 0,
+  "issue": ""
+ },
+ "ecfadbd6d8": {
+  "which": 1,
+  "issue": ""
+ },
+ "d1ceab45f9": {
+  "which": 0,
+  "issue": ""
+ },
+ "bc942e855c": {
+  "which": 1,
+  "issue": ""
+ },
+ "4dcda0f156": {
+  "which": 0,
+  "issue": ""
+ },
+ "27e6ba6347": {
+  "which": 1,
+  "issue": ""
+ },
+ "536035bc76": {
+  "which": 0,
+  "issue": ""
+ },
+ "11511ff16a": {
+  "which": 0,
+  "issue": ""
+ },
+ "a0f8227c11": {
+  "which": 1,
+  "issue": ""
+ },
+ "859c47e1f1": {
+  "which": 0,
+  "issue": ""
+ },
+ "c480b081a9": {
+  "which": 0,
+  "issue": ""
+ },
+ "03b074937a": {
+  "which": 1,
+  "issue": ""
+ },
+ "a0c7b557c3": {
+  "which": 0,
+  "issue": ""
+ },
+ "77299421de": {
+  "which": 1,
+  "issue": ""
+ },
+ "24661f134a": {
+  "which": 1,
+  "issue": ""
+ },
+ "ea6d0ad523": {
+  "which": 1,
+  "issue": ""
+ },
+ "ff9f049a1a": {
+  "which": 1,
+  "issue": ""
+ },
+ "d9e99d6e28": {
+  "which": 1,
+  "issue": ""
+ },
+ "07ae68b9bf": {
+  "which": 1,
+  "issue": ""
+ },
+ "4ef4bd7ae4": {
+  "which": 1,
+  "issue": ""
+ },
+ "75a9878dad": {
+  "which": 1,
+  "issue": ""
+ },
+ "bc39f418db": {
+  "which": 1,
+  "issue": ""
+ },
+ "a763c52b8f": {
+  "which": 1,
+  "issue": ""
+ },
+ "89b5da102f": {
+  "which": 0,
+  "issue": ""
+ },
+ "2e47cbfc18": {
+  "which": 1,
+  "issue": ""
+ },
+ "1ba40c7323": {
+  "which": 0,
+  "issue": ""
+ },
+ "80be2adb9b": {
+  "which": 1,
+  "issue": ""
+ },
+ "6b30daeee2": {
+  "which": 0,
+  "issue": ""
+ },
+ "eca427fe60": {
+  "which": 1,
+  "issue": ""
+ },
+ "7385192dc2": {
+  "which": 1,
+  "issue": ""
+ },
+ "43aebd9250": {
+  "which": 0,
+  "issue": ""
+ },
+ "233ae99294": {
+  "which": 0,
+  "issue": ""
+ },
+ "3b7f27b1df": {
+  "which": 0,
+  "issue": ""
+ },
+ "4f8e48b1a7": {
+  "which": 0,
+  "issue": ""
+ },
+ "545cfdb852": {
+  "which": 1,
+  "issue": ""
+ },
+ "939d247b07": {
+  "which": 0,
+  "issue": ""
+ },
+ "20533cc684": {
+  "which": 1,
+  "issue": ""
+ },
+ "69931dd24b": {
+  "which": 0,
+  "issue": ""
+ },
+ "ca88e4c4ac": {
+  "which": 1,
+  "issue": ""
+ },
+ "8a74b3e81c": {
+  "which": 1,
+  "issue": ""
+ },
+ "60a0ed3020": {
+  "which": 0,
+  "issue": ""
+ },
+ "9bf1b5e723": {
+  "which": 1,
+  "issue": ""
+ },
+ "7222053aa0": {
+  "which": 0,
+  "issue": ""
+ },
+ "a0eae14002": {
+  "which": 0,
+  "issue": ""
+ },
+ "95b08454b9": {
+  "which": 0,
+  "issue": ""
+ },
+ "70d0114b1f": {
+  "which": 0,
+  "issue": ""
+ },
+ "ad3a09f90f": {
+  "which": 0,
+  "issue": ""
+ },
+ "c21b467ecf": {
+  "which": 0,
+  "issue": ""
+ },
+ "a7b2eb76c3": {
+  "which": 1,
+  "issue": ""
+ }
+}

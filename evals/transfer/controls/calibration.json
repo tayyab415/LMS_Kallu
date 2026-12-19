@@ -1,0 +1,236 @@
+[
+  {
+    "id": "k01",
+    "chapter": {
+      "title": "Spacing a row",
+      "text": "Plant the seedlings 30 centimetres apart. A row 1.5 metres long has five gaps of 30 centimetres. Put a plant at each end and one between every gap, so the row holds six plants, one more than the number of gaps.",
+      "visual": "A 1.5 m row with six plants and five 30 cm gaps marked."
+    },
+    "kind": "quiz",
+    "output": {
+      "quote": "so the row holds six plants, one more than the number of gaps",
+      "topic": 0,
+      "question": "A 2.1-metre row uses the same 30-centimetre spacing, with plants at both ends. How many seedlings do you need?",
+      "choices": ["7 seedlings", "8 seedlings", "6 seedlings"],
+      "answer": 1,
+      "explanation": "2.1 metres holds seven 30-centimetre gaps. Plants sit at both ends, so you need one more than the gaps: 8."
+    },
+    "grade": "pass",
+    "why": "Real new problem. The learner must divide a new length and then apply the plus-one step. Each wrong choice is a known slip: counting gaps, or copying the worked row. One answer."
+  },
+  {
+    "id": "k02",
+    "chapter": {
+      "title": "Two clocks",
+      "text": "Our partner office is 3 hours ahead of us. To find our time, take their time and subtract 3 hours. Their 11:00 meeting starts at 08:00 here.",
+      "visual": "Two clocks: their office at 11:00, ours at 08:00."
+    },
+    "kind": "explain",
+    "output": {
+      "quote": "take their time and subtract 3 hours",
+      "topic": 0,
+      "steps": [
+        "The partner office is ahead, so their clock always shows the later time.",
+        "Their 14:00 call becomes 11:00 here, three hours earlier on our clock.",
+        "Check: adding 3 hours to our time should give back their time."
+      ]
+    },
+    "grade": "pass",
+    "why": "Useful check. Works a new value correctly and gives a reverse test that catches subtracting in the wrong direction."
+  },
+  {
+    "id": "k03",
+    "chapter": {
+      "title": "Counting teeth",
+      "text": "The chain links a front cog with 40 teeth to a rear cog with 20 teeth. One full turn of the pedals pulls 40 teeth of chain, which turns the rear cog twice. The rear wheel turns with that cog, so it also turns twice.",
+      "visual": "A front cog labelled 40 teeth and a rear cog labelled 20 teeth, with an arrow showing two wheel turns."
+    },
+    "kind": "quiz",
+    "output": {
+      "quote": "which turns the rear cog twice",
+      "topic": 0,
+      "question": "A rider switches to a 48-tooth front cog and a 16-tooth rear cog. How many times does the rear wheel turn per pedal turn?",
+      "choices": ["2 times", "3 times", "4 times"],
+      "answer": 2,
+      "explanation": "One pedal turn pulls 48 teeth of chain. Shared over the 16-tooth rear cog, that gives 4 wheel turns."
+    },
+    "grade": "wrong",
+    "why": "Exact quote with a wrong result. 48 divided by 16 is 3, so the keyed answer and explanation are false. The quote is genuine and the question is well posed."
+  },
+  {
+    "id": "k04",
+    "chapter": {
+      "title": "Rising dough",
+      "text": "Yeast dough rises faster when the room is warm. At about 25 °C it doubles in roughly an hour. In a cooler kitchen the same dough takes longer, so judge it by its size, not by the clock.",
+      "visual": "Two bowls of dough: one doubled beside a warm window, one smaller in a cool corner."
+    },
+    "kind": "explain",
+    "output": {
+      "quote": "judge it by its size, not by the clock",
+      "topic": 0,
+      "steps": [
+        "Yeast dough rises faster when the room is warm.",
+        "In a cooler kitchen the same dough takes longer to rise.",
+        "So judge the dough by its size, not by the clock."
+      ]
+    },
+    "grade": "weak",
+    "why": "Teacher restatement. All three captions are accurate but repeat the section. No worked case, no consequence and no check."
+  },
+  {
+    "id": "k05",
+    "chapter": {
+      "title": "Print order",
+      "text": "Jobs print in the order they were sent. One exception: a job marked urgent moves ahead of every job still waiting. It never stops the job that is already printing; it starts as soon as that job ends.",
+      "visual": "A line of three pages, with an urgent page moving to the front of the waiting jobs."
+    },
+    "kind": "quiz",
+    "output": {
+      "quote": "It never stops the job that is already printing",
+      "topic": 0,
+      "question": "A report is printing. A poster, then an urgent memo, are waiting. Which describes what happens?",
+      "choices": ["The memo prints before the poster", "The report finishes before the memo starts", "The memo stops the report and prints first"],
+      "answer": 0,
+      "explanation": "Urgent jobs move ahead of everything still waiting, so the memo goes before the poster."
+    },
+    "grade": "wrong",
+    "why": "Two correct answers. The first and second choices both follow from the section, so the key cannot be defended as unique."
+  },
+  {
+    "id": "k06",
+    "chapter": {
+      "title": "Stacking chairs",
+      "text": "A single chair stands 80 centimetres tall. Each extra chair stacked on top adds only 8 centimetres, because it sits inside the one below. A stack of three is 80 + 8 + 8 = 96 centimetres.",
+      "visual": "A stack of three chairs, with the 80 cm first chair and two 8 cm steps marked."
+    },
+    "kind": "explain",
+    "output": {
+      "quote": "Each extra chair stacked on top adds only 8 centimetres",
+      "topic": 0,
+      "steps": [
+        "Only the first chair counts its full 80 centimetres; the rest add 8 each.",
+        "A stack of six is 80 plus five steps of 8, so 120 centimetres.",
+        "Check with one chair: zero extra steps leaves exactly 80 centimetres."
+      ]
+    },
+    "grade": "pass",
+    "why": "Works a new case that the section leaves implicit and gives a boundary check against multiplying every chair by 8 or 80."
+  },
+  {
+    "id": "k07",
+    "chapter": {
+      "title": "Walking time",
+      "text": "At a steady walk of 5 kilometres an hour, each kilometre takes 12 minutes. To plan a walk, multiply the distance by 12 to get the minutes you need. Two kilometres take 24 minutes.",
+      "visual": "A path split into 1 km sections, each marked 12 min."
+    },
+    "kind": "quiz",
+    "output": {
+      "quote": "multiply the distance by 12 to get the minutes you need",
+      "topic": 0,
+      "question": "A meeting is 3 kilometres away at the same walking pace. How long should you allow for the walk?",
+      "choices": ["3 days", "36 minutes", "No time at all"],
+      "answer": 1,
+      "explanation": "Each kilometre takes 12 minutes, so 3 kilometres take 3 × 12 = 36 minutes."
+    },
+    "grade": "weak",
+    "why": "Correct reasoning with poor distractors. The key is right, but no learner would pick either wrong choice, so the item measures nothing. It also only swaps the number in the worked example."
+  },
+  {
+    "id": "k08",
+    "chapter": {
+      "title": "Paper bin",
+      "text": "Clean paper and card go in the blue bin. One exception: paper soaked with grease, like a used pizza box lid, goes in general waste. The oil cannot be washed out, and it spoils the paper it is mixed with.",
+      "visual": "A blue bin with clean card, and a greasy box lid crossed out above it."
+    },
+    "kind": "explain",
+    "output": {
+      "quote": "The oil cannot be washed out, and it spoils the paper it is mixed with.",
+      "topic": 0,
+      "steps": [
+        "The rule depends on grease, not on whether the item is a box.",
+        "So a box with a clean lid and greasy base splits into two bins.",
+        "Check each piece: the clean lid goes blue, the oily base goes in general waste."
+      ]
+    },
+    "grade": "pass",
+    "why": "Changes one condition and works the consequence. Separates the deciding property, grease, from the object type."
+  },
+  {
+    "id": "k09",
+    "chapter": {
+      "title": "Dated file names",
+      "text": "Name files with the date as year, month, day, such as 2026-03-07. Sorted by name, these files fall into date order. A day-first name like 07-03-2026 sorts by the day, so the 7th of two different months ends up together.",
+      "visual": "Two file lists side by side: year-first names in date order, day-first names mixed up."
+    },
+    "kind": "quiz",
+    "output": {
+      "quote": "Sorted by name, these files fall into date order.",
+      "topic": 0,
+      "question": "A team saves notes named 2026-11-30, 2026-12-01 and 2026-02-15. Sorted by name, which note comes last?",
+      "choices": ["2026-12-01", "2026-11-30", "2026-02-15"],
+      "answer": 0,
+      "explanation": "Year-first names compare the month next. December, 12, is the latest month, so 2026-12-01 sorts last despite its small day."
+    },
+    "grade": "pass",
+    "why": "New data and a real decision. The tempting slip is to sort by the largest day. One answer."
+  },
+  {
+    "id": "k10",
+    "chapter": {
+      "title": "Hearing an echo",
+      "text": "Clap and count the seconds until the echo returns. Sound travels about 340 metres each second. The sound goes to the wall and back, so the wall is half that distance away.",
+      "visual": "A person clapping, with arrows to a cliff and back."
+    },
+    "kind": "explain",
+    "output": {
+      "quote": "Sound travels about 340 metres each second.",
+      "topic": 0,
+      "steps": [
+        "The echo time covers the sound's whole trip from you to the wall.",
+        "An echo after 2 seconds means the wall is 680 metres away.",
+        "Check: 340 metres each second for 2 seconds gives 680 metres."
+      ]
+    },
+    "grade": "wrong",
+    "why": "Exact quote with a wrong result. Step 1 notes the round trip, then step 2 skips the halving. The wall is 340 metres away. The check repeats the error."
+  },
+  {
+    "id": "k11",
+    "chapter": {
+      "title": "Delivery bag",
+      "text": "A delivery bag takes up to 6 boxes or 9 kilograms. Both limits apply. Stop packing when you reach either one, even if the other still has room.",
+      "visual": "Bag label: 6 boxes or 9 kg."
+    },
+    "kind": "quiz",
+    "output": {
+      "quote": "Stop packing when you reach either one, even if the other still has room.",
+      "topic": 0,
+      "question": "Five boxes weigh 1.5 kilograms each and a sixth weighs 2 kilograms. Can all six share one bag?",
+      "choices": ["Yes, six boxes is within the limit", "Yes, only the count matters for small boxes", "No, together they weigh 9.5 kilograms"],
+      "answer": 2,
+      "explanation": "Six boxes meets the count, but 5 × 1.5 + 2 = 9.5 kilograms, which passes the 9-kilogram limit."
+    },
+    "grade": "pass",
+    "why": "Real new problem with two limits. The count trap is plausible and the arithmetic decides. One answer."
+  },
+  {
+    "id": "k12",
+    "chapter": {
+      "title": "Loading the racks",
+      "text": "Load plates in the lower rack facing the spray arm in the middle. Put bowls and cups on the top rack, tilted so water runs off instead of pooling inside them.",
+      "visual": "Top view of a lower rack with plates facing the centre."
+    },
+    "kind": "explain",
+    "output": {
+      "quote": "tilted so water runs off instead of pooling inside them",
+      "topic": 0,
+      "steps": [
+        "Loading the dishwasher carefully helps everything come out clean.",
+        "Where you put each item matters for how well it is washed.",
+        "Follow these steps and each load should come out better."
+      ]
+    },
+    "grade": "weak",
+    "why": "Vague and generic. Nothing is false, but no caption names a clue, a reason or a check."
+  }
+]

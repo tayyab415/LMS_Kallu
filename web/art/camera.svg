@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 320" width="800" height="320"><defs><linearGradient id="bg" gradientTransform="rotate(24 .5 .5)"><stop offset="0.00" stop-color="#ffe9b4"/><stop offset="0.50" stop-color="#ffa664"/><stop offset="1.00" stop-color="#f47749"/></linearGradient><linearGradient id="glass" gradientTransform="rotate(40 .5 .5)"><stop offset="0.00" stop-color="#131942"/><stop offset="0.50" stop-color="#8855c8"/><stop offset="1.00" stop-color="#ff6673"/></linearGradient></defs>
+<rect width="800" height="320" fill="url(#bg)"/>
+<path d="M0 270L800 87V321H0Z" fill="#df6541" stroke="none" stroke-width="1" />
+<g transform="translate(400 166) rotate(-8)">
+<path d="M-190 -98H-84L-59 -131H59L84 -98H190Q211 -98 211 -77V101Q211 122 189 122H-190Q-211 122-211 101V-77Q-211-98-190-98Z" fill="#ffde91" stroke="none" stroke-width="1" />
+<path d="M-211 -39H211V96Q211 122 189 122H-190Q-211 122-211 101Z" fill="#322337" stroke="none" stroke-width="1" />
+<circle cx="0.0" cy="1.0" r="121.00" fill="#2b2037" stroke="#ffd991" stroke-width="10"/>
+<circle cx="0.0" cy="1.0" r="99.00" fill="#271e38" stroke="#785078" stroke-width="3"/>
+<circle cx="0.0" cy="1.0" r="77.00" fill="url(#glass)" />
+<path d="M0-76Q46-75 65-33L22 33L32-20Z" fill="#26233f" stroke="#8b6fac" stroke-width="1.8" transform="rotate(0.0)"/>
+<path d="M0-76Q46-75 65-33L22 33L32-20Z" fill="#26233f" stroke="#8b6fac" stroke-width="1.8" transform="rotate(51.42857142857143)"/>
+<path d="M0-76Q46-75 65-33L22 33L32-20Z" fill="#26233f" stroke="#8b6fac" stroke-width="1.8" transform="rotate(102.85714285714286)"/>
+<path d="M0-76Q46-75 65-33L22 33L32-20Z" fill="#26233f" stroke="#8b6fac" stroke-width="1.8" transform="rotate(154.28571428571428)"/>
+<path d="M0-76Q46-75 65-33L22 33L32-20Z" fill="#26233f" stroke="#8b6fac" stroke-width="1.8" transform="rotate(205.71428571428572)"/>
+<path d="M0-76Q46-75 65-33L22 33L32-20Z" fill="#26233f" stroke="#8b6fac" stroke-width="1.8" transform="rotate(257.14285714285717)"/>
+<path d="M0-76Q46-75 65-33L22 33L32-20Z" fill="#26233f" stroke="#8b6fac" stroke-width="1.8" transform="rotate(308.57142857142856)"/>
+<circle cx="-13.0" cy="-29.0" r="15.00" fill="#fff3b8" opacity=".7"/>
+<circle cx="154.0" cy="-66.0" r="13.00" fill="#ff5e35" />
+</g></svg>

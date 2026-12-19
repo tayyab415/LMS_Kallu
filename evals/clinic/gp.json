@@ -1,0 +1,128 @@
+{
+ "gp.2.0.quiz": {
+  "topic": 0,
+  "quote": "1/(s²+4s+13) is rewritten as 1/((s+2)² + 9), giving e^(−2t) sin 3t / 3.",
+  "question": "Given L{sin 2t} = 2/(s²+4), which transform belongs to an oscillation that dies away as t grows: 1/(s²+6s+13) or 1/(s²−6s+13)?",
+  "choices": [
+   "1/(s²+6s+13): it equals 1/((s+3)²+4), giving e^(−3t) sin 2t / 2",
+   "1/(s²−6s+13): its minus sign gives the decaying factor e^(−3t)",
+   "Both alike: each leaves +4 after completing the square, so only sin 2t matters"
+  ],
+  "answer": 0,
+  "explanation": "s²+6s+13 = (s+3)²+4, so s became s+3 and the factor is e^(−3t). The −6s case is (s−3)²+4, giving e^(3t), which grows. Reading the minus as decay reverses the shift."
+ },
+ "gp.2.0.explain": {
+  "topic": 0,
+  "quote": "If L{f(t)} = F(s), then L{e^(at) f(t)} = F(s−a)",
+  "steps": [
+   "Given L{cos t} = s/(s²+1), e^(2t) replaces every s, numerator included.",
+   "So L{e^(2t) cos t} = (s−2)/((s−2)²+1), not s/((s−2)²+1).",
+   "Check: s/((s−2)²+1) is larger by 2/((s−2)²+1), which is L{2e^(2t) sin t}."
+  ]
+ },
+ "gp.2.1.quiz": {
+  "topic": 1,
+  "quote": "Uses sin A cos B = ½[sin(A+B) + sin(A−B)]",
+  "question": "Using sin(−x) = −sin x and L{sin bt} = b/(s²+b²), which is L{e^t sin 2t cos 3t}?",
+  "choices": [
+   "½[5/((s−1)²+25) − 1/((s−1)²+1)]",
+   "½[5/((s−1)²+25) + 1/((s−1)²+1)]",
+   "½[5/((s+1)²+25) − 1/((s+1)²+1)]"
+  ],
+  "answer": 0,
+  "explanation": "Here A = 2t, B = 3t, so sin(A−B) = sin(−t) = −sin t: the second term subtracts. Copying the plus treats it like sin 3t cos 2t. Then e^t replaces s by s−1."
+ },
+ "gp.2.1.explain": {
+  "topic": 1,
+  "quote": "Uses sin A cos B = ½[sin(A+B) + sin(A−B)]",
+  "steps": [
+   "Split the product first: a product's transform is not the product of transforms.",
+   "Test sin t cos t = ½ sin 2t: transform 1/(s²+4), so 1/5 at s = 1.",
+   "Multiplying L{sin t} = 1/(s²+1) by L{cos t} = s/(s²+1) gives 1/4 instead."
+  ]
+ },
+ "gp.4.0.quiz": {
+  "topic": 0,
+  "quote": "and L{tⁿ f(t)} = (−1)ⁿ dⁿF/dsⁿ: differentiate once for each t.",
+  "question": "Given L{e^(3t)} = 1/(s−3), which is L{t² e^(3t)}?",
+  "choices": [
+   "2/(s−3)³: differentiate twice, and the two minus signs cancel",
+   "−2/(s−3)³: one minus sign covers the t² factor",
+   "1/(s−3)³: raise the power by one for each t"
+  ],
+  "answer": 0,
+  "explanation": "d/ds gives −1/(s−3)², then 2/(s−3)³, and (−1)² = +1. A negative answer is impossible: t² e^(3t) e^(−st) is positive for s > 3, so its integral is too."
+ },
+ "gp.4.0.explain": {
+  "topic": 0,
+  "quote": "For e^(−t) t sin 2t, first get the t sin 2t result, then replace s by s + 1 (first shifting).",
+  "steps": [
+   "Shifting 4s/(s²+4)² gives L{e^(−t) t sin 2t} = 4(s+1)/((s+1)²+4)².",
+   "Reverse the order: shift first to 2/((s+1)²+4), then take −d/ds.",
+   "Same result, 4(s+1)/((s+1)²+4)²: the chain-rule factor from s+1 is just 1."
+  ]
+ },
+ "gp.4.2.quiz": {
+  "topic": 2,
+  "quote": "Because L is ∫₀^∞ e^(−st)(…)dt, setting s = 1 gives ∫₀^∞ e^(−t) t cos 2t dt = (1−4)/(1+4)² = −3/25.",
+  "question": "A student evaluates ∫₀^∞ e^(−t) cos 2t dt by putting s = 1 into (s²−4)/(s²+4)², getting −3/25. Which correction is right?",
+  "choices": [
+   "None: e^(−t) sets s = 1, so −3/25 stands",
+   "Put s = −1 into s/(s²+4), giving −1/5",
+   "Put s = 1 into s/(s²+4), giving 1/5"
+  ],
+  "answer": 2,
+  "explanation": "With no factor t, the integral is L{cos 2t} = s/(s²+4) at s = 1, which is 1/5. The squared formula belongs to t cos 2t, and e^(−t) means s = 1, not −1."
+ },
+ "gp.4.2.explain": {
+  "topic": 2,
+  "quote": "applying −d/ds with the quotient rule gives L{t cos 2t} = (s²−4)/(s²+4)².",
+  "steps": [
+   "At s = 2, ∫₀^∞ e^(−2t) t cos 2t dt = (4−4)/8² = 0.",
+   "The integrand is not zero; its positive and negative stretches cancel exactly.",
+   "Check s = 4: 12/400 > 0, as strong decay keeps the early positive values."
+  ]
+ },
+ "gp.6.0.quiz": {
+  "topic": 0,
+  "quote": "then L⁻¹{F(s)G(s)} = ∫₀^t f(u) g(t−u) du;",
+  "question": "Using L⁻¹{1/(s−1)} = e^t, which convolution setup correctly gives L⁻¹{1/(s−1)²}?",
+  "choices": [
+   "∫₀^t e^u e^(t−u) du = t e^t",
+   "∫₀^t e^u e^u du = (e^(2t) − 1)/2",
+   "No integral: e^t × e^t = e^(2t)"
+  ],
+  "answer": 0,
+  "explanation": "g takes t−u, so e^u e^(t−u) = e^t is constant in u, giving t e^t. Using g(u) loses t inside. Multiplying inverses gives 1 at t = 0; the integral gives 0."
+ },
+ "gp.6.0.explain": {
+  "topic": 0,
+  "quote": "either function may take the u.",
+  "steps": [
+   "Swap roles: give e^(−2t) the u, and integrate e^(−2u) e^(t−u) from 0 to t.",
+   "Pull out e^t: e^t ∫₀^t e^(−3u) du = e^t(1 − e^(−3t))/3.",
+   "That is (e^t − e^(−2t))/3 again; both forms give 0 at t = 0."
+  ]
+ },
+ "gp.6.2.quiz": {
+  "topic": 2,
+  "quote": "simplifies to (a sin at − b sin bt)/(a² − b²).",
+  "question": "Three students invert s²/((s²+1)(s²+4)) using the distinct-frequency result. Whose answer is correct?",
+  "choices": [
+   "(sin t − 2 sin 2t)/3",
+   "(2 sin 2t − sin t)/3",
+   "(cos t − cos 2t)/3"
+  ],
+  "answer": 1,
+  "explanation": "a = 1, b = 2 gives (sin t − 2 sin 2t)/(−3) = (2 sin 2t − sin t)/3. Dividing by +3 drops the minus. The cosine form inverts s/((s²+1)(s²+4)) instead."
+ },
+ "gp.6.2.explain": {
+  "topic": 2,
+  "quote": "For distinct squared frequencies, he splits into s/(s²+a²) and s/(s²+b²) with inverses cos at and cos bt.",
+  "steps": [
+   "Swap a and b: numerator and denominator both change sign, so the result is unchanged.",
+   "That must hold, since s²/((s²+a²)(s²+b²)) treats a and b alike.",
+   "But a = b makes a² − b² zero, so this formula needs distinct frequencies."
+  ]
+ }
+}

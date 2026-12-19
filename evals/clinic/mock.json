@@ -1,0 +1,128 @@
+{
+  "mock.2.0.quiz": {
+    "topic": 0,
+    "quote": "Every point along one contour line is at the same height.",
+    "question": "A farmer digs a level water channel around a hill, starting at a tank on the 300 m contour. That contour bends in and out. Which marking plan keeps it level?",
+    "choices": [
+      "Mark points the same distance from the hilltop all round.",
+      "Mark points along the 300 m contour, following its bends.",
+      "Mark a straight line from the tank to the hill's far side."
+    ],
+    "answer": 1,
+    "explanation": "Every point on the 300 m contour is at 300 m, so following its bends keeps the channel level. Equal distance from the hilltop fails: where the contour bends inward, those points leave the line."
+  },
+  "mock.2.0.explain": {
+    "topic": 0,
+    "quote": "Every point along one contour line is at the same height.",
+    "steps": [
+      "A walker on the 300 m contour stays at 300 m with every step.",
+      "If the 300 m and 310 m lines crossed, that point needs two heights.",
+      "A spot has only one height, so differently labelled contours never cross."
+    ]
+  },
+  "mock.2.2.quiz": {
+    "topic": 2,
+    "quote": "Close contours mean the height changes over a short distance.",
+    "question": "Contours are every 10 m. Path A rises 50 m over 500 m of ground. Path B rises 30 m over 150 m. A walker wants the gentler climb. Which path?",
+    "choices": [
+      "Path B, because it crosses fewer contours in total.",
+      "Path B, because it is the shorter walk.",
+      "Path A, which meets one contour every 100 m."
+    ],
+    "answer": 2,
+    "explanation": "Gentleness depends on spacing. A meets a 10 m contour every 100 m; B every 50 m, so B's contours are closer and steeper. Fewer contours in total only means less total climb."
+  },
+  "mock.2.2.explain": {
+    "topic": 2,
+    "quote": "For a gentler climb, look for wider gaps on the same map.",
+    "steps": [
+      "On a map with 10 m contours, gaps shrink from 100 m to 25 m.",
+      "The same 10 m rise in a quarter of the ground: four times steeper.",
+      "But 50 m contours 100 m apart are steeper still: compare gaps within one map."
+    ]
+  },
+  "mock.4.0.quiz": {
+    "topic": 0,
+    "quote": "The longer the shutter stays open, the more light reaches the sensor under the same conditions.",
+    "question": "In unchanging light, a shot with the shutter open 10 ms gathers half the light needed. Light gathered is proportional to open time. Which setting fixes it?",
+    "choices": [
+      "Open the shutter for 20 ms.",
+      "Open the shutter for 5 ms.",
+      "Open the shutter for 40 ms."
+    ],
+    "answer": 0,
+    "explanation": "Doubling the open time doubles the light, so 20 ms gathers exactly what is needed. 40 ms quadruples it, overshooting to twice the target. 5 ms halves it again."
+  },
+  "mock.4.0.explain": {
+    "topic": 0,
+    "quote": "The longer the shutter stays open, the more light reaches the sensor under the same conditions.",
+    "steps": [
+      "Suppose light gathered = brightness × open time; same scene, 20 ms beats 10 ms.",
+      "At dusk brightness halves: 20 ms now gathers what 10 ms did at noon.",
+      "So a longer shutter alone proves nothing; the comparison needs unchanged light."
+    ]
+  },
+  "mock.4.2.quiz": {
+    "topic": 2,
+    "quote": "Shorten the exposure and the object has less time to move.",
+    "question": "A cyclist at steady speed blurs 5 cm during a 10 ms exposure. Light gathered = lamp brightness × time. Which plan gives at most 1 cm blur and the same light?",
+    "choices": [
+      "2 ms, with the lamp five times brighter.",
+      "5 ms, with the lamp twice as bright.",
+      "2 ms, with the same lamp."
+    ],
+    "answer": 0,
+    "explanation": "At steady speed, blur scales with time: 2 ms gives 1 cm. Light drops to a fifth, so the lamp must be five times brighter. 5 ms keeps the light but still blurs 2.5 cm."
+  },
+  "mock.4.2.explain": {
+    "topic": 2,
+    "quote": "Shorten the exposure and the object has less time to move.",
+    "steps": [
+      "A ball at steady speed streaks 6 cm during a 30 ms exposure.",
+      "At 3 ms it moves a tenth as far: 6 mm, nearly a dot.",
+      "Check the cost: the sensor gathers light for a tenth as long, so add light."
+    ]
+  },
+  "mock.6.0.quiz": {
+    "topic": 0,
+    "quote": "To compare how often people finished, we also need each group's size.",
+    "question": "Morning walk: 9 of 12 starters finished. Evening walk: 12 finished, starters unknown. Which evening starter count guarantees it the lower finishing rate?",
+    "choices": [
+      "Any count of at least 16.",
+      "Any count above 12.",
+      "Any count above 16."
+    ],
+    "answer": 2,
+    "explanation": "Morning's rate is 9 ÷ 12 = 75%. Twelve of 16 is also 75%, so only counts above 16 fall lower. 'Above 12' copies the morning's size: 12 of 13 is 92%."
+  },
+  "mock.6.0.explain": {
+    "topic": 0,
+    "quote": "To compare how often people finished, we also need each group's size.",
+    "steps": [
+      "Group X: 6 of 8 finished, a rate of 6 ÷ 8 = 75%.",
+      "Group Y: 8 of 16 finished, 8 ÷ 16 = 50%, despite more finishers.",
+      "Check: if Y had 10 people, 8 ÷ 10 = 80% would beat X."
+    ]
+  },
+  "mock.6.2.quiz": {
+    "topic": 2,
+    "quote": "The second group had more finishers, but the first had a higher finishing rate.",
+    "question": "Last year Walk A had 30 finishers of 50; Walk B had 40 of 80. Which walk cost a per-finisher sponsor more, and which suits a beginner wanting best odds?",
+    "choices": [
+      "Sponsor: Walk B. Beginner: Walk B.",
+      "Sponsor: Walk B. Beginner: Walk A.",
+      "Sponsor: Walk A. Beginner: Walk A."
+    ],
+    "answer": 1,
+    "explanation": "Sponsor cost follows the count: B's 40 beats 30. Odds follow the rate: A's 30 ÷ 50 = 60% beats B's 40 ÷ 80 = 50%. Using one measure for both questions fails."
+  },
+  "mock.6.2.explain": {
+    "topic": 2,
+    "quote": "Choose the measure that answers your question.",
+    "steps": [
+      "Club P: 45 of 60 finished, 75%. Club Q: 60 of 100, 60%.",
+      "Buses hold 50 finishers each: P needs one bus, Q needs two.",
+      "Check: 'where is a member likelier to finish?' flips the answer to P."
+    ]
+  }
+}

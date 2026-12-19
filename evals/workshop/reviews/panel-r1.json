@@ -1,0 +1,490 @@
+{
+ "72ee8242afc7": {
+  "grade": "weak",
+  "why": "Correct key (B, 8 h) but a single threshold lookup on the visual; no application."
+ },
+ "559eaf2c9561": {
+  "grade": "weak",
+  "why": "24×2.5=40×1.5=60 is right, but it only swaps numbers; 'heavier sits closer' is already visible in the section example."
+ },
+ "172190ef0480": {
+  "grade": "weak",
+  "why": "Restates the procedure and ends with a question it never works out."
+ },
+ "7fe392faea94": {
+  "grade": "pass",
+  "why": "Onset gives c=3, which predicts u(9,8)=5, not 2; fitting 2 needs c=3/2 and onset t=6. A sound consistency diagnosis."
+ },
+ "66afc1121bb0": {
+  "grade": "pass",
+  "why": "x/c=4>3, so u=0; correctly diagnoses applying t−x/c before arrival. Key 1 correct."
+ },
+ "b88bb7e34d4b": {
+  "grade": "weak",
+  "why": "Repeats the section's p=(6,−3,1); the u=(1,0,0) check (=6) is correct but trivial."
+ },
+ "6f8e5a7edb4d": {
+  "grade": "pass",
+  "why": "(0,4,0)×(0,0,3)=(12,0,0); y→z curls to +x; distractors are order and sign errors. Key 2 correct."
+ },
+ "da85e8156e75": {
+  "grade": "pass",
+  "why": "u(1/4)=1.25+0.5e⁻¹≈1.434, u(3/4)=1.75−0.5e⁻¹≈1.566; gap shrinks by e⁻¹<1/2. Key 0 correct; the choice's wording 'after the transient decays' is loose."
+ },
+ "91237f590e27": {
+  "grade": "pass",
+  "why": "Dot products 12, 36 ÷ squared lengths 4, 9 give (3,4); the divide-by-length distractor (6,12) is credible. Key 2 correct."
+ },
+ "897eadcc32a8": {
+  "grade": "weak",
+  "why": "4 vs 2 (difference 2) is correct, but it is plug-in at two points that have both passed onset; a number change."
+ },
+ "44dd4776d356": {
+  "grade": "pass",
+  "why": "Footprints 12 vs 10 m² give 240 vs 200 L; 'steep' acts as a pitch decoy. Key 0 correct."
+ },
+ "63cd723d249d": {
+  "grade": "weak",
+  "why": "With identity columns, x=3, y=2 is a giveaway; it never uses the ratio idea."
+ },
+ "33095158526c": {
+  "grade": "pass",
+  "why": "Boundary case: 5:58 is part shade, 6:02 exceeds 6 h (full sun); shows how rounding hides it. Correct and useful."
+ },
+ "5f87443b5aba": {
+  "grade": "pass",
+  "why": "4×8=32 L, 2 L over 30 L capacity; combines with capacity and has a credible 32-L distractor. Key 1 correct."
+ },
+ "4c4b9b7a3f0a": {
+  "grade": "weak",
+  "why": "cos3x: −9×3=27 is correct (and fits both ends) but is the same solved problem with a changed number."
+ },
+ "b3696f28a796": {
+  "grade": "pass",
+  "why": "Overlap is Wed and Fri; Friday is excluded, so Wednesday. Combines constraints. Key 0 correct."
+ },
+ "9a280b3afc73": {
+  "grade": "pass",
+  "why": "v×w=(−6,−1,3): e1 gives −6, e3 gives 3, so only (0,0,1). Key 2 correct, sign-order trap explained."
+ },
+ "c363f5caaac1": {
+  "grade": "pass",
+  "why": "v×w=(0,0,6), so det=6×3=18; the |u|=√50 and sign-flip distractors are credible. Key 0 correct."
+ },
+ "646daee7b831": {
+  "grade": "pass",
+  "why": "Columns [1,1],[−1,1]: dots 2, −2 ÷ squared length 2 give [1,−1]; the check reproduces [2,0]. Step 2 should say why it divides by 2."
+ },
+ "76a90e1be316": {
+  "grade": "pass",
+  "why": "v×w=(−2,4,1); (2,1,0) gives 0, the others 2 and 4. Key 0 correct."
+ },
+ "ec5f65d37818": {
+  "grade": "weak",
+  "why": "Re-derives the section's U=x/s⁴ and repeats the x=2, t=3 check; nothing new."
+ },
+ "8db1f4ec864b": {
+  "grade": "weak",
+  "why": "Trivial arithmetic (4+2=6<8) adds no inference about the shading."
+ },
+ "ff2d93a75e55": {
+  "grade": "weak",
+  "why": "Restates the example; the 'adding √3' warning is unexplained."
+ },
+ "5f749d7ab342": {
+  "grade": "weak",
+  "why": "Repeats the 60-litre patio example with repeated addition."
+ },
+ "4443ccdc3fcd": {
+  "grade": "weak",
+  "why": "1.25+0.25=1.5 is correct, but it substitutes into the given formula with a given factor; a number change."
+ },
+ "e824fe75810f": {
+  "grade": "weak",
+  "why": "det=(−3)(2)−(2)(1)=−8 is correct, but it is the same calculation with w changed."
+ },
+ "48bd25c5e892": {
+  "grade": "pass",
+  "why": "150 L > 140 L, and pitch is irrelevant; plan choice with a pitch distractor. Key 2 correct."
+ },
+ "ba90fd0bec67": {
+  "grade": "pass",
+  "why": "Consecutive 47/48 sit on opposite sides; neighbours are 45 and 49. A real new inference."
+ },
+ "49eb5d669379": {
+  "grade": "weak",
+  "why": "Correct (B, D), but a direct lookup of the quoted numbers; only the ≥5 boundary at D is tested."
+ },
+ "8a6435fa9434": {
+  "grade": "weak",
+  "why": "Restates the delayed ramp with symbols; the t=3/c substitution is trivial."
+ },
+ "e25319e96ed8": {
+  "grade": "weak",
+  "why": "Repeats 25×3=75; the 'factor below 1' check is minor."
+ },
+ "e9366c7c3079": {
+  "grade": "weak",
+  "why": "Repeats the section's −12 example verbatim."
+ },
+ "d4122fa79703": {
+  "grade": "weak",
+  "why": "Repeats p=(6,−3,1) and the e1 check."
+ },
+ "2d0aa0d6a3ce": {
+  "grade": "pass",
+  "why": "The x^s factor gives U=x²/[s(s+2)]+Cx^(−s); boundedness forces C=0. The distractors are not solutions. Key 2 correct."
+ },
+ "0595da813a2f": {
+  "grade": "weak",
+  "why": "Repeats the patio example and swaps 10 mm for 9 mm."
+ },
+ "02d0e4c19dd9": {
+  "grade": "weak",
+  "why": "Circular: it substitutes x=½ twice to restate 3/2."
+ },
+ "3c379069b789": {
+  "grade": "pass",
+  "why": "Swapping the base order flips the normal, so the height is −3 and the volume −30, while the occupied volume stays 30. A useful contrast."
+ },
+ "f4234dbef9aa": {
+  "grade": "weak",
+  "why": "Two lines repeat the beans example; the 'exactly six fails' boundary is stated, not worked."
+ },
+ "12d4d6c2e0c6": {
+  "grade": "pass",
+  "why": "B's rate is 150 = 2×75, so it reaches e^(−300) at t=2. Key 0 correct; a new parameter applied."
+ },
+ "77b1cc9abe11": {
+  "grade": "pass",
+  "why": "Swapped −7 means the original is +7, so orientation is preserved; diagnoses a confusion between the two orders."
+ },
+ "1c429c43dfce": {
+  "grade": "weak",
+  "why": "Restates −5, area 5, and the swap from the section."
+ },
+ "afb8c5c211a3": {
+  "grade": "pass",
+  "why": "y×x is −z with length 6; a credible length-5 (hypotenuse) distractor. Key 2 correct."
+ },
+ "71e3d600d673": {
+  "grade": "weak",
+  "why": "Tautological: subtracting 4 from 8 'confirms' the comparison."
+ },
+ "5c8784ec44ed": {
+  "grade": "pass",
+  "why": "8×5=40 uses the full length; the signed component gives −24 and the positive component 24. Key 2 correct; diagnoses a method."
+ },
+ "407b13254610": {
+  "grade": "pass",
+  "why": "B drops to 5 and D is 5, both <6, so neither. Key 1 correct; combines a new given with the threshold."
+ },
+ "02e09aab58b2": {
+  "grade": "pass",
+  "why": "Linearity doubles U to 2x/[s(s+1)]. Key 0 correct."
+ },
+ "8080836b98d0": {
+  "grade": "pass",
+  "why": "u_tt−u_xx=(x−4)t matches both readings; F=xt would give 4t at x=4. Works backwards."
+ },
+ "627ef6f8e112": {
+  "grade": "pass",
+  "why": "sU+2xU_x=x/s gives factor x^(s/2) and U=x/[s(s+2)]; checked u=(x/2)(1−e^(−2t)). Key 2 correct."
+ },
+ "f8fb470b10e8": {
+  "grade": "weak",
+  "why": "Repeats the 150-litre shed example."
+ },
+ "bba26a1e8c4f": {
+  "grade": "pass",
+  "why": "Diagnoses the reversed claim: the thin label frosts first. Key 0 correct."
+ },
+ "8c2e6d94a78e": {
+  "grade": "pass",
+  "why": "Clouds return heat, so frost risk falls even at +3°C. Key 0 correct."
+ },
+ "d4f21889fbba": {
+  "grade": "weak",
+  "why": "Repeats the section derivation and its check."
+ },
+ "24ecebab475f": {
+  "grade": "pass",
+  "why": "Shows (x^sU)_x = x^s(U_x+sU/x), the missing product-rule step behind the integrating factor."
+ },
+ "e50dcbb91b4f": {
+  "grade": "weak",
+  "why": "300÷50=6 is the same ribbon problem with a new number."
+ },
+ "6798e951c098": {
+  "grade": "weak",
+  "why": "Restates the delay; the t=x/c check is trivial."
+ },
+ "9c6357bfd01e": {
+  "grade": "weak",
+  "why": "Repeats the patio example."
+ },
+ "de5811d45ecf": {
+  "grade": "pass",
+  "why": "5×14=70 L equals capacity exactly; a three-way comparison. Key 1 correct."
+ },
+ "73d4baba6b6e": {
+  "grade": "weak",
+  "why": "Ends with an unworked question; the 'size assumption' check is vague."
+ },
+ "3ad5ec56354b": {
+  "grade": "weak",
+  "why": "5/4+1/(2e) is correct but is direct substitution into the given formula."
+ },
+ "eb71e233274e": {
+  "grade": "pass",
+  "why": "D=2, det[r b]=4, det[a r]=6 give (2,3); checks (4−3,3)=(1,3); the swap distractor is credible. Key 0 correct."
+ },
+ "faa5117c2527": {
+  "grade": "pass",
+  "why": "6 h is part shade and sunnier than 4, beans keep 8, so lettuce moves to 6; the swap violates labels. Key 0 correct."
+ },
+ "96ec2b0e1e35": {
+  "grade": "pass",
+  "why": "Shows that −2·u(x,0)=−12e^(−3x) comes from the 2u_t term, a missing step; the t=0 check holds."
+ },
+ "3f1a9fb2aeca": {
+  "grade": "wrong",
+  "why": "Invents a 'winter grows twice as fast' claim that the section lacks (and that is implausible); the check repeats line 1."
+ },
+ "a081af4234cc": {
+  "grade": "weak",
+  "why": "Mostly restates; 'check the factor 2' never shows where the 2 comes from."
+ },
+ "15d68b60f839": {
+  "grade": "pass",
+  "why": "At x=2, xU_x keeps coefficient 2, so sU+2U_x=2/s; correctly rejects the coefficient-1 report."
+ },
+ "c7eb86a49286": {
+  "grade": "wrong",
+  "why": "Wrong key: swapping gives +5, so choice 0 is correct; key 1 ('−5, sign unchanged') is false and contradicts its own explanation."
+ },
+ "7d3a3aa3aa54": {
+  "grade": "weak",
+  "why": "Restates the lawn/steps contrast; the last line is vague."
+ },
+ "c4fd0a4c528a": {
+  "grade": "pass",
+  "why": "50=4×12+2 needs 5 trays; diagnoses rounding down. Key 1 correct."
+ },
+ "f15435d50434": {
+  "grade": "pass",
+  "why": "Excess ½e^(−4π²t)>0 for all finite t, so 1.25 is impossible; both misconceptions are addressed. Key 2 correct."
+ },
+ "64ef5b7c2aae": {
+  "grade": "pass",
+  "why": "Ferns only fit 2 h; lettuce fits 4 or 6 and, needing more light, takes 6. Key 2 correct."
+ },
+ "f288ce905e5e": {
+  "grade": "pass",
+  "why": "24e^(−75t)=6 gives t=ln4/75; works backwards. Key 1 correct."
+ },
+ "5e424487379f": {
+  "grade": "weak",
+  "why": "Diagonal matrix: (3,2) is immediate; same procedure with new numbers."
+ },
+ "d70f8ee1ece6": {
+  "grade": "weak",
+  "why": "Restates the section's point that air temperature alone does not decide frost; no new inference."
+ },
+ "4b11cb1ce2a5": {
+  "grade": "weak",
+  "why": "Paraphrases the definitions line by line."
+ },
+ "b003bf78a878": {
+  "grade": "weak",
+  "why": "Repeats the example; it checks only the first coordinate, (3·2−2=4)."
+ },
+ "e5822dfa18b9": {
+  "grade": "pass",
+  "why": "p·u=2−2+0=0 with u≠0 shows that a zero determinant does not force u=0. A useful contrast."
+ },
+ "16707715a9ae": {
+  "grade": "pass",
+  "why": "28/4=7 mm, then 42/7=6 m²; works backwards. Key 1 correct."
+ },
+ "f080ca3b292a": {
+  "grade": "pass",
+  "why": "Reversing the order flips the sign: w×v=(4,0,0). Key 1 correct; 'reversing the directions' is slightly loose."
+ },
+ "75b68d3d58e4": {
+  "grade": "pass",
+  "why": "v×w=(2,−4,−1); (2,1,0) gives 0, the others 3 and −2. Key 0 correct."
+ },
+ "2cc6b447733f": {
+  "grade": "weak",
+  "why": "With p given directly, 4−2y+3=1 gives y=3; a plain substitution."
+ },
+ "0e377564f5fd": {
+  "grade": "wrong",
+  "why": "Key 0 (det 10) is right, but the feedback is false: pair 2 has det +4 (positive, area 4) and pair 3 has det −14 (area 14). The explanation swaps them."
+ },
+ "ed4addc0839d": {
+  "grade": "weak",
+  "why": "Repeats 25×3=75; the u_t(0)=−75 check is minor."
+ },
+ "1541dcda4010": {
+  "grade": "weak",
+  "why": "The canopy is described 'like a cloud' in the question itself; a giveaway."
+ },
+ "42d5010e34c5": {
+  "grade": "pass",
+  "why": "1000÷250=4 cm, working backwards; the unit-slip distractors are explained. Key 0 correct."
+ },
+ "a303b6835f7b": {
+  "grade": "pass",
+  "why": "7 full sun, 6 part shade, 2 shade; tests the >6 boundary. Key 2 correct."
+ },
+ "3ed4bf8a8804": {
+  "grade": "weak",
+  "why": "Repeats the x=3 example and its first-coordinate check."
+ },
+ "034a7f1bc752": {
+  "grade": "pass",
+  "why": "Scaling gives 12×20=240 L; pitch-based distractors. Key 2 correct."
+ },
+ "969bd339a8da": {
+  "grade": "weak",
+  "why": "Repeats the section's sign and length."
+ },
+ "9b245c2188ec": {
+  "grade": "pass",
+  "why": "At s=2, U=x/6+C/x²: x=1 needs C=1/6, x=2 needs C=0, so the reports conflict. Key 1 correct."
+ },
+ "b187397b31d5": {
+  "grade": "weak",
+  "why": "18 is correct, but it is [17]'s example with z changed; the choices mix values and 'mistakes' awkwardly (choice 2 claims 18 via |u|)."
+ },
+ "9aff4620aab5": {
+  "grade": "pass",
+  "why": "The extra 2x forcing needs w=xt² (w_tt=2x, zero data); superposition. Key 1 correct."
+ },
+ "28c34541f2e2": {
+  "grade": "pass",
+  "why": "Swapping cars separates spot from car; the other options cannot. Key 0 correct; a sound test design."
+ },
+ "1081e85467d9": {
+  "grade": "weak",
+  "why": "Directly mirrors the section's thin-metal example; near giveaway."
+ },
+ "30d640e35a78": {
+  "grade": "weak",
+  "why": "Lookup: 'dot with the second column' restates the quote."
+ },
+ "a5b89c4ff473": {
+  "grade": "weak",
+  "why": "Restates the open-sky example."
+ },
+ "c627ddc711c5": {
+  "grade": "weak",
+  "why": "[3,3] is correct, but the choice '[1.5,3], length is two' is not credible (12/2=6); a variant of the same check."
+ },
+ "5bb2af18052f": {
+  "grade": "pass",
+  "why": "12 slices need 6 cuts; it names the 12-cuts error (24 slices). Works backwards."
+ },
+ "97442f639005": {
+  "grade": "weak",
+  "why": "Repeats −5, area 5 and the swap."
+ },
+ "92d8f2e4f633": {
+  "grade": "pass",
+  "why": "6−4/c=4 gives c=2; 10−8/2=6 confirms; c=1 predicts 2. Key 1 correct."
+ },
+ "ee1032ba7c12": {
+  "grade": "pass",
+  "why": "Equal-thickness tiles isolate stored sunlight as the cause; contrasts with the thickness explanation."
+ },
+ "287da64e984e": {
+  "grade": "pass",
+  "why": "Mode e^(−ax) gives a time factor e^(−(a+1)t/2): 6e^(−2)+2e^(−1). Key 0 correct; superposition."
+ },
+ "f9742f9b2f41": {
+  "grade": "weak",
+  "why": "2 and 1 are correct, but it is plug-in after arrival; a number change."
+ },
+ "919dfdc047e0": {
+  "grade": "weak",
+  "why": "Restates the section's claim three times."
+ },
+ "74d4603a222d": {
+  "grade": "wrong",
+  "why": "Arithmetic error: 40×25×20=20,000 cm³=20 L, so one 25-L bag fits with 5 L spare (choice 0); key 1 is wrong."
+ },
+ "dbdecd6a9a2a": {
+  "grade": "pass",
+  "why": "Equal sun but the thin slab stores less heat and cools faster; rejects 'equal sunlight means equal cooling'. Key 2 correct."
+ },
+ "11b24f53e77c": {
+  "grade": "wrong",
+  "why": "Two answers break the rules: 5 games + 1 puzzle is 6 toys, over the 5-toy limit, as well as the keyed 3-puzzle loan."
+ },
+ "ed9319ad1297": {
+  "grade": "pass",
+  "why": "Explains why C(s)/x^s is unbounded as x→0 (x^s→0), the step the section asserts."
+ },
+ "790284ed25d4": {
+  "grade": "weak",
+  "why": "Repeats the beans example; the boundary note is stated, not worked."
+ },
+ "b7c31cb3c6ea": {
+  "grade": "pass",
+  "why": "a×b=(0,0,2): area 1×2, hand rule +z; |b|=√5 is a credible distractor. Key 0 correct."
+ },
+ "0857aa7e11bf": {
+  "grade": "weak",
+  "why": "Repeats the −12 example."
+ },
+ "19233e61a5cc": {
+  "grade": "weak",
+  "why": "Repeats the lawn/steps contrast."
+ },
+ "74fd6a7f6d5a": {
+  "grade": "pass",
+  "why": "Linearity: 3× the force gives 3×9=27. Key 0 correct."
+ },
+ "09196bdca0e4": {
+  "grade": "pass",
+  "why": "u_tt=xt² with zero data gives xt⁴/12; t⁴/6 is the missed constant. Key 2 correct."
+ },
+ "1ec4d2446309": {
+  "grade": "weak",
+  "why": "Circular: zero times anything is zero, restating the midpoint."
+ },
+ "9df8e0e0c27e": {
+  "grade": "weak",
+  "why": "Repeats the section's (−4,0,0)."
+ },
+ "0f726325df8e": {
+  "grade": "weak",
+  "why": "Recomputes the section's x dot product."
+ },
+ "8982e573e243": {
+  "grade": "weak",
+  "why": "Restates the delay; the x=2c check is trivial."
+ },
+ "d1c5c87fc4ad": {
+  "grade": "weak",
+  "why": "Repeats the shed example."
+ },
+ "c40c78f28b01": {
+  "grade": "pass",
+  "why": "(2,1),(1,3) has det 5; the swap gives 1−6=−5 and area 5. Key 1 correct."
+ },
+ "2a3d80b2cb66": {
+  "grade": "pass",
+  "why": "The stone slab releases stored heat overnight and is safer than a quick-cooling thin tray. Key 2 correct."
+ },
+ "b6bf3c0e55ba": {
+  "grade": "pass",
+  "why": "x×z=−y, so (0,−10,0); the [0,10,0] report has the right length and the wrong sign. A good diagnosis."
+ },
+ "4d0f75110128": {
+  "grade": "weak",
+  "why": "Directly restates the open-sky example; near giveaway."
+ }
+}

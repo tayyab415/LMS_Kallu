@@ -1,0 +1,24 @@
+{
+  "question": "During an eclipse, which claim should you avoid making about the Moon’s sunlight?",
+  "choices": [
+    "That the Sun lights none of it.",
+    "That the Sun lights exactly half of it.",
+    "That the Sun lights more than half of it."
+  ],
+  "answer": 1,
+  "reason": "The source makes the half-lit rule conditional: it applies except during an eclipse. It gives no specific amount of sunlight during an eclipse.",
+  "steps": [
+    "A thin crescent is the visible clue, but the whole Moon remains there.",
+    "The Sun still lights half the Moon; our view shows only a narrow part of that lit half.",
+    "A crescent does not mean the Moon shrank: the sunlit part is still half."
+  ],
+  "questionLive": true,
+  "explanationLive": true,
+  "video": [
+    18,
+    1152,
+    648
+  ],
+  "count": 2,
+  "failures": []
+}

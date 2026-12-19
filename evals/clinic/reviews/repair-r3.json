@@ -1,0 +1,334 @@
+{
+  "e56b443bcd79": {
+    "grade": "weak",
+    "why": "It restates the two columns and the order from the worked example. The final line never tests that order on an input."
+  },
+  "e4ed04cccb88": {
+    "grade": "pass",
+    "why": "Both orders agree at (1,0), but (0,1) gives (2,1) versus (1,1). One matching input can hide an order error."
+  },
+  "d82fca569633": {
+    "grade": "weak",
+    "why": "The factor ½, frequencies 5 and 3, and shift s−1 are correct. Only the numbers change in the worked procedure."
+  },
+  "c8f58bce1266": {
+    "grade": "pass",
+    "why": "The frequency difference is negative. The feedback catches the copied plus sign by showing sin(−t) = −sin t before shifting to s−1."
+  },
+  "2c55578f4e88": {
+    "grade": "weak",
+    "why": "The section already solves the shifted t sin 2t problem. Changing s+1 to s+2 repeats the same procedure."
+  },
+  "80b205ecfa24": {
+    "grade": "weak",
+    "why": "It repeats the crowded right side, steep ground and advice to seek wider gaps without adding a comparison or check."
+  },
+  "181395867c88": {
+    "grade": "pass",
+    "why": "It separates the missing t from the exponential sign. At s=1 the plain cosine transform gives 1/5, while −3/25 includes t."
+  },
+  "f80d76815f4f": {
+    "grade": "pass",
+    "why": "The zero at s=2 illustrates cancellation of a nonzero integrand. At s=4, 12/400 correctly shows how stronger damping changes the balance."
+  },
+  "a40d9c53f2e7": {
+    "grade": "pass",
+    "why": "It distinguishes direct multiplication, which gives 2, from convolution, which gives (4−1/2)/3 = 7/6 at ln 2."
+  },
+  "e9fb53ef07da": {
+    "grade": "pass",
+    "why": "The condition 12/n < 9/12 gives n > 16. A tie at 16 and the counterexample at 13 rule out both alternatives."
+  },
+  "4692d1c383a7": {
+    "grade": "weak",
+    "why": "The correct option supplies the quoted formula and its substitution. Computing 20−6 requires no new application."
+  },
+  "3da4baa1e332": {
+    "grade": "weak",
+    "why": "It praises careful loading without explaining which items to tilt or how tilting prevents water from pooling."
+  },
+  "4eaadd231cff": {
+    "grade": "pass",
+    "why": "It checks that the hole scales too. Quadrupling the remaining 7 cm² agrees with subtracting 12 from 40 cm²."
+  },
+  "2ba048c03d7f": {
+    "grade": "pass",
+    "why": "At steady speed a tenfold shorter shot takes 6 cm down to 6 mm. The stated light rule explains the tenfold brightness cost."
+  },
+  "f3e489042498": {
+    "grade": "wrong",
+    "why": "At t=π/6, sin(2t)=√3/2. The value is (3−√3)/5, so none of the choices fits."
+  },
+  "ff8e534f38c3": {
+    "grade": "pass",
+    "why": "B cancels C in ABC, leaving (4,6). In BAC the intervening coordinate swap gives (8,3), demonstrating why order matters."
+  },
+  "296e0e37dd27": {
+    "grade": "pass",
+    "why": "It checks the return trip component by component. Reversing only x adds a second downward movement and leaves [0,−4]."
+  },
+  "674d490471ff": {
+    "grade": "weak",
+    "why": "The shorter streak, sharper outline and possible need for extra light all repeat the note and visual. There is no worked trade-off."
+  },
+  "5178c7202f31": {
+    "grade": "pass",
+    "why": "The payment depends on 40 versus 30 finishers, while comparing 60% to 50% picks A. The feedback explains why the decisions differ."
+  },
+  "d03ae58a00fb": {
+    "grade": "wrong",
+    "why": "The 680 m is the round trip. A two-second echo puts the wall about 340 m away."
+  },
+  "666825fd789b": {
+    "grade": "pass",
+    "why": "It isolates the derivative −4s/(s²+4)² before applying the rule’s minus sign. This explains why the result is positive for real s>0."
+  },
+  "2b193dd8718a": {
+    "grade": "pass",
+    "why": "Recovering u as −w/2 explains why w and v still span. Keeping u too introduces redundancy, while w and u alone miss v."
+  },
+  "32130ffd69e1": {
+    "grade": "pass",
+    "why": "Contrasting (s−2)² with s²−2 pinpoints the substitution error a learner could make when shifting a squared variable."
+  },
+  "59c39d4756a6": {
+    "grade": "weak",
+    "why": "It repeats the s=1 evaluation and checks it by restating 5²=25. It leaves the origin of the squared denominator unexplained."
+  },
+  "164b43b21080": {
+    "grade": "pass",
+    "why": "The two minus signs in (−1)² cancel, and the second derivative contributes the factor 2. This rules out merely raising the denominator power."
+  },
+  "724962ea6757": {
+    "grade": "pass",
+    "why": "Only 2 ms with fivefold brightness meets both limits. The 5 ms plan preserves light yet leaves 2.5 cm of blur."
+  },
+  "e66994eaaeee": {
+    "grade": "pass",
+    "why": "The feedback holds the climb fixed and compares 500 m with 200 m, showing why equal contour counts can mean different slopes."
+  },
+  "36ed62051713": {
+    "grade": "pass",
+    "why": "Completing both squares reveals equal frequencies and opposite exponential signs. The +6s case gives e^(−3t) and decays."
+  },
+  "8e49e0f3a8c8": {
+    "grade": "pass",
+    "why": "The stated product rule makes half brightness for 20 ms equal to full brightness for 10 ms, showing why unchanged lighting matters."
+  },
+  "789d56adf003": {
+    "grade": "pass",
+    "why": "It tests the opposite order from the example. The intermediate (2,1) shows why rotating second gives (−1,2) instead of (0,1)."
+  },
+  "65d6f22beef3": {
+    "grade": "weak",
+    "why": "Keeping (s²+4)² is already correct. The supposed diagnosis reduces to repeating the example at s=2, where the numerator vanishes."
+  },
+  "d2e103ecf324": {
+    "grade": "pass",
+    "why": "Preserving ad−bc requires 2Δd = 4×2 = 8. The feedback explains why matching the increase in b falls short."
+  },
+  "96bb2a2fb031": {
+    "grade": "pass",
+    "why": "It applies both basis tests to a spanning set. The relation w=u+v establishes dependence despite coverage of the plane."
+  },
+  "101da0c1e074": {
+    "grade": "pass",
+    "why": "Setting a=b=3 exposes 0/0. It explains why the shortcut fails and points back to the integral without inferring a zero value."
+  },
+  "6f47a4f4c3d1": {
+    "grade": "wrong",
+    "why": "The order is report, memo, poster. Options 0 and 1 are both true because urgency only changes the waiting queue."
+  },
+  "ad1c030aa074": {
+    "grade": "weak",
+    "why": "All three lines repeat the C, B, A order. The final instruction just asks the learner to start with C again."
+  },
+  "7257f6a39461": {
+    "grade": "pass",
+    "why": "The feedback computes both 5 and −5. A full swap preserves the quotient, whereas swapping only the numerator negates it."
+  },
+  "209cec448f4c": {
+    "grade": "weak",
+    "why": "It reconstructs the same [3,−2] arrow. The final +2 check repeats the given upward direction of j-hat."
+  },
+  "fdc36a1e4fdb": {
+    "grade": "weak",
+    "why": "It restates the two basis requirements and asks the same questions again without testing a candidate or showing redundancy."
+  },
+  "d54187a44199": {
+    "grade": "weak",
+    "why": "Seven gaps give eight seedlings. Changing the length repeats the same solved problem with both endpoints planted."
+  },
+  "3886bf2bf93a": {
+    "grade": "pass",
+    "why": "The new group sizes resolve the comparison the section left open. Six of ten beats eight of twenty, 60% to 40%."
+  },
+  "ba2776aa2f7f": {
+    "grade": "pass",
+    "why": "Starting away from the origin requires adding each signed step to the right coordinate. The feedback shows (4−2,−1+3)=(2,2)."
+  },
+  "4a2f9e7eebdf": {
+    "grade": "pass",
+    "why": "It derives the factor 4 from the triangle and works back to 5 cm². The forward check exposes the additive error."
+  },
+  "7c82c90482b7": {
+    "grade": "pass",
+    "why": "Reversing a²−b² changes the sign. Pairing that reversal with the sine difference gives a useful way to catch a sign error."
+  },
+  "17e00eb60aad": {
+    "grade": "pass",
+    "why": "The changing distance to the summit rules out a fixed radius as a guarantee. Tracing the bent 300 m line preserves height."
+  },
+  "44e5a2d1dae8": {
+    "grade": "weak",
+    "why": "It repeats the same lighting condition and longer-shutter rule without showing what would change if brightness differed."
+  },
+  "9643f37e2395": {
+    "grade": "pass",
+    "why": "The numerical counterexample isolates the error. Transforming ½ sin 2t gives 1/5 at s=1, while multiplying the separate values gives 1/4."
+  },
+  "ef560051ec7e": {
+    "grade": "weak",
+    "why": "The quoted sentence directly supplies the longer-shutter answer. The dark photo adds no further constraint or inference."
+  },
+  "c5d4212453e5": {
+    "grade": "wrong",
+    "why": "The clock reading can wrap past midnight. At 22:00 here it reads 01:00 the next day, contradicting “always shows the later time.”"
+  },
+  "28962cecacbc": {
+    "grade": "pass",
+    "why": "Reversing the convolution roles produces e^t times the integral of e^(−3u). Evaluating it recovers the same formula and zero at t=0."
+  },
+  "e5869b8e0563": {
+    "grade": "pass",
+    "why": "The learner must check both limits. Six boxes fit the count, but 5×1.5+2 = 9.5 kg exceeds capacity by 0.5 kg."
+  },
+  "b08163fdfbde": {
+    "grade": "pass",
+    "why": "Flipping b changes bc from 6 to −6 and raises the determinant to 16. Flipping c too restores 4, clarifying the double negative."
+  },
+  "a0115de477b8": {
+    "grade": "weak",
+    "why": "The question lists 5→8→2→6 in execution order. Reading the final output bypasses any reasoning about grouping."
+  },
+  "65ed1515a79f": {
+    "grade": "weak",
+    "why": "The 36-minute calculation repeats the worked walk. Three days and zero time give away the answer without any multiplication."
+  },
+  "79f6955b9f73": {
+    "grade": "pass",
+    "why": "Saving CD preserves ABCD. The worked coordinate swap gives BC(1,2)=(4,1) and CB(1,2)=(2,2), exposing the danger of reordering."
+  },
+  "5f1da6d64602": {
+    "grade": "weak",
+    "why": "It repeats the same 3-by-2 rectangle. Multiplying the stated factor 6 by 1 simply returns the given area."
+  },
+  "600b81907191": {
+    "grade": "pass",
+    "why": "A common year forces a month comparison. The feedback explains why December 1 sorts after November 30 despite its smaller day."
+  },
+  "72511362b739": {
+    "grade": "pass",
+    "why": "Comparing 12/20 with 18/40 gives 60% versus 45%. The feedback explains why choosing the larger count would give the wrong group."
+  },
+  "a9543665404d": {
+    "grade": "pass",
+    "why": "Substituting w=u+v makes u+w equal 2u+v. The two coefficient choices show exactly how dependence defeats unique coordinates."
+  },
+  "10a820d789bc": {
+    "grade": "pass",
+    "why": "Splitting a partly greasy box applies the exception piece by piece. The clean lid can go in blue while the greasy base stays out."
+  },
+  "fca262a66f5d": {
+    "grade": "pass",
+    "why": "The half-target measurement requires doubling to 20 ms. The feedback also shows why 40 ms would collect twice the target."
+  },
+  "294a41721770": {
+    "grade": "pass",
+    "why": "At s=5 the opposite shifts give 3 and 7 inside the squares, hence 1/10 and 1/50. Equal shift sizes do not imply equal values."
+  },
+  "cbabb936e85c": {
+    "grade": "pass",
+    "why": "It fills in the skipped integrand. Factoring out e^(−2t) leaves e^(3u), explaining the 3 in the exponential and the divisor."
+  },
+  "bc3b178061fd": {
+    "grade": "pass",
+    "why": "Subtracting the start gives [2,−3]. The feedback distinguishes the swapped scalars from the sign reversal [3,−2]."
+  },
+  "6b3005cb2d91": {
+    "grade": "weak",
+    "why": "All three lines repeat the temperature rule and size advice. There is no new observation or decision about when the dough is ready."
+  },
+  "72857e7fbec3": {
+    "grade": "wrong",
+    "why": "“On this map” implies the visual shows 300 m and 310 m lines crossing. It describes one closed contour. The crossing needs a separate hypothetical map."
+  },
+  "b2f8e2653aaf": {
+    "grade": "pass",
+    "why": "The slopes 10/100, 10/25 and 50/100 show why a wider gap can still mean steeper terrain when the contour interval changes."
+  },
+  "3ec2f33c76d0": {
+    "grade": "weak",
+    "why": "It asks whether eight finishers still win but supplies no group sizes or worked comparison to resolve the question."
+  },
+  "0caefa8ec6d8": {
+    "grade": "pass",
+    "why": "Undoing the shear gives (−2,3), then undoing the rotation gives (3,2). Reapplying SR to the reverse-order candidate exposes its failure."
+  },
+  "cfa7c2a6596e": {
+    "grade": "pass",
+    "why": "It links two decisions to separate goals. A shorter exposure limits motion blur, and the added lamp increases illumination."
+  },
+  "f2197ffc6c99": {
+    "grade": "pass",
+    "why": "It identifies the numerator as another place to shift and computes the spurious 2e^(2t) sin t term caused by leaving s unchanged."
+  },
+  "01fefad1e474": {
+    "grade": "wrong",
+    "why": "48 teeth divided by 16 teeth per turn gives 3 wheel turns. Option 1 is correct, while the key and feedback give 4."
+  },
+  "4970e44998e1": {
+    "grade": "pass",
+    "why": "Reversing the operations reproduces 4(s+1)/((s+1)²+4)² and explains why the derivative of s+1 introduces no extra factor."
+  },
+  "9d874d41c2ea": {
+    "grade": "pass",
+    "why": "The bus limit makes 45 versus 60 finishers matter for capacity. Comparing 75% and 60% explains why P leads on finishing rate."
+  },
+  "d40a7a8997ed": {
+    "grade": "pass",
+    "why": "Checking one chair gives zero extra increments. This catches the off-by-one error and explains the five increments in 80+5×8=120 cm."
+  },
+  "fb18cf4f6b46": {
+    "grade": "pass",
+    "why": "Multiplying the two scale factors gives 2×½=1. This directly resolves the mistake of considering only the doubled width."
+  },
+  "ebf4fff5cbce": {
+    "grade": "weak",
+    "why": "The split, both transforms and the first shifted denominator already appear in the example. The check simply repeats that substitution."
+  },
+  "65c96a7d7992": {
+    "grade": "pass",
+    "why": "The feedback compares 100 m and 50 m per 10 m rise. This explains why the shorter path with fewer crossings is steeper."
+  },
+  "b1a33a7a1f43": {
+    "grade": "pass",
+    "why": "Keeping eight finishers and changing Y’s size from 16 to 10 moves its rate from 50% to 80%, reversing the comparison with X’s 75%."
+  },
+  "7758676afd7a": {
+    "grade": "weak",
+    "why": "It restates which bar is taller and defines counts and shares again without applying them to a decision."
+  },
+  "d1f0255a2efa": {
+    "grade": "pass",
+    "why": "The complementary arguments make e^u e^(t−u) constant in u, giving t e^t. The value at zero also rules out direct multiplication."
+  },
+  "5082ada06e8b": {
+    "grade": "weak",
+    "why": "Returning to the start gives the same height even on a hilly loop. That check cannot show that the route stayed level throughout."
+  },
+  "db80183ab8e6": {
+    "grade": "weak",
+    "why": "The correct route paraphrases the quoted rule. The two alternatives point uphill or downhill and give away the level route."
+  }
+}

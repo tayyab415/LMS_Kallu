@@ -1,0 +1,20 @@
+{
+  "prism.2.explain": {
+    "quote": "It still bends, but there are no other colours to separate into a rainbow.",
+    "steps": [
+      "Suppose light of one wavelength passes through a hole in a card.",
+      "Add a prism. One spot lands 2 cm above the hole.",
+      "Raise the card 2 cm to let the light through again."
+    ],
+    "topic": 2
+  },
+  "shutter.1.explain": {
+    "quote": "A moving object travels farther while a long exposure is being taken. Its image spreads along that path, making a blur.",
+    "steps": [
+      "Imagine a fixed camera recording a light moving along a ruler.",
+      "During one exposure, it moves 5 cm out and 5 cm back.",
+      "The paths overlap, leaving a 5 cm streak despite 10 cm travelled."
+    ],
+    "topic": 1
+  }
+}

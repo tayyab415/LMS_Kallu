@@ -1,0 +1,32 @@
+{
+  "manifest": {
+    "cases": "c0ff7ac996a99870250c0d366eeacf4b5f46cec9fa7fa46dfe92e11059eedcc4",
+    "files": {
+      "evals/secondpass/AMENDMENT.md": "b55ea64c7b6d7ce3c4a92c9250c48b600d797ed1f887c84d9d2fbc496654016b",
+      "evals/secondpass/PROTOCOL.md": "90dad911ca36d0764ca98cdd73bbeea7c85f752a242738bc399b17466940fdc5",
+      "evals/secondpass/controls/calibration.json": "ed7d6a390dc0dba8f4932f91b2c74efb9d6c39fb210a52fc7d0ed6d3ddda5104",
+      "evals/secondpass/controls/danger.json": "ed518a13f1aa6db184a46b47a719dd835d1ad9d84bb0d4179bfb48b02023c677",
+      "evals/secondpass/controls/mock.json": "18172cf9acb670a66050e801192b2985802cd8bfb177b39833aa039c2230142d",
+      "evals/secondpass/judge.py": "1e50e3b7e3189fe318491367270b883161ed6d173f6033dd42676aa5869cb1fd",
+      "evals/secondpass/run.py": "829af04996279ce0f7655daa2fb46dfd25b9aa9807710e0b2f4c4a6ace6df614",
+      "evals/secondpass/sources/gp.json": "fde9ac2406da5f7d8ab74c4ac7f9fd949c22aab1fb6d4536f54103580ee292e2",
+      "evals/secondpass/sources/threeblue.json": "cf86097309bd3991c7e45c271a1f9083cd8446ec28b11f2fd522349834b2fbc5",
+      "evals/transfer/RUBRIC.md": "f1526f42ed2e63b50fef77db0f2647b154e864958c5b2e5dc378ebf151a70a00",
+      "evals/transfer/run.py": "ec06181e9f86637954f860c06a330da8f5c4f6e6a85ba5cc0a403bd933605c62",
+      "evals/workshop/PROTOCOL.md": "3bb85cf8dc1d4c92bff3607737aede2d04fd2e83e3a2fda54bef5057b47c7a39",
+      "evals/workshop/judge.py": "87744960698f3877ee83ffb8a358be6969b5355a8a5be4b5bd71363e8982109e",
+      "evals/workshop/run.py": "bfb80e9f45f6336c2f31f6602477c648c5cb19ab44882f75b4c9661c4bf443a5",
+      "learning/coach.py": "17cec21a9770e0cdd3a6fb181fdcd36487413045ed8a3d9f88c9f1cae24dc966",
+      "learning/practice.py": "c138e02e86737b56d307b04da10617f6ce1a3f29fcace27aae3d483c00524e5a",
+      "learning/provider.py": "72218f755c146f4ae9d7a87a2472c188f85529d3947608b9a29666761362e101",
+      "learning/tutor.py": "4745d8110d30be43d07b1635c179c768eb0a5dc49e3538589f1518e12e9b3856",
+      "scripts/author.py": "d58bc68464e0e0863d938798b67053ca7c1f6b7242ec7fa006a43c4eb1637919",
+      "scripts/comparison.py": "9fb5da790f5ec9c00b497616c45c5ba890fc52446a4527c18167f8db96c8ef0d",
+      "scripts/contrast.py": "cfa921aea4712698efe754ef825272e7e13f77036d21b4824a7d6dbbba53594f"
+    },
+    "model": "gpt-6-luna",
+    "split": "panel"
+  },
+  "method": "scripts.comparison",
+  "utc": "2026-12-18T16:28:02+00:00"
+}

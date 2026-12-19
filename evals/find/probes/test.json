@@ -1,0 +1,1045 @@
+[
+ {
+  "id": "ft001",
+  "kind": "visual",
+  "query": "a yellow arrow slides down the brown right slope of the peak with a yellow sun beside it",
+  "targets": [
+   "rain.2"
+  ],
+  "why": "Frames 16-23s."
+ },
+ {
+  "id": "ft002",
+  "kind": "en",
+  "query": "On a line graph, what does each step along the bottom axis mean?",
+  "targets": [
+   "trend.0"
+  ],
+  "why": "Evenly spaced dates, equal time steps."
+ },
+ {
+  "id": "ft003",
+  "kind": "en",
+  "query": "How do I turn counts into percentages so groups of different sizes can be compared?",
+  "targets": [
+   "rates.1"
+  ],
+  "why": "Rates put groups on a common scale."
+ },
+ {
+  "id": "ft004",
+  "kind": "hi",
+  "query": "ग्राफ़ में शुरू और आख़िरी मान से कुल बदलाव कैसे निकालें?",
+  "targets": [
+   "trend.1"
+  ],
+  "why": "Change = end minus start (Devanagari Hindi paraphrase)."
+ },
+ {
+  "id": "ft005",
+  "kind": "en",
+  "query": "What actually happens when the Moon gets eclipsed?",
+  "targets": [
+   "eclipse.1"
+  ],
+  "why": "Full Moon passes through Earth's shadow."
+ },
+ {
+  "id": "ft006",
+  "kind": "visual",
+  "query": "a full moon darkens to nothing and then a thin lit edge appears again on the right side",
+  "targets": [
+   "phases.2",
+   "phases.0"
+  ],
+  "why": "Frames 20-29s: shrink, dark, regrow."
+ },
+ {
+  "id": "ft007",
+  "kind": "unknown",
+  "query": "How do I give a six-figure grid reference from the numbers along a map's edges?",
+  "targets": [],
+  "why": "[en] Maps; grid references are not taught."
+ },
+ {
+  "id": "ft008",
+  "kind": "hi",
+  "query": "लाल, हरी और नीली रोशनी मिलाकर सफ़ेद कैसे बनता है?",
+  "targets": [
+   "mixing.1"
+  ],
+  "why": "Red, green and blue combine to white (Devanagari Hindi paraphrase)."
+ },
+ {
+  "id": "ft009",
+  "kind": "hinglish",
+  "query": "graph beech mein neeche gaya par end mein upar, to overall trend kya maana jaye?",
+  "targets": [
+   "trend.2"
+  ],
+  "why": "A dip inside an overall rise (Latin-script Hinglish paraphrase)."
+ },
+ {
+  "id": "ft010",
+  "kind": "visual",
+  "query": "a teal line with a white dot on each end spins around until it lies on top of a dashed horizontal line",
+  "targets": [
+   "bearing.2"
+  ],
+  "why": "Frames 18-26s."
+ },
+ {
+  "id": "ft011",
+  "kind": "hinglish",
+  "query": "pahad ke hawa wale side pe badal kyun bante hain?",
+  "targets": [
+   "rain.0"
+  ],
+  "why": "Forced ascent and cooling on the windward side (Latin-script Hinglish paraphrase)."
+ },
+ {
+  "id": "ft012",
+  "kind": "en",
+  "query": "If there's a full Moon every month, why don't we get an eclipse every month?",
+  "targets": [
+   "eclipse.2"
+  ],
+  "why": "Tilted orbit makes the Moon miss the shadow."
+ },
+ {
+  "id": "ft013",
+  "kind": "en",
+  "query": "Why does a light beam bend when it goes into glass at an angle?",
+  "targets": [
+   "prism.0"
+  ],
+  "why": "Refraction at a boundary."
+ },
+ {
+  "id": "ft014",
+  "kind": "visual",
+  "query": "a yellow arrow labelled Gentler pushes in from the left while a short red arrow labelled Steeper pokes in from the right where loops are packed tight",
+  "targets": [
+   "contours.2"
+  ],
+  "why": "Frames 18-27s."
+ },
+ {
+  "id": "ft015",
+  "kind": "visual",
+  "query": "a full grey cratered moon slowly gets eaten by darkness from the right until only a thin bright edge is left on the left",
+  "targets": [
+   "phases.0",
+   "phases.2"
+  ],
+  "why": "Frames 0-9s. The same shrinking appears at 20-24s."
+ },
+ {
+  "id": "ft016",
+  "kind": "visual",
+  "query": "a teal arrow slants up the green left slope of a peak towards a puffy cloud near the top",
+  "targets": [
+   "rain.0"
+  ],
+  "why": "Frames 0-7s."
+ },
+ {
+  "id": "ft017",
+  "kind": "visual",
+  "query": "a compass dial whose yellow N arrow swings from pointing up to pointing right, with the W, E and S letters moving round with it",
+  "targets": [
+   "bearing.0"
+  ],
+  "why": "Frames 0-7s, one arrow only."
+ },
+ {
+  "id": "ft018",
+  "kind": "visual",
+  "query": "a teal bar for 6 and a taller yellow bar for 8 grow up from zero",
+  "targets": [
+   "rates.0"
+  ],
+  "why": "Frames 0-8s."
+ },
+ {
+  "id": "ft019",
+  "kind": "unknown",
+  "query": "spectacles mein concave lens short sight kaise theek karta hai?",
+  "targets": [],
+  "why": "[hinglish] Optics; lenses for eyesight are not taught."
+ },
+ {
+  "id": "ft020",
+  "kind": "visual",
+  "query": "a white beam leaves the triangle as a fan of rainbow stripes, with Red written at the top and Violet at the bottom",
+  "targets": [
+   "prism.1"
+  ],
+  "why": "Frames 8-16s."
+ },
+ {
+  "id": "ft021",
+  "kind": "visual",
+  "query": "the loops sit still while small labels 20 m, 30 m and 40 m appear side by side on the left",
+  "targets": [
+   "contours.1"
+  ],
+  "why": "Frames 9-17s."
+ },
+ {
+  "id": "ft022",
+  "kind": "unknown",
+  "query": "Why do planets sometimes appear to move backwards across the sky?",
+  "targets": [],
+  "why": "[en] Astronomy; retrograde motion is not taught."
+ },
+ {
+  "id": "ft023",
+  "kind": "visual",
+  "query": "a pale circle lifts off a green ground line and swells larger as it floats up",
+  "targets": [
+   "clouds.0"
+  ],
+  "why": "Frames 0-7s."
+ },
+ {
+  "id": "ft024",
+  "kind": "visual",
+  "query": "the moon glides left to right along a slanted dashed line, staying above the black shadow strip the whole time",
+  "targets": [
+   "eclipse.2"
+  ],
+  "why": "Frames 19-28s."
+ },
+ {
+  "id": "ft025",
+  "kind": "visual",
+  "query": "a single white line enters a triangle from the left, kinks downward inside, and comes out the far side heading down",
+  "targets": [
+   "prism.0"
+  ],
+  "why": "Frames 0-7s. The later single beam is orange, not white."
+ },
+ {
+  "id": "ft026",
+  "kind": "hinglish",
+  "query": "alag size ke groups ko compare karne ke liye percentage kyun use karte hain?",
+  "targets": [
+   "rates.1"
+  ],
+  "why": "Rates put groups on a common scale (Latin-script Hinglish paraphrase)."
+ },
+ {
+  "id": "ft027",
+  "kind": "unknown",
+  "query": "Why do stars twinkle but planets mostly don't?",
+  "targets": [],
+  "why": "[en] Astronomy; twinkling is not taught."
+ },
+ {
+  "id": "ft028",
+  "kind": "en",
+  "query": "When the Moon is only a thin curve, is the rest of it actually missing?",
+  "targets": [
+   "phases.0"
+  ],
+  "why": "The whole Moon is still there; half is sunlit."
+ },
+ {
+  "id": "ft029",
+  "kind": "en",
+  "query": "How can mixing two colours of light give yellow when neither of them is yellow?",
+  "targets": [
+   "mixing.0"
+  ],
+  "why": "Red plus green light looks yellow."
+ },
+ {
+  "id": "ft030",
+  "kind": "hinglish",
+  "query": "f number chhota matlab hole bada? f4 aur f8 mein kaunsa zyada khula hai",
+  "targets": [
+   "aperture.1"
+  ],
+  "why": "The f-number works like a fraction (Latin-script Hinglish paraphrase)."
+ },
+ {
+  "id": "ft031",
+  "kind": "en",
+  "query": "How do I work out how much something went up between the first and last day on a chart?",
+  "targets": [
+   "trend.1"
+  ],
+  "why": "Change = end minus start."
+ },
+ {
+  "id": "ft032",
+  "kind": "en",
+  "query": "Why are clouds white and visible when the moisture in air normally can't be seen?",
+  "targets": [
+   "clouds.2"
+  ],
+  "why": "Droplets scatter sunlight."
+ },
+ {
+  "id": "ft033",
+  "kind": "visual",
+  "query": "a white moon slides down a dashed diagonal path, turns reddish-brown while crossing the dark band, then turns white again below it",
+  "targets": [
+   "eclipse.1"
+  ],
+  "why": "Frames 11-18s; reddish disc near 14s."
+ },
+ {
+  "id": "ft034",
+  "kind": "hi",
+  "query": "गर्म हवा ऊपर उठकर ठंडी क्यों हो जाती है?",
+  "targets": [
+   "clouds.0"
+  ],
+  "why": "Rising air expands and cools (Devanagari Hindi paraphrase)."
+ },
+ {
+  "id": "ft035",
+  "kind": "en",
+  "query": "Why do we see a different amount of the Moon's bright side as it goes around us?",
+  "targets": [
+   "phases.1"
+  ],
+  "why": "Viewing angle on the sunlit half changes with the orbit."
+ },
+ {
+  "id": "ft036",
+  "kind": "visual",
+  "query": "a yellow spiky sun on the left, a half-lit blue ball, and a long black tapering band stretching right with the word Shadow on it",
+  "targets": [
+   "eclipse.0"
+  ],
+  "why": "Frames 0-10s; 'Shadow' label only shown here."
+ },
+ {
+  "id": "ft037",
+  "kind": "unknown",
+  "query": "What does white balance do on a camera?",
+  "targets": [],
+  "why": "[en] Camera; white balance is not taught."
+ },
+ {
+  "id": "ft038",
+  "kind": "en",
+  "query": "What is the adjustable hole inside a camera lens, and how does it let in more light?",
+  "targets": [
+   "aperture.0"
+  ],
+  "why": "Aperture blades; wider opening, more light."
+ },
+ {
+  "id": "ft039",
+  "kind": "hinglish",
+  "query": "condensation kya hota hai, hawa thandi hone par paani ki boondein kaise banti hain?",
+  "targets": [
+   "clouds.1"
+  ],
+  "why": "Condensation (Latin-script Hinglish paraphrase)."
+ },
+ {
+  "id": "ft040",
+  "kind": "hinglish",
+  "query": "pahad ke peeche wali side sukhi kyun rehti hai, rain shadow kya hai?",
+  "targets": [
+   "rain.2"
+  ],
+  "why": "Rain shadow (Latin-script Hinglish paraphrase)."
+ },
+ {
+  "id": "ft041",
+  "kind": "hinglish",
+  "query": "teen lights mein se red band kar dein to beech ka rang kya hoga?",
+  "targets": [
+   "mixing.2"
+  ],
+  "why": "Removing red leaves cyan (Latin-script Hinglish paraphrase)."
+ },
+ {
+  "id": "ft042",
+  "kind": "visual",
+  "query": "the yellow hole in the blades shrinks while a yellow bar underneath stretches longer",
+  "targets": [
+   "aperture.2"
+  ],
+  "why": "Frames 16-23s; the timing bar appears only here."
+ },
+ {
+  "id": "ft043",
+  "kind": "unknown",
+  "query": "हवा में नमी मापने के लिए गीला-सूखा थर्मामीटर कैसे काम करता है?",
+  "targets": [],
+  "why": "[hi] Weather; humidity measurement is not taught."
+ },
+ {
+  "id": "ft044",
+  "kind": "visual",
+  "query": "the red circle shrinks to a tiny dot and vanishes, leaving a green and a blue circle with a light blue overlap",
+  "targets": [
+   "mixing.2"
+  ],
+  "why": "Frames 18-26s."
+ },
+ {
+  "id": "ft045",
+  "kind": "unknown",
+  "query": "pie chart mein 3D effect lagane se slice bada kyun dikhta hai?",
+  "targets": [],
+  "why": "[hinglish] Charts; pie charts are not taught."
+ },
+ {
+  "id": "ft046",
+  "kind": "en",
+  "query": "Is the top of a map always north?",
+  "targets": [
+   "bearing.0"
+  ],
+  "why": "Check the north arrow; maps may be rotated."
+ },
+ {
+  "id": "ft047",
+  "kind": "en",
+  "query": "If I turn my map 90 degrees to the right, which way on the page is east?",
+  "targets": [
+   "bearing.1"
+  ],
+  "why": "East moves to the bottom after a clockwise quarter turn."
+ },
+ {
+  "id": "ft048",
+  "kind": "hi",
+  "query": "चंद्र ग्रहण में चाँद पृथ्वी की छाया से कैसे गुज़रता है?",
+  "targets": [
+   "eclipse.1"
+  ],
+  "why": "Full Moon passes through Earth's shadow (Devanagari Hindi paraphrase)."
+ },
+ {
+  "id": "ft049",
+  "kind": "visual",
+  "query": "a yellow arrow up to N and a teal arrow to E form an L shape that turns together until the teal one points straight down",
+  "targets": [
+   "bearing.1"
+  ],
+  "why": "Frames 8-17s."
+ },
+ {
+  "id": "ft050",
+  "kind": "visual",
+  "query": "bars labelled 60% and 40% grow from zero, and this time the teal one is taller",
+  "targets": [
+   "rates.1",
+   "rates.2"
+  ],
+  "why": "Frames 9-16s. The same bars regrow at 17-24s."
+ },
+ {
+  "id": "ft051",
+  "kind": "hi",
+  "query": "ज़्यादा संख्या वाला समूह प्रतिशत में पीछे कैसे रह सकता है?",
+  "targets": [
+   "rates.2"
+  ],
+  "why": "Count versus rate reversal (Devanagari Hindi paraphrase)."
+ },
+ {
+  "id": "ft052",
+  "kind": "hinglish",
+  "query": "map ulta ya tircha ghuma ho to north kaise pata chalega?",
+  "targets": [
+   "bearing.0"
+  ],
+  "why": "Check the north arrow; maps may be rotated (Latin-script Hinglish paraphrase)."
+ },
+ {
+  "id": "ft053",
+  "kind": "hinglish",
+  "query": "subject ke aage ki jagah crop kar di to photo mein tension kyun lagti hai?",
+  "targets": [
+   "framing.2"
+  ],
+  "why": "A tight crop creates tension (Latin-script Hinglish paraphrase)."
+ },
+ {
+  "id": "ft054",
+  "kind": "hi",
+  "query": "अपर्चर छोटा करने पर रोशनी की कमी कैसे पूरी करें?",
+  "targets": [
+   "aperture.2",
+   "shutter.0"
+  ],
+  "why": "Smaller aperture, longer exposure. The shutter chapter covers exposure time and light (Devanagari Hindi paraphrase)."
+ },
+ {
+  "id": "ft055",
+  "kind": "en",
+  "query": "Why does air get colder as it goes higher up?",
+  "targets": [
+   "clouds.0"
+  ],
+  "why": "Rising air expands and cools."
+ },
+ {
+  "id": "ft056",
+  "kind": "visual",
+  "query": "a flat line marked 10 and 18 bends into a zigzag, peaking at Day 2 and ending highest at Day 4",
+  "targets": [
+   "trend.1",
+   "trend.2"
+  ],
+  "why": "Frames 8-15s. The same line redraws at 16-24s."
+ },
+ {
+  "id": "ft057",
+  "kind": "en",
+  "query": "On a topo map, how can I tell which slope will be the easiest to hike up?",
+  "targets": [
+   "contours.2"
+  ],
+  "why": "Wide gaps mean gentle; close lines mean steep."
+ },
+ {
+  "id": "ft058",
+  "kind": "en",
+  "query": "If I stop down the lens to a smaller opening, how do I still get a properly exposed photo?",
+  "targets": [
+   "aperture.2",
+   "shutter.0"
+  ],
+  "why": "Smaller aperture, longer exposure. The shutter chapter covers exposure time and light."
+ },
+ {
+  "id": "ft059",
+  "kind": "en",
+  "query": "How does a prism turn ordinary white light into a rainbow?",
+  "targets": [
+   "prism.1"
+  ],
+  "why": "Dispersion: violet bends more than red."
+ },
+ {
+  "id": "ft060",
+  "kind": "visual",
+  "query": "a teal line that climbs to Day 2, sinks at Day 3, then finishes highest at Day 4",
+  "targets": [
+   "trend.2",
+   "trend.1"
+  ],
+  "why": "Frames 16-24s."
+ },
+ {
+  "id": "ft061",
+  "kind": "en",
+  "query": "How do I line up my map with the real world using two things I can see, like a temple and a water tower?",
+  "targets": [
+   "bearing.2"
+  ],
+  "why": "Orient the map using two landmarks."
+ },
+ {
+  "id": "ft062",
+  "kind": "visual",
+  "query": "dark iris blades in a ring slide open and the yellow centre swells to fill most of the ring",
+  "targets": [
+   "aperture.0",
+   "shutter.0"
+  ],
+  "why": "Frames 0-7s. The shutter lesson opens with the same animation."
+ },
+ {
+  "id": "ft063",
+  "kind": "visual",
+  "query": "the scattered specks turn into big white blobs that clump into one fluffy mass",
+  "targets": [
+   "clouds.2"
+  ],
+  "why": "Frames 16-23s."
+ },
+ {
+  "id": "ft064",
+  "kind": "hi",
+  "query": "चलते हुए व्यक्ति के आगे फ्रेम में खाली जगह क्यों छोड़ते हैं?",
+  "targets": [
+   "framing.1"
+  ],
+  "why": "Lead room (Devanagari Hindi paraphrase)."
+ },
+ {
+  "id": "ft065",
+  "kind": "en",
+  "query": "Why is f/2.8 a bigger opening than f/11? The numbers seem backwards.",
+  "targets": [
+   "aperture.1"
+  ],
+  "why": "The f-number works like a fraction."
+ },
+ {
+  "id": "ft066",
+  "kind": "en",
+  "query": "What's the difference between a waxing and a waning Moon, and how do I tell which one I'm seeing?",
+  "targets": [
+   "phases.2"
+  ],
+  "why": "Waxing and waning, compare two nights."
+ },
+ {
+  "id": "ft067",
+  "kind": "hi",
+  "query": "चाँद अपनी रोशनी से चमकता है या सूरज की वजह से?",
+  "targets": [
+   "phases.0"
+  ],
+  "why": "Moon reflects sunlight."
+ },
+ {
+  "id": "ft068",
+  "kind": "en",
+  "query": "Why is the land behind a mountain range often dry, almost like a desert?",
+  "targets": [
+   "rain.2"
+  ],
+  "why": "Rain shadow."
+ },
+ {
+  "id": "ft069",
+  "kind": "en",
+  "query": "What does it do to a photo if I crop so the cyclist is right at the edge of the frame?",
+  "targets": [
+   "framing.2"
+  ],
+  "why": "A tight crop creates tension."
+ },
+ {
+  "id": "ft070",
+  "kind": "en",
+  "query": "Does our planet throw a shadow into space the way objects do under a torch?",
+  "targets": [
+   "eclipse.0"
+  ],
+  "why": "Earth casts a shadow cone."
+ },
+ {
+  "id": "ft071",
+  "kind": "en",
+  "query": "How does my phone screen make white using only tiny coloured lights?",
+  "targets": [
+   "mixing.1"
+  ],
+  "why": "Red, green and blue combine to white."
+ },
+ {
+  "id": "ft072",
+  "kind": "hinglish",
+  "query": "chand Earth ke around ghoomta hai to har din uska roshan hissa alag kyun dikhta hai?",
+  "targets": [
+   "phases.1"
+  ],
+  "why": "Viewing angle on the sunlit half changes with the orbit (Latin-script Hinglish paraphrase)."
+ },
+ {
+  "id": "ft073",
+  "kind": "hinglish",
+  "query": "line chart mein dates left se right barabar doori pe kyun hoti hain?",
+  "targets": [
+   "trend.0"
+  ],
+  "why": "Evenly spaced dates, equal time steps (Latin-script Hinglish paraphrase)."
+ },
+ {
+  "id": "ft074",
+  "kind": "hi",
+  "query": "पहाड़ की चोटी पार करने से पहले ही बारिश क्यों हो जाती है?",
+  "targets": [
+   "rain.1"
+  ],
+  "why": "Rain falls on the windward slope. The uphill chapter sets this up (Devanagari Hindi paraphrase)."
+ },
+ {
+  "id": "ft075",
+  "kind": "hi",
+  "query": "पास-पास रेखाओं का मतलब ढलान तेज़ है क्या?",
+  "targets": [
+   "contours.2"
+  ],
+  "why": "Wide gaps mean gentle; close lines mean steep (Devanagari Hindi paraphrase)."
+ },
+ {
+  "id": "ft076",
+  "kind": "hi",
+  "query": "नक्शा घुमाने पर पूरब किस तरफ चला जाता है?",
+  "targets": [
+   "bearing.1"
+  ],
+  "why": "East moves to the bottom after a clockwise quarter turn (Devanagari Hindi paraphrase)."
+ },
+ {
+  "id": "ft077",
+  "kind": "visual",
+  "query": "a blue circle joins from below the red and green ones and the very middle turns white, with pink and cyan patches around it",
+  "targets": [
+   "mixing.1"
+  ],
+  "why": "Frames 8-17s."
+ },
+ {
+  "id": "ft078",
+  "kind": "unknown",
+  "query": "मानसून हर साल जून में ही केरल क्यों पहुँचता है?",
+  "targets": [],
+  "why": "[hi] Weather; monsoon onset is not taught."
+ },
+ {
+  "id": "ft079",
+  "kind": "hi",
+  "query": "चाँद बढ़ रहा है या घट रहा है, यह कैसे पहचानें?",
+  "targets": [
+   "phases.2"
+  ],
+  "why": "Waxing and waning, compare two nights (Devanagari Hindi paraphrase)."
+ },
+ {
+  "id": "ft080",
+  "kind": "visual",
+  "query": "two blade circles side by side, labelled f/4 and f/8, the left one with a much bigger yellow hole",
+  "targets": [
+   "aperture.1"
+  ],
+  "why": "Frames 8-15s."
+ },
+ {
+  "id": "ft081",
+  "kind": "hi",
+  "query": "अपवर्तन क्या है? रोशनी काँच में जाते ही दिशा क्यों बदलती है?",
+  "targets": [
+   "prism.0"
+  ],
+  "why": "Refraction at a boundary (Devanagari Hindi paraphrase)."
+ },
+ {
+  "id": "ft082",
+  "kind": "en",
+  "query": "Should I leave empty space ahead of a running person when I frame the shot?",
+  "targets": [
+   "framing.1"
+  ],
+  "why": "Lead room."
+ },
+ {
+  "id": "ft083",
+  "kind": "hi",
+  "query": "एक ही रंग की रोशनी प्रिज़्म से निकलकर इंद्रधनुष क्यों नहीं बनाती?",
+  "targets": [
+   "prism.2"
+  ],
+  "why": "A single wavelength bends but does not spread (Devanagari Hindi paraphrase)."
+ },
+ {
+  "id": "ft084",
+  "kind": "visual",
+  "query": "blue dashes drizzle from a cloud onto the green slope on the left",
+  "targets": [
+   "rain.1"
+  ],
+  "why": "Frames 8-15s."
+ },
+ {
+  "id": "ft085",
+  "kind": "hinglish",
+  "query": "contour lines ke beech kitne meter ka farak hota hai, kaise pata karein?",
+  "targets": [
+   "contours.1"
+  ],
+  "why": "The contour interval (Latin-script Hinglish paraphrase)."
+ },
+ {
+  "id": "ft086",
+  "kind": "en",
+  "query": "Why do clouds pile up on the slope of a hill that faces the incoming wind?",
+  "targets": [
+   "rain.0"
+  ],
+  "why": "Forced ascent and cooling on the windward side."
+ },
+ {
+  "id": "ft087",
+  "kind": "hinglish",
+  "query": "red aur green light milke yellow kaise ban jaati hai, paint mein to aisa nahi hota",
+  "targets": [
+   "mixing.0"
+  ],
+  "why": "Red plus green light looks yellow (Latin-script Hinglish paraphrase)."
+ },
+ {
+  "id": "ft088",
+  "kind": "visual",
+  "query": "nested wobbly loops, and a yellow dot traces all the way around one loop leaving a yellow line behind",
+  "targets": [
+   "contours.0"
+  ],
+  "why": "Frames 0-8s."
+ },
+ {
+  "id": "ft089",
+  "kind": "visual",
+  "query": "starts as an almost black disc with a faint edge glowing on the right, and the lit part fills in until the moon is nearly full",
+  "targets": [
+   "phases.1",
+   "phases.2"
+  ],
+  "why": "Frames 10-19s. Regrowth also begins at 28-29s."
+ },
+ {
+  "id": "ft090",
+  "kind": "hinglish",
+  "query": "Earth ki parchhai space mein kaisi banti hai?",
+  "targets": [
+   "eclipse.0"
+  ],
+  "why": "Earth casts a shadow cone (Latin-script Hinglish paraphrase)."
+ },
+ {
+  "id": "ft091",
+  "kind": "en",
+  "query": "How does moisture in cooling air turn into tiny bits of liquid water?",
+  "targets": [
+   "clouds.1"
+  ],
+  "why": "Condensation."
+ },
+ {
+  "id": "ft092",
+  "kind": "hi",
+  "query": "लेंस के अंदर की पंखुड़ियाँ खुलने से ज़्यादा रोशनी क्यों आती है?",
+  "targets": [
+   "aperture.0"
+  ],
+  "why": "Aperture blades; wider opening, more light (Devanagari Hindi paraphrase)."
+ },
+ {
+  "id": "ft093",
+  "kind": "hi",
+  "query": "बादल हमें दिखाई क्यों देते हैं?",
+  "targets": [
+   "clouds.2"
+  ],
+  "why": "Droplets scatter sunlight (Devanagari Hindi paraphrase)."
+ },
+ {
+  "id": "ft094",
+  "kind": "en",
+  "query": "Group B had more people finish. Does that mean they did better?",
+  "targets": [
+   "rates.0",
+   "rates.2"
+  ],
+  "why": "Totals need group size. The reversal chapter answers the same worry."
+ },
+ {
+  "id": "ft095",
+  "kind": "en",
+  "query": "If a graph drops for a while in the middle, does that mean the overall trend is down?",
+  "targets": [
+   "trend.2"
+  ],
+  "why": "A dip inside an overall rise."
+ },
+ {
+  "id": "ft096",
+  "kind": "en",
+  "query": "Why does the side of the Western Ghats facing the sea get so much rain?",
+  "targets": [
+   "rain.1",
+   "rain.0"
+  ],
+  "why": "Rain falls on the windward slope. The uphill chapter sets this up."
+ },
+ {
+  "id": "ft097",
+  "kind": "hinglish",
+  "query": "photo mein subject jis taraf dekh raha ho, nazar bhi udhar jaati hai kya?",
+  "targets": [
+   "framing.0"
+  ],
+  "why": "Viewers follow the subject's direction (Latin-script Hinglish paraphrase)."
+ },
+ {
+  "id": "ft098",
+  "kind": "en",
+  "query": "How can a team have more total wins but a worse win rate?",
+  "targets": [
+   "rates.2"
+  ],
+  "why": "Count versus rate reversal."
+ },
+ {
+  "id": "ft099",
+  "kind": "visual",
+  "query": "a few tiny blue specks appear and multiply into a loose swarm in the middle of the screen",
+  "targets": [
+   "clouds.1"
+  ],
+  "why": "Frames 8-15s."
+ },
+ {
+  "id": "ft100",
+  "kind": "hinglish",
+  "query": "har purnima pe grahan kyun nahi lagta?",
+  "targets": [
+   "eclipse.2"
+  ],
+  "why": "Tilted orbit makes the Moon miss the shadow (Latin-script Hinglish paraphrase)."
+ },
+ {
+  "id": "ft101",
+  "kind": "en",
+  "query": "If I follow a single contour line round a hill, do I go up or down?",
+  "targets": [
+   "contours.0"
+  ],
+  "why": "Points on one contour share a height."
+ },
+ {
+  "id": "ft102",
+  "kind": "en",
+  "query": "How much higher is each next contour line, and how do I figure it out?",
+  "targets": [
+   "contours.1"
+  ],
+  "why": "The contour interval."
+ },
+ {
+  "id": "ft103",
+  "kind": "visual",
+  "query": "the dot starts back near the left edge of the box with a long arrow and lots of empty room to its right",
+  "targets": [
+   "framing.1",
+   "framing.0"
+  ],
+  "why": "Frames 8-16s. Visually close to the first chapter."
+ },
+ {
+  "id": "ft104",
+  "kind": "visual",
+  "query": "empty axes with only Day 1, Day 2, Day 3 and Day 4 spaced along the bottom and no line drawn yet",
+  "targets": [
+   "trend.0"
+  ],
+  "why": "Frames 0-7s."
+ },
+ {
+  "id": "ft105",
+  "kind": "visual",
+  "query": "two circles, one red and one green, slide together and a yellow lens shape appears where they cross",
+  "targets": [
+   "mixing.0"
+  ],
+  "why": "Frames 0-7s."
+ },
+ {
+  "id": "ft106",
+  "kind": "hinglish",
+  "query": "prism mein violet zyada mudta hai ya red? colours alag kyun ho jaate hain",
+  "targets": [
+   "prism.1"
+  ],
+  "why": "Dispersion: violet bends more than red (Latin-script Hinglish paraphrase)."
+ },
+ {
+  "id": "ft107",
+  "kind": "hi",
+  "query": "समोच्च रेखा के हर बिंदु की ऊँचाई के बारे में क्या सच है?",
+  "targets": [
+   "contours.0"
+  ],
+  "why": "Points on one contour share a height (Devanagari Hindi paraphrase)."
+ },
+ {
+  "id": "ft108",
+  "kind": "visual",
+  "query": "inside a rectangle a yellow dot with a long arrow pointing right drifts slowly to the right",
+  "targets": [
+   "framing.0",
+   "framing.1"
+  ],
+  "why": "Frames 0-7s. The next chapter repeats the drifting dot."
+ },
+ {
+  "id": "ft109",
+  "kind": "hinglish",
+  "query": "do landmarks dekh ke map ko sahi direction mein kaise set karein?",
+  "targets": [
+   "bearing.2"
+  ],
+  "why": "Orient the map using two landmarks (Latin-script Hinglish paraphrase)."
+ },
+ {
+  "id": "ft110",
+  "kind": "en",
+  "query": "Does the way a person in a photo is facing change where my eye goes?",
+  "targets": [
+   "framing.0"
+  ],
+  "why": "Viewers follow the subject's direction."
+ },
+ {
+  "id": "ft111",
+  "kind": "en",
+  "query": "If I shine a laser pointer through a prism, will it split into colours?",
+  "targets": [
+   "prism.2"
+  ],
+  "why": "A single wavelength bends but does not spread."
+ },
+ {
+  "id": "ft112",
+  "kind": "en",
+  "query": "With only green and blue lights on, what colour shows where they meet?",
+  "targets": [
+   "mixing.2"
+  ],
+  "why": "Removing red leaves cyan."
+ },
+ {
+  "id": "ft113",
+  "kind": "visual",
+  "query": "the percentage bars rebuild from the bottom a second time, teal 60% ending above yellow 40%",
+  "targets": [
+   "rates.2",
+   "rates.1"
+  ],
+  "why": "Frames 17-24s."
+ },
+ {
+  "id": "ft114",
+  "kind": "visual",
+  "query": "an orange-red line goes through the triangle and comes out as one bent line, with no fan of colours",
+  "targets": [
+   "prism.2"
+  ],
+  "why": "Frames 17-24s."
+ },
+ {
+  "id": "ft115",
+  "kind": "hi",
+  "query": "सिर्फ़ गिनती देखकर दो समूहों की तुलना करना क्यों ग़लत हो सकता है?",
+  "targets": [
+   "rates.0",
+   "rates.2"
+  ],
+  "why": "Totals need group size. The reversal chapter answers the same worry (Devanagari Hindi paraphrase)."
+ },
+ {
+  "id": "ft116",
+  "kind": "visual",
+  "query": "the box's right side, outlined in pink, slides inward until it almost touches the yellow dot",
+  "targets": [
+   "framing.2"
+  ],
+  "why": "Frames 17-25s."
+ }
+]

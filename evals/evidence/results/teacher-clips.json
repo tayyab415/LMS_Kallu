@@ -1,0 +1,164 @@
+[
+  {
+    "lesson": "phases",
+    "id": "mock.1.0.explain",
+    "seconds": 18,
+    "at": 10,
+    "frames": 432,
+    "source": "original clip",
+    "sha256": "152d3c9569d8b05e056b4339492ad75326f7dbe773473ee3532677ce71deafa5"
+  },
+  {
+    "lesson": "contours",
+    "id": "mock.2.0.explain",
+    "seconds": 18,
+    "at": 9,
+    "frames": 432,
+    "source": "original clip",
+    "sha256": "a69c4ce29c2e6295bdad6a89b08a32eb7cd9b2bb71d702d93743ca7fc821a5f6"
+  },
+  {
+    "lesson": "prism",
+    "id": "mock.3.0.explain",
+    "seconds": 18,
+    "at": 8,
+    "frames": 432,
+    "source": "original clip",
+    "sha256": "e8928e1b4e19383d6e89a0e9735d3b14d0222519fe6a68b2f3d369762995f0db"
+  },
+  {
+    "lesson": "shutter",
+    "id": "mock.4.0.explain",
+    "seconds": 18,
+    "at": 9,
+    "frames": 432,
+    "source": "original clip",
+    "sha256": "52e095f541f4132f3c0d93236051e4952e6f4e53fc7a72c0207bd0b4da9724bb"
+  },
+  {
+    "lesson": "rain",
+    "id": "mock.5.0.explain",
+    "seconds": 18,
+    "at": 8,
+    "frames": 432,
+    "source": "original clip",
+    "sha256": "d6a8daecd81916eb01ac39320b54373b7215989118352fce4b4e02a78d488eb5"
+  },
+  {
+    "lesson": "rates",
+    "id": "mock.6.0.explain",
+    "seconds": 18,
+    "at": 9,
+    "frames": 432,
+    "source": "original clip",
+    "sha256": "9be28712199a1506478ca174a9e947666b93ebbe6408136ba92d4391c81c4216"
+  },
+  {
+    "lesson": "gp-01",
+    "id": "gp.1.0.explain",
+    "seconds": 18,
+    "at": 176,
+    "frames": 432,
+    "source": "three preview stills",
+    "sha256": "0d663a706d1f497796dbd693bb5c1768b8fb81ead280d94f0c6a417bc5c6e0c3"
+  },
+  {
+    "lesson": "gp-02",
+    "id": "gp.2.0.explain",
+    "seconds": 18,
+    "at": 288,
+    "frames": 432,
+    "source": "three preview stills",
+    "sha256": "bcf1858710601b8c1382442285fff323e137c32cd1e8c9897d16c3e70ce08775"
+  },
+  {
+    "lesson": "gp-03",
+    "id": "gp.3.0.explain",
+    "seconds": 18,
+    "at": 330,
+    "frames": 432,
+    "source": "three preview stills",
+    "sha256": "5ed71dfeec48fbb2718b801c4fefa490a7abb2640f87bb2e84261ad0e1b6724d"
+  },
+  {
+    "lesson": "gp-04",
+    "id": "gp.4.0.explain",
+    "seconds": 18,
+    "at": 182,
+    "frames": 432,
+    "source": "three preview stills",
+    "sha256": "77ff21600b6bb894a3e84a3413005193b3e48943bcc0e62cc41f70977c86e128"
+  },
+  {
+    "lesson": "gp-05",
+    "id": "gp.5.0.explain",
+    "seconds": 18,
+    "at": 365,
+    "frames": 432,
+    "source": "three preview stills",
+    "sha256": "59c213343341b9b8c12f44ec2a90da449351984999dcdb43db45e936a4c09004"
+  },
+  {
+    "lesson": "gp-06",
+    "id": "gp.6.0.explain",
+    "seconds": 18,
+    "at": 213,
+    "frames": 432,
+    "source": "three preview stills",
+    "sha256": "790edcb00990c37167639a2b657c7970551ec359611c00c4e7cbbc0f1e0532c6"
+  },
+  {
+    "lesson": "threeblue-01",
+    "id": "threeblue.1.0.explain",
+    "seconds": 18,
+    "at": 275,
+    "frames": 432,
+    "source": "three preview stills",
+    "sha256": "35ac0c2d90409dca5e92e4cc64b16d9225d9cb875fd6f140068a92a581acbf8e"
+  },
+  {
+    "lesson": "threeblue-02",
+    "id": "threeblue.2.0.explain",
+    "seconds": 18,
+    "at": 101,
+    "frames": 432,
+    "source": "three preview stills",
+    "sha256": "5f161c8e39cf95c4de92ac302f9b06672301a3742ce64e1573cfff4606e83b24"
+  },
+  {
+    "lesson": "threeblue-03",
+    "id": "threeblue.3.0.explain",
+    "seconds": 18,
+    "at": 202,
+    "frames": 432,
+    "source": "three preview stills",
+    "sha256": "2e980578bc35aad563767dc270ea26cb1e33f14b6a8f9e2f56bf095519eedc20"
+  },
+  {
+    "lesson": "threeblue-04",
+    "id": "threeblue.4.0.explain",
+    "seconds": 18,
+    "at": 268,
+    "frames": 432,
+    "source": "three preview stills",
+    "sha256": "06fccb31b60e197ab22b9fbe3832c9f08698d14ca9e7e2813a2c6cb26c88320d"
+  },
+  {
+    "lesson": "threeblue-05",
+    "id": "threeblue.5.0.explain",
+    "seconds": 18,
+    "at": 166,
+    "frames": 432,
+    "source": "three preview stills",
+    "sha256": "171bb629094c5198dcb4ef783ba0d039b29374d90e45510aaf87b87bd412af09"
+  },
+  {
+    "lesson": "threeblue-06",
+    "id": "threeblue.6.0.explain",
+    "seconds": 18,
+    "at": 157,
+    "frames": 432,
+    "source": "three preview stills",
+    "sha256": "423fe1a1f6b5264f81aa4a0f00df8b456d1566c4dd4ac47a5df576047220b8fd"
+  }
+]

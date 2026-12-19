@@ -1,0 +1,334 @@
+{
+ "60547d211fde": {
+  "grade": "pass",
+  "why": "A(BC)=A since B undoes C, so (6,4)->(4,6); BAC trace (3,4),(4,3),(8,3) checks out and shows regrouping is not reordering."
+ },
+ "ff11a197c822": {
+  "grade": "weak",
+  "why": "Asserts the endpoint terms 'combine into the stated numerator' without any working; the sign-swap check only restates the formula."
+ },
+ "0641f408e0ac": {
+  "grade": "pass",
+  "why": "Factor 4 applied to a sheet with a hole: 7->28 and 40-12=28 both correct; shows composite regions scale by the same factor."
+ },
+ "e48661dc8fb2": {
+  "grade": "weak",
+  "why": "Direct plug-in 4x5-3x2=14 (key correct), and the right choice spells out the computation, so it is a giveaway."
+ },
+ "6458981d3c6f": {
+  "grade": "weak",
+  "why": "Restates the section's bar/rate contrast; no new case, number or inference."
+ },
+ "6c7e5fe5af4a": {
+  "grade": "pass",
+  "why": "Factors 2 and 1/2 give 1, so area stays 6; key 0 correct; diagnoses the 'doubles every area' claim with credible one-factor distractors."
+ },
+ "6b21c7819f9a": {
+  "grade": "pass",
+  "why": "Convolution/partial fractions give (e^(2t)-e^(-t))/3 = (4-1/2)/3 = 7/6 at ln 2; key 0 correct; 2 is the classmate's product error, -7/6 a sign slip."
+ },
+ "c2e0ebe0efc1": {
+  "grade": "weak",
+  "why": "Re-walks the section's own worked example line by line; the check is the section's next equality."
+ },
+ "333df9287e58": {
+  "grade": "pass",
+  "why": "Same rise over 500 m vs 200 m: B is gentler; key 2 correct; feedback says equal rise spread over more ground, answering the equal-count distractor."
+ },
+ "ecc751d9ef21": {
+  "grade": "pass",
+  "why": "75% vs 50% then 80% with Y=10 are correct and show the comparison flips with group size, a concrete consequence."
+ },
+ "1865803b3e50": {
+  "grade": "weak",
+  "why": "Key 6 is correct but only traces one chain 5->8->2->6; distractors are intermediate values and grouping is never tested."
+ },
+ "d488d332eba9": {
+  "grade": "pass",
+  "why": "s=2 gives (4-4)/64=0 and s=4 gives 12/400>0, both correct; non-obvious insight that a nonzero integrand integrates to 0."
+ },
+ "087b193a606a": {
+  "grade": "pass",
+  "why": "Working backwards with proportionality: 10 ms gives half, so 20 ms; 40 ms gives 2x target, 5 ms quarter; key 1 correct."
+ },
+ "88d874d7c104": {
+  "grade": "pass",
+  "why": "Stated model light = brightness x time; dusk 20 ms equals noon 10 ms, showing why 'same conditions' matters."
+ },
+ "775a5a778c2f": {
+  "grade": "weak",
+  "why": "Repeats the section's [3,-2] decomposition; the sign check is a trivial reversal."
+ },
+ "de704c373618": {
+  "grade": "weak",
+  "why": "80+5x8=120 is correct but is the same chair calculation with a new count; one-chair check is trivial."
+ },
+ "38db40d46de4": {
+  "grade": "pass",
+  "why": "w=-2u is parallel to u, so {w,v} is the only independent spanning set; key 1 correct; {w,u} and {w,u,v} are credible errors."
+ },
+ "73f417f438cc": {
+  "grade": "weak",
+  "why": "(1,1)->S(2,1)->R(-1,2), key 0 correct, but order is given in words so right-to-left reading isn't tested and feedback ignores the R-first answer (0,1)."
+ },
+ "fdda85f10e42": {
+  "grade": "pass",
+  "why": "sin2t cos3t = 1/2(sin5t - sin t), shift s->s-1; key 2 correct; feedback explains the sign twist and the wrong-shift distractor."
+ },
+ "2fcdaf2c6ac9": {
+  "grade": "weak",
+  "why": "Three lines copy the section's sentences in order; tautological conclusion."
+ },
+ "54d3201d3518": {
+  "grade": "weak",
+  "why": "Repeats the s=1 evaluation; 'check 5^2=25' adds nothing."
+ },
+ "36ad28451274": {
+  "grade": "pass",
+  "why": "Following the 300 m contour is the only guarantee; key 1 correct; feedback rebuts the equal-distance-from-summit trap."
+ },
+ "8af9a1d7b619": {
+  "grade": "weak",
+  "why": "Giveaway: 'keep the same height' maps straight onto 'follow the contour'; other options obviously leave it."
+ },
+ "374a6c634d7b": {
+  "grade": "pass",
+  "why": "Crossing 300 m and 310 m contours would need two heights at one point, so the drawing is faulty: a real new deduction."
+ },
+ "0b60d3112e3c": {
+  "grade": "pass",
+  "why": "bc rises 3x4->5x4 = +8, so ad must rise 8; with a=2, d rises 4; key 0 correct; sign and 'match b' errors addressed."
+ },
+ "566ebd579bec": {
+  "grade": "weak",
+  "why": "Restates the section's e^(2t) sin t example; the (s-2)^2 vs s^2-2 check is minor."
+ },
+ "ab7b2ca53343": {
+  "grade": "weak",
+  "why": "Circular: restates 'same conditions, longer means more light' three times."
+ },
+ "5c4b77e57731": {
+  "grade": "pass",
+  "why": "(2sin2t-3sin3t)/(4-9) equals the original, so the classmate swapped only the numerator; key 2 correct, other options false."
+ },
+ "70f65b245c92": {
+  "grade": "weak",
+  "why": "Repeats the section's own transform and shift; no new inference."
+ },
+ "a758a8cb0827": {
+  "grade": "pass",
+  "why": "e^u e^(t-u)=e^t integrates to t e^t; key 1 correct; feedback covers g(u) error and the t=0 check (1 vs 0) for multiplying inverses."
+ },
+ "2836b785b0a5": {
+  "grade": "pass",
+  "why": "S^-1(1,3)=(-2,3), R^-1 gives (3,2); key 2 correct; (4,-1) and (-3,-2) verified as the stated wrong plans; SR(4,-1)=(5,4) checks."
+ },
+ "4930f0cc914b": {
+  "grade": "wrong",
+  "why": "Premise is false: keeping (s^2+4)^2 is correct, so no error exists to 'correct'; the -1/32 distractor has no derivation. 0 at s=2 is right but question is ambiguous."
+ },
+ "37fdb2331647": {
+  "grade": "weak",
+  "why": "Giveaway: the question restates the quote; 'longer' is the only option that adds light."
+ },
+ "7f48c08ca3cd": {
+  "grade": "wrong",
+  "why": "Ignores the round trip the section stresses: 2 s echo means 680 m total, wall at 340 m, not 680 m. Step 1 is also false."
+ },
+ "e74f25b99487": {
+  "grade": "weak",
+  "why": "Repeats the section's 3x2=6 example; check 6x1=6 is trivial."
+ },
+ "811b79e8aa62": {
+  "grade": "pass",
+  "why": "12/n < 9/12 needs n>16; 16 gives equal 75%; key 1 correct; 12/13=92% shows the 'above 12' trap."
+ },
+ "5a8dcfb384ed": {
+  "grade": "weak",
+  "why": "Re-derives the section's own t sin 2t example; only adds a routine derivative."
+ },
+ "fc508b056e71": {
+  "grade": "pass",
+  "why": "Factor 12/3=4, star 20/4=5; key 0 correct; feedback checks 11x4=44 to reject subtracting; good working backwards."
+ },
+ "af0d1abaefa0": {
+  "grade": "pass",
+  "why": "5x1.5+2=9.5 > 9 kg; key 2 correct; combines both limits with count-only distractors."
+ },
+ "ec67e665a013": {
+  "grade": "weak",
+  "why": "3x12=36 is a direct plug-in; '3 days' and 'no time' are not credible distractors."
+ },
+ "87cc479e4e9c": {
+  "grade": "wrong",
+  "why": "Labelled quiz but has no question, choices or key, so it cannot run as a quiz. Its steps (e^t(1-e^(-3t))/3) are correct as an explanation."
+ },
+ "f06fb2b1d136": {
+  "grade": "pass",
+  "why": "Year-first sorts by month next: 02-15, 11-30, 12-01; key 0 correct; 11-30 is the credible large-day trap."
+ },
+ "a9389d60d202": {
+  "grade": "weak",
+  "why": "Restates the section and its visual; no new case."
+ },
+ "827c6d20cd33": {
+  "grade": "wrong",
+  "why": "False premise: at t=pi/6, sin(2t)=sin(pi/3)=sqrt3/2, not 0. True value (3-sqrt3)/5, so key 3/5 is wrong."
+ },
+ "41381088af9a": {
+  "grade": "pass",
+  "why": "B costs more (40>30), A higher rate (60% vs 50%); key 0 correct; combines two measures."
+ },
+ "331f3e2c793f": {
+  "grade": "weak",
+  "why": "2.1/0.3=7 gaps, 8 plants, key correct, but it is the section's problem with a new length."
+ },
+ "2a4629425c81": {
+  "grade": "pass",
+  "why": "Rule hinges on grease, not item type, so a split box goes to two bins: sound new inference from the quote."
+ },
+ "52b6672421fd": {
+  "grade": "weak",
+  "why": "Giveaway: question names both goals, so shorten + add lamp is read straight off."
+ },
+ "9031e8dbae27": {
+  "grade": "wrong",
+  "why": "Wrong key: 48 teeth over a 16-tooth cog is 48/16 = 3 turns, not 4. Choice 1 (3) is correct."
+ },
+ "7239664bfecd": {
+  "grade": "pass",
+  "why": "s^2+6s+13=(s+3)^2+4 gives e^(-3t) decay; key 0 correct; feedback rebuts reading the minus as decay."
+ },
+ "0cbed324e74e": {
+  "grade": "weak",
+  "why": "Key correct, but the stem gives w=u+v outright, so it is a definition lookup."
+ },
+ "92665f83e174": {
+  "grade": "weak",
+  "why": "Restates the definition and turns it into a checklist; no example or inference."
+ },
+ "4bbe66608f6d": {
+  "grade": "pass",
+  "why": "10/100 to 10/25 is 4x steeper; 50/100=0.5 > 0.4 shows why gaps compare only within one map. Correct and useful."
+ },
+ "5a20ac2bad03": {
+  "grade": "weak",
+  "why": "Repeats the section's columns; writing [[1,-1],[1,0]] and the order note add little."
+ },
+ "79a3e42ddb2b": {
+  "grade": "pass",
+  "why": "A slope 0.1 (contour every 100 m), B 0.2 (every 50 m); key 0 correct; fewer-total-contours trap explained."
+ },
+ "8c0761d5a9a1": {
+  "grade": "pass",
+  "why": "1/((5-2)^2+1)=1/10 vs 1/((5+2)^2+1)=1/50; key 2 correct; contrasts shift directions."
+ },
+ "fe1f7a304dd8": {
+  "grade": "weak",
+  "why": "Restates the section and ends on an unanswered question."
+ },
+ "0a4e0115b4aa": {
+  "grade": "weak",
+  "why": "Generic filler unrelated to the quoted tilt reason; no content."
+ },
+ "e701aa0cb615": {
+  "grade": "weak",
+  "why": "14:00->11:00 is the section's subtraction with new numbers; check is the rule reversed."
+ },
+ "a1586eacd11d": {
+  "grade": "pass",
+  "why": "a=b=3 gives 0/0, showing why 'distinct' frequencies are required: a useful limit check."
+ },
+ "2edbff1c3810": {
+  "grade": "weak",
+  "why": "Restates 'bends but stays level'; closing check is trivial."
+ },
+ "3740c29dbb3f": {
+  "grade": "pass",
+  "why": "DS and SD agree on (1,0) but give (2,1) vs (1,1) on (0,1): correct and shows one test vector can hide order."
+ },
+ "1b9793a20857": {
+  "grade": "pass",
+  "why": "75% vs 60%; 45 and 60 finishers need 1 vs 2 buses of 50; correct and shows the question picks the measure."
+ },
+ "da0948439a9f": {
+  "grade": "pass",
+  "why": "No t factor, so s/(s^2+4) at s=1 = 1/5; key 0 correct; diagnoses wrong formula and the s=-1 slip."
+ },
+ "ccf28d3e7654": {
+  "grade": "weak",
+  "why": "4(s+2)/((s+2)^2+4)^2 is correct (key 1), but it is the section's e^(-t) t sin 2t example with -2."
+ },
+ "4c544b1481d5": {
+  "grade": "weak",
+  "why": "sin4t cos t=1/2(sin5t+sin3t), shift s-1, key 0 correct, but it is the section's problem with new numbers."
+ },
+ "64e7335fe205": {
+  "grade": "weak",
+  "why": "Restates the quote; no example or new consequence."
+ },
+ "7aa20ab689ec": {
+  "grade": "pass",
+  "why": "(AB)(CD) keeps the order; key 2 correct; counterexample BC(1,2)=(4,1) vs CB=(2,2) verified."
+ },
+ "7692551c7be3": {
+  "grade": "weak",
+  "why": "Paraphrases the section's three sentences."
+ },
+ "4315f3516fa1": {
+  "grade": "pass",
+  "why": "Shift-then-differentiate gives the same 4(s+1)/((s+1)^2+4)^2 because the chain factor is 1: a useful order check."
+ },
+ "21b0ce9dc7c9": {
+  "grade": "pass",
+  "why": "30->3 ms cuts 6 cm streak to 6 mm and needs 10x brightness; numbers right and quantify the trade-off."
+ },
+ "20578bb0835b": {
+  "grade": "weak",
+  "why": "(4-2,-1+3)=(2,2) is correct (key 2) but routine; feedback ignores the sign and swap distractors."
+ },
+ "4e8698347c35": {
+  "grade": "pass",
+  "why": "e^(2t) cos t gives (s-2)/((s-2)^2+1); the difference 2/((s-2)^2+1)=L{2e^(2t) sin t} is a correct, useful check."
+ },
+ "1f7ef2455954": {
+  "grade": "wrong",
+  "why": "Two defensible answers: 'memo before poster' and 'report finishes before memo starts' are both true by the rule."
+ },
+ "37273c2d9cde": {
+  "grade": "pass",
+  "why": "0.5 cm/ms means at most 2 ms; light falls to 1/5 so lamp x5; 5 ms blurs 2.5 cm; key 1 correct."
+ },
+ "2edeb8b98dfd": {
+  "grade": "pass",
+  "why": "At s=1, L{sin t cos t}=1/5 but the product of transforms is 1/4: correct contrast for splitting first."
+ },
+ "ea726d6d0a18": {
+  "grade": "weak",
+  "why": "60% vs 40% is a routine rate calculation; feedback doesn't address the 'more finishers' error."
+ },
+ "7c03b70d3255": {
+  "grade": "pass",
+  "why": "Actual move (2,-3) vs ordered (-3,2) is a swap with signs kept; key 2 correct; other errors give (3,-2) and (3,2)."
+ },
+ "9bbceed9aeb8": {
+  "grade": "weak",
+  "why": "12/20=60% vs 18/40=45% is correct but restages the section's own reversal with numbers."
+ },
+ "af150e22a280": {
+  "grade": "pass",
+  "why": "[4,-2] undone by -4i+2j; reversing only x gives [0,-4]: correct, shows each component's sign must flip."
+ },
+ "d8198949a721": {
+  "grade": "pass",
+  "why": "Second derivative of 1/(s-3) is 2/(s-3)^3; key 2 correct; feedback names the sign and missing-factor errors."
+ },
+ "886ac55a3eaf": {
+  "grade": "pass",
+  "why": "2u+v = u+w reaches one point with two coordinate sets: concrete reason dependence breaks a basis."
+ },
+ "5e7b589eaa1b": {
+  "grade": "pass",
+  "why": "det 4 -> 16 when b flips, back to 4 when c flips too; correct arithmetic showing how bc's sign moves the determinant."
+ }
+}

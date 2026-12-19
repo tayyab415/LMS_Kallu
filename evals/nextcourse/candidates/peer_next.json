@@ -1,0 +1,89 @@
+{
+  "weights": {
+    "trend": 2.0,
+    "related": 0.25,
+    "schedule": 0.0,
+    "type": 0.25,
+    "popularity": 0.0
+  },
+  "selected_on": "dev 2013 runs (A2 stage 2)",
+  "protocol": "nextcourse-v1",
+  "tuning": {
+    "cases": 13867,
+    "default_weights": {
+      "trend": 1.0,
+      "related": 1.0,
+      "schedule": 1.0,
+      "type": 1.0,
+      "popularity": 0.25
+    },
+    "default_dev_ndcg@3": 0.34999633776596606,
+    "stage1": {
+      "selected": {
+        "trend": 2.0,
+        "related": 0.5,
+        "schedule": 0.0,
+        "type": 0.0
+      },
+      "dev_ndcg@3": 0.4291187267447057,
+      "grid_size": 81,
+      "inner_check_2014B": 0.4231810838265885
+    },
+    "stage2": {
+      "selected": {
+        "trend": 2.0,
+        "related": 0.25,
+        "schedule": 0.0,
+        "type": 0.25,
+        "popularity": 0.0
+      },
+      "fit_2013_ndcg@3": 0.44068172038846615,
+      "grid_size": 72,
+      "inner_check_2014B": 0.432485454544435,
+      "dev_ndcg@3": 0.43746693060511815,
+      "default_inner_check_2014B": 0.3524214421459451,
+      "top5_fit_2013": [
+        {
+          "ndcg@3": 0.44068172038846615,
+          "trend": 2.0,
+          "related": 0.25,
+          "schedule": 0.0,
+          "type": 0.25,
+          "popularity": 0.0
+        },
+        {
+          "ndcg@3": 0.44052807908692687,
+          "trend": 4.0,
+          "related": 0.5,
+          "schedule": 0.0,
+          "type": 0.25,
+          "popularity": 0.0
+        },
+        {
+          "ndcg@3": 0.4398841440212903,
+          "trend": 2.0,
+          "related": 0.5,
+          "schedule": 0.0,
+          "type": 0.25,
+          "popularity": 0.0
+        },
+        {
+          "ndcg@3": 0.43978558666561807,
+          "trend": 4.0,
+          "related": 0.25,
+          "schedule": 0.0,
+          "type": 0.25,
+          "popularity": 0.0
+        },
+        {
+          "ndcg@3": 0.4395079959548177,
+          "trend": 2.0,
+          "related": 0.0,
+          "schedule": 0.0,
+          "type": 0.25,
+          "popularity": 0.0
+        }
+      ]
+    }
+  }
+}

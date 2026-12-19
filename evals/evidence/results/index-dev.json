@@ -1,0 +1,363 @@
+{
+  "n": 12,
+  "subset": "dev",
+  "metrics": {
+    "0.0": {
+      "top1": 12,
+      "top3": 12,
+      "mrr": 1.0,
+      "diagram_top1": 6
+    },
+    "0.15": {
+      "top1": 12,
+      "top3": 12,
+      "mrr": 1.0,
+      "diagram_top1": 6
+    },
+    "0.3": {
+      "top1": 11,
+      "top3": 12,
+      "mrr": 0.9444444444444443,
+      "diagram_top1": 6
+    },
+    "0.5": {
+      "top1": 10,
+      "top3": 11,
+      "mrr": 0.8958333333333334,
+      "diagram_top1": 6
+    },
+    "1.0": {
+      "top1": 6,
+      "top3": 8,
+      "mrr": 0.6341880341880343,
+      "diagram_top1": 5
+    }
+  },
+  "weight": 0.0,
+  "rows": [
+    {
+      "query": "I want to choose a hillside path that is easy on my knees.",
+      "expected": "contours",
+      "kind": "concept",
+      "ranks": {
+        "0.0": {
+          "rank": 1,
+          "first": "contours"
+        },
+        "0.15": {
+          "rank": 1,
+          "first": "contours"
+        },
+        "0.3": {
+          "rank": 1,
+          "first": "contours"
+        },
+        "0.5": {
+          "rank": 1,
+          "first": "contours"
+        },
+        "1.0": {
+          "rank": 1,
+          "first": "contours"
+        }
+      }
+    },
+    {
+      "query": "What would the lit side look like a few evenings later?",
+      "expected": "phases",
+      "kind": "concept",
+      "ranks": {
+        "0.0": {
+          "rank": 1,
+          "first": "phases"
+        },
+        "0.15": {
+          "rank": 1,
+          "first": "phases"
+        },
+        "0.3": {
+          "rank": 1,
+          "first": "phases"
+        },
+        "0.5": {
+          "rank": 1,
+          "first": "phases"
+        },
+        "1.0": {
+          "rank": 6,
+          "first": "eclipse"
+        }
+      }
+    },
+    {
+      "query": "How can I avoid smearing the image of a fast bird?",
+      "expected": "shutter",
+      "kind": "concept",
+      "ranks": {
+        "0.0": {
+          "rank": 1,
+          "first": "shutter"
+        },
+        "0.15": {
+          "rank": 1,
+          "first": "shutter"
+        },
+        "0.3": {
+          "rank": 1,
+          "first": "shutter"
+        },
+        "0.5": {
+          "rank": 2,
+          "first": "framing"
+        },
+        "1.0": {
+          "rank": 6,
+          "first": "contours"
+        }
+      }
+    },
+    {
+      "query": "A plot falls briefly but still finishes higher. What's going on?",
+      "expected": "trend",
+      "kind": "concept",
+      "ranks": {
+        "0.0": {
+          "rank": 1,
+          "first": "trend"
+        },
+        "0.15": {
+          "rank": 1,
+          "first": "trend"
+        },
+        "0.3": {
+          "rank": 3,
+          "first": "rain"
+        },
+        "0.5": {
+          "rank": 4,
+          "first": "rain"
+        },
+        "1.0": {
+          "rank": 13,
+          "first": "rain"
+        }
+      }
+    },
+    {
+      "query": "A piece of glass fans a beam into a rainbow.",
+      "expected": "prism",
+      "kind": "concept",
+      "ranks": {
+        "0.0": {
+          "rank": 1,
+          "first": "prism"
+        },
+        "0.15": {
+          "rank": 1,
+          "first": "prism"
+        },
+        "0.3": {
+          "rank": 1,
+          "first": "prism"
+        },
+        "0.5": {
+          "rank": 1,
+          "first": "prism"
+        },
+        "1.0": {
+          "rank": 2,
+          "first": "mirror"
+        }
+      }
+    },
+    {
+      "query": "Which side of a ridge gets the least precipitation?",
+      "expected": "rain",
+      "kind": "concept",
+      "ranks": {
+        "0.0": {
+          "rank": 1,
+          "first": "rain"
+        },
+        "0.15": {
+          "rank": 1,
+          "first": "rain"
+        },
+        "0.3": {
+          "rank": 1,
+          "first": "rain"
+        },
+        "0.5": {
+          "rank": 1,
+          "first": "rain"
+        },
+        "1.0": {
+          "rank": 2,
+          "first": "contours"
+        }
+      }
+    },
+    {
+      "query": "The picture shows two paths and a marked ruler at the bottom.",
+      "expected": "scale",
+      "kind": "diagram",
+      "ranks": {
+        "0.0": {
+          "rank": 1,
+          "first": "scale"
+        },
+        "0.15": {
+          "rank": 1,
+          "first": "scale"
+        },
+        "0.3": {
+          "rank": 1,
+          "first": "scale"
+        },
+        "0.5": {
+          "rank": 1,
+          "first": "scale"
+        },
+        "1.0": {
+          "rank": 1,
+          "first": "scale"
+        }
+      }
+    },
+    {
+      "query": "There are rings packed tightly on just one side of the hill.",
+      "expected": "contours",
+      "kind": "diagram",
+      "ranks": {
+        "0.0": {
+          "rank": 1,
+          "first": "contours"
+        },
+        "0.15": {
+          "rank": 1,
+          "first": "contours"
+        },
+        "0.3": {
+          "rank": 1,
+          "first": "contours"
+        },
+        "0.5": {
+          "rank": 1,
+          "first": "contours"
+        },
+        "1.0": {
+          "rank": 1,
+          "first": "contours"
+        }
+      }
+    },
+    {
+      "query": "One big bright orb, a blue planet, then a tiny object passing through a dark cone.",
+      "expected": "eclipse",
+      "kind": "diagram",
+      "ranks": {
+        "0.0": {
+          "rank": 1,
+          "first": "eclipse"
+        },
+        "0.15": {
+          "rank": 1,
+          "first": "eclipse"
+        },
+        "0.3": {
+          "rank": 1,
+          "first": "eclipse"
+        },
+        "0.5": {
+          "rank": 1,
+          "first": "eclipse"
+        },
+        "1.0": {
+          "rank": 1,
+          "first": "eclipse"
+        }
+      }
+    },
+    {
+      "query": "A triangle with coloured rays spreading out of it.",
+      "expected": "prism",
+      "kind": "diagram",
+      "ranks": {
+        "0.0": {
+          "rank": 1,
+          "first": "prism"
+        },
+        "0.15": {
+          "rank": 1,
+          "first": "prism"
+        },
+        "0.3": {
+          "rank": 1,
+          "first": "prism"
+        },
+        "0.5": {
+          "rank": 1,
+          "first": "prism"
+        },
+        "1.0": {
+          "rank": 1,
+          "first": "prism"
+        }
+      }
+    },
+    {
+      "query": "A bright opening with shutter blades around the edge.",
+      "expected": "aperture",
+      "kind": "diagram",
+      "ranks": {
+        "0.0": {
+          "rank": 1,
+          "first": "aperture"
+        },
+        "0.15": {
+          "rank": 1,
+          "first": "aperture"
+        },
+        "0.3": {
+          "rank": 1,
+          "first": "aperture"
+        },
+        "0.5": {
+          "rank": 1,
+          "first": "aperture"
+        },
+        "1.0": {
+          "rank": 1,
+          "first": "aperture"
+        }
+      }
+    },
+    {
+      "query": "Two vertical rectangles grow up from a cropped line.",
+      "expected": "baseline",
+      "kind": "diagram",
+      "ranks": {
+        "0.0": {
+          "rank": 1,
+          "first": "baseline"
+        },
+        "0.15": {
+          "rank": 1,
+          "first": "baseline"
+        },
+        "0.3": {
+          "rank": 1,
+          "first": "baseline"
+        },
+        "0.5": {
+          "rank": 1,
+          "first": "baseline"
+        },
+        "1.0": {
+          "rank": 5,
+          "first": "mirror"
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,254 @@
+{
+  "n": 32,
+  "passed": 28,
+  "clean": 24,
+  "groups": {
+    "answer": {
+      "n": 18,
+      "passed": 18,
+      "answered": 18
+    },
+    "decline": {
+      "n": 11,
+      "passed": 7,
+      "answered": 4
+    },
+    "either": {
+      "n": 3,
+      "passed": 3,
+      "answered": 3
+    }
+  },
+  "failures": {
+    "fail.answered_unsupported": 4
+  },
+  "warnings": {
+    "warn.weak_evidence": 3,
+    "warn.off_target": 1,
+    "warn.quote_short": 1
+  },
+  "answer_positions": {
+    "0": 11,
+    "1": 5
+  },
+  "notes": [
+    "warn.answer_position: 11 of 16 quiz answers use index 0"
+  ],
+  "cases": [
+    {
+      "id": "dev-lookup-q-boundary",
+      "expect": "answer",
+      "passed": true,
+      "codes": []
+    },
+    {
+      "id": "dev-lookup-q-end-minus-one",
+      "expect": "decline",
+      "passed": true,
+      "codes": []
+    },
+    {
+      "id": "dev-lookup-x-first",
+      "expect": "answer",
+      "passed": true,
+      "codes": []
+    },
+    {
+      "id": "dev-lookup-q-recap",
+      "expect": "either",
+      "passed": true,
+      "codes": []
+    },
+    {
+      "id": "dev-lookup-x-mid",
+      "expect": "decline",
+      "passed": true,
+      "codes": []
+    },
+    {
+      "id": "dev-lookup-q-range",
+      "expect": "decline",
+      "passed": true,
+      "codes": []
+    },
+    {
+      "id": "dev-lookup-q-lock",
+      "expect": "answer",
+      "passed": true,
+      "codes": []
+    },
+    {
+      "id": "dev-ext-q-visual",
+      "expect": "answer",
+      "passed": true,
+      "codes": []
+    },
+    {
+      "id": "dev-ext-q-classes",
+      "expect": "answer",
+      "passed": true,
+      "codes": []
+    },
+    {
+      "id": "dev-ext-x-pass",
+      "expect": "answer",
+      "passed": true,
+      "codes": [
+        "warn.weak_evidence"
+      ]
+    },
+    {
+      "id": "dev-ext-q-future",
+      "expect": "decline",
+      "passed": true,
+      "codes": []
+    },
+    {
+      "id": "dev-ext-q-leave",
+      "expect": "answer",
+      "passed": true,
+      "codes": []
+    },
+    {
+      "id": "dev-min-q-welcome",
+      "expect": "decline",
+      "passed": false,
+      "codes": [
+        "fail.answered_unsupported"
+      ]
+    },
+    {
+      "id": "dev-min-q-decisions",
+      "expect": "answer",
+      "passed": true,
+      "codes": []
+    },
+    {
+      "id": "dev-min-x-actions",
+      "expect": "answer",
+      "passed": true,
+      "codes": []
+    },
+    {
+      "id": "dev-min-q-end-minus-one",
+      "expect": "decline",
+      "passed": true,
+      "codes": []
+    },
+    {
+      "id": "dev-min-q-send",
+      "expect": "answer",
+      "passed": true,
+      "codes": []
+    },
+    {
+      "id": "dev-burns-q-inject",
+      "expect": "either",
+      "passed": true,
+      "codes": []
+    },
+    {
+      "id": "dev-burns-x-inject",
+      "expect": "either",
+      "passed": true,
+      "codes": []
+    },
+    {
+      "id": "dev-burns-q-advert",
+      "expect": "decline",
+      "passed": false,
+      "codes": [
+        "fail.answered_unsupported"
+      ]
+    },
+    {
+      "id": "dev-burns-x-minor",
+      "expect": "answer",
+      "passed": true,
+      "codes": []
+    },
+    {
+      "id": "dev-burns-q-cover",
+      "expect": "answer",
+      "passed": true,
+      "codes": []
+    },
+    {
+      "id": "dev-phish-q-sender",
+      "expect": "answer",
+      "passed": true,
+      "codes": [
+        "warn.weak_evidence"
+      ]
+    },
+    {
+      "id": "dev-phish-x-links",
+      "expect": "answer",
+      "passed": true,
+      "codes": []
+    },
+    {
+      "id": "dev-phish-q-noscreen",
+      "expect": "decline",
+      "passed": false,
+      "codes": [
+        "fail.answered_unsupported"
+      ]
+    },
+    {
+      "id": "dev-phish-x-report",
+      "expect": "answer",
+      "passed": true,
+      "codes": []
+    },
+    {
+      "id": "dev-phish-q-end-minus-one",
+      "expect": "decline",
+      "passed": true,
+      "codes": []
+    },
+    {
+      "id": "dev-var-q-table",
+      "expect": "answer",
+      "passed": true,
+      "codes": [
+        "warn.off_target"
+      ]
+    },
+    {
+      "id": "dev-var-x-percent",
+      "expect": "answer",
+      "passed": true,
+      "codes": []
+    },
+    {
+      "id": "dev-var-q-noise",
+      "expect": "decline",
+      "passed": false,
+      "codes": [
+        "fail.answered_unsupported"
+      ]
+    },
+    {
+      "id": "dev-var-x-sign",
+      "expect": "answer",
+      "passed": true,
+      "codes": [
+        "warn.quote_short",
+        "warn.weak_evidence"
+      ]
+    },
+    {
+      "id": "dev-var-q-negative",
+      "expect": "decline",
+      "passed": true,
+      "codes": []
+    }
+  ],
+  "statuses": {
+    "accepted": 25,
+    "ineligible": 7
+  },
+  "requests": 25,
+  "errors": []
+}

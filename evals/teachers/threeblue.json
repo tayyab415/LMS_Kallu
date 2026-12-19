@@ -1,0 +1,360 @@
+{
+  "id": "threeblue",
+  "title": "Essence of linear algebra, chapters 1-6",
+  "creator": "3Blue1Brown (Grant Sanderson)",
+  "playlist": "https://www.youtube.com/playlist?list=PLZHQObOWTQDPD3MizzM2xVFitgF8hE_ab",
+  "skills": [
+    "vectors: coordinates, addition and scaling",
+    "linear combinations, span, basis and linear dependence",
+    "linear transformations and their matrices",
+    "matrix multiplication as composition",
+    "three-dimensional linear transformations",
+    "the determinant as area and volume scaling"
+  ],
+  "lessons": [
+    {
+      "id": "threeblue-01",
+      "title": "Vectors | Chapter 1, Essence of linear algebra",
+      "video_id": "fNk_zzaMoSs",
+      "url": "https://www.youtube.com/watch?v=fNk_zzaMoSs",
+      "duration": 591,
+      "skill": "vectors-basics",
+      "requires": [],
+      "language": "en",
+      "evidence_kind": "official_timed_captions+youtube_storyboard_frames",
+      "chapters": [
+        {
+          "start": 172,
+          "end": 275,
+          "title": "Coordinates locate a vector",
+          "text": "In 2D, a vector's coordinates are walking instructions from the origin to its tip: the first number moves along the x-axis (positive right, negative left), the second parallel to the y-axis. They are written as a vertical column in brackets to tell vectors apart from points. Each pair of numbers gives exactly one vector and each vector exactly one pair; in 3D a z-axis is added and vectors become ordered triplets.",
+          "visual": "Timeline preview near 235 s. An arrow points up and left from the origin. Its column of coordinates has a negative first entry and a positive second one.",
+          "source": "https://github.com/3b1b/captions/blob/9aef876b0ed62ce4f099c0a2f0e7a52e8d1058c9/2016/vectors/english/sentence_timings.json",
+          "evidence_kind": "official_captions+storyboard_frames",
+          "concept": "Given a column of coordinates, sketch the arrow from the origin, or read off the coordinates of a drawn arrow, including negative components.",
+          "trap": "That a vector's coordinates depend on where the arrow is drawn, rather than on its tail being at the origin."
+        },
+        {
+          "start": 285,
+          "end": 412,
+          "title": "Vector addition, tip to tail",
+          "text": "To add two vectors, slide the second so its tail sits at the tip of the first; the sum runs from the first tail to the second tip. This matches taking one step, then another, like 2 + 5 on a number line. Worked example: [1, 2] + [3, -1]: walk 1 right, 2 up, 3 right, 1 down, so the sum is [1+3, 2+(-1)] = [4, 1]. In list form, add matching components.",
+          "visual": "Real video frames (YouTube storyboard, ~296 s): two arrows on the grid placed tip to tail with their sum drawn. ~369 s: the expression [1, 2] + [3, -1] beside the arrows. ~399 s: the result written as [1+3, 2+(-1)] with the horizontal steps 1 and 3 bracketed under the x-axis.",
+          "source": "https://github.com/3b1b/captions/blob/9aef876b0ed62ce4f099c0a2f0e7a52e8d1058c9/2016/vectors/english/sentence_timings.json",
+          "evidence_kind": "official_captions+storyboard_frames",
+          "concept": "Add two given vectors component-wise and explain the result as the tip-to-tail path, e.g. [1,2]+[3,-1]=[4,1].",
+          "trap": "That adding vectors adds their lengths, so the sum's length is the sum of the two lengths."
+        },
+        {
+          "start": 414,
+          "end": 488,
+          "title": "Scaling by a number",
+          "text": "Multiplying a vector by a number scales it: 2 makes it twice as long, 1/3 squishes it to a third of its length, and a negative number such as -1.8 flips its direction and then stretches it by 1.8. Such numbers are called scalars. In coordinates, multiply each component by the scalar.",
+          "visual": "Real video frames (YouTube storyboard, ~424 s): a long arrow labelled 2v. ~438 s: an arrow pointing the opposite way labelled -1.8v. ~478 s: the expression 2·[x, y] = [ ] being filled in.",
+          "source": "https://github.com/3b1b/captions/blob/9aef876b0ed62ce4f099c0a2f0e7a52e8d1058c9/2016/vectors/english/sentence_timings.json",
+          "evidence_kind": "official_captions+storyboard_frames",
+          "concept": "Scale a vector by a negative or fractional number and state both the new components and what happens to direction.",
+          "trap": "That a negative scalar only shrinks the vector instead of reversing its direction."
+        }
+      ]
+    },
+    {
+      "id": "threeblue-02",
+      "title": "Linear combinations, span, and basis vectors | Chapter 2, Essence of linear algebra",
+      "video_id": "k7RM-ot2NWY",
+      "url": "https://www.youtube.com/watch?v=k7RM-ot2NWY",
+      "duration": 599,
+      "skill": "span-and-basis",
+      "requires": [
+        "vectors-basics"
+      ],
+      "language": "en",
+      "evidence_kind": "official_timed_captions+youtube_storyboard_frames",
+      "chapters": [
+        {
+          "start": 32,
+          "end": 101,
+          "title": "Coordinates as scalars of the basis vectors",
+          "text": "Read each coordinate as a scalar. i-hat is the unit vector pointing right along x, j-hat the unit vector pointing up along y. The vector [3, -2] is i-hat stretched by 3 plus j-hat scaled by -2, a sum of two scaled vectors. i-hat and j-hat are the basis of the xy coordinate system: the vectors the coordinates scale.",
+          "visual": "Real video frames (YouTube storyboard, ~59 s): the grid with i-hat and j-hat labelled and a yellow arrow to the column [3, -2]. ~69 s: the same arrow built from 3·i-hat along x and -2·j-hat pointing down.",
+          "source": "https://github.com/3b1b/captions/blob/9aef876b0ed62ce4f099c0a2f0e7a52e8d1058c9/2016/span/english/sentence_timings.json",
+          "evidence_kind": "official_captions+storyboard_frames",
+          "concept": "Rewrite a coordinate pair as a sum of scaled basis vectors and explain that the numbers depend on the chosen basis.",
+          "trap": "That coordinates are fixed properties of the arrow, not scalars relative to a chosen basis."
+        },
+        {
+          "start": 182,
+          "end": 265,
+          "title": "Linear combinations and span in 2D",
+          "text": "Scaling two vectors and adding them gives a linear combination. Letting both scalars range over all real numbers gives the span. For most pairs of 2D vectors the span is the whole plane. If the two vectors line up, the span is only the line through the origin they share. If both are zero, the span is just the origin.",
+          "visual": "Real video frames (YouTube storyboard, ~223 s): two arrows pointing along the same line. ~248 s: several combinations such as 1.25v and 0.30w with on-screen text defining span as all linear combinations av + bw, with a and b varying over all real numbers.",
+          "source": "https://github.com/3b1b/captions/blob/9aef876b0ed62ce4f099c0a2f0e7a52e8d1058c9/2016/span/english/sentence_timings.json",
+          "evidence_kind": "official_captions+storyboard_frames",
+          "concept": "Decide whether two given 2D vectors span the plane, a line, or only the origin, and justify it.",
+          "trap": "That any two nonzero vectors always span the whole plane, even when one is a multiple of the other."
+        },
+        {
+          "start": 414,
+          "end": 539,
+          "title": "Span in 3D and linear dependence",
+          "text": "Two 3D vectors that point in different directions span a flat sheet through the origin. Add a third vector: if it already lies on that sheet the span does not change, because it is a linear combination of the other two; the set is linearly dependent. If it points off the sheet, it unlocks all of 3D space; when each vector adds a new dimension the set is linearly independent.",
+          "visual": "Real video frames (YouTube storyboard, ~446 s): a grey plane through the 3D axes with arrows on it. ~520 s: the plane with the caption \"Linearly dependent\" and the formula u = av + bw, \"for some values of a and b\".",
+          "source": "https://github.com/3b1b/captions/blob/9aef876b0ed62ce4f099c0a2f0e7a52e8d1058c9/2016/span/english/sentence_timings.json",
+          "evidence_kind": "official_captions+storyboard_frames",
+          "concept": "Given three 3D vectors where one is a combination of the others, explain why the span is a plane and the set is dependent.",
+          "trap": "That three vectors in 3D always span all of 3D space."
+        },
+        {
+          "start": 546,
+          "end": 571,
+          "title": "Definition of a basis (puzzle)",
+          "text": "The technical definition: a basis of a space is a set of linearly independent vectors that span the space. The video leaves it as a puzzle to reconcile this with the earlier intuition of basis vectors as the vectors that coordinates scale.",
+          "visual": "Timeline preview near 560 s. The definition on screen highlights independence and spanning the space in two different colours.",
+          "source": "https://github.com/3b1b/captions/blob/9aef876b0ed62ce4f099c0a2f0e7a52e8d1058c9/2016/span/english/sentence_timings.json",
+          "evidence_kind": "official_captions+storyboard_frames",
+          "concept": "Check whether a given set is a basis of 2D by testing both spanning and independence.",
+          "trap": "That any set of vectors that spans a space is a basis, even with redundant vectors."
+        }
+      ]
+    },
+    {
+      "id": "threeblue-03",
+      "title": "Linear transformations and matrices | Chapter 3, Essence of linear algebra",
+      "video_id": "kYB8IZa5AuE",
+      "url": "https://www.youtube.com/watch?v=kYB8IZa5AuE",
+      "duration": 658,
+      "skill": "linear-transformations-as-matrices",
+      "requires": [
+        "vectors-basics",
+        "span-and-basis"
+      ],
+      "language": "en",
+      "evidence_kind": "official_timed_captions+youtube_storyboard_frames",
+      "chapters": [
+        {
+          "start": 150,
+          "end": 202,
+          "title": "What makes a transformation linear",
+          "text": "A transformation is a function from vectors to vectors, pictured as every point moving to its output. Visually it is linear if lines stay lines and the origin stays fixed. Counterexamples shown: one that curves lines; one that keeps lines straight but moves the origin; one that looks fine on horizontal and vertical grid lines but curves a diagonal line. Summary: grid lines stay parallel and evenly spaced.",
+          "visual": "Real video frames (YouTube storyboard, ~168 s): a skewed grid with labels \"Lines remain lines\" and \"Origin remains fixed\". ~178 s: a shifted grid labelled \"Not linear: Origin moves\".",
+          "source": "https://github.com/3b1b/captions/blob/9aef876b0ed62ce4f099c0a2f0e7a52e8d1058c9/2016/linear-transformations/english/sentence_timings.json",
+          "evidence_kind": "official_captions+storyboard_frames",
+          "concept": "Classify a described transformation (e.g., a translation, a rotation about the origin, a bending map) as linear or not, with a reason.",
+          "trap": "That keeping horizontal and vertical lines straight is enough, or that a translation is linear."
+        },
+        {
+          "start": 228,
+          "end": 358,
+          "title": "Follow the basis vectors to find any output",
+          "text": "Record only where i-hat and j-hat land. Example: v = -1·i-hat + 2·j-hat. If i-hat lands on [1, -2] and j-hat on [3, 0], then v lands on -1·[1, -2] + 2·[3, 0] = [5, 2]. In general [x, y] lands on x·[1, -2] + y·[3, 0] = [1x + 3y, -2x + 0y]. A 2D linear transformation is fully described by these four numbers.",
+          "visual": "Real video frames (YouTube storyboard, ~287 s): a transformed grid with \"Transformed i-hat\" at [1, -2] and \"Transformed j-hat\", and the equation transformed v = -1(transformed i-hat) + 2(transformed j-hat). ~302 s: the same with = -1[1, -2] + 2[3, 0] written out.",
+          "source": "https://github.com/3b1b/captions/blob/9aef876b0ed62ce4f099c0a2f0e7a52e8d1058c9/2016/linear-transformations/english/sentence_timings.json",
+          "evidence_kind": "official_captions+storyboard_frames",
+          "concept": "Given where i-hat and j-hat land, compute where a specific vector lands, e.g. [-1,2] -> [5,2].",
+          "trap": "That you need to know the image of every vector, or that the coordinates of v carry over unchanged."
+        },
+        {
+          "start": 378,
+          "end": 534,
+          "title": "Matrix columns are the landing spots",
+          "text": "A 2x2 matrix packages where the basis vectors land: column 1 is the new i-hat, column 2 the new j-hat. With entries a, b, c, d, applying it to [x, y] gives x·[a, c] + y·[b, d] = [ax + by, cx + dy]. Examples: a 90-degree counterclockwise rotation sends i-hat to [0, 1] and j-hat to [-1, 0], so its columns are [0, 1] and [-1, 0]; a shear keeps i-hat at [1, 0] and moves j-hat to [1, 1].",
+          "visual": "Real video frames (YouTube storyboard, ~495 s): the matrix with rows [0 -1] and [1 0] above the label \"90° rotation counterclockwise\". ~519 s: the matrix with rows [1 1] and [0 1] on a slanted grid labelled \"Shear\".",
+          "source": "https://github.com/3b1b/captions/blob/9aef876b0ed62ce4f099c0a2f0e7a52e8d1058c9/2016/linear-transformations/english/sentence_timings.json",
+          "evidence_kind": "official_captions+storyboard_frames",
+          "concept": "Write the matrix of a described transformation by placing where i-hat and j-hat land as columns, e.g. a 90-degree rotation.",
+          "trap": "That the images of the basis vectors go in the rows of the matrix, not the columns."
+        },
+        {
+          "start": 535,
+          "end": 583,
+          "title": "Reading a matrix back as motion; dependent columns",
+          "text": "Going the other way, the matrix with columns [1, 2] and [3, 1] is pictured by moving i-hat to [1, 2] and j-hat to [3, 1] while keeping grid lines parallel and evenly spaced. If the two columns are linearly dependent, the transformation squishes the whole plane onto the line they span.",
+          "visual": "Timeline preview near 565 s. The matrix has columns [2, 1] and [−2, −1]. These are labelled linearly dependent.",
+          "source": "https://github.com/3b1b/captions/blob/9aef876b0ed62ce4f099c0a2f0e7a52e8d1058c9/2016/linear-transformations/english/sentence_timings.json",
+          "evidence_kind": "official_captions+storyboard_frames",
+          "concept": "Predict that a matrix with proportional columns collapses the plane onto a line.",
+          "trap": "That every 2x2 matrix keeps the plane two-dimensional."
+        }
+      ]
+    },
+    {
+      "id": "threeblue-04",
+      "title": "Matrix multiplication as composition | Chapter 4, Essence of linear algebra",
+      "video_id": "XkY2DOUCWMU",
+      "url": "https://www.youtube.com/watch?v=XkY2DOUCWMU",
+      "duration": 603,
+      "skill": "matrix-multiplication-as-composition",
+      "requires": [
+        "linear-transformations-as-matrices"
+      ],
+      "language": "en",
+      "evidence_kind": "official_timed_captions+youtube_storyboard_frames",
+      "chapters": [
+        {
+          "start": 121,
+          "end": 268,
+          "title": "Composition of a rotation then a shear",
+          "text": "Applying one transformation then another is again linear: the composition. Its matrix comes from following i-hat and j-hat. Rotating 90 degrees counterclockwise and then shearing sends i-hat to [1, 1] and j-hat to [-1, 0], so those are the columns. This matrix equals the product shear × rotation. A product is read right to left: the right matrix acts first, as in function notation f(g(x)).",
+          "visual": "Real video frames (YouTube storyboard, ~158 s): heading \"Composition of a rotation and a shear\", \"Record where i and j land\", with i-hat at [1, 1]. ~168 s: j-hat at [-1, 0] and the composition matrix being filled in.",
+          "source": "https://github.com/3b1b/captions/blob/9aef876b0ed62ce4f099c0a2f0e7a52e8d1058c9/2016/matrix-multiplication/english/sentence_timings.json",
+          "evidence_kind": "official_captions+storyboard_frames",
+          "concept": "Given two transformations in order, write the product in the correct order and find its columns by tracking the basis vectors.",
+          "trap": "That M1·M2 means apply M1 first, i.e. reading a matrix product left to right."
+        },
+        {
+          "start": 269,
+          "end": 446,
+          "title": "Computing a product column by column",
+          "text": "Example: M1 has columns [1, 1] and [-2, 0]; M2 has columns [0, 1] and [2, 0]. For M1 then M2: i-hat first lands on [1, 1], and M2 times [1, 1] = [2, 1], the first column. j-hat first lands on [-2, 0], and M2 times that = [0, -2], the second column. In general, column k of the product is the left matrix times column k of the right matrix.",
+          "visual": "Real video frames (YouTube storyboard, ~272 s): M1 shown with rows [1 -2] and [1 0]. ~341 s: M2 and M1 written side by side with the -2, 0 column circled, the result partly filled as columns [2, 1] and [?, ?], and M2 times [-2, 0] being set up below.",
+          "source": "https://github.com/3b1b/captions/blob/9aef876b0ed62ce4f099c0a2f0e7a52e8d1058c9/2016/matrix-multiplication/english/sentence_timings.json",
+          "evidence_kind": "official_captions+storyboard_frames",
+          "concept": "Multiply two 2x2 matrices by applying the left matrix to each column of the right, e.g. get columns [2,1] and [0,-2].",
+          "trap": "That you multiply matrices entry by entry."
+        },
+        {
+          "start": 447,
+          "end": 499,
+          "title": "Order matters",
+          "text": "Shear then rotate puts i-hat at [0, 1] and j-hat at [-1, 1], pointing close together. Rotate then shear puts i-hat at [1, 1] and j-hat at [-1, 0], pointing far apart. The results differ, so matrix multiplication is not commutative; you can see this by picturing the transformations, without computing.",
+          "visual": "Real video frames (YouTube storyboard, ~465 s): \"First shear then rotation\" with i-hat at [0, 1]. ~479 s: \"First rotation then shear\" with i-hat at [1, 1] and j-hat at [-1, 0].",
+          "source": "https://github.com/3b1b/captions/blob/9aef876b0ed62ce4f099c0a2f0e7a52e8d1058c9/2016/matrix-multiplication/english/sentence_timings.json",
+          "evidence_kind": "official_captions+storyboard_frames",
+          "concept": "Show with a rotation and a shear that AB and BA differ, and explain why geometrically.",
+          "trap": "That matrix multiplication is commutative like multiplying numbers."
+        },
+        {
+          "start": 501,
+          "end": 570,
+          "title": "Associativity for free",
+          "text": "(AB)C = A(BC) because both mean apply C, then B, then A, in that same order. Viewed as composing transformations, the property needs no numeric proof.",
+          "visual": "Timeline preview near 545 s. The grid carries the expression A(BC) above two coloured basis arrows.",
+          "source": "https://github.com/3b1b/captions/blob/9aef876b0ed62ce4f099c0a2f0e7a52e8d1058c9/2016/matrix-multiplication/english/sentence_timings.json",
+          "evidence_kind": "official_captions+storyboard_frames",
+          "concept": "Explain why moving parentheses in a product of three matrices does not change the result while swapping order does.",
+          "trap": "That associativity implies you may also reorder the matrices."
+        }
+      ]
+    },
+    {
+      "id": "threeblue-05",
+      "title": "Three-dimensional linear transformations | Chapter 5, Essence of linear algebra",
+      "video_id": "rHLEWRxRGiM",
+      "url": "https://www.youtube.com/watch?v=rHLEWRxRGiM",
+      "duration": 286,
+      "skill": "3d-linear-transformations",
+      "requires": [
+        "linear-transformations-as-matrices",
+        "matrix-multiplication-as-composition"
+      ],
+      "language": "en",
+      "evidence_kind": "official_timed_captions+youtube_storyboard_frames",
+      "chapters": [
+        {
+          "start": 87,
+          "end": 166,
+          "title": "Three basis vectors, a 3x3 matrix",
+          "text": "In 3D there are three basis vectors: i-hat, j-hat and k-hat along x, y, z. A 3D linear transformation is fixed by where they land; record those as the columns of a 3x3 matrix, nine numbers. Example: rotating 90 degrees about the y-axis sends i-hat to [0, 0, -1], keeps j-hat at [0, 1, 0], and sends k-hat to [1, 0, 0]; these are the columns.",
+          "visual": "Real video frames (YouTube storyboard, ~123 s): 3D axes in a box with an example transformation's columns labelled i-hat -> [1, 0, -1] and j-hat -> [1, 1, 0] (a general example, not the rotation). ~149 s: the y-axis rotation with i-hat -> [0, 0, -1]. ~159 s: k-hat -> [1, 0, 0].",
+          "source": "https://github.com/3b1b/captions/blob/9aef876b0ed62ce4f099c0a2f0e7a52e8d1058c9/2016/3d-transformations/english/sentence_timings.json",
+          "evidence_kind": "official_captions+storyboard_frames",
+          "concept": "Write the 3x3 matrix of a described 3D rotation by tracking where i-hat, j-hat and k-hat land.",
+          "trap": "That a 3D rotation moves every basis vector, or putting the images in rows."
+        },
+        {
+          "start": 169,
+          "end": 204,
+          "title": "Applying a 3x3 matrix to a vector",
+          "text": "To find where [x, y, z] lands, treat the coordinates as scalars on the basis vectors: x times column 1 plus y times column 2 plus z times column 3. The scaling-and-adding works the same before and after the transformation.",
+          "visual": "Real video frames (YouTube storyboard, ~199 s): the matrix with rows [0 1 2], [3 4 5], [6 7 8] labelled \"Transformation\" times an \"Input vector\" [x, y, z], equal to x·[0, 3, 6] as the first term.",
+          "source": "https://github.com/3b1b/captions/blob/9aef876b0ed62ce4f099c0a2f0e7a52e8d1058c9/2016/3d-transformations/english/sentence_timings.json",
+          "evidence_kind": "official_captions+storyboard_frames",
+          "concept": "Compute a 3x3 matrix-vector product as a weighted sum of columns.",
+          "trap": "That the x coordinate multiplies the first row rather than the first column."
+        },
+        {
+          "start": 209,
+          "end": 263,
+          "title": "Multiplying two 3x3 matrices",
+          "text": "A product of two 3x3 matrices means apply the right one first, then the left one. This kind of composition matters in computer graphics and robotics, where rotations are described with matrices. Numerically it works like the 2D case.",
+          "visual": "Real video frames (YouTube storyboard, ~214 s): a left matrix labelled \"Second transformation\" (rows [0 -2 2], [5 1 5], [1 4 -1]) beside a right matrix labelled \"First transformation\". ~228 s: the words \"Computer graphics\" and \"Robotics\".",
+          "source": "https://github.com/3b1b/captions/blob/9aef876b0ed62ce4f099c0a2f0e7a52e8d1058c9/2016/3d-transformations/english/sentence_timings.json",
+          "evidence_kind": "official_captions+storyboard_frames",
+          "concept": "Given two 3D transformations applied in sequence, state which matrix goes on the right and why.",
+          "trap": "That the left matrix in a product is applied first."
+        }
+      ]
+    },
+    {
+      "id": "threeblue-06",
+      "title": "The determinant | Chapter 6, Essence of linear algebra",
+      "video_id": "Ip3X9LOh2dk",
+      "url": "https://www.youtube.com/watch?v=Ip3X9LOh2dk",
+      "duration": 603,
+      "skill": "determinant-as-area-scaling",
+      "requires": [
+        "linear-transformations-as-matrices",
+        "span-and-basis"
+      ],
+      "language": "en",
+      "evidence_kind": "official_timed_captions+youtube_storyboard_frames",
+      "chapters": [
+        {
+          "start": 39,
+          "end": 157,
+          "title": "Determinant as the area scaling factor",
+          "text": "The determinant measures how much a transformation scales areas. The matrix with columns [3, 0] and [0, 2] turns the unit square into a 3 by 2 rectangle, area 6. A shear with columns [1, 0] and [1, 1] slants the square into a parallelogram of the same base and height, area still 1. Because grid lines stay parallel and evenly spaced, every grid square scales the same way, and any shape is approximated by tiny squares, so all areas scale by one factor: the determinant.",
+          "visual": "Real video frames (YouTube storyboard, ~59 s): the matrix [3 0; 0 2] above a grid with a yellow unit square at the origin. ~89 s: the shear matrix [1 1; 0 1] with the unit square.",
+          "source": "https://github.com/3b1b/captions/blob/9aef876b0ed62ce4f099c0a2f0e7a52e8d1058c9/2016/determinant/english/sentence_timings.json",
+          "evidence_kind": "official_captions+storyboard_frames",
+          "concept": "Compute how a given diagonal or shear matrix changes the area of a specific region.",
+          "trap": "That a shear changes area because it distorts the shape."
+        },
+        {
+          "start": 169,
+          "end": 209,
+          "title": "Determinant 3, 1/2 and 0",
+          "text": "Examples: determinant 3 triples areas; 1/2 halves them. Determinant 0 squishes all of space onto a line or a single point, so every region's area becomes 0. Checking for a zero determinant tells you whether a transformation squishes space into a smaller dimension.",
+          "visual": "Timeline preview near 195 s. A matrix with columns [4, 2] and [2, 1] is paired with a flattened line and determinant zero.",
+          "source": "https://github.com/3b1b/captions/blob/9aef876b0ed62ce4f099c0a2f0e7a52e8d1058c9/2016/determinant/english/sentence_timings.json",
+          "evidence_kind": "official_captions+storyboard_frames",
+          "concept": "Interpret a zero determinant as the plane collapsing onto a line or point.",
+          "trap": "That a zero determinant means the transformation does nothing or maps everything to the origin only."
+        },
+        {
+          "start": 222,
+          "end": 329,
+          "title": "Negative determinants and orientation",
+          "text": "A negative determinant means orientation is flipped, like turning a sheet of paper over: j-hat starts to the left of i-hat and ends up on its right. The absolute value is still the area factor. Example: the matrix with columns [1, 1] and [2, -1] has determinant -3: space flips and areas triple. Moving i-hat toward j-hat shrinks the determinant to 0 when they line up, and continuing past makes it negative.",
+          "visual": "Real video frames (YouTube storyboard, ~282 s): \"det\" of the matrix [1 2; 1 -1] above the grid with the unit square. ~316 s: a squeezed grid with an inset plot labelled \"Det\" falling toward zero as i-hat approaches j-hat.",
+          "source": "https://github.com/3b1b/captions/blob/9aef876b0ed62ce4f099c0a2f0e7a52e8d1058c9/2016/determinant/english/sentence_timings.json",
+          "evidence_kind": "official_captions+storyboard_frames",
+          "concept": "Explain what det = -3 says about orientation and area for a specific matrix.",
+          "trap": "That a negative determinant means area shrinks, or that negative area has no geometric meaning."
+        },
+        {
+          "start": 333,
+          "end": 449,
+          "title": "Determinant in 3D: volume and the right-hand rule",
+          "text": "In 3D the determinant is the factor by which volumes scale: the unit cube on i-hat, j-hat, k-hat becomes a parallelepiped whose volume is the determinant. Zero means space is flattened onto a plane, line or point, which means the columns are linearly dependent. A negative value means orientation flips: the right-hand rule for i-hat, j-hat, k-hat only works with the left hand after the transformation.",
+          "visual": "Timeline preview near 405 s. The 3D grid flattens to a plane while the determinant is zero.",
+          "source": "https://github.com/3b1b/captions/blob/9aef876b0ed62ce4f099c0a2f0e7a52e8d1058c9/2016/determinant/english/sentence_timings.json",
+          "evidence_kind": "official_captions+storyboard_frames",
+          "concept": "Link a 3x3 determinant of zero to linearly dependent columns and a flattened image.",
+          "trap": "That a zero 3D determinant always means everything collapses to a single point."
+        },
+        {
+          "start": 451,
+          "end": 556,
+          "title": "The ad - bc formula",
+          "text": "For a 2x2 matrix with entries a, b, c, d, the determinant is ad - bc. Partial intuition: if b and c are 0, the unit square becomes an a by d rectangle with area ad. If only one of b or c is 0, it becomes a parallelogram with base a and height d, area still ad. The bc term roughly measures the diagonal stretch or squish. Fluency with the computation comes from practice.",
+          "visual": "Real video frames (YouTube storyboard, ~460 s): det([a b; c d]) = ad - bc on screen. ~489 s: the matrix [3 0; 0 2] with a rectangle annotated \"New area = 3 × 2 = 6\".",
+          "source": "https://github.com/3b1b/captions/blob/9aef876b0ed62ce4f099c0a2f0e7a52e8d1058c9/2016/determinant/english/sentence_timings.json",
+          "evidence_kind": "official_captions+storyboard_frames",
+          "concept": "Compute ad - bc for a matrix and check the sign and size against the area picture.",
+          "trap": "Computing ac - bd, or ad + bc."
+        }
+      ]
+    }
+  ]
+}

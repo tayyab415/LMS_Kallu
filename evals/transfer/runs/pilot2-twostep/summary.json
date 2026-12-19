@@ -1,0 +1,19 @@
+{
+  "candidate": {
+    "displayed": 7,
+    "early_checks": 12,
+    "input_tokens": 18502,
+    "median_ms": 7843.0,
+    "negative_cases": 0,
+    "negative_displays": 0,
+    "opportunities": 12,
+    "output_tokens": 11360,
+    "p95_ms": 12052,
+    "receipt_count": 23,
+    "requests": 23,
+    "status": {
+      "displayed": 7,
+      "withheld": 5
+    }
+  }
+}

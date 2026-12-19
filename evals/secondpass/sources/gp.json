@@ -1,0 +1,78 @@
+{
+ "id": "gp-secondpass",
+ "title": "Dr Gajendra Purohit · Probability Distribution and Its Important Results (lectures 5, 12 and 13)",
+ "lessons": [
+  {
+   "id": "gps-05",
+   "title": "The Poisson distribution",
+   "source": "https://www.youtube.com/watch?v=O0W_EtXQMhQ",
+   "duration": 1091,
+   "chapters": [
+    {
+     "title": "Poisson probabilities as a limit of binomial ones",
+     "start": 382,
+     "end": 618,
+     "text": "Take a binomial count with n trials and success probability p. Let n grow while p shrinks, keeping np equal to a fixed λ. Write C(n,x) as n(n − 1)…(n − x + 1)/x! and put p = λ/n. Taking n^x out of the product leaves the factors 1, 1 − 1/n, …, 1 − (x − 1)/n, and each tends to 1. The factor (1 − λ/n)^n tends to e^(−λ), while (1 − λ/n)^(−x) tends to 1. What survives is P(X = x) = e^(−λ)λ^x/x! for x = 0, 1, 2, …, the Poisson probability.",
+     "visual": "At 420 s three limiting conditions are circled in green at the top of the board. By 510 s an expansion of the factorials sits below the binomial formula. At 610 s a pink limit expression appears at the right edge.",
+     "source": "https://www.youtube.com/watch?v=O0W_EtXQMhQ&t=382s"
+    },
+    {
+     "title": "Two counts of defective items",
+     "start": 629,
+     "end": 814,
+     "text": "The lecture uses a Poisson model with λ = np for counts of defective items. Ten tools are sampled from a process in which 10% are defective, so λ = 10 × 0.1 = 1. The chance of exactly two defectives is e^(−1) × 1²/2! = 1/(2e), roughly 0.18. A box holds 200 fuses and 2% of fuses are defective, so λ = 200 × 0.02 = 4. The chance of at most five defective fuses adds the Poisson terms for 0 through 5: e^(−4)(1 + 4 + 16/2 + 64/6 + 256/24 + 1024/120) = (643/15)e^(−4), about 0.785.",
+     "visual": "At 630 s a printed example gives p = 0.1, λ = np = 10(0.1) = 1 and P(2) = 1/(2e), about 0.18. From 740 s a second slide sets p = 2/100 = 0.02 and λ = 200(0.02) = 4 and writes P(X ≤ 5) as six terms. By 810 s red handwriting along the top expands those terms.",
+     "source": "https://www.youtube.com/watch?v=O0W_EtXQMhQ&t=629s"
+    }
+   ]
+  },
+  {
+   "id": "gps-12",
+   "title": "The uniform distribution",
+   "source": "https://www.youtube.com/watch?v=D7arN5Je6WA",
+   "duration": 1095,
+   "chapters": [
+    {
+     "title": "Mean and variance on an interval",
+     "start": 266,
+     "end": 546,
+     "text": "A uniform random variable on (a, b) has constant density 1/(b − a) inside the interval and 0 outside. Its mean is the integral of x/(b − a) from a to b, which is (b² − a²)/[2(b − a)] = (a + b)/2, the midpoint. For the variance, first find E(X²) = (b³ − a³)/[3(b − a)] = (a² + ab + b²)/3. Subtract the squared mean (a + b)²/4. Over the common denominator 12 this leaves (a² − 2ab + b²)/12 = (b − a)²/12. The standard deviation is its square root, (b − a)/√12.",
+     "visual": "At 290 s the heading asks for the mean and variance of a uniform distribution. By 400 s the boxed result E(X) = (a+b)/2 sits at lower left. By 540 s a bracketed calculation on the right ends in a fraction over 12.",
+     "source": "https://www.youtube.com/watch?v=D7arN5Je6WA&t=266s"
+    },
+    {
+     "title": "Probability of staying away from 1",
+     "start": 841,
+     "end": 1059,
+     "text": "Let X be uniform on [−2, 2], so its density is 1/4 there. The event |X − 1| ≥ 1/2 splits into two cases: X − 1 ≥ 1/2, meaning X ≥ 3/2, or X − 1 ≤ −1/2, meaning X ≤ 1/2. Inside [−2, 2] these are the intervals [−2, 1/2] and [3/2, 2]. Between 1/2 and 3/2 the event fails, so that stretch contributes nothing. Integrating the density over the two pieces gives (5/2)(1/4) + (1/2)(1/4) = 5/8 + 1/8 = 3/4.",
+     "visual": "At 850 s the slide states the distribution on −2 ≤ X ≤ 2 and the event. By 910 s red work below the density splits the absolute value into two branches. Near 1050 s a column of handwritten steps on the left combines two integrals.",
+     "source": "https://www.youtube.com/watch?v=D7arN5Je6WA&t=841s"
+    }
+   ]
+  },
+  {
+   "id": "gps-13",
+   "title": "The exponential distribution",
+   "source": "https://www.youtube.com/watch?v=QrcbgIMiVBg",
+   "duration": 1232,
+   "chapters": [
+    {
+     "title": "Repair times and a conditional probability",
+     "start": 532,
+     "end": 835,
+     "text": "The repair time X, in hours, is exponential with rate λ = 1/2, so its density is (1/2)e^(−x/2) for x ≥ 0. The chance that a repair takes more than 2 hours is the integral from 2 to infinity, e^(−1) = 1/e. For a continuous variable, ≥ and > give the same probability. For the conditional chance, P(X ≥ 10 | X ≥ 9) = P(X ≥ 10 and X ≥ 9)/P(X ≥ 9). The joint event is just X ≥ 10, so the ratio is e^(−5)/e^(−9/2) = e^(−1/2) = 1/√e.",
+     "visual": "At 540 s the slide gives λ = 1/2 and states both parts. Near 660 s an integral from 2 to infinity is written at upper left. By 750 s the formula P(A∩B)/P(B) sits beside the circled parameter, and by 830 s the lower left holds a ratio of exponentials.",
+     "source": "https://www.youtube.com/watch?v=QrcbgIMiVBg&t=532s"
+    },
+    {
+     "title": "Call lengths with a three-minute mean",
+     "start": 1077,
+     "end": 1194,
+     "text": "Telephone call lengths are exponential with mean 3 minutes. The mean of an exponential law is 1/λ, so λ = 1/3 and the density is (1/3)e^(−x/3) for x ≥ 0. The chance that a call ends within 3 minutes is the integral of that density from 0 to 3, which is 1 − e^(−1). The chance that a call lasts between 3 and 5 minutes is the integral from 3 to 5, e^(−1) − e^(−5/3). The lecture leaves both values in exponential form.",
+     "visual": "At 1080 s the slide gives a mean of 3 min and two parts. By 1130 s the rate 1/3 and the density are written at the right. Near 1150 s the first integral ends at lower left, and by 1190 s a second integral fills the upper left.",
+     "source": "https://www.youtube.com/watch?v=QrcbgIMiVBg&t=1077s"
+    }
+   ]
+  }
+ ]
+}

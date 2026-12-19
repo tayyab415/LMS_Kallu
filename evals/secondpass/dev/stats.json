@@ -1,0 +1,16 @@
+{
+  "contrast": {
+    "displayed": 6,
+    "estimated_usd": 0.0403535,
+    "input_tokens": 30265,
+    "jobs_failed": 3,
+    "missing_usage": 3,
+    "negative": 0,
+    "output_tokens": 74654,
+    "positive": 24,
+    "requests": 24,
+    "section_ms_median": 57723.0,
+    "section_ms_p95": 75602,
+    "unsupported_returns": 0
+  }
+}

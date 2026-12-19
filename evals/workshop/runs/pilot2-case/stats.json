@@ -1,0 +1,16 @@
+{
+  "author": {
+    "displayed": 10,
+    "estimated_usd": 0.0191823,
+    "input_tokens": 17308,
+    "jobs_failed": 0,
+    "missing_usage": 0,
+    "negative": 0,
+    "output_tokens": 34903,
+    "positive": 12,
+    "requests": 12,
+    "section_ms_median": 24116.0,
+    "section_ms_p95": 40949,
+    "unsupported_returns": 0
+  }
+}

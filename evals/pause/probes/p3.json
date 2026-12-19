@@ -1,0 +1,650 @@
+[
+ {
+  "id": "p3-001",
+  "lesson": "tb-b5",
+  "language": "en",
+  "q": "Why is the region of possible block positions cut off by a horizontal floor line?",
+  "first": 16,
+  "cue": 16,
+  "why": "Bottom line is where d2 equals the small block's width, i.e. it touches the wall."
+ },
+ {
+  "id": "p3-002",
+  "lesson": "gp-b5",
+  "language": "en",
+  "q": "Why can the area between a negative z1 and zero be read as a positive-side table value?",
+  "first": 121,
+  "cue": 126,
+  "why": "Symmetry of the curve makes the left-side area equal its mirror on the right."
+ },
+ {
+  "id": "p3-003",
+  "lesson": "tb-b6",
+  "language": "hinglish",
+  "q": "piano ke har half step me frequency ko kis number se multiply karte hain",
+  "first": 24,
+  "cue": 24,
+  "why": "Each half step multiplies by the twelfth root of 2."
+ },
+ {
+  "id": "p3-004",
+  "lesson": "gp-b6",
+  "language": "hi",
+  "q": "गुणनफल वाले घनत्व में स्थिरांक 4 रखने के बाद पहले चर का सीमांत घनत्व क्या आता है?",
+  "first": 314,
+  "cue": 322,
+  "why": "Integrating 4xy over y from 0 to 1 gives 2x."
+ },
+ {
+  "id": "p3-005",
+  "lesson": "tb-b6",
+  "language": "hi",
+  "q": "बड़े हर वाली परिमेय संख्याओं को छोटे अंतराल क्यों मिलते हैं?",
+  "first": 70,
+  "cue": 70,
+  "why": "They appear late in the list, and late entries get small intervals."
+ },
+ {
+  "id": "p3-006",
+  "lesson": "tb-b6",
+  "language": "hinglish",
+  "q": "animation me chhote intervals ko cross jaise bracket se kyun dikhaya gaya",
+  "first": 61,
+  "cue": 62,
+  "why": "Scaled parentheses would be invisible; the cross marks the tiny stretch between centres."
+ },
+ {
+  "id": "p3-007",
+  "lesson": "gp-b6",
+  "language": "hinglish",
+  "q": "2/3(x+2y) density me y ka marginal nikalne par x ki limits lagakar kya milta hai",
+  "first": 260,
+  "cue": 266,
+  "why": "Integrating over x gives 2/3 (1/2 + 2y)."
+ },
+ {
+  "id": "p3-008",
+  "lesson": "gp-b6",
+  "language": "en",
+  "q": "In the xy squared plus x squared over 8 check, what remains after integrating over y?",
+  "first": 68,
+  "cue": 74,
+  "why": "After putting y=1 the integrand becomes x/3 + x^2/8."
+ },
+ {
+  "id": "p3-009",
+  "lesson": "gp-b5",
+  "language": "hi",
+  "q": "स्किल वाले सवाल में माध्य से दूसरी सीमा तक का क्षेत्रफल कितना जोड़कर बनता है?",
+  "first": 308,
+  "cue": 314,
+  "why": "0.08 plus 0.38 gives 0.46 from zero to z2."
+ },
+ {
+  "id": "p3-010",
+  "lesson": "gp-b5",
+  "language": "en",
+  "q": "If the mean is known and only one percentage is given, how do I get sigma?",
+  "first": null,
+  "cue": null,
+  "why": "Every example gives two percentages and solves two unknowns; the one-unknown case never appears."
+ },
+ {
+  "id": "p3-011",
+  "lesson": "tb-b6",
+  "language": "en",
+  "q": "On an equally tempered piano, what irrational ratio stands in for a perfect fourth?",
+  "first": 27,
+  "cue": 27,
+  "why": "A fourth is 2^(5/12), close to 4/3."
+ },
+ {
+  "id": "p3-012",
+  "lesson": "gp-b5",
+  "language": "en",
+  "q": "How can the 68-95-99.7 rule estimate the standard deviation without a z-table?",
+  "first": null,
+  "cue": null,
+  "why": "Only table lookups are used; the empirical rule is never mentioned."
+ },
+ {
+  "id": "p3-013",
+  "lesson": "tb-b6",
+  "language": "hi",
+  "q": "हाइने-बोरेल प्रमेय इस कवरिंग वाले परिणाम से कैसे जुड़ा है?",
+  "first": null,
+  "cue": null,
+  "why": "No compactness theorem is mentioned."
+ },
+ {
+  "id": "p3-014",
+  "lesson": "tb-b5",
+  "language": "en",
+  "q": "Why does fixed momentum force equal angles when the point hits the collision line?",
+  "first": 64,
+  "cue": 69,
+  "why": "Constant speed plus a fixed dot product with the line direction forces the same angle."
+ },
+ {
+  "id": "p3-015",
+  "lesson": "gp-b5",
+  "language": "hinglish",
+  "q": "table me z = 1.2 ke liye zero se z tak area kitna milta hai",
+  "first": 132,
+  "cue": 138,
+  "why": "Worked table lookup: 1.2 gives 0.3849."
+ },
+ {
+  "id": "p3-016",
+  "lesson": "gp-b6",
+  "language": "en",
+  "q": "What k makes a constant joint density valid over the region 0 ≤ x ≤ y ≤ 2?",
+  "first": 181,
+  "cue": 189,
+  "why": "Integral gives 2k = 1, so k = 1/2."
+ },
+ {
+  "id": "p3-017",
+  "lesson": "tb-b5",
+  "language": "en",
+  "q": "How would friction or energy loss change the number of collisions?",
+  "first": null,
+  "cue": null,
+  "why": "Friction is only excluded as an assumption; its effect is not analysed."
+ },
+ {
+  "id": "p3-018",
+  "lesson": "gp-b6",
+  "language": "hi",
+  "q": "दोनों चरों के गुणनफल का अपेक्षित मान संयुक्त घनत्व से कैसे निकालें?",
+  "first": null,
+  "cue": null,
+  "why": "Expectations are not covered."
+ },
+ {
+  "id": "p3-019",
+  "lesson": "gp-b5",
+  "language": "hi",
+  "q": "31 प्रतिशत 45 से कम वाले उदाहरण में अंत में माध्य और मानक विचलन क्या आए?",
+  "first": 397,
+  "cue": 398,
+  "why": "Final values about 49.9 and 9.9."
+ },
+ {
+  "id": "p3-020",
+  "lesson": "gp-b5",
+  "language": "hinglish",
+  "q": "pehle sawal me z1 ki value minus sign ke saath kyun likhi gayi",
+  "first": 175,
+  "cue": 178,
+  "why": "z1 lies left of the mean, so 1.48 becomes -1.48."
+ },
+ {
+  "id": "p3-021",
+  "lesson": "tb-b5",
+  "language": "hi",
+  "q": "दोनों गुटकों का द्रव्यमान बराबर हो तो पहली टक्कर के बाद बिंदु किस दिशा में जाता है?",
+  "first": 22,
+  "cue": 23,
+  "why": "Equal masses: point goes straight down, only the second block moves."
+ },
+ {
+  "id": "p3-022",
+  "lesson": "gp-b6",
+  "language": "hinglish",
+  "q": "triangle wale constant density example me P(X<1) kitna hoga",
+  "first": null,
+  "cue": null,
+  "why": "No interval probability is computed for that example."
+ },
+ {
+  "id": "p3-023",
+  "lesson": "gp-b6",
+  "language": "hinglish",
+  "q": "4xy example me x given y ka conditional pdf cancel karke kya bachta hai",
+  "first": 338,
+  "cue": 339,
+  "why": "After cancelling, the conditional density is 2x."
+ },
+ {
+  "id": "p3-024",
+  "lesson": "gp-b6",
+  "language": "en",
+  "q": "How do you compute the covariance of X and Y from one of these joint densities?",
+  "first": null,
+  "cue": null,
+  "why": "Covariance is never computed."
+ },
+ {
+  "id": "p3-025",
+  "lesson": "gp-b6",
+  "language": "hi",
+  "q": "स्थिर घनत्व वाले त्रिकोणीय क्षेत्र में पहले चर को 0 से 2 लेने पर दूसरे चर की सीमाएँ क्या होंगी?",
+  "first": 174,
+  "cue": 178,
+  "why": "With x from 0 to 2, y runs from x to 2."
+ },
+ {
+  "id": "p3-026",
+  "lesson": "tb-b6",
+  "language": "en",
+  "q": "Why can a rational ratio such as 211/198 still sound unpleasant?",
+  "first": 18,
+  "cue": 19,
+  "why": "Such fractions are too complicated; ears do not pick up the beat pattern."
+ },
+ {
+  "id": "p3-027",
+  "lesson": "tb-b5",
+  "language": "en",
+  "q": "What physical quantity equals the squared length of the moving point's velocity in scaled coordinates?",
+  "first": 46,
+  "cue": 48,
+  "why": "m1 v1^2 + m2 v2^2 is twice the kinetic energy."
+ },
+ {
+  "id": "p3-028",
+  "lesson": "tb-b6",
+  "language": "en",
+  "q": "With epsilon set to 0.3, what is the chance a random point avoids every interval?",
+  "first": 64,
+  "cue": 64,
+  "why": "There is a 70% chance it is outside all intervals."
+ },
+ {
+  "id": "p3-029",
+  "lesson": "gp-b5",
+  "language": "hi",
+  "q": "75 और 80 वाले सवाल में बराबर का चिन्ह लगाने या न लगाने से फर्क क्यों नहीं पड़ता?",
+  "first": 227,
+  "cue": 233,
+  "why": "For a continuous variable strict versus non-strict inequality makes no difference; it matters for discrete."
+ },
+ {
+  "id": "p3-030",
+  "lesson": "gp-b5",
+  "language": "hinglish",
+  "q": "inverse normal wale sawal calculator ke invNorm function se kaise solve karein",
+  "first": null,
+  "cue": null,
+  "why": "Only printed tables are shown; no calculator method."
+ },
+ {
+  "id": "p3-031",
+  "lesson": "tb-b6",
+  "language": "hi",
+  "q": "परिमेय संख्या कितनी जटिल है यह मापने का एक आसान तरीका क्या है?",
+  "first": 21,
+  "cue": 21,
+  "why": "Use the size of the denominator in reduced form."
+ },
+ {
+  "id": "p3-032",
+  "lesson": "tb-b6",
+  "language": "hinglish",
+  "q": "1 se 2 wale setup me 2 ki power 5/12 kis rational ke interval se cover hota hai",
+  "first": 76,
+  "cue": 76,
+  "why": "The interval around 4/3 is fat enough to cover it."
+ },
+ {
+  "id": "p3-033",
+  "lesson": "gp-b6",
+  "language": "hinglish",
+  "q": "joint cdf F(x,y) se joint pdf partial derivative lekar kaise nikalte hain",
+  "first": null,
+  "cue": null,
+  "why": "The joint CDF is never introduced."
+ },
+ {
+  "id": "p3-034",
+  "lesson": "gp-b5",
+  "language": "hi",
+  "q": "7 प्रतिशत वाले हिस्से के बाद माध्य तक का क्षेत्रफल 0.43 कैसे बनता है?",
+  "first": 100,
+  "cue": 103,
+  "why": "Half the curve is 0.5; removing 0.07 leaves 0.43 between z1 and the mean."
+ },
+ {
+  "id": "p3-035",
+  "lesson": "tb-b6",
+  "language": "hinglish",
+  "q": "rationals ko cover karne wali challenge me intervals ki total length par kya shart hai",
+  "first": 41,
+  "cue": 41,
+  "why": "Total length must be strictly less than 1."
+ },
+ {
+  "id": "p3-036",
+  "lesson": "tb-b5",
+  "language": "en",
+  "q": "Why does a block mass ratio of 100 to the n give the digits of pi?",
+  "first": null,
+  "cue": null,
+  "why": "Explicitly deferred to the previous lesson; not explained here."
+ },
+ {
+  "id": "p3-037",
+  "lesson": "gp-b6",
+  "language": "hinglish",
+  "q": "constant density wale example me X aur Y independent kyun nahi hain",
+  "first": 216,
+  "cue": 217,
+  "why": "Product of marginals does not equal 1/2, so not independent."
+ },
+ {
+  "id": "p3-038",
+  "lesson": "gp-b6",
+  "language": "hinglish",
+  "q": "x aur y ki mixed limits ho to ek limit constant aur dusri variable kaise lete hain",
+  "first": 149,
+  "cue": 155,
+  "why": "Mixed limits: take one variable's limit as constant and the other as variable."
+ },
+ {
+  "id": "p3-039",
+  "lesson": "tb-b5",
+  "language": "hi",
+  "q": "उछालों की गिनती को कांच के टुकड़ों वाली किस गिनती में बदला गया?",
+  "first": 91,
+  "cue": 94,
+  "why": "Bounces become the number of glass pieces the straight beam crosses."
+ },
+ {
+  "id": "p3-040",
+  "lesson": "gp-b5",
+  "language": "hinglish",
+  "q": "agar sirf median aur ek percentage diya ho to sigma kaise nikalein",
+  "first": null,
+  "cue": null,
+  "why": "Median is never used as a given; no such worked case."
+ },
+ {
+  "id": "p3-041",
+  "lesson": "gp-b5",
+  "language": "hinglish",
+  "q": "8 percent 64 se upar wale case me z2 table se kitna nikla",
+  "first": 383,
+  "cue": 385,
+  "why": "Area 0.42 looked up as nearest entry, giving 1.41."
+ },
+ {
+  "id": "p3-042",
+  "lesson": "tb-b5",
+  "language": "hinglish",
+  "q": "momentum conservation ko dot product ke roop me kaise likha gaya hai",
+  "first": 60,
+  "cue": 61,
+  "why": "Momentum is a dot product of the root-mass vector with the point's rate-of-change vector."
+ },
+ {
+  "id": "p3-043",
+  "lesson": "gp-b6",
+  "language": "hi",
+  "q": "दो-तिहाई गुणा पहले चर और दोगुने दूसरे चर के योग वाले घनत्व में पहले चर का सीमांत फलन क्या है?",
+  "first": 249,
+  "cue": 255,
+  "why": "Integrating over y from 0 to 1 gives 2/3 (x + 1)."
+ },
+ {
+  "id": "p3-044",
+  "lesson": "tb-b6",
+  "language": "hi",
+  "q": "इस पहेली में खुले अंतराल से ठीक-ठीक क्या मतलब लिया गया है?",
+  "first": 38,
+  "cue": 38,
+  "why": "Numbers strictly between a and b with b greater than a."
+ },
+ {
+  "id": "p3-045",
+  "lesson": "tb-b5",
+  "language": "hi",
+  "q": "छोटा गुटका दीवार से टकराए तो वेग सदिश का कौन सा घटक बदलता है?",
+  "first": 71,
+  "cue": 71,
+  "why": "Only the y component changes; reflection about the x direction."
+ },
+ {
+  "id": "p3-046",
+  "lesson": "tb-b5",
+  "language": "hi",
+  "q": "हर टक्कर के बाद गुटकों के वेग निकालने का सटीक सूत्र क्या है?",
+  "first": null,
+  "cue": null,
+  "why": "No explicit post-collision velocity formula is given."
+ },
+ {
+  "id": "p3-047",
+  "lesson": "tb-b5",
+  "language": "hi",
+  "q": "नए पैमाने वाले निर्देशांकों में टक्कर वाली रेखा का ढलान क्या है?",
+  "first": 56,
+  "cue": 57,
+  "why": "Slope becomes square root of m2 over m1."
+ },
+ {
+  "id": "p3-048",
+  "lesson": "tb-b6",
+  "language": "en",
+  "q": "How are the rationals between 0 and 1 listed so that none repeats?",
+  "first": 46,
+  "cue": 47,
+  "why": "Ordered by denominator, skipping non-reduced forms like 2/4."
+ },
+ {
+  "id": "p3-049",
+  "lesson": "gp-b5",
+  "language": "hinglish",
+  "q": "grade A ke 58 percent me se mean ke upar wala hissa 0.08 kaise aaya",
+  "first": 251,
+  "cue": 258,
+  "why": "58% splits as 0.5 below the mean plus 0.08 above it, placing 75 right of the mean."
+ },
+ {
+  "id": "p3-050",
+  "lesson": "gp-b6",
+  "language": "en",
+  "q": "How do I find the probability that X plus Y is less than 1 here?",
+  "first": null,
+  "cue": null,
+  "why": "No region probability like P(X+Y<1) is worked."
+ },
+ {
+  "id": "p3-051",
+  "lesson": "tb-b6",
+  "language": "en",
+  "q": "Why are pianos tuned with equal temperament rather than pure whole-number ratios?",
+  "first": null,
+  "cue": null,
+  "why": "The reason is deferred to another creator's video; not explained."
+ },
+ {
+  "id": "p3-052",
+  "lesson": "gp-b6",
+  "language": "en",
+  "q": "For the constant density example, what is the conditional pdf of x given y?",
+  "first": 222,
+  "cue": 226,
+  "why": "Joint 1/2 divided by marginal y/2 gives 1/y."
+ },
+ {
+  "id": "p3-053",
+  "lesson": "tb-b6",
+  "language": "en",
+  "q": "Can the irrationals in the unit interval be covered by intervals of total length under one?",
+  "first": null,
+  "cue": null,
+  "why": "Only covering the rationals is treated."
+ },
+ {
+  "id": "p3-054",
+  "lesson": "tb-b5",
+  "language": "hinglish",
+  "q": "horizontal axis ko stretch karne ke liye bade block ki distance ko kis cheez se multiply karte hain",
+  "first": 28,
+  "cue": 28,
+  "why": "x is set to the square root of m1 times d1."
+ },
+ {
+  "id": "p3-055",
+  "lesson": "tb-b5",
+  "language": "en",
+  "q": "Why would the see-through mirror illusion break if the reflection angles differed?",
+  "first": 85,
+  "cue": 86,
+  "why": "Unequal angles would stop the flipped copy lining up with the incoming beam."
+ },
+ {
+  "id": "p3-056",
+  "lesson": "tb-b5",
+  "language": "hinglish",
+  "q": "mirror par beam ko reflect karne ke bajaye duniya ko flip karne wali trick kya hai",
+  "first": 80,
+  "cue": 80,
+  "why": "Treat the beam as going straight while the world is flipped through the mirror."
+ },
+ {
+  "id": "p3-057",
+  "lesson": "gp-b5",
+  "language": "en",
+  "q": "In the 35 and 63 problem, how is the share of items above 63 worked out from the 89 percent?",
+  "first": 49,
+  "cue": 52,
+  "why": "Subtracting 89% from 100% gives 11% above 63; first stated here."
+ },
+ {
+  "id": "p3-058",
+  "lesson": "tb-b6",
+  "language": "hinglish",
+  "q": "do notes ke beech beat frequency ka formula kya hota hai",
+  "first": null,
+  "cue": null,
+  "why": "Beats are described qualitatively; no formula given."
+ },
+ {
+  "id": "p3-059",
+  "lesson": "tb-b6",
+  "language": "hinglish",
+  "q": "Cantor set ka measure zero hona is interval trick se kaise dikhta hai",
+  "first": null,
+  "cue": null,
+  "why": "The Cantor set never appears."
+ },
+ {
+  "id": "p3-060",
+  "lesson": "tb-b5",
+  "language": "hinglish",
+  "q": "mirrors ke beech angle theta ho to total bounces ka formula kya banta hai",
+  "first": 96,
+  "cue": 97,
+  "why": "Count is floor of pi divided by theta."
+ },
+ {
+  "id": "p3-061",
+  "lesson": "gp-b5",
+  "language": "en",
+  "q": "What mean and standard deviation come out for the 7 percent below 35 problem?",
+  "first": 211,
+  "cue": 211,
+  "why": "Solving the two equations gives about 50.2 and 10.33."
+ },
+ {
+  "id": "p3-062",
+  "lesson": "tb-b6",
+  "language": "hi",
+  "q": "मेजर थर्ड के लिए आवृत्तियों का अनुपात क्या होता है?",
+  "first": null,
+  "cue": null,
+  "why": "Fifth, fourth and major sixth appear; a major third does not."
+ },
+ {
+  "id": "p3-063",
+  "lesson": "gp-b5",
+  "language": "hi",
+  "q": "द्विपद बंटन को सामान्य बंटन से अनुमानित करते समय माध्य कैसे निकालते हैं?",
+  "first": null,
+  "cue": null,
+  "why": "No binomial approximation appears in this lesson."
+ },
+ {
+  "id": "p3-064",
+  "lesson": "gp-b6",
+  "language": "hi",
+  "q": "स्थिर घनत्व वाले उदाहरण में पहले चर का सीमांत घनत्व कितना निकलता है?",
+  "first": 204,
+  "cue": 208,
+  "why": "Integrating 1/2 over y from x to 2 gives (2-x)/2."
+ },
+ {
+  "id": "p3-065",
+  "lesson": "tb-b5",
+  "language": "hinglish",
+  "q": "block simulation ke code me time step kaise choose kiya gaya",
+  "first": null,
+  "cue": null,
+  "why": "Simulation coding is only mentioned in passing, no method given."
+ },
+ {
+  "id": "p3-066",
+  "lesson": "gp-b5",
+  "language": "en",
+  "q": "When 0.43 is not exactly in the z-table, which nearby entry should I pick?",
+  "first": 163,
+  "cue": 167,
+  "why": "Shows 0.4292 and 0.4306 and takes the nearest, giving 1.48."
+ },
+ {
+  "id": "p3-067",
+  "lesson": "tb-b5",
+  "language": "hinglish",
+  "q": "teen mirrors ke triangle me light ke bounces kaise count karenge",
+  "first": null,
+  "cue": null,
+  "why": "Only a pair of mirrors is analysed."
+ },
+ {
+  "id": "p3-068",
+  "lesson": "gp-b6",
+  "language": "en",
+  "q": "In the kxy problem on the unit square, how is k equal to 4 obtained?",
+  "first": 293,
+  "cue": 309,
+  "why": "Double integral equals k/4; setting it to 1 gives k = 4."
+ },
+ {
+  "id": "p3-069",
+  "lesson": "tb-b5",
+  "language": "hi",
+  "q": "तीन गुटके हों तो स्थिति वाला कॉन्फ़िगरेशन स्पेस कितने आयामों का होगा?",
+  "first": null,
+  "cue": null,
+  "why": "Only two blocks are ever considered."
+ },
+ {
+  "id": "p3-070",
+  "lesson": "tb-b6",
+  "language": "hi",
+  "q": "अंतरालों की कुल लंबाई को किसी भी छोटे एप्सिलॉन तक कैसे घटाया जाता है?",
+  "first": 50,
+  "cue": 53,
+  "why": "Scale a series summing to 1, such as 1/2+1/4+..., by epsilon."
+ },
+ {
+  "id": "p3-071",
+  "lesson": "gp-b5",
+  "language": "hi",
+  "q": "सामान्य बंटन में चतुर्थक विचलन और मानक विचलन का आपसी संबंध क्या होता है?",
+  "first": null,
+  "cue": null,
+  "why": "Quartile deviation is not discussed anywhere."
+ },
+ {
+  "id": "p3-072",
+  "lesson": "gp-b6",
+  "language": "hi",
+  "q": "डिस्क्रीट चरों की संयुक्त प्रायिकता द्रव्यमान तालिका से सीमांत कैसे बनाते हैं?",
+  "first": null,
+  "cue": null,
+  "why": "PMF concepts are only named in the intro; no discrete table is worked."
+ }
+]

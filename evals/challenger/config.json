@@ -1,0 +1,95 @@
+{
+  "name": "lightfm-warp-hybrid-v4",
+  "frozen": "v4 removes course_length, which can include subsequent activity. All other v3 choices retained before holdout. v3 seeds and history term were chosen on dev.",
+  "library": {
+    "name": "lightfm",
+    "version": "1.17",
+    "project_url": "https://github.com/lyst/lightfm",
+    "pypi_url": "https://pypi.org/project/lightfm/1.17/",
+    "licence": "Apache-2.0 (LICENSE file in the GitHub repo; the PyPI metadata field reads MIT)",
+    "sdist_url": "https://files.pythonhosted.org/packages/1f/96/5ec230f5c27811534af0faaa8525f11c1000ee1c24c8a82c0546d0724aea/lightfm-1.17.tar.gz",
+    "sdist_sha256": "2b77ada182ccd768a8d7643ab3cfcd8b6e855db09087f7cc7329bd63316697a8",
+    "sdist_bytes": 316399
+  },
+  "model": {
+    "loss": "warp",
+    "no_components": 16,
+    "learning_schedule": "adagrad",
+    "learning_rate": 0.05,
+    "item_alpha": 1e-06,
+    "user_alpha": 1e-06,
+    "max_sampled": 30
+  },
+  "seeds": [
+    11,
+    22,
+    33,
+    44,
+    55,
+    66,
+    77,
+    88,
+    99
+  ],
+  "epoch_grid": [
+    1,
+    2,
+    4,
+    8,
+    16,
+    32
+  ],
+  "fallback_epochs": 8,
+  "inner_validation": "train on quarters <= q-2, pick (epochs, beta in the variant's blend_betas) by mean nDCG@3 at q-1 (ensemble of all seeds), ties to fewer epochs then smaller beta, then refit on all quarters < q",
+  "count_bins": [
+    1,
+    10,
+    100,
+    1000
+  ],
+  "variants": {
+    "hybrid": {
+      "user_courses": true,
+      "item_identity": true,
+      "blend_betas": [
+        0.0
+      ]
+    },
+    "content": {
+      "user_courses": false,
+      "item_identity": false,
+      "blend_betas": [
+        0.0
+      ]
+    },
+    "hybrid_blend": {
+      "user_courses": true,
+      "item_identity": true,
+      "blend_betas": [
+        0.0,
+        0.5,
+        1.0,
+        2.0,
+        4.0
+      ]
+    },
+    "hybrid_beta1": {
+      "user_courses": true,
+      "item_identity": true,
+      "blend_betas": [
+        1.0
+      ],
+      "note": "v3 primary. Dev-informed: beta fixed at 1 after the v2 stability check showed the inner-validated beta was unstable"
+    },
+    "content_beta1": {
+      "user_courses": false,
+      "item_identity": false,
+      "blend_betas": [
+        1.0
+      ],
+      "note": "ablation of hybrid_beta1 without collaborative tokens"
+    }
+  },
+  "primary_variant": "hybrid_beta1",
+  "decision_rule": "The challenger is better only if the paired nDCG@3 difference against the best non-leaky baseline on the same split (highest mean nDCG@3) has a 95% user-cluster bootstrap CI entirely above 0. Ties inside the challenger's scores are broken by the replay's SHA-256 tie key; the tie-expected score is reported next to it."
+}

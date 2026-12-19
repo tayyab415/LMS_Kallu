@@ -1,0 +1,1190 @@
+[
+  {
+    "id": "lt001",
+    "kind": "en",
+    "q": "How can a flat sheet in three dimensions still count as full rank?",
+    "lesson": "tbt-08",
+    "topic": 0,
+    "at": 131,
+    "why": "Approx. from caption at 127.36 s. The plane retains both dimensions of the original input."
+  },
+  {
+    "id": "lt002",
+    "kind": "unknown",
+    "q": "Why does a pulse flip over when it bounces off a fixed string end?",
+    "lesson": null,
+    "topic": null,
+    "at": null,
+    "why": "No demonstration of a reflected pulse at a clamp."
+  },
+  {
+    "id": "lt003",
+    "kind": "visual",
+    "q": "Show me the tilted grid beside the tall matrix with green and pink columns.",
+    "lesson": "tbt-08",
+    "topic": 0,
+    "at": 98,
+    "why": "Approx. from storyboard M5, tile 4. Each colored column has three entries next to the sloping grid."
+  },
+  {
+    "id": "lt004",
+    "kind": "en",
+    "q": "Does the flat bit at six last forever or does the ramp start again?",
+    "lesson": "gpt-07",
+    "topic": 1,
+    "at": 281,
+    "why": "Approx. from caption at 279.479 s. The rule stops at four and repeats, unlike a final piece extending to infinity."
+  },
+  {
+    "id": "lt005",
+    "kind": "hi",
+    "q": "समतल का पहला तीर तीन आयामों में कहाँ पहुँचा?",
+    "lesson": "tbt-08",
+    "topic": 0,
+    "at": 99,
+    "why": "Approx. from caption at 93.76 s. The first basis vector lands at the three coordinates in the first column."
+  },
+  {
+    "id": "lt006",
+    "kind": "visual",
+    "q": "Find the slide with the repeat length underlined above two red integrals.",
+    "lesson": "gpt-07",
+    "topic": 1,
+    "at": 330,
+    "why": "Approx. from storyboard M7, tile 3. The two integrals share a red bracket beneath the underlined period."
+  },
+  {
+    "id": "lt007",
+    "kind": "unknown",
+    "q": "Uniform random numbers se exponential waiting times kaise generate karun?",
+    "lesson": null,
+    "topic": null,
+    "at": null,
+    "why": "No conversion of uniform draws to exponential samples."
+  },
+  {
+    "id": "lt008",
+    "kind": "en",
+    "q": "Which part of the repeating sine wave can I skip when integrating?",
+    "lesson": "gpt-07",
+    "topic": 0,
+    "at": 151,
+    "why": "Approx. from caption at 149.22 s. The split at pi drops the silent half of the cycle."
+  },
+  {
+    "id": "lt009",
+    "kind": "en",
+    "q": "How many coordinates go in and come out for a two by three matrix?",
+    "lesson": "tbt-08",
+    "topic": 1,
+    "at": 172,
+    "why": "Approx. from caption at 163.66 s. Three basis inputs each get a landing point with two coordinates."
+  },
+  {
+    "id": "lt010",
+    "kind": "unknown",
+    "q": "If I never put fuses back, what are the odds the fourth is my first dud?",
+    "lesson": null,
+    "topic": null,
+    "at": null,
+    "why": "The fuse example models a total count, with no ordered draws without replacement."
+  },
+  {
+    "id": "lt011",
+    "kind": "visual",
+    "q": "What did he circle below the example where the sine wave cuts out?",
+    "lesson": "gpt-07",
+    "topic": 0,
+    "at": 125,
+    "why": "Approx. from storyboard M2, tile 7. He points to the circled period under the sine and zero cases."
+  },
+  {
+    "id": "lt012",
+    "kind": "unknown",
+    "q": "Cable ke beech mein weight laga ho toh kitni wave reflect hogi?",
+    "lesson": null,
+    "topic": null,
+    "at": null,
+    "why": "No wave scattering from a point mass."
+  },
+  {
+    "id": "lt013",
+    "kind": "hinglish",
+    "q": "3t aur 6 ke integrals jodne pe kaun se terms cancel hue?",
+    "lesson": "gpt-07",
+    "topic": 1,
+    "at": 416,
+    "why": "Approx. from caption at 414.0 s. The opposite contributions at the shared endpoint cancel."
+  },
+  {
+    "id": "lt014",
+    "kind": "visual",
+    "q": "What do the braces around the wide matrix next to the pink pi mean?",
+    "lesson": "tbt-08",
+    "topic": 1,
+    "at": 172,
+    "why": "Approx. from storyboard M9, tile 5. A pink pi figure stands beside braces above and to the right of the matrix."
+  },
+  {
+    "id": "lt015",
+    "kind": "hi",
+    "q": "लाप्लास के फ़ॉर्मूले में बड़े टी और छोटे टी का फ़र्क कहाँ समझाया है?",
+    "lesson": "gpt-07",
+    "topic": 0,
+    "at": 62,
+    "why": "Approx. from caption at 59.879 s. Capital T gives the period while t varies inside the integral."
+  },
+  {
+    "id": "lt016",
+    "kind": "hinglish",
+    "q": "Plane se number line par jaate hue dots ki spacing ka kya hona chahiye?",
+    "lesson": "tbt-08",
+    "topic": 1,
+    "at": 214,
+    "why": "Approx. from caption at 205.84 s. Equally spaced points along a line test linearity after the collapse."
+  },
+  {
+    "id": "lt017",
+    "kind": "hi",
+    "q": "तीन इकाई वाले वर्ग की दोनों नई पट्टियों का कुल क्षेत्रफल कैसे निकाला?",
+    "lesson": "tbs-03",
+    "topic": 0,
+    "at": 203,
+    "why": "Approx. from caption at 198.24 s. With an increment of one hundredth the two strips contribute six hundredths of area."
+  },
+  {
+    "id": "lt018",
+    "kind": "hinglish",
+    "q": "Area se x nikalna ho toh output vector kis column mein daalun?",
+    "lesson": "tbw-12",
+    "topic": 1,
+    "at": 600,
+    "why": "Approx. from caption at 593.86 s. The output takes the first slot while the original second column stays in place."
+  },
+  {
+    "id": "lt019",
+    "kind": "en",
+    "q": "Why can I ignore the tiny corner when a square grows a little?",
+    "lesson": "tbs-03",
+    "topic": 0,
+    "at": 213,
+    "why": "Approx. from caption at 209.7 s. The corner area is quadratic in the side increase and becomes negligible beside the strips."
+  },
+  {
+    "id": "lt020",
+    "kind": "en",
+    "q": "Why do we divide the new area by the determinant to recover y?",
+    "lesson": "tbw-12",
+    "topic": 1,
+    "at": 525,
+    "why": "Approx. from caption at 520.18 s. The division undoes the common area multiplier for the y parallelogram."
+  },
+  {
+    "id": "lt021",
+    "kind": "unknown",
+    "q": "How do I estimate the repair rate if some jobs are still unfinished?",
+    "lesson": null,
+    "topic": null,
+    "at": null,
+    "why": "The repair rate is supplied. Estimation with censored observations is absent."
+  },
+  {
+    "id": "lt022",
+    "kind": "visual",
+    "q": "Find the green square with two yellow strips and a tiny separate square beside them.",
+    "lesson": "tbs-03",
+    "topic": 0,
+    "at": 180,
+    "why": "Approx. from storyboard M2, tile 0. The added strips and corner appear separately to the right of the green square."
+  },
+  {
+    "id": "lt023",
+    "kind": "hi",
+    "q": "साइन थ्री टी का जवाब पुराने फ़ॉर्मूले से मिलाकर कहाँ देखा था?",
+    "lesson": "gpt-08",
+    "topic": 0,
+    "at": 104,
+    "why": "Approx. from caption at 101.88 s. The simplified fraction is checked against the familiar sine transform."
+  },
+  {
+    "id": "lt024",
+    "kind": "visual",
+    "q": "Show me the broad yellow parallelogram above the boxed fraction for x.",
+    "lesson": "tbw-12",
+    "topic": 1,
+    "at": 625,
+    "why": "Approx. from storyboard M13, tile 8. The shaded x parallelogram sits above the highlighted ratio next to the numerical check."
+  },
+  {
+    "id": "lt025",
+    "kind": "hinglish",
+    "q": "f(3t) simplify karte waqt exponent ke bahar wala teen kahan gaya?",
+    "lesson": "gpt-08",
+    "topic": 1,
+    "at": 453,
+    "why": "Approx. from caption at 449.039 s. The reciprocal supplies a three that cancels the outer third."
+  },
+  {
+    "id": "lt026",
+    "kind": "unknown",
+    "q": "Do skew lines ke beech shortest distance cross product se kaise nikaalun?",
+    "lesson": null,
+    "topic": null,
+    "at": null,
+    "why": "No use of a common normal to measure separation of skew lines."
+  },
+  {
+    "id": "lt027",
+    "kind": "en",
+    "q": "What replaces s if I make the sine wave run three times faster?",
+    "lesson": "gpt-08",
+    "topic": 0,
+    "at": 85,
+    "why": "Approx. from caption at 81.84 s. For the faster sine the substitution inside the transform is s divided by three."
+  },
+  {
+    "id": "lt028",
+    "kind": "unknown",
+    "q": "How do I find the best fit when three equations disagree about two unknowns?",
+    "lesson": null,
+    "topic": null,
+    "at": null,
+    "why": "No least squares treatment of inconsistent measurements."
+  },
+  {
+    "id": "lt029",
+    "kind": "visual",
+    "q": "Can I see the handwritten sine pair below the printed scaling formula?",
+    "lesson": "gpt-08",
+    "topic": 0,
+    "at": 80,
+    "why": "Approx. from storyboard M1, tile 7. The first handwritten sine pair sits below the printed scaling formula."
+  },
+  {
+    "id": "lt030",
+    "kind": "unknown",
+    "q": "Do independent call centres ke incoming calls ka combined distribution kya hoga?",
+    "lesson": null,
+    "topic": null,
+    "at": null,
+    "why": "No superposition of independent arrival streams."
+  },
+  {
+    "id": "lt031",
+    "kind": "en",
+    "q": "Which rule comes first if I triple the input and multiply by a decaying exponential?",
+    "lesson": "gpt-08",
+    "topic": 1,
+    "at": 427,
+    "why": "Approx. from caption at 424.919 s. The instructor scales the argument before applying the exponential shift."
+  },
+  {
+    "id": "lt032",
+    "kind": "hi",
+    "q": "दो एस प्लस एक वाले समीकरण में इंटीग्रेटिंग फैक्टर कैसे निकाला?",
+    "lesson": "gpw-10",
+    "topic": 0,
+    "at": 322,
+    "why": "Approx. from caption at 319.039 s. Integrating the negative coefficient in x gives the exponential multiplier."
+  },
+  {
+    "id": "lt033",
+    "kind": "visual",
+    "q": "Where are the stacked fractions beneath the proof with the exponential multiplier?",
+    "lesson": "gpt-08",
+    "topic": 1,
+    "at": 445,
+    "why": "Approx. from storyboard M9, tile 8. The substitution produces a nested fraction just below the printed exponential identity."
+  },
+  {
+    "id": "lt034",
+    "kind": "hinglish",
+    "q": "Rod wale sawaal mein sine aur cosine ka product kaise simplify kiya?",
+    "lesson": "gpw-11",
+    "topic": 1,
+    "at": 630,
+    "why": "Approx. from caption at 628.2 s. The double angle identity produces a half amplitude sine."
+  },
+  {
+    "id": "lt035",
+    "kind": "en",
+    "q": "How does doubling the time derivative change the six multiplying the starting exponential?",
+    "lesson": "gpw-10",
+    "topic": 0,
+    "at": 283,
+    "why": "Approx. from caption at 280.56 s. The coefficient of the time derivative doubles the subtracted initial exponential."
+  },
+  {
+    "id": "lt036",
+    "kind": "hi",
+    "q": "बाइनोमियल वाले सवाल में फैक्टोरियल खोलकर एन की कौन सी घात बाहर निकाली?",
+    "lesson": "gps-05",
+    "topic": 0,
+    "at": 518,
+    "why": "Approx. from caption at 516.76 s. One n comes out of each of x factors in the falling product."
+  },
+  {
+    "id": "lt037",
+    "kind": "visual",
+    "q": "Find the starting value with six above the printed solution between two columns of handwriting.",
+    "lesson": "gpw-10",
+    "topic": 0,
+    "at": 510,
+    "why": "Approx. from storyboard M5, tile 6. Handwritten steps flank the printed calculation for the initial exponential."
+  },
+  {
+    "id": "lt038",
+    "kind": "hinglish",
+    "q": "Wave wale sawaal mein x aur t ka product transform karte waqt x ka kya kiya?",
+    "lesson": "gpw-12",
+    "topic": 1,
+    "at": 771,
+    "why": "Approx. from caption at 769.019 s. The instructor holds position fixed and transforms t alone."
+  },
+  {
+    "id": "lt039",
+    "kind": "en",
+    "q": "Why does the middle of the heated rod stay at the same temperature?",
+    "lesson": "gpw-11",
+    "topic": 1,
+    "at": 852,
+    "why": "Approx. from caption at 849.839 s. At the midpoint the sine contribution vanishes and only the straight line remains."
+  },
+  {
+    "id": "lt040",
+    "kind": "hi",
+    "q": "डोरी के सिरे से बहुत दूर जाएँ तो किस घातीय पद को हटाना पड़ेगा?",
+    "lesson": "gpw-12",
+    "topic": 0,
+    "at": 281,
+    "why": "Approx. from caption at 278.759 s. The exponential that grows with distance forces its coefficient to vanish."
+  },
+  {
+    "id": "lt041",
+    "kind": "visual",
+    "q": "Where are the circled midpoint coordinates among the four red answer choices?",
+    "lesson": "gpw-11",
+    "topic": 1,
+    "at": 850,
+    "why": "Approx. from storyboard M9, tile 4. The coordinate pair is ringed in the upper left choice above the handwritten substitution."
+  },
+  {
+    "id": "lt042",
+    "kind": "unknown",
+    "q": "How do I match the temperatures where a copper rod joins a steel one?",
+    "lesson": null,
+    "topic": null,
+    "at": null,
+    "why": "No interface conditions between two conducting materials."
+  },
+  {
+    "id": "lt043",
+    "kind": "hinglish",
+    "q": "x se divide karne ke baad integrating factor mein log x kahan gaya?",
+    "lesson": "gpw-10",
+    "topic": 1,
+    "at": 604,
+    "why": "Approx. from caption at 601.88 s. Exponentiating s times the logarithm leaves x raised to s."
+  },
+  {
+    "id": "lt044",
+    "kind": "visual",
+    "q": "What are the three green conditions circled beside the yellow oval on the dark board?",
+    "lesson": "gps-05",
+    "topic": 0,
+    "at": 510,
+    "why": "Approx. from storyboard M5, tile 6. The green loop groups the limiting assumptions beside a yellow ring around the probability substitution."
+  },
+  {
+    "id": "lt045",
+    "kind": "unknown",
+    "q": "गुब्बारे में हवा भरते समय उसकी त्रिज्या कितनी तेज़ी से बढ़ेगी?",
+    "lesson": null,
+    "topic": null,
+    "at": null,
+    "why": "No related rates calculation for an inflating sphere."
+  },
+  {
+    "id": "lt046",
+    "kind": "visual",
+    "q": "Show me the circled bit above four pink choices in the forced wave problem.",
+    "lesson": "gpw-12",
+    "topic": 1,
+    "at": 920,
+    "why": "Approx. from storyboard M3, tile 17. The instructor points to the oval above a single row of four option markers."
+  },
+  {
+    "id": "lt047",
+    "kind": "hi",
+    "q": "समतल में दो तीरों से क्षेत्रफल निकालते समय कौन सा तीर किस कॉलम में लिखें?",
+    "lesson": "tbw-10",
+    "topic": 0,
+    "at": 163,
+    "why": "Approx. from caption at 157.14 s. The ordered pair of vectors supplies the first and second columns respectively."
+  },
+  {
+    "id": "lt048",
+    "kind": "visual",
+    "q": "Find the printed string example with the little colour palette open on the left.",
+    "lesson": "gpw-12",
+    "topic": 0,
+    "at": 120,
+    "why": "Approx. from storyboard M0, tile 12. The pen menu opens beside the printed work as both initial terms vanish."
+  },
+  {
+    "id": "lt049",
+    "kind": "visual",
+    "q": "Find the blue badge over the red calculation for x times a derivative.",
+    "lesson": "gpw-10",
+    "topic": 1,
+    "at": 620,
+    "why": "Approx. from storyboard M6, tile 8. The transformed derivative fills the right column while the integrating factor starts at upper left."
+  },
+  {
+    "id": "lt050",
+    "kind": "visual",
+    "q": "What does the curved red arrow inside the yellow parallelogram mean?",
+    "lesson": "tbw-10",
+    "topic": 0,
+    "at": 215,
+    "why": "Approx. from storyboard M4, tile 7. The curved arrow marks the turn between the two sides when orientation reverses."
+  },
+  {
+    "id": "lt051",
+    "kind": "unknown",
+    "q": "पहला छक्का आने तक औसतन कितनी बार पासा फेंकना पड़ेगा?",
+    "lesson": null,
+    "topic": null,
+    "at": null,
+    "why": "No expected trial count until the first six."
+  },
+  {
+    "id": "lt052",
+    "kind": "en",
+    "q": "What stays fixed as I add more trials but lower the chance of success?",
+    "lesson": "gps-05",
+    "topic": 0,
+    "at": 398,
+    "why": "Approx. from caption at 395.199 s. The trial count times the success chance stays equal to lambda in the limit."
+  },
+  {
+    "id": "lt053",
+    "kind": "hinglish",
+    "q": "Dono arrows do unit ke hain, toh square se naye arrow ki length kaise milegi?",
+    "lesson": "tbw-10",
+    "topic": 1,
+    "at": 382,
+    "why": "Approx. from caption at 377.96 s. The square formed by equal perpendicular sides gives the length through its area."
+  },
+  {
+    "id": "lt054",
+    "kind": "unknown",
+    "q": "Repeat hone wali pulse ka pehla Fourier coefficient kaise nikaalun?",
+    "lesson": null,
+    "topic": null,
+    "at": null,
+    "why": "No harmonic coefficient calculation for a pulse train."
+  },
+  {
+    "id": "lt055",
+    "kind": "hi",
+    "q": "लाप्लास लेते वक्त शुरुआती ढलान माइनस एक को किस चिह्न के साथ लिखा?",
+    "lesson": "gpt-09",
+    "topic": 0,
+    "at": 201,
+    "why": "Approx. from caption at 199.12 s. Subtracting the given negative initial derivative contributes a positive one."
+  },
+  {
+    "id": "lt056",
+    "kind": "en",
+    "q": "What power of time comes out when the force is position times time?",
+    "lesson": "gpw-12",
+    "topic": 1,
+    "at": 940,
+    "why": "Approx. from caption at 937.74 s. Inverting the fourth power in the denominator yields a cubic in time."
+  },
+  {
+    "id": "lt057",
+    "kind": "visual",
+    "q": "Show me the outlined hand next to the coloured arrows on three axes.",
+    "lesson": "tbw-10",
+    "topic": 1,
+    "at": 355,
+    "why": "Approx. from storyboard M7, tile 8. The hand is drawn beside the axes with an arrow along a finger."
+  },
+  {
+    "id": "lt058",
+    "kind": "en",
+    "q": "How long before a point down the string feels the moving end?",
+    "lesson": "gpw-12",
+    "topic": 0,
+    "at": 375,
+    "why": "Approx. from caption at 370.74 s. The inverse shift delays the motion by distance divided by wave speed."
+  },
+  {
+    "id": "lt059",
+    "kind": "visual",
+    "q": "Show the red working beside the printed solution with e to the t at bottom right.",
+    "lesson": "gpt-09",
+    "topic": 0,
+    "at": 240,
+    "why": "Approx. from storyboard M2, tile 6. Red algebra fills the left margin and the printed exponential result sits beyond a divider."
+  },
+  {
+    "id": "lt060",
+    "kind": "hinglish",
+    "q": "Sine ke graph mein peak tak pahunchte pahunchte slope ka kya hota hai?",
+    "lesson": "tbs-03",
+    "topic": 1,
+    "at": 829,
+    "why": "Approx. from caption at 824.02 s. The slope starts positive and falls to zero at the crest."
+  },
+  {
+    "id": "lt061",
+    "kind": "hi",
+    "q": "डॉट प्रोडक्ट वही रहे तो आधार सदिशों की लंबाई और उनके बीच का कोण क्या होना चाहिए?",
+    "lesson": "tbw-12",
+    "topic": 0,
+    "at": 282,
+    "why": "Approx. from caption at 279.72 s. The transformed basis directions remain perpendicular with unit length."
+  },
+  {
+    "id": "lt062",
+    "kind": "unknown",
+    "q": "एक किनारा गर्म हो तो पूरी प्लेट का तापमान नक्शे में कहाँ दिखाया है?",
+    "lesson": null,
+    "topic": null,
+    "at": null,
+    "why": "No two-dimensional temperature map for a plate."
+  },
+  {
+    "id": "lt063",
+    "kind": "visual",
+    "q": "Show the close-up of the green triangle on the rim of the circle.",
+    "lesson": "tbs-03",
+    "topic": 1,
+    "at": 930,
+    "why": "Approx. from storyboard M10, tile 3. A zoom box on the upper right enlarges the tiny step along the circumference."
+  },
+  {
+    "id": "lt064",
+    "kind": "visual",
+    "q": "Find the tilted grid with the rotation matrix and a calculation for x at top right.",
+    "lesson": "tbw-12",
+    "topic": 0,
+    "at": 320,
+    "why": "Approx. from storyboard M7, tile 1. The rotated grid shows the first coordinate as a dot product above the yellow arrow."
+  },
+  {
+    "id": "lt065",
+    "kind": "visual",
+    "q": "Show the zoom window where the yellow parabola and the sine wave cross.",
+    "lesson": "tbs-07",
+    "topic": 1,
+    "at": 760,
+    "why": "Approx. from storyboard M8, tile 4. The inset enlarges the shared zero of the two curves near the right-hand hole."
+  },
+  {
+    "id": "lt066",
+    "kind": "en",
+    "q": "Why do the two x's transform differently when one multiplies a derivative?",
+    "lesson": "gpw-10",
+    "topic": 1,
+    "at": 567,
+    "why": "Approx. from caption at 564.56 s. The transform acts on time, so the lone x contributes x over s."
+  },
+  {
+    "id": "lt067",
+    "kind": "unknown",
+    "q": "Which projection makes parallel railway tracks meet in a camera image?",
+    "lesson": null,
+    "topic": null,
+    "at": null,
+    "why": "No perspective camera model or vanishing point construction."
+  },
+  {
+    "id": "lt068",
+    "kind": "en",
+    "q": "How much area do the arrows enclose when the first one ends at (−3, 1)?",
+    "lesson": "tbw-10",
+    "topic": 0,
+    "at": 246,
+    "why": "Approx. from caption at 241.58 s. The numerical example separates the size of the area from its orientation."
+  },
+  {
+    "id": "lt069",
+    "kind": "hinglish",
+    "q": "Sine aur parabola ke chhote changes ka ratio lete waqt kya cancel hua?",
+    "lesson": "tbs-07",
+    "topic": 1,
+    "at": 833,
+    "why": "Approx. from caption at 830.9 s. The common input increment cancels between the two local changes."
+  },
+  {
+    "id": "lt070",
+    "kind": "visual",
+    "q": "Where does a yellow arrow link the dot product to the expanded determinant below?",
+    "lesson": "tbw-11",
+    "topic": 0,
+    "at": 480,
+    "why": "Approx. from storyboard M10, tile 6. The yellow pointer leads from the upper equation to the aligned expansion."
+  },
+  {
+    "id": "lt071",
+    "kind": "visual",
+    "q": "Can you find the integral in the upper left corner of the phone call slide?",
+    "lesson": "gps-13",
+    "topic": 1,
+    "at": 1190,
+    "why": "Approx. from storyboard M13, tile 2. The later interval calculation fills the left margin beside the printed phone problem."
+  },
+  {
+    "id": "lt072",
+    "kind": "visual",
+    "q": "Where is the cosine fraction written near the bottom left of the heat problem?",
+    "lesson": "gpw-11",
+    "topic": 0,
+    "at": 540,
+    "why": "Approx. from storyboard M6, tile 0. The reduced cosine fraction sits low on the left under the boundary work."
+  },
+  {
+    "id": "lt073",
+    "kind": "en",
+    "q": "Which way does the cross product point for an upward z arrow followed by positive y?",
+    "lesson": "tbw-10",
+    "topic": 1,
+    "at": 392,
+    "why": "Approx. from caption at 389.92 s. The hand rule selects the negative x direction in the square example."
+  },
+  {
+    "id": "lt074",
+    "kind": "hi",
+    "q": "डिटरमिनेंट के पहले कॉलम में एक्स वाई ज़ेड की जगह कौन से चिह्न लिखे थे?",
+    "lesson": "tbw-11",
+    "topic": 0,
+    "at": 513,
+    "why": "Approx. from caption at 505.9 s. The familiar expansion substitutes the three unit basis symbols for the variables."
+  },
+  {
+    "id": "lt075",
+    "kind": "hinglish",
+    "q": "Average se chhoti call ki probability nikaalne ke liye integral kahan se shuru hoga?",
+    "lesson": "gps-13",
+    "topic": 1,
+    "at": 1110,
+    "why": "Approx. from caption at 1107.84 s. The first integral runs from zero to the mean duration."
+  },
+  {
+    "id": "lt076",
+    "kind": "en",
+    "q": "How do I split two s minus five so I can take the inverse?",
+    "lesson": "gpt-09",
+    "topic": 0,
+    "at": 252,
+    "why": "Approx. from caption at 249.92 s. Adding and subtracting two exposes a factor matching the denominator."
+  },
+  {
+    "id": "lt077",
+    "kind": "unknown",
+    "q": "दो मशीनों में किसकी मरम्मत पहले पूरी होगी, इसकी संभावना कैसे निकालें?",
+    "lesson": null,
+    "topic": null,
+    "at": null,
+    "why": "No comparison of two independent repair durations."
+  },
+  {
+    "id": "lt078",
+    "kind": "en",
+    "q": "How does the tiny triangle at the rim match up with the big triangle inside the circle?",
+    "lesson": "tbs-03",
+    "topic": 1,
+    "at": 945,
+    "why": "Approx. from caption at 940.14 s. Similarity links the little step triangle to the radius triangle."
+  },
+  {
+    "id": "lt079",
+    "kind": "en",
+    "q": "After a rotation, which column do I use to get my original x back?",
+    "lesson": "tbw-12",
+    "topic": 0,
+    "at": 319,
+    "why": "Approx. from caption at 313.68 s. The output dotted with the first rotation column recovers x."
+  },
+  {
+    "id": "lt080",
+    "kind": "unknown",
+    "q": "Sine ki Taylor series mein kitne terms rakhun taaki error chhota rahe?",
+    "lesson": null,
+    "topic": null,
+    "at": null,
+    "why": "No approximation error bound for a truncated sine series."
+  },
+  {
+    "id": "lt081",
+    "kind": "en",
+    "q": "Which nearby decimal can I try when the sine fraction breaks at one?",
+    "lesson": "tbs-07",
+    "topic": 1,
+    "at": 672,
+    "why": "Approx. from caption at 667.96 s. The numerical check substitutes a value just above one for the undefined input."
+  },
+  {
+    "id": "lt082",
+    "kind": "hi",
+    "q": "कॉस पाँच एक्स वाले सवाल में तापमान समय के साथ कैसे घटता है?",
+    "lesson": "gpw-11",
+    "topic": 0,
+    "at": 555,
+    "why": "Approx. from caption at 551.82 s. Inverting the fraction attaches the decaying exponential to the original cosine."
+  },
+  {
+    "id": "lt083",
+    "kind": "unknown",
+    "q": "फ़ोटो का आकार घटाते समय कितनी सिंगुलर वैल्यू रखनी चाहिए?",
+    "lesson": null,
+    "topic": null,
+    "at": null,
+    "why": "No choice of singular values for image compression."
+  },
+  {
+    "id": "lt084",
+    "kind": "en",
+    "q": "How do I read off the mystery vector once the determinant is expanded?",
+    "lesson": "tbw-11",
+    "topic": 0,
+    "at": 489,
+    "why": "Approx. from caption at 483.88 s. The coefficients of the three variables supply the entries of p."
+  },
+  {
+    "id": "lt085",
+    "kind": "unknown",
+    "q": "Rod ko grid mein baant kar agle step ka temperature kaise nikaalte hain?",
+    "lesson": null,
+    "topic": null,
+    "at": null,
+    "why": "No numerical heat update on a spatial grid."
+  },
+  {
+    "id": "lt086",
+    "kind": "en",
+    "q": "How do I get the rate if I only know the average phone call length?",
+    "lesson": "gps-13",
+    "topic": 1,
+    "at": 1088,
+    "why": "Approx. from caption at 1084.96 s. The rate is the reciprocal of the given mean call length."
+  },
+  {
+    "id": "lt087",
+    "kind": "hinglish",
+    "q": "Cosine wale sawaal mein k nikalne ke liye kaunsi bachi hui condition lagayi?",
+    "lesson": "gpt-09",
+    "topic": 1,
+    "at": 656,
+    "why": "Approx. from caption at 653.279 s. The unused value at pi over two fixes the constant."
+  },
+  {
+    "id": "lt088",
+    "kind": "en",
+    "q": "What goes next to s under the cosine in the heated rod calculation?",
+    "lesson": "gpw-11",
+    "topic": 0,
+    "at": 490,
+    "why": "Approx. from caption at 485.58 s. The factor of three combines with the squared frequency of five."
+  },
+  {
+    "id": "lt089",
+    "kind": "en",
+    "q": "What do I put for the missing starting slope in the cosine problem?",
+    "lesson": "gpt-09",
+    "topic": 1,
+    "at": 495,
+    "why": "Approx. from caption at 493.52 s. A temporary constant takes the place of the unspecified initial derivative."
+  },
+  {
+    "id": "lt090",
+    "kind": "en",
+    "q": "What cancels when I work out the average for a flat density between two endpoints?",
+    "lesson": "gps-12",
+    "topic": 0,
+    "at": 360,
+    "why": "Approx. from caption at 357.56 s. The difference of squares splits, removing the interval width in the denominator."
+  },
+  {
+    "id": "lt091",
+    "kind": "en",
+    "q": "If three dimensions collapse onto one line, what gets sent to zero?",
+    "lesson": "tbt-07",
+    "topic": 1,
+    "at": 624,
+    "why": "Approx. from caption at 620.52 s. In the three-dimensional example an entire plane of inputs maps to zero."
+  },
+  {
+    "id": "lt092",
+    "kind": "en",
+    "q": "When the sine changes the width, how tall is the new strip on the right?",
+    "lesson": "tbs-04",
+    "topic": 0,
+    "at": 366,
+    "why": "Approx. from caption at 361.78 s. The strip on the right keeps the original height of x squared."
+  },
+  {
+    "id": "lt093",
+    "kind": "visual",
+    "q": "Show the green substitution beside the two circles on the cosine slide.",
+    "lesson": "gpt-09",
+    "topic": 1,
+    "at": 670,
+    "why": "Approx. from storyboard M7, tile 4. Two rings mark the conditions at top right while substitution begins in green on the left."
+  },
+  {
+    "id": "lt094",
+    "kind": "visual",
+    "q": "What did he box in yellow just left of the green divider under the mean calculation?",
+    "lesson": "gps-12",
+    "topic": 0,
+    "at": 400,
+    "why": "Approx. from storyboard M4, tile 4. The mean is boxed on the lower left beside a green vertical divider."
+  },
+  {
+    "id": "lt095",
+    "kind": "visual",
+    "q": "Can you show the single diagonal line below the matrix with opposite columns?",
+    "lesson": "tbt-07",
+    "topic": 1,
+    "at": 565,
+    "why": "Approx. from storyboard M4, tile 13. A green and pink pair lie on one line under the column span labels."
+  },
+  {
+    "id": "lt096",
+    "kind": "hi",
+    "q": "यूनिफ़ॉर्म वाले सवाल में वैरिएंस निकालते समय दोनों भिन्नों का हर कैसे मिलाया?",
+    "lesson": "gps-12",
+    "topic": 0,
+    "at": 498,
+    "why": "Approx. from caption at 495.759 s. Combining the second moment and squared mean uses the common multiple of three and four."
+  },
+  {
+    "id": "lt097",
+    "kind": "visual",
+    "q": "Show the yellow rectangle with coloured strips above a single number line.",
+    "lesson": "tbs-04",
+    "topic": 0,
+    "at": 350,
+    "why": "Approx. from storyboard M3, tile 8. The height and width changes flank the rectangle above the x scale."
+  },
+  {
+    "id": "lt098",
+    "kind": "hinglish",
+    "q": "Matrix ke possible outputs mein zero har baar kyun milta hai?",
+    "lesson": "tbt-07",
+    "topic": 1,
+    "at": 582,
+    "why": "Approx. from caption at 578.54 s. The origin stays fixed, so zero remains an output."
+  },
+  {
+    "id": "lt099",
+    "kind": "hi",
+    "q": "साइन वाले आयत में चौड़ाई कब घटने लगती है?",
+    "lesson": "tbs-04",
+    "topic": 0,
+    "at": 308,
+    "why": "Approx. from caption at 301.06 s. The upper side starts to shorten once the sine passes its peak."
+  },
+  {
+    "id": "lt100",
+    "kind": "visual",
+    "q": "Find the faulty fuse slide with the sum expanded in red along the upper margin.",
+    "lesson": "gps-05",
+    "topic": 1,
+    "at": 810,
+    "why": "Approx. from storyboard M9, tile 0. The expanded count probabilities run across the top left of the fuse slide."
+  },
+  {
+    "id": "lt101",
+    "kind": "visual",
+    "q": "Find the little zoom box around zero below the parabola with horizontal guide lines.",
+    "lesson": "tbs-07",
+    "topic": 0,
+    "at": 550,
+    "why": "Approx. from storyboard M6, tile 1. The inset magnifies the delta interval beneath the horizontal epsilon band."
+  },
+  {
+    "id": "lt102",
+    "kind": "hinglish",
+    "q": "Fuse ke dabbe mein zyada se zyada paanch kharab hon toh kaunse cases jodun?",
+    "lesson": "gps-05",
+    "topic": 1,
+    "at": 759,
+    "why": "Approx. from caption at 754.72 s. The sum for the fuse box starts with zero and includes five."
+  },
+  {
+    "id": "lt103",
+    "kind": "hi",
+    "q": "उछाल वाले ग्राफ़ में छोटा एप्सिलॉन चुनने पर कोई डेल्टा काम क्यों नहीं करता?",
+    "lesson": "tbs-07",
+    "topic": 0,
+    "at": 574,
+    "why": "Approx. from caption at 565.58 s. Even arbitrarily close inputs give heights too far apart for the chosen band."
+  },
+  {
+    "id": "lt104",
+    "kind": "en",
+    "q": "How likely am I to get exactly two faulty tools if I randomly pick ten?",
+    "lesson": "gps-05",
+    "topic": 1,
+    "at": 711,
+    "why": "Approx. from caption at 708.399 s. The count formula with mean one is evaluated at two defective tools."
+  },
+  {
+    "id": "lt105",
+    "kind": "hinglish",
+    "q": "Modulus wale probability question mein minus hatate hi inequality kyun palti?",
+    "lesson": "gps-12",
+    "topic": 1,
+    "at": 930,
+    "why": "Approx. from caption at 927.88 s. Changing the sign on the negative branch reverses the inequality."
+  },
+  {
+    "id": "lt106",
+    "kind": "hi",
+    "q": "मशीन की मरम्मत की दोनों शर्तें साथ लगाएँ तो ऊपर कौन सी संभावना लिखेंगे?",
+    "lesson": "gps-13",
+    "topic": 0,
+    "at": 725,
+    "why": "Approx. from caption at 722.32 s. The later threshold alone describes the intersection in the conditional numerator."
+  },
+  {
+    "id": "lt107",
+    "kind": "visual",
+    "q": "Show me the two branches under the absolute value on the white probability slide.",
+    "lesson": "gps-12",
+    "topic": 1,
+    "at": 910,
+    "why": "Approx. from storyboard M10, tile 1. Two diagonal strokes split the absolute value condition beneath the density."
+  },
+  {
+    "id": "lt108",
+    "kind": "en",
+    "q": "What height does the graph approach near the hole in the cubed example?",
+    "lesson": "tbs-07",
+    "topic": 0,
+    "at": 355,
+    "why": "Approx. from caption at 351.26 s. Both sides of the punctured graph approach height twelve."
+  },
+  {
+    "id": "lt109",
+    "kind": "unknown",
+    "q": "Singular matrix mein pseudoinverse se minimum length wala solution kaise milega?",
+    "lesson": null,
+    "topic": null,
+    "at": null,
+    "why": "No minimum norm solution using a generalized inverse."
+  },
+  {
+    "id": "lt110",
+    "kind": "en",
+    "q": "Which interval do I skip for values at least half a unit away from one?",
+    "lesson": "gps-12",
+    "topic": 1,
+    "at": 988,
+    "why": "Approx. from caption at 985.519 s. The open interval between one half and three halves fails the distance test."
+  },
+  {
+    "id": "lt111",
+    "kind": "visual",
+    "q": "Find the repair slide with the circled rate and a blue fraction next to it.",
+    "lesson": "gps-13",
+    "topic": 0,
+    "at": 750,
+    "why": "Approx. from storyboard M8, tile 3. The conditional probability formula appears in blue beside the ringed repair rate."
+  },
+  {
+    "id": "lt112",
+    "kind": "unknown",
+    "q": "Can I get a tangent to a circle without isolating y first?",
+    "lesson": null,
+    "topic": null,
+    "at": null,
+    "why": "The circle explains sine. No implicit differentiation of its equation."
+  },
+  {
+    "id": "lt113",
+    "kind": "hinglish",
+    "q": "Tirchhi number line par i-hat ki jagah symmetry se kaise nikaali?",
+    "lesson": "tbt-09",
+    "topic": 1,
+    "at": 573,
+    "why": "Approx. from caption at 569.02 s. Swapping two unit arrows across the symmetry line gives the horizontal coordinate of the tilted one."
+  },
+  {
+    "id": "lt114",
+    "kind": "hi",
+    "q": "मैट्रिक्स और उसका इनवर्स लगाने के बाद दोनों आधार सदिश कहाँ पहुँचते हैं?",
+    "lesson": "tbt-07",
+    "topic": 0,
+    "at": 315,
+    "why": "Approx. from caption at 311.78 s. Undoing the map restores both original basis arrows, giving the identity columns."
+  },
+  {
+    "id": "lt115",
+    "kind": "visual",
+    "q": "Where are the matching question marks on either side of the dashed mirror line?",
+    "lesson": "tbt-09",
+    "topic": 1,
+    "at": 565,
+    "why": "Approx. from storyboard M12, tile 5. A question mark on each axis marks the two reflected projections."
+  },
+  {
+    "id": "lt116",
+    "kind": "en",
+    "q": "Why doesn't counting repairs that finish exactly at the cutoff change the probability?",
+    "lesson": "gps-13",
+    "topic": 0,
+    "at": 575,
+    "why": "Approx. from caption at 573.519 s. A single endpoint carries zero probability under the continuous repair model."
+  },
+  {
+    "id": "lt117",
+    "kind": "en",
+    "q": "Why do I get just a number when I project onto that tilted scale?",
+    "lesson": "tbt-09",
+    "topic": 1,
+    "at": 495,
+    "why": "Approx. from caption at 491.64 s. The embedded line still represents scalar outputs even though it sits in a plane."
+  },
+  {
+    "id": "lt118",
+    "kind": "visual",
+    "q": "Find the slanted grid with a tiny minus one outside the yellow matrix.",
+    "lesson": "tbt-07",
+    "topic": 0,
+    "at": 260,
+    "why": "Approx. from storyboard M2, tile 2. The label for the inverse appears beside the yellow matrix with a raised negative one."
+  },
+  {
+    "id": "lt119",
+    "kind": "unknown",
+    "q": "तीन तीरों पर ग्राम श्मिट विधि कैसे लगाएँ?",
+    "lesson": null,
+    "topic": null,
+    "at": null,
+    "why": "No orthogonalization procedure for a supplied basis."
+  },
+  {
+    "id": "lt120",
+    "kind": "en",
+    "q": "How do I undo a shear that pushed the vertical arrow right?",
+    "lesson": "tbt-07",
+    "topic": 0,
+    "at": 278,
+    "why": "Approx. from caption at 274.32 s. The inverse slides the second basis vector one unit left."
+  },
+  {
+    "id": "lt121",
+    "kind": "unknown",
+    "q": "दो जुड़ी हुई स्प्रिंगें एक साथ हिलें तो उनकी आवृत्ति कैसे निकालेंगे?",
+    "lesson": null,
+    "topic": null,
+    "at": null,
+    "why": "No coupled spring modes or frequency calculation."
+  },
+  {
+    "id": "lt122",
+    "kind": "visual",
+    "q": "Show the yellow arrow linking the decimal example to the formula below three number lines.",
+    "lesson": "tbs-04",
+    "topic": 1,
+    "at": 710,
+    "why": "Approx. from storyboard M7, tile 8. The pointer ties the numerical multiplier to the formula directly under the third scale."
+  },
+  {
+    "id": "lt123",
+    "kind": "visual",
+    "q": "What length does the white brace above the yellow arrow measure?",
+    "lesson": "tbt-09",
+    "topic": 0,
+    "at": 105,
+    "why": "Approx. from storyboard M2, tile 3. The brace spans the projection of the pink arrow along the yellow one."
+  },
+  {
+    "id": "lt124",
+    "kind": "unknown",
+    "q": "How does damping change the resonance peak of a spring under a repeating force?",
+    "lesson": null,
+    "topic": null,
+    "at": null,
+    "why": "No driven spring resonance calculation. A passing reference to damped oscillation concerns a graph."
+  },
+  {
+    "id": "lt125",
+    "kind": "visual",
+    "q": "What is the upright red line beside the white arrow over the blue base for?",
+    "lesson": "tbw-11",
+    "topic": 1,
+    "at": 640,
+    "why": "Approx. from storyboard M14, tile 2. The red normal passes through a corner of the base next to the white vector."
+  },
+  {
+    "id": "lt126",
+    "kind": "hinglish",
+    "q": "Teen number lines wale example mein beech ki value ko h kyun bola?",
+    "lesson": "tbs-04",
+    "topic": 1,
+    "at": 636,
+    "why": "Approx. from caption at 631.02 s. Renaming the square lets the last change be written in terms of dh."
+  },
+  {
+    "id": "lt127",
+    "kind": "unknown",
+    "q": "सीढ़ीनुमा सिग्नल के सैंपल से ज़ेड ट्रांसफॉर्म कैसे निकालें?",
+    "lesson": null,
+    "topic": null,
+    "at": null,
+    "why": "No discrete sequence transform for a sampled step."
+  },
+  {
+    "id": "lt128",
+    "kind": "en",
+    "q": "Why does the bottom marker move left when I nudge the middle one right?",
+    "lesson": "tbs-04",
+    "topic": 1,
+    "at": 660,
+    "why": "Approx. from caption at 655.0 s. At this input the sine change has the opposite sign to the middle step."
+  },
+  {
+    "id": "lt129",
+    "kind": "en",
+    "q": "When does the shadow of one arrow make their dot product negative?",
+    "lesson": "tbt-09",
+    "topic": 0,
+    "at": 109,
+    "why": "Approx. from caption at 106.42 s. The projection faces back along the other vector."
+  },
+  {
+    "id": "lt130",
+    "kind": "en",
+    "q": "How do I measure the height of a slanted box from its tilted edge?",
+    "lesson": "tbw-11",
+    "topic": 1,
+    "at": 626,
+    "why": "Approx. from caption at 620.24 s. Only the component perpendicular to the base contributes to height."
+  },
+  {
+    "id": "lt131",
+    "kind": "hi",
+    "q": "चार संख्याओं वाले दो सदिशों में किसका गुणा किससे किया था?",
+    "lesson": "tbt-09",
+    "topic": 0,
+    "at": 79,
+    "why": "Approx. from caption at 74.58 s. The longer arithmetic example pairs corresponding entries before summing."
+  },
+  {
+    "id": "lt132",
+    "kind": "hinglish",
+    "q": "Haath se kaise pata chalega ki box ka signed volume negative hai?",
+    "lesson": "tbw-11",
+    "topic": 1,
+    "at": 669,
+    "why": "Approx. from caption at 663.2 s. The chosen normal aligns the sign of the projection with the hand rule."
+  }
+]

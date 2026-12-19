@@ -1,0 +1,11 @@
+# Internal decision before the last tutor runs
+
+18 December 2026. [Original protocol](../TUTOR_PROTOCOL.md) and [teacher protocol](../teachers/PROTOCOL.md).
+
+- Both evaluations use the V7 implementation in the accompanying hash list. No retries or fallback items. Score one request for every eligible source, including an abstention or rejection. Record the early stops separately. The rollout budgets are separate from local product use.
+- The original development suite consumed 120 calls. Four passes of 25 calls, a 16-call quiz pass and four targeted checks. The last four tested the worked-example instruction on a lookup, two budget examples and a decision record. All four answered with no automated flags. The final independent suite has 29 cases.
+- Teacher development used 72 calls. The second prompt raised the strict blind review count from 9/36 to 16/36, but it made a maths error and often repeated the input. That's why V7 asks for a worked decision and a mistake a learner can catch. It gets no third run on the same material. The remaining 36 calls cover the first and last annotated sections of each even-numbered lesson. They include 12 questions and explanations on the original material, which has influenced design. A further 36 requests one second before the boundary must stop locally.
+- Judge clarity and transfer independently of the automated flags. Pass a question only for a new application with one defensible answer and a sound explanation. Pass a replay only if it adds a useful step the learner could miss. Mark a correct restatement weak, a substantive error, unsupported leap or ambiguity wrong, and a missing item missing. For the independent suite also classify valid abstentions as such. Distinguish technical warnings from what a reviewer actually found.
+- Use prepared material for progress-bearing questions and offer new on-demand examples separately. No unreviewed generation gets to decide what the learner knows. A failing result stays in this report. Revising prompts further would require new final cases.
+
+The sources are already known. The model's answers to these final cases have not been seen. The separate retrieval check used the same lecture split and no generated answers.

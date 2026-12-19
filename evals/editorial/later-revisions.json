@@ -1,0 +1,290 @@
+{
+ "rotation.0.quiz": {
+  "answer": 0,
+  "choices": [
+   "The lamp post slides too, so the camera's view is turning.",
+   "He is right, since the scooters move across the screen.",
+   "He is right, and the lamp post only seems to move."
+  ],
+  "explanation": "A bolted lamp post cannot move. When fixed and loose things slide together, the viewpoint is changing, just as 'The room seems to move around you, even though the walls stay still.'",
+  "question": "A security video shows parked scooters, a bench and a bolted lamp post all sliding left at the same speed. Arun says the scooters are rolling away. Which reply fits best?",
+  "quote": "The room seems to move around you, even though the walls stay still.",
+  "topic": 0
+ },
+ "rotation.1.quiz": {
+  "answer": 0,
+  "choices": [
+   "The mobile tower, as stars drift from east to west.",
+   "The water tank, since Earth turns towards the east.",
+   "Neither, since stars stay fixed in the sky."
+  ],
+  "explanation": "Earth turns west to east, so stars 'seem to move across the sky in the opposite direction': east to west. The star drifts towards the tower in the west.",
+  "question": "From your roof, a water tank stands to the east and a mobile tower to the west. A bright star shines between them. Which will it be nearer in two hours?",
+  "quote": "As we turn with it, stars seem to move across the sky in the opposite direction.",
+  "topic": 1
+ },
+ "rotation.2.quiz": {
+  "answer": 1,
+  "choices": [
+   "8 minutes, since a shorter exposure stretches trails.",
+   "50 minutes, at 1 cm for every 10 minutes.",
+   "20 minutes again, but on a darker night."
+  ],
+  "explanation": "A longer exposure records more of the motion. Trails grow 1 cm every 10 minutes here, so 5 cm needs 50 minutes. A darker sky does not lengthen them.",
+  "question": "With the camera still, a 20-minute exposure gives star trails 2 cm long on the print. The stars drift steadily. Riya wants trails 5 cm long. How long should she expose?",
+  "quote": "A longer exposure records more of that apparent motion, so the trails grow longer.",
+  "topic": 2
+ },
+ "phases.1.quiz": {
+  "answer": 1,
+  "choices": [
+   "Near the west wall, far from the lamp.",
+   "Near the east wall, almost between Dev and the lamp.",
+   "Anywhere, as the lamp always lights the same half."
+  ],
+  "explanation": "Near the lamp, the ball's lit half faces the lamp and mostly away from Dev, so he sees only its edge. By the west wall he would see almost all of it.",
+  "question": "A lamp stands by a dark room's east wall. Dev sits in the middle while Meena carries a white ball round him. Where should she stand so he sees a sliver?",
+  "quote": "As the Moon orbits Earth, we see the sunlit half from different angles.",
+  "topic": 1
+ },
+ "eclipse.1.quiz": {
+  "answer": 2,
+  "choices": [
+   "A crescent is too faint to show the shadow.",
+   "Lunar eclipses happen only when the Moon is new.",
+   "Only a full Moon, with Earth between, can enter the shadow."
+  ],
+  "explanation": "Earth's shadow lies on the far side from the Sun. The Moon is there, and full, only 'When Earth sits between the Sun and Moon'. A crescent Moon is not in that position.",
+  "question": "Kiran plans to watch a lunar eclipse on an evening when the Moon is a thin crescent. What is wrong with his plan?",
+  "quote": "When Earth sits between the Sun and Moon, the full Moon can travel through Earth's shadow.",
+  "topic": 1
+ },
+ "scale.1.quiz": {
+  "answer": 0,
+  "choices": [
+   "6 bars, since the road is 3 km.",
+   "1.5 bars, half of three bars.",
+   "3 bars, as the road itself is unchanged."
+  ],
+  "explanation": "First find the ground length: three bars of 1 km make 3 km. Then 3 km is 3000 m, which is six bars of 500 m.",
+  "question": "On map A, a straight road is three 1 km bars long. On map B, each bar stands for 500 m. How many map B bars long is the road?",
+  "quote": "Each bar represents two kilometres, so the road covers six kilometres.",
+  "topic": 1
+ },
+ "contours.0.quiz": {
+  "answer": 2,
+  "choices": [
+   "Stays level, as both ends are at 150 m.",
+   "Climbs 10 m and ends higher at Y.",
+   "Climbs to at least 160 m, then drops back to 150 m."
+  ],
+  "explanation": "X and Y share one height, 150 m. Crossing the 160 m line means rising to 160 m between them. So the path climbs, then descends to finish level with X.",
+  "question": "Points X and Y both lie on the 150 m contour. A straight path between them crosses the 160 m contour twice, and no other line. What does a walker do?",
+  "quote": "Every point along one contour line is at the same height.",
+  "topic": 0
+ },
+ "contours.2.quiz": {
+  "answer": 1,
+  "choices": [
+   "Steep at first, then gentler near the top.",
+   "Gentle at first, then steep near the top.",
+   "Evenly steep, as each line marks the same height step."
+  ],
+  "explanation": "Each gap is the same height step. Wide gaps spread it over a long distance, so the start is gentle. Packed lines near the top squeeze it into a short distance: steep.",
+  "question": "Walking straight up a hill, you cross contours that are far apart near the bottom and tightly packed near the summit. How will the climb feel?",
+  "quote": "Close contours mean the height changes over a short distance.",
+  "topic": 2
+ },
+ "prism.2.quiz": {
+  "answer": 0,
+  "choices": [
+   "Two separate beams, one red and one violet.",
+   "A full rainbow band from red to violet.",
+   "One mixed purple beam, bent as a single ray."
+  ],
+  "explanation": "Each beam has one wavelength, so each bends and stays its own colour. Violet bends more, so they part. No other colours exist to fill in a rainbow.",
+  "question": "Two single-wavelength beams, one red and one violet, enter a glass prism together at a slant. In this glass, violet bends more than red. What leaves the prism?",
+  "quote": "It still bends, but there are no other colours to separate into a rainbow.",
+  "topic": 2
+ },
+ "mixing.1.quiz": {
+  "answer": 1,
+  "choices": [
+   "The screen lacks white dots to mix in.",
+   "The blue dots glow too brightly for the others.",
+   "The magnifier adds a blue tint to the light."
+  ],
+  "explanation": "White needs 'the right balance of red, green and blue'. All three dots are lit, so the tint comes from the balance: blue is too strong compared with red and green.",
+  "question": "A phone's white page looks faintly blue. Under a magnifier, its red, green and blue dots are all lit. What is the most likely fault?",
+  "quote": "With the right balance of red, green and blue, the centre looks white.",
+  "topic": 1
+ },
+ "mixing.2.quiz": {
+  "answer": 2,
+  "choices": [
+   "Only the red lamp.",
+   "Only the green lamp.",
+   "Both the red and the blue lamps."
+  ],
+  "explanation": "Check which lights remain. Pure green means green is the only light left, so red and blue are both off. With only one lamp off, two colours would still mix.",
+  "question": "Red, green and blue lamps light a white centre on a wall. During a show, the centre turns pure green. Which lamps have stopped working?",
+  "quote": "You can predict the result by checking which lights remain.",
+  "topic": 2
+ },
+ "shutter.1.quiz": {
+  "answer": 2,
+  "choices": [
+   "The camera shook, which blurred the train but not the signs.",
+   "The exposure was too short to record the train sharply.",
+   "The train moved during the exposure; the camera stayed still."
+  ],
+  "explanation": "Sharp signs mean the camera stayed still, since a moving camera would smear them too. Only the train moved, so 'Its image spreads along that path, making a blur.'",
+  "question": "A camera that moves smears still objects too. In one photo, a passing train is a long streak, but the station signs are sharp. What does this show?",
+  "quote": "Its image spreads along that path, making a blur.",
+  "topic": 1
+ },
+ "shutter.2.quiz": {
+  "answer": 0,
+  "choices": [
+   "Four times as much light as before.",
+   "Twice as much light as before.",
+   "The same light, as only sharpness changes."
+  ],
+  "explanation": "1/240 second is a quarter of 1/60 second, so the sensor gets a quarter of the light. Four times the light brings it back, and the blades stay sharper.",
+  "question": "A fan photo at 1/60 second is well lit but blurred. You switch to 1/240 second. Light collected scales with time. How much light must the scene give to keep the brightness?",
+  "quote": "Its outline looks sharper, but you may need more light.",
+  "topic": 2
+ },
+ "aperture.0.quiz": {
+  "answer": 0,
+  "choices": [
+   "B's shutter stayed open for longer.",
+   "B's shutter stayed open for a shorter time.",
+   "Nothing; the aperture does not change the light."
+  ],
+  "explanation": "A's wider opening lets more light through in the same time. B's narrower opening needs more time to collect equal light, so B used a longer exposure.",
+  "question": "Two photos of the same still scene, in the same light, are equally bright. Photo A used the wider aperture. What must be true of photo B's exposure?",
+  "quote": "A wider opening lets more light through in the same time.",
+  "topic": 0
+ },
+ "aperture.1.quiz": {
+  "answer": 0,
+  "choices": [
+   "f/2, then f/5.6, then f/16.",
+   "f/16, then f/5.6, then f/2.",
+   "They cannot be ranked; the numbers only name lenses."
+  ],
+  "explanation": "Read each as a fraction: 1/2 is bigger than 1/5.6, which is bigger than 1/16. So f/2 is the widest opening and f/16 the narrowest.",
+  "question": "Your lens offers f/2, f/5.6 and f/16. Rank them from the widest opening to the narrowest.",
+  "quote": "The aperture number works like a fraction.",
+  "topic": 1
+ },
+ "aperture.2.quiz": {
+  "answer": 1,
+  "choices": [
+   "Use a longer exposure to collect the lost light.",
+   "Keep the exposure short and add light, such as a lamp.",
+   "Use a shorter exposure, which also brightens the photo."
+  ],
+  "explanation": "A longer exposure helps only 'If the scene stays still'. The flag moves, so it would blur. Keep the exposure short and add light to replace what the aperture lost.",
+  "question": "You must narrow the aperture to photograph a flag fluttering in strong wind. The photo is now too dark. Which plan keeps the flag sharp and the photo bright?",
+  "quote": "If the scene stays still, a longer exposure can help you collect the light you lost.",
+  "topic": 2
+ },
+ "framing.2.quiz": {
+  "answer": 1,
+  "choices": [
+   "A relaxed ride along a quiet lake.",
+   "A rider racing to escape an oncoming storm.",
+   "A cyclist proudly arriving home after a long trip."
+  ],
+  "explanation": "With the space ahead cut away, the rider feels 'close to leaving the frame'. That tension suits an urgent escape, not a relaxed ride or a settled homecoming.",
+  "question": "A cyclist rides towards the right, and the crop leaves almost no space before the right edge. Which story would this crop suit best?",
+  "quote": "That tension can be useful if it fits the story.",
+  "topic": 2
+ },
+ "clouds.2.quiz": {
+  "answer": 2,
+  "choices": [
+   "A grey cloud, since the water is still there.",
+   "Rain, since the water must fall out.",
+   "Clear sky, as the vapour is invisible."
+  ],
+  "explanation": "The water stays in the air, but as vapour. 'Water vapour itself is invisible', and no droplets remain to scatter sunlight, so the sky looks clear.",
+  "question": "A cloud drifts over a warm valley, where all its droplets turn back into water vapour. The air stays just as moist. What do people below see?",
+  "quote": "Water vapour itself is invisible.",
+  "topic": 2
+ },
+ "rain.0.quiz": {
+  "answer": 2,
+  "choices": [
+   "July, as the west wind carries air east to the town.",
+   "Both alike, since clouds form wherever moist wind blows.",
+   "January, as the east wind pushes air up its slope."
+  ],
+  "explanation": "Droplets form 'on the side facing the wind'. In January the east wind meets the east slope and rises up it. In July that slope is the far side.",
+  "question": "A town sits on a hill's east slope. Moist winds blow from the west in July and from the east in January. When is the town more likely under cloud?",
+  "quote": "The air cools as it rises and droplets can form on the side facing the wind.",
+  "topic": 0
+ },
+ "rain.1.quiz": {
+  "answer": 1,
+  "choices": [
+   "Hill Q, as the air rises again and rains there.",
+   "Hill P, as air reaching Q has already lost water.",
+   "Either, as the same sea wind reaches both."
+  ],
+  "explanation": "The tall range makes the air rise first, and rain falls there. 'Less moisture travels over the ridge', so hill Q gets drier air than hill P.",
+  "question": "Two equal hills face the same moist sea wind. Hill P stands alone on the coast. Hill Q stands behind a tall, rainy range. Which wind-facing slope gets more rain?",
+  "quote": "Less moisture travels over the ridge.",
+  "topic": 1
+ },
+ "baseline.0.quiz": {
+  "answer": 1,
+  "choices": [
+   "Yes, the taller bar shows the reported growth.",
+   "No, 12 cm doubles 6 cm, which shows 100 percent growth.",
+   "No, a 50 percent rise needs a 3 cm bar."
+  ],
+  "explanation": "From zero, length follows value. 12 cm is twice 6 cm, so the chart shows sales doubling. A 50 percent rise needs 6 + 3 = 9 cm.",
+  "question": "A report says sales grew by 50 percent. Its chart starts at zero and shows bars 6 cm and 12 cm tall. Does the chart match the report?",
+  "quote": "Start both bars at zero, and a bar for twenty is twice the height of a bar for ten.",
+  "topic": 0
+ },
+ "rates.0.quiz": {
+  "answer": 0,
+  "choices": [
+   "More common: 8 of 10 beats 10 of 25.",
+   "Less common, as fewer people now finish.",
+   "Unchanged, as finishers and members both fell."
+  ],
+  "explanation": "Count the whole. Before: 10 of 25, which is 40 percent. After: 8 of 10, which is 80 percent. Fewer people finish, but a larger share does.",
+  "question": "A walking club shrinks from 25 members to 10. The number who finish each walk falls from 10 to 8. Has finishing become more or less common?",
+  "quote": "To compare how often people finished, we also need each group's size.",
+  "topic": 0
+ },
+ "rates.1.quiz": {
+  "answer": 0,
+  "choices": [
+   "30 trainees",
+   "18 trainees",
+   "34 trainees"
+  ],
+  "explanation": "18 of 24 is 75 percent. Matching it needs 75 percent of 40, which is 30. Matching the count (18) or the six failures (34) gives a different rate.",
+  "question": "Trainer A passed 18 of 24 trainees. Trainer B has 40 trainees. How many must pass for B to match A's pass rate?",
+  "quote": "Rates put these groups on a common scale.",
+  "topic": 1
+ },
+ "rates.2.quiz": {
+  "answer": 0,
+  "choices": [
+   "Medals by count, 39 in all; A's coaching works better.",
+   "Medals by rate; B's coaching works better with 24 finishers.",
+   "Both by count: B needs more medals and coaches better."
+  ],
+  "explanation": "Medals depend on how many finish: 15 + 24 = 39. Coaching is about each walker's chance: A's 60 percent beats B's 30 percent.",
+  "question": "Group A: 15 of 25 walkers finished. Group B: 24 of 80. The organiser must order finisher medals and judge whose coaching works better. Which plan is right?",
+  "quote": "Choose the measure that answers your question.",
+  "topic": 2
+ }
+}

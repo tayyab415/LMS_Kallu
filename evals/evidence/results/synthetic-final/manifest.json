@@ -1,0 +1,131 @@
+{
+  "split": "holdout",
+  "name": "final",
+  "k": 3,
+  "bootstrap_seed": 99,
+  "bootstrap_resamples": 2000,
+  "world_config": {
+    "seed": 90417,
+    "n_domains": 9,
+    "skills_per_domain": [
+      5,
+      10
+    ],
+    "n_courses": 34,
+    "lessons_per_course": [
+      3,
+      8
+    ],
+    "cross_domain_p": 0.22,
+    "unknown_req_p": 0.12,
+    "duplicate_lesson_p": 0.12,
+    "mixed_course_p": 0.2,
+    "duration_median": 380.0,
+    "duration_sigma": 0.75,
+    "level_weights": [
+      0.4,
+      0.35,
+      0.25
+    ],
+    "self_contained_p": [
+      1.0,
+      0.5,
+      0.3
+    ]
+  },
+  "population_config": {
+    "seed": 90418,
+    "n_per_cohort": 80,
+    "n_future": 3,
+    "signal_scale": 2.5,
+    "noise_scale": 1.1,
+    "learn_p": 0.7,
+    "support_learn_p": 0.4
+  },
+  "world_fingerprint": "719db22e1a4f36cb",
+  "population_fingerprint": "c6b2eac198a41465",
+  "n_learners": 720,
+  "cohorts": {
+    "cold": 80,
+    "typical": 80,
+    "skip": 80,
+    "diagnostic": 80,
+    "contradictory": 80,
+    "returning": 80,
+    "short_time": 80,
+    "support": 80,
+    "seeker": 80
+  },
+  "systems": [
+    {
+      "name": "order",
+      "kind": "baseline"
+    },
+    {
+      "name": "popularity",
+      "kind": "baseline"
+    },
+    {
+      "name": "interest",
+      "kind": "baseline"
+    },
+    {
+      "name": "recency",
+      "kind": "baseline"
+    },
+    {
+      "name": "hybrid",
+      "kind": "baseline"
+    },
+    {
+      "name": "order_fill",
+      "kind": "baseline"
+    },
+    {
+      "name": "order_fill_verified",
+      "kind": "baseline"
+    },
+    {
+      "name": "ceiling",
+      "kind": "ceiling"
+    },
+    {
+      "name": "evals.baselines.initial+catalog",
+      "kind": "candidate",
+      "file": "evals/baselines/initial.py",
+      "sha256": "e710a56c13d65aaa",
+      "missing": [],
+      "pass_catalog": true
+    },
+    {
+      "name": "learning.recommend+catalog",
+      "kind": "candidate",
+      "file": "learning/recommend.py",
+      "sha256": "01108c5473daef3c",
+      "missing": [],
+      "pass_catalog": true
+    }
+  ],
+  "versions": {
+    "python": "3.11.4",
+    "numpy": "2.4.2",
+    "sklearn": "1.8.0"
+  },
+  "argv": [
+    "evals/recs/__main__.py",
+    "run",
+    "--split",
+    "holdout",
+    "--confirm-holdout",
+    "--candidate",
+    "evals.baselines.initial",
+    "--candidate",
+    "learning.recommend",
+    "--plan-catalog",
+    "--name",
+    "final"
+  ],
+  "wall_seconds": 53.42,
+  "created_utc": "2026-12-18T11:42:36+00:00",
+  "protocol": "evals/recs/PROTOCOL.md"
+}

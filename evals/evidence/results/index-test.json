@@ -1,0 +1,201 @@
+{
+  "n": 12,
+  "subset": "test",
+  "metrics": {
+    "0.0": {
+      "top1": 12,
+      "top3": 12,
+      "mrr": 1.0,
+      "diagram_top1": 6
+    },
+    "1.0": {
+      "top1": 8,
+      "top3": 10,
+      "mrr": 0.7757352941176471,
+      "diagram_top1": 6
+    }
+  },
+  "weight": 0.0,
+  "rows": [
+    {
+      "query": "The heavens seem to wheel around me. What makes the trails curve?",
+      "expected": "rotation",
+      "kind": "concept",
+      "ranks": {
+        "0.0": {
+          "rank": 1,
+          "first": "rotation"
+        },
+        "1.0": {
+          "rank": 2,
+          "first": "contours"
+        }
+      }
+    },
+    {
+      "query": "What should I expect after turning the sheet so the east edge faces me?",
+      "expected": "bearing",
+      "kind": "concept",
+      "ranks": {
+        "0.0": {
+          "rank": 1,
+          "first": "bearing"
+        },
+        "1.0": {
+          "rank": 1,
+          "first": "bearing"
+        }
+      }
+    },
+    {
+      "query": "Where should I leave empty space when composing a moving subject?",
+      "expected": "framing",
+      "kind": "concept",
+      "ranks": {
+        "0.0": {
+          "rank": 1,
+          "first": "framing"
+        },
+        "1.0": {
+          "rank": 1,
+          "first": "framing"
+        }
+      }
+    },
+    {
+      "query": "I only see the moisture once the air cools enough. Why?",
+      "expected": "clouds",
+      "kind": "concept",
+      "ranks": {
+        "0.0": {
+          "rank": 1,
+          "first": "clouds"
+        },
+        "1.0": {
+          "rank": 4,
+          "first": "rain"
+        }
+      }
+    },
+    {
+      "query": "How can the smaller club be more successful despite fewer finishers?",
+      "expected": "rates",
+      "kind": "concept",
+      "ranks": {
+        "0.0": {
+          "rank": 1,
+          "first": "rates"
+        },
+        "1.0": {
+          "rank": 17,
+          "first": "scale"
+        }
+      }
+    },
+    {
+      "query": "How do display pixels produce white when the lamps are different hues?",
+      "expected": "mixing",
+      "kind": "concept",
+      "ranks": {
+        "0.0": {
+          "rank": 1,
+          "first": "mixing"
+        },
+        "1.0": {
+          "rank": 2,
+          "first": "prism"
+        }
+      }
+    },
+    {
+      "query": "A thin pennant waving from a pole with compass letters around it.",
+      "expected": "winds",
+      "kind": "diagram",
+      "ranks": {
+        "0.0": {
+          "rank": 1,
+          "first": "winds"
+        },
+        "1.0": {
+          "rank": 1,
+          "first": "winds"
+        }
+      }
+    },
+    {
+      "query": "Two sloping rays meet at a horizontal line and straddle a dotted guide.",
+      "expected": "mirror",
+      "kind": "diagram",
+      "ranks": {
+        "0.0": {
+          "rank": 1,
+          "first": "mirror"
+        },
+        "1.0": {
+          "rank": 1,
+          "first": "mirror"
+        }
+      }
+    },
+    {
+      "query": "A series of bright curves centred on one fixed point in a dark sky.",
+      "expected": "rotation",
+      "kind": "diagram",
+      "ranks": {
+        "0.0": {
+          "rank": 1,
+          "first": "rotation"
+        },
+        "1.0": {
+          "rank": 1,
+          "first": "rotation"
+        }
+      }
+    },
+    {
+      "query": "Three circular patches overlap with a brilliant white middle.",
+      "expected": "mixing",
+      "kind": "diagram",
+      "ranks": {
+        "0.0": {
+          "rank": 1,
+          "first": "mixing"
+        },
+        "1.0": {
+          "rank": 1,
+          "first": "mixing"
+        }
+      }
+    },
+    {
+      "query": "An orange disk in a photo frame with an arrow pointing ahead.",
+      "expected": "framing",
+      "kind": "diagram",
+      "ranks": {
+        "0.0": {
+          "rank": 1,
+          "first": "framing"
+        },
+        "1.0": {
+          "rank": 1,
+          "first": "framing"
+        }
+      }
+    },
+    {
+      "query": "Small bright dots gather into a pale cloud on blue.",
+      "expected": "clouds",
+      "kind": "diagram",
+      "ranks": {
+        "0.0": {
+          "rank": 1,
+          "first": "clouds"
+        },
+        "1.0": {
+          "rank": 1,
+          "first": "clouds"
+        }
+      }
+    }
+  ]
+}

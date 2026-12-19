@@ -1,0 +1,17 @@
+{
+  "split": "final",
+  "utc": "2026-12-18T11:37:16.307607+00:00",
+  "model": "gpt-6-luna",
+  "hashes": {
+    "evals/teachers/tutor_run.py": "c0a9b57d55a2fa42e515fa57ded3f28fc2777d4c900d7a2757f3971a5d12ac50",
+    "evals/teachers/corpus.py": "035fba13b06715ad2c3f0ff1384617c6c27c6e27f191d9a6ab6b5d12a13f3048",
+    "evals/teachers/PROTOCOL.md": "dabbfe6c0421cd30f5391da5acb119c9315c15a9ff9c2bdde0765d80de83f7f4",
+    "evals/teachers/gp.json": "37722ff0b414227e92cc4ef9177eba3280a1332e63a1184d57f46273a512e906",
+    "evals/teachers/threeblue.json": "2820471eec52a3261077c5d0342d69024db18e75e2756a8f8dd524841da46bea",
+    "content/catalog.json": "5bd87fe074391d2069a310b0b967c1c8fbb0d1476bb1e626ea1589e2fc2f5d8a",
+    "learning/tutor.py": "4745d8110d30be43d07b1635c179c768eb0a5dc49e3538589f1518e12e9b3856",
+    "learning/provider.py": "72218f755c146f4ae9d7a87a2472c188f85529d3947608b9a29666761362e101",
+    "evals/live_tutor.py": "8edc4b1cd9c6e8bbe327763fe81b02896fa637f7f7df608334ea6e8fe06a5ee6",
+    "evals/tutor/checks.py": "4ce183b5872341596d3e0143934db3c1803bd64f32e2dd7df1ca3a82910fef4d"
+  }
+}

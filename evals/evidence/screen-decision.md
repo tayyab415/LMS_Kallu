@@ -1,0 +1,7 @@
+# Optional generated practice after the original runs
+
+A live check on the Moon lesson found a negative question about an eclipse. Several choices were defensible. The model offered one answer, and the citation was real. The original tutor and teacher results remain frozen. This is a development check on the local product, with no claim of generalisation.
+
+Before enabling a second model call per optional exercise, try a blind solution on four edited course questions and four faulty ones. The solver receives no answer, rationale, quote, learner identifiers or behaviour. All three choices must have determinate verdicts. Exactly one must be right, it must match the keyed answer, and the solver's own short feedback must pass the content checks. For a replay test four useful examples and four with bad arithmetic, a reversed relationship, an invented visual or empty repetition. A second request checks the three captions together. Both calls use the same model in separate contexts, so mistakes can be correlated.
+
+Keep the screen only if no defective example passes, at least five of the eight usable controls survive, and at least two of six new requests yield usable output. Inspect those outcomes by reading them. If the error recurs, withhold it and favour prepared practice. These examples do not estimate an error rate. One of the negative controls was the trigger, the others are constructed. No new test on the original holdout. Up to 28 requests for this single check, no retries or substitution. See [the fixed cases](../screen.py).

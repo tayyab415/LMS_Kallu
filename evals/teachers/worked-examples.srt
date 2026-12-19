@@ -1,0 +1,216 @@
+1
+00:00:00,000 --> 00:00:06,000
+The display needs a value for each time t.
+
+2
+00:00:06,000 --> 00:00:12,000
+The two transforms keep their original weights, plus two and minus one.
+
+3
+00:00:12,000 --> 00:00:18,000
+Apply the inverse. The time signal keeps those weights too.
+
+4
+00:00:18,000 --> 00:00:24,000
+Mark both places where the original formula uses s.
+
+5
+00:00:24,000 --> 00:00:30,000
+For e^(−2t), replace each marked s with s + 2.
+
+6
+00:00:30,000 --> 00:00:36,000
+Check the numerator as well as the squared term below.
+
+7
+00:00:36,000 --> 00:00:42,000
+Before the two-second mark, the switch holds the output at zero.
+
+8
+00:00:42,000 --> 00:00:48,000
+After the switch, read the original signal at t − 2.
+
+9
+00:00:48,000 --> 00:00:54,000
+Keep s in the exponent. A constant multiplier cannot move a starting time.
+
+10
+00:00:54,000 --> 00:01:00,000
+Leave s free while taking the derivative. Substituting first removes the variable.
+
+11
+00:01:00,000 --> 00:01:06,000
+The minus sign reverses the numerator. The denominator stays squared.
+
+12
+00:01:06,000 --> 00:01:12,000
+Now set s to three. Five divided by thirteen squared gives 5/169.
+
+13
+00:01:12,000 --> 00:01:18,000
+Stopping at a finite number always leaves out the tail here.
+
+14
+00:01:18,000 --> 00:01:24,000
+Raise the cutoff and watch the logarithm keep growing.
+
+15
+00:01:24,000 --> 00:01:30,000
+The lower limit subtracts a fixed number. It cannot cancel endless growth.
+
+16
+00:01:30,000 --> 00:01:36,000
+Work out both angles before taking either sine.
+
+17
+00:01:36,000 --> 00:01:42,000
+The first contribution is √3. The second is three.
+
+18
+00:01:42,000 --> 00:01:48,000
+The numerator and denominator are both negative, giving a positive answer near 0.254.
+
+19
+00:01:48,000 --> 00:01:54,000
+Read the horizontal instruction first, even if you drew the vertical one first.
+
+20
+00:01:54,000 --> 00:02:00,000
+A leftward move gives a negative first coordinate.
+
+21
+00:02:00,000 --> 00:02:06,000
+Check the endpoint. Reversing both signs fixes the directions but misses the distances.
+
+22
+00:02:06,000 --> 00:02:12,000
+Keep the first arrow fixed at three steps right.
+
+23
+00:02:12,000 --> 00:02:18,000
+The second arrow points up. A negative weight sends us down.
+
+24
+00:02:18,000 --> 00:02:24,000
+Double that weight alone. The endpoint moves straight down, keeping the same horizontal position.
+
+25
+00:02:24,000 --> 00:02:30,000
+Track the marked origin separately from the grid lines.
+
+26
+00:02:30,000 --> 00:02:36,000
+Slide the whole grid right. Every line stays straight.
+
+27
+00:02:36,000 --> 00:02:42,000
+The marked zero left its home. That single point rules out linearity.
+
+28
+00:02:42,000 --> 00:02:48,000
+Choose one arrow and follow its tip through both operations.
+
+29
+00:02:48,000 --> 00:02:54,000
+Shear first. Its output becomes the input to the rotation.
+
+30
+00:02:54,000 --> 00:03:00,000
+Write the last operation on the left. Swapping the order can move the endpoint.
+
+31
+00:03:00,000 --> 00:03:06,000
+Start with one column for each of the three input directions.
+
+32
+00:03:06,000 --> 00:03:12,000
+Record all three new coordinates down the first column.
+
+33
+00:03:12,000 --> 00:03:18,000
+Read the other two columns back. Their directions have stayed exactly the same.
+
+34
+00:03:18,000 --> 00:03:24,000
+The first map makes a three by two rectangle.
+
+35
+00:03:24,000 --> 00:03:30,000
+The new off-diagonal entries leave the diagonal product at six.
+
+36
+00:03:30,000 --> 00:03:36,000
+Subtract their product, two. The new parallelogram covers four square units.
+
+37
+00:03:36,000 --> 00:03:42,000
+Watch the bright surface narrow to a thin crescent.
+
+38
+00:03:42,000 --> 00:03:48,000
+The dark part is still there. It faces away from the Sun.
+
+39
+00:03:48,000 --> 00:03:54,000
+Like a ball beside one lamp, half stays lit whatever we see.
+
+40
+00:03:54,000 --> 00:04:00,000
+Follow the closed contour traced around the hill.
+
+41
+00:04:00,000 --> 00:04:06,000
+Every point on it is at the same height, however it bends.
+
+42
+00:04:06,000 --> 00:04:12,000
+So walking along it circles the hill without climbing at all.
+
+43
+00:04:12,000 --> 00:04:18,000
+Watch the ray change direction just as it enters the glass.
+
+44
+00:04:18,000 --> 00:04:24,000
+The turn happens at the boundary, where air meets glass.
+
+45
+00:04:24,000 --> 00:04:30,000
+Send the ray in straight-on instead, and it passes without turning.
+
+46
+00:04:30,000 --> 00:04:36,000
+Notice the bright circle as the shutter opens.
+
+47
+00:04:36,000 --> 00:04:42,000
+Like a door held open longer, more time lets in more light.
+
+48
+00:04:42,000 --> 00:04:48,000
+So in dim light, keep it open longer to gather enough.
+
+49
+00:04:48,000 --> 00:04:54,000
+Notice the air rising up the ridge's left side.
+
+50
+00:04:54,000 --> 00:05:00,000
+Rising air cools, and cooling lets droplets form.
+
+51
+00:05:00,000 --> 00:05:06,000
+Reverse the moist wind and the other slope gets the rising air.
+
+52
+00:05:06,000 --> 00:05:12,000
+Notice the bars: one group has 6 finishers, the other has 8.
+
+53
+00:05:12,000 --> 00:05:18,000
+To compare how often people finished, compare each count with its group’s size.
+
+54
+00:05:18,000 --> 00:05:24,000
+If group sizes differ, the larger finisher count alone may not mean a higher rate.
+

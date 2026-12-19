@@ -1,0 +1,521 @@
+[
+ {
+  "id": "fd001",
+  "kind": "hinglish",
+  "query": "light mirror se takra ke kis angle pe wapas jaati hai? aane aur jaane wala angle same hota hai kya",
+  "targets": [
+   "mirror.1"
+  ],
+  "why": "Angle of incidence equals angle of reflection (Latin-script Hinglish paraphrase)."
+ },
+ {
+  "id": "fd002",
+  "kind": "hinglish",
+  "query": "bar graph mein bars ko height se compare karte hain na? double value matlab double lambi bar?",
+  "targets": [
+   "baseline.0"
+  ],
+  "why": "Bar length is proportional from zero (Latin-script Hinglish paraphrase)."
+ },
+ {
+  "id": "fd003",
+  "kind": "en",
+  "query": "Why does a running dog look smeared in my photo?",
+  "targets": [
+   "shutter.1"
+  ],
+  "why": "Motion blur from a long exposure."
+ },
+ {
+  "id": "fd004",
+  "kind": "hi",
+  "query": "नक्शे पर सड़क की लंबाई को असली किलोमीटर में कैसे बदलें?",
+  "targets": [
+   "scale.1"
+  ],
+  "why": "Count bar lengths and multiply (Devanagari Hindi paraphrase)."
+ },
+ {
+  "id": "fd005",
+  "kind": "hi",
+  "query": "कैमरे का शटर देर तक खुला रखें तो तारों की लकीरें लंबी क्यों बनती हैं?",
+  "targets": [
+   "rotation.2"
+  ],
+  "why": "Exposure length sets trail length (Devanagari Hindi paraphrase)."
+ },
+ {
+  "id": "fd006",
+  "kind": "en",
+  "query": "How do you measure a winding trail on a map when it zigzags instead of going straight?",
+  "targets": [
+   "scale.2"
+  ],
+  "why": "Measure each stretch and add."
+ },
+ {
+  "id": "fd007",
+  "kind": "visual",
+  "query": "only a flat blue line with a dashed vertical line rising from its middle and a small square corner marked 90°",
+  "targets": [
+   "mirror.0"
+  ],
+  "why": "Frames 0-7s, no rays yet."
+ },
+ {
+  "id": "fd008",
+  "kind": "en",
+  "query": "If light hits a mirror at 30 degrees, what angle does it bounce off at?",
+  "targets": [
+   "mirror.1"
+  ],
+  "why": "Angle of incidence equals angle of reflection."
+ },
+ {
+  "id": "fd009",
+  "kind": "en",
+  "query": "How should I redraw a misleading bar chart so the difference looks honest?",
+  "targets": [
+   "baseline.2"
+  ],
+  "why": "Restore the zero baseline."
+ },
+ {
+  "id": "fd010",
+  "kind": "visual",
+  "query": "right after the arrow sweep, the still white dots start smearing into short curved streaks around a yellow middle point",
+  "targets": [
+   "rotation.1",
+   "rotation.2"
+  ],
+  "why": "Frames 8-15s: dots turn into arcs. The arcs grow again at 16-25s, so that chapter is acceptable."
+ },
+ {
+  "id": "fd011",
+  "kind": "unknown",
+  "query": "अक्षांश और देशांतर से किसी जगह की स्थिति कैसे बताते हैं?",
+  "targets": [],
+  "why": "[hi] Maps, but no lesson covers latitude and longitude."
+ },
+ {
+  "id": "fd012",
+  "kind": "en",
+  "query": "This chart makes 100 look like double 90. How is it misleading me?",
+  "targets": [
+   "baseline.1"
+  ],
+  "why": "Cropped axis exaggerates differences."
+ },
+ {
+  "id": "fd013",
+  "kind": "hinglish",
+  "query": "axis ko wapas zero se start karne pe 90 aur 100 wali bars kaisi dikhengi?",
+  "targets": [
+   "baseline.2"
+  ],
+  "why": "Restore the zero baseline (Latin-script Hinglish paraphrase)."
+ },
+ {
+  "id": "fd014",
+  "kind": "en",
+  "query": "If the stars aren't really moving, why do they drift across the sky during the night?",
+  "targets": [
+   "rotation.1"
+  ],
+  "why": "Earth's spin causes apparent star motion."
+ },
+ {
+  "id": "fd015",
+  "kind": "en",
+  "query": "Is a bar for 20 supposed to look exactly twice as tall as one for 10?",
+  "targets": [
+   "baseline.0"
+  ],
+  "why": "Bar length is proportional from zero."
+ },
+ {
+  "id": "fd016",
+  "kind": "en",
+  "query": "Why does a photo come out brighter when the camera's shutter stays open longer?",
+  "targets": [
+   "shutter.0",
+   "aperture.2"
+  ],
+  "why": "Exposure time and light. The aperture trade chapter also says longer exposure recovers light."
+ },
+ {
+  "id": "fd017",
+  "kind": "en",
+  "query": "What setting stops a cricket ball from looking blurry in a picture, and what's the catch?",
+  "targets": [
+   "shutter.2"
+  ],
+  "why": "Shorter exposure, needs more light."
+ },
+ {
+  "id": "fd018",
+  "kind": "hinglish",
+  "query": "jhanda east ki taraf lehra raha hai to hawa kahan se aa rahi hai?",
+  "targets": [
+   "winds.1"
+  ],
+  "why": "Free end of a flag points downwind (Latin-script Hinglish paraphrase)."
+ },
+ {
+  "id": "fd019",
+  "kind": "en",
+  "query": "How can I tell wind direction just by looking at a flag on a pole?",
+  "targets": [
+   "winds.1"
+  ],
+  "why": "Free end of a flag points downwind."
+ },
+ {
+  "id": "fd020",
+  "kind": "hi",
+  "query": "उत्तरी हवा किस दिशा से आती है और किधर जाती है?",
+  "targets": [
+   "winds.0"
+  ],
+  "why": "Winds are named for their origin (Devanagari Hindi paraphrase)."
+ },
+ {
+  "id": "fd021",
+  "kind": "visual",
+  "query": "a yellow ray coming down and a teal ray going up from the same spot, each with a small 30° label beside the dashed line",
+  "targets": [
+   "mirror.1"
+  ],
+  "why": "Frames 8-15s; only this chapter shows degree labels on the rays."
+ },
+ {
+  "id": "fd022",
+  "kind": "visual",
+  "query": "a yellow ball slides right along a line and drags a fading tail that keeps getting longer",
+  "targets": [
+   "shutter.1"
+  ],
+  "why": "Frames 9-17s."
+ },
+ {
+  "id": "fd023",
+  "kind": "hi",
+  "query": "मौसम के नक्शे पर तीर देखकर हवा का स्रोत कैसे पता करें?",
+  "targets": [
+   "winds.2"
+  ],
+  "why": "Trace a map arrow backwards (Devanagari Hindi paraphrase)."
+ },
+ {
+  "id": "fd024",
+  "kind": "hinglish",
+  "query": "raat ko taare ek side se dusri side kyun khisakte dikhte hain, kya Earth ke ghoomne se?",
+  "targets": [
+   "rotation.1"
+  ],
+  "why": "Earth's spin causes apparent star motion (Latin-script Hinglish paraphrase)."
+ },
+ {
+  "id": "fd025",
+  "kind": "en",
+  "query": "Why are star trails longer in a photo exposed for two hours than in one exposed for twenty minutes?",
+  "targets": [
+   "rotation.2"
+  ],
+  "why": "Exposure length sets trail length."
+ },
+ {
+  "id": "fd026",
+  "kind": "hinglish",
+  "query": "map ke neeche jo chhoti si line bani hoti hai, usse distance kaise samjhein?",
+  "targets": [
+   "scale.0"
+  ],
+  "why": "Purpose of the scale bar (Latin-script Hinglish paraphrase)."
+ },
+ {
+  "id": "fd027",
+  "kind": "visual",
+  "query": "the ball's smudged tail shrinks as it moves until only a crisp round dot is left on the right",
+  "targets": [
+   "shutter.2"
+  ],
+  "why": "Frames 18-25s."
+ },
+ {
+  "id": "fd028",
+  "kind": "visual",
+  "query": "a wavy yellow flag on a white pole flapping towards the E letter",
+  "targets": [
+   "winds.1"
+  ],
+  "why": "Frames 8-15s."
+ },
+ {
+  "id": "fd029",
+  "kind": "visual",
+  "query": "a teal bar labelled 10 and a yellow bar labelled 20 rise from a 0 line, the yellow one ending twice as high",
+  "targets": [
+   "baseline.0"
+  ],
+  "why": "Frames 0-8s."
+ },
+ {
+  "id": "fd030",
+  "kind": "visual",
+  "query": "grey line with three '2 km' labels above it while a yellow fill runs left to right, and a ruler below reading 0, 2, 4, 6 km",
+  "targets": [
+   "scale.1"
+  ],
+  "why": "Frames 8-18s."
+ },
+ {
+  "id": "fd031",
+  "kind": "unknown",
+  "query": "camera mein ISO badhane se photo mein grainy noise kyun aata hai?",
+  "targets": [],
+  "why": "[hinglish] Camera, but ISO and noise are not taught."
+ },
+ {
+  "id": "fd032",
+  "kind": "hi",
+  "query": "आने वाली किरण को सीधा करने पर परावर्तित किरण भी पास क्यों आ जाती है?",
+  "targets": [
+   "mirror.2"
+  ],
+  "why": "Reflected ray follows the incident ray (Devanagari Hindi paraphrase)."
+ },
+ {
+  "id": "fd033",
+  "kind": "visual",
+  "query": "on a compass with N, S, E and W, a yellow arrow grows straight down from the top letter to the bottom one",
+  "targets": [
+   "winds.0"
+  ],
+  "why": "Frames 0-7s."
+ },
+ {
+  "id": "fd034",
+  "kind": "visual",
+  "query": "a yellow highlight crawls along a grey line split by one white tick, with a short white bar marked 0 km and 2 km underneath",
+  "targets": [
+   "scale.0"
+  ],
+  "why": "Frames 0-7s: one '2 km' label, single short reference bar."
+ },
+ {
+  "id": "fd035",
+  "kind": "hi",
+  "query": "दर्पण पर लंब रेखा क्या होती है और उसे क्यों खींचते हैं?",
+  "targets": [
+   "mirror.0"
+  ],
+  "why": "Definition of the normal (Devanagari Hindi paraphrase)."
+ },
+ {
+  "id": "fd036",
+  "kind": "hi",
+  "query": "ग्राफ़ में छोटा सा अंतर बहुत बड़ा क्यों दिख रहा है जब अक्ष बीच से शुरू होता है?",
+  "targets": [
+   "baseline.1"
+  ],
+  "why": "Cropped axis exaggerates differences (Devanagari Hindi paraphrase)."
+ },
+ {
+  "id": "fd037",
+  "kind": "visual",
+  "query": "near the end the curved streaks close up into almost complete rings, like a target around the yellow point",
+  "targets": [
+   "rotation.2",
+   "rotation.1"
+  ],
+  "why": "Frames 20-24s: near-closed rings. Similar arcs appear at 13-15s."
+ },
+ {
+  "id": "fd038",
+  "kind": "hi",
+  "query": "कुर्सी पर घूमते हुए कमरा क्यों घूमता हुआ लगता है?",
+  "targets": [
+   "rotation.0"
+  ],
+  "why": "Same analogy, Hindi."
+ },
+ {
+  "id": "fd039",
+  "kind": "hinglish",
+  "query": "fast moving cheez ko sharp kaise capture karein, fast shutter se light kam to nahi padegi?",
+  "targets": [
+   "shutter.2"
+  ],
+  "why": "Shorter exposure, needs more light (Latin-script Hinglish paraphrase)."
+ },
+ {
+  "id": "fd040",
+  "kind": "en",
+  "query": "A road on the map measures a few lengths of the distance bar. How do I turn that into kilometres?",
+  "targets": [
+   "scale.1"
+  ],
+  "why": "Count bar lengths and multiply."
+ },
+ {
+  "id": "fd041",
+  "kind": "visual",
+  "query": "the yellow and teal rays first spread out wide and then squeeze together until both almost hug the dashed line",
+  "targets": [
+   "mirror.2"
+  ],
+  "why": "Frames 16-23s: angle widens briefly, then narrows."
+ },
+ {
+  "id": "fd042",
+  "kind": "hi",
+  "query": "चलती चीज़ की फोटो धुंधली क्यों आती है?",
+  "targets": [
+   "shutter.1"
+  ],
+  "why": "Motion blur from a long exposure (Devanagari Hindi paraphrase)."
+ },
+ {
+  "id": "fd043",
+  "kind": "unknown",
+  "query": "When should I report the median instead of the mean?",
+  "targets": [],
+  "why": "[en] Charts and data, but averages are not taught."
+ },
+ {
+  "id": "fd044",
+  "kind": "hinglish",
+  "query": "tedha-medha raasta map pe seedhi line se lamba kyun hota hai, usko kaise napein?",
+  "targets": [
+   "scale.2"
+  ],
+  "why": "Measure each stretch and add (Latin-script Hinglish paraphrase)."
+ },
+ {
+  "id": "fd045",
+  "kind": "en",
+  "query": "What is that small ruler-like line at the bottom corner of a map for?",
+  "targets": [
+   "scale.0"
+  ],
+  "why": "Purpose of the scale bar."
+ },
+ {
+  "id": "fd046",
+  "kind": "visual",
+  "query": "a yellow dot slides backwards along a left-to-right white arrow until it reaches W",
+  "targets": [
+   "winds.2"
+  ],
+  "why": "Frames 16-23s."
+ },
+ {
+  "id": "fd047",
+  "kind": "visual",
+  "query": "a round set of dark blades with a yellow disc in the middle that keeps getting bigger until it nearly fills the circle",
+  "targets": [
+   "shutter.0",
+   "aperture.0"
+  ],
+  "why": "Frames 0-8s. The opening animation in the aperture lesson (0-7s) looks the same."
+ },
+ {
+  "id": "fd048",
+  "kind": "en",
+  "query": "On a weather map with arrows, how do I know where the wind is coming from?",
+  "targets": [
+   "winds.2"
+  ],
+  "why": "Trace a map arrow backwards."
+ },
+ {
+  "id": "fd049",
+  "kind": "hinglish",
+  "query": "shutter speed slow karne se photo zyada bright kyun aati hai?",
+  "targets": [
+   "shutter.0",
+   "aperture.2"
+  ],
+  "why": "Exposure time and light. The aperture trade chapter also says longer exposure recovers light (Latin-script Hinglish paraphrase)."
+ },
+ {
+  "id": "fd050",
+  "kind": "en",
+  "query": "In reflection diagrams, what is the dashed line drawn at 90 degrees to the mirror called?",
+  "targets": [
+   "mirror.0"
+  ],
+  "why": "Definition of the normal."
+ },
+ {
+  "id": "fd051",
+  "kind": "visual",
+  "query": "a 90 bar and a 100 bar grow from an axis whose bottom number is 80, and the 100 one ends up looking twice as tall",
+  "targets": [
+   "baseline.1"
+  ],
+  "why": "Frames 9-18s; axis label reads 80."
+ },
+ {
+  "id": "fd052",
+  "kind": "visual",
+  "query": "the part where a yellow arrow keeps swinging round from one dot like a clock hand among scattered white dots",
+  "targets": [
+   "rotation.0"
+  ],
+  "why": "Frames 0-7s: yellow pointer with a pale wedge sweeps anticlockwise over a static starfield."
+ },
+ {
+  "id": "fd053",
+  "kind": "visual",
+  "query": "the 90 and 100 bars grow again, this time from a line marked 0, and finish at nearly the same height",
+  "targets": [
+   "baseline.2"
+  ],
+  "why": "Frames 19-27s."
+ },
+ {
+  "id": "fd054",
+  "kind": "visual",
+  "query": "a zigzag line goes up, down and up again over a dashed straight line and gets painted yellow piece by piece",
+  "targets": [
+   "scale.2"
+  ],
+  "why": "Frames 19-26s."
+ },
+ {
+  "id": "fd055",
+  "kind": "en",
+  "query": "Does a 'south wind' blow towards the south or come from the south?",
+  "targets": [
+   "winds.0"
+  ],
+  "why": "Winds are named for their origin."
+ },
+ {
+  "id": "fd056",
+  "kind": "unknown",
+  "query": "What causes high and low tides twice a day?",
+  "targets": [],
+  "why": "[en] Astronomy, but no lesson covers tides."
+ },
+ {
+  "id": "fd057",
+  "kind": "en",
+  "query": "If I spin around on a chair, why does it feel like the room is the thing moving?",
+  "targets": [
+   "rotation.0"
+  ],
+  "why": "Spinning-chair analogy for a moving viewpoint."
+ },
+ {
+  "id": "fd058",
+  "kind": "en",
+  "query": "If I tilt the torch so the beam comes in more steeply, what happens to the bounced beam?",
+  "targets": [
+   "mirror.2"
+  ],
+  "why": "Reflected ray follows the incident ray."
+ }
+]

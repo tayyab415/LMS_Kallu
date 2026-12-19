@@ -1,0 +1,1031 @@
+{
+  "coverage": {
+    "wrong_answers": 216,
+    "second_chances": 108,
+    "preserved_gap": 216,
+    "has_choice_feedback": 216,
+    "explicit_feedback_link": 216,
+    "action_after_miss": 216,
+    "no_unrelated_credit": 108,
+    "compared_pairs": 108,
+    "different_feedback": 108,
+    "topics": 54
+  },
+  "storage": {
+    "profile_blob_bytes": 13078,
+    "response_bytes": 21210,
+    "writes": {
+      "p50_ms": 1.578,
+      "p95_ms": 2.224
+    },
+    "reads": {
+      "p50_ms": 1.66,
+      "p95_ms": 1.944
+    },
+    "rows": {
+      "learners": 1,
+      "answers": 108
+    },
+    "sqlite": "3.41.2"
+  },
+  "cases": [
+    {
+      "lesson": "rotation",
+      "topic": 0,
+      "variant": 0,
+      "feedback": {
+        "2": "Moving ground would carry the tree past everyone, not just riders. Step off the ride and the sweeping stops at once.",
+        "0": "If the tree circled the ride, someone beside the ride would see it completing laps too. Only riders see that sweep."
+      }
+    },
+    {
+      "lesson": "rotation",
+      "topic": 0,
+      "variant": 1,
+      "feedback": {
+        "1": "The room was still the whole time, so once the camera stops nothing is left to make the walls drift.",
+        "2": "A reverse drift would need the camera to turn back the other way. A camera that stops simply holds one view."
+      }
+    },
+    {
+      "lesson": "rotation",
+      "topic": 1,
+      "variant": 0,
+      "feedback": {
+        "2": "Reversing the spin flips which way the stars drift. It does not bend their path into loops around the horizon.",
+        "0": "East to west is what we see now, while Earth turns west to east. Reverse the spin and the drift reverses too."
+      }
+    },
+    {
+      "lesson": "rotation",
+      "topic": 1,
+      "variant": 1,
+      "feedback": {
+        "0": "Even on a windless night Earth still turns. A breeze cannot explain the regular nightly drift.",
+        "1": "Turning together at the same rate and in the same direction would keep those stars fixed in our view."
+      }
+    },
+    {
+      "lesson": "rotation",
+      "topic": 2,
+      "variant": 0,
+      "feedback": {
+        "1": "Earth turns at a steady rate, so these stars drift at the same speed in both photos. Compare how long each recorded.",
+        "2": "Darkness changes how the sky looks, not how far each star drifts. Trail length tracks how much of the drift was recorded."
+      }
+    },
+    {
+      "lesson": "rotation",
+      "topic": 2,
+      "variant": 1,
+      "feedback": {
+        "0": "Five minutes records half the drift of ten minutes, so the trails would shrink rather than grow.",
+        "1": "Swinging the camera smears everything, the skyline included. A still camera keeps the skyline sharp while the stars keep drifting."
+      }
+    },
+    {
+      "lesson": "phases",
+      "topic": 0,
+      "variant": 0,
+      "feedback": {
+        "0": "Outside an eclipse, sunlight reaches half the Moon. A crescent shows how little of that half faces us.",
+        "1": "The Moon does not shrink to a sliver and regrow. The dark part is still there, just unlit from our view."
+      }
+    },
+    {
+      "lesson": "phases",
+      "topic": 0,
+      "variant": 1,
+      "feedback": {
+        "2": "The Moon reflects sunlight. The thin bright part shows where we see reflected light on a whole Moon.",
+        "0": "The drawing shows only what reflects sunlight towards us. The rest of the Moon is still there."
+      }
+    },
+    {
+      "lesson": "phases",
+      "topic": 1,
+      "variant": 0,
+      "feedback": {
+        "2": "Look at which part grows in our view. We see more of the sunlit half without the Moon changing size.",
+        "0": "Away from eclipses, sunlight still reaches half the Moon. Imagine moving to see that half from a new angle."
+      }
+    },
+    {
+      "lesson": "phases",
+      "topic": 1,
+      "variant": 1,
+      "feedback": {
+        "2": "Enlarging a ball changes the size of both halves together. It cannot change the fraction of the lit half facing you.",
+        "0": "A brighter lamp lights the same half more strongly. The lit shape would glow more but keep the same outline each night."
+      }
+    },
+    {
+      "lesson": "phases",
+      "topic": 2,
+      "variant": 0,
+      "feedback": {
+        "0": "Crescents can come after half Moons too. Saturday came later and showed less light, so the order of the nights settles it.",
+        "1": "One half Moon alone cannot settle it, but here there is a second night. Compare Monday with Saturday to see the change."
+      }
+    },
+    {
+      "lesson": "phases",
+      "topic": 2,
+      "variant": 1,
+      "feedback": {
+        "1": "After full Moon, the bright part shrinks through half on its way to a crescent. So half can mean waning too.",
+        "2": "A sliver grows into a half Moon before it reaches full. A half Moon seen on the way up is waxing."
+      }
+    },
+    {
+      "lesson": "eclipse",
+      "topic": 0,
+      "variant": 0,
+      "feedback": {
+        "1": "Light from the west falls on the tree's western side. The blocked patch lies on the tree's far side.",
+        "2": "A shadow falls straight down only when the light is overhead. A low Sun throws a long shadow along the ground."
+      }
+    },
+    {
+      "lesson": "eclipse",
+      "topic": 0,
+      "variant": 1,
+      "feedback": {
+        "1": "Being nearby leaves many directions open. Two equally close spacecraft on opposite sides can have completely different sunlight.",
+        "2": "Between Earth and the Sun nothing blocks the sunlight. That spot faces the light directly, so the craft would stay lit."
+      }
+    },
+    {
+      "lesson": "eclipse",
+      "topic": 1,
+      "variant": 0,
+      "feedback": {
+        "2": "From the side, Earth's shadow misses the Moon entirely. Sun, Earth and Moon must line up for the shadow to land.",
+        "0": "With the Moon in the middle, it sits nearest the Sun and stays lit. Earth's shadow then points away from it."
+      }
+    },
+    {
+      "lesson": "eclipse",
+      "topic": 1,
+      "variant": 1,
+      "feedback": {
+        "2": "Ravi's version darkens Earth, while a lunar eclipse darkens the Moon. Look for what could shade the Moon.",
+        "0": "Behind the Sun, the Moon would be on the opposite side from Earth's shadow. Follow the sunlight past Earth."
+      }
+    },
+    {
+      "lesson": "eclipse",
+      "topic": 2,
+      "variant": 0,
+      "feedback": {
+        "1": "A full Moon in both months gives two chances. Only one of those paths actually crosses the shadow.",
+        "2": "Riding higher takes the June Moon clear of the shadow. An eclipse needs the Moon inside the shadow, not above it."
+      }
+    },
+    {
+      "lesson": "eclipse",
+      "topic": 2,
+      "variant": 1,
+      "feedback": {
+        "2": "Then every month would have a lunar eclipse, yet most months have none. Check the Moon's tilted path.",
+        "0": "Earth casts its shadow away from the Sun. The Moon can reach that shadow only near full Moon."
+      }
+    },
+    {
+      "lesson": "scale",
+      "topic": 0,
+      "variant": 0,
+      "feedback": {
+        "0": "Five kilometres is a whole bar. The lake covers only half a bar, so it must be narrower than that.",
+        "1": "Ten kilometres would need two full bars. Half a bar means dividing the bar's distance, not doubling it."
+      }
+    },
+    {
+      "lesson": "scale",
+      "topic": 0,
+      "variant": 1,
+      "feedback": {
+        "1": "On this map one kilometre is only half a bar. The strip spans a whole bar, so read the whole bar's distance.",
+        "2": "Centimetres give the length on paper. A sign needs ground distance, and the scale bar converts one into the other."
+      }
+    },
+    {
+      "lesson": "scale",
+      "topic": 1,
+      "variant": 0,
+      "feedback": {
+        "0": "Seven comes from adding 4 and 3. Each of the four bars adds 3 kilometres, so count 3 kilometres four times.",
+        "1": "Four is the number of bars, not the distance. Each bar stands for 3 kilometres, so convert every bar."
+      }
+    },
+    {
+      "lesson": "scale",
+      "topic": 1,
+      "variant": 1,
+      "feedback": {
+        "2": "Five bars treats each bar as 1 km. At 2 km per bar, five bars reach 10 km, double the plan.",
+        "0": "Ten bars would cover 20 km, four times the plan. To find the number of bars, divide the distance by 2 km."
+      }
+    },
+    {
+      "lesson": "scale",
+      "topic": 2,
+      "variant": 0,
+      "feedback": {
+        "1": "Five kilometres is the straight shortcut between the ends. The path bends, so you walk both stretches in full.",
+        "2": "Twelve adds the shortcut to the two stretches. You walk only the stretches, so leave the straight line out."
+      }
+    },
+    {
+      "lesson": "scale",
+      "topic": 2,
+      "variant": 1,
+      "feedback": {
+        "0": "A straight line equals the walk only on a straight trail. Every bend adds distance that a single straight measure misses.",
+        "1": "A straight line is the shortest way between two ends. A winding trail can only be longer, never shorter."
+      }
+    },
+    {
+      "lesson": "contours",
+      "topic": 0,
+      "variant": 0,
+      "feedback": {
+        "1": "Position on the page shows direction, not height. On this map, height comes only from the contour lines.",
+        "2": "Distance to the summit can vary along a curved contour. Its height stays fixed even where it curves inward."
+      }
+    },
+    {
+      "lesson": "contours",
+      "topic": 0,
+      "variant": 1,
+      "feedback": {
+        "1": "Climbing would mean crossing onto higher lines. A trail that never leaves its line crosses none, on either side of the hill.",
+        "2": "A curve only changes the trail's direction. With no lines crossed, walkers gain no height however far they go."
+      }
+    },
+    {
+      "lesson": "contours",
+      "topic": 1,
+      "variant": 0,
+      "feedback": {
+        "1": "Forty-five is three intervals of 15 metres. The question asks about two intervals, so count only two steps up.",
+        "2": "Fifteen is the rise across one interval, from 100 to 115. A second interval adds another 15 metres on top."
+      }
+    },
+    {
+      "lesson": "contours",
+      "topic": 1,
+      "variant": 1,
+      "feedback": {
+        "0": "Sixty metres lies uphill of the 40-metre line. Going downhill, each line crossed takes away 10 metres.",
+        "1": "Thirty-eight subtracts one metre for each line. Here each line marks a 10-metre step down."
+      }
+    },
+    {
+      "lesson": "contours",
+      "topic": 2,
+      "variant": 0,
+      "feedback": {
+        "2": "Height changing over a short distance is what makes a slope steep. That describes the harder climb, not the gentler one.",
+        "0": "Spacing does show steepness. Crowded lines pack the same rise into less ground, which makes that side steeper."
+      }
+    },
+    {
+      "lesson": "contours",
+      "topic": 2,
+      "variant": 1,
+      "feedback": {
+        "1": "Shorter here means the same rise squeezed into 1 km. More climb in each stretch makes a path steeper, not gentler.",
+        "2": "Both walks gain the same height, but B takes three times the distance. Compare the average rise per kilometre."
+      }
+    },
+    {
+      "lesson": "bearing",
+      "topic": 0,
+      "variant": 0,
+      "feedback": {
+        "2": "The map's north arrow already gives the direction. A compass helps on the ground, but on paper the arrow settles it.",
+        "0": "The top edge points north only on a north-up map. Here the arrow points down, so the top edge faces south."
+      }
+    },
+    {
+      "lesson": "bearing",
+      "topic": 0,
+      "variant": 1,
+      "feedback": {
+        "0": "The top edge faces north only when the map is held north-up. Turn it a quarter turn and the top faces elsewhere.",
+        "1": "Arrows on different maps face different ways, depending on how each map is turned. Kiran skipped checking it, so the risk stays."
+      }
+    },
+    {
+      "lesson": "bearing",
+      "topic": 1,
+      "variant": 0,
+      "feedback": {
+        "1": "Towards you is where a clockwise turn would send east. Anticlockwise carries the right edge the other way round.",
+        "2": "Reaching your left would take half a turn. A quarter turn moves east only to the next edge, not the opposite one."
+      }
+    },
+    {
+      "lesson": "bearing",
+      "topic": 1,
+      "variant": 1,
+      "feedback": {
+        "2": "Half a turn would carry east right across to the left side. The bottom is only a quarter of the way round.",
+        "0": "Anticlockwise lifts the right side towards the far edge of the desk. Try it with a sheet of paper to check."
+      }
+    },
+    {
+      "lesson": "bearing",
+      "topic": 2,
+      "variant": 0,
+      "feedback": {
+        "2": "Facing right sets the map's up direction across your path. On the ground, tower and bridge lie straight ahead and behind.",
+        "0": "Top facing ahead would place the bridge in front of you on the map. On the ground it lies behind you."
+      }
+    },
+    {
+      "lesson": "bearing",
+      "topic": 2,
+      "variant": 1,
+      "feedback": {
+        "0": "A quarter turn sets the two places one above the other. On the ground they sit side by side.",
+        "1": "Having both places on the map is not enough. Right now the map shows them swapped, left for right."
+      }
+    },
+    {
+      "lesson": "mirror",
+      "topic": 0,
+      "variant": 0,
+      "feedback": {
+        "2": "A slanting line meets the glass at some odd angle. The normal must meet it square, at a right angle.",
+        "0": "A line up the wall lies flat along the glass. The normal sticks straight out from it, like a nail driven in."
+      }
+    },
+    {
+      "lesson": "mirror",
+      "topic": 0,
+      "variant": 1,
+      "feedback": {
+        "1": "A line drawn flat on the glass runs along it, not away from it. Picture a pencil standing upright on the glass.",
+        "2": "The slant changes from one ray to the next. The normal depends only on the mirror, so it stays fixed."
+      }
+    },
+    {
+      "lesson": "mirror",
+      "topic": 1,
+      "variant": 0,
+      "feedback": {
+        "2": "Forty-eight doubles the angle. The ray leaves at a matching angle, so the number should stay the same.",
+        "0": "Measure from the normal, not the surface. Also, the reflected ray crosses to the far side of the normal."
+      }
+    },
+    {
+      "lesson": "mirror",
+      "topic": 1,
+      "variant": 1,
+      "feedback": {
+        "0": "Sixty degrees is measured from the surface. Convert it to the normal first, since the two lines are 90 degrees apart.",
+        "1": "A ray leaving parallel to the mirror would skim along the glass. Leaving and arriving angles from the normal must match."
+      }
+    },
+    {
+      "lesson": "mirror",
+      "topic": 2,
+      "variant": 0,
+      "feedback": {
+        "0": "The reflected ray is not fixed. It tracks the incoming ray, so a new arriving angle means a new leaving angle.",
+        "1": "Eighty would mean the reflection swings outward as the ray moves in. The leaving angle copies the arriving one instead."
+      }
+    },
+    {
+      "lesson": "mirror",
+      "topic": 2,
+      "variant": 1,
+      "feedback": {
+        "1": "The reflected angle changes whenever the incoming angle changes. Tilt a torch at a mirror and watch the bright spot move.",
+        "2": "Moving it closer pulls the reflection closer too, the opposite of what you want. Both angles always shift the same way."
+      }
+    },
+    {
+      "lesson": "prism",
+      "topic": 0,
+      "variant": 0,
+      "feedback": {
+        "1": "Bending happens at a boundary, not only in glass. A spoon dipped in water looks bent right at the surface.",
+        "2": "The beam first changes material where it enters the pond. It reaches that boundary before it gets near the bottom."
+      }
+    },
+    {
+      "lesson": "prism",
+      "topic": 0,
+      "variant": 1,
+      "feedback": {
+        "1": "Leaving is a second boundary, but the beam already met one on the way in. The first bend belongs there.",
+        "2": "Inside flat glass the material stays the same, so nothing new turns the beam. Bends belong where the material changes."
+      }
+    },
+    {
+      "lesson": "prism",
+      "topic": 1,
+      "variant": 0,
+      "feedback": {
+        "0": "Bending the most carries violet farthest from the original path. The colour that stays nearest is the one that bends least.",
+        "1": "If all colours bent alike, they would leave together and no band would appear. The spread shows they bend by different amounts."
+      }
+    },
+    {
+      "lesson": "prism",
+      "topic": 1,
+      "variant": 1,
+      "feedback": {
+        "2": "Shine one white beam in a dark room and the band still appears. The colours travel in with that beam.",
+        "0": "The incoming beam already contains many wavelengths. The glass sends those wavelengths in different directions as they bend."
+      }
+    },
+    {
+      "lesson": "prism",
+      "topic": 2,
+      "variant": 0,
+      "feedback": {
+        "1": "One wavelength still bends at slanted glass. What it lacks is other colours to spread, not the bend itself.",
+        "2": "A rainbow needs several colours to separate. A pure green beam carries just one, so nothing fans out."
+      }
+    },
+    {
+      "lesson": "prism",
+      "topic": 2,
+      "variant": 1,
+      "feedback": {
+        "1": "Spreading into a band needs each colour to bend by its own amount. So bending definitely happened here.",
+        "2": "One wavelength leaves as one colour. Seeing several colours come out means several colours went in."
+      }
+    },
+    {
+      "lesson": "mixing",
+      "topic": 0,
+      "variant": 0,
+      "feedback": {
+        "0": "In the lesson, yellow needs green light alongside red. Without green in the overlap, that yellow patch cannot form.",
+        "1": "The green lamp is one of the pair. The other lamp needs to supply red light to produce yellow."
+      }
+    },
+    {
+      "lesson": "mixing",
+      "topic": 0,
+      "variant": 1,
+      "feedback": {
+        "1": "The gap gets no lamp light at all, so it stays dark. Colour from mixing appears only where light lands.",
+        "2": "Each patch gets light from just one lamp. Red alone looks red and green alone looks green, however faint."
+      }
+    },
+    {
+      "lesson": "mixing",
+      "topic": 1,
+      "variant": 0,
+      "feedback": {
+        "1": "That pair alone would make the page look yellow. Something is still missing before the mix can look white.",
+        "2": "The lesson's screen makes every colour by combining coloured light. A white page is one more mix, not a separate white lamp."
+      }
+    },
+    {
+      "lesson": "mixing",
+      "topic": 1,
+      "variant": 1,
+      "feedback": {
+        "2": "With blue off, red and green leave a yellow centre. White needs all three lamps on together.",
+        "0": "Raising all three by the same share keeps their ratio, so the tint just gets brighter. The shares themselves must change."
+      }
+    },
+    {
+      "lesson": "mixing",
+      "topic": 2,
+      "variant": 0,
+      "feedback": {
+        "2": "White needs red, green and blue together. Losing one lamp changes the mix, so the colour must change too.",
+        "0": "Cyan comes from green and blue. With blue switched off, that pair no longer meets in the centre."
+      }
+    },
+    {
+      "lesson": "mixing",
+      "topic": 2,
+      "variant": 1,
+      "feedback": {
+        "1": "Switching off one of three lamps still leaves two beams landing there. The centre goes dark only with no beams at all.",
+        "2": "Cyan appears only when red is the lamp switched off. Each missing lamp leaves a different pair and a different colour."
+      }
+    },
+    {
+      "lesson": "shutter",
+      "topic": 0,
+      "variant": 0,
+      "feedback": {
+        "1": "A shorter opening gives the sensor less time to gather light, so the dim room comes out even darker.",
+        "2": "With no extra lamps and the same timing, the sensor gathers the same light, so the photo stays dark."
+      }
+    },
+    {
+      "lesson": "shutter",
+      "topic": 0,
+      "variant": 1,
+      "feedback": {
+        "0": "Light keeps arriving the whole time the shutter is open, so extra time adds brightness instead of balancing it.",
+        "1": "If timing had no effect, every shutter setting would collect equal light. Each extra moment actually lets in more."
+      }
+    },
+    {
+      "lesson": "shutter",
+      "topic": 1,
+      "variant": 0,
+      "feedback": {
+        "1": "Equal time only gives equal distances at the same speed. The quicker cyclist travels farther during that time.",
+        "2": "A slower cyclist covers less ground before the shutter closes. Their image spreads over a shorter distance."
+      }
+    },
+    {
+      "lesson": "shutter",
+      "topic": 1,
+      "variant": 1,
+      "feedback": {
+        "2": "At 1/500 second the car travels less distance than at 1/30 second. Less movement means a shorter blur.",
+        "0": "Speed is equal, but time open is not. Blur grows with how far the car travels while the shutter stays open."
+      }
+    },
+    {
+      "lesson": "shutter",
+      "topic": 2,
+      "variant": 0,
+      "feedback": {
+        "1": "A shorter exposure lets light in for less time, so the picture tends to get darker, not brighter.",
+        "2": "Unchanged brightness would require the same amount of light. With less time open, the sensor collects less."
+      }
+    },
+    {
+      "lesson": "shutter",
+      "topic": 2,
+      "variant": 1,
+      "feedback": {
+        "1": "Cutting the time also cuts the light reaching the sensor, and dusk is already dim, so the dog looks dark.",
+        "2": "A long exposure does gather light, but the running dog crosses the frame meanwhile and turns into a streak."
+      }
+    },
+    {
+      "lesson": "aperture",
+      "topic": 0,
+      "variant": 0,
+      "feedback": {
+        "1": "A narrower opening cuts the light reaching the sensor, so a dark indoor photo would only get darker.",
+        "2": "Exposing longer would brighten the photo, but the question rules it out because a longer exposure brings back the blur."
+      }
+    },
+    {
+      "lesson": "aperture",
+      "topic": 0,
+      "variant": 1,
+      "feedback": {
+        "0": "The photo is already too light, and a longer exposure adds more light. The question also keeps the time fixed.",
+        "1": "A wider opening lets more light through in the same time, pushing a bright beach photo further towards white."
+      }
+    },
+    {
+      "lesson": "aperture",
+      "topic": 1,
+      "variant": 0,
+      "feedback": {
+        "0": "Treat the number as the bottom of a fraction. 1/11 is smaller than 1/5.6, so f/11 is the narrower opening.",
+        "1": "Different numbers on the same lens mean different openings. A quick check shows 1/5.6 and 1/11 are not equal."
+      }
+    },
+    {
+      "lesson": "aperture",
+      "topic": 1,
+      "variant": 1,
+      "feedback": {
+        "2": "The lesson shows f/4 and f/8 as two different circles on one lens, so the number describes the opening size.",
+        "0": "Compare the fractions for the same lens. One eighth is half of one quarter, so the opening gets narrower."
+      }
+    },
+    {
+      "lesson": "aperture",
+      "topic": 2,
+      "variant": 0,
+      "feedback": {
+        "0": "Narrowing the opening further lets even less light through, which deepens the darkness instead of recovering it.",
+        "1": "A shorter exposure gives the sensor less time to collect light, so the image would darken further."
+      }
+    },
+    {
+      "lesson": "aperture",
+      "topic": 2,
+      "variant": 1,
+      "feedback": {
+        "0": "More time open adds light, so a longer exposure brightens the shot. The risk to the outline comes from movement.",
+        "1": "Even a narrow aperture lets light in. The problem is how far the bus moves during the longer exposure."
+      }
+    },
+    {
+      "lesson": "framing",
+      "topic": 0,
+      "variant": 0,
+      "feedback": {
+        "2": "Nothing in the scene points upwards. Trace a line along the person's gaze and it runs sideways across the frame.",
+        "0": "The person faces left, away from the right edge. Eyes tend to follow a gaze, so they move into the picture."
+      }
+    },
+    {
+      "lesson": "framing",
+      "topic": 0,
+      "variant": 1,
+      "feedback": {
+        "0": "A subject facing right sends viewers' eyes towards the right edge, which is away from a temple on the left.",
+        "1": "A subject facing the lens points their gaze out at the viewer, so it leads eyes nowhere near the temple."
+      }
+    },
+    {
+      "lesson": "framing",
+      "topic": 1,
+      "variant": 0,
+      "feedback": {
+        "2": "The left side is where the cyclist has already been. Space there shows the past path, not where the cyclist can go.",
+        "0": "Even spacing treats both sides alike, but a moving cyclist needs more room on the side they are heading towards."
+      }
+    },
+    {
+      "lesson": "framing",
+      "topic": 1,
+      "variant": 1,
+      "feedback": {
+        "2": "Filling the frame also removes the room ahead, so the boat would seem about to leave the picture.",
+        "0": "Notice the bow almost touching the left edge. The boat seems about to sail out of the picture, whatever space sits behind."
+      }
+    },
+    {
+      "lesson": "framing",
+      "topic": 2,
+      "variant": 0,
+      "feedback": {
+        "2": "A runner in the centre still has room ahead. Compare that with a foot almost touching the front edge.",
+        "0": "Wide space ahead gives the runner somewhere to go, which feels open and easy rather than tense."
+      }
+    },
+    {
+      "lesson": "framing",
+      "topic": 2,
+      "variant": 1,
+      "feedback": {
+        "1": "A walker touching the edge ahead seems ready to step out of the picture, which builds tension instead of calm.",
+        "2": "With every gap behind, the walker is crowded against the edge ahead. That squeezed look reads as tense, not relaxed."
+      }
+    },
+    {
+      "lesson": "winds",
+      "topic": 0,
+      "variant": 0,
+      "feedback": {
+        "0": "West is where this air is heading. Wind names point back to the starting side, so check where the air began.",
+        "1": "This air moves along an east to west line and never involves the south, so a south name cannot fit."
+      }
+    },
+    {
+      "lesson": "winds",
+      "topic": 0,
+      "variant": 1,
+      "feedback": {
+        "1": "Wind names give the starting side. A north wind heads south, so a south wind must head the other way.",
+        "2": "A wind name does carry direction, the side it starts from. The lesson's north wind arrives from the north and heads south."
+      }
+    },
+    {
+      "lesson": "winds",
+      "topic": 1,
+      "variant": 0,
+      "feedback": {
+        "0": "Air from the west would push the free end east, not north. Turn the flag's direction around to find the starting side.",
+        "1": "An east wind carries a flag westwards. This flag points north, so look at the compass point directly behind it."
+      }
+    },
+    {
+      "lesson": "winds",
+      "topic": 1,
+      "variant": 1,
+      "feedback": {
+        "2": "Air arriving from the west carries smoke away from the west. Downwind is where the flag's free end points.",
+        "0": "Nothing in the scene pushes the smoke sideways. Smoke and the flag ride the same moving air."
+      }
+    },
+    {
+      "lesson": "winds",
+      "topic": 2,
+      "variant": 0,
+      "feedback": {
+        "2": "South is where the air is going, as the key says. Trace back to the arrow's tail to find its start.",
+        "0": "The arrow runs north to south, so its tail is on the north side. East is not on that line."
+      }
+    },
+    {
+      "lesson": "winds",
+      "topic": 2,
+      "variant": 1,
+      "feedback": {
+        "0": "Maps do not all follow one rule. If this key shows where air is going, every reading would come out backwards.",
+        "1": "This swaps one untested rule for another. On a map whose arrows show where air comes from, reversing turns every reading around."
+      }
+    },
+    {
+      "lesson": "clouds",
+      "topic": 0,
+      "variant": 0,
+      "feedback": {
+        "1": "Pressure falls as the air rises. With less pressure around the pocket, it can spread out instead of shrinking.",
+        "2": "Lower pressure lets rising air spread out, and spreading air cools, so neither its size nor its warmth stays fixed."
+      }
+    },
+    {
+      "lesson": "clouds",
+      "topic": 0,
+      "variant": 1,
+      "feedback": {
+        "0": "Only one pocket keeps its starting temperature. Expansion cools the rising one as the pressure around it falls.",
+        "1": "The claim that rising air heats up reverses the effect. Rising air expands, and expanding air cools."
+      }
+    },
+    {
+      "lesson": "clouds",
+      "topic": 1,
+      "variant": 0,
+      "feedback": {
+        "1": "The cold surface meets humid air on the outside. The water can collect there even if the glass stays sealed.",
+        "2": "Any ice sits inside the glass, not on its outside. The drops gather where humid air touches the cold surface."
+      }
+    },
+    {
+      "lesson": "clouds",
+      "topic": 1,
+      "variant": 1,
+      "feedback": {
+        "1": "Glass does not leak, and the same glass is used both days. Only the surrounding air changes, so look there.",
+        "2": "Melting speed does not explain where drops come from. The glass is equally cold both days, so look at the air."
+      }
+    },
+    {
+      "lesson": "clouds",
+      "topic": 2,
+      "variant": 0,
+      "feedback": {
+        "0": "Sunlight makes droplets show up, as a bright cloud does. Without droplets there is nothing for the light to scatter off.",
+        "1": "Rain is unnecessary for a cloud to become visible. Even tiny droplets hanging in the air can scatter light."
+      }
+    },
+    {
+      "lesson": "clouds",
+      "topic": 2,
+      "variant": 1,
+      "feedback": {
+        "2": "The plume comes straight out of the kettle, so it is made of water. The question is what form it takes.",
+        "0": "If vapour looked white by itself, the clear gap near the spout would look white too. It stays see-through."
+      }
+    },
+    {
+      "lesson": "rain",
+      "topic": 0,
+      "variant": 0,
+      "feedback": {
+        "1": "The air has already started climbing on the east side. Cooling can begin well before it reaches the top.",
+        "2": "The question puts the rising air on the east slope. The descent on the west side misses that cooling step."
+      }
+    },
+    {
+      "lesson": "rain",
+      "topic": 0,
+      "variant": 1,
+      "feedback": {
+        "0": "An east wind would climb the east slope first. The air in this example starts climbing on the west side.",
+        "1": "A wind running along the ridge would miss the climb described here. Trace the air uphill from the west."
+      }
+    },
+    {
+      "lesson": "rain",
+      "topic": 1,
+      "variant": 0,
+      "feedback": {
+        "1": "Little rain means the air kept most of its moisture. That air crosses the top still fairly wet.",
+        "2": "The same incoming wind can leave with different amounts of water. Count how much rain each slope removed from the air."
+      }
+    },
+    {
+      "lesson": "rain",
+      "topic": 1,
+      "variant": 1,
+      "feedback": {
+        "2": "Rain that falls reaches the ground on that slope. It cannot travel on with the air over the top.",
+        "0": "The far side is the drier one. Heavy rain on the wind-facing slope already shows that side gets plenty."
+      }
+    },
+    {
+      "lesson": "rain",
+      "topic": 2,
+      "variant": 0,
+      "feedback": {
+        "0": "The west side gets the climbing, cooling air that drops rain. That makes it the wetter side, not the drier one.",
+        "1": "The same air does cross, but it changes on the way. It loses water as rain in the west and arrives drier."
+      }
+    },
+    {
+      "lesson": "rain",
+      "topic": 2,
+      "variant": 1,
+      "feedback": {
+        "2": "Rising, cooling air is what forms droplets and rain. It makes a slope wetter, so it cannot explain a dry one.",
+        "0": "The air has climbed over a ridge. It lost some moisture as rain and now heads downhill."
+      }
+    },
+    {
+      "lesson": "baseline",
+      "topic": 0,
+      "variant": 0,
+      "feedback": {
+        "0": "12 is only 4 more than 8, which makes it one and a half times. Doubling means adding another full 8.",
+        "1": "A bar reaching 8 would match the first bar exactly, which shows an equal amount rather than twice as much."
+      }
+    },
+    {
+      "lesson": "baseline",
+      "topic": 0,
+      "variant": 1,
+      "feedback": {
+        "1": "15 and 30 are different values, so equal bars would hide the gap. From zero, each height should track its value.",
+        "2": "If larger values were stretched more, readers could not compare lengths. Check that 30 divided by 15 is 2, not 3."
+      }
+    },
+    {
+      "lesson": "baseline",
+      "topic": 1,
+      "variant": 0,
+      "feedback": {
+        "2": "A shared line helps only when it sits at zero. Here it sits at 40 and hides that much of each bar.",
+        "0": "Doubling the bar length doubles just the portion above 40. Doubling the full value of 50 would give 100."
+      }
+    },
+    {
+      "lesson": "baseline",
+      "topic": 1,
+      "variant": 1,
+      "feedback": {
+        "0": "Moving the starting line changes the visible lengths. Subtract 85 from each value to find the new lengths.",
+        "1": "Almost equal bars would have a ratio near one. These lengths are 5 and 15, a ratio of three."
+      }
+    },
+    {
+      "lesson": "baseline",
+      "topic": 2,
+      "variant": 0,
+      "feedback": {
+        "0": "Colour can draw the eye, but it cannot double a bar's length. Look at where each bar begins.",
+        "1": "Width can change the appearance of a bar. To check a claim about its height, trace it back to the axis."
+      }
+    },
+    {
+      "lesson": "baseline",
+      "topic": 2,
+      "variant": 1,
+      "feedback": {
+        "0": "The labels still read 90 and 100. Only the starting line moved, so no value was corrected.",
+        "1": "For the gap to grow, the values would need to move apart. Subtract 90 from 100 before and after."
+      }
+    },
+    {
+      "lesson": "rates",
+      "topic": 0,
+      "variant": 0,
+      "feedback": {
+        "2": "Even totals say nothing about the share. Check 6 out of 12 against 8 out of 20 as fractions.",
+        "0": "More finishers can come from a bigger group. Divide each count by its group size before comparing."
+      }
+    },
+    {
+      "lesson": "rates",
+      "topic": 0,
+      "variant": 1,
+      "feedback": {
+        "1": "A larger club can have more finishers and a lower rate. 30 of 300 is a smaller share than 20 of 40.",
+        "2": "Time measures speed, not how often people finished. A rate needs finishers counted against starters."
+      }
+    },
+    {
+      "lesson": "rates",
+      "topic": 1,
+      "variant": 0,
+      "feedback": {
+        "2": "Losses are still raw counts tied to different numbers of games, so they carry the same problem as wins.",
+        "0": "Raw wins ignore that one team played twice as many games. Divide each win count by games played first."
+      }
+    },
+    {
+      "lesson": "rates",
+      "topic": 1,
+      "variant": 1,
+      "feedback": {
+        "2": "The larger group also had ten times as many people. Scale 3 of 5 up by ten to get 30 of 50.",
+        "0": "A smaller group can have any pass rate. Three of five and thirty of fifty both give 60 percent."
+      }
+    },
+    {
+      "lesson": "rates",
+      "topic": 2,
+      "variant": 0,
+      "feedback": {
+        "0": "Group size alone says nothing about how many finished. A huge group could still have very few finishers.",
+        "1": "18 is more than 12, but it comes from a group three times bigger. Raw counts favour larger groups."
+      }
+    },
+    {
+      "lesson": "rates",
+      "topic": 2,
+      "variant": 1,
+      "feedback": {
+        "0": "A rate tells what share finished, not how many certificates to print. Each certificate goes to one person.",
+        "1": "Class size includes students who did not finish. The 42 non-finishers in the bigger class need no certificates."
+      }
+    },
+    {
+      "lesson": "trend",
+      "topic": 0,
+      "variant": 0,
+      "feedback": {
+        "1": "One step would land on 2 March if each step meant a day. The next label is 8 March.",
+        "2": "21 days runs from the first date to the last, across three steps. Divide it by the number of steps."
+      }
+    },
+    {
+      "lesson": "trend",
+      "topic": 0,
+      "variant": 1,
+      "feedback": {
+        "0": "Only the first step, 1 to 2 March, is one day. Subtract each pair of neighbouring dates to check the rest.",
+        "1": "Equal spacing on the page can hide unequal time. Trust the dates on the labels before comparing the distances."
+      }
+    },
+    {
+      "lesson": "trend",
+      "topic": 1,
+      "variant": 0,
+      "feedback": {
+        "0": "22 comes from adding 7 and 15, which gives a total. A change needs the gap between end and start.",
+        "1": "The line rises, so the change should be positive. A negative result comes from taking the end away from the start."
+      }
+    },
+    {
+      "lesson": "trend",
+      "topic": 1,
+      "variant": 1,
+      "feedback": {
+        "2": "Adding gives 41, yet the line never got near 41. A change measures the gap between 25 and 16.",
+        "0": "A falling line gives a negative change. Ending minus starting here is 16 minus 25, which is below zero."
+      }
+    },
+    {
+      "lesson": "trend",
+      "topic": 2,
+      "variant": 0,
+      "feedback": {
+        "2": "Moving both ways is normal for a line. No change would need the end to match the start, but this ends higher.",
+        "0": "One dip does not decide the whole path. Compare only the first and last points to judge the overall direction."
+      }
+    },
+    {
+      "lesson": "trend",
+      "topic": 2,
+      "variant": 1,
+      "feedback": {
+        "2": "The last stretch rises, but the period runs from 50 to 45. Judge by the end points, not the final move.",
+        "0": "Recovering to 45 still leaves the line 5 below where it began. No change would need a return to 50."
+      }
+    }
+  ],
+  "sha256": {
+    "learning/__init__.py": "ae08590bd1007e4743c7e7a04e83f58e080eeeba3b4685b4b86fcf3e0b1b7b1a",
+    "learning/clips.py": "753b2c5a594a447f53617ccf1f156e640aa38c92833abb4c5519dc8b6b237b21",
+    "learning/coach.py": "17cec21a9770e0cdd3a6fb181fdcd36487413045ed8a3d9f88c9f1cae24dc966",
+    "learning/encoding.py": "c16dc76aa2d7924e5b30e4a8be68c7cb6d55f1e696299ef9e73d023325c7c0b4",
+    "learning/excerpts.py": "554726f2091123ba3c8474e9b02d873cd37333669139f38ee6bf051b311e5cf2",
+    "learning/find.py": "e1abf8c7c50e9fb332e0795e366b4bc6e9cf70e269212c122f5e857f9c9cf5e3",
+    "learning/learner.py": "081c0104a02216a8e9144b29fbb03e04f9911ca80f2931ae1cd87e99f6b0a2d4",
+    "learning/lookup.py": "87813fce6f9e4e968bde077a59258be36fafe1b35aa4d15a05be3ffe028212a3",
+    "learning/materials.py": "f5a0e20528966aead6ca7a55c8ccfc64271726174fb6dff619a8e1d44439de2a",
+    "learning/moments.py": "37994364b060638b26e2e3733ce864a1acc49af5ac0688220482c22c28468d28",
+    "learning/passages.py": "4034e716918a5521cf77f3af550d7a9c6df56ca17f92e406756a36733d296708",
+    "learning/practice.py": "c138e02e86737b56d307b04da10617f6ce1a3f29fcace27aae3d483c00524e5a",
+    "learning/provider.py": "72218f755c146f4ae9d7a87a2472c188f85529d3947608b9a29666761362e101",
+    "learning/recommend.py": "01108c5473daef3c9fd78323c4189f22b4adc7a7dd42e389bc25edb8f45673d4",
+    "learning/recordings.py": "fd44317cd04479bae12cf69b03e0b81586d60889fea37502578ce19a0a234fb3",
+    "learning/retrieval.py": "9aba797f4254e59aafa30838e0c48266ea40ae084725230e5610e672128a2da8",
+    "learning/review.py": "489be6d0a1b3a1bb0c19f3984dad6f812b747241b5fbb046ce5cd88dc6f62abc",
+    "learning/routing.py": "aa4a36c1d15cea030f8e2001a78af41f2e469911cc107e6039a59ee7077c8b46",
+    "learning/segments.py": "244c0d909ff9498f8e574d5997119327f8116277f6257733684dbabc3dcf052d",
+    "learning/server.py": "7e23d32ca4a5f7ce3459e5d6de30625fa3eadb77223d6aec099baa337633db0f",
+    "learning/storage.py": "94b52e7ae80bfd0b961f2a404b5e8d8b746b305d6bf8318e2b35a0d448fc6897",
+    "learning/suggestions.py": "88b4fe5d1d47e570713d159341d1bdf2bcf6be9933cc50a3154169a132f10e3c",
+    "learning/tutor.py": "4745d8110d30be43d07b1635c179c768eb0a5dc49e3538589f1518e12e9b3856",
+    "evals/profiles/simulate.py": "80d49f85ca8dd500c716f1b3c6020aa6cb07aae0474d2605f28d10c7f677bb38"
+  }
+}

@@ -1,0 +1,67 @@
+{
+  "channel": "https://www.youtube.com/channel/UC_4NoVAkQzeSaxCgm-to25A",
+  "playlist": "https://www.youtube.com/playlist?list=PLU6SqdYcYsfIdsgzEZPlEz2PIn3gWgBtq",
+  "language": "hi",
+  "lectures": [
+    {
+      "id": "gp-b1",
+      "position": 6,
+      "watch": "https://www.youtube.com/watch?v=yh8ZLXQJA6o",
+      "captions_url": "https://api.freetranscriptapi.com/v1/transcript?video_url=yh8ZLXQJA6o&lang=hi",
+      "duration": 967,
+      "cues": 360,
+      "clipped": 2,
+      "sha256": "c25d0abd06fb575d68ae0d2b51067014e72d9ee7973721649219346a0ea2faa5"
+    },
+    {
+      "id": "gp-b2",
+      "position": 7,
+      "watch": "https://www.youtube.com/watch?v=sl5kFhpSGvY",
+      "captions_url": "https://api.freetranscriptapi.com/v1/transcript?video_url=sl5kFhpSGvY&lang=hi",
+      "duration": 1163,
+      "cues": 382,
+      "clipped": 0,
+      "sha256": "6cb9aaafb618ab532dcb5b7261d76f5c7829112288b9abaf0b5000769cac7ae0"
+    },
+    {
+      "id": "gp-b3",
+      "position": 8,
+      "watch": "https://www.youtube.com/watch?v=5nalI6_fw3M",
+      "captions_url": "https://api.freetranscriptapi.com/v1/transcript?video_url=5nalI6_fw3M&lang=hi",
+      "duration": 1120,
+      "cues": 402,
+      "clipped": 2,
+      "sha256": "30eff14690c93199b2fabe52e6a04fad9650f2386bf3fc42be3ff862d43cce4e"
+    },
+    {
+      "id": "gp-b4",
+      "position": 9,
+      "watch": "https://www.youtube.com/watch?v=elQvtmS0-90",
+      "captions_url": "https://api.freetranscriptapi.com/v1/transcript?video_url=elQvtmS0-90&lang=hi",
+      "duration": 950,
+      "cues": 333,
+      "clipped": 2,
+      "sha256": "8ef3c7c068aba1fe683e0beb7b31bb3d6f8aca810c14d49cbe5b084d6db2ef9a"
+    },
+    {
+      "id": "gp-b5",
+      "position": 11,
+      "watch": "https://www.youtube.com/watch?v=PFU5PvQFxg0",
+      "captions_url": "https://api.freetranscriptapi.com/v1/transcript?video_url=PFU5PvQFxg0&lang=hi",
+      "duration": 1154,
+      "cues": 418,
+      "clipped": 0,
+      "sha256": "f89a6239179e93039aab17dbae522f4c35f3ba2c87d55969df97fc945f3d78bf"
+    },
+    {
+      "id": "gp-b6",
+      "position": 15,
+      "watch": "https://www.youtube.com/watch?v=i3_zoP6BPLM",
+      "captions_url": "https://api.freetranscriptapi.com/v1/transcript?video_url=i3_zoP6BPLM&lang=hi",
+      "duration": 1113,
+      "cues": 353,
+      "clipped": 2,
+      "sha256": "a2c1702ec2ffff169f276e7fb4d55cd27ab4b4bbe100d65b66bed89e39afd072"
+    }
+  ]
+}

@@ -1,0 +1,598 @@
+{
+ "5d32db5eb724": {
+  "grade": "pass",
+  "why": "Works backwards: 11+t−10≥2 gives t=1; correct use of the measuring rule with a block."
+ },
+ "b93d4430c457": {
+  "grade": "weak",
+  "why": "Restates the 0.785 example; the 201-fuse check is trivial and teaches nothing new."
+ },
+ "40abcdcb89ac": {
+  "grade": "weak",
+  "why": "Correct (λ=3, 0.224) but only substitutes new numbers into the stated formula."
+ },
+ "394de3089f32": {
+  "grade": "weak",
+  "why": "Restates the stated rule that extra ideas don't count; trivial 2/4 example."
+ },
+ "bed75019b0b2": {
+  "grade": "pass",
+  "why": "Works backwards: 12=(−3)·h′ gives −4; feedback addresses the +4 sign error."
+ },
+ "bf9f8c718b89": {
+  "grade": "pass",
+  "why": "Correct: width 2 gives variance 1/3 for both; shows location does not affect spread."
+ },
+ "b063c2d395d5": {
+  "grade": "weak",
+  "why": "Key 3/2 correct (9/6), but feedback ignores the 9/4 variance-factor distractor; routine."
+ },
+ "d39182f63ee1": {
+  "grade": "pass",
+  "why": "Combines mean 4 and variance 1/3 to get (3,5); (4,6) and (2,6) each fail one constraint."
+ },
+ "e9ff503aaeed": {
+  "grade": "weak",
+  "why": "Repeats the example and ends with a question it never works out."
+ },
+ "1876ee79590c": {
+  "grade": "pass",
+  "why": "Correct new events: [0,2] gives 1/2 and [−2,−1] gives 1/4 within the support."
+ },
+ "b27cdd224cf9": {
+  "grade": "pass",
+  "why": "14+3i=26 gives 4 inner; distractor checks (29, 23) are correct."
+ },
+ "40fa3e3e7175": {
+  "grade": "wrong",
+  "why": "Ambiguous premise: '10s overlaps voice 3s' leaves overlap/voice length unclear; 'overlap adds no time' muddled."
+ },
+ "e38c1454150b": {
+  "grade": "weak",
+  "why": "Re-reads the shown expansion's last term; little beyond the worked example."
+ },
+ "2e46d61d2995": {
+  "grade": "pass",
+  "why": "Excluded [0,1.5] clipped by support; event length 2.5/4 = 5/8. Key correct."
+ },
+ "c3a63e51ee06": {
+  "grade": "weak",
+  "why": "Same solved problem with new number (8×3=24)."
+ },
+ "df40c2f7f6ae": {
+  "grade": "wrong",
+  "why": "Wrong key: −3 −4 = −7, then +5 = −2 (option 0), not 2."
+ },
+ "56a6be524974": {
+  "grade": "pass",
+  "why": "At x=0 both dimensions are 0, so dA = 0·0 + 0·1 = 0; a useful edge-case check."
+ },
+ "88dec25b4681": {
+  "grade": "pass",
+  "why": "Works backwards: 32−26 = 6 overlap, so speech starts at 12−6 = 6."
+ },
+ "9ae3cd58202b": {
+  "grade": "weak",
+  "why": "Repeats the x=1.5 worked example verbatim."
+ },
+ "df245b5c1248": {
+  "grade": "pass",
+  "why": "Works backwards: e^(−(t−6)/2)=e^(−1) gives t=8; 7 h distractor explained."
+ },
+ "407a1dd1129d": {
+  "grade": "wrong",
+  "why": "False premise: the visual says Photo selection is ticked, yet step 1 says it is not."
+ },
+ "baf29ae5c0be": {
+  "grade": "pass",
+  "why": "A gives −π/2; B with nonzero numerator over vanishing denominator has no finite limit."
+ },
+ "4d3e08411cf8": {
+  "grade": "pass",
+  "why": "Diagnoses an impossible report: B unfinished blocks C, so D cannot start."
+ },
+ "ae36301a944c": {
+  "grade": "weak",
+  "why": "Correct (12+20−5=27) but just the text's 'start earlier' example with new numbers."
+ },
+ "bbe5cf2c68be": {
+  "grade": "pass",
+  "why": "Correct clipping: [−2,0.5] gives 5/8 vs 1/2; difference 1/8."
+ },
+ "fc74ef50c096": {
+  "grade": "pass",
+  "why": "drum→moon→nectar→river; each distractor fails at an identified join."
+ },
+ "fa19e2b81afa": {
+  "grade": "weak",
+  "why": "Same conditional calculation with new cutoffs (e^(−1))."
+ },
+ "eca20b870692": {
+  "grade": "pass",
+  "why": "Infers both rules from observations; each distractor contradicted by C waiting or E/F together."
+ },
+ "cac40efb357e": {
+  "grade": "weak",
+  "why": "Repeats the 12+20−3=29 example."
+ },
+ "bd39ffdd6eb7": {
+  "grade": "pass",
+  "why": "Arc step ≈ rise/cosθ: 0.02 vs 0.04; correct new inference."
+ },
+ "a0cd171c4262": {
+  "grade": "weak",
+  "why": "Recaps the derivation; x=0 check trivial."
+ },
+ "9e5c43c9e70b": {
+  "grade": "pass",
+  "why": "Rises/0.02 give 0.71 and 0.8, matching cosine not sine; correct."
+ },
+ "4df6e4ca59b1": {
+  "grade": "pass",
+  "why": "g′(1)·2 = 6 and g′(4)·4 = 6; correct inner-slope offset."
+ },
+ "8680ef4931f5": {
+  "grade": "pass",
+  "why": "Far row for assistant = customer's bottom row; assistant's right = customer's left = Moss."
+ },
+ "03173fcbe79c": {
+  "grade": "pass",
+  "why": "5·3 − 4·2 = 7; handles the shrinking side's sign."
+ },
+ "a24978061fd5": {
+  "grade": "pass",
+  "why": "Gap 0.5 needs band width 2ε<0.5; only ε=0.2 rules it out."
+ },
+ "8cc7efdc417e": {
+  "grade": "pass",
+  "why": "Inner slope 2 at 0 for x²+2x, times cos0=1, gives 2; x² gives 0."
+ },
+ "ff5543d5edb2": {
+  "grade": "pass",
+  "why": "1−e^(−1/3) vs e^(−2/3)(1−e^(−1/3)); falling density explains it."
+ },
+ "4b0e0f5ed30c": {
+  "grade": "pass",
+  "why": "At side 0 the change is only h², so rate 0; correct contrast with side 1."
+ },
+ "780b0f0de73e": {
+  "grade": "pass",
+  "why": "Applies the rule to the visual: left gap 1 cm fails, right 2 cm just meets it."
+ },
+ "1c94482e39f6": {
+  "grade": "pass",
+  "why": "Width stays 8, variance 64/12 = 16/3; diagnoses the midpoint misconception."
+ },
+ "03d3a0895951": {
+  "grade": "pass",
+  "why": "(x²cos x)′ = 2x cos x − x² sin x; sign of cos′ handled."
+ },
+ "0c1970ebfe8d": {
+  "grade": "pass",
+  "why": "Equal λ=1 for both lots gives equal P(2); correct new inference."
+ },
+ "6abb78685d7b": {
+  "grade": "weak",
+  "why": "Repeats the x=3, dx=0.01 example."
+ },
+ "41bf265ed293": {
+  "grade": "weak",
+  "why": "Correct (−2cos1·0.01 ≈ −0.011) but same calculation at a new point; sign error not addressed."
+ },
+ "cf0ad7d2b7a0": {
+  "grade": "wrong",
+  "why": "Ambiguous: 0.1604 is the exact increase (best estimate), and its label 'corner as a second strip' is false."
+ },
+ "3746b633e054": {
+  "grade": "weak",
+  "why": "Restates the worked conditional ratio."
+ },
+ "f6f70addb7b1": {
+  "grade": "pass",
+  "why": "150 delivered, 1/5 needs 30, so 6 more; working backwards."
+ },
+ "cfa5a88a6779": {
+  "grade": "pass",
+  "why": "λ=3; at most two exceeds exactly two by e^(−3)(1+3)=4e^(−3)."
+ },
+ "2b7afce2cce4": {
+  "grade": "weak",
+  "why": "Same problem with r=1 (answer 1/2); a number change."
+ },
+ "a4c5bc3a50b4": {
+  "grade": "pass",
+  "why": "6 blue = 3 batches need 9 white, add 3; each error explained."
+ },
+ "06d791ad7513": {
+  "grade": "pass",
+  "why": "Correct mapping: M (customer far-left) becomes near-right, contradicting the report."
+ },
+ "b4474eb799f2": {
+  "grade": "pass",
+  "why": "Only F E D / C B A puts A bottom-right and D top-right."
+ },
+ "4610c512f548": {
+  "grade": "pass",
+  "why": "4cos4 vs 2cos4: same inner value, different inner slopes."
+ },
+ "42cfb173f703": {
+  "grade": "weak",
+  "why": "Same conditional calculation with new cutoffs (e^(−3/2))."
+ },
+ "1f8fa8191ece": {
+  "grade": "pass",
+  "why": "Shared block must satisfy both gaps (1 and 2 cm): 1 cm; combines constraints."
+ },
+ "94a0b3c14ba0": {
+  "grade": "weak",
+  "why": "Repeats the x=1.5 worked example and its sign remark."
+ },
+ "1ab396b27df6": {
+  "grade": "weak",
+  "why": "Restates both lecture results; final check is tautological."
+ },
+ "e6b4608ae308": {
+  "grade": "pass",
+  "why": "April 24/80 = 30%; worked consequence 24/70 ≈ 34% is correct."
+ },
+ "60912d6fd8be": {
+  "grade": "pass",
+  "why": "Works backwards: 6dt / (denominator) = −3 gives −2dt."
+ },
+ "9da83e09bcec": {
+  "grade": "weak",
+  "why": "Trivial np check; quote about (1−λ/n)^n does not support it."
+ },
+ "e60a585d593d": {
+  "grade": "pass",
+  "why": "Equal widths give equal variance 3 despite different means."
+ },
+ "e9b7ef6857f5": {
+  "grade": "pass",
+  "why": "r=1.5: right tail empty, left length 1.5 gives 3/8; r unique."
+ },
+ "8efee07fdc50": {
+  "grade": "pass",
+  "why": "Area rate = other side × rate: 3r vs 2r; correct contrast."
+ },
+ "1612c506a6a9": {
+  "grade": "weak",
+  "why": "Restates the half-turn; 'near row' is ambiguous about whose near."
+ },
+ "eb03decfccd5": {
+  "grade": "pass",
+  "why": "Same height 0.6 with cos ±0.8 means opposite x-coordinates."
+ },
+ "157602ea8a68": {
+  "grade": "weak",
+  "why": "Correct 13 s, but option labels state the method, giving the answer away."
+ },
+ "77fc96a2767b": {
+  "grade": "pass",
+  "why": "May: 30/150 = 20%; the 36-ideas error gives 24%."
+ },
+ "77b3418e6579": {
+  "grade": "pass",
+  "why": "April 24/80 = 30%, contrasted with the 24% sent-based error."
+ },
+ "e854df9e125d": {
+  "grade": "weak",
+  "why": "Repeats the 5/2 + 1/2 example."
+ },
+ "8c6c66aa664a": {
+  "grade": "pass",
+  "why": "2/8 = 25% vs 2/10 = 20%; equal replies, different rates."
+ },
+ "609345fa0503": {
+  "grade": "pass",
+  "why": "Expands to 12+6h+h²; at h=0.1 gives 12.61, which approaches 12."
+ },
+ "7a4caa6ccd1e": {
+  "grade": "pass",
+  "why": "Snow (customer near-right) becomes assistant far-left."
+ },
+ "1d8e417c6758": {
+  "grade": "pass",
+  "why": "λ=3 gives 0.224, λ=2 gives 0.271; the 50-fuse batch is likelier."
+ },
+ "6fdfb8981787": {
+  "grade": "weak",
+  "why": "Repeats the 0.06/0.0001 example."
+ },
+ "911692ad98c2": {
+  "grade": "pass",
+  "why": "Strips 4+6 = 10 plus corner 2 = 12; corner-twice error gives 14."
+ },
+ "c26652485a6a": {
+  "grade": "weak",
+  "why": "Same interval calculation with a new endpoint."
+ },
+ "37e128e16a4d": {
+  "grade": "weak",
+  "why": "Recaps the derivation; x=2 check trivial."
+ },
+ "8378556c06dd": {
+  "grade": "weak",
+  "why": "Correct, but the visual-tick quote does not support the deciding rule; one distractor is implausible."
+ },
+ "54e2ac39bd72": {
+  "grade": "pass",
+  "why": "Contrasts blank (0 delivered) with 0% (1 delivered, no replies)."
+ },
+ "aed49aed9950": {
+  "grade": "pass",
+  "why": "|X|≥1.5 has length 1, giving 1/4 < 1/2."
+ },
+ "34ea7e2a275d": {
+  "grade": "pass",
+  "why": "0.8^10 = .107, 0.98^100 = .133, both tend to e^(−2); correct."
+ },
+ "9556278b4bce": {
+  "grade": "pass",
+  "why": "No point mass at 2 for a continuous density, so the +0.03 is impossible."
+ },
+ "4fdb47c9da95": {
+  "grade": "pass",
+  "why": "Works backwards: 21−13 = 8; 'write 7' gives 20."
+ },
+ "b0ccb04bb832": {
+  "grade": "pass",
+  "why": "P5/P4 = λ/5 = 1 gives λ=5; e^(−5) ≈ 0.0067 matches."
+ },
+ "3eec89878fb7": {
+  "grade": "pass",
+  "why": "Headline and Caption both ready; Layout waits for both."
+ },
+ "351dcba0f5a4": {
+  "grade": "weak",
+  "why": "A/B undefined; the setup is unclear, and 'A can keep 00:10' undercuts the phrase-anchor advice."
+ },
+ "079dd9dec015": {
+  "grade": "weak",
+  "why": "Only computes the two gaps shown in the visual."
+ },
+ "78a73542a36a": {
+  "grade": "weak",
+  "why": "Correct, but only the key option carries the computed numbers, giving it away."
+ },
+ "d16df7936e20": {
+  "grade": "pass",
+  "why": "Sample stays at 9 cm: gap rises from 2 to 4 cm; 'lifts both' error addressed."
+ },
+ "9f5de539fdb3": {
+  "grade": "weak",
+  "why": "Same Poisson substitution with new numbers (λ=2)."
+ },
+ "b6f70f6083b4": {
+  "grade": "pass",
+  "why": "Caption ready since both inputs are ticked; Layout still waits on two jobs."
+ },
+ "0e1a1e8f49e0": {
+  "grade": "pass",
+  "why": "'then' and 'before noon' each occur once and bracket the second copy."
+ },
+ "fd230c53a148": {
+  "grade": "pass",
+  "why": "Keeping the anchors removes ', at dawn,' and gives 'We met at dawn in June'."
+ },
+ "8d0a138927e4": {
+  "grade": "wrong",
+  "why": "Ambiguous 'shift and trim 3 seconds' (which end?) decides the outcome; off the overlap point."
+ },
+ "8b9b9fac9332": {
+  "grade": "wrong",
+  "why": "False: Snow is in the customer's near row, so it is farthest from the assistant, not nearest."
+ },
+ "cc136ad5161a": {
+  "grade": "pass",
+  "why": "At θ=0, cos0=1: zero height but slope 1."
+ },
+ "8f6b08432c13": {
+  "grade": "pass",
+  "why": "λ=2 means p = 2/80 = 0.025; the 0.05 error is explained."
+ },
+ "9239dc697348": {
+  "grade": "weak",
+  "why": "The definition is a lookup; the correct option restates the quote."
+ },
+ "b03c2d26ead2": {
+  "grade": "pass",
+  "why": "48.7% and 25.0% check out; unequal chances over equal widths."
+ },
+ "7f19db845d72": {
+  "grade": "weak",
+  "why": "Repeats the 3/4 calculation; the complement check adds little."
+ },
+ "fabc0cc1ce50": {
+  "grade": "weak",
+  "why": "A single subtraction (12−11); feedback addresses no error."
+ },
+ "3176fd2bcd5d": {
+  "grade": "pass",
+  "why": "Half-turn gives Yew/Oak; L-R flip gives Pine/Fir and vertical flip gives Fir/Pine."
+ },
+ "691c4d1f291c": {
+  "grade": "weak",
+  "why": "Restates the definition and the jump example."
+ },
+ "7fa562d4731d": {
+  "grade": "weak",
+  "why": "Same overlap calculation with new numbers (28)."
+ },
+ "69bb232b6d41": {
+  "grade": "weak",
+  "why": "Repeats the 29-second example."
+ },
+ "259f72d598fe": {
+  "grade": "pass",
+  "why": "Reported 6 comes from checking only the right side; averaging gives 5."
+ },
+ "c98b88c289ae": {
+  "grade": "wrong",
+  "why": "Wrong key: limit is π/(4) (cos2π=+1), option 0; the explanation even contradicts the key."
+ },
+ "1f2156c30b37": {
+  "grade": "weak",
+  "why": "Correct (0.08 cos4) but the same chain-rule calculation at a new point."
+ },
+ "2eaa837db394": {
+  "grade": "pass",
+  "why": "Copy releases Proof and Art in parallel; Release waits on both."
+ },
+ "28d3299e1b92": {
+  "grade": "wrong",
+  "why": "False: 'met at dawn' occurs once in the transcript (only 'at dawn' repeats)."
+ },
+ "384e307fa444": {
+  "grade": "weak",
+  "why": "Trivial: 13+1−11 = 3; the gap already met 2 cm before the block."
+ },
+ "c5ffa88d757e": {
+  "grade": "pass",
+  "why": "Width 6 and midpoint 5 give (2,8); other intervals fail variance."
+ },
+ "48efdc6c5a33": {
+  "grade": "weak",
+  "why": "Repeats the product-rule derivation."
+ },
+ "5a1263f1b08a": {
+  "grade": "pass",
+  "why": "At most one = e^(−2)(1+2); (1+2+2) is at most two."
+ },
+ "820084cf9788": {
+  "grade": "pass",
+  "why": "'left early' and 'then stopped' are unique and bracket the second 'early'."
+ },
+ "72b22da4c16a": {
+  "grade": "pass",
+  "why": "cos(2π/3) = −1/2, so sine falls despite a positive height."
+ },
+ "7b634a23a1f1": {
+  "grade": "weak",
+  "why": "Repeats the worked −π/2 example."
+ },
+ "89a3c1a22628": {
+  "grade": "pass",
+  "why": "Limit ignores x=0: f(0)=4 or undefined, both limits are 9."
+ },
+ "a6ec50552b79": {
+  "grade": "weak",
+  "why": "Same fuse problem with 3% (λ=6); a number change."
+ },
+ "437812e19f65": {
+  "grade": "weak",
+  "why": "Restates the three definitions."
+ },
+ "58b573fa8108": {
+  "grade": "weak",
+  "why": "Restates the derivation; slope 1 at 0 is already in the section."
+ },
+ "5df87353df2b": {
+  "grade": "pass",
+  "why": "Both λ=1, so the probabilities are equal; the rate and size errors offset."
+ },
+ "c179ddcfb84d": {
+  "grade": "weak",
+  "why": "Same two-strip estimate with new numbers (0.24)."
+ },
+ "36fb88bb6588": {
+  "grade": "pass",
+  "why": "Rate×time = 1 explains e^(−1); flags the omitted-rate error."
+ },
+ "8ec87eac07ad": {
+  "grade": "wrong",
+  "why": "Two defensible answers: White, blue, red also fits every rule (one white, adjacent stripes differ)."
+ },
+ "d6f9de12a544": {
+  "grade": "weak",
+  "why": "Repeats the worked −π/2 example."
+ },
+ "3c5da1ba289b": {
+  "grade": "weak",
+  "why": "Restates SD formula; doubling consequence trivial."
+ },
+ "bf01256924bc": {
+  "grade": "wrong",
+  "why": "Unsupported: four marks don't prove a lever or force the fifth to be green."
+ },
+ "c2acf6613670": {
+  "grade": "wrong",
+  "why": "Ambiguous: second sentence isn't a verbatim repeat; keeping both anchors leaves 'in June. in July.'"
+ },
+ "0b87c0ea7bee": {
+  "grade": "pass",
+  "why": "5 = 3(−1) + 4w′ gives w′ = 2; the 1.25 check is correct."
+ },
+ "836867eadfe2": {
+  "grade": "weak",
+  "why": "Correct π/4 but the same worked limit at x=2; sign error not addressed."
+ },
+ "b86635c1ae2b": {
+  "grade": "weak",
+  "why": "Trivial reading of arrow direction."
+ },
+ "1f0618e99ff5": {
+  "grade": "weak",
+  "why": "Restates the derivation."
+ },
+ "7c172ae88282": {
+  "grade": "pass",
+  "why": "Denominators 2dx vs dx give −π/2 and −π."
+ },
+ "ca716153a22d": {
+  "grade": "pass",
+  "why": "0.10−0.06 = 0.04 vs 0; conditional 40% vs 0 is correct."
+ },
+ "e3902c50e5d3": {
+  "grade": "pass",
+  "why": "0.632 vs 0.233, so the report is impossible; falling density explained."
+ },
+ "4668f015f7dc": {
+  "grade": "pass",
+  "why": "Outputs are below 6.2, so a small band around 6.25 is empty; f(0) is irrelevant."
+ },
+ "aff2f31c1909": {
+  "grade": "pass",
+  "why": "0.41−0.40 = 1.01−1.00 = 0.01 = corner (0.1)²."
+ },
+ "b3191e667796": {
+  "grade": "pass",
+  "why": "16/80 = 20% vs 20/125 = 16%."
+ },
+ "2cfe30946991": {
+  "grade": "pass",
+  "why": "−π dx/dx² = −π/dx, which is unbounded negative."
+ },
+ "77dad13fb581": {
+  "grade": "weak",
+  "why": "A rule lookup; the key option states 'derivative of sine is cosine'."
+ },
+ "1fe051226f87": {
+  "grade": "pass",
+  "why": "Exact gain 9−4 = 5 = strips 4 + corner 1."
+ },
+ "c3f4b5155f01": {
+  "grade": "weak",
+  "why": "Repeats the algebra; (0,2) check trivial."
+ },
+ "dc4efaa46775": {
+  "grade": "pass",
+  "why": "16 rings make 8 pairs, so ring 17 shows the moon; a new inference."
+ },
+ "cf273a5c7e43": {
+  "grade": "weak",
+  "why": "Repeats the worked ratio."
+ },
+ "4a5ecca20697": {
+  "grade": "weak",
+  "why": "Repeats the derivation."
+ },
+ "9cfa1709ad77": {
+  "grade": "pass",
+  "why": "Disjoint events give 0; contrasts the cutoff-gap shortcut."
+ },
+ "501b2c43e882": {
+  "grade": "pass",
+  "why": "Light alone doesn't identify the cord; with blue loose, red must be down."
+ }
+}

@@ -1,0 +1,67 @@
+{
+  "dev": "c303434dc4ddde19907f240fff3849788e906dd17e48252f2bdcb7d76450c1e1",
+  "encoder": {
+    "revision": "daa72c51243991dfcaf9f9137d2c573d8f7790c0",
+    "sha256": {
+      "config.json": "8d011bfe08b5e345bbe0b81e5c6fd02c381920b345b986047bc2a33ce7b90d1d",
+      "onnx/model_q4.onnx": "f9eeba97acddf139b8ee2ddf04bc30dceafa88de93fadf74d7644e0d61a477a9",
+      "onnx/model_q4.onnx_data": "c3975f2d1ab7a1878ae31a7d7a9b7804a827aff3800b60dfceafce21cac3df49",
+      "onnx/vision_encoder_quantized.onnx": "bb0de2df53a2448a32dc7908a187c168c8afd514d4d6f674f7f46024875fa4e3",
+      "onnx/vision_encoder_quantized.onnx_data": "3dabd69c0a36e9a8771ad82030dde74daa5a0e02b7047a5d3f3382b1137bab89",
+      "processor_config.json": "168f6a08522f3ce5dea596d94d003af2fd691742d4f41fe1f9d8cce76bfbf69c",
+      "tokenizer.json": "4d777ef5bdc1aa36227abdfb77c3e49e7b9c892d16e1b6bda41c393504828be4",
+      "tokenizer_config.json": "17bd5d6e9364ca49a534e1502076593317c298d4a663623091ed45388f004874"
+    }
+  },
+  "hashes": {
+    "evals/lecture/prepare.py": "1ac1fe5ae25524b4667a89842701e653a917a6d1f3a0362debb2067c5ee2ea76",
+    "evals/lecture/queries.py": "9eb595433efb6f2d99612f0ccc26f150851a0519377f7fc92818cff60a78b069",
+    "evals/lecture/timelines.py": "e1498f2d69b7d967ec27b7f347a1c4819dca362d7bf14cfd2c37affc91fcce78",
+    "evals/moments/gp/fetch.py": "21fd4c433cccd76e1f17855436c3686e749d50ec528b37047dca43653bf56f26",
+    "evals/pause/PROTOCOL.md": "7f1e98b2e59bb58f012fd00ba470fc760eec2a752ee19b2245ca28407ec13bd3",
+    "evals/pause/data.py": "ee81abbb53029dce3156604dbc395b952ab691e5696541e7928d718346cb0903",
+    "evals/pause/decision.py": "9d889409c2b825fb4e996909563ab0f8af552a334f13a907a49f97bc7bb0cadc",
+    "evals/pause/documents.json": "c83ca4396d706c18504b9c639ed338a0fa3f9bfa9d8f064a2c004ee00645f9ea",
+    "evals/pause/gp/fetch.py": "fb0333d2ec9bea632f77e77bd1214ed199a501fa11767d497b74563dbfff87c9",
+    "evals/pause/gp/sources.json": "e065dd288193ec8f1bee383fbf35a78e6d5f69c030cf2adb781ff5b1540af869",
+    "evals/pause/probes/p1.json": "b0fcdbd2b51fe4f020c9e92fb114968911ca1abcf5955a6fa2e8253c12eb3c17",
+    "evals/pause/probes/p2.json": "f8c4e59132771e5d018f3a6fc2f4256a11c2e576314c0d1f027ca0bd73397631",
+    "evals/pause/probes/p3.json": "4b12489edc6fe0454ba1a759741a6238e56332cb576f147d4814474f12b3ff48",
+    "evals/pause/run.py": "c090f8c0626f71b831893baf2c0de65b4698ad3b233059290079077f6be6e39c",
+    "evals/pause/scoring.py": "235ac1449ce17b562f7b377e0dc4552471d6fa410b26e4cb283c25723c606ec0",
+    "evals/pause/study.py": "477f713f1df5e55415918f2a1be68b6615400376d7b92ae90aece4303a5a2c83",
+    "evals/pause/tb/fetch.py": "968ee618a970cda540495e7d56d2e47997918ce707a6293d1e657d8b1e00caca",
+    "evals/pause/tb/sources.json": "08bcec8240bbffe8a42dade8dec57f77b4577c30b9c0233eeceba3905f5bdb09",
+    "learning/encoding.py": "c16dc76aa2d7924e5b30e4a8be68c7cb6d55f1e696299ef9e73d023325c7c0b4",
+    "learning/recordings.py": "fd44317cd04479bae12cf69b03e0b81586d60889fea37502578ce19a0a234fb3",
+    "learning/retrieval.py": "9aba797f4254e59aafa30838e0c48266ea40ae084725230e5610e672128a2da8",
+    "learning/segments.py": "244c0d909ff9498f8e574d5997119327f8116277f6257733684dbabc3dcf052d"
+  },
+  "settings": {
+    "learner": {
+      "intercept": -8.336128005889865,
+      "rows": 120,
+      "weights": [
+        6.910422381899242,
+        7.8490899456047885,
+        0.14653832216489518,
+        14.264224630317683,
+        6.620004499080991
+      ]
+    },
+    "minimum": {
+      "adjusted": 0.886687048536345,
+      "all": 0.0,
+      "archive": 0.7392835021018982,
+      "difference": 0.1270211802588569,
+      "half": 0.46252983146243626,
+      "individual": 0.7904052138328552,
+      "learned": -0.44427455000386473,
+      "peak": 0.7904052138328552,
+      "recent": 0.0,
+      "standard": 2.5654738951722496
+    },
+    "selected": "peak"
+  },
+  "time": "2026-12-18T18:19:30.376487+00:00"
+}

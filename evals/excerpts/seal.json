@@ -1,0 +1,2562 @@
+{
+  "files": {
+    "content/catalog.json": "5bd87fe074391d2069a310b0b967c1c8fbb0d1476bb1e626ea1589e2fc2f5d8a",
+    "evals/discovery/queries.json": "1a5a9beee01bebe48395b82f7e417cff5072080b4d9caa513941d05c55ed73da",
+    "evals/discovery/results.json": "6c3dc6781607dd8e7767e0864062e9acf1e2e6d53a9c4efcd6c3f5bdee835528",
+    "evals/excerpts/PROTOCOL.md": "062a48b39a64899516576b31f540d1b81abe80471b9662fd6d5faebe9e82dca7",
+    "evals/excerpts/judge.py": "ba877d63d1af837bb805f138ee8966057c55836cdf0fb2ca74be7f2b61332d21",
+    "evals/excerpts/lines.json": "9b8d76de8bd8dec54d3de97908d65f40703e80118d4d25f4605180bbbe7a2cd4",
+    "evals/excerpts/packet.py": "e8c57490591fb41f4f575f617f85d5f5fa35985c25b3196c453680ea58a17531",
+    "evals/profiles/search-flow.json": "a131ea3cbc8bc9658342c8b643e9a60cc1e53d6af32e96edc765eadb7f871341",
+    "learning/encoding.py": "c16dc76aa2d7924e5b30e4a8be68c7cb6d55f1e696299ef9e73d023325c7c0b4",
+    "learning/excerpts.py": "554726f2091123ba3c8474e9b02d873cd37333669139f38ee6bf051b311e5cf2",
+    "learning/find.py": "e1abf8c7c50e9fb332e0795e366b4bc6e9cf70e269212c122f5e857f9c9cf5e3",
+    "scripts/build_excerpts.py": "3e2b03a3ed24ecd84e6e89850afdb76ef613a4acc78e4584a8c35fa9bc8df4a9"
+  },
+  "packets": {
+    "a": "4ecc8d4b78750cabe4bd7928d350ece077df87c7c9acf752fdbf20d10cbb30f3",
+    "b": "6301df912b8845dcdf7f2df20d2aa1d8453bd1cce3e4316ca8ac5d55babf960f"
+  },
+  "predictions": [
+    {
+      "choices": {
+        "first": 0,
+        "last": 2,
+        "selected": 3,
+        "visual": 3
+      },
+      "flags": [
+        "primary",
+        "returned"
+      ],
+      "id": 1,
+      "key": "contours.1",
+      "kind": "visual"
+    },
+    {
+      "choices": {
+        "first": 0,
+        "last": 1,
+        "selected": 2,
+        "visual": 2
+      },
+      "flags": [
+        "earlier"
+      ],
+      "id": 1,
+      "key": "contours.0",
+      "kind": "visual"
+    },
+    {
+      "choices": {
+        "first": 0,
+        "last": 1,
+        "selected": 0,
+        "visual": 2
+      },
+      "flags": [
+        "primary",
+        "returned"
+      ],
+      "id": 4,
+      "key": "eclipse.1",
+      "kind": "en"
+    },
+    {
+      "choices": {
+        "first": 0,
+        "last": 2,
+        "selected": 3,
+        "visual": 3
+      },
+      "flags": [
+        "earlier"
+      ],
+      "id": 4,
+      "key": "eclipse.0",
+      "kind": "en"
+    },
+    {
+      "choices": {
+        "first": 0,
+        "last": 1,
+        "selected": 0,
+        "visual": 2
+      },
+      "flags": [
+        "primary",
+        "returned"
+      ],
+      "id": 5,
+      "key": "rain.0",
+      "kind": "hinglish"
+    },
+    {
+      "choices": {
+        "first": 0,
+        "last": 1,
+        "selected": 2,
+        "visual": 2
+      },
+      "flags": [
+        "primary",
+        "returned"
+      ],
+      "id": 6,
+      "key": "prism.0",
+      "kind": "visual"
+    },
+    {
+      "choices": {
+        "first": 0,
+        "last": 2,
+        "selected": 1,
+        "visual": 3
+      },
+      "flags": [
+        "unlabelled"
+      ],
+      "id": 6,
+      "key": "prism.1",
+      "kind": "visual"
+    },
+    {
+      "choices": {
+        "first": 0,
+        "last": 1,
+        "selected": 2,
+        "visual": 2
+      },
+      "flags": [
+        "primary",
+        "returned"
+      ],
+      "id": 7,
+      "key": "aperture.1",
+      "kind": "visual"
+    },
+    {
+      "choices": {
+        "first": 0,
+        "last": 1,
+        "selected": 2,
+        "visual": 2
+      },
+      "flags": [
+        "primary",
+        "returned"
+      ],
+      "id": 8,
+      "key": "mirror.1",
+      "kind": "visual"
+    },
+    {
+      "choices": {
+        "first": 0,
+        "last": 1,
+        "selected": 2,
+        "visual": 2
+      },
+      "flags": [
+        "earlier"
+      ],
+      "id": 8,
+      "key": "mirror.0",
+      "kind": "visual"
+    },
+    {
+      "choices": {
+        "first": 0,
+        "last": 1,
+        "selected": 0,
+        "visual": 2
+      },
+      "flags": [
+        "primary"
+      ],
+      "id": 9,
+      "key": "framing.2",
+      "kind": "hi"
+    },
+    {
+      "choices": {
+        "first": 0,
+        "last": 1,
+        "selected": 0,
+        "visual": 2
+      },
+      "flags": [
+        "primary"
+      ],
+      "id": 10,
+      "key": "clouds.1",
+      "kind": "hinglish"
+    },
+    {
+      "choices": {
+        "first": 0,
+        "last": 1,
+        "selected": 2,
+        "visual": 2
+      },
+      "flags": [
+        "primary",
+        "returned"
+      ],
+      "id": 12,
+      "key": "scale.2",
+      "kind": "visual"
+    },
+    {
+      "choices": {
+        "first": 0,
+        "last": 2,
+        "selected": 1,
+        "visual": 3
+      },
+      "flags": [
+        "earlier"
+      ],
+      "id": 12,
+      "key": "scale.1",
+      "kind": "visual"
+    },
+    {
+      "choices": {
+        "first": 0,
+        "last": 2,
+        "selected": 2,
+        "visual": 3
+      },
+      "flags": [
+        "primary",
+        "returned"
+      ],
+      "id": 13,
+      "key": "rates.0",
+      "kind": "hi"
+    },
+    {
+      "choices": {
+        "first": 0,
+        "last": 1,
+        "selected": 1,
+        "visual": 2
+      },
+      "flags": [
+        "primary",
+        "returned"
+      ],
+      "id": 14,
+      "key": "rain.1",
+      "kind": "en"
+    },
+    {
+      "choices": {
+        "first": 0,
+        "last": 1,
+        "selected": 0,
+        "visual": 2
+      },
+      "flags": [
+        "earlier"
+      ],
+      "id": 14,
+      "key": "rain.0",
+      "kind": "en"
+    },
+    {
+      "choices": {
+        "first": 0,
+        "last": 1,
+        "selected": 0,
+        "visual": 2
+      },
+      "flags": [
+        "primary"
+      ],
+      "id": 15,
+      "key": "shutter.2",
+      "kind": "hinglish"
+    },
+    {
+      "choices": {
+        "first": 0,
+        "last": 1,
+        "selected": 2,
+        "visual": 2
+      },
+      "flags": [
+        "primary",
+        "returned"
+      ],
+      "id": 16,
+      "key": "shutter.0",
+      "kind": "visual"
+    },
+    {
+      "choices": {
+        "first": 0,
+        "last": 2,
+        "selected": 2,
+        "visual": 3
+      },
+      "flags": [
+        "primary",
+        "returned"
+      ],
+      "id": 17,
+      "key": "rain.2",
+      "kind": "hi"
+    },
+    {
+      "choices": {
+        "first": 0,
+        "last": 1,
+        "selected": 0,
+        "visual": 2
+      },
+      "flags": [
+        "earlier"
+      ],
+      "id": 17,
+      "key": "rain.0",
+      "kind": "hi"
+    },
+    {
+      "choices": {
+        "first": 0,
+        "last": 1,
+        "selected": 0,
+        "visual": 2
+      },
+      "flags": [
+        "primary",
+        "returned"
+      ],
+      "id": 18,
+      "key": "contours.0",
+      "kind": "hi"
+    },
+    {
+      "choices": {
+        "first": 0,
+        "last": 1,
+        "selected": 2,
+        "visual": 2
+      },
+      "flags": [
+        "primary",
+        "returned"
+      ],
+      "id": 20,
+      "key": "prism.2",
+      "kind": "en"
+    },
+    {
+      "choices": {
+        "first": 0,
+        "last": 2,
+        "selected": 3,
+        "visual": 3
+      },
+      "flags": [
+        "earlier",
+        "unlabelled"
+      ],
+      "id": 20,
+      "key": "prism.1",
+      "kind": "en"
+    },
+    {
+      "choices": {
+        "first": 0,
+        "last": 1,
+        "selected": 1,
+        "visual": 2
+      },
+      "flags": [
+        "primary",
+        "returned"
+      ],
+      "id": 21,
+      "key": "baseline.0",
+      "kind": "en"
+    },
+    {
+      "choices": {
+        "first": 0,
+        "last": 2,
+        "selected": 2,
+        "visual": 3
+      },
+      "flags": [
+        "primary"
+      ],
+      "id": 22,
+      "key": "eclipse.0",
+      "kind": "hinglish"
+    },
+    {
+      "choices": {
+        "first": 0,
+        "last": 1,
+        "selected": 2,
+        "visual": 2
+      },
+      "flags": [
+        "primary",
+        "returned"
+      ],
+      "id": 23,
+      "key": "bearing.0",
+      "kind": "visual"
+    },
+    {
+      "choices": {
+        "first": 0,
+        "last": 0,
+        "selected": 0,
+        "visual": 1
+      },
+      "flags": [
+        "primary",
+        "returned"
+      ],
+      "id": 24,
+      "key": "bearing.2",
+      "kind": "hi"
+    },
+    {
+      "choices": {
+        "first": 0,
+        "last": 1,
+        "selected": 1,
+        "visual": 2
+      },
+      "flags": [
+        "earlier"
+      ],
+      "id": 24,
+      "key": "bearing.1",
+      "kind": "hi"
+    },
+    {
+      "choices": {
+        "first": 0,
+        "last": 2,
+        "selected": 3,
+        "visual": 3
+      },
+      "flags": [
+        "primary",
+        "returned"
+      ],
+      "id": 26,
+      "key": "scale.1",
+      "kind": "hi"
+    },
+    {
+      "choices": {
+        "first": 0,
+        "last": 2,
+        "selected": 0,
+        "visual": 3
+      },
+      "flags": [
+        "primary",
+        "returned"
+      ],
+      "id": 27,
+      "key": "phases.2",
+      "kind": "en"
+    },
+    {
+      "choices": {
+        "first": 0,
+        "last": 2,
+        "selected": 0,
+        "visual": 3
+      },
+      "flags": [
+        "earlier"
+      ],
+      "id": 27,
+      "key": "phases.1",
+      "kind": "en"
+    },
+    {
+      "choices": {
+        "first": 0,
+        "last": 1,
+        "selected": 0,
+        "visual": 2
+      },
+      "flags": [
+        "primary"
+      ],
+      "id": 28,
+      "key": "clouds.0",
+      "kind": "hi"
+    },
+    {
+      "choices": {
+        "first": 0,
+        "last": 1,
+        "selected": 0,
+        "visual": 2
+      },
+      "flags": [
+        "unlabelled"
+      ],
+      "id": 28,
+      "key": "rain.0",
+      "kind": "hi"
+    },
+    {
+      "choices": {
+        "first": 0,
+        "last": 1,
+        "selected": 0,
+        "visual": 2
+      },
+      "flags": [
+        "primary"
+      ],
+      "id": 29,
+      "key": "clouds.0",
+      "kind": "visual"
+    },
+    {
+      "choices": {
+        "first": 0,
+        "last": 2,
+        "selected": 3,
+        "visual": 3
+      },
+      "flags": [
+        "primary",
+        "returned"
+      ],
+      "id": 30,
+      "key": "trend.1",
+      "kind": "visual"
+    },
+    {
+      "choices": {
+        "first": 0,
+        "last": 2,
+        "selected": 3,
+        "visual": 3
+      },
+      "flags": [
+        "primary",
+        "returned"
+      ],
+      "id": 31,
+      "key": "phases.2",
+      "kind": "visual"
+    },
+    {
+      "choices": {
+        "first": 0,
+        "last": 2,
+        "selected": 3,
+        "visual": 3
+      },
+      "flags": [
+        "earlier",
+        "unlabelled"
+      ],
+      "id": 31,
+      "key": "phases.0",
+      "kind": "visual"
+    },
+    {
+      "choices": {
+        "first": 0,
+        "last": 1,
+        "selected": 1,
+        "visual": 2
+      },
+      "flags": [
+        "primary",
+        "returned"
+      ],
+      "id": 32,
+      "key": "bearing.0",
+      "kind": "hinglish"
+    },
+    {
+      "choices": {
+        "first": 0,
+        "last": 2,
+        "selected": 3,
+        "visual": 3
+      },
+      "flags": [
+        "primary",
+        "returned"
+      ],
+      "id": 33,
+      "key": "mixing.2",
+      "kind": "visual"
+    },
+    {
+      "choices": {
+        "first": 0,
+        "last": 2,
+        "selected": 1,
+        "visual": 3
+      },
+      "flags": [
+        "earlier"
+      ],
+      "id": 33,
+      "key": "mixing.1",
+      "kind": "visual"
+    },
+    {
+      "choices": {
+        "first": 0,
+        "last": 2,
+        "selected": 2,
+        "visual": 3
+      },
+      "flags": [
+        "primary",
+        "returned"
+      ],
+      "id": 34,
+      "key": "phases.0",
+      "kind": "hi"
+    },
+    {
+      "choices": {
+        "first": 0,
+        "last": 2,
+        "selected": 3,
+        "visual": 3
+      },
+      "flags": [
+        "unlabelled"
+      ],
+      "id": 34,
+      "key": "phases.1",
+      "kind": "hi"
+    },
+    {
+      "choices": {
+        "first": 0,
+        "last": 1,
+        "selected": 2,
+        "visual": 2
+      },
+      "flags": [
+        "primary",
+        "returned"
+      ],
+      "id": 35,
+      "key": "scale.0",
+      "kind": "visual"
+    },
+    {
+      "choices": {
+        "first": 0,
+        "last": 1,
+        "selected": 1,
+        "visual": 2
+      },
+      "flags": [
+        "primary",
+        "returned"
+      ],
+      "id": 36,
+      "key": "framing.0",
+      "kind": "hinglish"
+    },
+    {
+      "choices": {
+        "first": 0,
+        "last": 1,
+        "selected": 1,
+        "visual": 2
+      },
+      "flags": [
+        "primary",
+        "returned"
+      ],
+      "id": 37,
+      "key": "shutter.0",
+      "kind": "en"
+    },
+    {
+      "choices": {
+        "first": 0,
+        "last": 1,
+        "selected": 1,
+        "visual": 2
+      },
+      "flags": [
+        "primary",
+        "returned"
+      ],
+      "id": 38,
+      "key": "rotation.2",
+      "kind": "hinglish"
+    },
+    {
+      "choices": {
+        "first": 0,
+        "last": 1,
+        "selected": 0,
+        "visual": 2
+      },
+      "flags": [
+        "primary",
+        "returned"
+      ],
+      "id": 39,
+      "key": "rates.2",
+      "kind": "en"
+    },
+    {
+      "choices": {
+        "first": 0,
+        "last": 2,
+        "selected": 3,
+        "visual": 3
+      },
+      "flags": [
+        "primary",
+        "returned"
+      ],
+      "id": 40,
+      "key": "rain.2",
+      "kind": "visual"
+    },
+    {
+      "choices": {
+        "first": 0,
+        "last": 1,
+        "selected": 2,
+        "visual": 2
+      },
+      "flags": [
+        "earlier",
+        "unlabelled"
+      ],
+      "id": 40,
+      "key": "rain.0",
+      "kind": "visual"
+    },
+    {
+      "choices": {
+        "first": 0,
+        "last": 2,
+        "selected": 3,
+        "visual": 3
+      },
+      "flags": [
+        "primary",
+        "returned"
+      ],
+      "id": 42,
+      "key": "trend.2",
+      "kind": "visual"
+    },
+    {
+      "choices": {
+        "first": 0,
+        "last": 2,
+        "selected": 3,
+        "visual": 3
+      },
+      "flags": [
+        "earlier"
+      ],
+      "id": 42,
+      "key": "trend.1",
+      "kind": "visual"
+    },
+    {
+      "choices": {
+        "first": 0,
+        "last": 2,
+        "selected": 2,
+        "visual": 3
+      },
+      "flags": [
+        "primary",
+        "returned"
+      ],
+      "id": 43,
+      "key": "mixing.1",
+      "kind": "en"
+    },
+    {
+      "choices": {
+        "first": 0,
+        "last": 1,
+        "selected": 2,
+        "visual": 2
+      },
+      "flags": [
+        "primary",
+        "returned"
+      ],
+      "id": 44,
+      "key": "shutter.1",
+      "kind": "visual"
+    },
+    {
+      "choices": {
+        "first": 0,
+        "last": 1,
+        "selected": 0,
+        "visual": 2
+      },
+      "flags": [
+        "earlier"
+      ],
+      "id": 44,
+      "key": "shutter.0",
+      "kind": "visual"
+    },
+    {
+      "choices": {
+        "first": 0,
+        "last": 2,
+        "selected": 3,
+        "visual": 3
+      },
+      "flags": [
+        "primary",
+        "returned"
+      ],
+      "id": 45,
+      "key": "framing.1",
+      "kind": "visual"
+    },
+    {
+      "choices": {
+        "first": 0,
+        "last": 1,
+        "selected": 2,
+        "visual": 2
+      },
+      "flags": [
+        "earlier"
+      ],
+      "id": 45,
+      "key": "framing.0",
+      "kind": "visual"
+    },
+    {
+      "choices": {
+        "first": 0,
+        "last": 1,
+        "selected": 2,
+        "visual": 2
+      },
+      "flags": [
+        "primary",
+        "returned"
+      ],
+      "id": 46,
+      "key": "mirror.0",
+      "kind": "visual"
+    },
+    {
+      "choices": {
+        "first": 0,
+        "last": 1,
+        "selected": 2,
+        "visual": 2
+      },
+      "flags": [
+        "primary",
+        "returned"
+      ],
+      "id": 47,
+      "key": "winds.2",
+      "kind": "visual"
+    },
+    {
+      "choices": {
+        "first": 0,
+        "last": 1,
+        "selected": 2,
+        "visual": 2
+      },
+      "flags": [
+        "earlier"
+      ],
+      "id": 47,
+      "key": "winds.0",
+      "kind": "visual"
+    },
+    {
+      "choices": {
+        "first": 0,
+        "last": 1,
+        "selected": 0,
+        "visual": 2
+      },
+      "flags": [
+        "primary",
+        "returned"
+      ],
+      "id": 48,
+      "key": "aperture.2",
+      "kind": "en"
+    },
+    {
+      "choices": {
+        "first": 0,
+        "last": 1,
+        "selected": 1,
+        "visual": 2
+      },
+      "flags": [
+        "earlier"
+      ],
+      "id": 48,
+      "key": "aperture.0",
+      "kind": "en"
+    },
+    {
+      "choices": {
+        "first": 0,
+        "last": 1,
+        "selected": 0,
+        "visual": 2
+      },
+      "flags": [
+        "unlabelled"
+      ],
+      "id": 49,
+      "key": "bearing.0",
+      "kind": "unknown"
+    },
+    {
+      "choices": {
+        "first": 0,
+        "last": 1,
+        "selected": 0,
+        "visual": 2
+      },
+      "flags": [
+        "primary",
+        "returned"
+      ],
+      "id": 50,
+      "key": "clouds.2",
+      "kind": "en"
+    },
+    {
+      "choices": {
+        "first": 0,
+        "last": 1,
+        "selected": 1,
+        "visual": 2
+      },
+      "flags": [
+        "primary"
+      ],
+      "id": 51,
+      "key": "aperture.0",
+      "kind": "hi"
+    },
+    {
+      "choices": {
+        "first": 0,
+        "last": 1,
+        "selected": 1,
+        "visual": 2
+      },
+      "flags": [
+        "unlabelled"
+      ],
+      "id": 51,
+      "key": "aperture.1",
+      "kind": "hi"
+    },
+    {
+      "choices": {
+        "first": 0,
+        "last": 1,
+        "selected": 2,
+        "visual": 2
+      },
+      "flags": [
+        "primary",
+        "returned"
+      ],
+      "id": 52,
+      "key": "mixing.0",
+      "kind": "visual"
+    },
+    {
+      "choices": {
+        "first": 0,
+        "last": 2,
+        "selected": 1,
+        "visual": 3
+      },
+      "flags": [
+        "primary",
+        "returned"
+      ],
+      "id": 54,
+      "key": "rotation.0",
+      "kind": "en"
+    },
+    {
+      "choices": {
+        "first": 0,
+        "last": 2,
+        "selected": 3,
+        "visual": 3
+      },
+      "flags": [
+        "primary",
+        "returned"
+      ],
+      "id": 55,
+      "key": "contours.2",
+      "kind": "visual"
+    },
+    {
+      "choices": {
+        "first": 0,
+        "last": 1,
+        "selected": 1,
+        "visual": 2
+      },
+      "flags": [
+        "earlier"
+      ],
+      "id": 55,
+      "key": "contours.0",
+      "kind": "visual"
+    },
+    {
+      "choices": {
+        "first": 0,
+        "last": 1,
+        "selected": 2,
+        "visual": 2
+      },
+      "flags": [
+        "primary",
+        "returned"
+      ],
+      "id": 56,
+      "key": "baseline.0",
+      "kind": "visual"
+    },
+    {
+      "choices": {
+        "first": 0,
+        "last": 1,
+        "selected": 2,
+        "visual": 2
+      },
+      "flags": [
+        "primary",
+        "returned"
+      ],
+      "id": 57,
+      "key": "clouds.2",
+      "kind": "visual"
+    },
+    {
+      "choices": {
+        "first": 0,
+        "last": 1,
+        "selected": 2,
+        "visual": 2
+      },
+      "flags": [
+        "earlier"
+      ],
+      "id": 57,
+      "key": "clouds.1",
+      "kind": "visual"
+    },
+    {
+      "choices": {
+        "first": 0,
+        "last": 2,
+        "selected": 2,
+        "visual": 3
+      },
+      "flags": [
+        "primary",
+        "returned"
+      ],
+      "id": 59,
+      "key": "contours.2",
+      "kind": "en"
+    },
+    {
+      "choices": {
+        "first": 0,
+        "last": 1,
+        "selected": 2,
+        "visual": 2
+      },
+      "flags": [
+        "earlier"
+      ],
+      "id": 59,
+      "key": "contours.0",
+      "kind": "en"
+    },
+    {
+      "choices": {
+        "first": 0,
+        "last": 2,
+        "selected": 1,
+        "visual": 3
+      },
+      "flags": [
+        "primary",
+        "returned"
+      ],
+      "id": 60,
+      "key": "prism.1",
+      "kind": "hinglish"
+    },
+    {
+      "choices": {
+        "first": 0,
+        "last": 2,
+        "selected": 1,
+        "visual": 3
+      },
+      "flags": [
+        "unlabelled"
+      ],
+      "id": 61,
+      "key": "mirror.2",
+      "kind": "unknown"
+    },
+    {
+      "choices": {
+        "first": 0,
+        "last": 2,
+        "selected": 3,
+        "visual": 3
+      },
+      "flags": [
+        "primary",
+        "returned"
+      ],
+      "id": 62,
+      "key": "mirror.2",
+      "kind": "visual"
+    },
+    {
+      "choices": {
+        "first": 0,
+        "last": 1,
+        "selected": 2,
+        "visual": 2
+      },
+      "flags": [
+        "earlier"
+      ],
+      "id": 62,
+      "key": "mirror.1",
+      "kind": "visual"
+    },
+    {
+      "choices": {
+        "first": 0,
+        "last": 1,
+        "selected": 0,
+        "visual": 2
+      },
+      "flags": [
+        "primary",
+        "returned"
+      ],
+      "id": 63,
+      "key": "prism.0",
+      "kind": "hi"
+    },
+    {
+      "choices": {
+        "first": 0,
+        "last": 2,
+        "selected": 3,
+        "visual": 3
+      },
+      "flags": [
+        "unlabelled"
+      ],
+      "id": 63,
+      "key": "mirror.2",
+      "kind": "hi"
+    },
+    {
+      "choices": {
+        "first": 0,
+        "last": 1,
+        "selected": 2,
+        "visual": 2
+      },
+      "flags": [
+        "primary",
+        "returned"
+      ],
+      "id": 65,
+      "key": "rain.1",
+      "kind": "visual"
+    },
+    {
+      "choices": {
+        "first": 0,
+        "last": 1,
+        "selected": 0,
+        "visual": 2
+      },
+      "flags": [
+        "earlier"
+      ],
+      "id": 65,
+      "key": "rain.0",
+      "kind": "visual"
+    },
+    {
+      "choices": {
+        "first": 0,
+        "last": 2,
+        "selected": 3,
+        "visual": 3
+      },
+      "flags": [
+        "primary",
+        "returned"
+      ],
+      "id": 66,
+      "key": "baseline.2",
+      "kind": "visual"
+    },
+    {
+      "choices": {
+        "first": 0,
+        "last": 2,
+        "selected": 0,
+        "visual": 3
+      },
+      "flags": [
+        "earlier"
+      ],
+      "id": 66,
+      "key": "baseline.1",
+      "kind": "visual"
+    },
+    {
+      "choices": {
+        "first": 0,
+        "last": 1,
+        "selected": 2,
+        "visual": 2
+      },
+      "flags": [
+        "primary",
+        "returned"
+      ],
+      "id": 67,
+      "key": "rain.0",
+      "kind": "visual"
+    },
+    {
+      "choices": {
+        "first": 0,
+        "last": 2,
+        "selected": 3,
+        "visual": 3
+      },
+      "flags": [
+        "primary",
+        "returned"
+      ],
+      "id": 68,
+      "key": "rotation.0",
+      "kind": "visual"
+    },
+    {
+      "choices": {
+        "first": 0,
+        "last": 1,
+        "selected": 2,
+        "visual": 2
+      },
+      "flags": [
+        "unlabelled"
+      ],
+      "id": 68,
+      "key": "contours.0",
+      "kind": "visual"
+    },
+    {
+      "choices": {
+        "first": 0,
+        "last": 1,
+        "selected": 1,
+        "visual": 2
+      },
+      "flags": [
+        "primary",
+        "returned"
+      ],
+      "id": 69,
+      "key": "bearing.1",
+      "kind": "en"
+    },
+    {
+      "choices": {
+        "first": 0,
+        "last": 1,
+        "selected": 1,
+        "visual": 2
+      },
+      "flags": [
+        "earlier"
+      ],
+      "id": 69,
+      "key": "bearing.0",
+      "kind": "en"
+    },
+    {
+      "choices": {
+        "first": 0,
+        "last": 2,
+        "selected": 3,
+        "visual": 3
+      },
+      "flags": [
+        "primary",
+        "returned"
+      ],
+      "id": 70,
+      "key": "phases.1",
+      "kind": "visual"
+    },
+    {
+      "choices": {
+        "first": 0,
+        "last": 2,
+        "selected": 3,
+        "visual": 3
+      },
+      "flags": [
+        "earlier"
+      ],
+      "id": 70,
+      "key": "phases.0",
+      "kind": "visual"
+    },
+    {
+      "choices": {
+        "first": 0,
+        "last": 1,
+        "selected": 2,
+        "visual": 2
+      },
+      "flags": [
+        "primary",
+        "returned"
+      ],
+      "id": 71,
+      "key": "aperture.0",
+      "kind": "visual"
+    },
+    {
+      "choices": {
+        "first": 0,
+        "last": 2,
+        "selected": 3,
+        "visual": 3
+      },
+      "flags": [
+        "primary",
+        "returned"
+      ],
+      "id": 73,
+      "key": "scale.1",
+      "kind": "visual"
+    },
+    {
+      "choices": {
+        "first": 0,
+        "last": 1,
+        "selected": 1,
+        "visual": 2
+      },
+      "flags": [
+        "earlier"
+      ],
+      "id": 73,
+      "key": "scale.0",
+      "kind": "visual"
+    },
+    {
+      "choices": {
+        "first": 0,
+        "last": 2,
+        "selected": 3,
+        "visual": 3
+      },
+      "flags": [
+        "primary",
+        "returned"
+      ],
+      "id": 74,
+      "key": "eclipse.0",
+      "kind": "visual"
+    },
+    {
+      "choices": {
+        "first": 0,
+        "last": 0,
+        "selected": 1,
+        "visual": 1
+      },
+      "flags": [
+        "primary",
+        "returned"
+      ],
+      "id": 76,
+      "key": "bearing.2",
+      "kind": "visual"
+    },
+    {
+      "choices": {
+        "first": 0,
+        "last": 1,
+        "selected": 2,
+        "visual": 2
+      },
+      "flags": [
+        "primary",
+        "returned"
+      ],
+      "id": 77,
+      "key": "clouds.1",
+      "kind": "visual"
+    },
+    {
+      "choices": {
+        "first": 0,
+        "last": 1,
+        "selected": 1,
+        "visual": 2
+      },
+      "flags": [
+        "primary",
+        "returned"
+      ],
+      "id": 78,
+      "key": "winds.1",
+      "kind": "hi"
+    },
+    {
+      "choices": {
+        "first": 0,
+        "last": 1,
+        "selected": 0,
+        "visual": 2
+      },
+      "flags": [
+        "earlier"
+      ],
+      "id": 78,
+      "key": "winds.0",
+      "kind": "hi"
+    },
+    {
+      "choices": {
+        "first": 0,
+        "last": 1,
+        "selected": 1,
+        "visual": 2
+      },
+      "flags": [
+        "primary",
+        "returned"
+      ],
+      "id": 79,
+      "key": "shutter.1",
+      "kind": "hi"
+    },
+    {
+      "choices": {
+        "first": 0,
+        "last": 1,
+        "selected": 2,
+        "visual": 2
+      },
+      "flags": [
+        "primary",
+        "returned"
+      ],
+      "id": 80,
+      "key": "rates.2",
+      "kind": "visual"
+    },
+    {
+      "choices": {
+        "first": 0,
+        "last": 2,
+        "selected": 2,
+        "visual": 3
+      },
+      "flags": [
+        "earlier"
+      ],
+      "id": 80,
+      "key": "rates.0",
+      "kind": "visual"
+    },
+    {
+      "choices": {
+        "first": 0,
+        "last": 1,
+        "selected": 2,
+        "visual": 2
+      },
+      "flags": [
+        "primary",
+        "returned"
+      ],
+      "id": 83,
+      "key": "eclipse.1",
+      "kind": "visual"
+    },
+    {
+      "choices": {
+        "first": 0,
+        "last": 2,
+        "selected": 3,
+        "visual": 3
+      },
+      "flags": [
+        "earlier"
+      ],
+      "id": 83,
+      "key": "eclipse.0",
+      "kind": "visual"
+    },
+    {
+      "choices": {
+        "first": 0,
+        "last": 1,
+        "selected": 1,
+        "visual": 2
+      },
+      "flags": [
+        "unlabelled"
+      ],
+      "id": 84,
+      "key": "rotation.1",
+      "kind": "unknown"
+    },
+    {
+      "choices": {
+        "first": 0,
+        "last": 2,
+        "selected": 3,
+        "visual": 3
+      },
+      "flags": [
+        "primary",
+        "returned"
+      ],
+      "id": 86,
+      "key": "prism.1",
+      "kind": "visual"
+    },
+    {
+      "choices": {
+        "first": 0,
+        "last": 2,
+        "selected": 3,
+        "visual": 3
+      },
+      "flags": [
+        "primary",
+        "returned"
+      ],
+      "id": 87,
+      "key": "phases.0",
+      "kind": "visual"
+    },
+    {
+      "choices": {
+        "first": 0,
+        "last": 2,
+        "selected": 3,
+        "visual": 3
+      },
+      "flags": [
+        "unlabelled"
+      ],
+      "id": 87,
+      "key": "phases.1",
+      "kind": "visual"
+    },
+    {
+      "choices": {
+        "first": 0,
+        "last": 1,
+        "selected": 2,
+        "visual": 2
+      },
+      "flags": [
+        "primary"
+      ],
+      "id": 88,
+      "key": "mixing.0",
+      "kind": "hinglish"
+    },
+    {
+      "choices": {
+        "first": 0,
+        "last": 2,
+        "selected": 0,
+        "visual": 3
+      },
+      "flags": [
+        "unlabelled"
+      ],
+      "id": 90,
+      "key": "eclipse.2",
+      "kind": "unknown"
+    },
+    {
+      "choices": {
+        "first": 0,
+        "last": 2,
+        "selected": 3,
+        "visual": 3
+      },
+      "flags": [
+        "primary",
+        "returned"
+      ],
+      "id": 91,
+      "key": "trend.2",
+      "kind": "hi"
+    },
+    {
+      "choices": {
+        "first": 0,
+        "last": 2,
+        "selected": 3,
+        "visual": 3
+      },
+      "flags": [
+        "earlier"
+      ],
+      "id": 91,
+      "key": "trend.1",
+      "kind": "hi"
+    },
+    {
+      "choices": {
+        "first": 0,
+        "last": 2,
+        "selected": 2,
+        "visual": 3
+      },
+      "flags": [
+        "primary",
+        "returned"
+      ],
+      "id": 92,
+      "key": "baseline.2",
+      "kind": "hinglish"
+    },
+    {
+      "choices": {
+        "first": 0,
+        "last": 1,
+        "selected": 0,
+        "visual": 2
+      },
+      "flags": [
+        "earlier"
+      ],
+      "id": 92,
+      "key": "baseline.0",
+      "kind": "hinglish"
+    },
+    {
+      "choices": {
+        "first": 0,
+        "last": 1,
+        "selected": 2,
+        "visual": 2
+      },
+      "flags": [
+        "primary",
+        "returned"
+      ],
+      "id": 93,
+      "key": "prism.2",
+      "kind": "visual"
+    },
+    {
+      "choices": {
+        "first": 0,
+        "last": 2,
+        "selected": 1,
+        "visual": 3
+      },
+      "flags": [
+        "earlier",
+        "unlabelled"
+      ],
+      "id": 93,
+      "key": "prism.1",
+      "kind": "visual"
+    },
+    {
+      "choices": {
+        "first": 0,
+        "last": 2,
+        "selected": 3,
+        "visual": 3
+      },
+      "flags": [
+        "primary",
+        "returned"
+      ],
+      "id": 94,
+      "key": "baseline.1",
+      "kind": "hi"
+    },
+    {
+      "choices": {
+        "first": 0,
+        "last": 2,
+        "selected": 3,
+        "visual": 3
+      },
+      "flags": [
+        "primary",
+        "returned"
+      ],
+      "id": 95,
+      "key": "baseline.1",
+      "kind": "visual"
+    },
+    {
+      "choices": {
+        "first": 0,
+        "last": 1,
+        "selected": 1,
+        "visual": 2
+      },
+      "flags": [
+        "earlier"
+      ],
+      "id": 95,
+      "key": "baseline.0",
+      "kind": "visual"
+    },
+    {
+      "choices": {
+        "first": 0,
+        "last": 1,
+        "selected": 1,
+        "visual": 2
+      },
+      "flags": [
+        "primary",
+        "returned"
+      ],
+      "id": 97,
+      "key": "winds.0",
+      "kind": "en"
+    },
+    {
+      "choices": {
+        "first": 0,
+        "last": 1,
+        "selected": 2,
+        "visual": 2
+      },
+      "flags": [
+        "primary",
+        "returned"
+      ],
+      "id": 98,
+      "key": "trend.0",
+      "kind": "hinglish"
+    },
+    {
+      "choices": {
+        "first": 0,
+        "last": 1,
+        "selected": 2,
+        "visual": 2
+      },
+      "flags": [
+        "primary",
+        "returned"
+      ],
+      "id": 100,
+      "key": "rotation.2",
+      "kind": "visual"
+    },
+    {
+      "choices": {
+        "first": 0,
+        "last": 2,
+        "selected": 3,
+        "visual": 3
+      },
+      "flags": [
+        "earlier"
+      ],
+      "id": 100,
+      "key": "rotation.0",
+      "kind": "visual"
+    },
+    {
+      "choices": {
+        "first": 0,
+        "last": 1,
+        "selected": 0,
+        "visual": 2
+      },
+      "flags": [
+        "primary",
+        "returned"
+      ],
+      "id": 101,
+      "key": "scale.0",
+      "kind": "en"
+    },
+    {
+      "choices": {
+        "first": 0,
+        "last": 1,
+        "selected": 1,
+        "visual": 2
+      },
+      "flags": [
+        "primary",
+        "returned"
+      ],
+      "id": 102,
+      "key": "winds.2",
+      "kind": "hinglish"
+    },
+    {
+      "choices": {
+        "first": 0,
+        "last": 1,
+        "selected": 0,
+        "visual": 2
+      },
+      "flags": [
+        "earlier"
+      ],
+      "id": 102,
+      "key": "winds.0",
+      "kind": "hinglish"
+    },
+    {
+      "choices": {
+        "first": 0,
+        "last": 1,
+        "selected": 2,
+        "visual": 2
+      },
+      "flags": [
+        "primary",
+        "returned"
+      ],
+      "id": 103,
+      "key": "framing.0",
+      "kind": "visual"
+    },
+    {
+      "choices": {
+        "first": 0,
+        "last": 2,
+        "selected": 3,
+        "visual": 3
+      },
+      "flags": [
+        "primary",
+        "returned"
+      ],
+      "id": 104,
+      "key": "eclipse.2",
+      "kind": "visual"
+    },
+    {
+      "choices": {
+        "first": 0,
+        "last": 1,
+        "selected": 2,
+        "visual": 2
+      },
+      "flags": [
+        "earlier"
+      ],
+      "id": 104,
+      "key": "eclipse.1",
+      "kind": "visual"
+    },
+    {
+      "choices": {
+        "first": 0,
+        "last": 2,
+        "selected": 0,
+        "visual": 3
+      },
+      "flags": [
+        "primary",
+        "returned"
+      ],
+      "id": 105,
+      "key": "contours.1",
+      "kind": "hinglish"
+    },
+    {
+      "choices": {
+        "first": 0,
+        "last": 1,
+        "selected": 0,
+        "visual": 2
+      },
+      "flags": [
+        "earlier"
+      ],
+      "id": 105,
+      "key": "contours.0",
+      "kind": "hinglish"
+    },
+    {
+      "choices": {
+        "first": 0,
+        "last": 2,
+        "selected": 1,
+        "visual": 3
+      },
+      "flags": [
+        "primary",
+        "returned"
+      ],
+      "id": 106,
+      "key": "mirror.2",
+      "kind": "hinglish"
+    },
+    {
+      "choices": {
+        "first": 0,
+        "last": 1,
+        "selected": 2,
+        "visual": 2
+      },
+      "flags": [
+        "earlier"
+      ],
+      "id": 106,
+      "key": "mirror.1",
+      "kind": "hinglish"
+    },
+    {
+      "choices": {
+        "first": 0,
+        "last": 1,
+        "selected": 2,
+        "visual": 2
+      },
+      "flags": [
+        "primary",
+        "returned"
+      ],
+      "id": 107,
+      "key": "winds.1",
+      "kind": "visual"
+    },
+    {
+      "choices": {
+        "first": 0,
+        "last": 1,
+        "selected": 0,
+        "visual": 2
+      },
+      "flags": [
+        "earlier"
+      ],
+      "id": 107,
+      "key": "winds.0",
+      "kind": "visual"
+    },
+    {
+      "choices": {
+        "first": 0,
+        "last": 1,
+        "selected": 2,
+        "visual": 2
+      },
+      "flags": [
+        "primary",
+        "returned"
+      ],
+      "id": 108,
+      "key": "trend.0",
+      "kind": "visual"
+    },
+    {
+      "choices": {
+        "first": 0,
+        "last": 1,
+        "selected": 2,
+        "visual": 2
+      },
+      "flags": [
+        "primary",
+        "returned"
+      ],
+      "id": 110,
+      "key": "shutter.2",
+      "kind": "visual"
+    },
+    {
+      "choices": {
+        "first": 0,
+        "last": 1,
+        "selected": 2,
+        "visual": 2
+      },
+      "flags": [
+        "earlier"
+      ],
+      "id": 110,
+      "key": "shutter.1",
+      "kind": "visual"
+    },
+    {
+      "choices": {
+        "first": 0,
+        "last": 1,
+        "selected": 2,
+        "visual": 2
+      },
+      "flags": [
+        "unlabelled"
+      ],
+      "id": 110,
+      "key": "scale.2",
+      "kind": "visual"
+    },
+    {
+      "choices": {
+        "first": 0,
+        "last": 1,
+        "selected": 2,
+        "visual": 2
+      },
+      "flags": [
+        "primary",
+        "returned"
+      ],
+      "id": 111,
+      "key": "bearing.1",
+      "kind": "visual"
+    },
+    {
+      "choices": {
+        "first": 0,
+        "last": 2,
+        "selected": 3,
+        "visual": 3
+      },
+      "flags": [
+        "primary",
+        "returned"
+      ],
+      "id": 112,
+      "key": "mixing.1",
+      "kind": "visual"
+    },
+    {
+      "choices": {
+        "first": 0,
+        "last": 1,
+        "selected": 2,
+        "visual": 2
+      },
+      "flags": [
+        "earlier"
+      ],
+      "id": 112,
+      "key": "mixing.0",
+      "kind": "visual"
+    },
+    {
+      "choices": {
+        "first": 0,
+        "last": 2,
+        "selected": 0,
+        "visual": 3
+      },
+      "flags": [
+        "unlabelled"
+      ],
+      "id": 114,
+      "key": "phases.1",
+      "kind": "unknown"
+    },
+    {
+      "choices": {
+        "first": 0,
+        "last": 1,
+        "selected": 2,
+        "visual": 2
+      },
+      "flags": [
+        "primary"
+      ],
+      "id": 115,
+      "key": "scale.2",
+      "kind": "hinglish"
+    },
+    {
+      "choices": {
+        "first": 0,
+        "last": 1,
+        "selected": 2,
+        "visual": 2
+      },
+      "flags": [
+        "primary",
+        "returned"
+      ],
+      "id": 117,
+      "key": "mirror.0",
+      "kind": "en"
+    },
+    {
+      "choices": {
+        "first": 0,
+        "last": 2,
+        "selected": 2,
+        "visual": 3
+      },
+      "flags": [
+        "primary",
+        "returned"
+      ],
+      "id": 118,
+      "key": "eclipse.2",
+      "kind": "hi"
+    },
+    {
+      "choices": {
+        "first": 0,
+        "last": 1,
+        "selected": 1,
+        "visual": 2
+      },
+      "flags": [
+        "earlier"
+      ],
+      "id": 118,
+      "key": "eclipse.1",
+      "kind": "hi"
+    },
+    {
+      "choices": {
+        "first": 0,
+        "last": 1,
+        "selected": 1,
+        "visual": 2
+      },
+      "flags": [
+        "primary",
+        "returned"
+      ],
+      "id": 119,
+      "key": "rotation.1",
+      "kind": "hi"
+    },
+    {
+      "choices": {
+        "first": 0,
+        "last": 2,
+        "selected": 3,
+        "visual": 3
+      },
+      "flags": [
+        "earlier"
+      ],
+      "id": 119,
+      "key": "rotation.0",
+      "kind": "hi"
+    },
+    {
+      "choices": {
+        "first": 0,
+        "last": 2,
+        "selected": 0,
+        "visual": 3
+      },
+      "flags": [
+        "primary",
+        "returned"
+      ],
+      "id": 121,
+      "key": "trend.1",
+      "kind": "en"
+    },
+    {
+      "choices": {
+        "first": 0,
+        "last": 1,
+        "selected": 1,
+        "visual": 2
+      },
+      "flags": [
+        "earlier"
+      ],
+      "id": 121,
+      "key": "trend.0",
+      "kind": "en"
+    },
+    {
+      "choices": {
+        "first": 0,
+        "last": 1,
+        "selected": 2,
+        "visual": 2
+      },
+      "flags": [
+        "primary",
+        "returned"
+      ],
+      "id": 122,
+      "key": "contours.0",
+      "kind": "visual"
+    },
+    {
+      "choices": {
+        "first": 0,
+        "last": 2,
+        "selected": 3,
+        "visual": 3
+      },
+      "flags": [
+        "primary",
+        "returned"
+      ],
+      "id": 123,
+      "key": "rates.0",
+      "kind": "visual"
+    },
+    {
+      "choices": {
+        "first": 0,
+        "last": 2,
+        "selected": 1,
+        "visual": 3
+      },
+      "flags": [
+        "primary",
+        "returned"
+      ],
+      "id": 124,
+      "key": "mixing.2",
+      "kind": "hi"
+    },
+    {
+      "choices": {
+        "first": 0,
+        "last": 2,
+        "selected": 0,
+        "visual": 3
+      },
+      "flags": [
+        "earlier",
+        "unlabelled"
+      ],
+      "id": 124,
+      "key": "mixing.1",
+      "kind": "hi"
+    },
+    {
+      "choices": {
+        "first": 0,
+        "last": 1,
+        "selected": 1,
+        "visual": 2
+      },
+      "flags": [
+        "primary",
+        "returned"
+      ],
+      "id": 126,
+      "key": "aperture.1",
+      "kind": "hinglish"
+    },
+    {
+      "choices": {
+        "first": 0,
+        "last": 2,
+        "selected": 3,
+        "visual": 3
+      },
+      "flags": [
+        "primary",
+        "returned"
+      ],
+      "id": 127,
+      "key": "rates.1",
+      "kind": "visual"
+    },
+    {
+      "choices": {
+        "first": 0,
+        "last": 2,
+        "selected": 3,
+        "visual": 3
+      },
+      "flags": [
+        "earlier"
+      ],
+      "id": 127,
+      "key": "rates.0",
+      "kind": "visual"
+    },
+    {
+      "choices": {
+        "first": 0,
+        "last": 1,
+        "selected": 2,
+        "visual": 2
+      },
+      "flags": [
+        "primary",
+        "returned"
+      ],
+      "id": 128,
+      "key": "aperture.2",
+      "kind": "visual"
+    },
+    {
+      "choices": {
+        "first": 0,
+        "last": 1,
+        "selected": 0,
+        "visual": 2
+      },
+      "flags": [
+        "earlier"
+      ],
+      "id": 128,
+      "key": "aperture.1",
+      "kind": "visual"
+    },
+    {
+      "choices": {
+        "first": 0,
+        "last": 1,
+        "selected": 2,
+        "visual": 2
+      },
+      "flags": [
+        "primary",
+        "returned"
+      ],
+      "id": 129,
+      "key": "mirror.1",
+      "kind": "hi"
+    },
+    {
+      "choices": {
+        "first": 0,
+        "last": 1,
+        "selected": 2,
+        "visual": 2
+      },
+      "flags": [
+        "earlier"
+      ],
+      "id": 129,
+      "key": "mirror.0",
+      "kind": "hi"
+    },
+    {
+      "choices": {
+        "first": 0,
+        "last": 1,
+        "selected": 2,
+        "visual": 2
+      },
+      "flags": [
+        "primary",
+        "returned"
+      ],
+      "id": 132,
+      "key": "winds.0",
+      "kind": "visual"
+    },
+    {
+      "choices": {
+        "first": 0,
+        "last": 1,
+        "selected": 2,
+        "visual": 2
+      },
+      "flags": [
+        "unlabelled"
+      ],
+      "id": 132,
+      "key": "bearing.1",
+      "kind": "visual"
+    },
+    {
+      "choices": {
+        "first": 0,
+        "last": 2,
+        "selected": 0,
+        "visual": 3
+      },
+      "flags": [
+        "primary",
+        "returned"
+      ],
+      "id": 133,
+      "key": "phases.1",
+      "kind": "hinglish"
+    },
+    {
+      "choices": {
+        "first": 0,
+        "last": 2,
+        "selected": 0,
+        "visual": 3
+      },
+      "flags": [
+        "earlier"
+      ],
+      "id": 133,
+      "key": "phases.0",
+      "kind": "hinglish"
+    },
+    {
+      "choices": {
+        "first": 0,
+        "last": 1,
+        "selected": 2,
+        "visual": 2
+      },
+      "flags": [
+        "primary",
+        "returned"
+      ],
+      "id": 134,
+      "key": "framing.2",
+      "kind": "visual"
+    },
+    {
+      "choices": {
+        "first": 0,
+        "last": 1,
+        "selected": 2,
+        "visual": 2
+      },
+      "flags": [
+        "earlier"
+      ],
+      "id": 134,
+      "key": "framing.0",
+      "kind": "visual"
+    },
+    {
+      "choices": {
+        "first": 0,
+        "last": 2,
+        "selected": 0,
+        "visual": 3
+      },
+      "flags": [
+        "primary"
+      ],
+      "id": 135,
+      "key": "framing.1",
+      "kind": "en"
+    },
+    {
+      "choices": {
+        "first": 0,
+        "last": 1,
+        "selected": 2,
+        "visual": 2
+      },
+      "flags": [
+        "primary",
+        "returned"
+      ],
+      "id": 136,
+      "key": "rotation.1",
+      "kind": "visual"
+    },
+    {
+      "choices": {
+        "first": 0,
+        "last": 2,
+        "selected": 3,
+        "visual": 3
+      },
+      "flags": [
+        "earlier"
+      ],
+      "id": 136,
+      "key": "rotation.0",
+      "kind": "visual"
+    },
+    {
+      "choices": {
+        "first": 0,
+        "last": 2,
+        "selected": 1,
+        "visual": 3
+      },
+      "flags": [
+        "primary",
+        "returned"
+      ],
+      "id": 137,
+      "key": "rates.1",
+      "kind": "hinglish"
+    },
+    {
+      "choices": {
+        "first": 0,
+        "last": 2,
+        "selected": 3,
+        "visual": 3
+      },
+      "flags": [
+        "earlier"
+      ],
+      "id": 137,
+      "key": "rates.0",
+      "kind": "hinglish"
+    }
+  ],
+  "queries_sha256": "436c13c30431b2f15633ef14b83dec3c8d7c1d3af46af5d7a8fcf76d72b81804"
+}

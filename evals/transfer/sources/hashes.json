@@ -1,0 +1,143 @@
+{
+ "gp.json": "8d671e2572cfae006f2c111bd4b7badb7fd88c7f2bececc8cf989969f8669905",
+ "threeblue.json": "467310febb2305bcd43d5a59b86b1550219322c08934b40339959f5ba78b8d09",
+ "grading-notes.json": "5baa5f0a3732ad4b4453f140511066ab5f44456c67434254a583050e94579c98",
+ "visuals.json": "ca8ddb4d85db50c70cbcd1ca18c463a48c7fef9ab767826ed778f64ac746e84f",
+ "build.py": "ee151f6b0621f250ea48d281b14a1b53c81c6183bf03894a06d226676e7e4c69",
+ "fetch.py": "b5f24e24d65b67f6f798d559ee540b4bef6277a68620186e3eadc9c3089cc061",
+ "tiles.py": "700ab1358977088841d88c472006d3135b5562062b47cd965241c7f1da01c03b",
+ "check.py": "676eec0527f4b16b5c05244f6e1663d0a09d7d83d79bcc30796776de2b63067e",
+ "validate.py": "e13655b032e770435aecf069502fd2c1c000e7c2d3b621fd92719d8406afc26b",
+ "NOTES.md": "464b84c6c06d47df2420b65bb61f61999a4735c1177b868649f6e069d7a114b6",
+ "cache/manifest.json": {
+  "gp": [
+   {
+    "pos": 7,
+    "video_id": "MM3vi7mQ60U",
+    "duration": 784,
+    "chapters": 8,
+    "captions": "hi",
+    "generated": true,
+    "snippets": 308,
+    "captions_sha256": "250a01ecd9f1e58e45d1a36100196b08d2ab4527857033a7e72ef2f4634fab7c",
+    "frames": {
+     "format": "sb0",
+     "fps": 0.20153061224489796,
+     "cols": 3,
+     "rows": 3,
+     "w": 320,
+     "h": 180,
+     "sheets": 18
+    }
+   },
+   {
+    "pos": 8,
+    "video_id": "NKVvqQPCdv0",
+    "duration": 511,
+    "chapters": 8,
+    "captions": "hi",
+    "generated": true,
+    "snippets": 213,
+    "captions_sha256": "73c7235f6da058a367eac6dc5f75a005196cd88efdd3825a69a89f29c131201f",
+    "frames": {
+     "format": "sb0",
+     "fps": 0.2035225048923679,
+     "cols": 3,
+     "rows": 3,
+     "w": 320,
+     "h": 180,
+     "sheets": 12
+    }
+   },
+   {
+    "pos": 9,
+    "video_id": "KaRx67h5xzk",
+    "duration": 1449,
+    "chapters": 8,
+    "captions": "hi",
+    "generated": true,
+    "snippets": 601,
+    "captions_sha256": "0b6e14eac94cedff92e3470c80008e65c82da4630829b06288071792e195e5eb",
+    "frames": {
+     "format": "sb0",
+     "fps": 0.1007591442374051,
+     "cols": 3,
+     "rows": 3,
+     "w": 320,
+     "h": 180,
+     "sheets": 17
+    }
+   }
+  ],
+  "threeblue": [
+   {
+    "pos": 7,
+    "video_id": "uQhTuRlWMxw",
+    "folder": "2016/inverse-matrices",
+    "files": {
+     "video_url.txt": "5dd62c1db937511186b8f57d581269af69cdfa88d02f59fffb1e9c0f6b57d99e",
+     "english/sentence_timings.json": "54a3a4ab9767eeea1a9ae21bf90b7c60024f1962ece0cf50246360a74009e1bc"
+    },
+    "id_matches": true,
+    "duration": 728,
+    "availability": "public",
+    "frames": {
+     "format": "sb0",
+     "fps": 0.20192307692307693,
+     "cols": 5,
+     "rows": 5,
+     "w": 159,
+     "h": 90,
+     "sheets": 6
+    }
+   },
+   {
+    "pos": 8,
+    "video_id": "v8VSDg_WQlA",
+    "folder": "2016/nonsquare-matrices",
+    "files": {
+     "video_url.txt": "7964bff44020a4b0a64bc27baa10639ef3e51253203b09ea9459dd015f86b0ea",
+     "english/sentence_timings.json": "b6e6e143130afbf4be5eed8b2b2c4b26399fe5185ddd7dd8031e4e10d6dda35b"
+    },
+    "id_matches": true,
+    "duration": 267,
+    "availability": "public",
+    "frames": {
+     "format": "sb0",
+     "fps": 0.5056179775280899,
+     "cols": 3,
+     "rows": 3,
+     "w": 320,
+     "h": 180,
+     "sheets": 15
+    }
+   },
+   {
+    "pos": 9,
+    "video_id": "LyGKycYT2v0",
+    "folder": "2016/dot-products",
+    "files": {
+     "video_url.txt": "e39720e120af943315e6acf21858c0a2c638f97cae54b905d27bc1e08eca0a5d",
+     "english/sentence_timings.json": "beeb2cf89f3ff9dddbc76d3ab5b26600d74b2c23a34779bf2aa6f7ed76fa8eaf"
+    },
+    "id_matches": true,
+    "duration": 851,
+    "availability": "public",
+    "frames": {
+     "format": "sb0",
+     "fps": 0.20211515863689777,
+     "cols": 3,
+     "rows": 3,
+     "w": 320,
+     "h": 180,
+     "sheets": 20
+    }
+   }
+  ],
+  "captions_repo": {
+   "repo": "3b1b/captions",
+   "commit": "9aef876b0ed62ce4f099c0a2f0e7a52e8d1058c9",
+   "date": "2024-11-30T16:12:12Z"
+  }
+ }
+}

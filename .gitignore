@@ -16,3 +16,14 @@ __pycache__/
 *.pyc
 .venv/
 node_modules/
+
+# Local learner state, dev runs and private tool sessions
+.local/
+.test-output/
+.pytest_cache/
+.venv*/
+output/playwright/
+.playwright-cli/
+
+# Short course films ship with the offline learner demo.
+!media/*.mp4

@@ -1,0 +1,78 @@
+{
+ "id": "threeblue-transfer",
+ "title": "3Blue1Brown · Essence of linear algebra (chapters 7–9)",
+ "lessons": [
+  {
+   "id": "tbt-07",
+   "title": "Inverse matrices, column space and null space",
+   "source": "https://www.youtube.com/watch?v=uQhTuRlWMxw",
+   "duration": 728,
+   "chapters": [
+    {
+     "title": "Playing the transformation backwards",
+     "start": 231,
+     "end": 336,
+     "text": "A linear system can be written Ax = v: find the vector x that the transformation A sends to v. If det A is not zero, space is not squashed flat, so exactly one x works. You find it by running the transformation in reverse. That reverse is its own linear transformation, the inverse A⁻¹. Example: the inverse of a 90° counterclockwise rotation is a 90° clockwise rotation. The inverse of a shear that pushes j-hat one unit right pushes it one unit left. A⁻¹A is the identity, with columns (1, 0) and (0, 1), so x = A⁻¹v.",
+     "visual": "Real video frames (YouTube storyboard, ~240–330 s): A x = v drawn on a grid; the label \"Inverse transformation\" beside [3 1; 0 2]⁻¹; a shear [1 1; 0 1] labelled \"Rightward shear\"; A⁻¹A labelled \"the transformation that does nothing\"; and x = A⁻¹v.",
+     "source": "https://www.youtube.com/watch?v=uQhTuRlWMxw&t=231s"
+    },
+    {
+     "title": "Rank, column space and null space",
+     "start": 482,
+     "end": 653,
+     "text": "Rank is the number of dimensions in a transformation's output. A 3×3 matrix that squashes space onto a plane has rank 2; onto a line, rank 1. The set of all outputs is the column space: the span of the matrix's columns, since the columns are where the basis vectors land. Full rank means rank equals the number of columns. The zero vector is always in the column space. The null space (kernel) is the set of vectors that land on zero. For a full-rank matrix it holds only the zero vector. When v = 0, the null space is the full set of solutions of Ax = v.",
+     "visual": "Real video frames (YouTube storyboard, ~490–640 s): captions \"Rank 1\" and \"Rank 2\" over 3D squishes; \"Set of all possible outputs Av\"; the matrix [2 −2; 1 −1] with \"Span of columns ⇔ Column space\" over a single line; and \"[0, 0] is always in the column space\".",
+     "source": "https://www.youtube.com/watch?v=uQhTuRlWMxw&t=482s"
+    }
+   ]
+  },
+  {
+   "id": "tbt-08",
+   "title": "Nonsquare matrices",
+   "source": "https://www.youtube.com/watch?v=v8VSDg_WQlA",
+   "duration": 267,
+   "chapters": [
+    {
+     "title": "From two dimensions to three",
+     "start": 44,
+     "end": 156,
+     "text": "A transformation can take 2D vectors to 3D vectors. It is linear if grid lines stay parallel and evenly spaced and the origin stays fixed. As before, the columns of its matrix record where the basis vectors land. If i-hat lands on (2, −1, −2) and j-hat on (0, 1, 1), the matrix has 3 rows and 2 columns, so it is 3×2. Its column space is a plane through the origin in 3D. It is still full rank, because that plane has as many dimensions as the input space: two.",
+     "visual": "Real video frames (YouTube storyboard, ~50–150 s): side-by-side \"Input space\" (2D grid) and \"Output in 3d\"; the matrix [2 0; −1 1; −2 1] with \"Where î lands\" and \"Where ĵ lands\" on its columns, then \"Span of columns ⇔ Column space\".",
+     "source": "https://www.youtube.com/watch?v=v8VSDg_WQlA&t=44s"
+    },
+    {
+     "title": "Reading the shape of a matrix",
+     "start": 157,
+     "end": 238,
+     "text": "The number of columns gives the input dimension, one column per basis vector. The number of rows gives how many coordinates each landing spot needs: the output dimension. So a 2×3 matrix maps 3D space onto 2D. A map from 2D to the number line uses a 1×2 matrix, and each column holds a single number, where that basis vector lands. For such maps, linearity means a line of evenly spaced dots stays evenly spaced on the number line.",
+     "visual": "Real video frames (YouTube storyboard, ~160–235 s): the 2×3 matrix [3 1 4; 1 5 9] labelled \"3 basis vectors\" and \"2 coordinates for each landing spot\"; \"3d input\" beside \"Output in 2d\"; a line of evenly spaced dots; and a number line with \"Transformation matrix\" and \"î lands on 1\".",
+     "source": "https://www.youtube.com/watch?v=v8VSDg_WQlA&t=157s"
+    }
+   ]
+  },
+  {
+   "id": "tbt-09",
+   "title": "Dot products and duality",
+   "source": "https://www.youtube.com/watch?v=LyGKycYT2v0",
+   "duration": 851,
+   "chapters": [
+    {
+     "title": "Dot product as projection",
+     "start": 51,
+     "end": 129,
+     "text": "For two lists of the same length, the dot product multiplies matching coordinates and adds: (1, 2)·(3, 4) = 1·3 + 2·4 = 11. Geometrically, project w onto the line through the origin and v, then multiply the projection's length by v's length. If the projection points opposite to v, the result is negative. So the dot product is positive when the vectors point roughly the same way, zero when they are perpendicular, and negative when they point roughly opposite ways.",
+     "visual": "Real video frames (YouTube storyboard, ~55–125 s): \"Two vectors of the same dimension\" with [1, 2]·[3, 4] and a four-entry example paired term by term; then v = [4, 1], w = [2, −1] with \"(Length of projected w)(Length of v)\"; panels marked v·w > 0 and v·w = 0, \"Perpendicular\".",
+     "source": "https://www.youtube.com/watch?v=LyGKycYT2v0&t=51s"
+    },
+    {
+     "title": "Projection is a dot product with u-hat",
+     "start": 448,
+     "end": 630,
+     "text": "Place a copy of the number line diagonally through the origin. Let u-hat be the unit vector whose tip sits at 1. Projecting 2D vectors onto this line gives a linear map from vectors to numbers, so it has a 1×2 matrix. By symmetry, i-hat lands on u-hat's x-coordinate and j-hat on its y-coordinate, because both are unit vectors. So the matrix entries are u-hat's coordinates. Applying the map is the same as taking a dot product with u-hat. That is why a dot product with a unit vector gives the length of the projection onto its line.",
+     "visual": "Real video frames (YouTube storyboard, ~455–625 s): a tilted number line through the origin with û at 1; \"Where do î and ĵ land?\" with a dashed \"Line of symmetry\" and u_x marked; the matrix [u_x u_y]; and \"Matrix-vector product ⇔ Dot product\", both equal to u_x·x + u_y·y.",
+     "source": "https://www.youtube.com/watch?v=LyGKycYT2v0&t=448s"
+    }
+   ]
+  }
+ ]
+}

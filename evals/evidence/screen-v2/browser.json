@@ -1,0 +1,24 @@
+{
+  "question": "On another clear night, the Moon looks like a thin crescent. What should you conclude?",
+  "choices": [
+    "The whole Moon is there, but sunlight reaches only the crescent.",
+    "Only the visible crescent exists, and sunlight reaches all of it.",
+    "The whole Moon is there, and sunlight reaches half of it."
+  ],
+  "answer": 2,
+  "reason": "The crescent is how much of the sunlit half we see; the rest of the Moon is still there.",
+  "steps": [
+    "A thin crescent is a clue that only a small lit part is visible.",
+    "The Sun still lights half the Moon; the crescent is the part we see lit.",
+    "A thin crescent does not mean the Moon itself has become smaller."
+  ],
+  "questionLive": false,
+  "explanationLive": true,
+  "video": [
+    18,
+    1152,
+    648
+  ],
+  "count": 2,
+  "failures": []
+}

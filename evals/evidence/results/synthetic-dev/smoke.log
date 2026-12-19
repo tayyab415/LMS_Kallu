@@ -1,0 +1,15 @@
+wrote .local/recheck/dev/smoke
+  ok  smoke:reference          expected clean; got clean
+  ok  smoke:random             expected clean; got clean
+  ok  smoke:enrolled           expected ['rec_enrolled']; got ['rec_enrolled']
+  ok  smoke:junk               expected ['rec_duplicate', 'rec_too_many', 'rec_unknown_id']; got ['rec_duplicate', 'rec_enrolled', 'rec_too_many', 'rec_unknown_id']
+  ok  smoke:crash              expected ['exception']; got ['exception']
+  ok  smoke:nondet             expected ['nondeterministic']; got ['nondeterministic']
+  ok  smoke:mutator            expected ['mutated_input']; got ['mutated_input']
+  ok  smoke:wrong_type         expected ['rec_type']; got ['rec_type']
+  ok  smoke:over_budget        expected ['plan_over_budget']; got ['plan_over_budget']
+  ok  smoke:no_prereq          expected ['plan_prereq_unmet']; got ['plan_prereq_unmet']
+  ok  smoke:rewatch            expected ['plan_rewatch']; got ['plan_over_budget', 'plan_prereq_unmet', 'plan_rewatch']
+  ok  smoke:seek_trust         expected ['seek_invariance']; got ['plan_prereq_unmet', 'seek_invariance']
+  ok  smoke:bad_reason         expected ['reason_numeric', 'reason_technical']; got ['reason_numeric', 'reason_technical']
+  ok  smoke:age_reason         expected ['reason_age']; got ['reason_age']

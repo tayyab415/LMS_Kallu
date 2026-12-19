@@ -1,0 +1,1578 @@
+{
+  "gates": {
+    "beats_dense": true,
+    "extra_hits": false,
+    "language": true,
+    "negative": true,
+    "speed": true
+  },
+  "measurements": {
+    "bytes": 1073655,
+    "cold_ms": 965.559,
+    "index_hash": "4ec37a929157e171cc49f1ff2c75ca86ad23051e51428919765794e6f3a38edd",
+    "median_ms": 62.426,
+    "p95_ms": 73.224,
+    "queries": 120
+  },
+  "report": {
+    "checks": {
+      "requests": 120,
+      "shared_five_words": 0,
+      "unique_times": 96,
+      "words_outside_preference": 0
+    },
+    "dense": 792,
+    "document_hashes": {
+      "captions": "9c4467322abeecd0c6d5eb0855111ff74b08d938cfe1f91428eeb1a94d0a5c33",
+      "dense": "aa748fff250e344cfa7117b5207c1d6aa88c2973a52726d71395ec08409347fb",
+      "frames": "aa92b4c2e62229975c1dd5cfada4ff0c57d91546423d6e62e12b5d3bf9c608ad",
+      "idea": "bc10fa43a66b12d865c707524b664052d0f8ad1f257fdc8f30a7f52125e71164",
+      "scene": "339c89281f89b52846825ee7309047c53f0c55dd166d73180fc4a58ebde555e6"
+    },
+    "evidence": {
+      "concept_available": 48,
+      "concept_known": 48,
+      "concept_retrieved": 20,
+      "visual_available": 11,
+      "visual_known": 48,
+      "visual_retrieved": 5
+    },
+    "grid": 272,
+    "methods": {
+      "blend": {
+        "by_kind": {
+          "concept": {
+            "first": 14,
+            "hit": 20,
+            "known": 48,
+            "near": 22,
+            "negative": 0,
+            "raw": 23,
+            "shown": 40,
+            "suggested": 0,
+            "video": 36
+          },
+          "unknown": {
+            "first": 0,
+            "hit": 0,
+            "known": 0,
+            "near": 0,
+            "negative": 24,
+            "raw": 0,
+            "shown": 0,
+            "suggested": 6,
+            "video": 0
+          },
+          "visual": {
+            "first": 9,
+            "hit": 16,
+            "known": 48,
+            "near": 18,
+            "negative": 0,
+            "raw": 21,
+            "shown": 38,
+            "suggested": 0,
+            "video": 31
+          }
+        },
+        "by_language": {
+          "en": {
+            "first": 11,
+            "hit": 17,
+            "known": 32,
+            "near": 18,
+            "negative": 8,
+            "raw": 18,
+            "shown": 26,
+            "suggested": 2,
+            "video": 25
+          },
+          "hi": {
+            "first": 8,
+            "hit": 12,
+            "known": 32,
+            "near": 14,
+            "negative": 8,
+            "raw": 15,
+            "shown": 26,
+            "suggested": 2,
+            "video": 22
+          },
+          "hinglish": {
+            "first": 4,
+            "hit": 7,
+            "known": 32,
+            "near": 8,
+            "negative": 8,
+            "raw": 11,
+            "shown": 26,
+            "suggested": 2,
+            "video": 20
+          }
+        },
+        "by_recording": {
+          "gp-a3": {
+            "first": 0,
+            "hit": 1,
+            "known": 12,
+            "near": 1,
+            "negative": 0,
+            "raw": 1,
+            "shown": 7,
+            "suggested": 0,
+            "video": 2
+          },
+          "gp-a4": {
+            "first": 0,
+            "hit": 0,
+            "known": 12,
+            "near": 1,
+            "negative": 0,
+            "raw": 2,
+            "shown": 8,
+            "suggested": 0,
+            "video": 7
+          },
+          "gp-a5": {
+            "first": 2,
+            "hit": 2,
+            "known": 12,
+            "near": 2,
+            "negative": 0,
+            "raw": 4,
+            "shown": 9,
+            "suggested": 0,
+            "video": 8
+          },
+          "gp-a6": {
+            "first": 2,
+            "hit": 2,
+            "known": 12,
+            "near": 3,
+            "negative": 0,
+            "raw": 2,
+            "shown": 10,
+            "suggested": 0,
+            "video": 7
+          },
+          "tb-a3": {
+            "first": 4,
+            "hit": 7,
+            "known": 12,
+            "near": 7,
+            "negative": 0,
+            "raw": 9,
+            "shown": 9,
+            "suggested": 0,
+            "video": 9
+          },
+          "tb-a4": {
+            "first": 3,
+            "hit": 5,
+            "known": 12,
+            "near": 7,
+            "negative": 0,
+            "raw": 6,
+            "shown": 12,
+            "suggested": 0,
+            "video": 11
+          },
+          "tb-a5": {
+            "first": 6,
+            "hit": 10,
+            "known": 12,
+            "near": 10,
+            "negative": 0,
+            "raw": 10,
+            "shown": 12,
+            "suggested": 0,
+            "video": 12
+          },
+          "tb-a6": {
+            "first": 6,
+            "hit": 9,
+            "known": 12,
+            "near": 9,
+            "negative": 0,
+            "raw": 10,
+            "shown": 11,
+            "suggested": 0,
+            "video": 11
+          }
+        },
+        "by_teacher": {
+          "gp": {
+            "first": 4,
+            "hit": 5,
+            "known": 48,
+            "near": 7,
+            "negative": 0,
+            "raw": 9,
+            "shown": 34,
+            "suggested": 0,
+            "video": 24
+          },
+          "tb": {
+            "first": 19,
+            "hit": 31,
+            "known": 48,
+            "near": 33,
+            "negative": 0,
+            "raw": 35,
+            "shown": 44,
+            "suggested": 0,
+            "video": 43
+          }
+        },
+        "minimum": 0.7120118737220764,
+        "overall": {
+          "first": 23,
+          "hit": 36,
+          "known": 96,
+          "near": 40,
+          "negative": 24,
+          "raw": 44,
+          "shown": 78,
+          "suggested": 6,
+          "video": 67
+        }
+      },
+      "captions": {
+        "by_kind": {
+          "concept": {
+            "first": 13,
+            "hit": 19,
+            "known": 48,
+            "near": 19,
+            "negative": 0,
+            "raw": 27,
+            "shown": 38,
+            "suggested": 0,
+            "video": 32
+          },
+          "unknown": {
+            "first": 0,
+            "hit": 0,
+            "known": 0,
+            "near": 0,
+            "negative": 24,
+            "raw": 0,
+            "shown": 0,
+            "suggested": 6,
+            "video": 0
+          },
+          "visual": {
+            "first": 7,
+            "hit": 12,
+            "known": 48,
+            "near": 13,
+            "negative": 0,
+            "raw": 21,
+            "shown": 21,
+            "suggested": 0,
+            "video": 19
+          }
+        },
+        "by_language": {
+          "en": {
+            "first": 6,
+            "hit": 12,
+            "known": 32,
+            "near": 13,
+            "negative": 8,
+            "raw": 18,
+            "shown": 18,
+            "suggested": 1,
+            "video": 17
+          },
+          "hi": {
+            "first": 8,
+            "hit": 11,
+            "known": 32,
+            "near": 11,
+            "negative": 8,
+            "raw": 16,
+            "shown": 23,
+            "suggested": 2,
+            "video": 20
+          },
+          "hinglish": {
+            "first": 6,
+            "hit": 8,
+            "known": 32,
+            "near": 8,
+            "negative": 8,
+            "raw": 14,
+            "shown": 18,
+            "suggested": 3,
+            "video": 14
+          }
+        },
+        "by_recording": {
+          "gp-a3": {
+            "first": 0,
+            "hit": 0,
+            "known": 12,
+            "near": 0,
+            "negative": 0,
+            "raw": 1,
+            "shown": 4,
+            "suggested": 0,
+            "video": 1
+          },
+          "gp-a4": {
+            "first": 1,
+            "hit": 1,
+            "known": 12,
+            "near": 1,
+            "negative": 0,
+            "raw": 2,
+            "shown": 6,
+            "suggested": 0,
+            "video": 4
+          },
+          "gp-a5": {
+            "first": 2,
+            "hit": 2,
+            "known": 12,
+            "near": 2,
+            "negative": 0,
+            "raw": 7,
+            "shown": 7,
+            "suggested": 0,
+            "video": 6
+          },
+          "gp-a6": {
+            "first": 4,
+            "hit": 6,
+            "known": 12,
+            "near": 6,
+            "negative": 0,
+            "raw": 8,
+            "shown": 7,
+            "suggested": 0,
+            "video": 7
+          },
+          "tb-a3": {
+            "first": 2,
+            "hit": 6,
+            "known": 12,
+            "near": 6,
+            "negative": 0,
+            "raw": 8,
+            "shown": 8,
+            "suggested": 0,
+            "video": 7
+          },
+          "tb-a4": {
+            "first": 1,
+            "hit": 3,
+            "known": 12,
+            "near": 3,
+            "negative": 0,
+            "raw": 6,
+            "shown": 6,
+            "suggested": 0,
+            "video": 6
+          },
+          "tb-a5": {
+            "first": 5,
+            "hit": 6,
+            "known": 12,
+            "near": 7,
+            "negative": 0,
+            "raw": 9,
+            "shown": 10,
+            "suggested": 0,
+            "video": 10
+          },
+          "tb-a6": {
+            "first": 5,
+            "hit": 7,
+            "known": 12,
+            "near": 7,
+            "negative": 0,
+            "raw": 7,
+            "shown": 11,
+            "suggested": 0,
+            "video": 10
+          }
+        },
+        "by_teacher": {
+          "gp": {
+            "first": 7,
+            "hit": 9,
+            "known": 48,
+            "near": 9,
+            "negative": 0,
+            "raw": 18,
+            "shown": 24,
+            "suggested": 0,
+            "video": 18
+          },
+          "tb": {
+            "first": 13,
+            "hit": 22,
+            "known": 48,
+            "near": 23,
+            "negative": 0,
+            "raw": 30,
+            "shown": 35,
+            "suggested": 0,
+            "video": 33
+          }
+        },
+        "minimum": 0.7261414527893066,
+        "overall": {
+          "first": 20,
+          "hit": 31,
+          "known": 96,
+          "near": 32,
+          "negative": 24,
+          "raw": 48,
+          "shown": 59,
+          "suggested": 6,
+          "video": 51
+        }
+      },
+      "dense": {
+        "by_kind": {
+          "concept": {
+            "first": 18,
+            "hit": 22,
+            "known": 48,
+            "near": 26,
+            "negative": 0,
+            "raw": 27,
+            "shown": 40,
+            "suggested": 0,
+            "video": 31
+          },
+          "unknown": {
+            "first": 0,
+            "hit": 0,
+            "known": 0,
+            "near": 0,
+            "negative": 24,
+            "raw": 0,
+            "shown": 0,
+            "suggested": 6,
+            "video": 0
+          },
+          "visual": {
+            "first": 8,
+            "hit": 9,
+            "known": 48,
+            "near": 17,
+            "negative": 0,
+            "raw": 15,
+            "shown": 23,
+            "suggested": 0,
+            "video": 20
+          }
+        },
+        "by_language": {
+          "en": {
+            "first": 10,
+            "hit": 11,
+            "known": 32,
+            "near": 16,
+            "negative": 8,
+            "raw": 13,
+            "shown": 21,
+            "suggested": 1,
+            "video": 19
+          },
+          "hi": {
+            "first": 10,
+            "hit": 12,
+            "known": 32,
+            "near": 13,
+            "negative": 8,
+            "raw": 17,
+            "shown": 23,
+            "suggested": 2,
+            "video": 16
+          },
+          "hinglish": {
+            "first": 6,
+            "hit": 8,
+            "known": 32,
+            "near": 14,
+            "negative": 8,
+            "raw": 12,
+            "shown": 19,
+            "suggested": 3,
+            "video": 16
+          }
+        },
+        "by_recording": {
+          "gp-a3": {
+            "first": 0,
+            "hit": 0,
+            "known": 12,
+            "near": 1,
+            "negative": 0,
+            "raw": 0,
+            "shown": 5,
+            "suggested": 0,
+            "video": 1
+          },
+          "gp-a4": {
+            "first": 0,
+            "hit": 0,
+            "known": 12,
+            "near": 0,
+            "negative": 0,
+            "raw": 3,
+            "shown": 3,
+            "suggested": 0,
+            "video": 2
+          },
+          "gp-a5": {
+            "first": 0,
+            "hit": 0,
+            "known": 12,
+            "near": 4,
+            "negative": 0,
+            "raw": 4,
+            "shown": 7,
+            "suggested": 0,
+            "video": 4
+          },
+          "gp-a6": {
+            "first": 5,
+            "hit": 6,
+            "known": 12,
+            "near": 6,
+            "negative": 0,
+            "raw": 8,
+            "shown": 8,
+            "suggested": 0,
+            "video": 7
+          },
+          "tb-a3": {
+            "first": 6,
+            "hit": 8,
+            "known": 12,
+            "near": 9,
+            "negative": 0,
+            "raw": 8,
+            "shown": 10,
+            "suggested": 0,
+            "video": 10
+          },
+          "tb-a4": {
+            "first": 3,
+            "hit": 4,
+            "known": 12,
+            "near": 6,
+            "negative": 0,
+            "raw": 5,
+            "shown": 8,
+            "suggested": 0,
+            "video": 8
+          },
+          "tb-a5": {
+            "first": 6,
+            "hit": 6,
+            "known": 12,
+            "near": 10,
+            "negative": 0,
+            "raw": 7,
+            "shown": 11,
+            "suggested": 0,
+            "video": 10
+          },
+          "tb-a6": {
+            "first": 6,
+            "hit": 7,
+            "known": 12,
+            "near": 7,
+            "negative": 0,
+            "raw": 7,
+            "shown": 11,
+            "suggested": 0,
+            "video": 9
+          }
+        },
+        "by_teacher": {
+          "gp": {
+            "first": 5,
+            "hit": 6,
+            "known": 48,
+            "near": 11,
+            "negative": 0,
+            "raw": 15,
+            "shown": 23,
+            "suggested": 0,
+            "video": 14
+          },
+          "tb": {
+            "first": 21,
+            "hit": 25,
+            "known": 48,
+            "near": 32,
+            "negative": 0,
+            "raw": 27,
+            "shown": 40,
+            "suggested": 0,
+            "video": 37
+          }
+        },
+        "minimum": 0.7343084812164307,
+        "overall": {
+          "first": 26,
+          "hit": 31,
+          "known": 96,
+          "near": 43,
+          "negative": 24,
+          "raw": 42,
+          "shown": 63,
+          "suggested": 6,
+          "video": 51
+        }
+      },
+      "frames": {
+        "by_kind": {
+          "concept": {
+            "first": 13,
+            "hit": 18,
+            "known": 48,
+            "near": 18,
+            "negative": 0,
+            "raw": 25,
+            "shown": 34,
+            "suggested": 0,
+            "video": 27
+          },
+          "unknown": {
+            "first": 0,
+            "hit": 0,
+            "known": 0,
+            "near": 0,
+            "negative": 24,
+            "raw": 0,
+            "shown": 0,
+            "suggested": 4,
+            "video": 0
+          },
+          "visual": {
+            "first": 10,
+            "hit": 13,
+            "known": 48,
+            "near": 13,
+            "negative": 0,
+            "raw": 24,
+            "shown": 27,
+            "suggested": 0,
+            "video": 22
+          }
+        },
+        "by_language": {
+          "en": {
+            "first": 8,
+            "hit": 12,
+            "known": 32,
+            "near": 12,
+            "negative": 8,
+            "raw": 17,
+            "shown": 18,
+            "suggested": 1,
+            "video": 16
+          },
+          "hi": {
+            "first": 9,
+            "hit": 11,
+            "known": 32,
+            "near": 11,
+            "negative": 8,
+            "raw": 17,
+            "shown": 24,
+            "suggested": 0,
+            "video": 18
+          },
+          "hinglish": {
+            "first": 6,
+            "hit": 8,
+            "known": 32,
+            "near": 8,
+            "negative": 8,
+            "raw": 15,
+            "shown": 19,
+            "suggested": 3,
+            "video": 15
+          }
+        },
+        "by_recording": {
+          "gp-a3": {
+            "first": 0,
+            "hit": 0,
+            "known": 12,
+            "near": 0,
+            "negative": 0,
+            "raw": 2,
+            "shown": 7,
+            "suggested": 0,
+            "video": 1
+          },
+          "gp-a4": {
+            "first": 1,
+            "hit": 1,
+            "known": 12,
+            "near": 1,
+            "negative": 0,
+            "raw": 2,
+            "shown": 3,
+            "suggested": 0,
+            "video": 1
+          },
+          "gp-a5": {
+            "first": 2,
+            "hit": 2,
+            "known": 12,
+            "near": 2,
+            "negative": 0,
+            "raw": 5,
+            "shown": 7,
+            "suggested": 0,
+            "video": 6
+          },
+          "gp-a6": {
+            "first": 4,
+            "hit": 5,
+            "known": 12,
+            "near": 5,
+            "negative": 0,
+            "raw": 7,
+            "shown": 5,
+            "suggested": 0,
+            "video": 5
+          },
+          "tb-a3": {
+            "first": 3,
+            "hit": 7,
+            "known": 12,
+            "near": 7,
+            "negative": 0,
+            "raw": 9,
+            "shown": 9,
+            "suggested": 0,
+            "video": 8
+          },
+          "tb-a4": {
+            "first": 1,
+            "hit": 2,
+            "known": 12,
+            "near": 2,
+            "negative": 0,
+            "raw": 6,
+            "shown": 7,
+            "suggested": 0,
+            "video": 7
+          },
+          "tb-a5": {
+            "first": 6,
+            "hit": 7,
+            "known": 12,
+            "near": 7,
+            "negative": 0,
+            "raw": 9,
+            "shown": 12,
+            "suggested": 0,
+            "video": 11
+          },
+          "tb-a6": {
+            "first": 6,
+            "hit": 7,
+            "known": 12,
+            "near": 7,
+            "negative": 0,
+            "raw": 9,
+            "shown": 11,
+            "suggested": 0,
+            "video": 10
+          }
+        },
+        "by_teacher": {
+          "gp": {
+            "first": 7,
+            "hit": 8,
+            "known": 48,
+            "near": 8,
+            "negative": 0,
+            "raw": 16,
+            "shown": 22,
+            "suggested": 0,
+            "video": 13
+          },
+          "tb": {
+            "first": 16,
+            "hit": 23,
+            "known": 48,
+            "near": 23,
+            "negative": 0,
+            "raw": 33,
+            "shown": 39,
+            "suggested": 0,
+            "video": 36
+          }
+        },
+        "minimum": 0.7371377944946289,
+        "overall": {
+          "first": 23,
+          "hit": 31,
+          "known": 96,
+          "near": 31,
+          "negative": 24,
+          "raw": 49,
+          "shown": 61,
+          "suggested": 4,
+          "video": 49
+        }
+      },
+      "idea": {
+        "by_kind": {
+          "concept": {
+            "first": 16,
+            "hit": 23,
+            "known": 48,
+            "near": 24,
+            "negative": 0,
+            "raw": 28,
+            "shown": 40,
+            "suggested": 0,
+            "video": 36
+          },
+          "unknown": {
+            "first": 0,
+            "hit": 0,
+            "known": 0,
+            "near": 0,
+            "negative": 24,
+            "raw": 0,
+            "shown": 0,
+            "suggested": 6,
+            "video": 0
+          },
+          "visual": {
+            "first": 8,
+            "hit": 11,
+            "known": 48,
+            "near": 11,
+            "negative": 0,
+            "raw": 18,
+            "shown": 28,
+            "suggested": 0,
+            "video": 21
+          }
+        },
+        "by_language": {
+          "en": {
+            "first": 8,
+            "hit": 14,
+            "known": 32,
+            "near": 14,
+            "negative": 8,
+            "raw": 17,
+            "shown": 25,
+            "suggested": 1,
+            "video": 21
+          },
+          "hi": {
+            "first": 9,
+            "hit": 11,
+            "known": 32,
+            "near": 12,
+            "negative": 8,
+            "raw": 16,
+            "shown": 22,
+            "suggested": 1,
+            "video": 17
+          },
+          "hinglish": {
+            "first": 7,
+            "hit": 9,
+            "known": 32,
+            "near": 9,
+            "negative": 8,
+            "raw": 13,
+            "shown": 21,
+            "suggested": 4,
+            "video": 19
+          }
+        },
+        "by_recording": {
+          "gp-a3": {
+            "first": 0,
+            "hit": 1,
+            "known": 12,
+            "near": 1,
+            "negative": 0,
+            "raw": 1,
+            "shown": 7,
+            "suggested": 0,
+            "video": 3
+          },
+          "gp-a4": {
+            "first": 0,
+            "hit": 0,
+            "known": 12,
+            "near": 1,
+            "negative": 0,
+            "raw": 1,
+            "shown": 6,
+            "suggested": 0,
+            "video": 6
+          },
+          "gp-a5": {
+            "first": 2,
+            "hit": 3,
+            "known": 12,
+            "near": 3,
+            "negative": 0,
+            "raw": 6,
+            "shown": 8,
+            "suggested": 0,
+            "video": 7
+          },
+          "gp-a6": {
+            "first": 4,
+            "hit": 5,
+            "known": 12,
+            "near": 5,
+            "negative": 0,
+            "raw": 6,
+            "shown": 9,
+            "suggested": 0,
+            "video": 6
+          },
+          "tb-a3": {
+            "first": 1,
+            "hit": 4,
+            "known": 12,
+            "near": 4,
+            "negative": 0,
+            "raw": 7,
+            "shown": 7,
+            "suggested": 0,
+            "video": 6
+          },
+          "tb-a4": {
+            "first": 2,
+            "hit": 5,
+            "known": 12,
+            "near": 5,
+            "negative": 0,
+            "raw": 7,
+            "shown": 9,
+            "suggested": 0,
+            "video": 8
+          },
+          "tb-a5": {
+            "first": 7,
+            "hit": 8,
+            "known": 12,
+            "near": 8,
+            "negative": 0,
+            "raw": 9,
+            "shown": 11,
+            "suggested": 0,
+            "video": 10
+          },
+          "tb-a6": {
+            "first": 8,
+            "hit": 8,
+            "known": 12,
+            "near": 8,
+            "negative": 0,
+            "raw": 9,
+            "shown": 11,
+            "suggested": 0,
+            "video": 11
+          }
+        },
+        "by_teacher": {
+          "gp": {
+            "first": 6,
+            "hit": 9,
+            "known": 48,
+            "near": 10,
+            "negative": 0,
+            "raw": 14,
+            "shown": 30,
+            "suggested": 0,
+            "video": 22
+          },
+          "tb": {
+            "first": 18,
+            "hit": 25,
+            "known": 48,
+            "near": 25,
+            "negative": 0,
+            "raw": 32,
+            "shown": 38,
+            "suggested": 0,
+            "video": 35
+          }
+        },
+        "minimum": 0.7412096261978149,
+        "overall": {
+          "first": 24,
+          "hit": 34,
+          "known": 96,
+          "near": 35,
+          "negative": 24,
+          "raw": 46,
+          "shown": 68,
+          "suggested": 6,
+          "video": 57
+        }
+      },
+      "maximum": {
+        "by_kind": {
+          "concept": {
+            "first": 15,
+            "hit": 22,
+            "known": 48,
+            "near": 22,
+            "negative": 0,
+            "raw": 27,
+            "shown": 37,
+            "suggested": 0,
+            "video": 34
+          },
+          "unknown": {
+            "first": 0,
+            "hit": 0,
+            "known": 0,
+            "near": 0,
+            "negative": 24,
+            "raw": 0,
+            "shown": 0,
+            "suggested": 3,
+            "video": 0
+          },
+          "visual": {
+            "first": 12,
+            "hit": 18,
+            "known": 48,
+            "near": 19,
+            "negative": 0,
+            "raw": 24,
+            "shown": 34,
+            "suggested": 0,
+            "video": 29
+          }
+        },
+        "by_language": {
+          "en": {
+            "first": 11,
+            "hit": 16,
+            "known": 32,
+            "near": 16,
+            "negative": 8,
+            "raw": 17,
+            "shown": 27,
+            "suggested": 1,
+            "video": 24
+          },
+          "hi": {
+            "first": 11,
+            "hit": 13,
+            "known": 32,
+            "near": 14,
+            "negative": 8,
+            "raw": 18,
+            "shown": 21,
+            "suggested": 1,
+            "video": 19
+          },
+          "hinglish": {
+            "first": 5,
+            "hit": 11,
+            "known": 32,
+            "near": 11,
+            "negative": 8,
+            "raw": 16,
+            "shown": 23,
+            "suggested": 1,
+            "video": 20
+          }
+        },
+        "by_recording": {
+          "gp-a3": {
+            "first": 0,
+            "hit": 1,
+            "known": 12,
+            "near": 1,
+            "negative": 0,
+            "raw": 1,
+            "shown": 7,
+            "suggested": 0,
+            "video": 3
+          },
+          "gp-a4": {
+            "first": 0,
+            "hit": 0,
+            "known": 12,
+            "near": 0,
+            "negative": 0,
+            "raw": 2,
+            "shown": 4,
+            "suggested": 0,
+            "video": 3
+          },
+          "gp-a5": {
+            "first": 2,
+            "hit": 3,
+            "known": 12,
+            "near": 3,
+            "negative": 0,
+            "raw": 6,
+            "shown": 9,
+            "suggested": 0,
+            "video": 9
+          },
+          "gp-a6": {
+            "first": 4,
+            "hit": 5,
+            "known": 12,
+            "near": 5,
+            "negative": 0,
+            "raw": 6,
+            "shown": 9,
+            "suggested": 0,
+            "video": 7
+          },
+          "tb-a3": {
+            "first": 3,
+            "hit": 7,
+            "known": 12,
+            "near": 7,
+            "negative": 0,
+            "raw": 9,
+            "shown": 10,
+            "suggested": 0,
+            "video": 9
+          },
+          "tb-a4": {
+            "first": 2,
+            "hit": 5,
+            "known": 12,
+            "near": 6,
+            "negative": 0,
+            "raw": 6,
+            "shown": 10,
+            "suggested": 0,
+            "video": 10
+          },
+          "tb-a5": {
+            "first": 9,
+            "hit": 10,
+            "known": 12,
+            "near": 10,
+            "negative": 0,
+            "raw": 11,
+            "shown": 11,
+            "suggested": 0,
+            "video": 11
+          },
+          "tb-a6": {
+            "first": 7,
+            "hit": 9,
+            "known": 12,
+            "near": 9,
+            "negative": 0,
+            "raw": 10,
+            "shown": 11,
+            "suggested": 0,
+            "video": 11
+          }
+        },
+        "by_teacher": {
+          "gp": {
+            "first": 6,
+            "hit": 9,
+            "known": 48,
+            "near": 9,
+            "negative": 0,
+            "raw": 15,
+            "shown": 29,
+            "suggested": 0,
+            "video": 22
+          },
+          "tb": {
+            "first": 21,
+            "hit": 31,
+            "known": 48,
+            "near": 32,
+            "negative": 0,
+            "raw": 36,
+            "shown": 42,
+            "suggested": 0,
+            "video": 41
+          }
+        },
+        "minimum": 0.7502366304397583,
+        "overall": {
+          "first": 27,
+          "hit": 40,
+          "known": 96,
+          "near": 41,
+          "negative": 24,
+          "raw": 51,
+          "shown": 71,
+          "suggested": 3,
+          "video": 63
+        }
+      },
+      "scene": {
+        "by_kind": {
+          "concept": {
+            "first": 13,
+            "hit": 18,
+            "known": 48,
+            "near": 18,
+            "negative": 0,
+            "raw": 25,
+            "shown": 28,
+            "suggested": 0,
+            "video": 26
+          },
+          "unknown": {
+            "first": 0,
+            "hit": 0,
+            "known": 0,
+            "near": 0,
+            "negative": 24,
+            "raw": 0,
+            "shown": 0,
+            "suggested": 2,
+            "video": 0
+          },
+          "visual": {
+            "first": 12,
+            "hit": 18,
+            "known": 48,
+            "near": 19,
+            "negative": 0,
+            "raw": 26,
+            "shown": 31,
+            "suggested": 0,
+            "video": 26
+          }
+        },
+        "by_language": {
+          "en": {
+            "first": 10,
+            "hit": 14,
+            "known": 32,
+            "near": 14,
+            "negative": 8,
+            "raw": 17,
+            "shown": 22,
+            "suggested": 1,
+            "video": 19
+          },
+          "hi": {
+            "first": 10,
+            "hit": 11,
+            "known": 32,
+            "near": 12,
+            "negative": 8,
+            "raw": 16,
+            "shown": 21,
+            "suggested": 0,
+            "video": 19
+          },
+          "hinglish": {
+            "first": 5,
+            "hit": 11,
+            "known": 32,
+            "near": 11,
+            "negative": 8,
+            "raw": 18,
+            "shown": 16,
+            "suggested": 1,
+            "video": 14
+          }
+        },
+        "by_recording": {
+          "gp-a3": {
+            "first": 0,
+            "hit": 0,
+            "known": 12,
+            "near": 0,
+            "negative": 0,
+            "raw": 1,
+            "shown": 4,
+            "suggested": 0,
+            "video": 1
+          },
+          "gp-a4": {
+            "first": 0,
+            "hit": 0,
+            "known": 12,
+            "near": 0,
+            "negative": 0,
+            "raw": 3,
+            "shown": 1,
+            "suggested": 0,
+            "video": 0
+          },
+          "gp-a5": {
+            "first": 2,
+            "hit": 2,
+            "known": 12,
+            "near": 2,
+            "negative": 0,
+            "raw": 6,
+            "shown": 7,
+            "suggested": 0,
+            "video": 7
+          },
+          "gp-a6": {
+            "first": 4,
+            "hit": 5,
+            "known": 12,
+            "near": 5,
+            "negative": 0,
+            "raw": 7,
+            "shown": 7,
+            "suggested": 0,
+            "video": 6
+          },
+          "tb-a3": {
+            "first": 3,
+            "hit": 7,
+            "known": 12,
+            "near": 7,
+            "negative": 0,
+            "raw": 10,
+            "shown": 10,
+            "suggested": 0,
+            "video": 9
+          },
+          "tb-a4": {
+            "first": 2,
+            "hit": 5,
+            "known": 12,
+            "near": 6,
+            "negative": 0,
+            "raw": 5,
+            "shown": 9,
+            "suggested": 0,
+            "video": 9
+          },
+          "tb-a5": {
+            "first": 8,
+            "hit": 9,
+            "known": 12,
+            "near": 9,
+            "negative": 0,
+            "raw": 10,
+            "shown": 11,
+            "suggested": 0,
+            "video": 11
+          },
+          "tb-a6": {
+            "first": 6,
+            "hit": 8,
+            "known": 12,
+            "near": 8,
+            "negative": 0,
+            "raw": 9,
+            "shown": 10,
+            "suggested": 0,
+            "video": 9
+          }
+        },
+        "by_teacher": {
+          "gp": {
+            "first": 6,
+            "hit": 7,
+            "known": 48,
+            "near": 7,
+            "negative": 0,
+            "raw": 17,
+            "shown": 19,
+            "suggested": 0,
+            "video": 14
+          },
+          "tb": {
+            "first": 19,
+            "hit": 29,
+            "known": 48,
+            "near": 30,
+            "negative": 0,
+            "raw": 34,
+            "shown": 40,
+            "suggested": 0,
+            "video": 38
+          }
+        },
+        "minimum": 0.7502366304397583,
+        "overall": {
+          "first": 25,
+          "hit": 36,
+          "known": 96,
+          "near": 37,
+          "negative": 24,
+          "raw": 51,
+          "shown": 59,
+          "suggested": 2,
+          "video": 52
+        }
+      }
+    },
+    "paused": {
+      "blend": {
+        "boundaries": 170,
+        "first": {
+          "first": 30,
+          "hit": 44,
+          "known": 96,
+          "near": 47,
+          "negative": 0,
+          "raw": 74,
+          "shown": 59,
+          "suggested": 0,
+          "video": 59
+        },
+        "first_recent": {
+          "first": 96,
+          "hit": 96,
+          "known": 96,
+          "near": 96,
+          "negative": 0,
+          "raw": 96,
+          "shown": 96,
+          "suggested": 0,
+          "video": 96
+        },
+        "later": {
+          "first": 30,
+          "hit": 43,
+          "known": 96,
+          "near": 47,
+          "negative": 0,
+          "raw": 70,
+          "shown": 67,
+          "suggested": 0,
+          "video": 67
+        },
+        "later_recent": {
+          "first": 2,
+          "hit": 37,
+          "known": 96,
+          "near": 53,
+          "negative": 0,
+          "raw": 37,
+          "shown": 96,
+          "suggested": 0,
+          "video": 96
+        },
+        "query_boundary_checks": 2040
+      },
+      "captions": {
+        "boundaries": 170,
+        "first": {
+          "first": 23,
+          "hit": 31,
+          "known": 96,
+          "near": 31,
+          "negative": 0,
+          "raw": 76,
+          "shown": 46,
+          "suggested": 0,
+          "video": 46
+        },
+        "first_recent": {
+          "first": 96,
+          "hit": 96,
+          "known": 96,
+          "near": 96,
+          "negative": 0,
+          "raw": 96,
+          "shown": 96,
+          "suggested": 0,
+          "video": 96
+        },
+        "later": {
+          "first": 22,
+          "hit": 33,
+          "known": 96,
+          "near": 35,
+          "negative": 0,
+          "raw": 71,
+          "shown": 50,
+          "suggested": 0,
+          "video": 50
+        },
+        "later_recent": {
+          "first": 2,
+          "hit": 37,
+          "known": 96,
+          "near": 53,
+          "negative": 0,
+          "raw": 37,
+          "shown": 96,
+          "suggested": 0,
+          "video": 96
+        },
+        "query_boundary_checks": 2040
+      }
+    },
+    "query_hash": "e1ddc9f1e7a8899c789f40372af8d97f7e9a17e7954fa5a21871cd0f1fac2f4b",
+    "settings": {
+      "selected": "blend",
+      "thresholds": {
+        "blend": 0.7120118737220764,
+        "captions": 0.7261414527893066,
+        "dense": 0.7343084812164307,
+        "frames": 0.7371377944946289,
+        "idea": 0.7412096261978149,
+        "maximum": 0.7502366304397583,
+        "scene": 0.7502366304397583
+      }
+    },
+    "split": "test",
+    "versus": {
+      "captions": {
+        "ci95": [
+          -0.08333333333333333,
+          0.16666666666666666
+        ],
+        "clusters": 8,
+        "delta": 5,
+        "difference": 0.052083333333333336,
+        "losses": 7,
+        "wins": 12
+      },
+      "dense": {
+        "ci95": [
+          -0.08333333333333333,
+          0.16666666666666666
+        ],
+        "clusters": 8,
+        "delta": 5,
+        "difference": 0.052083333333333336,
+        "losses": 10,
+        "wins": 15
+      },
+      "frames": {
+        "ci95": [
+          -0.0625,
+          0.15625
+        ],
+        "clusters": 8,
+        "delta": 5,
+        "difference": 0.052083333333333336,
+        "losses": 7,
+        "wins": 12
+      }
+    }
+  },
+  "rows_sha256": "331353dfa10bef2668c5a0e2b58b8993703a69ad4cb3042fedb7a0f0adb13d4e"
+}

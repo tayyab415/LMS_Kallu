@@ -1,0 +1,17 @@
+{
+  "budget": "dev",
+  "cases": "d0e4fa5befbfca26824d65024e7cc14023ed4e478e9fdb63d82ed7a0a0360be2",
+  "files": {
+    "evals/transfer/RUBRIC.md": "f1526f42ed2e63b50fef77db0f2647b154e864958c5b2e5dc378ebf151a70a00",
+    "evals/transfer/run.py": "ec06181e9f86637954f860c06a330da8f5c4f6e6a85ba5cc0a403bd933605c62",
+    "evals/workshop/PROTOCOL.md": "3bb85cf8dc1d4c92bff3607737aede2d04fd2e83e3a2fda54bef5057b47c7a39",
+    "evals/workshop/run.py": "bfb80e9f45f6336c2f31f6602477c648c5cb19ab44882f75b4c9661c4bf443a5",
+    "learning/coach.py": "17cec21a9770e0cdd3a6fb181fdcd36487413045ed8a3d9f88c9f1cae24dc966",
+    "learning/practice.py": "c138e02e86737b56d307b04da10617f6ce1a3f29fcace27aae3d483c00524e5a",
+    "learning/provider.py": "72218f755c146f4ae9d7a87a2472c188f85529d3947608b9a29666761362e101",
+    "learning/tutor.py": "4745d8110d30be43d07b1635c179c768eb0a5dc49e3538589f1518e12e9b3856",
+    "scripts/author.py": "b9e50895c1e1621b1abd2962fb34a6c40cf47c41aafa966fe7f91b8b4ea4cc59"
+  },
+  "model": "gpt-6-luna",
+  "split": "dev"
+}

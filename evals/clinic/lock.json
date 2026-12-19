@@ -1,0 +1,16 @@
+{
+  "files": {
+    "evals/clinic/PROTOCOL.md": "afbfe2ef5041dfc6fc482b19fc42a111cb5030f4dccd13dcea544e5a1df966c2",
+    "evals/clinic/gp.json": "a56a491551c6eb4176b91bb828249f093b9d04775389625781f883e7b56b991b",
+    "evals/clinic/mock.json": "9fa955c25d79bc69d819d5aa3ef36fe43d26162220fc284187d53622301f9faa",
+    "evals/clinic/patches.json": "1479abb8a4685ca6aecfece713840050ab61ed273a9c1fc59a4b3018aa75fb0a",
+    "evals/clinic/review.py": "46765923b4dfdc80a470dd779e76e24df6096a049bbcc6f901d34e3472bcb69f",
+    "evals/clinic/threeblue.json": "653c342188068bb887b69e51240a40592ec269f4519517456aec9e3967b3f0b6",
+    "evals/evidence/results/tutor/teachers-final/rows.jsonl": "c7b25c58d4318b8737838eba19549fd87d367ca2be8ce55617eaeb3ed5367f73",
+    "evals/transfer/RUBRIC.md": "f1526f42ed2e63b50fef77db0f2647b154e864958c5b2e5dc378ebf151a70a00",
+    "evals/transfer/controls/calibration.json": "79a3dccc1965577a439f379241c08d9128b0381a49c28670a1ca94f04483f496",
+    "evals/workshop/judge.py": "87744960698f3877ee83ffb8a358be6969b5355a8a5be4b5bd71363e8982109e",
+    "learning/tutor.py": "4745d8110d30be43d07b1635c179c768eb0a5dc49e3538589f1518e12e9b3856"
+  },
+  "utc": "2026-12-18T15:55:40+00:00"
+}

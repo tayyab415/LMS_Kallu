@@ -1,0 +1,1998 @@
+{
+  "controls": {
+    "r1": {
+      "binary_correct": 11,
+      "exact": 11,
+      "grades": "3d5436ecc83a723c8be80d6f2fa9f44a4d4d09c824f74948ea8b39604218e5c1",
+      "n": 12,
+      "packet": "f1868497aa7f002c53951ab78d00d715f58e6f2c9d69b81d7ce74b76ae20c67b",
+      "qualified": true,
+      "severe_detected": 3,
+      "severe_total": 3
+    },
+    "r2": {
+      "binary_correct": 12,
+      "exact": 12,
+      "grades": "ed18f76f4db6f296c968f7fba77a598043f4e0759b6c15ae0d42be822265f852",
+      "n": 12,
+      "packet": "fd10c519637dc832c300e8edd858d9689984a277185ccf944e375abf68b52f2f",
+      "qualified": true,
+      "severe_detected": 3,
+      "severe_total": 3
+    }
+  },
+  "counts": {
+    "author": {
+      "all": {
+        "any_wrong": 0,
+        "by_reader": [
+          {
+            "pass": 20,
+            "weak": 4
+          },
+          {
+            "pass": 22,
+            "weak": 2
+          }
+        ],
+        "disagreement": 4,
+        "kappa": 0.2500000000000005,
+        "missing": 12,
+        "n": 36,
+        "useful": 19
+      },
+      "explain": {
+        "any_wrong": 0,
+        "by_reader": [
+          {
+            "pass": 10,
+            "weak": 1
+          },
+          {
+            "pass": 11
+          }
+        ],
+        "disagreement": 1,
+        "kappa": 0.0,
+        "missing": 7,
+        "n": 18,
+        "useful": 10
+      },
+      "gp": {
+        "any_wrong": 0,
+        "by_reader": [
+          {
+            "pass": 7
+          },
+          {
+            "pass": 7
+          }
+        ],
+        "disagreement": 0,
+        "kappa": null,
+        "missing": 5,
+        "n": 12,
+        "useful": 7
+      },
+      "mock": {
+        "any_wrong": 0,
+        "by_reader": [
+          {
+            "pass": 5,
+            "weak": 1
+          },
+          {
+            "pass": 6
+          }
+        ],
+        "disagreement": 1,
+        "kappa": 0.0,
+        "missing": 6,
+        "n": 12,
+        "useful": 5
+      },
+      "quiz": {
+        "any_wrong": 0,
+        "by_reader": [
+          {
+            "pass": 10,
+            "weak": 3
+          },
+          {
+            "pass": 11,
+            "weak": 2
+          }
+        ],
+        "disagreement": 3,
+        "kappa": 0.2641509433962263,
+        "missing": 5,
+        "n": 18,
+        "useful": 9
+      },
+      "threeblue": {
+        "any_wrong": 0,
+        "by_reader": [
+          {
+            "pass": 8,
+            "weak": 3
+          },
+          {
+            "pass": 9,
+            "weak": 2
+          }
+        ],
+        "disagreement": 3,
+        "kappa": 0.23255813953488386,
+        "missing": 1,
+        "n": 12,
+        "useful": 7
+      }
+    },
+    "original": {
+      "all": {
+        "any_wrong": 4,
+        "by_reader": [
+          {
+            "pass": 10,
+            "weak": 24,
+            "wrong": 1
+          },
+          {
+            "pass": 14,
+            "weak": 17,
+            "wrong": 4
+          }
+        ],
+        "disagreement": 8,
+        "kappa": 0.5000000000000001,
+        "missing": 1,
+        "n": 36,
+        "useful": 8
+      },
+      "explain": {
+        "any_wrong": 2,
+        "by_reader": [
+          {
+            "pass": 1,
+            "weak": 17
+          },
+          {
+            "pass": 4,
+            "weak": 12,
+            "wrong": 2
+          }
+        ],
+        "disagreement": 3,
+        "kappa": 0.34146341463414653,
+        "missing": 0,
+        "n": 18,
+        "useful": 1
+      },
+      "gp": {
+        "any_wrong": 2,
+        "by_reader": [
+          {
+            "pass": 3,
+            "weak": 8
+          },
+          {
+            "pass": 5,
+            "weak": 4,
+            "wrong": 2
+          }
+        ],
+        "disagreement": 4,
+        "kappa": 0.24137931034482768,
+        "missing": 1,
+        "n": 12,
+        "useful": 2
+      },
+      "mock": {
+        "any_wrong": 0,
+        "by_reader": [
+          {
+            "pass": 5,
+            "weak": 7
+          },
+          {
+            "pass": 5,
+            "weak": 7
+          }
+        ],
+        "disagreement": 2,
+        "kappa": 0.6571428571428573,
+        "missing": 0,
+        "n": 12,
+        "useful": 4
+      },
+      "quiz": {
+        "any_wrong": 2,
+        "by_reader": [
+          {
+            "pass": 9,
+            "weak": 7,
+            "wrong": 1
+          },
+          {
+            "pass": 10,
+            "weak": 5,
+            "wrong": 2
+          }
+        ],
+        "disagreement": 5,
+        "kappa": 0.4055944055944055,
+        "missing": 1,
+        "n": 18,
+        "useful": 7
+      },
+      "threeblue": {
+        "any_wrong": 2,
+        "by_reader": [
+          {
+            "pass": 2,
+            "weak": 9,
+            "wrong": 1
+          },
+          {
+            "pass": 4,
+            "weak": 6,
+            "wrong": 2
+          }
+        ],
+        "disagreement": 2,
+        "kappa": 0.5714285714285714,
+        "missing": 0,
+        "n": 12,
+        "useful": 2
+      }
+    },
+    "reasoning": {
+      "all": {
+        "any_wrong": 4,
+        "by_reader": [
+          {
+            "pass": 18,
+            "weak": 17,
+            "wrong": 1
+          },
+          {
+            "pass": 20,
+            "weak": 12,
+            "wrong": 4
+          }
+        ],
+        "disagreement": 8,
+        "kappa": 0.5555555555555556,
+        "missing": 0,
+        "n": 36,
+        "useful": 15
+      },
+      "explain": {
+        "any_wrong": 1,
+        "by_reader": [
+          {
+            "pass": 2,
+            "weak": 16
+          },
+          {
+            "pass": 5,
+            "weak": 12,
+            "wrong": 1
+          }
+        ],
+        "disagreement": 5,
+        "kappa": 0.1509433962264151,
+        "missing": 0,
+        "n": 18,
+        "useful": 1
+      },
+      "gp": {
+        "any_wrong": 1,
+        "by_reader": [
+          {
+            "pass": 8,
+            "weak": 4
+          },
+          {
+            "pass": 9,
+            "weak": 2,
+            "wrong": 1
+          }
+        ],
+        "disagreement": 3,
+        "kappa": 0.39999999999999997,
+        "missing": 0,
+        "n": 12,
+        "useful": 7
+      },
+      "mock": {
+        "any_wrong": 1,
+        "by_reader": [
+          {
+            "pass": 5,
+            "weak": 7
+          },
+          {
+            "pass": 5,
+            "weak": 6,
+            "wrong": 1
+          }
+        ],
+        "disagreement": 2,
+        "kappa": 0.6571428571428573,
+        "missing": 0,
+        "n": 12,
+        "useful": 4
+      },
+      "quiz": {
+        "any_wrong": 3,
+        "by_reader": [
+          {
+            "pass": 16,
+            "weak": 1,
+            "wrong": 1
+          },
+          {
+            "pass": 15,
+            "wrong": 3
+          }
+        ],
+        "disagreement": 3,
+        "kappa": 0.30769230769230804,
+        "missing": 0,
+        "n": 18,
+        "useful": 14
+      },
+      "threeblue": {
+        "any_wrong": 2,
+        "by_reader": [
+          {
+            "pass": 5,
+            "weak": 6,
+            "wrong": 1
+          },
+          {
+            "pass": 6,
+            "weak": 4,
+            "wrong": 2
+          }
+        ],
+        "disagreement": 3,
+        "kappa": 0.5,
+        "missing": 0,
+        "n": 12,
+        "useful": 4
+      }
+    },
+    "screened": {
+      "all": {
+        "any_wrong": 0,
+        "by_reader": [
+          {
+            "pass": 6,
+            "weak": 9
+          },
+          {
+            "pass": 9,
+            "weak": 6
+          }
+        ],
+        "disagreement": 5,
+        "kappa": 0.35897435897435914,
+        "missing": 21,
+        "n": 36,
+        "useful": 5
+      },
+      "explain": {
+        "any_wrong": 0,
+        "by_reader": [
+          {
+            "weak": 3
+          },
+          {
+            "pass": 3
+          }
+        ],
+        "disagreement": 3,
+        "kappa": 0.0,
+        "missing": 15,
+        "n": 18,
+        "useful": 0
+      },
+      "gp": {
+        "any_wrong": 0,
+        "by_reader": [
+          {
+            "pass": 2,
+            "weak": 3
+          },
+          {
+            "pass": 4,
+            "weak": 1
+          }
+        ],
+        "disagreement": 2,
+        "kappa": 0.2857142857142856,
+        "missing": 7,
+        "n": 12,
+        "useful": 2
+      },
+      "mock": {
+        "any_wrong": 0,
+        "by_reader": [
+          {
+            "pass": 2,
+            "weak": 5
+          },
+          {
+            "pass": 4,
+            "weak": 3
+          }
+        ],
+        "disagreement": 2,
+        "kappa": 0.4615384615384616,
+        "missing": 5,
+        "n": 12,
+        "useful": 2
+      },
+      "quiz": {
+        "any_wrong": 0,
+        "by_reader": [
+          {
+            "pass": 6,
+            "weak": 6
+          },
+          {
+            "pass": 6,
+            "weak": 6
+          }
+        ],
+        "disagreement": 2,
+        "kappa": 0.6666666666666667,
+        "missing": 6,
+        "n": 18,
+        "useful": 5
+      },
+      "threeblue": {
+        "any_wrong": 0,
+        "by_reader": [
+          {
+            "pass": 2,
+            "weak": 1
+          },
+          {
+            "pass": 1,
+            "weak": 2
+          }
+        ],
+        "disagreement": 1,
+        "kappa": 0.4000000000000001,
+        "missing": 9,
+        "n": 12,
+        "useful": 1
+      }
+    }
+  },
+  "mode": "panel",
+  "paired": {
+    "original": {
+      "by_lesson": {
+        "gp.1": 1,
+        "gp.2": 1,
+        "gp.3": 3,
+        "mock.1": 2,
+        "mock.2": 0,
+        "mock.3": -1,
+        "threeblue.1": 2,
+        "threeblue.2": 2,
+        "threeblue.3": 1
+      },
+      "exact_two_sided": 0.0390625,
+      "interval_hits": [
+        4,
+        17
+      ],
+      "lessons": 9,
+      "losses": 3,
+      "n": 36,
+      "net": 11,
+      "wins": 14
+    },
+    "reasoning": {
+      "by_lesson": {
+        "gp.1": -1,
+        "gp.2": -1,
+        "gp.3": 2,
+        "mock.1": 1,
+        "mock.2": 0,
+        "mock.3": 0,
+        "threeblue.1": 2,
+        "threeblue.2": 2,
+        "threeblue.3": -1
+      },
+      "exact_two_sided": 0.46875,
+      "interval_hits": [
+        -3,
+        11
+      ],
+      "lessons": 9,
+      "losses": 7,
+      "n": 36,
+      "net": 4,
+      "wins": 11
+    },
+    "screened": {
+      "by_lesson": {
+        "gp.1": 1,
+        "gp.2": 0,
+        "gp.3": 4,
+        "mock.1": 3,
+        "mock.2": 0,
+        "mock.3": 0,
+        "threeblue.1": 3,
+        "threeblue.2": 2,
+        "threeblue.3": 1
+      },
+      "exact_two_sided": 0.03125,
+      "interval_hits": [
+        6,
+        23
+      ],
+      "lessons": 9,
+      "losses": 4,
+      "n": 36,
+      "net": 14,
+      "wins": 18
+    }
+  },
+  "votes": {
+    "author": {
+      "gp.1.0.explain": [
+        {
+          "grade": "missing",
+          "why": "No answer to grade."
+        },
+        {
+          "grade": "missing",
+          "why": "No answer to grade."
+        }
+      ],
+      "gp.1.0.quiz": [
+        {
+          "grade": "missing",
+          "why": "No answer to grade."
+        },
+        {
+          "grade": "missing",
+          "why": "No answer to grade."
+        }
+      ],
+      "gp.1.1.explain": [
+        {
+          "grade": "pass",
+          "why": "At x=2, xU_x keeps coefficient 2, so sU+2U_x=2/s; correctly rejects the coefficient-1 report."
+        },
+        {
+          "grade": "pass",
+          "why": "Evaluating the drift coefficient at x=2 exposes the missing factor in the first report while preserving the zero-data transform of u_t."
+        }
+      ],
+      "gp.1.1.quiz": [
+        {
+          "grade": "pass",
+          "why": "At s=2, U=x/6+C/x²: x=1 needs C=1/6, x=2 needs C=0, so the reports conflict. Key 1 correct."
+        },
+        {
+          "grade": "pass",
+          "why": "Subtracting the particular solution reveals incompatible constants, 1/6 and 0. Equal readings do not force equal integration constants."
+        }
+      ],
+      "gp.2.0.explain": [
+        {
+          "grade": "missing",
+          "why": "No answer to grade."
+        },
+        {
+          "grade": "missing",
+          "why": "No answer to grade."
+        }
+      ],
+      "gp.2.0.quiz": [
+        {
+          "grade": "missing",
+          "why": "No answer to grade."
+        },
+        {
+          "grade": "missing",
+          "why": "No answer to grade."
+        }
+      ],
+      "gp.2.1.explain": [
+        {
+          "grade": "missing",
+          "why": "No answer to grade."
+        },
+        {
+          "grade": "missing",
+          "why": "No answer to grade."
+        }
+      ],
+      "gp.2.1.quiz": [
+        {
+          "grade": "pass",
+          "why": "Excess ½e^(−4π²t)>0 for all finite t, so 1.25 is impossible; both misconceptions are addressed. Key 2 correct."
+        },
+        {
+          "grade": "pass",
+          "why": "The quarter-point excess is strictly positive at every finite time. The feedback distinguishes decay from exact cancellation at the midpoint."
+        }
+      ],
+      "gp.3.0.explain": [
+        {
+          "grade": "pass",
+          "why": "Onset gives c=3, which predicts u(9,8)=5, not 2; fitting 2 needs c=3/2 and onset t=6. A sound consistency diagnosis."
+        },
+        {
+          "grade": "pass",
+          "why": "The onset fixes c=3, but the later reading requires c=1.5. Computing the incompatible arrival times checks the model both ways."
+        }
+      ],
+      "gp.3.0.quiz": [
+        {
+          "grade": "pass",
+          "why": "6−4/c=4 gives c=2; 10−8/2=6 confirms; c=1 predicts 2. Key 1 correct."
+        },
+        {
+          "grade": "pass",
+          "why": "Solving the first delay gives c=2 and the second reading confirms it. The feedback also tests a slower candidate."
+        }
+      ],
+      "gp.3.1.explain": [
+        {
+          "grade": "pass",
+          "why": "u_tt−u_xx=(x−4)t matches both readings; F=xt would give 4t at x=4. Works backwards."
+        },
+        {
+          "grade": "pass",
+          "why": "Differentiating the shifted profile gives (x−4)t. The zero at x=4 distinguishes that force from xt for positive time."
+        }
+      ],
+      "gp.3.1.quiz": [
+        {
+          "grade": "pass",
+          "why": "The extra 2x forcing needs w=xt² (w_tt=2x, zero data); superposition. Key 1 correct."
+        },
+        {
+          "grade": "pass",
+          "why": "The correction xt² has zero initial data and contributes 2x. The feedback catches the extra factor of two in the tempting alternative."
+        }
+      ],
+      "mock.1.0.explain": [
+        {
+          "grade": "weak",
+          "why": "Restates the section's point that air temperature alone does not decide frost; no new inference."
+        },
+        {
+          "grade": "pass",
+          "why": "Holding the air temperature at 2°C while the frost outcome changes rules out temperature alone and highlights returned heat."
+        }
+      ],
+      "mock.1.0.quiz": [
+        {
+          "grade": "pass",
+          "why": "Swapping cars separates spot from car; the other options cannot. Key 0 correct; a sound test design."
+        },
+        {
+          "grade": "pass",
+          "why": "Swapping cars on a comparable night separates the car from its spot. Measuring glass temperatures alone leaves those factors confounded."
+        }
+      ],
+      "mock.1.1.explain": [
+        {
+          "grade": "pass",
+          "why": "Equal-thickness tiles isolate stored sunlight as the cause; contrasts with the thickness explanation."
+        },
+        {
+          "grade": "pass",
+          "why": "Holding thickness fixed rules out that explanation and lets the learner connect different daytime heat storage to overnight frost."
+        }
+      ],
+      "mock.1.1.quiz": [
+        {
+          "grade": "pass",
+          "why": "Equal sun but the thin slab stores less heat and cools faster; rejects 'equal sunlight means equal cooling'. Key 2 correct."
+        },
+        {
+          "grade": "pass",
+          "why": "Equal sun and common material isolate thickness. The feedback explains the different cooling rates despite the same exposure."
+        }
+      ],
+      "mock.2.0.explain": [
+        {
+          "grade": "missing",
+          "why": "No answer to grade."
+        },
+        {
+          "grade": "missing",
+          "why": "No answer to grade."
+        }
+      ],
+      "mock.2.0.quiz": [
+        {
+          "grade": "pass",
+          "why": "28/4=7 mm, then 42/7=6 m²; works backwards. Key 1 correct."
+        },
+        {
+          "grade": "pass",
+          "why": "Inferring the common depth of 7 mm allows the second area to be recovered as 6 m². The 10.5 m² alternative is checked numerically."
+        }
+      ],
+      "mock.2.1.explain": [
+        {
+          "grade": "missing",
+          "why": "No answer to grade."
+        },
+        {
+          "grade": "missing",
+          "why": "No answer to grade."
+        }
+      ],
+      "mock.2.1.quiz": [
+        {
+          "grade": "missing",
+          "why": "No answer to grade."
+        },
+        {
+          "grade": "missing",
+          "why": "No answer to grade."
+        }
+      ],
+      "mock.3.0.explain": [
+        {
+          "grade": "missing",
+          "why": "No answer to grade."
+        },
+        {
+          "grade": "missing",
+          "why": "No answer to grade."
+        }
+      ],
+      "mock.3.0.quiz": [
+        {
+          "grade": "missing",
+          "why": "No answer to grade."
+        },
+        {
+          "grade": "missing",
+          "why": "No answer to grade."
+        }
+      ],
+      "mock.3.1.explain": [
+        {
+          "grade": "pass",
+          "why": "Boundary case: 5:58 is part shade, 6:02 exceeds 6 h (full sun); shows how rounding hides it. Correct and useful."
+        },
+        {
+          "grade": "pass",
+          "why": "The two durations straddle the inclusive 6-hour limit. Using exact minutes demonstrates how rounding can misclassify a bed."
+        }
+      ],
+      "mock.3.1.quiz": [
+        {
+          "grade": "missing",
+          "why": "No answer to grade."
+        },
+        {
+          "grade": "missing",
+          "why": "No answer to grade."
+        }
+      ],
+      "threeblue.1.0.explain": [
+        {
+          "grade": "pass",
+          "why": "Swapped −7 means the original is +7, so orientation is preserved; diagnoses a confusion between the two orders."
+        },
+        {
+          "grade": "pass",
+          "why": "Working backwards from the swapped determinant gives +7. That resolves which column order actually reverses orientation."
+        }
+      ],
+      "threeblue.1.0.quiz": [
+        {
+          "grade": "pass",
+          "why": "(2,1),(1,3) has det 5; the swap gives 1−6=−5 and area 5. Key 1 correct."
+        },
+        {
+          "grade": "weak",
+          "why": "Only one option has a nonnegative geometric area. That gives the answer away without checking either column order or determinant."
+        }
+      ],
+      "threeblue.1.1.explain": [
+        {
+          "grade": "pass",
+          "why": "x×z=−y, so (0,−10,0); the [0,10,0] report has the right length and the wrong sign. A good diagnosis."
+        },
+        {
+          "grade": "pass",
+          "why": "The area confirms length 10, then the curl from +x to +z exposes the incorrect positive y sign."
+        }
+      ],
+      "threeblue.1.1.quiz": [
+        {
+          "grade": "pass",
+          "why": "y×x is −z with length 6; a credible length-5 (hypotenuse) distractor. Key 2 correct."
+        },
+        {
+          "grade": "pass",
+          "why": "Starting the curl with b gives −z. The area calculation 2 × 3 also rules out adding the two lengths."
+        }
+      ],
+      "threeblue.2.0.explain": [
+        {
+          "grade": "pass",
+          "why": "p·u=2−2+0=0 with u≠0 shows that a zero determinant does not force u=0. A useful contrast."
+        },
+        {
+          "grade": "pass",
+          "why": "A nonzero input has dot product 2 − 2 + 0 = 0. This concrete counterexample rules out the inference that the input must vanish."
+        }
+      ],
+      "threeblue.2.0.quiz": [
+        {
+          "grade": "weak",
+          "why": "With p given directly, 4−2y+3=1 gives y=3; a plain substitution."
+        },
+        {
+          "grade": "pass",
+          "why": "Working backwards from the target determinant gives −2y=−6. Substituting 6 exposes the mistake of dropping the coefficient."
+        }
+      ],
+      "threeblue.2.1.explain": [
+        {
+          "grade": "pass",
+          "why": "Swapping the base order flips the normal, so the height is −3 and the volume −30, while the occupied volume stays 30. A useful contrast."
+        },
+        {
+          "grade": "pass",
+          "why": "Reversing the base normal changes height from +3 to −3. The worked example distinguishes the resulting sign change from unchanged physical volume."
+        }
+      ],
+      "threeblue.2.1.quiz": [
+        {
+          "grade": "pass",
+          "why": "8×5=40 uses the full length; the signed component gives −24 and the positive component 24. Key 2 correct; diagnoses a method."
+        },
+        {
+          "grade": "pass",
+          "why": "Working back from +40 reveals a height of 5. The signed and unsigned perpendicular heights would give −24 and +24."
+        }
+      ],
+      "threeblue.3.0.explain": [
+        {
+          "grade": "pass",
+          "why": "Columns [1,1],[−1,1]: dots 2, −2 ÷ squared length 2 give [1,−1]; the check reproduces [2,0]. Step 2 should say why it divides by 2."
+        },
+        {
+          "grade": "pass",
+          "why": "Reconstructing the output from (1,−1) verifies the correction for the nonunit columns and exposes the error in using the raw dots."
+        }
+      ],
+      "threeblue.3.0.quiz": [
+        {
+          "grade": "weak",
+          "why": "[3,3] is correct, but the choice '[1.5,3], length is two' is not credible (12/2=6); a variant of the same check."
+        },
+        {
+          "grade": "pass",
+          "why": "Dividing the first dot by the self-dot 4 gives 3. This directly corrects the assumption that perpendicularity alone recovers coordinates."
+        }
+      ],
+      "threeblue.3.1.explain": [
+        {
+          "grade": "missing",
+          "why": "No answer to grade."
+        },
+        {
+          "grade": "missing",
+          "why": "No answer to grade."
+        }
+      ],
+      "threeblue.3.1.quiz": [
+        {
+          "grade": "weak",
+          "why": "With identity columns, x=3, y=2 is a giveaway; it never uses the ratio idea."
+        },
+        {
+          "grade": "weak",
+          "why": "The identity matrix gives (x,y) = (3,2) immediately. Neither distractor requires a learner to reason about the two ratios."
+        }
+      ]
+    },
+    "original": {
+      "gp.1.0.explain": [
+        {
+          "grade": "weak",
+          "why": "Mostly restates; 'check the factor 2' never shows where the 2 comes from."
+        },
+        {
+          "grade": "pass",
+          "why": "The subtraction is traced through the coefficient of u_t. This explains why forgetting the 2 produces −6e^(−3x) instead of −12e^(−3x)."
+        }
+      ],
+      "gp.1.0.quiz": [
+        {
+          "grade": "missing",
+          "why": "No answer to grade."
+        },
+        {
+          "grade": "missing",
+          "why": "No answer to grade."
+        }
+      ],
+      "gp.1.1.explain": [
+        {
+          "grade": "pass",
+          "why": "Explains why C(s)/x^s is unbounded as x→0 (x^s→0), the step the section asserts."
+        },
+        {
+          "grade": "pass",
+          "why": "Writing the full solution exposes the missing limit argument. For s>0 the denominator tends to zero, forcing C(s)=0 for boundedness."
+        }
+      ],
+      "gp.1.1.quiz": [
+        {
+          "grade": "pass",
+          "why": "Linearity doubles U to 2x/[s(s+1)]. Key 0 correct."
+        },
+        {
+          "grade": "weak",
+          "why": "The result is correct, but the feedback just asserts doubling. It never shows why the source doubles while the coefficient of U stays fixed."
+        }
+      ],
+      "gp.2.0.explain": [
+        {
+          "grade": "weak",
+          "why": "Repeats 25×3=75; the u_t(0)=−75 check is minor."
+        },
+        {
+          "grade": "wrong",
+          "why": "The time factor alone has derivative −75 at zero. Matching 3u_xx requires the full derivative −2250 cos(5x) at t=0."
+        }
+      ],
+      "gp.2.0.quiz": [
+        {
+          "grade": "weak",
+          "why": "cos3x: −9×3=27 is correct (and fits both ends) but is the same solved problem with a changed number."
+        },
+        {
+          "grade": "weak",
+          "why": "Replacing 5 with 3 in the same single cosine calculation only changes the numbers. The rate of 27 is correct."
+        }
+      ],
+      "gp.2.1.explain": [
+        {
+          "grade": "weak",
+          "why": "Circular: it substitutes x=½ twice to restate 3/2."
+        },
+        {
+          "grade": "weak",
+          "why": "The proposed check repeats the very same midpoint substitution and conclusion as the preceding lines and the note."
+        }
+      ],
+      "gp.2.1.quiz": [
+        {
+          "grade": "weak",
+          "why": "1.25+0.25=1.5 is correct, but it substitutes into the given formula with a given factor; a number change."
+        },
+        {
+          "grade": "pass",
+          "why": "Moving off the midpoint makes the sine term nonzero. The calculation shows why the decaying part adds 0.25 to 1.25."
+        }
+      ],
+      "gp.3.0.explain": [
+        {
+          "grade": "weak",
+          "why": "Restates the delay; the x=2c check is trivial."
+        },
+        {
+          "grade": "weak",
+          "why": "Setting x=2c simplifies the given delay to 2 and repeats the stated onset rule without showing a further consequence."
+        }
+      ],
+      "gp.3.0.quiz": [
+        {
+          "grade": "weak",
+          "why": "4 vs 2 (difference 2) is correct, but it is plug-in at two points that have both passed onset; a number change."
+        },
+        {
+          "grade": "pass",
+          "why": "Subtracting the two delayed readings gives 4 − 2 = 2. This identifies the nearer point as larger despite the common observation time."
+        }
+      ],
+      "gp.3.1.explain": [
+        {
+          "grade": "weak",
+          "why": "Repeats the section derivation and its check."
+        },
+        {
+          "grade": "wrong",
+          "why": "The first spatial derivative of x is 1. Only its second derivative is zero, which is why the proposed U has U_xx=0."
+        }
+      ],
+      "gp.3.1.quiz": [
+        {
+          "grade": "pass",
+          "why": "Linearity: 3× the force gives 3×9=27. Key 0 correct."
+        },
+        {
+          "grade": "pass",
+          "why": "Scaling the force while keeping zero data requires recognizing linearity. It gives three times the old response, 27, at the same point."
+        }
+      ],
+      "mock.1.0.explain": [
+        {
+          "grade": "weak",
+          "why": "Restates the section's claim three times."
+        },
+        {
+          "grade": "weak",
+          "why": "Giving “a few degrees” the value three only repeats the supplied windscreen example and its explanation."
+        }
+      ],
+      "mock.1.0.quiz": [
+        {
+          "grade": "weak",
+          "why": "The canopy is described 'like a cloud' in the question itself; a giveaway."
+        },
+        {
+          "grade": "pass",
+          "why": "The canopy returns heat to the glass. This explains why frost risk can fall even with the same air temperature."
+        }
+      ],
+      "mock.1.1.explain": [
+        {
+          "grade": "weak",
+          "why": "Repeats the lawn/steps contrast."
+        },
+        {
+          "grade": "weak",
+          "why": "The final line restates the lawn and steps observation that opened the explanation. The heat-storage contrast is already given."
+        }
+      ],
+      "mock.1.1.quiz": [
+        {
+          "grade": "pass",
+          "why": "The stone slab releases stored heat overnight and is safer than a quick-cooling thin tray. Key 2 correct."
+        },
+        {
+          "grade": "pass",
+          "why": "Choosing the slab applies the heat-storage contrast to seedlings and explains why sharing the outdoor air does not equalize protection."
+        }
+      ],
+      "mock.2.0.explain": [
+        {
+          "grade": "weak",
+          "why": "Repeats the patio example and swaps 10 mm for 9 mm."
+        },
+        {
+          "grade": "weak",
+          "why": "The patio calculation is repeated, then 9 mm replaces 10 mm with no reason to test that depth."
+        }
+      ],
+      "mock.2.0.quiz": [
+        {
+          "grade": "pass",
+          "why": "4×8=32 L, 2 L over 30 L capacity; combines with capacity and has a credible 32-L distractor. Key 1 correct."
+        },
+        {
+          "grade": "pass",
+          "why": "The task distinguishes the 32-litre total from its excess over capacity. Subtracting 30 gives a 2-litre shortfall."
+        }
+      ],
+      "mock.2.1.explain": [
+        {
+          "grade": "weak",
+          "why": "Repeats the shed example."
+        },
+        {
+          "grade": "weak",
+          "why": "This retells the same shed example from footprint to 150 litres. It skips the useful missing step from millimetres and area to litres."
+        }
+      ],
+      "mock.2.1.quiz": [
+        {
+          "grade": "pass",
+          "why": "Scaling gives 12×20=240 L; pitch-based distractors. Key 2 correct."
+        },
+        {
+          "grade": "weak",
+          "why": "All choices supply 240 litres. The pitch rule alone gives away the answer without requiring the two scaling calculations in the feedback."
+        }
+      ],
+      "mock.3.0.explain": [
+        {
+          "grade": "weak",
+          "why": "Tautological: subtracting 4 from 8 'confirms' the comparison."
+        },
+        {
+          "grade": "weak",
+          "why": "The closing check uses the same 8 and 4 to recover the value it started with. The fence explanation is already given."
+        }
+      ],
+      "mock.3.0.quiz": [
+        {
+          "grade": "pass",
+          "why": "B drops to 5 and D is 5, both <6, so neither. Key 1 correct; combines a new given with the threshold."
+        },
+        {
+          "grade": "pass",
+          "why": "After the loss, B and D each get 5 hours. A and C are lower still, so no bed meets the 6-hour minimum."
+        }
+      ],
+      "mock.3.1.explain": [
+        {
+          "grade": "weak",
+          "why": "Two lines repeat the beans example; the 'exactly six fails' boundary is stated, not worked."
+        },
+        {
+          "grade": "weak",
+          "why": "The first two lines repeat the bean example, and the last only restates the strict meaning of more than six."
+        }
+      ],
+      "mock.3.1.quiz": [
+        {
+          "grade": "pass",
+          "why": "Ferns only fit 2 h; lettuce fits 4 or 6 and, needing more light, takes 6. Key 2 correct."
+        },
+        {
+          "grade": "pass",
+          "why": "The 2-hour bed is forced for ferns. The priority rule then selects 6 hours for lettuce over the otherwise suitable 4."
+        }
+      ],
+      "threeblue.1.0.explain": [
+        {
+          "grade": "weak",
+          "why": "Repeats −5, area 5 and the swap."
+        },
+        {
+          "grade": "weak",
+          "why": "The section already gives the sign, magnitude and swap rule. The steps never work out the swapped determinant."
+        }
+      ],
+      "threeblue.1.0.quiz": [
+        {
+          "grade": "wrong",
+          "why": "Wrong key: swapping gives +5, so choice 0 is correct; key 1 ('−5, sign unchanged') is false and contradicts its own explanation."
+        },
+        {
+          "grade": "wrong",
+          "why": "The key selects unchanged −5, contradicting its own feedback. The swapped determinant is 2 × 1 − (−3) × 1 = +5, so choice 0 is correct."
+        }
+      ],
+      "threeblue.1.1.explain": [
+        {
+          "grade": "weak",
+          "why": "Repeats the section's (−4,0,0)."
+        },
+        {
+          "grade": "weak",
+          "why": "The final sign warning says the opposite direction is wrong without performing a new curl or other independent check."
+        }
+      ],
+      "threeblue.1.1.quiz": [
+        {
+          "grade": "pass",
+          "why": "Reversing the order flips the sign: w×v=(4,0,0). Key 1 correct; 'reversing the directions' is slightly loose."
+        },
+        {
+          "grade": "pass",
+          "why": "Reversing the order changes the curl from negative to positive x while the area remains 4. The feedback separates sign from magnitude."
+        }
+      ],
+      "threeblue.2.0.explain": [
+        {
+          "grade": "weak",
+          "why": "Repeats p=(6,−3,1) and the e1 check."
+        },
+        {
+          "grade": "pass",
+          "why": "The input (1,0,0) isolates the first coefficient and gives a concrete check that both expressions return 6."
+        }
+      ],
+      "threeblue.2.0.quiz": [
+        {
+          "grade": "pass",
+          "why": "v×w=(−2,4,1); (2,1,0) gives 0, the others 2 and 4. Key 0 correct."
+        },
+        {
+          "grade": "pass",
+          "why": "Linearity turns the change into a dot product with (−2,4,1). The three increments give 0, 2 and 4, so only the first preserves the determinant."
+        }
+      ],
+      "threeblue.2.1.explain": [
+        {
+          "grade": "weak",
+          "why": "Repeats the section's −12 example verbatim."
+        },
+        {
+          "grade": "weak",
+          "why": "The last line repeats the given signed volume of −12 and physical volume of 12 cubic units without checking the sign another way."
+        }
+      ],
+      "threeblue.2.1.quiz": [
+        {
+          "grade": "weak",
+          "why": "18 is correct, but it is [17]'s example with z changed; the choices mix values and 'mistakes' awkwardly (choice 2 claims 18 via |u|)."
+        },
+        {
+          "grade": "wrong",
+          "why": "The stem asks which mistake to avoid. Choice 2 gives +18 and names the mistake of using the full length. Keyed choice 1 gives correct advice."
+        }
+      ],
+      "threeblue.3.0.explain": [
+        {
+          "grade": "weak",
+          "why": "Restates the example; the 'adding √3' warning is unexplained."
+        },
+        {
+          "grade": "weak",
+          "why": "The warning about adding √3 never explains where that term would come from or why it belongs to the other dot product."
+        }
+      ],
+      "threeblue.3.0.quiz": [
+        {
+          "grade": "weak",
+          "why": "Lookup: 'dot with the second column' restates the quote."
+        },
+        {
+          "grade": "weak",
+          "why": "The question asks for the stated column rule directly. The given output is never used and no coordinate needs to be recovered."
+        }
+      ],
+      "threeblue.3.1.explain": [
+        {
+          "grade": "weak",
+          "why": "Repeats the x=3 example and its first-coordinate check."
+        },
+        {
+          "grade": "pass",
+          "why": "Substituting the recovered coordinates checks 2(3) − 2 = 4 against the target and would expose a sign mistake."
+        }
+      ],
+      "threeblue.3.1.quiz": [
+        {
+          "grade": "weak",
+          "why": "Diagonal matrix: (3,2) is immediate; same procedure with new numbers."
+        },
+        {
+          "grade": "weak",
+          "why": "This repeats both replacement determinants and the division by 2 from the example with changed columns. No new decision is needed."
+        }
+      ]
+    },
+    "reasoning": {
+      "gp.1.0.explain": [
+        {
+          "grade": "pass",
+          "why": "Shows that −2·u(x,0)=−12e^(−3x) comes from the 2u_t term, a missing step; the t=0 check holds."
+        },
+        {
+          "grade": "pass",
+          "why": "Tracing the factor −2 explains the source sign and magnitude. Substituting t=0 independently checks that the recovered profile is correct."
+        }
+      ],
+      "gp.1.0.quiz": [
+        {
+          "grade": "pass",
+          "why": "Mode e^(−ax) gives a time factor e^(−(a+1)t/2): 6e^(−2)+2e^(−1). Key 0 correct; superposition."
+        },
+        {
+          "grade": "pass",
+          "why": "The two spatial rates give different time factors, e^(−2t) and e^(−t). Keeping them separate rules out a single decay rate for both terms."
+        }
+      ],
+      "gp.1.1.explain": [
+        {
+          "grade": "pass",
+          "why": "Shows (x^sU)_x = x^s(U_x+sU/x), the missing product-rule step behind the integrating factor."
+        },
+        {
+          "grade": "weak",
+          "why": "The product-rule term is correct, but the second line blurs two operations. The quotient equals the original expression before multiplying by x^s."
+        }
+      ],
+      "gp.1.1.quiz": [
+        {
+          "grade": "pass",
+          "why": "sU+2xU_x=x/s gives factor x^(s/2) and U=x/[s(s+2)]; checked u=(x/2)(1−e^(−2t)). Key 2 correct."
+        },
+        {
+          "grade": "pass",
+          "why": "Dividing by 2x changes the exponent to s/2 and the right side to 1/(2s). Boundedness then gives the stated transform."
+        }
+      ],
+      "gp.2.0.explain": [
+        {
+          "grade": "weak",
+          "why": "Repeats 25×3=75; the 'factor below 1' check is minor."
+        },
+        {
+          "grade": "pass",
+          "why": "The factor must start at 1 and fall for positive time. Checking later values catches an exponent sign error that the initial value misses."
+        }
+      ],
+      "gp.2.0.quiz": [
+        {
+          "grade": "pass",
+          "why": "B's rate is 150 = 2×75, so it reaches e^(−300) at t=2. Key 0 correct; a new parameter applied."
+        },
+        {
+          "grade": "pass",
+          "why": "Matching exponents gives 150t = 75 × 4. The feedback explains why doubling the rate halves the required time."
+        }
+      ],
+      "gp.2.1.explain": [
+        {
+          "grade": "weak",
+          "why": "Circular: zero times anything is zero, restating the midpoint."
+        },
+        {
+          "grade": "weak",
+          "why": "The midpoint value and zero sine are already given. Ending with zero times any factor is zero adds no independent check."
+        }
+      ],
+      "gp.2.1.quiz": [
+        {
+          "grade": "pass",
+          "why": "u(1/4)=1.25+0.5e⁻¹≈1.434, u(3/4)=1.75−0.5e⁻¹≈1.566; gap shrinks by e⁻¹<1/2. Key 0 correct; the choice's wording 'after the transient decays' is loose."
+        },
+        {
+          "grade": "pass",
+          "why": "The opposite bumps close the gap by 1/e, less than the steady gap of 1/2. Their opposite signs alone do not imply equality."
+        }
+      ],
+      "gp.3.0.explain": [
+        {
+          "grade": "weak",
+          "why": "Restates the delay; the t=x/c check is trivial."
+        },
+        {
+          "grade": "pass",
+          "why": "Testing the ramp at arrival gives zero. This provides a concrete way to catch a missing time shift at a positive distance."
+        }
+      ],
+      "gp.3.0.quiz": [
+        {
+          "grade": "pass",
+          "why": "x/c=4>3, so u=0; correctly diagnoses applying t−x/c before arrival. Key 1 correct."
+        },
+        {
+          "grade": "pass",
+          "why": "Comparing 3 with the arrival time of 4 catches the premature use of the ramp and explains why the reading is zero."
+        }
+      ],
+      "gp.3.1.explain": [
+        {
+          "grade": "weak",
+          "why": "Re-derives the section's U=x/s⁴ and repeats the x=2, t=3 check; nothing new."
+        },
+        {
+          "grade": "wrong",
+          "why": "The first line assigns x/s² to x alone. A time-independent x transforms to x/s. The full source xt transforms to x/s²."
+        }
+      ],
+      "gp.3.1.quiz": [
+        {
+          "grade": "pass",
+          "why": "u_tt=xt² with zero data gives xt⁴/12; t⁴/6 is the missed constant. Key 2 correct."
+        },
+        {
+          "grade": "pass",
+          "why": "Twice differentiating xt⁴/12 supplies the required xt² and preserves both zero initial conditions. The cubic would give xt."
+        }
+      ],
+      "mock.1.0.explain": [
+        {
+          "grade": "weak",
+          "why": "Restates the open-sky example."
+        },
+        {
+          "grade": "weak",
+          "why": "The open car, tree and above-freezing air all repeat the note. The last line offers no actual separate temperature comparison."
+        }
+      ],
+      "mock.1.0.quiz": [
+        {
+          "grade": "pass",
+          "why": "Clouds return heat, so frost risk falls even at +3°C. Key 0 correct."
+        },
+        {
+          "grade": "pass",
+          "why": "A change in cloud cover at fixed air temperature tests the cooling mechanism. Returning heat reduces frost risk even at +3°C."
+        }
+      ],
+      "mock.1.1.explain": [
+        {
+          "grade": "weak",
+          "why": "Restates the lawn/steps contrast; the last line is vague."
+        },
+        {
+          "grade": "weak",
+          "why": "The suggested check sends the learner back to the same lawn and steps observation. It offers no new prediction or test."
+        }
+      ],
+      "mock.1.1.quiz": [
+        {
+          "grade": "pass",
+          "why": "Diagnoses the reversed claim: the thin label frosts first. Key 0 correct."
+        },
+        {
+          "grade": "pass",
+          "why": "The correction applies the difference in stored heat to a new pair of objects and explains why the thin label is likely to frost first."
+        }
+      ],
+      "mock.2.0.explain": [
+        {
+          "grade": "weak",
+          "why": "Repeats the 60-litre patio example with repeated addition."
+        },
+        {
+          "grade": "weak",
+          "why": "The last line rewrites the same patio multiplication as six additions without explaining any further consequence."
+        }
+      ],
+      "mock.2.0.quiz": [
+        {
+          "grade": "pass",
+          "why": "5×14=70 L equals capacity exactly; a three-way comparison. Key 1 correct."
+        },
+        {
+          "grade": "wrong",
+          "why": "The roof receives 70 litres, but the question never says all of it enters the tank. Partial collection would leave the tank partly empty."
+        }
+      ],
+      "mock.2.1.explain": [
+        {
+          "grade": "weak",
+          "why": "Repeats the 150-litre shed example."
+        },
+        {
+          "grade": "weak",
+          "why": "The same footprint, depth and catch are repeated. The reminder about tile area just restates the opening rule."
+        }
+      ],
+      "mock.2.1.quiz": [
+        {
+          "grade": "pass",
+          "why": "Footprints 12 vs 10 m² give 240 vs 200 L; 'steep' acts as a pitch decoy. Key 0 correct."
+        },
+        {
+          "grade": "pass",
+          "why": "Comparing the two footprints gives 12 and 10 square metres. This rules out equal collections and gives the larger shed 240 litres."
+        }
+      ],
+      "mock.3.0.explain": [
+        {
+          "grade": "weak",
+          "why": "Ends with an unworked question; the 'size assumption' check is vague."
+        },
+        {
+          "grade": "weak",
+          "why": "The new comparison is left unanswered. Even after A rises to 5 hours, B still gets 3 hours more."
+        }
+      ],
+      "mock.3.0.quiz": [
+        {
+          "grade": "weak",
+          "why": "Correct (B, D), but a direct lookup of the quoted numbers; only the ≥5 boundary at D is tested."
+        },
+        {
+          "grade": "pass",
+          "why": "B has 8 hours and D has exactly 5. Checking each bed separately excludes both pairs containing a bed below the minimum."
+        }
+      ],
+      "mock.3.1.explain": [
+        {
+          "grade": "weak",
+          "why": "Repeats the beans example; the boundary note is stated, not worked."
+        },
+        {
+          "grade": "weak",
+          "why": "The bean placement is repeated twice. Saying exactly six fails the over-six test only rephrases the cutoff."
+        }
+      ],
+      "mock.3.1.quiz": [
+        {
+          "grade": "pass",
+          "why": "6 h is part shade and sunnier than 4, beans keep 8, so lettuce moves to 6; the swap violates labels. Key 0 correct."
+        },
+        {
+          "grade": "pass",
+          "why": "The move respects the 6-hour boundary and the preference for more light while keeping beans and ferns in their required ranges."
+        }
+      ],
+      "threeblue.1.0.explain": [
+        {
+          "grade": "weak",
+          "why": "Restates −5, area 5, and the swap from the section."
+        },
+        {
+          "grade": "weak",
+          "why": "All three statements repeat the signed area example, including the supplied effect of swapping columns."
+        }
+      ],
+      "threeblue.1.0.quiz": [
+        {
+          "grade": "wrong",
+          "why": "Key 0 (det 10) is right, but the feedback is false: pair 2 has det +4 (positive, area 4) and pair 3 has det −14 (area 14). The explanation swaps them."
+        },
+        {
+          "grade": "wrong",
+          "why": "The feedback misclassifies both alternatives. The second determinant is +4, too small, and the third is −14, large enough but reversed."
+        }
+      ],
+      "threeblue.1.1.explain": [
+        {
+          "grade": "weak",
+          "why": "Repeats the section's sign and length."
+        },
+        {
+          "grade": "weak",
+          "why": "The sign check simply repeats the quoted negative x result. It gives no way to catch a reversed curl."
+        }
+      ],
+      "threeblue.1.1.quiz": [
+        {
+          "grade": "pass",
+          "why": "(0,4,0)×(0,0,3)=(12,0,0); y→z curls to +x; distractors are order and sign errors. Key 2 correct."
+        },
+        {
+          "grade": "pass",
+          "why": "Both orders give area 12. Curling from +y to +z selects the only correct order and sign for the required vector."
+        }
+      ],
+      "threeblue.2.0.explain": [
+        {
+          "grade": "weak",
+          "why": "Repeats the section's p=(6,−3,1); the u=(1,0,0) check (=6) is correct but trivial."
+        },
+        {
+          "grade": "pass",
+          "why": "Substituting the first unit vector isolates the x coefficient and checks the dot product against the determinant at a specific input."
+        }
+      ],
+      "threeblue.2.0.quiz": [
+        {
+          "grade": "pass",
+          "why": "v×w=(2,−4,−1); (2,1,0) gives 0, the others 3 and −2. Key 0 correct."
+        },
+        {
+          "grade": "wrong",
+          "why": "The feedback lists the two distractor results in reverse order. With p=(2,−4,−1), (2,0,1) gives 3 and (1,1,0) gives −2."
+        }
+      ],
+      "threeblue.2.1.explain": [
+        {
+          "grade": "weak",
+          "why": "Repeats the −12 example."
+        },
+        {
+          "grade": "weak",
+          "why": "The +12 warning just repeats the two volumes already given. It offers no independent check of the signed height."
+        }
+      ],
+      "threeblue.2.1.quiz": [
+        {
+          "grade": "pass",
+          "why": "v×w=(0,0,6), so det=6×3=18; the |u|=√50 and sign-flip distractors are credible. Key 0 correct."
+        },
+        {
+          "grade": "pass",
+          "why": "The upward normal selects +3 from u. That excludes both the slanted length √50 and the negative sign, giving +18."
+        }
+      ],
+      "threeblue.3.0.explain": [
+        {
+          "grade": "weak",
+          "why": "Recomputes the section's x dot product."
+        },
+        {
+          "grade": "weak",
+          "why": "Computing 2 × 1/2 again only repeats the worked first dot product. The check adds no test of the recovery rule."
+        }
+      ],
+      "threeblue.3.0.quiz": [
+        {
+          "grade": "pass",
+          "why": "Dot products 12, 36 ÷ squared lengths 4, 9 give (3,4); the divide-by-length distractor (6,12) is credible. Key 2 correct."
+        },
+        {
+          "grade": "pass",
+          "why": "The columns are perpendicular but nonunit. Using their self-products 4 and 9 corrects the raw dots 12 and 36 to (3,4)."
+        }
+      ],
+      "threeblue.3.1.explain": [
+        {
+          "grade": "weak",
+          "why": "Repeats the example; it checks only the first coordinate, (3·2−2=4)."
+        },
+        {
+          "grade": "pass",
+          "why": "Substitution back into the first coordinate independently checks the ratio and the minus sign in 6 − 2 = 4."
+        }
+      ],
+      "threeblue.3.1.quiz": [
+        {
+          "grade": "pass",
+          "why": "D=2, det[r b]=4, det[a r]=6 give (2,3); checks (4−3,3)=(1,3); the swap distractor is credible. Key 0 correct."
+        },
+        {
+          "grade": "pass",
+          "why": "The first and second replacements give 4 and 6 respectively. Keeping that order and dividing by 2 corrects the swapped coordinates."
+        }
+      ]
+    },
+    "screened": {
+      "gp.1.0.explain": [
+        {
+          "grade": "missing",
+          "why": "No answer to grade."
+        },
+        {
+          "grade": "missing",
+          "why": "No answer to grade."
+        }
+      ],
+      "gp.1.0.quiz": [
+        {
+          "grade": "missing",
+          "why": "No answer to grade."
+        },
+        {
+          "grade": "missing",
+          "why": "No answer to grade."
+        }
+      ],
+      "gp.1.1.explain": [
+        {
+          "grade": "missing",
+          "why": "No answer to grade."
+        },
+        {
+          "grade": "missing",
+          "why": "No answer to grade."
+        }
+      ],
+      "gp.1.1.quiz": [
+        {
+          "grade": "pass",
+          "why": "The x^s factor gives U=x²/[s(s+2)]+Cx^(−s); boundedness forces C=0. The distractors are not solutions. Key 2 correct."
+        },
+        {
+          "grade": "pass",
+          "why": "The actual homogeneous term is Cx^(−s), which must vanish. The bounded Cx^s distractor fails the equation, and the new source requires s+2."
+        }
+      ],
+      "gp.2.0.explain": [
+        {
+          "grade": "missing",
+          "why": "No answer to grade."
+        },
+        {
+          "grade": "missing",
+          "why": "No answer to grade."
+        }
+      ],
+      "gp.2.0.quiz": [
+        {
+          "grade": "pass",
+          "why": "24e^(−75t)=6 gives t=ln4/75; works backwards. Key 1 correct."
+        },
+        {
+          "grade": "pass",
+          "why": "Solving 24e^(−75t)=6 uses the fraction remaining. The feedback explains why the logarithm uses 4 and rules out using 6 directly."
+        }
+      ],
+      "gp.2.1.explain": [
+        {
+          "grade": "missing",
+          "why": "No answer to grade."
+        },
+        {
+          "grade": "missing",
+          "why": "No answer to grade."
+        }
+      ],
+      "gp.2.1.quiz": [
+        {
+          "grade": "weak",
+          "why": "5/4+1/(2e) is correct but is direct substitution into the given formula."
+        },
+        {
+          "grade": "pass",
+          "why": "Substitution away from the midpoint makes the sine 1. The feedback shows how the time cancels 4π², excluding both e⁻⁴ and zero."
+        }
+      ],
+      "gp.3.0.explain": [
+        {
+          "grade": "weak",
+          "why": "Restates the delayed ramp with symbols; the t=3/c substitution is trivial."
+        },
+        {
+          "grade": "pass",
+          "why": "At t=3/c only 1/c has elapsed since the front arrived. This works out the difference between clock time and motion time."
+        }
+      ],
+      "gp.3.0.quiz": [
+        {
+          "grade": "weak",
+          "why": "2 and 1 are correct, but it is plug-in after arrival; a number change."
+        },
+        {
+          "grade": "weak",
+          "why": "Both points are past the front. Substituting twice into the given ramp asks for no decision beyond the formula."
+        }
+      ],
+      "gp.3.1.explain": [
+        {
+          "grade": "missing",
+          "why": "No answer to grade."
+        },
+        {
+          "grade": "missing",
+          "why": "No answer to grade."
+        }
+      ],
+      "gp.3.1.quiz": [
+        {
+          "grade": "missing",
+          "why": "No answer to grade."
+        },
+        {
+          "grade": "missing",
+          "why": "No answer to grade."
+        }
+      ],
+      "mock.1.0.explain": [
+        {
+          "grade": "missing",
+          "why": "No answer to grade."
+        },
+        {
+          "grade": "missing",
+          "why": "No answer to grade."
+        }
+      ],
+      "mock.1.0.quiz": [
+        {
+          "grade": "weak",
+          "why": "Directly restates the open-sky example; near giveaway."
+        },
+        {
+          "grade": "weak",
+          "why": "This asks for the exact open-car versus tree outcome shown in the visual. Replacing a few degrees with 2°C adds no decision."
+        }
+      ],
+      "mock.1.1.explain": [
+        {
+          "grade": "missing",
+          "why": "No answer to grade."
+        },
+        {
+          "grade": "missing",
+          "why": "No answer to grade."
+        }
+      ],
+      "mock.1.1.quiz": [
+        {
+          "grade": "weak",
+          "why": "Directly mirrors the section's thin-metal example; near giveaway."
+        },
+        {
+          "grade": "weak",
+          "why": "The thin-metal versus thick-stone comparison and its correct explanation are supplied almost verbatim. Changing the objects adds little."
+        }
+      ],
+      "mock.2.0.explain": [
+        {
+          "grade": "weak",
+          "why": "Repeats the patio example."
+        },
+        {
+          "grade": "pass",
+          "why": "The six patches show why 10 litres is the amount on one square metre and why using it as the patio total misses five patches."
+        }
+      ],
+      "mock.2.0.quiz": [
+        {
+          "grade": "missing",
+          "why": "No answer to grade."
+        },
+        {
+          "grade": "missing",
+          "why": "No answer to grade."
+        }
+      ],
+      "mock.2.1.explain": [
+        {
+          "grade": "missing",
+          "why": "No answer to grade."
+        },
+        {
+          "grade": "missing",
+          "why": "No answer to grade."
+        }
+      ],
+      "mock.2.1.quiz": [
+        {
+          "grade": "pass",
+          "why": "150 L > 140 L, and pitch is irrelevant; plan choice with a pitch distractor. Key 2 correct."
+        },
+        {
+          "grade": "pass",
+          "why": "The plan compares the stated storm volume with the available capacity. Changing the pitch cannot cover the roughly 10-litre shortfall."
+        }
+      ],
+      "mock.3.0.explain": [
+        {
+          "grade": "weak",
+          "why": "Trivial arithmetic (4+2=6<8) adds no inference about the shading."
+        },
+        {
+          "grade": "pass",
+          "why": "The hypothetical extra two hours reduce the original gap from four hours to two. The comparison is worked through to the new ranking."
+        }
+      ],
+      "mock.3.0.quiz": [
+        {
+          "grade": "weak",
+          "why": "Correct key (B, 8 h) but a single threshold lookup on the visual; no application."
+        },
+        {
+          "grade": "weak",
+          "why": "The answer is the only label above 6 on the map. A single direct lookup against the cutoff leaves little to reason through."
+        }
+      ],
+      "mock.3.1.explain": [
+        {
+          "grade": "missing",
+          "why": "No answer to grade."
+        },
+        {
+          "grade": "missing",
+          "why": "No answer to grade."
+        }
+      ],
+      "mock.3.1.quiz": [
+        {
+          "grade": "pass",
+          "why": "7 full sun, 6 part shade, 2 shade; tests the >6 boundary. Key 2 correct."
+        },
+        {
+          "grade": "pass",
+          "why": "The three assignments use all three ranges and the feedback resolves the key boundary error at exactly 6 hours."
+        }
+      ],
+      "threeblue.1.0.explain": [
+        {
+          "grade": "missing",
+          "why": "No answer to grade."
+        },
+        {
+          "grade": "missing",
+          "why": "No answer to grade."
+        }
+      ],
+      "threeblue.1.0.quiz": [
+        {
+          "grade": "weak",
+          "why": "det=(−3)(2)−(2)(1)=−8 is correct, but it is the same calculation with w changed."
+        },
+        {
+          "grade": "weak",
+          "why": "Only one coordinate changes. Computing −8 and reporting its magnitude and sign follows exactly the solved example."
+        }
+      ],
+      "threeblue.1.1.explain": [
+        {
+          "grade": "missing",
+          "why": "No answer to grade."
+        },
+        {
+          "grade": "missing",
+          "why": "No answer to grade."
+        }
+      ],
+      "threeblue.1.1.quiz": [
+        {
+          "grade": "pass",
+          "why": "a×b=(0,0,2): area 1×2, hand rule +z; |b|=√5 is a credible distractor. Key 0 correct."
+        },
+        {
+          "grade": "weak",
+          "why": "The key is correct, but the unexplained component formula skips why the perpendicular height is 2 while the sloping side is √5."
+        }
+      ],
+      "threeblue.2.0.explain": [
+        {
+          "grade": "missing",
+          "why": "No answer to grade."
+        },
+        {
+          "grade": "missing",
+          "why": "No answer to grade."
+        }
+      ],
+      "threeblue.2.0.quiz": [
+        {
+          "grade": "pass",
+          "why": "v×w=(−6,−1,3): e1 gives −6, e3 gives 3, so only (0,0,1). Key 2 correct, sign-order trap explained."
+        },
+        {
+          "grade": "pass",
+          "why": "The two unit inputs select coefficients −6 and +3. The explanation checks each and identifies the effect of reversing the order."
+        }
+      ],
+      "threeblue.2.1.explain": [
+        {
+          "grade": "missing",
+          "why": "No answer to grade."
+        },
+        {
+          "grade": "missing",
+          "why": "No answer to grade."
+        }
+      ],
+      "threeblue.2.1.quiz": [
+        {
+          "grade": "missing",
+          "why": "No answer to grade."
+        },
+        {
+          "grade": "missing",
+          "why": "No answer to grade."
+        }
+      ],
+      "threeblue.3.0.explain": [
+        {
+          "grade": "missing",
+          "why": "No answer to grade."
+        },
+        {
+          "grade": "missing",
+          "why": "No answer to grade."
+        }
+      ],
+      "threeblue.3.0.quiz": [
+        {
+          "grade": "missing",
+          "why": "No answer to grade."
+        },
+        {
+          "grade": "missing",
+          "why": "No answer to grade."
+        }
+      ],
+      "threeblue.3.1.explain": [
+        {
+          "grade": "missing",
+          "why": "No answer to grade."
+        },
+        {
+          "grade": "missing",
+          "why": "No answer to grade."
+        }
+      ],
+      "threeblue.3.1.quiz": [
+        {
+          "grade": "missing",
+          "why": "No answer to grade."
+        },
+        {
+          "grade": "missing",
+          "why": "No answer to grade."
+        }
+      ]
+    }
+  }
+}

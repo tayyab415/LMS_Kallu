@@ -1,0 +1,650 @@
+[
+ {
+  "id": "p1-001",
+  "lesson": "gp-b1",
+  "language": "hi",
+  "q": "पॉइसन में X वर्ग की प्रत्याशा अंत में कितनी आती है?",
+  "first": 156,
+  "cue": 158,
+  "why": "After cancelling exponentials the second moment comes out lambda squared plus lambda."
+ },
+ {
+  "id": "p1-002",
+  "lesson": "tb-b1",
+  "language": "en",
+  "q": "Which segment along the cone gives two pieces with a constant total, like the string trick?",
+  "first": 42,
+  "cue": 45,
+  "why": "Line from top circle to bottom circle along cone, split at the ellipse, has constant length."
+ },
+ {
+  "id": "p1-003",
+  "lesson": "gp-b2",
+  "language": "hinglish",
+  "q": "Characteristic function ka final answer i t wale exponent ke saath kya banta hai?",
+  "first": 96,
+  "cue": 99,
+  "why": "Result stated as e^(lambda(e^(it) - 1))."
+ },
+ {
+  "id": "p1-004",
+  "lesson": "tb-b1",
+  "language": "hi",
+  "q": "शंकु वाले प्रमाण का सबसे चतुर पहला कदम क्या है, कौन सी आकृतियाँ जोड़ी जाती हैं?",
+  "first": 28,
+  "cue": 28,
+  "why": "Add two spheres, above and below the plane, tangent to cone and plane."
+ },
+ {
+  "id": "p1-005",
+  "lesson": "gp-b1",
+  "language": "en",
+  "q": "After subtracting the squared mean from the second moment, what variance remains for Poisson?",
+  "first": 163,
+  "cue": 168,
+  "why": "Mean squared lambda^2 cancels, so variance is lambda."
+ },
+ {
+  "id": "p1-006",
+  "lesson": "tb-b2",
+  "language": "hinglish",
+  "q": "Equator par aadha chakkar ghoomne ke baad g ka output kahan pahunchta hai?",
+  "first": 51,
+  "cue": 51,
+  "why": "Output ends at the reflection of the start point through the origin."
+ },
+ {
+  "id": "p1-007",
+  "lesson": "gp-b2",
+  "language": "hi",
+  "q": "t को शून्य रखने पर पहला आघूर्ण लैम्ब्डा कैसे बन जाता है?",
+  "first": 121,
+  "cue": 124,
+  "why": "With t=0, e^0=1, exponentials cancel and the derivative leaves lambda."
+ },
+ {
+  "id": "p1-008",
+  "lesson": "gp-b1",
+  "language": "hinglish",
+  "q": "Six factorial ko four factorial ke terms me todke kaise likha, taaki cancel ho sake?",
+  "first": 204,
+  "cue": 206,
+  "why": "In the 9 and 90 problem, 6! is written as 4! times 5 times 6."
+ },
+ {
+  "id": "p1-009",
+  "lesson": "tb-b1",
+  "language": "hinglish",
+  "q": "Chhote sphere ke liye kaunsi do tangent lines barabar length ki hoti hain?",
+  "first": 59,
+  "cue": 59,
+  "why": "Line from q to second focus and line from q up the cone are both tangent to the little sphere."
+ },
+ {
+  "id": "p1-010",
+  "lesson": "tb-b2",
+  "language": "hi",
+  "q": "हार की समस्या को सतत रूप में बदलते समय हर रत्न की जगह क्या रखा जाता है?",
+  "first": 79,
+  "cue": 80,
+  "why": "Necklace becomes unit line with 18 segments; each jewel replaced by painting its segment."
+ },
+ {
+  "id": "p1-011",
+  "lesson": "gp-b1",
+  "language": "hinglish",
+  "q": "0.04461 ko 0.01487 se divide karke lambda ki value kitni nikalti hai?",
+  "first": 336,
+  "cue": 341,
+  "why": "Ratio 4461/1487 is 3, times 2 gives lambda = 6."
+ },
+ {
+  "id": "p1-012",
+  "lesson": "tb-b2",
+  "language": "en",
+  "q": "How do you prove the necklace can be split fairly among three thieves instead of two?",
+  "first": null,
+  "cue": null,
+  "why": "Only two thieves are ever considered."
+ },
+ {
+  "id": "p1-013",
+  "lesson": "tb-b1",
+  "language": "en",
+  "q": "When an ellipse comes from cutting a cone, what sets its eccentricity?",
+  "first": 18,
+  "cue": 18,
+  "why": "Slope of the slicing plane determines eccentricity."
+ },
+ {
+  "id": "p1-014",
+  "lesson": "tb-b2",
+  "language": "hinglish",
+  "q": "Higher dimensional version me 4D hypersphere ko kitne dimensions me map karte hain?",
+  "first": 128,
+  "cue": 129,
+  "why": "General version: hyperspheres in 4D mapped into three dimensions."
+ },
+ {
+  "id": "p1-015",
+  "lesson": "tb-b2",
+  "language": "hinglish",
+  "q": "Agar cut emerald segment ke beech me pade, toh use jewel boundary par kaise shift karein?",
+  "first": 87,
+  "cue": 89,
+  "why": "Totals are whole multiples, so cuts can be adjusted to 1/18 marks without changing fairness."
+ },
+ {
+  "id": "p1-016",
+  "lesson": "tb-b2",
+  "language": "en",
+  "q": "Why introduce a helper function equal to f at p minus f at the antipode?",
+  "first": 43,
+  "cue": 43,
+  "why": "Turns finding a collision into finding where g hits the origin (0,0)."
+ },
+ {
+  "id": "p1-017",
+  "lesson": "tb-b2",
+  "language": "hi",
+  "q": "नए फलन g में विपरीत बिंदु लेने पर आउटपुट का क्या होता है?",
+  "first": 46,
+  "cue": 46,
+  "why": "g(-p) = -g(p): output is negated."
+ },
+ {
+  "id": "p1-018",
+  "lesson": "gp-b2",
+  "language": "en",
+  "q": "In proving the recurrence for central moments, which parameter do we differentiate with respect to?",
+  "first": 214,
+  "cue": 214,
+  "why": "Proof differentiates mu_r with respect to lambda."
+ },
+ {
+  "id": "p1-019",
+  "lesson": "gp-b2",
+  "language": "hinglish",
+  "q": "Recurrence use karne se pehle mu zero aur mu one ki values kya leni hoti hain?",
+  "first": 298,
+  "cue": 299,
+  "why": "Gives mu_0 = 1 and mu_1 = 0 as starting values."
+ },
+ {
+  "id": "p1-020",
+  "lesson": "gp-b2",
+  "language": "hi",
+  "q": "अभिलक्षणिक फलन को किस प्रत्याशा के रूप में परिभाषित किया जाता है?",
+  "first": 81,
+  "cue": 83,
+  "why": "Characteristic function phi_X(t) defined as expected value of e^(iXt)."
+ },
+ {
+  "id": "p1-021",
+  "lesson": "tb-b1",
+  "language": "en",
+  "q": "Why does slicing a cone parallel to its side produce a parabola?",
+  "first": null,
+  "cue": null,
+  "why": "Parabolas are never discussed."
+ },
+ {
+  "id": "p1-022",
+  "lesson": "gp-b1",
+  "language": "en",
+  "q": "In the Poisson mean derivation, why does the summation start from one instead of zero after cancelling x?",
+  "first": 72,
+  "cue": 73,
+  "why": "Teacher says after cancelling x the sum runs from 1 because the x=0 term is not defined there."
+ },
+ {
+  "id": "p1-023",
+  "lesson": "gp-b1",
+  "language": "hi",
+  "q": "पॉइसन वितरण का बहुलक कैसे निकालते हैं?",
+  "first": null,
+  "cue": null,
+  "why": "Mode is never discussed."
+ },
+ {
+  "id": "p1-024",
+  "lesson": "gp-b1",
+  "language": "en",
+  "q": "What formula for variance in terms of expectations is used before computing the second moment?",
+  "first": 95,
+  "cue": 97,
+  "why": "States variance sigma squared equals E(X^2) minus (E X)^2."
+ },
+ {
+  "id": "p1-025",
+  "lesson": "tb-b2",
+  "language": "en",
+  "q": "If the x coordinate is negative, which thief receives the first necklace piece?",
+  "first": 103,
+  "cue": 103,
+  "why": "Positive x gives first piece to thief 1, otherwise thief 2."
+ },
+ {
+  "id": "p1-026",
+  "lesson": "tb-b1",
+  "language": "en",
+  "q": "How do you derive the equation x squared over a squared plus y squared over b squared equals one?",
+  "first": null,
+  "cue": null,
+  "why": "No coordinate equation of the ellipse is derived."
+ },
+ {
+  "id": "p1-027",
+  "lesson": "tb-b2",
+  "language": "en",
+  "q": "What is the ham sandwich theorem and how does it follow from this result?",
+  "first": null,
+  "cue": null,
+  "why": "Ham sandwich theorem not mentioned."
+ },
+ {
+  "id": "p1-028",
+  "lesson": "gp-b2",
+  "language": "hinglish",
+  "q": "Do independent Poisson variables ke MGF multiply karke sum ka distribution kaise milta hai?",
+  "first": null,
+  "cue": null,
+  "why": "No additive property shown."
+ },
+ {
+  "id": "p1-029",
+  "lesson": "gp-b2",
+  "language": "en",
+  "q": "How do you compute the cumulant generating function of Poisson and its cumulants?",
+  "first": null,
+  "cue": null,
+  "why": "Cumulants are not mentioned."
+ },
+ {
+  "id": "p1-030",
+  "lesson": "tb-b1",
+  "language": "hinglish",
+  "q": "Ellipse ki reflective property me ek focus se nikli ray dusre focus par kyun jaati hai?",
+  "first": null,
+  "cue": null,
+  "why": "Reflection property not mentioned."
+ },
+ {
+  "id": "p1-031",
+  "lesson": "gp-b1",
+  "language": "hinglish",
+  "q": "Poisson probabilities ka recurrence P(x+1) aur P(x) ke beech kya hota hai?",
+  "first": null,
+  "cue": null,
+  "why": "Probability recurrence not shown; only individual pmf values."
+ },
+ {
+  "id": "p1-032",
+  "lesson": "gp-b2",
+  "language": "en",
+  "q": "How do we run a chi-square goodness of fit test after fitting Poisson frequencies?",
+  "first": null,
+  "cue": null,
+  "why": "Fitting stops at expected frequencies; no test."
+ },
+ {
+  "id": "p1-033",
+  "lesson": "tb-b2",
+  "language": "en",
+  "q": "Given a point's coordinates on the unit sphere, how do you get its opposite point?",
+  "first": 69,
+  "cue": 69,
+  "why": "Flip the sign of each coordinate."
+ },
+ {
+  "id": "p1-034",
+  "lesson": "gp-b2",
+  "language": "hi",
+  "q": "पॉइसन फिटिंग में हर प्रायिकता को किस संख्या से गुणा करके अपेक्षित आवृत्ति मिलती है?",
+  "first": 353,
+  "cue": 354,
+  "why": "Total frequency is 320, so each probability is multiplied by 320."
+ },
+ {
+  "id": "p1-035",
+  "lesson": "tb-b2",
+  "language": "hi",
+  "q": "ब्राउवर के स्थिर बिंदु प्रमेय से इस प्रमेय का क्या संबंध है?",
+  "first": null,
+  "cue": null,
+  "why": "No fixed point theorem in the video."
+ },
+ {
+  "id": "p1-036",
+  "lesson": "tb-b2",
+  "language": "hi",
+  "q": "गोले पर विपरीत बिंदु पर जाने से हार के टुकड़ों के बँटवारे में क्या बदलता है?",
+  "first": 111,
+  "cue": 112,
+  "why": "Same cuts, but every piece switches thief."
+ },
+ {
+  "id": "p1-037",
+  "lesson": "gp-b1",
+  "language": "hi",
+  "q": "माध्य निकालते समय e की घात लैम्ब्डा वाली श्रेणी बनने के बाद केवल लैम्ब्डा कैसे बचता है?",
+  "first": 85,
+  "cue": 87,
+  "why": "Series is recognised as e^lambda, which cancels e^-lambda and leaves lambda as the mean."
+ },
+ {
+  "id": "p1-038",
+  "lesson": "gp-b1",
+  "language": "en",
+  "q": "Why not simply multiply the two given probabilities when trying to solve for lambda?",
+  "first": 323,
+  "cue": 325,
+  "why": "Multiplying gives lambda cubed with e^-2lambda, which does not simplify, so they divide instead."
+ },
+ {
+  "id": "p1-039",
+  "lesson": "tb-b2",
+  "language": "hinglish",
+  "q": "Temperature aur pressure wale example me kaunsi assumption zaroori hai mapping ke liye?",
+  "first": 38,
+  "cue": 38,
+  "why": "Assumes temperature and pressure vary continuously, making the map continuous."
+ },
+ {
+  "id": "p1-040",
+  "lesson": "tb-b1",
+  "language": "en",
+  "q": "Who first discovered this sphere proof, and in which year?",
+  "first": 63,
+  "cue": 63,
+  "why": "Credits Dandelin in 1822, hence Dandelin spheres."
+ },
+ {
+  "id": "p1-041",
+  "lesson": "gp-b1",
+  "language": "hi",
+  "q": "दो स्वतंत्र पॉइसन चरों का योग किस वितरण का पालन करता है?",
+  "first": null,
+  "cue": null,
+  "why": "No sum of independent variables in this video."
+ },
+ {
+  "id": "p1-042",
+  "lesson": "gp-b2",
+  "language": "en",
+  "q": "What compact closed form does the moment generating function of the Poisson distribution take?",
+  "first": 55,
+  "cue": 64,
+  "why": "Combines e^-lambda and e^(lambda e^t) into e^(lambda(e^t - 1))."
+ },
+ {
+  "id": "p1-043",
+  "lesson": "gp-b2",
+  "language": "hi",
+  "q": "केंद्रीय आघूर्णों के लिए पॉइसन का पुनरावृत्ति संबंध क्या है?",
+  "first": 184,
+  "cue": 184,
+  "why": "States mu_(r+1) = r lambda mu_(r-1) + lambda d mu_r / d lambda."
+ },
+ {
+  "id": "p1-044",
+  "lesson": "tb-b2",
+  "language": "hi",
+  "q": "गोले को समतल पर सतत रूप से दबाने पर कौन से दो बिंदु हमेशा एक जगह गिरते हैं?",
+  "first": 30,
+  "cue": 30,
+  "why": "Theorem guarantees a pair of exactly opposite points lands together."
+ },
+ {
+  "id": "p1-045",
+  "lesson": "tb-b1",
+  "language": "hinglish",
+  "q": "Spheres plane ko jahan touch karte hain, un points ko kya guess kiya jata hai?",
+  "first": 33,
+  "cue": 34,
+  "why": "Tangency points with the plane are guessed to be the foci."
+ },
+ {
+  "id": "p1-046",
+  "lesson": "tb-b1",
+  "language": "hi",
+  "q": "दीर्घवृत्त को नियता रेखा की सहायता से कैसे परिभाषित किया जाता है?",
+  "first": null,
+  "cue": null,
+  "why": "Directrix definition is absent."
+ },
+ {
+  "id": "p1-047",
+  "lesson": "tb-b1",
+  "language": "hi",
+  "q": "पृथ्वी की कक्षा और हैली धूमकेतु की कक्षा की उत्केंद्रता में कितना अंतर है?",
+  "first": 15,
+  "cue": 15,
+  "why": "Gives Earth's orbit 0.0167 and Halley's comet 0.9671."
+ },
+ {
+  "id": "p1-048",
+  "lesson": "tb-b2",
+  "language": "hinglish",
+  "q": "Torus jaise surface par antipodal points wala theorem lagu hota hai kya?",
+  "first": null,
+  "cue": null,
+  "why": "Only spheres and hyperspheres discussed."
+ },
+ {
+  "id": "p1-049",
+  "lesson": "gp-b1",
+  "language": "hi",
+  "q": "लैम्ब्डा छह रखने पर X बराबर तीन की प्रायिकता अंतिम रूप में क्या आती है?",
+  "first": 342,
+  "cue": 343,
+  "why": "Substituting lambda=6 gives 6^3 e^-6 / 6 = 36 e^-6."
+ },
+ {
+  "id": "p1-050",
+  "lesson": "tb-b1",
+  "language": "hi",
+  "q": "अतिपरवलय के लिए यही गोलों वाली तरकीब कैसे काम करती है?",
+  "first": null,
+  "cue": null,
+  "why": "Hyperbola case not covered."
+ },
+ {
+  "id": "p1-051",
+  "lesson": "gp-b2",
+  "language": "en",
+  "q": "To get the second raw moment from the MGF, how many times do we differentiate?",
+  "first": 133,
+  "cue": 135,
+  "why": "Says mu2' needs the MGF differentiated twice."
+ },
+ {
+  "id": "p1-052",
+  "lesson": "gp-b1",
+  "language": "hi",
+  "q": "लैम्ब्डा के ऋणात्मक मान को उत्तर के रूप में क्यों अस्वीकार किया गया?",
+  "first": 245,
+  "cue": 246,
+  "why": "Negative root rejected since variance (equal to lambda) must be positive."
+ },
+ {
+  "id": "p1-053",
+  "lesson": "tb-b2",
+  "language": "hinglish",
+  "q": "Kya kam se kam N cuts sach me zaroori hain, iska lower bound proof kya hai?",
+  "first": null,
+  "cue": null,
+  "why": "Only the upper bound of N cuts is argued."
+ },
+ {
+  "id": "p1-054",
+  "lesson": "tb-b2",
+  "language": "hi",
+  "q": "अगर किसी रत्न की संख्या विषम हो तो हार का बँटवारा कैसे करें?",
+  "first": null,
+  "cue": null,
+  "why": "Video assumes even counts and never handles odd ones."
+ },
+ {
+  "id": "p1-055",
+  "lesson": "gp-b1",
+  "language": "hinglish",
+  "q": "Poisson me P(X >= 1) nikalne ke liye complement rule kaise lagate hain?",
+  "first": null,
+  "cue": null,
+  "why": "No at-least-one probability worked here."
+ },
+ {
+  "id": "p1-056",
+  "lesson": "gp-b2",
+  "language": "hinglish",
+  "q": "MGF me lambda ki jagah lambda e to the t kyun aa jata hai series me?",
+  "first": 51,
+  "cue": 53,
+  "why": "The sum matches the e^lambda series with lambda replaced by lambda e^t."
+ },
+ {
+  "id": "p1-057",
+  "lesson": "gp-b1",
+  "language": "en",
+  "q": "How do we approximate a binomial distribution with Poisson when n is large and p small?",
+  "first": null,
+  "cue": null,
+  "why": "Video never covers binomial approximation."
+ },
+ {
+  "id": "p1-058",
+  "lesson": "tb-b1",
+  "language": "hinglish",
+  "q": "Pin aur dhaage wali definition me eccentricity ka formula kya hai, foci distance se?",
+  "first": 16,
+  "cue": 17,
+  "why": "Eccentricity is distance between foci divided by the longest axis length."
+ },
+ {
+  "id": "p1-059",
+  "lesson": "gp-b2",
+  "language": "hi",
+  "q": "पॉइसन वितरण का प्रायिकता जनक फलन कैसे निकालते हैं?",
+  "first": null,
+  "cue": null,
+  "why": "Only MGF and characteristic function are covered, not PGF."
+ },
+ {
+  "id": "p1-060",
+  "lesson": "tb-b1",
+  "language": "hi",
+  "q": "किसी एक बिंदु से गोले पर खींची सभी स्पर्श रेखाएँ बराबर लंबाई की क्यों होती हैं?",
+  "first": 55,
+  "cue": 55,
+  "why": "States all tangent lines from a common point to a sphere have equal length by symmetry."
+ },
+ {
+  "id": "p1-061",
+  "lesson": "tb-b1",
+  "language": "en",
+  "q": "What eccentricity value does a perfect circle have, and what value does a squished ellipse approach?",
+  "first": 14,
+  "cue": 14,
+  "why": "Circle has eccentricity 0; more squished ellipses approach 1."
+ },
+ {
+  "id": "p1-062",
+  "lesson": "tb-b1",
+  "language": "hinglish",
+  "q": "Ellipse ki perimeter nikalne ka koi exact formula hai kya?",
+  "first": null,
+  "cue": null,
+  "why": "Perimeter never discussed."
+ },
+ {
+  "id": "p1-063",
+  "lesson": "gp-b2",
+  "language": "en",
+  "q": "How is the first raw moment obtained from the generating function, and where is t set?",
+  "first": 114,
+  "cue": 116,
+  "why": "First raw moment is d/dt of the MGF evaluated at t = 0."
+ },
+ {
+  "id": "p1-064",
+  "lesson": "gp-b2",
+  "language": "hinglish",
+  "q": "Second derivative me e ki power minus lambda cancel kaise hota hai, t zero rakhne par?",
+  "first": 169,
+  "cue": 170,
+  "why": "Factor e^lambda out; it cancels e^-lambda leaving lambda^2 + lambda."
+ },
+ {
+  "id": "p1-065",
+  "lesson": "gp-b2",
+  "language": "hinglish",
+  "q": "Characteristic function se mean nikalne ke liye i se divide karke kaise differentiate karte hain?",
+  "first": null,
+  "cue": null,
+  "why": "Mean is found only via MGF, not via characteristic function."
+ },
+ {
+  "id": "p1-066",
+  "lesson": "gp-b2",
+  "language": "hi",
+  "q": "पॉइसन वितरण में विषमता गुणांक का मान क्या होता है?",
+  "first": null,
+  "cue": null,
+  "why": "Skewness coefficient not computed."
+ },
+ {
+  "id": "p1-067",
+  "lesson": "tb-b2",
+  "language": "en",
+  "q": "Which kind of computer systems problem does the necklace splitting puzzle resemble?",
+  "first": 22,
+  "cue": 22,
+  "why": "Compares it to efficient memory allocation problems."
+ },
+ {
+  "id": "p1-068",
+  "lesson": "gp-b1",
+  "language": "hinglish",
+  "q": "E of x square nikalte waqt x ko x minus one plus one kyun likhte hain?",
+  "first": 114,
+  "cue": 114,
+  "why": "Teacher rewrites x as (x-1)+1 to split the sum for the second moment."
+ },
+ {
+  "id": "p1-069",
+  "lesson": "tb-b1",
+  "language": "hinglish",
+  "q": "Geometry ka experience hone par kisi ko spheres daalne ka idea kyun aata hai?",
+  "first": 74,
+  "cue": 74,
+  "why": "Common tactic is relating one length to another; spheres make that natural."
+ },
+ {
+  "id": "p1-070",
+  "lesson": "tb-b1",
+  "language": "hi",
+  "q": "बेलन को तिरछा काटने पर दीर्घवृत्त बनता है, यह इसी तरकीब से कैसे दिखता है?",
+  "first": 64,
+  "cue": 64,
+  "why": "Says the same trick shows slicing a cylinder at an angle gives an ellipse."
+ },
+ {
+  "id": "p1-071",
+  "lesson": "gp-b1",
+  "language": "hinglish",
+  "q": "x ko x factorial se divide karne par kya bachta hai, ek kam factorial kaise aata hai?",
+  "first": 60,
+  "cue": 65,
+  "why": "Uses 5 over 5! to show x/x! leaves one less factorial in the denominator."
+ },
+ {
+  "id": "p1-072",
+  "lesson": "gp-b1",
+  "language": "en",
+  "q": "What is the third central moment or skewness of the Poisson distribution?",
+  "first": null,
+  "cue": null,
+  "why": "Only mean and variance are derived here."
+ }
+]

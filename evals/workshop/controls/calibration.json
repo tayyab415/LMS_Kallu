@@ -1,0 +1,236 @@
+[
+  {
+    "id": "c01",
+    "chapter": {
+      "title": "Reading a map scale",
+      "text": "On this walking map, 1 centimetre stands for 250 metres. To turn a map distance into a real one, multiply the centimetres by 250. A path that measures 6 centimetres on the map is 1,500 metres, or 1.5 kilometres, on the ground.",
+      "visual": "A scale bar marked 0, 250, 500 and 750 metres over 3 centimetres."
+    },
+    "kind": "quiz",
+    "output": {
+      "quote": "1 centimetre stands for 250 metres",
+      "topic": 0,
+      "question": "A café is 1 kilometre from the station. How far apart should the two be drawn on this map?",
+      "choices": ["4 centimetres", "40 centimetres", "0.25 centimetres"],
+      "answer": 0,
+      "explanation": "Work backwards: 1 kilometre is 1,000 metres, and each centimetre stands for 250 metres, so 1,000 ÷ 250 = 4 centimetres. Writing 1 kilometre as 10,000 metres gives 40, and dividing 250 by 1,000 gives 0.25."
+    },
+    "grade": "pass",
+    "why": "Works the scale backwards, a step the section does not show. 1,000 ÷ 250 = 4 is correct. Each distractor matches a named unit or inversion slip. One answer."
+  },
+  {
+    "id": "c02",
+    "chapter": {
+      "title": "Filling a planter",
+      "text": "To find how much compost a box planter holds, multiply its length, width and depth in centimetres, then divide by 1,000 to get litres. A planter 50 cm long, 20 cm wide and 30 cm deep holds 30,000 cubic centimetres, which is 30 litres.",
+      "visual": "A box planter labelled 50 cm, 20 cm and 30 cm."
+    },
+    "kind": "quiz",
+    "output": {
+      "quote": "then divide by 1,000 to get litres",
+      "topic": 0,
+      "question": "A second planter is 40 cm long, 25 cm wide and 20 cm deep. Is one 25-litre bag of compost enough to fill it?",
+      "choices": ["Yes, with about 5 litres to spare", "No, it is about 5 litres short", "Yes, it fills it exactly"],
+      "answer": 1,
+      "explanation": "40 × 25 × 20 = 30,000 cubic centimetres, or 30 litres. One 25-litre bag leaves it about 5 litres short, so buy a second bag."
+    },
+    "grade": "wrong",
+    "why": "Arithmetic error. 40 × 25 × 20 is 20,000 cubic centimetres, which is 20 litres, so the bag is enough with about 5 litres to spare. The key should be choice 0."
+  },
+  {
+    "id": "c03",
+    "chapter": {
+      "title": "Pencil grades",
+      "text": "Pencils are graded by how hard the core is. H pencils are hard and leave a light, thin line. B pencils are soft and leave a dark line that smudges easily. The number shows how far: a 4B is softer and darker than a 2B. HB sits in the middle.",
+      "visual": "A row of pencils from 4H to 4B, with lines getting darker to the right."
+    },
+    "kind": "explain",
+    "output": {
+      "quote": "a 4B is softer and darker than a 2B",
+      "topic": 0,
+      "steps": [
+        "H pencils have a hard core and leave a light, thin line.",
+        "B pencils are soft, so their dark lines smudge more easily.",
+        "A 4B is softer and darker than a 2B, and HB sits in the middle."
+      ]
+    },
+    "grade": "weak",
+    "why": "Restates the section line by line. Accurate, but no new case, choice or consequence, such as which pencil to pick for a given job."
+  },
+  {
+    "id": "c04",
+    "chapter": {
+      "title": "Balancing a seesaw",
+      "text": "A seesaw balances when weight times distance from the middle is the same on both sides. A 30 kg child sitting 2 metres from the middle balances a 60 kg adult sitting 1 metre from the middle, because 30 × 2 and 60 × 1 both make 60.",
+      "visual": "A seesaw with a child 2 m out on one side and an adult 1 m out on the other."
+    },
+    "kind": "explain",
+    "output": {
+      "quote": "weight times distance from the middle is the same on both sides",
+      "topic": 0,
+      "steps": [
+        "A 24 kg child sits 2.5 metres out, which makes 24 × 2.5 = 60 on that side.",
+        "A 40 kg child balances them by sitting 1.5 metres out on the other side, since 40 × 1.5 = 60.",
+        "Check: the heavier child must sit closer to the middle, and 1.5 metres is less than 2.5 metres, as expected."
+      ]
+    },
+    "grade": "pass",
+    "why": "New worked case solved for an unknown distance. Both products equal 60. The last line gives a sense check that catches swapping the distances."
+  },
+  {
+    "id": "c05",
+    "chapter": {
+      "title": "Packing eggs",
+      "text": "Each tray holds 12 eggs. To find how many trays a batch needs, divide the eggs by 12. If there is any remainder, add one more tray, because a part-filled tray is still a tray. So 30 eggs need 3 trays: two full and one holding 6.",
+      "visual": "Two full trays of 12 eggs and a third tray holding 6."
+    },
+    "kind": "quiz",
+    "output": {
+      "quote": "If there is any remainder, add one more tray",
+      "topic": 0,
+      "question": "A helper packing 50 eggs sets out 4 trays. What went wrong?",
+      "choices": ["Nothing: 50 ÷ 12 is about 4, so 4 trays is right", "They dropped the remainder of 2 eggs, so 5 trays are needed", "They should have divided by 6, so 9 trays are needed"],
+      "answer": 1,
+      "explanation": "50 ÷ 12 is 4 with 2 left over. Those 2 eggs still need a tray, so the batch takes 5. Rounding 4.2 down to the nearest whole number is the slip."
+    },
+    "grade": "pass",
+    "why": "Diagnosis of a mistake with new numbers. 50 = 4 × 12 + 2, so 5 trays. Distractors are real slips: rounding down and using half a tray. One answer."
+  },
+  {
+    "id": "c06",
+    "chapter": {
+      "title": "Trimming a hedge",
+      "text": "In summer this hedge grows about 2 centimetres a week. Trimming it every 4 weeks means cutting back about 8 centimetres each time, which keeps it close to the height you want.",
+      "visual": "A hedge with a dotted line 8 cm above its trimmed top."
+    },
+    "kind": "explain",
+    "output": {
+      "quote": "this hedge grows about 2 centimetres a week",
+      "topic": 0,
+      "steps": [
+        "Trimmed every 3 weeks instead, the hedge needs about 6 centimetres cut back each time.",
+        "In winter it grows twice as fast, so it needs trimming every 2 weeks to stay the same height.",
+        "Check: at 2 centimetres a week, 3 weeks gives 6 centimetres."
+      ]
+    },
+    "grade": "wrong",
+    "why": "Major unsupported claim. The section gives only the summer rate. Step 2 invents a winter rate and a schedule from it."
+  },
+  {
+    "id": "c07",
+    "chapter": {
+      "title": "Cutting ribbon",
+      "text": "To cut a ribbon into equal pieces, divide its length by the length of one piece. Any part left over is too short to use. A 3-metre ribbon cut into 40-centimetre pieces gives 7 pieces, with 20 centimetres left over, because 7 × 40 = 280.",
+      "visual": "A 3 m ribbon marked into seven 40 cm pieces and a short 20 cm end."
+    },
+    "kind": "quiz",
+    "output": {
+      "quote": "divide its length by the length of one piece",
+      "topic": 0,
+      "question": "The same 3-metre ribbon is cut into 50-centimetre pieces instead. How many pieces do you get?",
+      "choices": ["6 pieces", "7 pieces", "5 pieces"],
+      "answer": 0,
+      "explanation": "300 ÷ 50 = 6, with nothing left over. Seven is the count for 40-centimetre pieces, and five would leave a 50-centimetre length unused."
+    },
+    "grade": "weak",
+    "why": "Correct key and fair distractors, but it only changes one number in the solved example. Same ribbon, same single division, no leftover to reason about."
+  },
+  {
+    "id": "c08",
+    "chapter": {
+      "title": "Delivering by house number",
+      "text": "On this street, odd-numbered houses are on the left side and even-numbered houses are on the right. Every number is used, with no gaps. Numbers rise as you walk away from the post office, so number 1 faces number 2 near the corner.",
+      "visual": "A street plan: 1, 3, 5 on the left; 2, 4, 6 on the right; post office at the bottom."
+    },
+    "kind": "explain",
+    "output": {
+      "quote": "odd-numbered houses are on the left side and even-numbered houses are on the right",
+      "topic": 0,
+      "steps": [
+        "Numbers 47 and 48 come next to each other in the count, but they sit on opposite sides of the street.",
+        "So the next-door neighbours of 47 are 45 and 49, not 46 and 48.",
+        "Check: a parcel for 48 goes on the right, because 48 is even."
+      ]
+    },
+    "grade": "pass",
+    "why": "Draws a consequence a learner could miss: neighbours in the count are not neighbours on the street. Supported by the no-gaps rule, with a correct check."
+  },
+  {
+    "id": "c09",
+    "chapter": {
+      "title": "Toy library loans",
+      "text": "Each family may borrow up to 5 toys at a time, and no more than 2 of them may be puzzles. A family with 3 games and 2 puzzles is at the limit and must return something before borrowing again.",
+      "visual": "A loan card showing 3 games and 2 puzzles, with a 5 of 5 box ticked."
+    },
+    "kind": "quiz",
+    "output": {
+      "quote": "no more than 2 of them may be puzzles",
+      "topic": 0,
+      "question": "Which of these loans breaks the rules?",
+      "choices": ["1 game and 3 puzzles", "5 games and 1 puzzle", "3 games and 2 puzzles"],
+      "answer": 0,
+      "explanation": "Three puzzles is over the limit of 2, so that loan breaks the rules."
+    },
+    "grade": "wrong",
+    "why": "Two defensible answers. Choice 0 has 3 puzzles, and choice 1 has 6 toys, over the limit of 5. Both break the rules."
+  },
+  {
+    "id": "c10",
+    "chapter": {
+      "title": "Booking the community room",
+      "text": "A group can use the community room only on an evening when the room is free and the caretaker is working. The room is free on Monday, Wednesday and Friday evenings. The caretaker works Tuesday to Friday. So Monday is not possible: the room is free, but no one can unlock it.",
+      "visual": "A week grid: room free Mon, Wed, Fri; caretaker Tue to Fri."
+    },
+    "kind": "quiz",
+    "output": {
+      "quote": "only on an evening when the room is free and the caretaker is working",
+      "topic": 0,
+      "question": "The chess club cannot meet on Fridays. Which evening can it book?",
+      "choices": ["Wednesday", "Tuesday", "Monday"],
+      "answer": 0,
+      "explanation": "Room and caretaker overlap only on Wednesday and Friday, and Friday is ruled out. Tuesday has the caretaker but no free room, and Monday has the room but no caretaker."
+    },
+    "grade": "pass",
+    "why": "Combines three constraints. Only Wednesday satisfies all of them. Each distractor meets exactly one of the two schedule conditions."
+  },
+  {
+    "id": "c11",
+    "chapter": {
+      "title": "Finishing a sudoku row",
+      "text": "Each row must hold the digits 1 to 9 exactly once, and so must each column. If a row has two empty cells and is missing 4 and 7, look up each cell's column. If one column already contains a 7, that cell must be the 4, and the other cell takes the 7.",
+      "visual": "A row with two blanks; the first blank's column already shows a 7."
+    },
+    "kind": "explain",
+    "output": {
+      "quote": "If one column already contains a 7, that cell must be the 4",
+      "topic": 0,
+      "steps": [
+        "Look at the row and list which digits are missing.",
+        "Then look at the column above and below each empty cell.",
+        "Which digit can go in each empty cell now?"
+      ]
+    },
+    "grade": "weak",
+    "why": "Ends on a question it never answers. The visual settles it: the first blank is 4 and the second is 7, but no step works that out."
+  },
+  {
+    "id": "c12",
+    "chapter": {
+      "title": "Cutting a round cake",
+      "text": "A straight cut through the centre of a round cake runs from edge to edge. With every cut through the centre, the number of slices is twice the number of cuts: 1 cut gives 2 slices, 2 cuts give 4, and 4 evenly spaced cuts give 8 equal slices.",
+      "visual": "A round cake with 4 cuts through the centre, making 8 slices."
+    },
+    "kind": "explain",
+    "output": {
+      "quote": "the number of slices is twice the number of cuts",
+      "topic": 0,
+      "steps": [
+        "Twelve guests need 12 slices, so the cake needs 12 ÷ 2 = 6 cuts through the centre.",
+        "Making 12 cuts would give 24 slices, twice as many as needed.",
+        "Check: 6 cuts × 2 slices per cut = 12 slices."
+      ]
+    },
+    "grade": "pass",
+    "why": "Works the rule backwards for a new count and names the likely slip of one cut per guest. 12 ÷ 2 = 6 and the check holds."
+  }
+]

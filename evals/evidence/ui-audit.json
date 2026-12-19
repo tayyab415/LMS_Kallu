@@ -1,0 +1,74 @@
+[
+  {
+    "name": "dashboard",
+    "violations": []
+  },
+  {
+    "name": "player",
+    "violations": []
+  },
+  {
+    "name": "quiz",
+    "violations": []
+  },
+  {
+    "name": "quiz-feedback",
+    "violations": []
+  },
+  {
+    "name": "explanation",
+    "violations": []
+  },
+  {
+    "name": "topics",
+    "violations": []
+  },
+  {
+    "name": "course",
+    "violations": []
+  },
+  {
+    "name": "time-check",
+    "violations": []
+  },
+  {
+    "name": "profile",
+    "violations": []
+  },
+  {
+    "name": "recheck",
+    "violations": []
+  },
+  {
+    "name": "empty",
+    "violations": []
+  },
+  {
+    "name": "first-interests",
+    "violations": []
+  },
+  {
+    "name": "first-suggestion",
+    "violations": []
+  },
+  {
+    "name": "extra-unavailable",
+    "violations": []
+  },
+  {
+    "name": "extra-replay-unavailable",
+    "violations": []
+  },
+  {
+    "name": "home-390",
+    "violations": []
+  },
+  {
+    "name": "mobile-quiz-390",
+    "violations": []
+  },
+  {
+    "name": "transcript-390",
+    "violations": []
+  }
+]

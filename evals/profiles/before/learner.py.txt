@@ -1,0 +1,256 @@
+"""Learner records and the much smaller view returned to the browser."""
+from __future__ import annotations
+
+import hashlib
+import json
+import math
+from pathlib import Path
+
+from .recommend import WATCHED, plan, reason, recommend
+
+ROOT = Path(__file__).resolve().parents[1]
+CATALOG_FILE = ROOT / "content/catalog.json"
+CATALOG = json.loads(CATALOG_FILE.read_text())
+COURSES = {c["id"]: c for c in CATALOG}
+LESSONS = {l["id"]: l for c in CATALOG for l in c["lessons"]}
+PARENT = {l["id"]: c["id"] for c in CATALOG for l in c["lessons"]}
+TOPICS = sorted({topic for c in CATALOG for topic in c["skills"]})
+VECTORS = {}
+EVENTS = {"pause", "replay", "seek", "transcript", "explain", "help", "speed", "watch"}
+# Which idea each course entry question checks. A correct answer on a
+# different chapter must not erase an earlier request to revisit a topic.
+ENTRY_TOPICS = {
+    "rotation":2, "phases":1, "eclipse":2, "scale":1, "contours":2, "bearing":1,
+    "mirror":1, "prism":2, "mixing":2, "shutter":2, "aperture":0, "framing":1,
+    "winds":1, "clouds":1, "rain":0, "baseline":1, "rates":1, "trend":2,
+}
+
+
+def _load_vectors():
+    path = ROOT/"content/vectors.json"
+    if not path.exists():
+        return
+    index = json.loads(path.read_text())
+    if index["catalog_sha256"] != hashlib.sha256(CATALOG_FILE.read_bytes()).hexdigest():
+        raise RuntimeError("Rebuild the lesson index after changing course material")
+    VECTORS.update(index["vectors"])
+    for c in CATALOG:
+        for l in c["lessons"]:
+            l["vector"] = VECTORS[l["id"]]
+            VECTORS[l["skill"]] = l["vector"]
+        c["vector"] = [sum(values)/len(values) for values in zip(*(l["vector"] for l in c["lessons"]))]
+
+
+_load_vectors()
+
+
+class InputError(Exception):
+    pass
+
+
+def require(valid, message="Please check your selection and try again."):
+    if not valid:
+        raise InputError(message)
+
+
+def numeric(x):
+    return type(x) is int or (type(x) is float and math.isfinite(x))
+
+
+def new_record(sample=True):
+    data = dict(name="Asha" if sample else "", enrolled=[], interests=[], activity=[], attempts=[],
+                progress={}, pending={}, routes={}, resume="", signals=True, sample=sample)
+    if sample:
+        # A returning learner's local workspace. No evaluated case is used here.
+        data.update(enrolled=["sky","maps","optics"], interests=["astronomy","geography"],
+                    resume="phases")
+        for lid, secs in [("scale",27),("contours",9),("mirror",24),("prism",25),
+                          ("mixing",7),("rotation",25),("phases",13)]:
+            save_view(data, LESSONS[lid], secs, [[0, secs]])
+        for lid, ok in [("scale", True),("mirror", True),("prism", False),("rotation", True)]:
+            record_answer(data, LESSONS[lid], ok, "practice", topic=1)
+    return data
+
+
+def save_view(data, lesson, position, ranges):
+    """Merge actual played intervals. Scrubbing, replays and refreshes add no duplicate credit."""
+    duration, key = lesson["duration"], lesson["id"]
+    require(numeric(position) and 0 <= position <= duration+.5)
+    require(isinstance(ranges, list) and len(ranges)<=100)
+    previous = data["progress"].get(key, {})
+    intervals = list(previous.get("ranges", []))
+    for pair in ranges:
+        require(isinstance(pair, list) and len(pair)==2 and all(numeric(x) for x in pair))
+        a, b = pair
+        require(0 <= a <= b <= duration+.5)
+        if b-a>.015:
+            intervals.append([round(min(a,duration),3),round(min(b,duration),3)])
+    merged = []
+    for start, end in sorted(intervals):
+        if merged and start <= merged[-1][1]:
+            merged[-1][1] = max(end, merged[-1][1])
+        else:
+            merged.append([start, end])
+    seconds = round(sum(end-start for start,end in merged),3)
+    # A timestamp the learner reached is a ceiling for practice requests.
+    # It never earns watch time, even if it came from a seek to the end.
+    high = max(previous.get("reached",previous.get("position",0)), min(position,duration))
+    data["progress"][key] = {"ranges":merged, "seconds":seconds, "position":round(min(position,duration),2),
+                             "reached":round(high,3)}
+    data["resume"] = key
+    if seconds - previous.get("seconds",0) > 0.25:
+        record_event(data,key,"watch",seconds)
+    return {"position":data["progress"][key]["position"],"seconds":seconds}
+
+
+def record_event(data, lid, action, value):
+    require(type(action) is str and action in EVENTS and numeric(value) and 0<=value<=LESSONS[lid]["duration"]+.5)
+    if data["signals"]:
+        entry = {"lesson":lid,"type":action,"value":round(value,2)}
+        if not data["activity"] or data["activity"][-1]!=entry:
+            data["activity"].append(entry)
+            data["activity"] = data["activity"][-240:]
+
+
+def record_answer(data, lesson, correct, kind, *, topic=None, variant=0):
+    if topic is None:
+        topic=ENTRY_TOPICS[lesson["id"]]
+    data["attempts"].append(dict(skill=lesson["skill"],correct=correct,kind=kind,
+                                 lesson=lesson["id"],topic=topic,variant=variant))
+    data["attempts"] = data["attempts"][-300:]
+
+
+def topic_of(attempt):
+    topic = attempt.get("topic")
+    return topic if topic is not None else ENTRY_TOPICS[attempt["lesson"]]
+
+
+def checks(data):
+    """Last counted result per idea. A dismissed review awards no credit."""
+    latest = {}
+    for a in data["attempts"]:
+        key = (a["lesson"],topic_of(a))
+        prev = latest.pop(key,None)
+        if not a.get("dismissed"):
+            # A successful open-book exercise does not revoke an entry pass.
+            # A miss still takes effect immediately, even on the same topic.
+            keep_pass = (prev and prev["kind"] == "diagnostic" and prev["correct"]
+                         and a["correct"] and a["kind"]=="practice")
+            latest[key] = prev if keep_pass else a
+    return latest
+
+
+def routing_state(data):
+    """Present one decision per skill to the planner, preserving unresolved gaps."""
+    lessons = {}
+    for (lid, _), a in checks(data).items():
+        if lid in lessons and a["correct"]:
+            earlier = lessons[lid]
+            if not earlier["correct"] or earlier["kind"] == "diagnostic":
+                continue
+        lessons.pop(lid,None)
+        lessons[lid] = a
+    return {**data,"attempts":list(lessons.values()),"skill_vectors":VECTORS}
+
+
+def variants_seen(data,lid,topic):
+    variants = {a.get("variant",0) for a in data["attempts"]
+                if a["lesson"]==lid and a["kind"]=="practice" and topic_of(a)==topic}
+    if f"{lid}.{topic}" in data.get("revealed", []):
+        variants.add(0)
+    return variants
+
+
+def close_review(data, lid, topic):
+    # Explicitly move on after both prepared examples. Do not turn a replay,
+    # a repeated key or a self-report into a correct answer.
+    require(type(topic) is int and watched(data,lid) and variants_seen(data,lid,topic)=={0,1})
+    current = checks(data).get((lid,topic))
+    require(current is not None and not current["correct"])
+    current["dismissed"] = True
+
+
+def set_preferences(data, body):
+    if set(body)=={"interests"}:
+        # The welcome screen edits just the interests. Keep the current
+        # activity choice even if a different tab changed it in the meantime.
+        body = dict(body, name=data["name"], signals=data["signals"])
+    name, interests, signals = body.get("name"), body.get("interests"), body.get("signals")
+    require(isinstance(name,str) and len(name.strip())<=36)
+    require(isinstance(interests,list) and all(t in TOPICS for t in interests))
+    require(type(signals) is bool)
+    data.update(name=name.strip(), interests=list(dict.fromkeys(interests)), signals=signals)
+    if not signals:
+        data["activity"].clear()
+
+
+def watched(data, lid):
+    return data["progress"].get(lid,{}).get("seconds",0)>=WATCHED*LESSONS[lid]["duration"]
+
+
+def set_path(data, course, budget, answers):
+    require(budget is None or (type(budget) is int and 1<=budget<=86400))
+    require(isinstance(answers,dict))
+    ids = [l["id"] for l in course["lessons"]]
+    require(all(lid in ids and type(v) is int and v in range(3) for lid,v in answers.items()))
+    cid=course["id"]
+    if cid not in data["enrolled"]:
+        data["enrolled"].append(cid)
+    results=[]
+    for lid, choice in answers.items():
+        l=LESSONS[lid]
+        q=l["diagnostic"]
+        ok=choice==q["answer"]
+        counts=not any(a["lesson"]==lid and a["kind"]=="diagnostic" for a in data["attempts"])
+        if counts:
+            record_answer(data,l,ok,"diagnostic")
+        results.append({"lesson":lid,"correct":ok,"counts":counts,"explanation":q["explanation"]})
+    data["routes"][cid]={"budget":budget,"before":[lid for lid in ids if watched(data,lid)]}
+    return results
+
+
+def path(data,c,context=None):
+    context = context if context is not None else routing_state(data)
+    config = data["routes"].get(c["id"],{})
+    budget = config.get("budget")
+    remaining = budget
+    if budget is not None:
+        spent = sum(l["duration"] for l in c["lessons"]
+                    if l["id"] not in config["before"] and watched(data,l["id"]))
+        remaining = max(0,budget-spent)
+    return {"budget":budget,"remaining":remaining,
+            "path":plan(c,context,remaining,catalog=CATALOG),
+            "fullPath":plan(c,context,None,catalog=CATALOG)}
+
+
+def dashboard(data):
+    ctx = routing_state(data)
+    latest = {a["lesson"]:a for a in ctx["attempts"]}
+    topics = checks(data)
+    picks = recommend(CATALOG,ctx,3)
+    def public_lesson(l):
+        lid=l["id"]
+        prog=data["progress"].get(lid,{})
+        answer=latest.get(lid,{})
+        return {"id":lid, "title":l["title"], "duration":l["duration"],
+                "chapters":[{k:ch[k] for k in ("start","end","text","title","visual")} for ch in l["chapters"]],
+                "position":prog.get("position",0), "seconds":prog.get("seconds",0),
+                "watched":watched(data,lid), "result":answer.get("correct"), "kind":answer.get("kind"),
+                "reviewTopic":topic_of(answer) if answer and not answer["correct"] else None,
+                "checks":[{"topic":topic, "correct":a["correct"], "kind":a["kind"],
+                           "canFinish":not a["correct"] and variants_seen(data,lid,topic)=={0,1}}
+                          for (key,topic),a in topics.items() if key==lid]}
+    courses=[]
+    for c in CATALOG:
+        cid=c["id"]
+        lessons=[public_lesson(l) for l in c["lessons"]]
+        total=sum(l["duration"] for l in lessons)
+        seen=sum(l["seconds"] for l in lessons)
+        courses.append({"id":cid,"title":c["title"],"description":c["description"],
+                        "enrolled":cid in data["enrolled"],"lessons":lessons,
+                        "duration":total,"viewed":min(100,int(100*seen/total)),
+                        "reason":reason(c,ctx,catalog=CATALOG) if cid in picks else "",
+                        **path(data,c,ctx)})
+    return {"name":data["name"],"sample":data["sample"],"signals":data["signals"],
+            "interests":data["interests"],"topics":TOPICS, "courses":courses,
+            "resume":data.get("resume"),"picks":picks}

@@ -1,0 +1,602 @@
+[
+  {
+    "id": "m2-016",
+    "lesson": "tb-a3",
+    "at": 400.48,
+    "kind": "concept",
+    "language": "hi",
+    "q": "आधार दो से बदलकर तीन करने पर अवकलज में कौन सा स्थिर गुणांक आया?",
+    "evidence": 45,
+    "why": "The base-three calculation introduces a different multiplier, about 1.0986."
+  },
+  {
+    "id": "m2-025",
+    "lesson": "tb-a3",
+    "at": 237.5,
+    "kind": "visual",
+    "language": "hi",
+    "q": "वो चित्र दिखाओ जहाँ तीन नीले किरदारों के ऊपर नीले वक्र के सिरे पर पीली पट्टी है।",
+    "evidence": 47,
+    "why": "A white arrow points into the blue region with a narrow yellow strip at its right edge."
+  },
+  {
+    "id": "m2-053",
+    "lesson": null,
+    "at": null,
+    "kind": "unknown",
+    "language": "hinglish",
+    "q": "Woh table dikhao jahan har toss par pehla head aane ki probability likhi hai.",
+    "evidence": null,
+    "why": "No table tracks the first successful toss or its waiting time."
+  },
+  {
+    "id": "m2-006",
+    "lesson": "gp-a3",
+    "at": 107.5,
+    "kind": "visual",
+    "language": "en",
+    "q": "Show me the mean written as a single sum just under the Poisson formula on a mostly blank board.",
+    "evidence": 21,
+    "why": "Only the mass formula and the opening mean line occupy the upper left."
+  },
+  {
+    "id": "m2-038",
+    "lesson": "tb-a3",
+    "at": 132.5,
+    "kind": "visual",
+    "language": "en",
+    "q": "Show me the two shaded columns of little pi creatures beside the daily gain of sixteen.",
+    "evidence": 26,
+    "why": "A teal rectangle covers the right half of the four-column array beside the gain fraction."
+  },
+  {
+    "id": "m2-034",
+    "lesson": "tb-a4",
+    "at": 51.9,
+    "kind": "concept",
+    "language": "hi",
+    "q": "वृत्त की स्पर्शरेखा उस बिंदु पर त्रिज्या के साथ कितना कोण बनाती है?",
+    "evidence": 4,
+    "why": "The geometry shortcut states that the radius meets its tangent perpendicularly."
+  },
+  {
+    "id": "m2-012",
+    "lesson": null,
+    "at": null,
+    "kind": "unknown",
+    "language": "hinglish",
+    "q": "Inverse sine ke derivative mein square root kahan se aaya?",
+    "evidence": null,
+    "why": "The sine examples concern area and an implicit product. No inverse sine derivative is derived."
+  },
+  {
+    "id": "m2-013",
+    "lesson": null,
+    "at": null,
+    "kind": "unknown",
+    "language": "hi",
+    "q": "शंकु के आकार की टंकी में पानी भरते समय उसका स्तर कितनी तेज़ी से बढ़ता है?",
+    "evidence": null,
+    "why": "The moving ladder relates rates and water appears in cooling. Neither involves a filling cone."
+  },
+  {
+    "id": "m2-047",
+    "lesson": null,
+    "at": null,
+    "kind": "unknown",
+    "language": "en",
+    "q": "Show me the washers stacked along the x-axis to work out a volume of revolution.",
+    "evidence": null,
+    "why": "The rings are flattened for a plane area. No slices are stacked to measure a solid."
+  },
+  {
+    "id": "m2-043",
+    "lesson": "tb-a3",
+    "at": 56.04,
+    "kind": "concept",
+    "language": "en",
+    "q": "Why switch to total mass when each newborn makes the population jump?",
+    "evidence": 4,
+    "why": "Births make headcount jump, motivating the switch to a smoother measure of growth."
+  },
+  {
+    "id": "m2-044",
+    "lesson": "gp-a3",
+    "at": 177.5,
+    "kind": "visual",
+    "language": "hi",
+    "q": "माध्य का बॉक्स नीचे बाएँ और नए योग की शुरुआत ऊपर दाएँ दिख रही थी। वो बोर्ड दिखाओ।",
+    "evidence": 35,
+    "why": "A small tilted box closes the mean column as the next sum starts high across the divider."
+  },
+  {
+    "id": "m2-042",
+    "lesson": "gp-a4",
+    "at": 461.72,
+    "kind": "concept",
+    "language": "hinglish",
+    "q": "Ek defective blade ke chance ke liye 0.02 ko kis probability se multiply kiya tha?",
+    "evidence": 172,
+    "why": "The calculation for one defect reuses the zero-defect probability as the other factor."
+  },
+  {
+    "id": "m2-046",
+    "lesson": "tb-a4",
+    "at": 850.76,
+    "kind": "concept",
+    "language": "hinglish",
+    "q": "Natural log ki slope mein e power y ki jagah x kaise rakh diya?",
+    "evidence": 92,
+    "why": "The defining relation on the log curve allows the denominator to be replaced with x."
+  },
+  {
+    "id": "m2-015",
+    "lesson": "tb-a3",
+    "at": 332.66,
+    "kind": "concept",
+    "language": "hinglish",
+    "q": "Base 2 ke liye dt chhota karte gaye toh ratio kis decimal ke paas pahuncha?",
+    "evidence": 38,
+    "why": "Successively smaller time increments make the numerical quotient approach about 0.6931."
+  },
+  {
+    "id": "m2-020",
+    "lesson": "gp-a3",
+    "at": 199.23,
+    "kind": "concept",
+    "language": "en",
+    "q": "How do we expand x factorial to cancel x times (x−1) in the Poisson sum?",
+    "evidence": 73,
+    "why": "The denominator reaches (x−2)! after pulling out x and x−1, matching the numerator."
+  },
+  {
+    "id": "m2-032",
+    "lesson": null,
+    "at": null,
+    "kind": "unknown",
+    "language": "hinglish",
+    "q": "Do independent Poisson counts ko jodne par unke lambda seedhe kyun judte hain?",
+    "evidence": null,
+    "why": "The Poisson calculations use a single variable. They never combine two independent counts."
+  },
+  {
+    "id": "m2-022",
+    "lesson": "tb-a4",
+    "at": 165.0,
+    "kind": "visual",
+    "language": "hi",
+    "q": "वृत्त वाले ग्राफ में कार्टून के सिर पर तीन सवालिया निशान और ऊपर बाएँ ज़ूम वाला चित्र दिखाओ।",
+    "evidence": 16,
+    "why": "Three question marks float above the character below the magnified tangent step."
+  },
+  {
+    "id": "m2-035",
+    "lesson": "gp-a4",
+    "at": 198.05,
+    "kind": "concept",
+    "language": "hi",
+    "q": "डिब्बे में एक या ज़्यादा खराब पुर्जे मिलने की संभावना के लिए एक में से क्या घटाया?",
+    "evidence": 82,
+    "why": "The complement uses counts below one, so only the zero case is removed."
+  },
+  {
+    "id": "m2-058",
+    "lesson": "gp-a4",
+    "at": 155.88,
+    "kind": "concept",
+    "language": "hinglish",
+    "q": "Do percent defective wale box mein Poisson ka lambda nikalne ke liye kya multiply kiya?",
+    "evidence": 65,
+    "why": "The two inputs are multiplied as np. The next cue gives the decimal defect rate."
+  },
+  {
+    "id": "m2-037",
+    "lesson": "gp-a4",
+    "at": 350.135,
+    "kind": "concept",
+    "language": "en",
+    "q": "Which count gets a capital N in the razor blade problem, packets or blades per packet?",
+    "evidence": 134,
+    "why": "The speaker distinguishes the two sample sizes. The board assigns the shipment count to capital N."
+  },
+  {
+    "id": "m2-023",
+    "lesson": "gp-a3",
+    "at": 347.5,
+    "kind": "visual",
+    "language": "hinglish",
+    "q": "MGF, CF aur PGF wali line pe chalk se ishara karte hue dikhao, neeche board khaali tha.",
+    "evidence": 69,
+    "why": "The raised hand follows the abbreviations near the top of an almost empty board."
+  },
+  {
+    "id": "m2-007",
+    "lesson": "tb-a4",
+    "at": 428.91,
+    "kind": "concept",
+    "language": "hi",
+    "q": "सीढ़ी का निचला सिरा शुरू में दीवार से कितनी तेज़ी से दूर जाता है?",
+    "evidence": 44,
+    "why": "Solving for the initial horizontal rate gives four thirds of a metre per second."
+  },
+  {
+    "id": "m2-008",
+    "lesson": "gp-a4",
+    "at": 367.5,
+    "kind": "visual",
+    "language": "en",
+    "q": "Show the circled packet count and boxed lambda with the board still blank underneath.",
+    "evidence": 73,
+    "why": "The shipment total is circled, the mean is boxed and the probability formula has yet to appear."
+  },
+  {
+    "id": "m2-010",
+    "lesson": "gp-a4",
+    "at": 440.945,
+    "kind": "concept",
+    "language": "hi",
+    "q": "सिर्फ सही ब्लेड वाले पैकेटों की अनुमानित संख्या क्या निकली?",
+    "evidence": 165,
+    "why": "The packet count is stated as 9,802 for the zero-defect case, confirmed on the board."
+  },
+  {
+    "id": "m2-027",
+    "lesson": "tb-a4",
+    "at": 485.0,
+    "kind": "visual",
+    "language": "en",
+    "q": "Can I see the yellow reminders about dt between the circle and the ladder?",
+    "evidence": 48,
+    "why": "Two yellow annotations sit under the differentials between the ladder and the gridded circle."
+  },
+  {
+    "id": "m2-005",
+    "lesson": "tb-a4",
+    "at": 245.0,
+    "kind": "visual",
+    "language": "en",
+    "q": "Show the ladder almost flat with question marks beneath the leftward arrow, before the formulas appear.",
+    "evidence": 24,
+    "why": "The ladder nearly touches the floor. Only the speed arrows and dimensions accompany it."
+  },
+  {
+    "id": "m2-028",
+    "lesson": "gp-a4",
+    "at": 267.5,
+    "kind": "visual",
+    "language": "hinglish",
+    "q": "Woh board dikhao jahan bracket mein teen fractions hain aur neeche e power minus four common liya hai.",
+    "evidence": 53,
+    "why": "The right column shows three fractions in brackets and a common exponential on the next line."
+  },
+  {
+    "id": "m2-045",
+    "lesson": "tb-a4",
+    "at": 180.08,
+    "kind": "concept",
+    "language": "en",
+    "q": "What tangent slope do we get at (3,4) after rearranging the circle equation?",
+    "evidence": 16,
+    "why": "The coordinates are substituted into the negative ratio, giving −3/4."
+  },
+  {
+    "id": "m2-052",
+    "lesson": "tb-a4",
+    "at": 357.67,
+    "kind": "concept",
+    "language": "hinglish",
+    "q": "Ladder slide kar rahi hai, phir bhi x square plus y square ka derivative zero kyun aaya?",
+    "evidence": 35,
+    "why": "The sum represents a fixed squared length, so a time increment leaves its value unchanged."
+  },
+  {
+    "id": "m2-050",
+    "lesson": "tb-a3",
+    "at": 257.54,
+    "kind": "concept",
+    "language": "hi",
+    "q": "दो की घात टी प्लस डीटी को किन दो घातों के गुणनफल में लिखा था?",
+    "evidence": 27,
+    "why": "The exponent splits into t and dt, giving two factors with base two."
+  },
+  {
+    "id": "m2-004",
+    "lesson": "gp-a4",
+    "at": 127.5,
+    "kind": "visual",
+    "language": "en",
+    "q": "Can I see where he points at the bottom of three numbered cases about defective items?",
+    "evidence": 25,
+    "why": "An outstretched finger touches the last entry on the left, before any working appears."
+  },
+  {
+    "id": "m2-017",
+    "lesson": "tb-a4",
+    "at": 695.0,
+    "kind": "visual",
+    "language": "hi",
+    "q": "कटोरी जैसे वक्रों वाला ग्राफ दिखाओ जिसमें दो पीले तीर समीकरण के दोनों तरफ इशारा करते हैं।",
+    "evidence": 69,
+    "why": "Two yellow arrows point up at opposite sides of the equation above the repeated curved branches."
+  },
+  {
+    "id": "m2-055",
+    "lesson": "tb-a3",
+    "at": 552.38,
+    "kind": "concept",
+    "language": "en",
+    "q": "Why does a factor of three appear when differentiating exp(3t)?",
+    "evidence": 62,
+    "why": "The outer exponential stays intact and the derivative of its inner argument supplies the three."
+  },
+  {
+    "id": "m2-009",
+    "lesson": "gp-a3",
+    "at": 752.5,
+    "kind": "visual",
+    "language": "hinglish",
+    "q": "Mean ka box seedha aur second moment ka box tirchha dikh raha tha, woh close-up dikhao.",
+    "evidence": 150,
+    "why": "The close view shows a horizontal box for E(X) and a slanted one for E(X²) below it."
+  },
+  {
+    "id": "m2-060",
+    "lesson": "gp-a3",
+    "at": 478.315,
+    "kind": "concept",
+    "language": "hi",
+    "q": "पॉइसन के एमजीएफ में घातीय श्रेणी पहचानते समय लैम्ब्डा वाला पद कैसे बदला?",
+    "evidence": 178,
+    "why": "The cue points to the replacement for lambda in the exponential series. The board shows λeᵗ."
+  },
+  {
+    "id": "m2-003",
+    "lesson": "tb-a4",
+    "at": 875.0,
+    "kind": "visual",
+    "language": "hinglish",
+    "q": "Log wale graph mein yellow curve ko cross karta purple curve aur neeche zoom box dikhao.",
+    "evidence": 87,
+    "why": "A descending purple graph crosses the yellow log curve above a lower-right tangent inset."
+  },
+  {
+    "id": "m2-030",
+    "lesson": "tb-a3",
+    "at": 452.5,
+    "kind": "visual",
+    "language": "hinglish",
+    "q": "Woh yellow arrow dikhao jo 0.6931 se 2.0794 tak jaata hai aur side mein times three likha hai.",
+    "evidence": 90,
+    "why": "A downward arrow marked ×3 connects the highlighted decimal factors for bases two and eight."
+  },
+  {
+    "id": "m2-029",
+    "lesson": "gp-a3",
+    "at": 562.5,
+    "kind": "visual",
+    "language": "hi",
+    "q": "वो क्लोज़अप दिखाओ जहाँ सीएफ और पीजीएफ के पूरे नाम एक के नीचे एक रेखांकित हैं।",
+    "evidence": 112,
+    "why": "The close view stacks two underlined headings with the probability generating function below the characteristic function."
+  },
+  {
+    "id": "m2-036",
+    "lesson": null,
+    "at": null,
+    "kind": "unknown",
+    "language": "en",
+    "q": "Show me the probability tree tracing a defective bulb back to one of two factories.",
+    "evidence": null,
+    "why": "No tree splits bulbs by factory and works back from a defect to its source."
+  },
+  {
+    "id": "m2-051",
+    "lesson": null,
+    "at": null,
+    "kind": "unknown",
+    "language": "hi",
+    "q": "वो ज़ेड तालिका दिखाओ जिससे घंटी के आकार वाले वक्र के दाएँ सिरे का क्षेत्रफल निकाला था।",
+    "evidence": null,
+    "why": "Standardisation appears in an integral. None of the lessons looks up a normal tail in a table."
+  },
+  {
+    "id": "m2-031",
+    "lesson": "gp-a4",
+    "at": 562.66,
+    "kind": "concept",
+    "language": "en",
+    "q": "Does the injection problem include the case where exactly two people react?",
+    "evidence": 206,
+    "why": "The question is read as strictly more than two. The board also excludes the count of two."
+  },
+  {
+    "id": "m2-024",
+    "lesson": "gp-a3",
+    "at": 253.615,
+    "kind": "concept",
+    "language": "hinglish",
+    "q": "Poisson mein X ka square chahiye tha, toh X ko wapas kyun joda?",
+    "evidence": 93,
+    "why": "The linear terms cancel when x is added back to x(x−1), leaving x²."
+  },
+  {
+    "id": "m2-002",
+    "lesson": "tb-a3",
+    "at": 577.5,
+    "kind": "visual",
+    "language": "en",
+    "q": "Bring back the three stacked number lines tracking t, 3t and the exponential below them.",
+    "evidence": 115,
+    "why": "The framed diagram follows a small change down three horizontal scales to the exponential output."
+  },
+  {
+    "id": "m2-011",
+    "lesson": "tb-a3",
+    "at": 702.5,
+    "kind": "visual",
+    "language": "hinglish",
+    "q": "Pi characters ke upar wali equation dikhao jahan pi aur 42 dono ko base banaya hai.",
+    "evidence": 140,
+    "why": "The row of equivalent exponentials includes bases π and 42 above four characters."
+  },
+  {
+    "id": "m2-049",
+    "lesson": null,
+    "at": null,
+    "kind": "unknown",
+    "language": "hi",
+    "q": "दो गेंदें बिना लौटाए निकालें तो दोनों लाल निकलने की प्रायिकता कैसे मिलेगी?",
+    "evidence": null,
+    "why": "There is no sequential draw of coloured balls or calculation with a shrinking supply."
+  },
+  {
+    "id": "m2-014",
+    "lesson": null,
+    "at": null,
+    "kind": "unknown",
+    "language": "en",
+    "q": "How does taking logs help differentiate x raised to its own power?",
+    "evidence": null,
+    "why": "The lessons cover fixed exponential bases and the logarithm separately. Neither differentiates xˣ."
+  },
+  {
+    "id": "m2-057",
+    "lesson": "gp-a3",
+    "at": 447.5,
+    "kind": "visual",
+    "language": "en",
+    "q": "Where does the MGF start beside that chalk divider with a little sideways bend?",
+    "evidence": 89,
+    "why": "The rule steps sideways to clear the old text, with the first expectation on its right."
+  },
+  {
+    "id": "m2-048",
+    "lesson": null,
+    "at": null,
+    "kind": "unknown",
+    "language": "en",
+    "q": "How do we get the skewness of a Poisson count from its third central moment?",
+    "evidence": null,
+    "why": "Skewness is mentioned as future material. No third central moment is worked out for Poisson counts."
+  },
+  {
+    "id": "m2-018",
+    "lesson": "tb-a4",
+    "at": 636.46,
+    "kind": "concept",
+    "language": "en",
+    "q": "Does setting dS to zero keep a step exactly on the circle or only on its tangent?",
+    "evidence": 68,
+    "why": "The qualification distinguishes the straight tangent step from the curved path it approximates."
+  },
+  {
+    "id": "m2-039",
+    "lesson": "gp-a4",
+    "at": 172.5,
+    "kind": "visual",
+    "language": "hi",
+    "q": "दो प्रतिशत वाले सवाल में जहाँ लैम्ब्डा लंबे बॉक्स में है, उसके नीचे वाला भिन्न दिखाओ।",
+    "evidence": 34,
+    "why": "A long chalk rectangle surrounds the mean calculation, with the probability fraction being written below."
+  },
+  {
+    "id": "m2-040",
+    "lesson": "tb-a3",
+    "at": 742.46,
+    "kind": "concept",
+    "language": "hinglish",
+    "q": "Paani aur room ke temperature ka gap cooling ki speed ko kaise affect karta hai?",
+    "evidence": 82,
+    "why": "The cooling rate tracks the gap between the water and room temperatures."
+  },
+  {
+    "id": "m2-019",
+    "lesson": "gp-a3",
+    "at": 669.795,
+    "kind": "concept",
+    "language": "hinglish",
+    "q": "Poisson ka second moment nikalne ke liye MGF ko kitni baar differentiate karun?",
+    "evidence": 249,
+    "why": "The instruction calls for two differentiations to recover the raw second moment."
+  },
+  {
+    "id": "m2-026",
+    "lesson": "gp-a4",
+    "at": 627.5,
+    "kind": "visual",
+    "language": "hinglish",
+    "q": "Injection wale sum ka close-up dikhao jahan right side pe final answer double underline kiya hai.",
+    "evidence": 125,
+    "why": "Two chalk strokes sit below the final expression in the enlarged right column."
+  },
+  {
+    "id": "m2-059",
+    "lesson": "tb-a4",
+    "at": 385.0,
+    "kind": "visual",
+    "language": "hinglish",
+    "q": "Ladder ke bagal mein chain rule ka white box tha, andar cartoon bhi tha, woh dikhao.",
+    "evidence": 38,
+    "why": "A white-bordered inset contains the rule and a small character beside the ladder diagram."
+  },
+  {
+    "id": "m2-033",
+    "lesson": null,
+    "at": null,
+    "kind": "unknown",
+    "language": "hinglish",
+    "q": "Cardboard ke chaar corners kaat ke maximum volume wala box banane ka diagram dikhao.",
+    "evidence": null,
+    "why": "A cube illustrates a derivative, but no sheet is cut or folded to optimise box volume."
+  },
+  {
+    "id": "m2-041",
+    "lesson": "gp-a3",
+    "at": 304.159,
+    "kind": "concept",
+    "language": "hi",
+    "q": "पॉइसन वितरण में माध्य और प्रसरण के बीच क्या रिश्ता है?",
+    "evidence": 112,
+    "why": "The recap says the mean and variance have the same value."
+  },
+  {
+    "id": "m2-056",
+    "lesson": "tb-a3",
+    "at": 527.5,
+    "kind": "visual",
+    "language": "hi",
+    "q": "वह ग्राफ दिखाओ जहाँ पीली स्पर्शरेखा की ढलान और सफेद खड़ी रेखा की ऊँचाई दोनों ई की घात एक हैं।",
+    "evidence": 105,
+    "why": "The tangent and vertical marker carry matching e¹ labels at the input one."
+  },
+  {
+    "id": "m2-054",
+    "lesson": "gp-a3",
+    "at": 366.66,
+    "kind": "concept",
+    "language": "en",
+    "q": "What should the Poisson probabilities add up to when we check the mass function?",
+    "evidence": 137,
+    "why": "The second condition requires the masses over all counts to sum to one."
+  },
+  {
+    "id": "m2-021",
+    "lesson": null,
+    "at": null,
+    "kind": "unknown",
+    "language": "hi",
+    "q": "घनमूल का अनुमान सुधारने के लिए बार-बार स्पर्शरेखा खींचने वाला ग्राफ दिखाओ।",
+    "evidence": null,
+    "why": "The repeated fraction uses iteration, but there is no tangent construction for a cube root."
+  },
+  {
+    "id": "m2-001",
+    "lesson": "gp-a4",
+    "at": 517.5,
+    "kind": "visual",
+    "language": "hi",
+    "q": "इंजेक्शन वाला सवाल दिखाओ जहाँ दशमलव के नीचे लकीर है और हाथ अगली पंक्ति की तरफ है।",
+    "evidence": 103,
+    "why": "The decimal in the injection problem is underlined and a hand points at the prompt below."
+  }
+]

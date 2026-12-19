@@ -1,0 +1,18 @@
+{
+  "dev": "19fc8c3302b9ac237e2817c1a9a2f193601f6b31e79a64e116042fc8e4653ce7",
+  "proceed": false,
+  "settings": {
+    "cosine": {
+      "attainable": 29,
+      "floor": 24,
+      "minimum": 0.7458968162536621,
+      "shortfall": 0
+    },
+    "pair": {
+      "attainable": 31,
+      "floor": 24,
+      "minimum": -1.6462209224700928,
+      "shortfall": 0
+    }
+  }
+}

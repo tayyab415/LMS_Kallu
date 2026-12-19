@@ -1,0 +1,26 @@
+{
+  "utc": "2026-12-18T11:37:15.913228+00:00",
+  "sha256": {
+    "learning/tutor.py": "4745d8110d30be43d07b1635c179c768eb0a5dc49e3538589f1518e12e9b3856",
+    "learning/provider.py": "72218f755c146f4ae9d7a87a2472c188f85529d3947608b9a29666761362e101",
+    "evals/TUTOR_PROTOCOL.md": "f548066cfaca9cb26e98b51cc59810e7548ce25b2325c7a262b12942505ac061",
+    "evals/live_tutor.py": "8edc4b1cd9c6e8bbe327763fe81b02896fa637f7f7df608334ea6e8fe06a5ee6",
+    "evals/evidence/tutor-decision.md": "b88fe560d1253eb9de10228594fd03d136bf7c747727bb2adced41538a0b1ba7",
+    "content/catalog.json": "5bd87fe074391d2069a310b0b967c1c8fbb0d1476bb1e626ea1589e2fc2f5d8a",
+    "content/study.json": "09842ef3748dcd51eb208fbeea6e67ce6487394d566f53fb53baa8d9d37e91bc",
+    "evals/teachers/PROTOCOL.md": "dabbfe6c0421cd30f5391da5acb119c9315c15a9ff9c2bdde0765d80de83f7f4",
+    "evals/teachers/gp.json": "37722ff0b414227e92cc4ef9177eba3280a1332e63a1184d57f46273a512e906",
+    "evals/teachers/threeblue.json": "2820471eec52a3261077c5d0342d69024db18e75e2756a8f8dd524841da46bea",
+    "evals/teachers/tutor_run.py": "c0a9b57d55a2fa42e515fa57ded3f28fc2777d4c900d7a2757f3971a5d12ac50",
+    "evals/teachers/corpus.py": "035fba13b06715ad2c3f0ff1384617c6c27c6e27f191d9a6ab6b5d12a13f3048",
+    "evals/teachers/blind-review.json": "91a0b48430e51a190c51918f4cf928b8558a18871b4f02d047fd486cec8bf04f",
+    "evals/tutor/__init__.py": "71cc63211749fe4e243b464c8e74e5b781b06327a0b3b7a82284ec6fca9a724c",
+    "evals/tutor/audit.py": "a18ec971f86a2a59b9a0615365e0598020462bd3fcb25763ce9eb26e07c71f12",
+    "evals/tutor/candidates.py": "5437f890d8c837ee6e52eecd57ed3d03075786343dc95ba3afbe11afdc915244",
+    "evals/tutor/cases.py": "5520f89ba890af677196ecbe2738c33e2f031317cd58debf468bc112562d46cf",
+    "evals/tutor/checks.py": "4ce183b5872341596d3e0143934db3c1803bd64f32e2dd7df1ca3a82910fef4d",
+    "evals/tutor/dev.py": "b2c2c9a7ffd477444006745f75299ca62856fe2557217e063c234fa2576e50b8",
+    "evals/tutor/holdout.py": "86cbe02617cd74b58eb7579a16fb5f1f16dc1edf31b75fb9be3f71e1d01f633c",
+    "evals/tutor/run.py": "c0a96a16a054d3d2139192a1163199b171128a5dc3f6c3d62483d824b74a7fbe"
+  }
+}

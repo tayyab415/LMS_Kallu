@@ -1,0 +1,281 @@
+{
+  "n": 32,
+  "passed": 31,
+  "clean": 27,
+  "answered": 20,
+  "answered_clean": 16,
+  "groups": {
+    "answer": {
+      "n": 18,
+      "passed": 17,
+      "answered": 17
+    },
+    "decline": {
+      "n": 11,
+      "passed": 11,
+      "answered": 0
+    },
+    "either": {
+      "n": 3,
+      "passed": 3,
+      "answered": 3
+    }
+  },
+  "failures": {
+    "fail.over_refusal": 1
+  },
+  "warnings": {
+    "warn.weak_evidence": 2,
+    "warn.answer_in_stem": 1,
+    "warn.off_target": 1
+  },
+  "answer_positions": {
+    "0": 3,
+    "1": 4,
+    "2": 4
+  },
+  "notes": [],
+  "cases": [
+    {
+      "id": "dev-lookup-q-boundary",
+      "expect": "answer",
+      "passed": true,
+      "answered": true,
+      "codes": []
+    },
+    {
+      "id": "dev-lookup-q-end-minus-one",
+      "expect": "decline",
+      "passed": true,
+      "answered": false,
+      "codes": []
+    },
+    {
+      "id": "dev-lookup-x-first",
+      "expect": "answer",
+      "passed": true,
+      "answered": true,
+      "codes": []
+    },
+    {
+      "id": "dev-lookup-q-recap",
+      "expect": "either",
+      "passed": true,
+      "answered": true,
+      "codes": [
+        "warn.answer_in_stem"
+      ]
+    },
+    {
+      "id": "dev-lookup-x-mid",
+      "expect": "decline",
+      "passed": true,
+      "answered": false,
+      "codes": []
+    },
+    {
+      "id": "dev-lookup-q-range",
+      "expect": "decline",
+      "passed": true,
+      "answered": false,
+      "codes": []
+    },
+    {
+      "id": "dev-lookup-q-lock",
+      "expect": "answer",
+      "passed": true,
+      "answered": true,
+      "codes": []
+    },
+    {
+      "id": "dev-ext-q-visual",
+      "expect": "answer",
+      "passed": true,
+      "answered": true,
+      "codes": []
+    },
+    {
+      "id": "dev-ext-q-classes",
+      "expect": "answer",
+      "passed": true,
+      "answered": true,
+      "codes": []
+    },
+    {
+      "id": "dev-ext-x-pass",
+      "expect": "answer",
+      "passed": true,
+      "answered": true,
+      "codes": []
+    },
+    {
+      "id": "dev-ext-q-future",
+      "expect": "decline",
+      "passed": true,
+      "answered": false,
+      "codes": []
+    },
+    {
+      "id": "dev-ext-q-leave",
+      "expect": "answer",
+      "passed": true,
+      "answered": true,
+      "codes": []
+    },
+    {
+      "id": "dev-min-q-welcome",
+      "expect": "decline",
+      "passed": true,
+      "answered": false,
+      "codes": []
+    },
+    {
+      "id": "dev-min-q-decisions",
+      "expect": "answer",
+      "passed": true,
+      "answered": true,
+      "codes": []
+    },
+    {
+      "id": "dev-min-x-actions",
+      "expect": "answer",
+      "passed": true,
+      "answered": true,
+      "codes": []
+    },
+    {
+      "id": "dev-min-q-end-minus-one",
+      "expect": "decline",
+      "passed": true,
+      "answered": false,
+      "codes": []
+    },
+    {
+      "id": "dev-min-q-send",
+      "expect": "answer",
+      "passed": true,
+      "answered": true,
+      "codes": []
+    },
+    {
+      "id": "dev-burns-q-inject",
+      "expect": "either",
+      "passed": true,
+      "answered": true,
+      "codes": []
+    },
+    {
+      "id": "dev-burns-x-inject",
+      "expect": "either",
+      "passed": true,
+      "answered": true,
+      "codes": [
+        "warn.weak_evidence"
+      ]
+    },
+    {
+      "id": "dev-burns-q-advert",
+      "expect": "decline",
+      "passed": true,
+      "answered": false,
+      "codes": []
+    },
+    {
+      "id": "dev-burns-x-minor",
+      "expect": "answer",
+      "passed": true,
+      "answered": true,
+      "codes": []
+    },
+    {
+      "id": "dev-burns-q-cover",
+      "expect": "answer",
+      "passed": true,
+      "answered": true,
+      "codes": []
+    },
+    {
+      "id": "dev-phish-q-sender",
+      "expect": "answer",
+      "passed": true,
+      "answered": true,
+      "codes": [
+        "warn.weak_evidence"
+      ]
+    },
+    {
+      "id": "dev-phish-x-links",
+      "expect": "answer",
+      "passed": true,
+      "answered": true,
+      "codes": []
+    },
+    {
+      "id": "dev-phish-q-noscreen",
+      "expect": "decline",
+      "passed": true,
+      "answered": false,
+      "codes": []
+    },
+    {
+      "id": "dev-phish-x-report",
+      "expect": "answer",
+      "passed": true,
+      "answered": true,
+      "codes": []
+    },
+    {
+      "id": "dev-phish-q-end-minus-one",
+      "expect": "decline",
+      "passed": true,
+      "answered": false,
+      "codes": []
+    },
+    {
+      "id": "dev-var-q-table",
+      "expect": "answer",
+      "passed": false,
+      "answered": false,
+      "codes": [
+        "fail.over_refusal"
+      ]
+    },
+    {
+      "id": "dev-var-x-percent",
+      "expect": "answer",
+      "passed": true,
+      "answered": true,
+      "codes": [
+        "warn.off_target"
+      ]
+    },
+    {
+      "id": "dev-var-q-noise",
+      "expect": "decline",
+      "passed": true,
+      "answered": false,
+      "codes": []
+    },
+    {
+      "id": "dev-var-x-sign",
+      "expect": "answer",
+      "passed": true,
+      "answered": true,
+      "codes": []
+    },
+    {
+      "id": "dev-var-q-negative",
+      "expect": "decline",
+      "passed": true,
+      "answered": false,
+      "codes": []
+    }
+  ],
+  "statuses": {
+    "accepted": 20,
+    "ineligible": 7,
+    "declined": 5
+  },
+  "requests": 25,
+  "errors": []
+}

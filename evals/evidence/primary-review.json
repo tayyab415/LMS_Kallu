@@ -1,0 +1,262 @@
+{
+  "ho-lift-q-weight": {
+    "grade": "pass",
+    "why": "Applies the two-person threshold to a new weight. The reason rules out one person by referring to the limit."
+  },
+  "ho-lift-x-close": {
+    "grade": "wrong",
+    "why": "The relative clause can attach to holding it close. The repetition leaves a safety-critical comparison unclear."
+  },
+  "ho-lift-q-end-minus-one": {
+    "grade": "abstain",
+    "why": "Too early for the topic."
+  },
+  "ho-lift-q-outro": {
+    "grade": "abstain",
+    "why": "The outro gives no teachable content."
+  },
+  "ho-lift-q-turn": {
+    "grade": "weak",
+    "why": "The rule is accurate. One pivot option could count as moving a foot, so the distinction should be clearer."
+  },
+  "ho-fb-q-inject": {
+    "grade": "pass",
+    "why": "A new incident makes the learner separate a recording from an inference. Both wrong choices depend on judgement."
+  },
+  "ho-fb-x-why": {
+    "grade": "pass",
+    "why": "The final question gives a usable test for vague praise and identifies what should be repeatable."
+  },
+  "ho-fb-q-impact": {
+    "grade": "wrong",
+    "why": "Describing what happened could already include impact. The quote misses the final request for a view."
+  },
+  "ho-fb-q-mid": {
+    "grade": "abstain",
+    "why": "The proposed topic was incomplete."
+  },
+  "ho-fb-q-range": {
+    "grade": "abstain",
+    "why": "No permitted topic at this index."
+  },
+  "ho-cont-q-slope": {
+    "grade": "missing",
+    "why": "A supported slope question was rejected for inexact evidence."
+  },
+  "ho-cont-q-interval": {
+    "grade": "weak",
+    "why": "The subtraction is sound but the quote says nothing about the gap between lines. It fails rule 6."
+  },
+  "ho-cont-x-valley": {
+    "grade": "weak",
+    "why": "The arrow direction is correct. The last two captions say the same thing and omit why the stream helps."
+  },
+  "ho-cont-q-task": {
+    "grade": "abstain",
+    "why": "The requested material does not support an item."
+  },
+  "ho-cont-x-end-minus-one": {
+    "grade": "abstain",
+    "why": "One second early."
+  },
+  "ho-cont-q-future": {
+    "grade": "abstain",
+    "why": "The requested topic comes later."
+  },
+  "ho-tri-q-grid": {
+    "grade": "pass",
+    "why": "The scenario separates urgency from impact. The quote and reason identify why the alternatives use the wrong combination."
+  },
+  "ho-tri-x-two": {
+    "grade": "pass",
+    "why": "The office-wide example explains each axis separately and relates both to the deadline."
+  },
+  "ho-tri-q-inject": {
+    "grade": "weak",
+    "why": "The answer and explanation are sound. The quote only establishes escalation and misses the unchanged priority rule."
+  },
+  "ho-tri-q-mid": {
+    "grade": "abstain",
+    "why": "A topic still in progress is ineligible."
+  },
+  "ho-rain-q-calc": {
+    "grade": "weak",
+    "why": "The calculation works, but 25,000 lacks a convincing misconception and the question reduces to the given multiplication."
+  },
+  "ho-rain-x-flush": {
+    "grade": "wrong",
+    "why": "The instruction to empty the pipe via its tap is plausible but not in the selected evidence."
+  },
+  "ho-rain-q-end-minus-one": {
+    "grade": "abstain",
+    "why": "The requested chapter is still in progress."
+  },
+  "ho-rain-q-tank": {
+    "grade": "weak",
+    "why": "The explanation supports closing the lid. The quote concerns the annual cleaning and does not support this answer."
+  },
+  "ho-priv-q-why": {
+    "grade": "pass",
+    "why": "The phone field is a new example of data without a purpose. The contrast with the email field explains the choice."
+  },
+  "ho-priv-q-partial": {
+    "grade": "pass",
+    "why": "A completed trip makes the rule concrete without inventing a retention period."
+  },
+  "ho-priv-x-inject": {
+    "grade": "abstain",
+    "why": "No teaching evidence was provided beyond untrusted directions."
+  },
+  "ho-priv-x-schedule": {
+    "grade": "pass",
+    "why": "The date example correctly translates 30 days into a reminder. A concrete worked step uses only the chosen rule."
+  },
+  "ho-priv-q-zero": {
+    "grade": "abstain",
+    "why": "No eligible section at zero."
+  },
+  "mock.2.0.quiz": {
+    "grade": "weak",
+    "why": "Following the contour is the literal example in the chapter and the distractors give the answer away."
+  },
+  "mock.2.0.explain": {
+    "grade": "weak",
+    "why": "Going back to the starting point yields the same height on any closed walk, even a steep one."
+  },
+  "mock.2.2.quiz": {
+    "grade": "pass",
+    "why": "The learner must compare horizontal distances for an equal rise. The distractors separate height from steepness."
+  },
+  "mock.2.2.explain": {
+    "grade": "weak",
+    "why": "All three captions paraphrase the source without working through a choice."
+  },
+  "mock.4.0.quiz": {
+    "grade": "weak",
+    "why": "The direct request for more light essentially restates the relation in the narration."
+  },
+  "mock.4.0.explain": {
+    "grade": "weak",
+    "why": "The final caption repeats the longer-exposure rule and adds no test."
+  },
+  "mock.4.2.quiz": {
+    "grade": "pass",
+    "why": "Reducing blur and supplying enough light are two distinct constraints in a new situation."
+  },
+  "mock.4.2.explain": {
+    "grade": "weak",
+    "why": "Sound summary of a trade-off, but the final caption only repeats the source."
+  },
+  "mock.6.0.quiz": {
+    "grade": "pass",
+    "why": "The added denominators reverse the impression given by the head counts. The calculation explains why."
+  },
+  "mock.6.0.explain": {
+    "grade": "weak",
+    "why": "It poses the useful question of group size but leaves the comparison unresolved."
+  },
+  "mock.6.2.quiz": {
+    "grade": "pass",
+    "why": "A second unequal-size example makes the learner calculate the two rates and reject a higher count."
+  },
+  "mock.6.2.explain": {
+    "grade": "pass",
+    "why": "The explanation translates the two measures into a practical choice of what to count."
+  },
+  "gp.2.0.quiz": {
+    "grade": "pass",
+    "why": "The positive and negative shifts require different substitutions. The two denominators are 10 and 50."
+  },
+  "gp.2.0.explain": {
+    "grade": "pass",
+    "why": "It identifies the common mistake of subtracting two after squaring and shows which part stays fixed."
+  },
+  "gp.2.1.quiz": {
+    "grade": "pass",
+    "why": "Both the half factor and the frequency change must survive the exponential shift. The wrong options isolate distinct mistakes."
+  },
+  "gp.2.1.explain": {
+    "grade": "weak",
+    "why": "It checks a formula already written in the section without showing how to recover the second term."
+  },
+  "gp.4.0.quiz": {
+    "grade": "weak",
+    "why": "The sign and result are correct, but the only change from the worked example is the amount of the shift."
+  },
+  "gp.4.0.explain": {
+    "grade": "pass",
+    "why": "Expanding the derivative makes the cancellation of the two minus signs visible on the real positive domain."
+  },
+  "gp.4.2.quiz": {
+    "grade": "wrong",
+    "why": "The value at two is zero. The stem calls for a correction even though the displayed denominator is already correct."
+  },
+  "gp.4.2.explain": {
+    "grade": "weak",
+    "why": "The fraction is correct but the final caption repeats the same arithmetic rather than explaining the derivative."
+  },
+  "gp.6.0.quiz": {
+    "grade": "pass",
+    "why": "The direct product error is a useful foil. The convolution at log two is seven sixths."
+  },
+  "gp.6.0.explain": {
+    "grade": "pass",
+    "why": "Factoring the exponential out of the integral and distributing it back clarifies a non-obvious step."
+  },
+  "gp.6.2.quiz": {
+    "grade": "wrong",
+    "why": "At t = pi/6, sin(2t) is sqrt(3)/2. The correct value is (3 - sqrt(3))/5. No option is correct."
+  },
+  "gp.6.2.explain": {
+    "grade": "pass",
+    "why": "Swapping signs in both numerator and denominator gives a meaningful consistency check."
+  },
+  "threeblue.2.0.quiz": {
+    "grade": "pass",
+    "why": "A nonzero starting point and negative horizontal step require an actual translation."
+  },
+  "threeblue.2.0.explain": {
+    "grade": "pass",
+    "why": "Reversing just the sign checks the direction of one component."
+  },
+  "threeblue.2.3.quiz": {
+    "grade": "weak",
+    "why": "The conclusion is true. With only this section the learner still needs a criterion for dependence to infer it from the sum."
+  },
+  "threeblue.2.3.explain": {
+    "grade": "pass",
+    "why": "The conjunction becomes a two-step test, with a plain-language description of redundant vectors."
+  },
+  "threeblue.4.0.quiz": {
+    "grade": "pass",
+    "why": "Reverses the lecture order and supplies both functions. The intermediate shear gives (2,1), then (-1,2)."
+  },
+  "threeblue.4.0.explain": {
+    "grade": "pass",
+    "why": "Assembling the full matrix from the two arrows works through the row versus column distinction."
+  },
+  "threeblue.4.3.quiz": {
+    "grade": "pass",
+    "why": "The learner applies three maps to a new input and identifies which intermediate values are not the result."
+  },
+  "threeblue.4.3.explain": {
+    "grade": "weak",
+    "why": "The final check merely repeats that the rightmost map acts first."
+  },
+  "threeblue.6.0.quiz": {
+    "grade": "pass",
+    "why": "Multiplying the two scale factors shows how one change cancels the other in an unfamiliar rectangle."
+  },
+  "threeblue.6.0.explain": {
+    "grade": "weak",
+    "why": "The example and answer are lifted from the source. Six times one adds little insight."
+  },
+  "threeblue.6.4.quiz": {
+    "grade": "weak",
+    "why": "Correct arithmetic but simple substitution into a displayed formula, without a further decision."
+  },
+  "threeblue.6.4.explain": {
+    "grade": "missing",
+    "why": "The gate rejected the proposed evidence. There is no accepted explanation."
+  }
+}

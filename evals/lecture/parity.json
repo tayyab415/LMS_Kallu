@@ -1,0 +1,21 @@
+{
+  "28": {
+    "frames": 12,
+    "max_absolute": 2.6710331439971924e-06,
+    "minimum_cosine": 1.0,
+    "cpu_average_s": 1.297699475757933,
+    "setup_s": 0.923747916938737,
+    "gpu_average_s": 0.17595963893109,
+    "gpu_warm_median_s": 0.13385104201734066
+  },
+  "120": {
+    "frames": 14,
+    "max_absolute": 1.0617077350616455e-06,
+    "minimum_cosine": 0.9999998807907104,
+    "cpu_average_s": 4.093704106681274,
+    "setup_s": 0.275758667034097,
+    "gpu_average_s": 0.539519425506504,
+    "gpu_warm_median_s": 0.5313703330466524
+  },
+  "process_peak_mib": 568.359375
+}

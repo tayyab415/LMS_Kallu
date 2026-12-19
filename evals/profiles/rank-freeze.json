@@ -1,0 +1,19 @@
+{
+  "files": {
+    "evals/profiles/PROTOCOL.md": "b9858d8847a8a33c01c2212de4c8070bb68cef6629d0bcbfd40ca2337a156c24",
+    "evals/profiles/RANKING.md": "7f8eb1b817313441c9c6256deef9071f96601401b69e92cb420f40c61db7567b",
+    "evals/profiles/rank.py": "a418a12ae8c7c5d9d743ed4b34a516c8df3ff15e6ef88b047003eb6383db7763",
+    "evals/profiles/tune.py": "dda5818296837e0b1b40d333547fb2eebb6a17ff557542ef89b8fd46d98dd434",
+    "evals/profiles/tuning.json": "c75f8dee6db9745235e840796daaf0eae7714b3e9e05b2bf66a32f92fea0c2d9",
+    "evals/recs/baselines.py": "77667f2158b7c64c884d5ffb4a8030eedff4c2aab81ac32b3f7d0c08db2d7ab7",
+    "evals/recs/metrics.py": "9dbb70f182cb789d673a238a32cd40bf0530a2c1582718066bcad9d83b189a04",
+    "evals/recs/population.py": "1be98bbdacebdd72bd311cdeb25f0964a336be6e8b2344d11ff3a55e598306f1",
+    "evals/recs/rules.py": "779681fe0e32ff0ee371c845d61d754edae39859bff657618679a789ba5c736d",
+    "evals/recs/runner.py": "7f9820a85632fca56b64c0dce60bbbbe35c8681e63fcac9c1f0bd88282cf1797",
+    "evals/recs/splits.py": "9b8eaab48eb5376ca928c4d72153ca14a24f7111f3da5dc562ca7277bc481a7b",
+    "evals/recs/world.py": "ea92d584ef005243099cdb26f658656b5ccfe97ea4f6ce5a3addd9fea61c124e",
+    "learning/recommend.py": "01108c5473daef3c9fd78323c4189f22b4adc7a7dd42e389bc25edb8f45673d4",
+    "learning/suggestions.py": "88b4fe5d1d47e570713d159341d1bdf2bcf6be9933cc50a3154169a132f10e3c"
+  },
+  "time": "2026-12-18T16:32:34+00:00"
+}

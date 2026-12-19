@@ -1,0 +1,1271 @@
+[
+ {
+  "id": "ld001",
+  "kind": "en",
+  "q": "Why does my teacher compare the transform to showing a live sports match as a signal?",
+  "lesson": "gp-01",
+  "topic": 0,
+  "at": 85,
+  "why": "Live-telecast analogy; Hindi auto-caption bin 80-100 s; approximate ±10 s."
+ },
+ {
+  "id": "ld002",
+  "kind": "hi",
+  "q": "तीन फंक्शन के जोड़ का लाप्लास लेते समय कॉन्स्टेंट बाहर कैसे निकलते हैं?",
+  "lesson": "gp-01",
+  "topic": 0,
+  "at": 152,
+  "why": "Linearity of three functions; auto-caption ~150-170 s; approximate ±10 s."
+ },
+ {
+  "id": "ld003",
+  "kind": "visual",
+  "q": "Printed slide with the integral definition, a convergence note under it and a red linearity heading",
+  "lesson": "gp-01",
+  "topic": 0,
+  "at": 130,
+  "why": "Viewed timeline-preview tile at ~130 s; approximate ±10 s."
+ },
+ {
+  "id": "ld004",
+  "kind": "en",
+  "q": "How do I find the Laplace transform of t to the power three by two using gamma?",
+  "lesson": "gp-01",
+  "topic": 1,
+  "at": 282,
+  "why": "t^(3/2) via gamma(5/2); auto-caption bin 280-300 s; approximate ±10 s."
+ },
+ {
+  "id": "ld005",
+  "kind": "hinglish",
+  "q": "Inverse mein denominator ke beech plus ki jagah minus ho to formula kaise badalta hai?",
+  "lesson": "gp-01",
+  "topic": 1,
+  "at": 592,
+  "why": "Minus in denominator gives hyperbolic forms; auto-caption ~590-610 s; approximate ±10 s."
+ },
+ {
+  "id": "ld006",
+  "kind": "visual",
+  "q": "Elementary transforms slide with a printed st = u substitution and handwritten gamma notes in both margins",
+  "lesson": "gp-01",
+  "topic": 1,
+  "at": 320,
+  "why": "Viewed timeline-preview tile at ~320 s; approximate ±10 s."
+ },
+ {
+  "id": "ld007",
+  "kind": "en",
+  "q": "How do I take the Laplace transform of sin 3t multiplied by sin 4t?",
+  "lesson": "gp-01",
+  "topic": 2,
+  "at": 775,
+  "why": "Question sin 3t sin 4t announced; auto-caption ~770-780 s; approximate ±10 s."
+ },
+ {
+  "id": "ld008",
+  "kind": "hi",
+  "q": "गुणनफल वाले साइन सवाल में cos(−t) को cos t लिखकर चिन्ह कैसे बदलता है?",
+  "lesson": "gp-01",
+  "topic": 2,
+  "at": 862,
+  "why": "cos(−θ) = cos θ step; auto-caption ~860 s; approximate ±10 s."
+ },
+ {
+  "id": "ld009",
+  "kind": "visual",
+  "q": "Question two slide with red cos(A+B) and cos(A−B) identities subtracted at the top left",
+  "lesson": "gp-01",
+  "topic": 2,
+  "at": 840,
+  "why": "Viewed timeline-preview tile at ~840 s; approximate ±10 s."
+ },
+ {
+  "id": "ld010",
+  "kind": "en",
+  "q": "How do you find the Laplace transform of cos of root t divided by root t?",
+  "lesson": "gp-01",
+  "topic": 3,
+  "at": 890,
+  "why": "Question opening with cos √t / √t series; auto-caption ~885-895 s; approximate ±10 s."
+ },
+ {
+  "id": "ld011",
+  "kind": "hinglish",
+  "q": "Gamma half ki value root pi rakhkar poori series ko wapas exponential mein kaise jodte hain?",
+  "lesson": "gp-01",
+  "topic": 3,
+  "at": 975,
+  "why": "Γ(1/2)=√π then resumming; auto-caption ~975 s, e^(−1/4s) by ~1045 s; approximate ±15 s."
+ },
+ {
+  "id": "ld012",
+  "kind": "visual",
+  "q": "Question three slide with a long red power series expansion running down the board",
+  "lesson": "gp-01",
+  "topic": 3,
+  "at": 990,
+  "why": "Viewed timeline-preview tile at ~990 s; approximate ±10 s."
+ },
+ {
+  "id": "ld013",
+  "kind": "en",
+  "q": "If e to the power at multiplies a function, what happens to s in its transform?",
+  "lesson": "gp-02",
+  "topic": 0,
+  "at": 72,
+  "why": "Statement 'wherever s, put s − a'; auto-caption ~75-85 s; approximate ±10 s."
+ },
+ {
+  "id": "ld014",
+  "kind": "hi",
+  "q": "1/(s²+4s+13) का इन्वर्स निकालने के लिए पूरा वर्ग कैसे बनाते हैं?",
+  "lesson": "gp-02",
+  "topic": 0,
+  "at": 235,
+  "why": "Completing the square for s²+4s+13; auto-caption ~230-250 s; approximate ±10 s."
+ },
+ {
+  "id": "ld015",
+  "kind": "visual",
+  "q": "Printed shifting statement slide, worked example ending in a fifth power, completed square scribbled top left",
+  "lesson": "gp-02",
+  "topic": 0,
+  "at": 255,
+  "why": "Viewed timeline-preview tile at ~255 s; approximate ±10 s."
+ },
+ {
+  "id": "ld016",
+  "kind": "en",
+  "q": "How do I handle e to the 2t times sin 3t cos 2t in a Laplace problem?",
+  "lesson": "gp-02",
+  "topic": 1,
+  "at": 485,
+  "why": "Q2 announced; auto-caption bin 480-500 s; approximate ±10 s."
+ },
+ {
+  "id": "ld017",
+  "kind": "hinglish",
+  "q": "Eleventh class wali trigonometry se sin A cos B ka formula kaise derive kiya?",
+  "lesson": "gp-02",
+  "topic": 1,
+  "at": 505,
+  "why": "Derives sin A cos B from sin(A±B), '11th class' remark; auto-caption ~500-520 s; approximate ±10 s."
+ },
+ {
+  "id": "ld018",
+  "kind": "visual",
+  "q": "Question two slide: exponential times sine times cosine, with sin(A±B) identities scribbled top left",
+  "lesson": "gp-02",
+  "topic": 1,
+  "at": 555,
+  "why": "Viewed timeline-preview tile at ~555 s; approximate ±10 s."
+ },
+ {
+  "id": "ld019",
+  "kind": "en",
+  "q": "Why is the unit step written H in one book and u in another?",
+  "lesson": "gp-03",
+  "topic": 0,
+  "at": 64,
+  "why": "Notation H(t−a) vs u(t−a) in different books; auto-caption ~60-70 s; approximate ±10 s."
+ },
+ {
+  "id": "ld020",
+  "kind": "hi",
+  "q": "(t−1)² जो केवल t ≥ 1 पर चालू हो, उसका लाप्लास कैसे निकालें?",
+  "lesson": "gp-03",
+  "topic": 0,
+  "at": 305,
+  "why": "(t−1)² for t ≥ 1 example; auto-caption ~300-320 s; approximate ±10 s."
+ },
+ {
+  "id": "ld021",
+  "kind": "visual",
+  "q": "Unit step and second shifting slide with a boxed handwritten piecewise sine on the right, teacher in grey",
+  "lesson": "gp-03",
+  "topic": 0,
+  "at": 130,
+  "why": "Viewed timeline-preview tile at ~130 s; approximate ±10 s."
+ },
+ {
+  "id": "ld022",
+  "kind": "en",
+  "q": "When inverting e^(−πs/3) over s²+1, where does the delayed sine come from?",
+  "lesson": "gp-03",
+  "topic": 1,
+  "at": 415,
+  "why": "Inverse example e^(−πs/3)/(s²+1); auto-caption ~413-445 s; approximate ±10 s."
+ },
+ {
+  "id": "ld023",
+  "kind": "hinglish",
+  "q": "Sir forward aur inverse dono shifting formulas ek saath side by side kyun padhate hain?",
+  "lesson": "gp-03",
+  "topic": 1,
+  "at": 485,
+  "why": "Teaches both forms together; auto-caption ~480-490 s; approximate ±10 s."
+ },
+ {
+  "id": "ld024",
+  "kind": "visual",
+  "q": "Unit step slide with a handwritten inverse of an exponential over s²+1 on the left side",
+  "lesson": "gp-03",
+  "topic": 1,
+  "at": 435,
+  "why": "Viewed timeline-preview tile at ~435 s; approximate ±10 s."
+ },
+ {
+  "id": "ld025",
+  "kind": "en",
+  "q": "How do I take the Laplace transform of e^(t−2) that switches on only after t equals 2?",
+  "lesson": "gp-03",
+  "topic": 2,
+  "at": 522,
+  "why": "Q1 e^(t−2) for t ≥ 2; auto-caption ~520-540 s; approximate ±10 s."
+ },
+ {
+  "id": "ld026",
+  "kind": "hi",
+  "q": "e^(−2s) गुणा s/(s²−1) का इन्वर्स लाप्लास कैसे निकालें, नीचे माइनस का क्या असर?",
+  "lesson": "gp-03",
+  "topic": 2,
+  "at": 610,
+  "why": "Inverse to cosh(t−2); auto-caption ~605-640 s; approximate ±10 s."
+ },
+ {
+  "id": "ld027",
+  "kind": "visual",
+  "q": "Question three slide asking an inverse with e to the minus 2s over s² minus 1",
+  "lesson": "gp-03",
+  "topic": 2,
+  "at": 605,
+  "why": "Viewed timeline-preview tile at ~605 s; approximate ±10 s."
+ },
+ {
+  "id": "ld028",
+  "kind": "en",
+  "q": "If I multiply sin 2t by t, how does its Laplace transform change?",
+  "lesson": "gp-04",
+  "topic": 0,
+  "at": 45,
+  "why": "Opening example t sin 2t; auto-caption ~40-60 s; approximate ±10 s."
+ },
+ {
+  "id": "ld029",
+  "kind": "hinglish",
+  "q": "Agar t sin 2t ke saath e^(−t) bhi ho to pehle kaunsa step karein?",
+  "lesson": "gp-04",
+  "topic": 0,
+  "at": 160,
+  "why": "Layering first shifting on t sin 2t; auto-caption ~145-175 s; approximate ±10 s."
+ },
+ {
+  "id": "ld030",
+  "kind": "visual",
+  "q": "Multiplicative property slide with a printed t sin t example, teacher facing the camera at centre",
+  "lesson": "gp-04",
+  "topic": 0,
+  "at": 125,
+  "why": "Viewed timeline-preview tile at ~125 s; approximate ±10 s."
+ },
+ {
+  "id": "ld031",
+  "kind": "en",
+  "q": "Why does pulling t out of an inverse transform make the derivative disappear?",
+  "lesson": "gp-04",
+  "topic": 1,
+  "at": 262,
+  "why": "t in gives derivative, t out removes it; auto-caption ~260-285 s; approximate ±10 s."
+ },
+ {
+  "id": "ld032",
+  "kind": "hi",
+  "q": "log((s−4)/(s+3)) जैसे लघुगणक वाले व्यंजक से उल्टा लाप्लास कैसे निकालें?",
+  "lesson": "gp-04",
+  "topic": 1,
+  "at": 295,
+  "why": "Log-function inverse example; auto-caption ~285-300 s; approximate ±10 s."
+ },
+ {
+  "id": "ld033",
+  "kind": "visual",
+  "q": "Inverse multiplicative property slide with a printed log of a quotient split into two fractions",
+  "lesson": "gp-04",
+  "topic": 1,
+  "at": 255,
+  "why": "Viewed timeline-preview tile at ~255 s; approximate ±10 s."
+ },
+ {
+  "id": "ld034",
+  "kind": "en",
+  "q": "How can the t cos 2t transform evaluate an infinite integral with an e^(−t) weight?",
+  "lesson": "gp-04",
+  "topic": 2,
+  "at": 545,
+  "why": "Put s = 1 to evaluate the integral; auto-caption ~540-565 s; approximate ±10 s."
+ },
+ {
+  "id": "ld035",
+  "kind": "hinglish",
+  "q": "t cos 2t ka transform karte waqt quotient rule se squared denominator kaise aata hai?",
+  "lesson": "gp-04",
+  "topic": 2,
+  "at": 485,
+  "why": "u/v rule on s/(s²+4); auto-caption ~480-500 s; approximate ±10 s."
+ },
+ {
+  "id": "ld036",
+  "kind": "visual",
+  "q": "Question one slide on t cos 2t with a deduce-the-integral line and long fraction working",
+  "lesson": "gp-04",
+  "topic": 2,
+  "at": 530,
+  "why": "Viewed timeline-preview tile at ~530 s; approximate ±10 s."
+ },
+ {
+  "id": "ld037",
+  "kind": "en",
+  "q": "Does the Laplace transform of cos t divided by t actually exist?",
+  "lesson": "gp-05",
+  "topic": 0,
+  "at": 140,
+  "why": "log at infinity diverges for cos t / t; auto-caption ~135-160 s; approximate ±10 s."
+ },
+ {
+  "id": "ld038",
+  "kind": "hi",
+  "q": "sin t / t वाले नतीजे से e^(−t) वाला शून्य से अनंत इंटीग्रल कैसे निकालें?",
+  "lesson": "gp-05",
+  "topic": 0,
+  "at": 205,
+  "why": "Put s = 1 into sin t / t result; auto-caption ~200-230 s; approximate ±10 s."
+ },
+ {
+  "id": "ld039",
+  "kind": "visual",
+  "q": "Division property slide with a printed sin t over t example, red working testing a log at infinity",
+  "lesson": "gp-05",
+  "topic": 0,
+  "at": 320,
+  "why": "Viewed timeline-preview tile at ~320 s; approximate ±10 s."
+ },
+ {
+  "id": "ld040",
+  "kind": "en",
+  "q": "How do I find the inverse of 1 over s(s²+1) without partial fractions?",
+  "lesson": "gp-05",
+  "topic": 1,
+  "at": 400,
+  "why": "Divide by s means integrate 0 to t; auto-caption ~395-420 s; approximate ±10 s."
+ },
+ {
+  "id": "ld041",
+  "kind": "hinglish",
+  "q": "Sir ne kaha division property naam ki koi property hoti hi nahi, iska kya matlab?",
+  "lesson": "gp-05",
+  "topic": 1,
+  "at": 368,
+  "why": "Teaching-name remark; auto-caption ~365-375 s; approximate ±10 s."
+ },
+ {
+  "id": "ld042",
+  "kind": "visual",
+  "q": "Inverse division property slide with a printed solution integrating a sine from zero to t",
+  "lesson": "gp-05",
+  "topic": 1,
+  "at": 420,
+  "why": "Viewed timeline-preview tile at ~420 s; approximate ±10 s."
+ },
+ {
+  "id": "ld043",
+  "kind": "en",
+  "q": "For e^(−4t) minus e^(2t) over t, how do the two logarithms combine at infinity?",
+  "lesson": "gp-05",
+  "topic": 2,
+  "at": 605,
+  "why": "Logs combined into one ratio; auto-caption ~600-620 s; approximate ±10 s."
+ },
+ {
+  "id": "ld044",
+  "kind": "hi",
+  "q": "अगर दोनों एक्सपोनेंशियल के बीच प्लस हो तो t से भाग वाला लाप्लास क्यों नहीं बनता?",
+  "lesson": "gp-05",
+  "topic": 2,
+  "at": 628,
+  "why": "Plus sign makes it diverge; auto-caption ~625-645 s; approximate ±10 s."
+ },
+ {
+  "id": "ld045",
+  "kind": "visual",
+  "q": "Question two slide: difference of exponentials over t, logarithms merged into one ratio down the board",
+  "lesson": "gp-05",
+  "topic": 2,
+  "at": 620,
+  "why": "Viewed timeline-preview tile at ~620 s; approximate ±10 s."
+ },
+ {
+  "id": "ld046",
+  "kind": "en",
+  "q": "How do I invert 1 over (s−1)(s+2) using convolution rather than partial fractions?",
+  "lesson": "gp-06",
+  "topic": 0,
+  "at": 142,
+  "why": "First worked example; auto-caption ~140-210 s; approximate ±10 s."
+ },
+ {
+  "id": "ld047",
+  "kind": "hinglish",
+  "q": "Convolution integral mein u kis function ke andar rakhein, f mein ya g mein, farak padta hai?",
+  "lesson": "gp-06",
+  "topic": 0,
+  "at": 82,
+  "why": "Either function may take u; auto-caption ~75-95 s; approximate ±10 s."
+ },
+ {
+  "id": "ld048",
+  "kind": "visual",
+  "q": "Slide defining convolution of two functions above the theorem, teacher gesturing with both hands",
+  "lesson": "gp-06",
+  "topic": 0,
+  "at": 100,
+  "why": "Viewed timeline-preview tile at ~100 s; approximate ±10 s."
+ },
+ {
+  "id": "ld049",
+  "kind": "en",
+  "q": "How do I get the inverse of s over (s²+a²) squared with the convolution theorem?",
+  "lesson": "gp-06",
+  "topic": 1,
+  "at": 215,
+  "why": "Example announced and split; auto-caption ~210-230 s; approximate ±10 s."
+ },
+ {
+  "id": "ld050",
+  "kind": "hi",
+  "q": "कनवोल्यूशन इंटीग्रल में cos au गुणा sin(at − au) को cos A sin B सूत्र से कैसे तोड़ें?",
+  "lesson": "gp-06",
+  "topic": 1,
+  "at": 285,
+  "why": "cos A sin B identity inside the integral; auto-caption ~280-300 s; approximate ±10 s."
+ },
+ {
+  "id": "ld051",
+  "kind": "visual",
+  "q": "Question one slide on a squared quadratic denominator, cos A sin B identity written along the top",
+  "lesson": "gp-06",
+  "topic": 1,
+  "at": 340,
+  "why": "Viewed timeline-preview tile at ~340 s; approximate ±10 s."
+ },
+ {
+  "id": "ld052",
+  "kind": "en",
+  "q": "How do I invert s² over (s²+a²)(s²+b²) with the convolution theorem?",
+  "lesson": "gp-06",
+  "topic": 2,
+  "at": 623,
+  "why": "Q3 split into cos at and cos bt; auto-caption ~610-630 s; approximate ±10 s."
+ },
+ {
+  "id": "ld053",
+  "kind": "hinglish",
+  "q": "cos A cos B ke baad integral ki limits u = t aur 0 kaise lagayein?",
+  "lesson": "gp-06",
+  "topic": 2,
+  "at": 780,
+  "why": "Evaluating sine terms at limits; auto-caption ~760-790 s; approximate ±15 s."
+ },
+ {
+  "id": "ld054",
+  "kind": "visual",
+  "q": "Question three slide with two quadratic factors, cos A cos B identity at the bottom, long working left",
+  "lesson": "gp-06",
+  "topic": 2,
+  "at": 820,
+  "why": "Viewed timeline-preview tile at ~820 s; approximate ±10 s."
+ },
+ {
+  "id": "ld055",
+  "kind": "en",
+  "q": "Why are a vector's coordinates written in a vertical column instead of like a point?",
+  "lesson": "threeblue-01",
+  "topic": 0,
+  "at": 228,
+  "why": "Official sentence timing 228 s: bracketed vertical convention; exact."
+ },
+ {
+  "id": "ld056",
+  "kind": "hi",
+  "q": "तीन डायमेंशन में z-अक्ष जोड़ने पर हर वेक्टर के लिए तीन संख्याएँ कैसे बनती हैं?",
+  "lesson": "threeblue-01",
+  "topic": 0,
+  "at": 246,
+  "why": "Official sentence timing 246 s: third axis, ordered triplet; exact."
+ },
+ {
+  "id": "ld057",
+  "kind": "visual",
+  "q": "Arrow aimed up-left from the centre of the axes beside its bracketed number column",
+  "lesson": "threeblue-01",
+  "topic": 0,
+  "at": 235,
+  "why": "Viewed storyboard tile ~235 s; matches checked annotation; approximate ±5 s."
+ },
+ {
+  "id": "ld058",
+  "kind": "en",
+  "q": "Why does adding two vectors work like taking 2 steps then 5 steps on a number line?",
+  "lesson": "threeblue-01",
+  "topic": 1,
+  "at": 345,
+  "why": "Official sentence timing 345-350 s; exact."
+ },
+ {
+  "id": "ld059",
+  "kind": "hinglish",
+  "q": "[1,2] aur [3,−1] jodte waqt pehle saare right steps phir upar wale steps kyun ginte hain?",
+  "lesson": "threeblue-01",
+  "topic": 1,
+  "at": 387,
+  "why": "Official sentence timing 387 s: reorganising steps; exact."
+ },
+ {
+  "id": "ld060",
+  "kind": "visual",
+  "q": "Second arrow slid so its tail touches the first arrow's tip, with a sum arrow drawn",
+  "lesson": "threeblue-01",
+  "topic": 1,
+  "at": 296,
+  "why": "Checked storyboard annotation ~296 s; tile ~365 s viewed; approximate ±5 s."
+ },
+ {
+  "id": "ld061",
+  "kind": "en",
+  "q": "What does scaling a vector by negative 1.8 do to its direction?",
+  "lesson": "threeblue-01",
+  "topic": 2,
+  "at": 438,
+  "why": "Official sentence timing 438 s; exact."
+ },
+ {
+  "id": "ld062",
+  "kind": "hi",
+  "q": "वेक्टर को खींचने वाली आम संख्या को स्केलर क्यों कहा जाता है?",
+  "lesson": "threeblue-01",
+  "topic": 2,
+  "at": 447,
+  "why": "Official sentence timings 447-462 s: scalar naming; exact."
+ },
+ {
+  "id": "ld063",
+  "kind": "visual",
+  "q": "An arrow flipped to point the opposite way, labelled with minus 1.8 times v",
+  "lesson": "threeblue-01",
+  "topic": 2,
+  "at": 438,
+  "why": "Checked storyboard annotation ~438 s; approximate ±5 s."
+ },
+ {
+  "id": "ld064",
+  "kind": "en",
+  "q": "How is the vector (3, −2) built from the two unit arrows along x and y?",
+  "lesson": "threeblue-02",
+  "topic": 0,
+  "at": 62,
+  "why": "Official sentence timing 62 s; exact."
+ },
+ {
+  "id": "ld065",
+  "kind": "hinglish",
+  "q": "i-hat aur j-hat ko coordinate system ka basis kyun kehte hain?",
+  "lesson": "threeblue-02",
+  "topic": 0,
+  "at": 87,
+  "why": "Official sentence timings 87-94 s; exact."
+ },
+ {
+  "id": "ld066",
+  "kind": "visual",
+  "q": "Yellow arrow to (3, −2) built from a stretched green unit arrow and a flipped red one",
+  "lesson": "threeblue-02",
+  "topic": 0,
+  "at": 69,
+  "why": "Checked storyboard annotation ~69 s; tile ~75 s viewed; approximate ±5 s."
+ },
+ {
+  "id": "ld067",
+  "kind": "en",
+  "q": "If two vectors point along the same line, which combinations can you still reach?",
+  "lesson": "threeblue-02",
+  "topic": 1,
+  "at": 224,
+  "why": "Official sentence timing 224 s; exact."
+ },
+ {
+  "id": "ld068",
+  "kind": "hi",
+  "q": "एक स्केलर स्थिर रखकर दूसरा बदलें तो सिरा सीधी रेखा क्यों बनाता है?",
+  "lesson": "threeblue-02",
+  "topic": 1,
+  "at": 195,
+  "why": "Official sentence timing 195 s: why 'linear'; exact."
+ },
+ {
+  "id": "ld069",
+  "kind": "visual",
+  "q": "Two arrows lying on the same line through the origin, labelled −0.97 v and −1.50 w",
+  "lesson": "threeblue-02",
+  "topic": 1,
+  "at": 235,
+  "why": "Viewed storyboard tile ~235 s; approximate ±5 s."
+ },
+ {
+  "id": "ld070",
+  "kind": "en",
+  "q": "If a third 3D vector already lies in the plane the other two span, does anything change?",
+  "lesson": "threeblue-02",
+  "topic": 2,
+  "at": 446,
+  "why": "Official sentence timing 446 s; exact."
+ },
+ {
+  "id": "ld071",
+  "kind": "hinglish",
+  "q": "Naye direction wala teesra vector scale karne par woh sheet poore space mein kaise sweep karta hai?",
+  "lesson": "threeblue-02",
+  "topic": 2,
+  "at": 476,
+  "why": "Official sentence timing 476 s; exact."
+ },
+ {
+  "id": "ld072",
+  "kind": "visual",
+  "q": "Grey plane through 3D axes captioned linearly dependent, with u equal to a v plus b w",
+  "lesson": "threeblue-02",
+  "topic": 2,
+  "at": 520,
+  "why": "Checked storyboard annotation ~520 s; approximate ±5 s."
+ },
+ {
+  "id": "ld073",
+  "kind": "en",
+  "q": "How does the strict textbook definition of a basis match the idea of vectors that coordinates scale?",
+  "lesson": "threeblue-02",
+  "topic": 3,
+  "at": 552,
+  "why": "Official sentence timing 552-562 s; exact."
+ },
+ {
+  "id": "ld074",
+  "kind": "hi",
+  "q": "मैट्रिक्स वाले अगले भाग से पहले बेसिस को लेकर कौन सी पहेली सोचने को दी गई?",
+  "lesson": "threeblue-02",
+  "topic": 3,
+  "at": 546,
+  "why": "Official sentence timing 546 s; exact."
+ },
+ {
+  "id": "ld075",
+  "kind": "visual",
+  "q": "Black screen with a written basis definition, independent and span highlighted in two colours",
+  "lesson": "threeblue-02",
+  "topic": 3,
+  "at": 560,
+  "why": "Viewed storyboard tile ~560 s; approximate ±5 s."
+ },
+ {
+  "id": "ld076",
+  "kind": "en",
+  "q": "What two things must stay true for a transformation of the plane to count as linear?",
+  "lesson": "threeblue-03",
+  "topic": 0,
+  "at": 159,
+  "why": "Official sentence timing 159-164 s; exact."
+ },
+ {
+  "id": "ld077",
+  "kind": "hinglish",
+  "q": "Horizontal vertical grid lines seedhi dikhein par diagonal line mud jaye, tab bhi linear nahi?",
+  "lesson": "threeblue-03",
+  "topic": 0,
+  "at": 183,
+  "why": "Official sentence timings 183-190 s; exact."
+ },
+ {
+  "id": "ld078",
+  "kind": "visual",
+  "q": "Shifted grid with a red label saying it is not linear because the origin moves",
+  "lesson": "threeblue-03",
+  "topic": 0,
+  "at": 178,
+  "why": "Viewed storyboard tile ~180 s; matches checked annotation ~178 s; approximate ±5 s."
+ },
+ {
+  "id": "ld079",
+  "kind": "en",
+  "q": "Basis arrows move to (1, −2) and (3, 0); where does the vector (−1, 2) end up?",
+  "lesson": "threeblue-03",
+  "topic": 1,
+  "at": 285,
+  "why": "Official sentence timing 285-307 s; exact."
+ },
+ {
+  "id": "ld080",
+  "kind": "hi",
+  "q": "पूरी ट्रांसफॉर्मेशन देखे बिना किसी भी वेक्टर की नई जगह कैसे पता करें?",
+  "lesson": "threeblue-03",
+  "topic": 1,
+  "at": 326,
+  "why": "Official sentence timing 326 s; exact."
+ },
+ {
+  "id": "ld081",
+  "kind": "visual",
+  "q": "Transformed grid with an equation for transformed v as minus one i plus two j, worked out",
+  "lesson": "threeblue-03",
+  "topic": 1,
+  "at": 302,
+  "why": "Checked storyboard annotation ~302 s; tile ~310 s viewed; approximate ±5 s."
+ },
+ {
+  "id": "ld082",
+  "kind": "en",
+  "q": "Which matrix rotates the whole plane 90 degrees counterclockwise, and why those columns?",
+  "lesson": "threeblue-03",
+  "topic": 2,
+  "at": 485,
+  "why": "Official sentence timing 485-498 s; exact."
+ },
+ {
+  "id": "ld083",
+  "kind": "hinglish",
+  "q": "Shear mein i-hat apni jagah rehta hai, to matrix ka doosra column kya banta hai?",
+  "lesson": "threeblue-03",
+  "topic": 2,
+  "at": 515,
+  "why": "Official sentence timing 515-520 s; exact."
+ },
+ {
+  "id": "ld084",
+  "kind": "visual",
+  "q": "Shear label over a slanted grid, its matrix with ones across the top row",
+  "lesson": "threeblue-03",
+  "topic": 2,
+  "at": 519,
+  "why": "Checked storyboard annotation ~519 s; approximate ±5 s."
+ },
+ {
+  "id": "ld085",
+  "kind": "en",
+  "q": "What happens to the plane when a matrix's two columns are multiples of each other?",
+  "lesson": "threeblue-03",
+  "topic": 3,
+  "at": 562,
+  "why": "Official sentence timing 562 s; exact."
+ },
+ {
+  "id": "ld086",
+  "kind": "hi",
+  "q": "कॉलम (1,2) और (3,1) वाली मैट्रिक्स को मन में गति की तरह कैसे देखें?",
+  "lesson": "threeblue-03",
+  "topic": 3,
+  "at": 548,
+  "why": "Official sentence timing 536-548 s; exact."
+ },
+ {
+  "id": "ld087",
+  "kind": "visual",
+  "q": "Matrix whose second column is minus its first, labelled as dependent columns, over a grid",
+  "lesson": "threeblue-03",
+  "topic": 3,
+  "at": 565,
+  "why": "Viewed storyboard tile ~565 s; approximate ±5 s."
+ },
+ {
+  "id": "ld088",
+  "kind": "en",
+  "q": "Why do we read a product of two matrices from right to left?",
+  "lesson": "threeblue-04",
+  "topic": 0,
+  "at": 246,
+  "why": "Official sentence timing 246-257 s; exact."
+ },
+ {
+  "id": "ld089",
+  "kind": "hinglish",
+  "q": "Pehle 90 degree rotation phir shear karein to dono ko ek hi matrix mein kaise likhein?",
+  "lesson": "threeblue-04",
+  "topic": 0,
+  "at": 156,
+  "why": "Official sentence timing 156-165 s; exact."
+ },
+ {
+  "id": "ld090",
+  "kind": "visual",
+  "q": "Shear times rotation applied to (x, y) equals one composition matrix, braces labelling each",
+  "lesson": "threeblue-04",
+  "topic": 0,
+  "at": 215,
+  "why": "Viewed storyboard tile ~215 s; approximate ±5 s."
+ },
+ {
+  "id": "ld091",
+  "kind": "en",
+  "q": "Apply M1 with columns (1,1),(−2,0) then M2 with (0,1),(2,0): what is the combined matrix?",
+  "lesson": "threeblue-04",
+  "topic": 1,
+  "at": 290,
+  "why": "Official sentence timing 290 s; exact."
+ },
+ {
+  "id": "ld092",
+  "kind": "hi",
+  "q": "मैट्रिक्स गुणा का रटने वाला फॉर्मूला याद करने से पहले उसका असली मतलब क्या है?",
+  "lesson": "threeblue-04",
+  "topic": 1,
+  "at": 421,
+  "why": "Official sentence timings 421-429 s; exact."
+ },
+ {
+  "id": "ld093",
+  "kind": "visual",
+  "q": "Two letter matrices side by side, the right matrix's left column circled with a pointer",
+  "lesson": "threeblue-04",
+  "topic": 1,
+  "at": 380,
+  "why": "Viewed storyboard tile ~380 s; approximate ±5 s."
+ },
+ {
+  "id": "ld094",
+  "kind": "en",
+  "q": "Does it matter whether you shear first and rotate after, or the other way round?",
+  "lesson": "threeblue-04",
+  "topic": 2,
+  "at": 449,
+  "why": "Official sentence timing 449-486 s; exact."
+ },
+ {
+  "id": "ld095",
+  "kind": "hinglish",
+  "q": "Shear ke baad rotate karne par i-hat aur j-hat itne paas paas kyun aa jaate hain?",
+  "lesson": "threeblue-04",
+  "topic": 2,
+  "at": 464,
+  "why": "Official sentence timing 464-471 s; exact."
+ },
+ {
+  "id": "ld096",
+  "kind": "visual",
+  "q": "Heading about rotating before shearing above a slanted grid, the moved i-hat marked",
+  "lesson": "threeblue-04",
+  "topic": 2,
+  "at": 480,
+  "why": "Viewed storyboard tile ~480 s; approximate ±5 s."
+ },
+ {
+  "id": "ld097",
+  "kind": "en",
+  "q": "Why is matrix multiplication associative without grinding through the numbers?",
+  "lesson": "threeblue-04",
+  "topic": 3,
+  "at": 536,
+  "why": "Official sentence timing 536 s; exact."
+ },
+ {
+  "id": "ld098",
+  "kind": "hi",
+  "q": "तीन मैट्रिक्स में कोष्ठक बदलने वाला होमवर्क प्रूफ इतना आसान कैसे बन जाता है?",
+  "lesson": "threeblue-04",
+  "topic": 3,
+  "at": 501,
+  "why": "Official sentence timing 501 s; exact."
+ },
+ {
+  "id": "ld099",
+  "kind": "visual",
+  "q": "Grid with A(BC) written at the top, a red and a green arrow below",
+  "lesson": "threeblue-04",
+  "topic": 3,
+  "at": 545,
+  "why": "Viewed storyboard tile ~545 s; approximate ±5 s."
+ },
+ {
+  "id": "ld100",
+  "kind": "en",
+  "q": "Turning space a quarter turn around the vertical y direction: where do the three basis vectors go?",
+  "lesson": "threeblue-05",
+  "topic": 0,
+  "at": 137,
+  "why": "Official sentence timing 137-155 s; exact."
+ },
+ {
+  "id": "ld101",
+  "kind": "hinglish",
+  "q": "3D transformation ko sirf nau numbers se poori tarah kaise describe kar sakte hain?",
+  "lesson": "threeblue-05",
+  "topic": 0,
+  "at": 131,
+  "why": "Official sentence timing 131 s; exact."
+ },
+ {
+  "id": "ld102",
+  "kind": "visual",
+  "q": "Boxed 3D axes with i-hat's new spot labelled (1, 0, −1)",
+  "lesson": "threeblue-05",
+  "topic": 0,
+  "at": 123,
+  "why": "Checked storyboard annotation ~123 s; approximate ±5 s."
+ },
+ {
+  "id": "ld103",
+  "kind": "en",
+  "q": "How do I find where a vector (x, y, z) lands using a 3x3 matrix?",
+  "lesson": "threeblue-05",
+  "topic": 1,
+  "at": 196,
+  "why": "Official sentence timing 196 s; exact."
+ },
+ {
+  "id": "ld104",
+  "kind": "hi",
+  "q": "3D में स्केल करके जोड़ने का तरीका ट्रांसफॉर्मेशन से पहले और बाद दोनों में क्यों चलता है?",
+  "lesson": "threeblue-05",
+  "topic": 1,
+  "at": 186,
+  "why": "Official sentence timing 186 s; exact."
+ },
+ {
+  "id": "ld105",
+  "kind": "visual",
+  "q": "A 3x3 matrix filled with zero through eight, multiplying a column of x, y, z",
+  "lesson": "threeblue-05",
+  "topic": 1,
+  "at": 199,
+  "why": "Checked storyboard annotation ~199 s; approximate ±5 s."
+ },
+ {
+  "id": "ld106",
+  "kind": "en",
+  "q": "Why do computer graphics and robotics people care about multiplying 3x3 matrices?",
+  "lesson": "threeblue-05",
+  "topic": 2,
+  "at": 224,
+  "why": "Official sentence timing 224 s; exact."
+ },
+ {
+  "id": "ld107",
+  "kind": "hinglish",
+  "q": "Pichla part samjha ho to 3x3 product ko khud reason karke kaise test karein?",
+  "lesson": "threeblue-05",
+  "topic": 2,
+  "at": 250,
+  "why": "Official sentence timing 250 s; exact."
+ },
+ {
+  "id": "ld108",
+  "kind": "visual",
+  "q": "Two 3x3 matrices side by side, the left marked second transformation and the right marked first",
+  "lesson": "threeblue-05",
+  "topic": 2,
+  "at": 214,
+  "why": "Checked storyboard annotation ~214 s; approximate ±5 s."
+ },
+ {
+  "id": "ld109",
+  "kind": "en",
+  "q": "Does a shear that slants the unit square change its area?",
+  "lesson": "threeblue-06",
+  "topic": 0,
+  "at": 87,
+  "why": "Official sentence timing 78-87 s; exact."
+ },
+ {
+  "id": "ld110",
+  "kind": "hi",
+  "q": "एक ग्रिड वर्ग का क्षेत्रफल जानकर किसी भी आकृति के क्षेत्रफल का बदलाव कैसे पता चलता है?",
+  "lesson": "threeblue-06",
+  "topic": 0,
+  "at": 107,
+  "why": "Official sentence timing 107 s; exact."
+ },
+ {
+  "id": "ld111",
+  "kind": "visual",
+  "q": "Yellow unit square on a slanted grid with a note that this one square is all you need",
+  "lesson": "threeblue-06",
+  "topic": 0,
+  "at": 115,
+  "why": "Viewed storyboard tile ~115 s; approximate ±5 s."
+ },
+ {
+  "id": "ld112",
+  "kind": "en",
+  "q": "If a transformation's determinant is one half, what happens to areas?",
+  "lesson": "threeblue-06",
+  "topic": 1,
+  "at": 178,
+  "why": "Official sentence timing 178 s; exact."
+ },
+ {
+  "id": "ld113",
+  "kind": "hinglish",
+  "q": "Determinant zero hai ya nahi, yeh check karke space ka chhota dimension kaise pata chale?",
+  "lesson": "threeblue-06",
+  "topic": 1,
+  "at": 200,
+  "why": "Official sentence timing 200 s; exact."
+ },
+ {
+  "id": "ld114",
+  "kind": "visual",
+  "q": "Determinant heading with a 2x2 matrix starting with 4, shown equal to zero",
+  "lesson": "threeblue-06",
+  "topic": 1,
+  "at": 195,
+  "why": "Viewed storyboard tile ~195 s; approximate ±5 s."
+ },
+ {
+  "id": "ld115",
+  "kind": "en",
+  "q": "What does it mean geometrically when a determinant comes out negative?",
+  "lesson": "threeblue-06",
+  "topic": 2,
+  "at": 243,
+  "why": "Official sentence timing 243 s; exact."
+ },
+ {
+  "id": "ld116",
+  "kind": "hi",
+  "q": "i-hat धीरे-धीरे j-hat की ओर जाए तो डिटरमिनेंट शून्य से नेगेटिव कैसे हो जाता है?",
+  "lesson": "threeblue-06",
+  "topic": 2,
+  "at": 304,
+  "why": "Official sentence timings 304-322 s; exact."
+ },
+ {
+  "id": "ld117",
+  "kind": "visual",
+  "q": "det of a 2x2 matrix with −1 in the bottom right, beside a small yellow square",
+  "lesson": "threeblue-06",
+  "topic": 2,
+  "at": 290,
+  "why": "Viewed storyboard tile ~290 s; approximate ±5 s."
+ },
+ {
+  "id": "ld118",
+  "kind": "en",
+  "q": "How does the right-hand rule show whether a 3D transformation flipped orientation?",
+  "lesson": "threeblue-06",
+  "topic": 3,
+  "at": 419,
+  "why": "Official sentence timing 419 s; exact."
+ },
+ {
+  "id": "ld119",
+  "kind": "hinglish",
+  "q": "Parallelepiped naam ka tircha cube determinant se kaise juda hua hai?",
+  "lesson": "threeblue-06",
+  "topic": 3,
+  "at": 370,
+  "why": "Official sentence timing 370-379 s; exact."
+ },
+ {
+  "id": "ld120",
+  "kind": "visual",
+  "q": "3D grid squashed flat while a 3x3 determinant is shown equal to zero",
+  "lesson": "threeblue-06",
+  "topic": 3,
+  "at": 405,
+  "why": "Viewed storyboard tile ~405 s; approximate ±5 s."
+ },
+ {
+  "id": "ld121",
+  "kind": "en",
+  "q": "When b and c are both zero, why does the determinant equal a rectangle's area?",
+  "lesson": "threeblue-06",
+  "topic": 4,
+  "at": 469,
+  "why": "Official sentence timing 469-483 s; exact."
+ },
+ {
+  "id": "ld122",
+  "kind": "hi",
+  "q": "3D डिटरमिनेंट का हाथ से हिसाब सीखने के लिए किसका वीडियो देखने की सलाह दी?",
+  "lesson": "threeblue-06",
+  "topic": 4,
+  "at": 539,
+  "why": "Official sentence timing 539 s; exact."
+ },
+ {
+  "id": "ld123",
+  "kind": "visual",
+  "q": "Determinant of a generic a b c d matrix written as a formula beside a tilted yellow parallelogram",
+  "lesson": "threeblue-06",
+  "topic": 4,
+  "at": 515,
+  "why": "Viewed storyboard tile ~515 s; approximate ±5 s."
+ },
+ {
+  "id": "ld124",
+  "kind": "unknown",
+  "q": "How do I find the Z-transform of the sequence a to the power n?",
+  "lesson": null,
+  "topic": null,
+  "at": null,
+  "why": "Near miss: adjacent topic absent from the 12 lessons' sections and from the 18 later lesson titles (titles only checked)."
+ },
+ {
+  "id": "ld125",
+  "kind": "unknown",
+  "q": "How are Fourier series coefficients worked out for a square wave?",
+  "lesson": null,
+  "topic": null,
+  "at": null,
+  "why": "Near miss: adjacent topic absent from the 12 lessons' sections and from the 18 later lesson titles (titles only checked)."
+ },
+ {
+  "id": "ld126",
+  "kind": "unknown",
+  "q": "What is the Laplace transform of the Dirac delta impulse at t equals a?",
+  "lesson": null,
+  "topic": null,
+  "at": null,
+  "why": "Near miss: adjacent topic absent from the 12 lessons' sections and from the 18 later lesson titles (titles only checked)."
+ },
+ {
+  "id": "ld127",
+  "kind": "unknown",
+  "q": "How do I find the Laplace transform of the Bessel function J zero of t?",
+  "lesson": null,
+  "topic": null,
+  "at": null,
+  "why": "Near miss: adjacent topic absent from the 12 lessons' sections and from the 18 later lesson titles (titles only checked)."
+ },
+ {
+  "id": "ld128",
+  "kind": "unknown",
+  "q": "How is the beta function written in terms of gamma functions?",
+  "lesson": null,
+  "topic": null,
+  "at": null,
+  "why": "Near miss: adjacent topic absent from the 12 lessons' sections and from the 18 later lesson titles (titles only checked)."
+ },
+ {
+  "id": "ld129",
+  "kind": "unknown",
+  "q": "How does the Bromwich contour integral with residues give an inverse Laplace transform?",
+  "lesson": null,
+  "topic": null,
+  "at": null,
+  "why": "Near miss: adjacent topic absent from the 12 lessons' sections and from the 18 later lesson titles (titles only checked)."
+ },
+ {
+  "id": "ld130",
+  "kind": "unknown",
+  "q": "What is the Fourier transform of a Gaussian pulse?",
+  "lesson": null,
+  "topic": null,
+  "at": null,
+  "why": "Near miss: adjacent topic absent from the 12 lessons' sections and from the 18 later lesson titles (titles only checked)."
+ },
+ {
+  "id": "ld131",
+  "kind": "unknown",
+  "q": "How do I find eigenvalues of a 2x2 matrix from its characteristic polynomial?",
+  "lesson": null,
+  "topic": null,
+  "at": null,
+  "why": "Near miss: adjacent topic absent from the 12 lessons' sections and from the 18 later lesson titles (titles only checked)."
+ },
+ {
+  "id": "ld132",
+  "kind": "unknown",
+  "q": "How does Gram–Schmidt turn two vectors into an orthonormal pair?",
+  "lesson": null,
+  "topic": null,
+  "at": null,
+  "why": "Near miss: adjacent topic absent from the 12 lessons' sections and from the 18 later lesson titles (titles only checked)."
+ },
+ {
+  "id": "ld133",
+  "kind": "unknown",
+  "q": "How do I compute the singular value decomposition of a small matrix?",
+  "lesson": null,
+  "topic": null,
+  "at": null,
+  "why": "Near miss: adjacent topic absent from the 12 lessons' sections and from the 18 later lesson titles (titles only checked)."
+ },
+ {
+  "id": "ld134",
+  "kind": "unknown",
+  "q": "How do I split a 3x3 matrix into lower and upper triangular factors?",
+  "lesson": null,
+  "topic": null,
+  "at": null,
+  "why": "Near miss: adjacent topic absent from the 12 lessons' sections and from the 18 later lesson titles (titles only checked)."
+ },
+ {
+  "id": "ld135",
+  "kind": "unknown",
+  "q": "How do quaternions represent rotations in 3D games without gimbal lock?",
+  "lesson": null,
+  "topic": null,
+  "at": null,
+  "why": "Near miss: adjacent topic absent from the 12 lessons' sections and from the 18 later lesson titles (titles only checked)."
+ },
+ {
+  "id": "ld136",
+  "kind": "unknown",
+  "q": "How do I use a z-score table for the standard normal distribution?",
+  "lesson": null,
+  "topic": null,
+  "at": null,
+  "why": "Near miss: adjacent topic absent from the 12 lessons' sections and from the 18 later lesson titles (titles only checked)."
+ },
+ {
+  "id": "ld137",
+  "kind": "unknown",
+  "q": "Integration by parts mein LIATE rule se kaunsa function pehle chunein?",
+  "lesson": null,
+  "topic": null,
+  "at": null,
+  "why": "Near miss: adjacent topic absent from the 12 lessons' sections and from the 18 later lesson titles (titles only checked)."
+ },
+ {
+  "id": "ld138",
+  "kind": "unknown",
+  "q": "मैट्रिक्स का ट्रेस उसके आइगेनवैल्यू के जोड़ के बराबर क्यों होता है?",
+  "lesson": null,
+  "topic": null,
+  "at": null,
+  "why": "Near miss: adjacent topic absent from the 12 lessons' sections and from the 18 later lesson titles (titles only checked)."
+ },
+ {
+  "id": "ld139",
+  "kind": "unknown",
+  "q": "Legendre polynomials ka Rodrigues formula kya hota hai aur kaise use karein?",
+  "lesson": null,
+  "topic": null,
+  "at": null,
+  "why": "Near miss: adjacent topic absent from the 12 lessons' sections and from the 18 later lesson titles (titles only checked)."
+ },
+ {
+  "id": "ld140",
+  "kind": "unknown",
+  "q": "कॉम्प्लेक्स नंबर को पोलर रूप में लिखकर डी मॉयवर प्रमेय कैसे लगाते हैं?",
+  "lesson": null,
+  "topic": null,
+  "at": null,
+  "why": "Near miss: adjacent topic absent from the 12 lessons' sections and from the 18 later lesson titles (titles only checked)."
+ },
+ {
+  "id": "ld141",
+  "kind": "unknown",
+  "q": "Hermitian matrix ke saare eigenvalues real kyun hote hain, simple proof?",
+  "lesson": null,
+  "topic": null,
+  "at": null,
+  "why": "Near miss: adjacent topic absent from the 12 lessons' sections and from the 18 later lesson titles (titles only checked)."
+ }
+]

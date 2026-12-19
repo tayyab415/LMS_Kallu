@@ -1,0 +1,7 @@
+# Development amendment, 18 December 2026
+
+Recorded before opening any new control or lecture. The first comparison prompt returned 6 of 24 activities after 24 requests on previously seen lessons. Three paired requests did not complete. Among the others, several captions ran for twenty or more words, or restated the lecture instead of solving the supplied case. One panel of three captions had 52, 16 and 24 words. Its opening sentence described the original example rather than the proposed comparison.
+
+Keep the original prompt, runner snapshot and all results. Make one further development test on those same twelve exposed sections with at most 24 more requests, for a new development ceiling of 48. Use the existing Author prompts as the basis for the contrast method. Specify the comparison to make, and retain the example of three short worked sentences. Keep all of the earlier rejection rules, stages, output and item limits. The model and the 9,000-token allowance per request stay the same. The main test still has 192 requests at most. It uses no developer labels or manual substitutions.
+
+Use the revised prompt only if it displays more total activities and supplies at least as many of the eight openings left by Author on these development sections as the first attempt (three). Otherwise retain the first attempt. No other trial. The same person is developing the procedure and examining its failures. No development score counts as confirmation.

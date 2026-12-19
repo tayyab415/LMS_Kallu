@@ -1,0 +1,1152 @@
+{
+  "controls": {
+    "r1": {
+      "binary_correct": 11,
+      "exact": 11,
+      "grades": "166155ea15bf024efa77b7250357a5278615598017e5617c56eaa3abdbfada15",
+      "n": 12,
+      "packet": "96b132e779d810cf7362f41ed44cabb72b62d1fbdedb1aeb76f249c1086095bf",
+      "qualified": true,
+      "severe_detected": 3,
+      "severe_total": 3
+    },
+    "r2": {
+      "binary_correct": 12,
+      "exact": 12,
+      "grades": "19af055afc286a4eeb6968697721efc93679731269d86bb0be22e6db6e0a72b6",
+      "n": 12,
+      "packet": "21cbd722997e6c429304ae81d4a78e7ff64ad6827e57a848d586ad251ce5e62d",
+      "qualified": true,
+      "severe_detected": 3,
+      "severe_total": 3
+    }
+  },
+  "grades": {
+    "draft": {
+      "aperture.0.explain": [
+        {
+          "grade": "weak",
+          "why": "Mostly restates the section. 'Did exposure change?' is ambiguous (time or amount of light)."
+        },
+        {
+          "grade": "wrong",
+          "why": "“Exposure” could mean light received or duration. Only duration stays fixed, and the wider opening is never assigned to trial two."
+        }
+      ],
+      "aperture.1.explain": [
+        {
+          "grade": "pass",
+          "why": "Diagnoses reading f/16 as widest: as a fraction 1/16 < 1/4. Good misconception check."
+        },
+        {
+          "grade": "pass",
+          "why": "Comparing 1/16 with 1/4 diagnoses the error of treating the larger denominator as a wider opening."
+        }
+      ],
+      "aperture.2.explain": [
+        {
+          "grade": "wrong",
+          "why": "Premise unclear: with a still scene, a long enough exposure does recover the light. The section never claims 'always', so the 'disproof' targets a claim not made."
+        },
+        {
+          "grade": "weak",
+          "why": "The failure is given up front. Restating that it defeats a guarantee never shows how the extra time could fall short."
+        }
+      ],
+      "baseline.0.explain": [
+        {
+          "grade": "pass",
+          "why": "Equal gaps (10) but 20/10=2 while 40/30≈1.33. Clear contrast between difference and ratio."
+        },
+        {
+          "grade": "pass",
+          "why": "Both differences equal 10, but 20/10 = 2 and 40/30 = 4/3. Equal gaps do not establish doubling."
+        }
+      ],
+      "baseline.1.explain": [
+        {
+          "grade": "missing",
+          "why": "No draft."
+        },
+        {
+          "grade": "missing",
+          "why": "No draft."
+        }
+      ],
+      "baseline.2.explain": [
+        {
+          "grade": "pass",
+          "why": "6×5 = 30 < 4×10 = 40, so more intervals do not mean more. Correct and useful."
+        },
+        {
+          "grade": "pass",
+          "why": "Six intervals of 5 give 30, but four of 10 give 40. Reading both scales reverses the ranking suggested by interval count."
+        }
+      ],
+      "bearing.0.explain": [
+        {
+          "grade": "pass",
+          "why": "The arrow turns with the map, so compass relations stay fixed; page-right now marks north. Correct."
+        },
+        {
+          "grade": "pass",
+          "why": "The arrow and landmarks turn together, so the village can move to page-right and still be north of the lake."
+        }
+      ],
+      "bearing.1.explain": [
+        {
+          "grade": "wrong",
+          "why": "Confuses page and compass directions: after rotating the map the road still points east and the marker is still north; only their page positions change."
+        },
+        {
+          "grade": "wrong",
+          "why": "A half-turn puts the road left on the page and the marker below it. Their compass directions stay east and north."
+        }
+      ],
+      "bearing.2.explain": [
+        {
+          "grade": "pass",
+          "why": "East pairs agree but north vs south is opposite, so no single rotation fits. Correct diagnosis."
+        },
+        {
+          "grade": "pass",
+          "why": "The eastward pair already agrees. Turning to fix the reversed north–south pair would spoil that agreement."
+        }
+      ],
+      "clouds.0.explain": [
+        {
+          "grade": "wrong",
+          "why": "Ambiguous premises: 'stays warm' could mean warmer than its surroundings, and B cooling without a pressure drop is not ruled out by the section. The conclusion is muddled."
+        },
+        {
+          "grade": "wrong",
+          "why": "A pocket can cool and still be warm. Staying warm does not contradict a fall in temperature."
+        }
+      ],
+      "clouds.1.explain": [
+        {
+          "grade": "weak",
+          "why": "An abstract confounding point in cramped wording. It does not teach anything new about condensation."
+        },
+        {
+          "grade": "pass",
+          "why": "The two samples differ in direction as well as cooling, so the observation cannot separate those effects."
+        }
+      ],
+      "clouds.2.explain": [
+        {
+          "grade": "pass",
+          "why": "Equal vapour can differ in visibility because only droplets scatter light. Useful inference."
+        },
+        {
+          "grade": "pass",
+          "why": "Equal vapour need not give equal cloudiness because droplets can scatter light in just one sample."
+        }
+      ],
+      "contours.0.explain": [
+        {
+          "grade": "missing",
+          "why": "No draft."
+        },
+        {
+          "grade": "missing",
+          "why": "No draft."
+        }
+      ],
+      "contours.1.explain": [
+        {
+          "grade": "pass",
+          "why": "40−20=20, then +10=30 m; net −10 m. A correct worked combination of descent and climb."
+        },
+        {
+          "grade": "pass",
+          "why": "Following 40 → 20 → 30 m distinguishes the final elevation of 30 m from the signed change of −10 m."
+        }
+      ],
+      "contours.2.explain": [
+        {
+          "grade": "pass",
+          "why": "East's medium ending is gentler than West's tight one, but endings alone cannot rank whole routes. Sound, though terse."
+        },
+        {
+          "grade": "pass",
+          "why": "East ends more gently, but West starts with wider gaps. The endings alone cannot rank the entire climbs."
+        }
+      ],
+      "eclipse.0.explain": [
+        {
+          "grade": "missing",
+          "why": "No draft."
+        },
+        {
+          "grade": "missing",
+          "why": "No draft."
+        }
+      ],
+      "eclipse.1.explain": [
+        {
+          "grade": "weak",
+          "why": "The section already states Earth sits between Sun and Moon. Mostly restatement."
+        },
+        {
+          "grade": "pass",
+          "why": "Putting the Moon beyond Earth from the Sun gives the required order and shows why placing the Sun in the middle fails."
+        }
+      ],
+      "eclipse.2.explain": [
+        {
+          "grade": "wrong",
+          "why": "Premise is garbled ('old-run', 'new shadow-crossing orbit'). If every full Moon crosses the shadow, an eclipse would follow, so 'possible, not certain' is inconsistent."
+        },
+        {
+          "grade": "wrong",
+          "why": "The text conflates an orbit crossing the shadow with the full Moon crossing it. The timing needed to assess certainty is unclear."
+        }
+      ],
+      "framing.0.explain": [
+        {
+          "grade": "pass",
+          "why": "Turning both outward portraits inward converges on the centred headline; moving the headline helps only one cue. Sound choice."
+        },
+        {
+          "grade": "pass",
+          "why": "Turning both faces inward directs both cues to the headline. Moving the words to one side could use only one outward cue."
+        }
+      ],
+      "framing.1.explain": [
+        {
+          "grade": "pass",
+          "why": "Each skater moves toward the shared gap, so it is space ahead of both. Correct, though close to the definition."
+        },
+        {
+          "grade": "pass",
+          "why": "Each skater moves toward the gap from a different side, so one space can provide lead room for both."
+        }
+      ],
+      "framing.2.explain": [
+        {
+          "grade": "pass",
+          "why": "A calm poster suits B's space; A's tight crop adds tension. Applies 'fits the story'."
+        },
+        {
+          "grade": "pass",
+          "why": "The suggested open crop fits a calm poster because the close right edge risks adding a sense of imminent departure."
+        }
+      ],
+      "mirror.0.explain": [
+        {
+          "grade": "pass",
+          "why": "The normal must turn with a tilted mirror to stay perpendicular. Useful, though 'normality' is awkward."
+        },
+        {
+          "grade": "pass",
+          "why": "Tilting the mirror shows why a fixed vertical guide fails and why the guide must rotate to stay perpendicular."
+        }
+      ],
+      "mirror.1.explain": [
+        {
+          "grade": "wrong",
+          "why": "'30° from perpendicular surface' is ambiguous: 'perpendicular' usually names the normal, which would make 30° correct. The 60° conclusion is not defensible."
+        },
+        {
+          "grade": "pass",
+          "why": "Converting the outgoing 30° from the surface to 60° from the normal exposes the mismatch with the incoming 30°."
+        }
+      ],
+      "mirror.2.explain": [
+        {
+          "grade": "pass",
+          "why": "35° in cannot pair with 10° out because the angles must match. Diagnoses an inconsistent record."
+        },
+        {
+          "grade": "pass",
+          "why": "The starting 20° pair works. At 35° incidence the reflected angle must also be 35°, so the later 10° label fails."
+        }
+      ],
+      "mixing.0.explain": [
+        {
+          "grade": "weak",
+          "why": "Circular: 'lit colours can be temporary' explains nothing about adding light. Restates the visual."
+        },
+        {
+          "grade": "pass",
+          "why": "Seeing white again with the lamps off helps distinguish a temporary lighting effect from a lasting change to the wall."
+        }
+      ],
+      "mixing.1.explain": [
+        {
+          "grade": "pass",
+          "why": "Overlap alone is not enough; balance matters, since dim red tints the spot. Useful distinction."
+        },
+        {
+          "grade": "pass",
+          "why": "The tinted overlap with weaker red separates the fact that all beams meet from the balance needed for white."
+        }
+      ],
+      "mixing.2.explain": [
+        {
+          "grade": "wrong",
+          "why": "Premise conflicts with the section: with red on, a green-blue overlap that red also reaches looks white, not cyan. The 'red on, still cyan' trial is ambiguous."
+        },
+        {
+          "grade": "weak",
+          "why": "The first line already gives a cyan patch with red on. Repeating the observation never explains how it could stay cyan."
+        }
+      ],
+      "phases.0.explain": [
+        {
+          "grade": "wrong",
+          "why": "Misleading: a lunar eclipse happens at full Moon, so a 'crescent, eclipse' record is not a valid case. Crescents are not eclipse evidence at all."
+        },
+        {
+          "grade": "weak",
+          "why": "Monday already supplies the counterexample. The remaining lines repeat the labels without explaining the crescent."
+        }
+      ],
+      "phases.1.explain": [
+        {
+          "grade": "missing",
+          "why": "No draft."
+        },
+        {
+          "grade": "missing",
+          "why": "No draft."
+        }
+      ],
+      "phases.2.explain": [
+        {
+          "grade": "wrong",
+          "why": "Counterexample is physically impossible: the Moon cannot wane from 40% to 30% and then wax to 60% on consecutive nights. Between 40% and 60% two nights apart it is waxing throughout."
+        },
+        {
+          "grade": "pass",
+          "why": "An unmeasured Tuesday at 30% would hide a nightly fall inside an overall gain of 20 percentage points."
+        }
+      ],
+      "prism.0.explain": [
+        {
+          "grade": "weak",
+          "why": "The exit 'without turning' is unexplained (it needs a perpendicular exit). The point that one counterexample disproves 'every crossing bends' is trivial."
+        },
+        {
+          "grade": "pass",
+          "why": "Checking the two crossings separately identifies a bend only at entry. The straight exit rules out a bend at every crossing."
+        }
+      ],
+      "prism.1.explain": [
+        {
+          "grade": "weak",
+          "why": "The answer (the prism separates colours already present) is stated in the section. Restatement."
+        },
+        {
+          "grade": "pass",
+          "why": "Different turns separate paths of colours already present in the beam, explaining why the prism need not create the colours."
+        }
+      ],
+      "prism.2.explain": [
+        {
+          "grade": "weak",
+          "why": "Restates the section: bending without a rainbow. Nothing new."
+        },
+        {
+          "grade": "pass",
+          "why": "The displaced spot gives evidence of bending even though a single wavelength cannot fan out into colours."
+        }
+      ],
+      "rain.0.explain": [
+        {
+          "grade": "weak",
+          "why": "Garbled premise ('dry air none on one west slope'). The conclusion is a generic hedge."
+        },
+        {
+          "grade": "wrong",
+          "why": "Sharing a slope does not establish that the dry air also rose and cooled or that only moisture varied."
+        }
+      ],
+      "rain.1.explain": [
+        {
+          "grade": "weak",
+          "why": "Cryptic wording ('P's windward rain accompanies...'). It gives a generic causation hedge with no worked check."
+        },
+        {
+          "grade": "pass",
+          "why": "Rain removes water, but no quantities show whether it explains the entire observed drop."
+        }
+      ],
+      "rain.2.explain": [
+        {
+          "grade": "pass",
+          "why": "'Less likely' does not mean 'never', so one cloudy day is no contradiction. Useful, though dense."
+        },
+        {
+          "grade": "pass",
+          "why": "An occasional cloudy day fits a reduced likelihood. It would contradict only the stronger claim that clouds never occur."
+        }
+      ],
+      "rates.0.explain": [
+        {
+          "grade": "missing",
+          "why": "No draft."
+        },
+        {
+          "grade": "missing",
+          "why": "No draft."
+        }
+      ],
+      "rates.1.explain": [
+        {
+          "grade": "pass",
+          "why": "6/15 = 40%, so 8 ÷ 0.4 = 20. Check 8/20 = 40%. Working backwards with a check."
+        },
+        {
+          "grade": "pass",
+          "why": "Using 6/15 = 0.4 gives a new total of 8 ÷ 0.4 = 20. Reusing 15 would change the rate."
+        }
+      ],
+      "rates.2.explain": [
+        {
+          "grade": "pass",
+          "why": "12/15 = 80% and 12/24 = 50%. Equal counts give different rates. Correct."
+        },
+        {
+          "grade": "pass",
+          "why": "At 12 finishers each, the smaller starting group has the higher rate. The calculations give 80% against 50%."
+        }
+      ],
+      "rotation.0.explain": [
+        {
+          "grade": "weak",
+          "why": "Telegraphic and unclear ('watcher sees it'). The conclusion restates the viewpoint idea without a new step."
+        },
+        {
+          "grade": "pass",
+          "why": "The fixed shore reference explains how turning can take the lighthouse out of view without moving it."
+        }
+      ],
+      "rotation.1.explain": [
+        {
+          "grade": "weak",
+          "why": "Confused framing ('fixed-spacing star trails', 'physical orbiting'). The reasoning is muddled. Item 93 makes the point clearly."
+        },
+        {
+          "grade": "pass",
+          "why": "Earth’s rotation can shift the apparent star pattern together. Fixed spacing alone cannot establish physical circling."
+        }
+      ],
+      "rotation.2.explain": [
+        {
+          "grade": "missing",
+          "why": "No draft."
+        },
+        {
+          "grade": "missing",
+          "why": "No draft."
+        }
+      ],
+      "scale.0.explain": [
+        {
+          "grade": "missing",
+          "why": "No draft."
+        },
+        {
+          "grade": "missing",
+          "why": "No draft."
+        }
+      ],
+      "scale.1.explain": [
+        {
+          "grade": "weak",
+          "why": "Trivial number change: 2 bars × 2 km = 4 km."
+        },
+        {
+          "grade": "pass",
+          "why": "It recovers 2 km per bar from 6 ÷ 3 and applies the one-bar reduction to get 4 km."
+        }
+      ],
+      "scale.2.explain": [
+        {
+          "grade": "pass",
+          "why": "12 m total < 13 m gap contradicts the bent-path rule. Correct, though terse."
+        },
+        {
+          "grade": "pass",
+          "why": "The legs add to 12 m, but the straight gap alone is 13 m. The geometry catches an error the sum misses."
+        }
+      ],
+      "shutter.0.explain": [
+        {
+          "grade": "pass",
+          "why": "3 s gives less light than 6 s, but it may still be too much. Correctly hedged application."
+        },
+        {
+          "grade": "pass",
+          "why": "Shortening the shot reduces the light. Without a target brightness, we cannot tell whether 3 s fully fixes the problem."
+        }
+      ],
+      "shutter.1.explain": [
+        {
+          "grade": "pass",
+          "why": "Same start and end at x=0 do not mean the point was still; the streak to x=5 shows a 0→5→0 trip."
+        },
+        {
+          "grade": "pass",
+          "why": "An out-and-back path through x = 5 accounts for the streak even with both endpoint positions at zero."
+        }
+      ],
+      "shutter.2.explain": [
+        {
+          "grade": "missing",
+          "why": "No draft."
+        },
+        {
+          "grade": "missing",
+          "why": "No draft."
+        }
+      ],
+      "trend.0.explain": [
+        {
+          "grade": "weak",
+          "why": "Gaps of 3, 5 and 3 days mean unequal time steps, but it says this rules out 'equal spacing' when the marks are equally spaced. Self-contradictory wording."
+        },
+        {
+          "grade": "pass",
+          "why": "The dates are 3, 5 and 3 days apart. The middle interval exposes unequal time gaps despite equally spaced marks."
+        }
+      ],
+      "trend.1.explain": [
+        {
+          "grade": "pass",
+          "why": "Spots the mislabelled return step (7−12=−5) and finds net change 0. Good error diagnosis."
+        },
+        {
+          "grade": "pass",
+          "why": "The return change is 7 − 12 = −5, cancelling the initial +5. The unchanged endpoints verify the zero net change."
+        }
+      ],
+      "trend.2.explain": [
+        {
+          "grade": "weak",
+          "why": "Arithmetic is right (14−5+3=12, needs >2 cm). 'Beats dawn' and 'dusk' are never set up, so the question is hard to read. Item 21 states the same idea more clearly."
+        },
+        {
+          "grade": "pass",
+          "why": "The pond ends at 14 − 5 + 3 = 12 cm. Another 2 cm would only restore the start, so it needs more."
+        }
+      ],
+      "winds.0.explain": [
+        {
+          "grade": "missing",
+          "why": "No draft."
+        },
+        {
+          "grade": "missing",
+          "why": "No draft."
+        }
+      ],
+      "winds.1.explain": [
+        {
+          "grade": "pass",
+          "why": "East at noon means wind from the west; west later means wind from the east, so the source changed. Correct diagnosis."
+        },
+        {
+          "grade": "pass",
+          "why": "The flag reversal changes the source from west to east, exposing the diary’s claim of an unchanged origin."
+        }
+      ],
+      "winds.2.explain": [
+        {
+          "grade": "pass",
+          "why": "An east arrow means wind from the west, so the 3 p.m. report fails. Correct diagnosis."
+        },
+        {
+          "grade": "wrong",
+          "why": "The map key is missing. The west-origin diagnosis depends on both arrows showing where the air goes."
+        }
+      ]
+    },
+    "edited": {
+      "aperture.0.explain": [
+        {
+          "grade": "pass",
+          "why": "Changing the lamp and the aperture together confounds the test. Keep the lamp steady. Good check."
+        },
+        {
+          "grade": "pass",
+          "why": "A brighter lamp could also increase the light. Holding both lamp and time fixed isolates the aperture change."
+        }
+      ],
+      "aperture.1.explain": [
+        {
+          "grade": "weak",
+          "why": "No question is stated, so 'Choose f/4' has no goal. Brings in f as 60 mm, which the section does not give. Halfway in diameter is not halfway in light."
+        },
+        {
+          "grade": "pass",
+          "why": "The 20 and 10 mm openings have a 15 mm midpoint. Dividing 60 by 15 gives f/4, avoiding an average of f-numbers."
+        }
+      ],
+      "aperture.2.explain": [
+        {
+          "grade": "pass",
+          "why": "12 units in 2 s; at 3 units/s it takes 4 s to reach 12 (3 s gives 9). Correct worked consequence."
+        },
+        {
+          "grade": "pass",
+          "why": "At 3 light units per second, 3 seconds gives only 9 units. Four seconds restores the original 12."
+        }
+      ],
+      "baseline.0.explain": [
+        {
+          "grade": "pass",
+          "why": "Equal gaps but 40 is only 1/3 more than 30, while 20 is double 10. Correct, though 'only slightly taller' undersells 33%."
+        },
+        {
+          "grade": "pass",
+          "why": "Both pairs differ by 10. Comparing 10/10 with 10/30 shows why only the first pair doubles."
+        }
+      ],
+      "baseline.1.explain": [
+        {
+          "grade": "pass",
+          "why": "Visible 10 and 20: the gap stays true while the doubled look is false. Separates the two readings."
+        },
+        {
+          "grade": "pass",
+          "why": "Subtracting 110 preserves the 10-unit difference while making 120 and 130 look like a 1-to-2 ratio."
+        }
+      ],
+      "baseline.2.explain": [
+        {
+          "grade": "pass",
+          "why": "9 cm vs 10 cm is 1/9 longer, which matches 100 being ≈11% above 90. Correct check."
+        },
+        {
+          "grade": "pass",
+          "why": "The 1 cm increase on a 9 cm base is 1/9, matching the roughly 11% increase from 90 to 100."
+        }
+      ],
+      "bearing.0.explain": [
+        {
+          "grade": "pass",
+          "why": "A quarter turn clockwise moves the village to page-right. The arrow turns too, so the village is still north. Correct and useful."
+        },
+        {
+          "grade": "pass",
+          "why": "The north arrow turns right with the village, so the new page position preserves the village’s direction from the lake."
+        }
+      ],
+      "bearing.1.explain": [
+        {
+          "grade": "pass",
+          "why": "Two clockwise quarter turns send east down, then left; north goes to the bottom. A half turn reverses directions on the page."
+        },
+        {
+          "grade": "pass",
+          "why": "Tracing east through down to left and north through right to down shows how a half turn reverses each page direction."
+        }
+      ],
+      "bearing.2.explain": [
+        {
+          "grade": "pass",
+          "why": "A third landmark checks the orientation. A useful verification step."
+        },
+        {
+          "grade": "pass",
+          "why": "A third landmark lets the learner test the original alignment against another direction and catch a symbol mix-up."
+        }
+      ],
+      "clouds.0.explain": [
+        {
+          "grade": "pass",
+          "why": "Corrects 'warm air rises, so high air is warm': a rising pocket expands and cools. Good misconception check."
+        },
+        {
+          "grade": "pass",
+          "why": "Cooling during the climb explains why the starting warmth need not persist at altitude."
+        }
+      ],
+      "clouds.1.explain": [
+        {
+          "grade": "pass",
+          "why": "Only some vapour condenses, so droplets do not mean all the water is liquid. Supported by 'some' and easy to miss."
+        },
+        {
+          "grade": "pass",
+          "why": "The first droplets use only part of the vapour, so liquid and vapour can still be present together."
+        }
+      ],
+      "clouds.2.explain": [
+        {
+          "grade": "pass",
+          "why": "A few droplets scatter too little to see. A visible cloud needs huge numbers. Explains 'together'."
+        },
+        {
+          "grade": "wrong",
+          "why": "The section gives no visibility threshold to establish that single droplets are too faint or that huge numbers are necessary."
+        }
+      ],
+      "contours.0.explain": [
+        {
+          "grade": "pass",
+          "why": "One label applies along the whole line, so an unlabelled far point is also 250 m. Useful consequence."
+        },
+        {
+          "grade": "weak",
+          "why": "Assigning 250 m to another point simply restates the one-height rule for a contour. There is no further check."
+        }
+      ],
+      "contours.1.explain": [
+        {
+          "grade": "pass",
+          "why": "From 20 to 50 m: four lines but three gaps, so 30 m, not 40. Good fencepost check."
+        },
+        {
+          "grade": "pass",
+          "why": "Four contour lines bound three gaps. The 30 m endpoint difference catches the error of counting a gain for the first line."
+        }
+      ],
+      "contours.2.explain": [
+        {
+          "grade": "pass",
+          "why": "Crowding shows steepness; labels (60→50→40) show a drop. Separates two cues."
+        },
+        {
+          "grade": "pass",
+          "why": "Crowding gives steepness, while the falling 60, 50, 40 m labels supply the direction. Together they identify a steep descent."
+        }
+      ],
+      "eclipse.0.explain": [
+        {
+          "grade": "pass",
+          "why": "A ball off to the side gets light past the edges, so only the patch straight behind stays dark. Useful."
+        },
+        {
+          "grade": "wrong",
+          "why": "Moving sideways can leave the second ball inside the shadow. Its position relative to the shadow edge is missing."
+        }
+      ],
+      "eclipse.1.explain": [
+        {
+          "grade": "pass",
+          "why": "Early in an eclipse the dark edge is Earth's shadow, not a crescent phase. Useful distinction."
+        },
+        {
+          "grade": "pass",
+          "why": "Partial entry puts the leading edge in shadow first, explaining why the darkened area grows as more of the Moon enters."
+        }
+      ],
+      "eclipse.2.explain": [
+        {
+          "grade": "pass",
+          "why": "No tilt means every full Moon crosses the shadow, giving monthly eclipses. A clear counterfactual."
+        },
+        {
+          "grade": "wrong",
+          "why": "Monthly eclipses require alignment at every full Moon. The note never establishes that removing tilt would guarantee this."
+        }
+      ],
+      "framing.0.explain": [
+        {
+          "grade": "pass",
+          "why": "Only the left portrait faces the title; flip the right one. A new design application."
+        },
+        {
+          "grade": "pass",
+          "why": "Only the left portrait initially faces the title. Flipping the right one makes both lines of sight lead inward."
+        }
+      ],
+      "framing.1.explain": [
+        {
+          "grade": "pass",
+          "why": "Two skaters moving toward each other share the gap as lead room; moving apart, it falls behind both. A useful contrast about direction."
+        },
+        {
+          "grade": "pass",
+          "why": "Reversing both skaters makes the same gap switch from ahead of both to behind both."
+        }
+      ],
+      "framing.2.explain": [
+        {
+          "grade": "pass",
+          "why": "Equal-width trims have different effects: removing sky versus the space ahead. Good contrast."
+        },
+        {
+          "grade": "pass",
+          "why": "Removing water ahead of the ferry can suggest an imminent exit. Trimming the same amount of sky leaves that space intact."
+        }
+      ],
+      "mirror.0.explain": [
+        {
+          "grade": "pass",
+          "why": "84+96 = 180; turning 6° into the 96° side makes both 90°. Correct."
+        },
+        {
+          "grade": "pass",
+          "why": "The second angle is 96°. Turning 6° toward it reduces it to 90° while increasing the 84° angle to 90°."
+        }
+      ],
+      "mirror.1.explain": [
+        {
+          "grade": "pass",
+          "why": "Folding along the normal checks equal angles. A practical check."
+        },
+        {
+          "grade": "pass",
+          "why": "Folding along the normal turns equal angles into a visible overlap test and gives a way to check suspect labels."
+        }
+      ],
+      "mirror.2.explain": [
+        {
+          "grade": "pass",
+          "why": "Each ray moves 4° closer, so the angle between them goes from 50° to 42° (shrinks by 8°). Correct."
+        },
+        {
+          "grade": "pass",
+          "why": "Each 25° angle falls to 21°. Counting both 4° changes explains why the separation falls from 50° to 42°."
+        }
+      ],
+      "mixing.0.explain": [
+        {
+          "grade": "pass",
+          "why": "If the yellow moves with the beams, a fixed stain cannot explain it. Useful check."
+        },
+        {
+          "grade": "pass",
+          "why": "Moving both beams while keeping the traced outline fixed gives a direct test of the stain explanation."
+        }
+      ],
+      "mixing.1.explain": [
+        {
+          "grade": "pass",
+          "why": "Two lamps each giving half the green keep the same total, so the spot stays white. Shows that balance depends on amount, not lamp count."
+        },
+        {
+          "grade": "pass",
+          "why": "Two half-strength green beams restore the original green contribution, so the balance can stay white even with four lamps."
+        }
+      ],
+      "mixing.2.explain": [
+        {
+          "grade": "pass",
+          "why": "Red aimed away leaves only green and blue on the wall, so you get cyan with all lamps on. Applies 'which lights remain'."
+        },
+        {
+          "grade": "pass",
+          "why": "Directing red at the ceiling leaves only green and blue at the patch, so cyan is possible with every lamp on."
+        }
+      ],
+      "phases.0.explain": [
+        {
+          "grade": "weak",
+          "why": "Mostly restates the 'except during an eclipse' clause in the quote. No new inference."
+        },
+        {
+          "grade": "pass",
+          "why": "Putting the full Moon in Earth’s shadow explains the eclipse exception by identifying what blocks the usual sunlight."
+        }
+      ],
+      "phases.1.explain": [
+        {
+          "grade": "pass",
+          "why": "Extends the sequence to full and then shrinking. A sound consequence of the changing angle."
+        },
+        {
+          "grade": "pass",
+          "why": "Once the entire lit half faces us, a further change of angle reduces the visible bright area from its maximum."
+        }
+      ],
+      "phases.2.explain": [
+        {
+          "grade": "weak",
+          "why": "Restates the waning/waxing definitions on the visual's shrink-then-grow sequence. Little new."
+        },
+        {
+          "grade": "weak",
+          "why": "The steps apply the two definitions to the exact shrink-then-grow sequence already shown in the visual."
+        }
+      ],
+      "prism.0.explain": [
+        {
+          "grade": "pass",
+          "why": "Given that it exits parallel to its original direction, the exit bend must be 10° anticlockwise to cancel. Correct with the stated given."
+        },
+        {
+          "grade": "pass",
+          "why": "With no turn inside the glass, returning to the original direction requires an opposite 10° turn at the exit."
+        }
+      ],
+      "prism.1.explain": [
+        {
+          "grade": "pass",
+          "why": "Spread is the difference 17°−12°=5°, not a sum. A useful check on how dispersion is measured."
+        },
+        {
+          "grade": "pass",
+          "why": "Both turns are clockwise. Subtracting 12° from 17° gives 5° and avoids counting the shared turn twice."
+        }
+      ],
+      "prism.2.explain": [
+        {
+          "grade": "wrong",
+          "why": "Ambiguous setup: one card with a hole, then 'raise the card' (which card?). It also ignores the teaching point that nothing spreads into colours."
+        },
+        {
+          "grade": "pass",
+          "why": "The 2 cm upward spot shift tells the learner exactly how far and which way to move the hole."
+        }
+      ],
+      "rain.0.explain": [
+        {
+          "grade": "pass",
+          "why": "Removing the slope removes the forced rise. This contrast shows why the mountain matters."
+        },
+        {
+          "grade": "wrong",
+          "why": "Removing the mountain removes slope-driven lifting. A flat plain alone does not establish that nothing pushes air upward."
+        }
+      ],
+      "rain.1.explain": [
+        {
+          "grade": "pass",
+          "why": "10−4=6 units cross. Small droplets stay airborne inside those 6. Correct worked consequence."
+        },
+        {
+          "grade": "pass",
+          "why": "Subtracting 4 from 10 leaves 6 units. Including airborne droplets in the 6 avoids counting all droplets as fallen rain."
+        }
+      ],
+      "rain.2.explain": [
+        {
+          "grade": "pass",
+          "why": "'Less likely, not impossible', so one cloudy day does not disprove the rain shadow. Clear."
+        },
+        {
+          "grade": "pass",
+          "why": "A cloudy afternoon tests the difference between fewer clouds and an absolute ban on clouds in a rain shadow."
+        }
+      ],
+      "rates.0.explain": [
+        {
+          "grade": "pass",
+          "why": "With equal group sizes (20), counts compare fairly: 8/20 > 6/20. A useful boundary case."
+        },
+        {
+          "grade": "pass",
+          "why": "With equal groups of 20, the counts and the shares rank the groups the same way because the divisor is shared."
+        }
+      ],
+      "rates.1.explain": [
+        {
+          "grade": "pass",
+          "why": "9/25 → ×4 → 36/100 = 36%, checked back (36% of 25 = 9). Correct and useful."
+        },
+        {
+          "grade": "pass",
+          "why": "Scaling both terms by four gives 36/100, and taking 36% of 25 recovers the original 9 trainees."
+        }
+      ],
+      "rates.2.explain": [
+        {
+          "grade": "pass",
+          "why": "Equal counts (12 each) with rates of 80% and 50% show that the question picks the measure."
+        },
+        {
+          "grade": "pass",
+          "why": "Both teams have 12 finishers, yet 12/15 gives 80% and 12/24 gives 50%. The answer changes with the measure chosen."
+        }
+      ],
+      "rotation.0.explain": [
+        {
+          "grade": "pass",
+          "why": "A friend standing still sees nothing move, so the motion comes from your turning. Good contrast."
+        },
+        {
+          "grade": "wrong",
+          "why": "The stationary friend can see the person spinning. Saying nothing moves confuses the stationary walls with everything in the scene."
+        }
+      ],
+      "rotation.1.explain": [
+        {
+          "grade": "pass",
+          "why": "One turning Earth shifts every star together, so spacing is unchanged after 3 h. Useful inference."
+        },
+        {
+          "grade": "pass",
+          "why": "A common apparent rotation shifts the whole star pattern while preserving the angles between stars, explaining the unchanged shape."
+        }
+      ],
+      "rotation.2.explain": [
+        {
+          "grade": "pass",
+          "why": "A cloud breaks the trail into two pieces on one arc, and the gap marks the hidden time. Good consequence."
+        },
+        {
+          "grade": "wrong",
+          "why": "The cloud could hide the star until the shutter closes. Two trail segments require the star to reappear during the exposure."
+        }
+      ],
+      "scale.0.explain": [
+        {
+          "grade": "pass",
+          "why": "4 cm = 2 km, so 1 cm = 0.5 km and 3 cm = 1.5 km. Check: 4 cm returns 2 km. Correct, with a useful check."
+        },
+        {
+          "grade": "pass",
+          "why": "Dividing 2 km by 4 cm gives 0.5 km per cm. The 3 cm result of 1.5 km checks against the full bar."
+        }
+      ],
+      "scale.1.explain": [
+        {
+          "grade": "pass",
+          "why": "Lay the bars end to end. Gaps leave road uncounted, so the count and distance come out too low. Correct."
+        },
+        {
+          "grade": "pass",
+          "why": "Starting at each previous endpoint prevents skipped lengths. A gap leaves part of the road out of the measured total."
+        }
+      ],
+      "scale.2.explain": [
+        {
+          "grade": "pass",
+          "why": "3+4+2+3 = 12 < 13 km straight line is impossible, so a record is wrong. Good check."
+        },
+        {
+          "grade": "pass",
+          "why": "Adding the legs gives 12 km. Comparing that with the 13 km straight distance reveals inconsistent records."
+        }
+      ],
+      "shutter.0.explain": [
+        {
+          "grade": "pass",
+          "why": "A delay before exposure adds no light. The 2 s exposure beats 1 s regardless of start time. Good contrast."
+        },
+        {
+          "grade": "pass",
+          "why": "A finishes after 6 seconds but collects light for just 1. B finishes after 2 seconds with twice as much open-shutter time."
+        }
+      ],
+      "shutter.1.explain": [
+        {
+          "grade": "pass",
+          "why": "5 cm out and back overlaps, giving a 5 cm streak for 10 cm travelled. Good inference."
+        },
+        {
+          "grade": "pass",
+          "why": "The return retraces the first 5 cm on the ruler, so 10 cm of travel covers only 5 cm of distinct positions."
+        }
+      ],
+      "shutter.2.explain": [
+        {
+          "grade": "pass",
+          "why": "Each short exposure looks frozen. Only comparing two shots shows the 6 cm (8−2) shift, so a sharp photo does not mean the marble is still."
+        },
+        {
+          "grade": "pass",
+          "why": "The sharp images show a 6 cm shift from 2 to 8 cm, distinguishing sharpness from lack of movement."
+        }
+      ],
+      "trend.0.explain": [
+        {
+          "grade": "pass",
+          "why": "Equal time steps mean equal rises go at the same pace. A doubled interval means a slower rise. Useful consequence."
+        },
+        {
+          "grade": "pass",
+          "why": "Equal rises mean equal average pace only for equal durations. Spreading the same rise over twice as many days changes the comparison."
+        }
+      ],
+      "trend.1.explain": [
+        {
+          "grade": "pass",
+          "why": "Step changes 6+5=11 match end−start 31−20=11. A useful consistency check."
+        },
+        {
+          "grade": "pass",
+          "why": "The two gains of 6 and 5 add to 11, which independently checks against 31 − 20."
+        }
+      ],
+      "trend.2.explain": [
+        {
+          "grade": "pass",
+          "why": "14−5+3=12 cm, 2 cm below the start; it needs more than 2 cm to be an overall rise. Clear contrast with the section."
+        },
+        {
+          "grade": "pass",
+          "why": "The pond ends at 12 cm. It must gain more than the 2 cm deficit to finish higher than 14 cm."
+        }
+      ],
+      "winds.0.explain": [
+        {
+          "grade": "pass",
+          "why": "Air moving from the north-east is a north-east wind. Naming it south-west is the backwards error. Correct."
+        },
+        {
+          "grade": "weak",
+          "why": "The starting direction is supplied. Swapping north and south for north-east and south-west repeats the same naming example."
+        }
+      ],
+      "winds.1.explain": [
+        {
+          "grade": "pass",
+          "why": "South-streaming means wind from the north, so 'west all day' is wrong. Correct."
+        },
+        {
+          "grade": "pass",
+          "why": "At noon a south-streaming flag means air from the north. That single observation refutes the all-day west-wind entry."
+        }
+      ],
+      "winds.2.explain": [
+        {
+          "grade": "pass",
+          "why": "Tracing back from the tip at the town leads to the sea, so the wind comes from the sea even though the arrow points inland."
+        },
+        {
+          "grade": "pass",
+          "why": "It checks the arrow convention and traces the inland tip back to the sea, separating destination from wind origin."
+        }
+      ]
+    }
+  },
+  "totals": {
+    "draft": {
+      "both_pass": 22,
+      "by_reader": [
+        {
+          "missing": 9,
+          "pass": 23,
+          "weak": 14,
+          "wrong": 8
+        },
+        {
+          "missing": 9,
+          "pass": 36,
+          "weak": 3,
+          "wrong": 6
+        }
+      ],
+      "disagreement": 15,
+      "n": 54,
+      "no_result": 9,
+      "wrong": 11
+    },
+    "edited": {
+      "both_pass": 42,
+      "by_reader": [
+        {
+          "pass": 50,
+          "weak": 3,
+          "wrong": 1
+        },
+        {
+          "pass": 45,
+          "weak": 3,
+          "wrong": 6
+        }
+      ],
+      "disagreement": 11,
+      "n": 54,
+      "no_result": 0,
+      "wrong": 7
+    }
+  }
+}

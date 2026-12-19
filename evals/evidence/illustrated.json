@@ -1,0 +1,128 @@
+[
+  {
+    "lesson": "gp-01",
+    "topic": 0,
+    "start": 57,
+    "at": 176,
+    "sha256": "e3bd84d2f38e442133ad81b5c0876808ab553dc0add51312f8c21d576de23574"
+  },
+  {
+    "lesson": "gp-02",
+    "topic": 0,
+    "start": 35,
+    "at": 288,
+    "sha256": "ca757019692aac5037e2d4b11a94bad46a899553ab70839fea16bd9fda63ce69"
+  },
+  {
+    "lesson": "gp-03",
+    "topic": 0,
+    "start": 35,
+    "at": 330,
+    "sha256": "6ca03f7eb0d38e80eb51d16052c48e6b36aa2839607ed2c412401cb765f252fd"
+  },
+  {
+    "lesson": "gp-04",
+    "topic": 2,
+    "start": 456,
+    "at": 577,
+    "sha256": "cb62826a34c7366a147f19e3d6cd433c980b53e0dba495aed4e4b2ab5b2d70ef"
+  },
+  {
+    "lesson": "gp-05",
+    "topic": 0,
+    "start": 38,
+    "at": 365,
+    "sha256": "fa4c58f9160f44cfbaf22068e76efe8808e405c96691d62ba8cdb81d665b06c6"
+  },
+  {
+    "lesson": "gp-06",
+    "topic": 2,
+    "start": 608,
+    "at": 858,
+    "sha256": "e4190b652e597de1d164af538baf6ca4e272a9cf115a46a206b8094c63a559e2"
+  },
+  {
+    "lesson": "threeblue-01",
+    "topic": 0,
+    "start": 172,
+    "at": 275,
+    "sha256": "d46f242d12cb4d605599a32be96aa0a9d50c4069788419fe249684a82acdbf65"
+  },
+  {
+    "lesson": "threeblue-02",
+    "topic": 0,
+    "start": 32,
+    "at": 101,
+    "sha256": "f0f2a9167d0c512f0dedd88db7cd83a468bbe71548c449306748940f618e6ddb"
+  },
+  {
+    "lesson": "threeblue-03",
+    "topic": 0,
+    "start": 150,
+    "at": 202,
+    "sha256": "5514e338e4570481a531bd969564ed39ee2623578f9d7ef3b66727d36e2ea6fc"
+  },
+  {
+    "lesson": "threeblue-04",
+    "topic": 0,
+    "start": 121,
+    "at": 268,
+    "sha256": "63dc6e9bb6b3a914e85c86fd569dadbc19d3d6fa90efb2e65438436daba0c03c"
+  },
+  {
+    "lesson": "threeblue-05",
+    "topic": 0,
+    "start": 87,
+    "at": 166,
+    "sha256": "9114b84a49f586bec72f98f088d617db5af3b366935110c6338792db049d1fed"
+  },
+  {
+    "lesson": "threeblue-06",
+    "topic": 4,
+    "start": 451,
+    "at": 556,
+    "sha256": "02a2dbddc289496458ff757e400c6d15dedf1ca0033921d5969a57dccdd09f42"
+  },
+  {
+    "lesson": "phases",
+    "topic": 0,
+    "start": 0,
+    "at": 10,
+    "sha256": "1829c17d880980b5160ad8a418b81242166b505dd15708d0c1e6e6882481a365"
+  },
+  {
+    "lesson": "contours",
+    "topic": 0,
+    "start": 0,
+    "at": 9,
+    "sha256": "1e928a09646769cad90d37bebc90623f3d5fbabb520f47d6c31e1f0b3bd33d8f"
+  },
+  {
+    "lesson": "prism",
+    "topic": 0,
+    "start": 0,
+    "at": 8,
+    "sha256": "fcb524d366bb7a72c4c05d92a200539a48bf338c2a2c1d8cc306286bede0eea0"
+  },
+  {
+    "lesson": "shutter",
+    "topic": 0,
+    "start": 0,
+    "at": 9,
+    "sha256": "4fcf99588b83e5b57a3faa19aa18cc207f5bd223d666d7fa098be4f2683c6045"
+  },
+  {
+    "lesson": "rain",
+    "topic": 0,
+    "start": 0,
+    "at": 8,
+    "sha256": "e27b7bddec95708b02990691250b30675cbb891485d2c1be311c3f176762db3f"
+  },
+  {
+    "lesson": "rates",
+    "topic": 0,
+    "start": 0,
+    "at": 9,
+    "sha256": "71f610e9b1cd983421155868cea2850751b75af9360876a0806f83db0fcc94a3"
+  }
+]

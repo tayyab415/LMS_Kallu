@@ -1,0 +1,602 @@
+[
+  {
+    "id": "m1-001",
+    "lesson": "tb-a1",
+    "at": 195.0,
+    "kind": "visual",
+    "language": "en",
+    "q": "Show the moment where one ring is unrolled into a thin strip with width two pi r.",
+    "evidence": 19,
+    "why": "Frame shows unrolled ring labelled Rectangle-ish with 2 pi r width."
+  },
+  {
+    "id": "m1-002",
+    "lesson": null,
+    "at": null,
+    "kind": "unknown",
+    "language": "en",
+    "q": "What is the Laplace transform of sin t and how is it derived?",
+    "evidence": null,
+    "why": "No transform content anywhere."
+  },
+  {
+    "id": "m1-003",
+    "lesson": "tb-a1",
+    "at": 387.32,
+    "kind": "concept",
+    "language": "hinglish",
+    "q": "Triangle ka half base times height karke pi r squared kaise nikla?",
+    "evidence": 47,
+    "why": "Cue computes 1/2 base x height = pi 3^2."
+  },
+  {
+    "id": "m1-004",
+    "lesson": "tb-a1",
+    "at": 225.6,
+    "kind": "concept",
+    "language": "hi",
+    "q": "छल्ले को आयत मानने का अनुमान dr छोटा करने पर बेहतर क्यों होता जाता है?",
+    "evidence": 28,
+    "why": "Cue: top and bottom lengths converge as dr shrinks."
+  },
+  {
+    "id": "m1-005",
+    "lesson": null,
+    "at": null,
+    "kind": "unknown",
+    "language": "hinglish",
+    "q": "0/0 form wali limit L'Hospital rule se kaise solve karte hain?",
+    "evidence": null,
+    "why": "No L'Hopital rule in any lesson."
+  },
+  {
+    "id": "m1-006",
+    "lesson": null,
+    "at": null,
+    "kind": "unknown",
+    "language": "hi",
+    "q": "सिम्पसन के एक-तिहाई नियम से निश्चित समाकल का सन्निकट मान कैसे निकालें?",
+    "evidence": null,
+    "why": "No numerical integration rule in any lesson."
+  },
+  {
+    "id": "m1-007",
+    "lesson": "gp-a2",
+    "at": 531.33,
+    "kind": "concept",
+    "language": "hi",
+    "q": "n अनंत होने पर 1/n वाले छोटे पद शून्य क्यों माने जाते हैं?",
+    "evidence": 195,
+    "why": "Cue says the 1/n type terms go to zero as n tends to infinity."
+  },
+  {
+    "id": "m1-008",
+    "lesson": "gp-a1",
+    "at": 717.5,
+    "kind": "visual",
+    "language": "hinglish",
+    "q": "Continuous wale example ka final variance calculation board ke right side pe kahan likha hai, dikhao",
+    "evidence": 143,
+    "why": "Frame shows Var(x) working at bottom right of continuous example board."
+  },
+  {
+    "id": "m1-009",
+    "lesson": "gp-a1",
+    "at": 395.0,
+    "kind": "concept",
+    "language": "en",
+    "q": "In the card drawing problem, why do jack, queen and king all count as ten?",
+    "evidence": 176,
+    "why": "Cue explains face cards are assigned the number 10."
+  },
+  {
+    "id": "m1-010",
+    "lesson": "gp-a1",
+    "at": 112.5,
+    "kind": "visual",
+    "language": "en",
+    "q": "Show the board where the definition splits into a summation branch and an integral branch.",
+    "evidence": 22,
+    "why": "Frame shows definition with circled DRV branching to sum and CRV to integral."
+  },
+  {
+    "id": "m1-011",
+    "lesson": "tb-a2",
+    "at": 235.0,
+    "kind": "visual",
+    "language": "hi",
+    "q": "वह दृश्य दिखाइए जहाँ 4 और 5 सेकंड पर कार की दूरी 30 और 50 मीटर लिखी है",
+    "evidence": 23,
+    "why": "Frame shows 30 m at 4 s, 50 m at 5 s and (50-30)/(5-4)."
+  },
+  {
+    "id": "m1-012",
+    "lesson": "tb-a1",
+    "at": 927.01,
+    "kind": "concept",
+    "language": "hinglish",
+    "q": "Area function ka derivative wapas original graph ka function deta hai, iska naam aur matlab kya hai?",
+    "evidence": 105,
+    "why": "Cue names this back-and-forth the fundamental theorem."
+  },
+  {
+    "id": "m1-013",
+    "lesson": "tb-a1",
+    "at": 455.0,
+    "kind": "visual",
+    "language": "hinglish",
+    "q": "Woh screen dikhao jahan har ring ke liye 2π(0.1)(0.1) jaise terms ki list bani hai",
+    "evidence": 45,
+    "why": "Frame lists 2pi(0.0)(0.1), 2pi(0.1)(0.1) ... 2pi(2.9)(0.1)."
+  },
+  {
+    "id": "m1-014",
+    "lesson": "gp-a1",
+    "at": 567.5,
+    "kind": "visual",
+    "language": "hi",
+    "q": "वह क्षण दिखाइए जब बोर्ड के ऊपरी कोने में गामा फलन वाला सूत्र बॉक्स में लिखा है",
+    "evidence": 113,
+    "why": "Frame shows boxed gamma integral formula at top of board for density example."
+  },
+  {
+    "id": "m1-015",
+    "lesson": "gp-a2",
+    "at": 627.5,
+    "kind": "visual",
+    "language": "hinglish",
+    "q": "End mein board pe final answer lambda power x e power minus lambda over x factorial wala frame dikhao",
+    "evidence": 125,
+    "why": "Frame shows final lines lambda^x/x! e^-lambda on right of board."
+  },
+  {
+    "id": "m1-016",
+    "lesson": null,
+    "at": null,
+    "kind": "unknown",
+    "language": "en",
+    "q": "How do I compute the cross product of two vectors in three dimensions?",
+    "evidence": null,
+    "why": "No vector algebra in any lesson; swapped out an iteration topic that sat near a fixed-point lesson."
+  },
+  {
+    "id": "m1-017",
+    "lesson": "tb-a1",
+    "at": 531.47,
+    "kind": "concept",
+    "language": "en",
+    "q": "How does multiplying velocity by a small time step relate to distance a car covers?",
+    "evidence": 62,
+    "why": "Cue: v times dt gives little distance; summing gives total."
+  },
+  {
+    "id": "m1-018",
+    "lesson": "gp-a1",
+    "at": 312.5,
+    "kind": "visual",
+    "language": "hinglish",
+    "q": "Woh frame dikhao jahan probability table ke neeche mean 2.5 box karke likha hai",
+    "evidence": 62,
+    "why": "Frame shows table problem with boxed mean value under the sum."
+  },
+  {
+    "id": "m1-019",
+    "lesson": "tb-a2",
+    "at": 469.73,
+    "kind": "concept",
+    "language": "hinglish",
+    "q": "Pure math mein derivative ek fixed dt wala ratio kyun nahi hota?",
+    "evidence": 63,
+    "why": "Cue: derivative is what the ratio approaches as dt goes to 0."
+  },
+  {
+    "id": "m1-020",
+    "lesson": "tb-a2",
+    "at": 965.0,
+    "kind": "visual",
+    "language": "hinglish",
+    "q": "Woh scene dikhao jahan 0.1 second mein car ki speed 0.01 meters per second calculate hui",
+    "evidence": 96,
+    "why": "Frame shows (0.1)^3 m / 0.1 s = 0.01 m/s."
+  },
+  {
+    "id": "m1-021",
+    "lesson": "gp-a1",
+    "at": 91.16,
+    "kind": "concept",
+    "language": "en",
+    "q": "In the discrete expectation formula, what does the p of x term actually represent?",
+    "evidence": 39,
+    "why": "Cue names p(x) as the probability mass function for the discrete sum."
+  },
+  {
+    "id": "m1-022",
+    "lesson": "gp-a2",
+    "at": 227.5,
+    "kind": "visual",
+    "language": "hi",
+    "q": "वह बोर्ड दिखाइए जहाँ n = 10000 और p = 0.001 गोले में घेरे गए हैं",
+    "evidence": 45,
+    "why": "Frame shows circled n=10000 and p=0.001 with binomial P(x) lines."
+  },
+  {
+    "id": "m1-023",
+    "lesson": "tb-a2",
+    "at": 889.63,
+    "kind": "concept",
+    "language": "hinglish",
+    "q": "t = 0 pe car ki speed zero aati hai, toh kya car chal rahi hai ya nahi?",
+    "evidence": 116,
+    "why": "Cue: derivative 3t^2 gives 0 at start, setting up the paradox."
+  },
+  {
+    "id": "m1-024",
+    "lesson": null,
+    "at": null,
+    "kind": "unknown",
+    "language": "hinglish",
+    "q": "Lagrange multipliers se constraint ke saath maximum kaise nikalte hain?",
+    "evidence": null,
+    "why": "No constrained optimisation in any lesson."
+  },
+  {
+    "id": "m1-025",
+    "lesson": "tb-a2",
+    "at": 55.0,
+    "kind": "visual",
+    "language": "en",
+    "q": "Show the screen with two clocks contrasting one point in time and multiple points.",
+    "evidence": 5,
+    "why": "Frame shows two clocks: one point in time vs multiple points."
+  },
+  {
+    "id": "m1-026",
+    "lesson": null,
+    "at": null,
+    "kind": "unknown",
+    "language": "hi",
+    "q": "वर्ग तरंग की फूरियर श्रेणी कैसे निकालते हैं?",
+    "evidence": null,
+    "why": "No Fourier series content in any lesson."
+  },
+  {
+    "id": "m1-027",
+    "lesson": null,
+    "at": null,
+    "kind": "unknown",
+    "language": "hi",
+    "q": "काई-वर्ग परीक्षण में स्वतंत्रता की कोटि कैसे तय करते हैं?",
+    "evidence": null,
+    "why": "No hypothesis testing content in any lesson."
+  },
+  {
+    "id": "m1-028",
+    "lesson": "gp-a1",
+    "at": 530.32,
+    "kind": "concept",
+    "language": "hi",
+    "q": "घनत्व फलन वाले सवाल में समाकलन की सीमा शून्य से अनंत क्यों ली गई?",
+    "evidence": 234,
+    "why": "Cue says limits become zero to infinity since x is positive."
+  },
+  {
+    "id": "m1-029",
+    "lesson": "tb-a1",
+    "at": 760.28,
+    "kind": "concept",
+    "language": "hi",
+    "q": "पैराबोला के नीचे क्षेत्रफल वाले फलन का dA/dx लगभग x² के बराबर क्यों है?",
+    "evidence": 87,
+    "why": "Cue: ratio of tiny area change to dx is about x^2."
+  },
+  {
+    "id": "m1-030",
+    "lesson": "gp-a2",
+    "at": 77.5,
+    "kind": "visual",
+    "language": "en",
+    "q": "Show the board with the probability mass function written with x equals zero, one, two.",
+    "evidence": 15,
+    "why": "Frame shows pmf lambda^x e^-lambda / x! for x=0,1,2,... on board."
+  },
+  {
+    "id": "m1-031",
+    "lesson": "gp-a2",
+    "at": 123.455,
+    "kind": "concept",
+    "language": "en",
+    "q": "Why is a factory's defective output a good real-life example for this distribution?",
+    "evidence": 50,
+    "why": "Cue: huge production but very low chance of defects, motivating the rare-event model."
+  },
+  {
+    "id": "m1-032",
+    "lesson": "tb-a2",
+    "at": 617.85,
+    "kind": "concept",
+    "language": "en",
+    "q": "Is ds over dt really a fraction, or what does the d notation signal?",
+    "evidence": 79,
+    "why": "Cue: written as a fraction but means the limiting value."
+  },
+  {
+    "id": "m1-033",
+    "lesson": "tb-a2",
+    "at": 772.64,
+    "kind": "concept",
+    "language": "hi",
+    "q": "t = 2 पर t³ के ग्राफ की स्पर्श रेखा का ढलान 12 कैसे निकला?",
+    "evidence": 99,
+    "why": "Cue: tangent slope at t=2 equals 3 times 2 squared, 12."
+  },
+  {
+    "id": "m1-034",
+    "lesson": null,
+    "at": null,
+    "kind": "unknown",
+    "language": "en",
+    "q": "How do I apply Bayes' theorem to update a probability after new evidence?",
+    "evidence": null,
+    "why": "No conditional/posterior probability content in any of the 12 caption tracks."
+  },
+  {
+    "id": "m1-035",
+    "lesson": "gp-a1",
+    "at": 422.5,
+    "kind": "visual",
+    "language": "en",
+    "q": "Show the board where the card values one through ten are written in a row.",
+    "evidence": 84,
+    "why": "Frame shows x row 1..10 drawn for the 13-card problem."
+  },
+  {
+    "id": "m1-036",
+    "lesson": "tb-a2",
+    "at": 286.81,
+    "kind": "concept",
+    "language": "hi",
+    "q": "स्पीडोमीटर असल में गति कैसे मापता है, क्या वह बहुत छोटे समय अंतराल का उपयोग करता है?",
+    "evidence": 43,
+    "why": "Cue: speedometer measures distance between 3 and 3.01 seconds."
+  },
+  {
+    "id": "m1-037",
+    "lesson": null,
+    "at": null,
+    "kind": "unknown",
+    "language": "hinglish",
+    "q": "Least squares se regression line y on x kaise fit karte hain?",
+    "evidence": null,
+    "why": "No regression or least squares in any lesson."
+  },
+  {
+    "id": "m1-038",
+    "lesson": "tb-a2",
+    "at": 415.0,
+    "kind": "visual",
+    "language": "hinglish",
+    "q": "Distance graph pe t = 7 ke paas red bar aur s(t+dt) − s(t) formula wala frame dikhao",
+    "evidence": 41,
+    "why": "Frame shows red bar at t=7 and ds/dt(t) = s(t+dt)-s(t) with dt=0.01."
+  },
+  {
+    "id": "m1-039",
+    "lesson": "gp-a1",
+    "at": 707.199,
+    "kind": "concept",
+    "language": "hinglish",
+    "q": "Gamma 3 wala correction kya tha, E of x square finally half kaise bana?",
+    "evidence": 307,
+    "why": "Cue corrects denominator to 2^3 giving 8 and E(x^2)=1/2."
+  },
+  {
+    "id": "m1-040",
+    "lesson": "tb-a2",
+    "at": 545.0,
+    "kind": "visual",
+    "language": "en",
+    "q": "Show the tangent line frame stating dt is neither infinitely small nor zero.",
+    "evidence": 54,
+    "why": "Frame shows tangent with 'dt is not infinitely small', 'dt is not 0'."
+  },
+  {
+    "id": "m1-041",
+    "lesson": "gp-a2",
+    "at": 352.5,
+    "kind": "visual",
+    "language": "hinglish",
+    "q": "Binomial pmf ke neeche q = 1 - p circle kiya hua wala board dikhao",
+    "evidence": 70,
+    "why": "Frame shows P(x)=nCx p^x q^(n-x) with circled q=1-p and nCx being written."
+  },
+  {
+    "id": "m1-042",
+    "lesson": "gp-a2",
+    "at": 582.5,
+    "kind": "visual",
+    "language": "hi",
+    "q": "वह दृश्य दिखाइए जहाँ (1 − λ/n) की घात n और घात −x वाली सीमाएँ अलग लिखी हैं",
+    "evidence": 116,
+    "why": "Frame shows lecturer pointing at two separated limit factors."
+  },
+  {
+    "id": "m1-043",
+    "lesson": "tb-a1",
+    "at": 815.0,
+    "kind": "visual",
+    "language": "hi",
+    "q": "वह फ्रेम दिखाइए जहाँ A(3.001) − A(3) को 0.001 से भाग देकर 3² के बराबर लिखा है",
+    "evidence": 81,
+    "why": "Frame shows (A(3.001)-A(3))/0.001 approx 3^2."
+  },
+  {
+    "id": "m1-044",
+    "lesson": "gp-a2",
+    "at": 522.5,
+    "kind": "visual",
+    "language": "en",
+    "q": "Show where the product of n terms is rewritten with factors like one minus one over n.",
+    "evidence": 104,
+    "why": "Frame shows expansion with (1-1/n)...(1-(x-1)/n) and lambda^x/n^x."
+  },
+  {
+    "id": "m1-045",
+    "lesson": "gp-a2",
+    "at": 589.005,
+    "kind": "concept",
+    "language": "hinglish",
+    "q": "Limit lene ke baad e ki power minus lambda wala term kahan se aata hai?",
+    "evidence": 216,
+    "why": "Cue (noisy ASR) states the limit equals e to the power minus lambda."
+  },
+  {
+    "id": "m1-046",
+    "lesson": "tb-a1",
+    "at": 855.0,
+    "kind": "visual",
+    "language": "hinglish",
+    "q": "Wavy f(x) graph pe dA/dx ≈ f(x) aur dx → 0 pe better hone wala frame dikhao",
+    "evidence": 85,
+    "why": "Frame shows general f(x) curve, dA/dx approx f(x), gets better as dx->0."
+  },
+  {
+    "id": "m1-047",
+    "lesson": "gp-a1",
+    "at": 217.5,
+    "kind": "visual",
+    "language": "hi",
+    "q": "बोर्ड पर दाईं ओर प्रसरण का सूत्र खोलकर लिखा गया हिस्सा दिखाइए",
+    "evidence": 43,
+    "why": "Frame shows variance expansion lines being written on right panel."
+  },
+  {
+    "id": "m1-048",
+    "lesson": "gp-a2",
+    "at": 350.825,
+    "kind": "concept",
+    "language": "en",
+    "q": "How is n choose x written using factorials in this limiting proof?",
+    "evidence": 135,
+    "why": "Cue gives nCx as n factorial over x factorial and (n-x) factorial."
+  },
+  {
+    "id": "m1-049",
+    "lesson": "tb-a1",
+    "at": 145.73,
+    "kind": "concept",
+    "language": "en",
+    "q": "Why does cutting the disc into concentric rings make sense for finding its area?",
+    "evidence": 16,
+    "why": "Cue: rings respect the circle's symmetry."
+  },
+  {
+    "id": "m1-050",
+    "lesson": "gp-a1",
+    "at": 184.519,
+    "kind": "concept",
+    "language": "hi",
+    "q": "प्रसरण का शॉर्टकट सूत्र E(x²) माइनस माध्य का वर्ग कैसे आता है, विस्तार करके समझाइए",
+    "evidence": 82,
+    "why": "Cue starts expanding (x - xbar)^2 to justify the variance shortcut."
+  },
+  {
+    "id": "m1-051",
+    "lesson": "gp-a2",
+    "at": 156.375,
+    "kind": "concept",
+    "language": "hi",
+    "q": "दिन में हज़ार शब्द टाइप करने वाले व्यक्ति के उदाहरण से गलतियों की संभावना कैसे समझाई?",
+    "evidence": 64,
+    "why": "Cue introduces person typing about 1000 words with small mistake probability."
+  },
+  {
+    "id": "m1-052",
+    "lesson": "tb-a1",
+    "at": 555.0,
+    "kind": "visual",
+    "language": "en",
+    "q": "Show the bell-shaped velocity graph filled with thin rectangles under a moving car.",
+    "evidence": 55,
+    "why": "Frame shows v(t)dt rectangles under a bump curve with car above."
+  },
+  {
+    "id": "m1-053",
+    "lesson": "tb-a2",
+    "at": 214.95,
+    "kind": "concept",
+    "language": "en",
+    "q": "Why can't a single photo of a car tell you how fast it is going?",
+    "evidence": 30,
+    "why": "Cue: a snapshot in an instant gives no speed information."
+  },
+  {
+    "id": "m1-054",
+    "lesson": "tb-a1",
+    "at": 295.0,
+    "kind": "visual",
+    "language": "hi",
+    "q": "वह दृश्य दिखाइए जहाँ पतली आयताकार पट्टियाँ r अक्ष पर एक-दूसरे के बगल में खड़ी हैं",
+    "evidence": 29,
+    "why": "Frame shows upright rectangles rising along r axis from 0 to 3."
+  },
+  {
+    "id": "m1-055",
+    "lesson": null,
+    "at": null,
+    "kind": "unknown",
+    "language": "en",
+    "q": "Can you explain how to find the eigenvalues of a 2 by 2 matrix?",
+    "evidence": null,
+    "why": "No matrix or eigen content anywhere."
+  },
+  {
+    "id": "m1-056",
+    "lesson": "gp-a2",
+    "at": 298.215,
+    "kind": "concept",
+    "language": "hinglish",
+    "q": "Binomial ko limit mein le jaane ke liye n aur p pe kaunsi conditions chahiye?",
+    "evidence": 116,
+    "why": "Cue (noisy ASR) states n should go to infinity and p near zero."
+  },
+  {
+    "id": "m1-057",
+    "lesson": null,
+    "at": null,
+    "kind": "unknown",
+    "language": "hinglish",
+    "q": "Integration by parts mein ILATE rule se first function kaise choose karte hain?",
+    "evidence": null,
+    "why": "No integration by parts in any lesson."
+  },
+  {
+    "id": "m1-058",
+    "lesson": "gp-a1",
+    "at": 276.76,
+    "kind": "concept",
+    "language": "hinglish",
+    "q": "Table wale question mein kaise pata chalega ki random variable discrete hai ya continuous?",
+    "evidence": 127,
+    "why": "Cue says the tabulated variable is discrete because values jump with gaps."
+  },
+  {
+    "id": "m1-059",
+    "lesson": null,
+    "at": null,
+    "kind": "unknown",
+    "language": "hi",
+    "q": "कार्ल पियर्सन का सहसंबंध गुणांक कैसे निकालते हैं, एक उदाहरण के साथ समझाइए",
+    "evidence": null,
+    "why": "No correlation content in any lesson."
+  },
+  {
+    "id": "m1-060",
+    "lesson": "tb-a2",
+    "at": 755.0,
+    "kind": "visual",
+    "language": "hi",
+    "q": "वह फ्रेम दिखाइए जहाँ 3(2)² के बाद वाले पदों के नीचे Contains dt लिखा है",
+    "evidence": 75,
+    "why": "Frame shows 3(2)^2 + 3(2)dt + dt^2 with brace 'Contains dt'."
+  }
+]

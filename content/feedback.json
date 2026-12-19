@@ -1,0 +1,650 @@
+{
+  "aperture.0.quiz": [
+    [
+      null,
+      "A narrower opening cuts the light reaching the sensor, so a dark indoor photo would only get darker.",
+      "Exposing longer would brighten the photo, but the question rules it out because a longer exposure brings back the blur."
+    ],
+    [
+      "The photo is already too light, and a longer exposure adds more light. The question also keeps the time fixed.",
+      "A wider opening lets more light through in the same time, pushing a bright beach photo further towards white.",
+      null
+    ]
+  ],
+  "aperture.1.quiz": [
+    [
+      "Treat the number as the bottom of a fraction. 1/11 is smaller than 1/5.6, so f/11 is the narrower opening.",
+      "Different numbers on the same lens mean different openings. A quick check shows 1/5.6 and 1/11 are not equal.",
+      null
+    ],
+    [
+      "Compare the fractions for the same lens. One eighth is half of one quarter, so the opening gets narrower.",
+      null,
+      "The lesson shows f/4 and f/8 as two different circles on one lens, so the number describes the opening size."
+    ]
+  ],
+  "aperture.2.quiz": [
+    [
+      "Narrowing the opening further lets even less light through, which deepens the darkness instead of recovering it.",
+      "A shorter exposure gives the sensor less time to collect light, so the image would darken further.",
+      null
+    ],
+    [
+      "More time open adds light, so a longer exposure brightens the shot. The risk to the outline comes from movement.",
+      "Even a narrow aperture lets light in. The problem is how far the bus moves during the longer exposure.",
+      null
+    ]
+  ],
+  "baseline.0.quiz": [
+    [
+      "12 is only 4 more than 8, which makes it one and a half times. Doubling means adding another full 8.",
+      "A bar reaching 8 would match the first bar exactly, which shows an equal amount rather than twice as much.",
+      null
+    ],
+    [
+      null,
+      "15 and 30 are different values, so equal bars would hide the gap. From zero, each height should track its value.",
+      "If larger values were stretched more, readers could not compare lengths. Check that 30 divided by 15 is 2, not 3."
+    ]
+  ],
+  "baseline.1.quiz": [
+    [
+      "Doubling the bar length doubles just the portion above 40. Doubling the full value of 50 would give 100.",
+      null,
+      "A shared line helps only when it sits at zero. Here it sits at 40 and hides that much of each bar."
+    ],
+    [
+      "Moving the starting line changes the visible lengths. Subtract 85 from each value to find the new lengths.",
+      "Almost equal bars would have a ratio near one. These lengths are 5 and 15, a ratio of three.",
+      null
+    ]
+  ],
+  "baseline.2.quiz": [
+    [
+      "Colour can draw the eye, but it cannot double a bar's length. Look at where each bar begins.",
+      "Width can change the appearance of a bar. To check a claim about its height, trace it back to the axis.",
+      null
+    ],
+    [
+      "The labels still read 90 and 100. Only the starting line moved, so no value was corrected.",
+      "For the gap to grow, the values would need to move apart. Subtract 90 from 100 before and after.",
+      null
+    ]
+  ],
+  "bearing.0.quiz": [
+    [
+      "The top edge points north only on a north-up map. Here the arrow points down, so the top edge faces south.",
+      null,
+      "The map's north arrow already gives the direction. A compass helps on the ground, but on paper the arrow settles it."
+    ],
+    [
+      "The top edge faces north only when the map is held north-up. Turn it a quarter turn and the top faces elsewhere.",
+      "Arrows on different maps face different ways, depending on how each map is turned. Kiran skipped checking it, so the risk stays.",
+      null
+    ]
+  ],
+  "bearing.1.quiz": [
+    [
+      null,
+      "Towards you is where a clockwise turn would send east. Anticlockwise carries the right edge the other way round.",
+      "Reaching your left would take half a turn. A quarter turn moves east only to the next edge, not the opposite one."
+    ],
+    [
+      "Anticlockwise lifts the right side towards the far edge of the desk. Try it with a sheet of paper to check.",
+      null,
+      "Half a turn would carry east right across to the left side. The bottom is only a quarter of the way round."
+    ]
+  ],
+  "bearing.2.quiz": [
+    [
+      "Top facing ahead would place the bridge in front of you on the map. On the ground it lies behind you.",
+      null,
+      "Facing right sets the map's up direction across your path. On the ground, tower and bridge lie straight ahead and behind."
+    ],
+    [
+      "A quarter turn sets the two places one above the other. On the ground they sit side by side.",
+      "Having both places on the map is not enough. Right now the map shows them swapped, left for right.",
+      null
+    ]
+  ],
+  "clouds.0.quiz": [
+    [
+      null,
+      "Pressure falls as the air rises. With less pressure around the pocket, it can spread out instead of shrinking.",
+      "Lower pressure lets rising air spread out, and spreading air cools, so neither its size nor its warmth stays fixed."
+    ],
+    [
+      "Only one pocket keeps its starting temperature. Expansion cools the rising one as the pressure around it falls.",
+      "The claim that rising air heats up reverses the effect. Rising air expands, and expanding air cools.",
+      null
+    ]
+  ],
+  "clouds.1.quiz": [
+    [
+      null,
+      "The cold surface meets humid air on the outside. The water can collect there even if the glass stays sealed.",
+      "Any ice sits inside the glass, not on its outside. The drops gather where humid air touches the cold surface."
+    ],
+    [
+      null,
+      "Glass does not leak, and the same glass is used both days. Only the surrounding air changes, so look there.",
+      "Melting speed does not explain where drops come from. The glass is equally cold both days, so look at the air."
+    ]
+  ],
+  "clouds.2.quiz": [
+    [
+      "Sunlight makes droplets show up, as a bright cloud does. Without droplets there is nothing for the light to scatter off.",
+      "Rain is unnecessary for a cloud to become visible. Even tiny droplets hanging in the air can scatter light.",
+      null
+    ],
+    [
+      "If vapour looked white by itself, the clear gap near the spout would look white too. It stays see-through.",
+      null,
+      "The plume comes straight out of the kettle, so it is made of water. The question is what form it takes."
+    ]
+  ],
+  "contours.0.quiz": [
+    [
+      null,
+      "Position on the page shows direction, not height. On this map, height comes only from the contour lines.",
+      "Distance to the summit can vary along a curved contour. Its height stays fixed even where it curves inward."
+    ],
+    [
+      null,
+      "Climbing would mean crossing onto higher lines. A trail that never leaves its line crosses none, on either side of the hill.",
+      "A curve only changes the trail's direction. With no lines crossed, walkers gain no height however far they go."
+    ]
+  ],
+  "contours.1.quiz": [
+    [
+      null,
+      "Forty-five is three intervals of 15 metres. The question asks about two intervals, so count only two steps up.",
+      "Fifteen is the rise across one interval, from 100 to 115. A second interval adds another 15 metres on top."
+    ],
+    [
+      "Sixty metres lies uphill of the 40-metre line. Going downhill, each line crossed takes away 10 metres.",
+      "Thirty-eight subtracts one metre for each line. Here each line marks a 10-metre step down.",
+      null
+    ]
+  ],
+  "contours.2.quiz": [
+    [
+      "Spacing does show steepness. Crowded lines pack the same rise into less ground, which makes that side steeper.",
+      null,
+      "Height changing over a short distance is what makes a slope steep. That describes the harder climb, not the gentler one."
+    ],
+    [
+      null,
+      "Shorter here means the same rise squeezed into 1 km. More climb in each stretch makes a path steeper, not gentler.",
+      "Both walks gain the same height, but B takes three times the distance. Compare the average rise per kilometre."
+    ]
+  ],
+  "eclipse.0.quiz": [
+    [
+      null,
+      "Light from the west falls on the tree's western side. The blocked patch lies on the tree's far side.",
+      "A shadow falls straight down only when the light is overhead. A low Sun throws a long shadow along the ground."
+    ],
+    [
+      null,
+      "Being nearby leaves many directions open. Two equally close spacecraft on opposite sides can have completely different sunlight.",
+      "Between Earth and the Sun nothing blocks the sunlight. That spot faces the light directly, so the craft would stay lit."
+    ]
+  ],
+  "eclipse.1.quiz": [
+    [
+      "With the Moon in the middle, it sits nearest the Sun and stays lit. Earth's shadow then points away from it.",
+      null,
+      "From the side, Earth's shadow misses the Moon entirely. Sun, Earth and Moon must line up for the shadow to land."
+    ],
+    [
+      "Behind the Sun, the Moon would be on the opposite side from Earth's shadow. Follow the sunlight past Earth.",
+      null,
+      "Ravi's version darkens Earth, while a lunar eclipse darkens the Moon. Look for what could shade the Moon."
+    ]
+  ],
+  "eclipse.2.quiz": [
+    [
+      null,
+      "A full Moon in both months gives two chances. Only one of those paths actually crosses the shadow.",
+      "Riding higher takes the June Moon clear of the shadow. An eclipse needs the Moon inside the shadow, not above it."
+    ],
+    [
+      "Earth casts its shadow away from the Sun. The Moon can reach that shadow only near full Moon.",
+      null,
+      "Then every month would have a lunar eclipse, yet most months have none. Check the Moon's tilted path."
+    ]
+  ],
+  "framing.0.quiz": [
+    [
+      "The person faces left, away from the right edge. Eyes tend to follow a gaze, so they move into the picture.",
+      null,
+      "Nothing in the scene points upwards. Trace a line along the person's gaze and it runs sideways across the frame."
+    ],
+    [
+      "A subject facing right sends viewers' eyes towards the right edge, which is away from a temple on the left.",
+      "A subject facing the lens points their gaze out at the viewer, so it leads eyes nowhere near the temple.",
+      null
+    ]
+  ],
+  "framing.1.quiz": [
+    [
+      "Even spacing treats both sides alike, but a moving cyclist needs more room on the side they are heading towards.",
+      null,
+      "The left side is where the cyclist has already been. Space there shows the past path, not where the cyclist can go."
+    ],
+    [
+      "Notice the bow almost touching the left edge. The boat seems about to sail out of the picture, whatever space sits behind.",
+      null,
+      "Filling the frame also removes the room ahead, so the boat would seem about to leave the picture."
+    ]
+  ],
+  "framing.2.quiz": [
+    [
+      "Wide space ahead gives the runner somewhere to go, which feels open and easy rather than tense.",
+      null,
+      "A runner in the centre still has room ahead. Compare that with a foot almost touching the front edge."
+    ],
+    [
+      null,
+      "A walker touching the edge ahead seems ready to step out of the picture, which builds tension instead of calm.",
+      "With every gap behind, the walker is crowded against the edge ahead. That squeezed look reads as tense, not relaxed."
+    ]
+  ],
+  "mirror.0.quiz": [
+    [
+      "A line up the wall lies flat along the glass. The normal sticks straight out from it, like a nail driven in.",
+      null,
+      "A slanting line meets the glass at some odd angle. The normal must meet it square, at a right angle."
+    ],
+    [
+      null,
+      "A line drawn flat on the glass runs along it, not away from it. Picture a pencil standing upright on the glass.",
+      "The slant changes from one ray to the next. The normal depends only on the mirror, so it stays fixed."
+    ]
+  ],
+  "mirror.1.quiz": [
+    [
+      "Measure from the normal, not the surface. Also, the reflected ray crosses to the far side of the normal.",
+      null,
+      "Forty-eight doubles the angle. The ray leaves at a matching angle, so the number should stay the same."
+    ],
+    [
+      "Sixty degrees is measured from the surface. Convert it to the normal first, since the two lines are 90 degrees apart.",
+      "A ray leaving parallel to the mirror would skim along the glass. Leaving and arriving angles from the normal must match.",
+      null
+    ]
+  ],
+  "mirror.2.quiz": [
+    [
+      "The reflected ray is not fixed. It tracks the incoming ray, so a new arriving angle means a new leaving angle.",
+      "Eighty would mean the reflection swings outward as the ray moves in. The leaving angle copies the arriving one instead.",
+      null
+    ],
+    [
+      null,
+      "The reflected angle changes whenever the incoming angle changes. Tilt a torch at a mirror and watch the bright spot move.",
+      "Moving it closer pulls the reflection closer too, the opposite of what you want. Both angles always shift the same way."
+    ]
+  ],
+  "mixing.0.quiz": [
+    [
+      "In the lesson, yellow needs green light alongside red. Without green in the overlap, that yellow patch cannot form.",
+      "The green lamp is one of the pair. The other lamp needs to supply red light to produce yellow.",
+      null
+    ],
+    [
+      null,
+      "The gap gets no lamp light at all, so it stays dark. Colour from mixing appears only where light lands.",
+      "Each patch gets light from just one lamp. Red alone looks red and green alone looks green, however faint."
+    ]
+  ],
+  "mixing.1.quiz": [
+    [
+      null,
+      "That pair alone would make the page look yellow. Something is still missing before the mix can look white.",
+      "The lesson's screen makes every colour by combining coloured light. A white page is one more mix, not a separate white lamp."
+    ],
+    [
+      "Raising all three by the same share keeps their ratio, so the tint just gets brighter. The shares themselves must change.",
+      null,
+      "With blue off, red and green leave a yellow centre. White needs all three lamps on together."
+    ]
+  ],
+  "mixing.2.quiz": [
+    [
+      "Cyan comes from green and blue. With blue switched off, that pair no longer meets in the centre.",
+      null,
+      "White needs red, green and blue together. Losing one lamp changes the mix, so the colour must change too."
+    ],
+    [
+      null,
+      "Switching off one of three lamps still leaves two beams landing there. The centre goes dark only with no beams at all.",
+      "Cyan appears only when red is the lamp switched off. Each missing lamp leaves a different pair and a different colour."
+    ]
+  ],
+  "phases.0.quiz": [
+    [
+      "Outside an eclipse, sunlight reaches half the Moon. A crescent shows how little of that half faces us.",
+      "The Moon does not shrink to a sliver and regrow. The dark part is still there, just unlit from our view.",
+      null
+    ],
+    [
+      "The drawing shows only what reflects sunlight towards us. The rest of the Moon is still there.",
+      null,
+      "The Moon reflects sunlight. The thin bright part shows where we see reflected light on a whole Moon."
+    ]
+  ],
+  "phases.1.quiz": [
+    [
+      "Away from eclipses, sunlight still reaches half the Moon. Imagine moving to see that half from a new angle.",
+      null,
+      "Look at which part grows in our view. We see more of the sunlit half without the Moon changing size."
+    ],
+    [
+      "A brighter lamp lights the same half more strongly. The lit shape would glow more but keep the same outline each night.",
+      null,
+      "Enlarging a ball changes the size of both halves together. It cannot change the fraction of the lit half facing you."
+    ]
+  ],
+  "phases.2.quiz": [
+    [
+      "Crescents can come after half Moons too. Saturday came later and showed less light, so the order of the nights settles it.",
+      "One half Moon alone cannot settle it, but here there is a second night. Compare Monday with Saturday to see the change.",
+      null
+    ],
+    [
+      null,
+      "After full Moon, the bright part shrinks through half on its way to a crescent. So half can mean waning too.",
+      "A sliver grows into a half Moon before it reaches full. A half Moon seen on the way up is waxing."
+    ]
+  ],
+  "prism.0.quiz": [
+    [
+      null,
+      "Bending happens at a boundary, not only in glass. A spoon dipped in water looks bent right at the surface.",
+      "The beam first changes material where it enters the pond. It reaches that boundary before it gets near the bottom."
+    ],
+    [
+      null,
+      "Leaving is a second boundary, but the beam already met one on the way in. The first bend belongs there.",
+      "Inside flat glass the material stays the same, so nothing new turns the beam. Bends belong where the material changes."
+    ]
+  ],
+  "prism.1.quiz": [
+    [
+      "Bending the most carries violet farthest from the original path. The colour that stays nearest is the one that bends least.",
+      "If all colours bent alike, they would leave together and no band would appear. The spread shows they bend by different amounts.",
+      null
+    ],
+    [
+      "The incoming beam already contains many wavelengths. The glass sends those wavelengths in different directions as they bend.",
+      null,
+      "Shine one white beam in a dark room and the band still appears. The colours travel in with that beam."
+    ]
+  ],
+  "prism.2.quiz": [
+    [
+      null,
+      "One wavelength still bends at slanted glass. What it lacks is other colours to spread, not the bend itself.",
+      "A rainbow needs several colours to separate. A pure green beam carries just one, so nothing fans out."
+    ],
+    [
+      null,
+      "Spreading into a band needs each colour to bend by its own amount. So bending definitely happened here.",
+      "One wavelength leaves as one colour. Seeing several colours come out means several colours went in."
+    ]
+  ],
+  "rain.0.quiz": [
+    [
+      null,
+      "The air has already started climbing on the east side. Cooling can begin well before it reaches the top.",
+      "The question puts the rising air on the east slope. The descent on the west side misses that cooling step."
+    ],
+    [
+      "An east wind would climb the east slope first. The air in this example starts climbing on the west side.",
+      "A wind running along the ridge would miss the climb described here. Trace the air uphill from the west.",
+      null
+    ]
+  ],
+  "rain.1.quiz": [
+    [
+      null,
+      "Little rain means the air kept most of its moisture. That air crosses the top still fairly wet.",
+      "The same incoming wind can leave with different amounts of water. Count how much rain each slope removed from the air."
+    ],
+    [
+      "The far side is the drier one. Heavy rain on the wind-facing slope already shows that side gets plenty.",
+      null,
+      "Rain that falls reaches the ground on that slope. It cannot travel on with the air over the top."
+    ]
+  ],
+  "rain.2.quiz": [
+    [
+      "The west side gets the climbing, cooling air that drops rain. That makes it the wetter side, not the drier one.",
+      "The same air does cross, but it changes on the way. It loses water as rain in the west and arrives drier.",
+      null
+    ],
+    [
+      "The air has climbed over a ridge. It lost some moisture as rain and now heads downhill.",
+      null,
+      "Rising, cooling air is what forms droplets and rain. It makes a slope wetter, so it cannot explain a dry one."
+    ]
+  ],
+  "rates.0.quiz": [
+    [
+      "More finishers can come from a bigger group. Divide each count by its group size before comparing.",
+      null,
+      "Even totals say nothing about the share. Check 6 out of 12 against 8 out of 20 as fractions."
+    ],
+    [
+      null,
+      "A larger club can have more finishers and a lower rate. 30 of 300 is a smaller share than 20 of 40.",
+      "Time measures speed, not how often people finished. A rate needs finishers counted against starters."
+    ]
+  ],
+  "rates.1.quiz": [
+    [
+      "Raw wins ignore that one team played twice as many games. Divide each win count by games played first.",
+      null,
+      "Losses are still raw counts tied to different numbers of games, so they carry the same problem as wins."
+    ],
+    [
+      "A smaller group can have any pass rate. Three of five and thirty of fifty both give 60 percent.",
+      null,
+      "The larger group also had ten times as many people. Scale 3 of 5 up by ten to get 30 of 50."
+    ]
+  ],
+  "rates.2.quiz": [
+    [
+      "Group size alone says nothing about how many finished. A huge group could still have very few finishers.",
+      "18 is more than 12, but it comes from a group three times bigger. Raw counts favour larger groups.",
+      null
+    ],
+    [
+      "A rate tells what share finished, not how many certificates to print. Each certificate goes to one person.",
+      "Class size includes students who did not finish. The 42 non-finishers in the bigger class need no certificates.",
+      null
+    ]
+  ],
+  "rotation.0.quiz": [
+    [
+      "If the tree circled the ride, someone beside the ride would see it completing laps too. Only riders see that sweep.",
+      null,
+      "Moving ground would carry the tree past everyone, not just riders. Step off the ride and the sweeping stops at once."
+    ],
+    [
+      null,
+      "The room was still the whole time, so once the camera stops nothing is left to make the walls drift.",
+      "A reverse drift would need the camera to turn back the other way. A camera that stops simply holds one view."
+    ]
+  ],
+  "rotation.1.quiz": [
+    [
+      "East to west is what we see now, while Earth turns west to east. Reverse the spin and the drift reverses too.",
+      null,
+      "Reversing the spin flips which way the stars drift. It does not bend their path into loops around the horizon."
+    ],
+    [
+      "Even on a windless night Earth still turns. A breeze cannot explain the regular nightly drift.",
+      "Turning together at the same rate and in the same direction would keep those stars fixed in our view.",
+      null
+    ]
+  ],
+  "rotation.2.quiz": [
+    [
+      null,
+      "Earth turns at a steady rate, so these stars drift at the same speed in both photos. Compare how long each recorded.",
+      "Darkness changes how the sky looks, not how far each star drifts. Trail length tracks how much of the drift was recorded."
+    ],
+    [
+      "Five minutes records half the drift of ten minutes, so the trails would shrink rather than grow.",
+      "Swinging the camera smears everything, the skyline included. A still camera keeps the skyline sharp while the stars keep drifting.",
+      null
+    ]
+  ],
+  "scale.0.quiz": [
+    [
+      "Five kilometres is a whole bar. The lake covers only half a bar, so it must be narrower than that.",
+      "Ten kilometres would need two full bars. Half a bar means dividing the bar's distance, not doubling it.",
+      null
+    ],
+    [
+      null,
+      "On this map one kilometre is only half a bar. The strip spans a whole bar, so read the whole bar's distance.",
+      "Centimetres give the length on paper. A sign needs ground distance, and the scale bar converts one into the other."
+    ]
+  ],
+  "scale.1.quiz": [
+    [
+      "Seven comes from adding 4 and 3. Each of the four bars adds 3 kilometres, so count 3 kilometres four times.",
+      "Four is the number of bars, not the distance. Each bar stands for 3 kilometres, so convert every bar.",
+      null
+    ],
+    [
+      "Ten bars would cover 20 km, four times the plan. To find the number of bars, divide the distance by 2 km.",
+      null,
+      "Five bars treats each bar as 1 km. At 2 km per bar, five bars reach 10 km, double the plan."
+    ]
+  ],
+  "scale.2.quiz": [
+    [
+      null,
+      "Five kilometres is the straight shortcut between the ends. The path bends, so you walk both stretches in full.",
+      "Twelve adds the shortcut to the two stretches. You walk only the stretches, so leave the straight line out."
+    ],
+    [
+      "A straight line equals the walk only on a straight trail. Every bend adds distance that a single straight measure misses.",
+      "A straight line is the shortest way between two ends. A winding trail can only be longer, never shorter.",
+      null
+    ]
+  ],
+  "shutter.0.quiz": [
+    [
+      null,
+      "A shorter opening gives the sensor less time to gather light, so the dim room comes out even darker.",
+      "With no extra lamps and the same timing, the sensor gathers the same light, so the photo stays dark."
+    ],
+    [
+      "Light keeps arriving the whole time the shutter is open, so extra time adds brightness instead of balancing it.",
+      "If timing had no effect, every shutter setting would collect equal light. Each extra moment actually lets in more.",
+      null
+    ]
+  ],
+  "shutter.1.quiz": [
+    [
+      null,
+      "Equal time only gives equal distances at the same speed. The quicker cyclist travels farther during that time.",
+      "A slower cyclist covers less ground before the shutter closes. Their image spreads over a shorter distance."
+    ],
+    [
+      "Speed is equal, but time open is not. Blur grows with how far the car travels while the shutter stays open.",
+      null,
+      "At 1/500 second the car travels less distance than at 1/30 second. Less movement means a shorter blur."
+    ]
+  ],
+  "shutter.2.quiz": [
+    [
+      null,
+      "A shorter exposure lets light in for less time, so the picture tends to get darker, not brighter.",
+      "Unchanged brightness would require the same amount of light. With less time open, the sensor collects less."
+    ],
+    [
+      null,
+      "Cutting the time also cuts the light reaching the sensor, and dusk is already dim, so the dog looks dark.",
+      "A long exposure does gather light, but the running dog crosses the frame meanwhile and turns into a streak."
+    ]
+  ],
+  "trend.0.quiz": [
+    [
+      null,
+      "One step would land on 2 March if each step meant a day. The next label is 8 March.",
+      "21 days runs from the first date to the last, across three steps. Divide it by the number of steps."
+    ],
+    [
+      "Only the first step, 1 to 2 March, is one day. Subtract each pair of neighbouring dates to check the rest.",
+      "Equal spacing on the page can hide unequal time. Trust the dates on the labels before comparing the distances.",
+      null
+    ]
+  ],
+  "trend.1.quiz": [
+    [
+      "22 comes from adding 7 and 15, which gives a total. A change needs the gap between end and start.",
+      "The line rises, so the change should be positive. A negative result comes from taking the end away from the start.",
+      null
+    ],
+    [
+      "A falling line gives a negative change. Ending minus starting here is 16 minus 25, which is below zero.",
+      null,
+      "Adding gives 41, yet the line never got near 41. A change measures the gap between 25 and 16."
+    ]
+  ],
+  "trend.2.quiz": [
+    [
+      "One dip does not decide the whole path. Compare only the first and last points to judge the overall direction.",
+      null,
+      "Moving both ways is normal for a line. No change would need the end to match the start, but this ends higher."
+    ],
+    [
+      "Recovering to 45 still leaves the line 5 below where it began. No change would need a return to 50.",
+      null,
+      "The last stretch rises, but the period runs from 50 to 45. Judge by the end points, not the final move."
+    ]
+  ],
+  "winds.0.quiz": [
+    [
+      "West is where this air is heading. Wind names point back to the starting side, so check where the air began.",
+      "This air moves along an east to west line and never involves the south, so a south name cannot fit.",
+      null
+    ],
+    [
+      null,
+      "Wind names give the starting side. A north wind heads south, so a south wind must head the other way.",
+      "A wind name does carry direction, the side it starts from. The lesson's north wind arrives from the north and heads south."
+    ]
+  ],
+  "winds.1.quiz": [
+    [
+      "Air from the west would push the free end east, not north. Turn the flag's direction around to find the starting side.",
+      "An east wind carries a flag westwards. This flag points north, so look at the compass point directly behind it.",
+      null
+    ],
+    [
+      "Nothing in the scene pushes the smoke sideways. Smoke and the flag ride the same moving air.",
+      null,
+      "Air arriving from the west carries smoke away from the west. Downwind is where the flag's free end points."
+    ]
+  ],
+  "winds.2.quiz": [
+    [
+      "The arrow runs north to south, so its tail is on the north side. East is not on that line.",
+      null,
+      "South is where the air is going, as the key says. Trace back to the arrow's tail to find its start."
+    ],
+    [
+      "Maps do not all follow one rule. If this key shows where air is going, every reading would come out backwards.",
+      "This swaps one untested rule for another. On a map whose arrows show where air comes from, reversing turns every reading around.",
+      null
+    ]
+  ]
+}

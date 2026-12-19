@@ -1,0 +1,219 @@
+{
+  "baseline": "visual",
+  "by_kind": {
+    "en": {
+      "a": {
+        "first": 17,
+        "last": 18,
+        "selected": 18,
+        "visual": 13
+      },
+      "b": {
+        "first": 16,
+        "last": 18,
+        "selected": 18,
+        "visual": 16
+      },
+      "joint": {
+        "first": 16,
+        "last": 18,
+        "selected": 18,
+        "visual": 13
+      },
+      "n": 18,
+      "no_consensus_line": 0,
+      "set_agreement": 12
+    },
+    "hi": {
+      "a": {
+        "first": 12,
+        "last": 17,
+        "selected": 17,
+        "visual": 14
+      },
+      "b": {
+        "first": 13,
+        "last": 16,
+        "selected": 18,
+        "visual": 16
+      },
+      "joint": {
+        "first": 11,
+        "last": 16,
+        "selected": 17,
+        "visual": 14
+      },
+      "n": 18,
+      "no_consensus_line": 0,
+      "set_agreement": 12
+    },
+    "hinglish": {
+      "a": {
+        "first": 14,
+        "last": 17,
+        "selected": 18,
+        "visual": 14
+      },
+      "b": {
+        "first": 17,
+        "last": 18,
+        "selected": 18,
+        "visual": 14
+      },
+      "joint": {
+        "first": 14,
+        "last": 17,
+        "selected": 18,
+        "visual": 14
+      },
+      "n": 18,
+      "no_consensus_line": 0,
+      "set_agreement": 13
+    },
+    "visual": {
+      "a": {
+        "first": 35,
+        "last": 35,
+        "selected": 53,
+        "visual": 53
+      },
+      "b": {
+        "first": 32,
+        "last": 29,
+        "selected": 54,
+        "visual": 54
+      },
+      "joint": {
+        "first": 31,
+        "last": 25,
+        "selected": 53,
+        "visual": 53
+      },
+      "n": 54,
+      "no_consensus_line": 0,
+      "set_agreement": 35
+    }
+  },
+  "controls": {
+    "a": {
+      "absent_matched": 6,
+      "matched": 12,
+      "qualified": true,
+      "sha256": "02a69bf2b1f4885b269018b04986f7096e44cb7169762ee18e9fc8caf1221e0a",
+      "total": 12
+    },
+    "b": {
+      "absent_matched": 6,
+      "matched": 11,
+      "qualified": true,
+      "sha256": "7390cba5acc51b4180db715322a4b42ebe2af139722f55bc94a76968bcec1076",
+      "total": 12
+    }
+  },
+  "gates": {
+    "categories": true,
+    "controls": true,
+    "gain": true,
+    "total": true
+  },
+  "groups": {
+    "earlier": {
+      "a": {
+        "first": 5,
+        "last": 11,
+        "selected": 10,
+        "visual": 4
+      },
+      "b": {
+        "first": 1,
+        "last": 13,
+        "selected": 9,
+        "visual": 11
+      },
+      "joint": {
+        "first": 0,
+        "last": 10,
+        "selected": 5,
+        "visual": 3
+      },
+      "n": 52,
+      "no_consensus_line": 39,
+      "set_agreement": 36
+    },
+    "primary": {
+      "a": {
+        "first": 78,
+        "last": 87,
+        "selected": 106,
+        "visual": 94
+      },
+      "b": {
+        "first": 78,
+        "last": 81,
+        "selected": 108,
+        "visual": 100
+      },
+      "joint": {
+        "first": 72,
+        "last": 76,
+        "selected": 106,
+        "visual": 94
+      },
+      "n": 108,
+      "no_consensus_line": 0,
+      "set_agreement": 72
+    },
+    "returned": {
+      "a": {
+        "first": 70,
+        "last": 78,
+        "selected": 97,
+        "visual": 85
+      },
+      "b": {
+        "first": 69,
+        "last": 72,
+        "selected": 98,
+        "visual": 91
+      },
+      "joint": {
+        "first": 65,
+        "last": 68,
+        "selected": 97,
+        "visual": 85
+      },
+      "n": 98,
+      "no_consensus_line": 0,
+      "set_agreement": 67
+    },
+    "unlabelled": {
+      "a": {
+        "first": 1,
+        "last": 1,
+        "selected": 1,
+        "visual": 1
+      },
+      "b": {
+        "first": 1,
+        "last": 2,
+        "selected": 2,
+        "visual": 2
+      },
+      "joint": {
+        "first": 1,
+        "last": 1,
+        "selected": 1,
+        "visual": 1
+      },
+      "n": 19,
+      "no_consensus_line": 16,
+      "set_agreement": 18
+    }
+  },
+  "interval": [
+    5.0,
+    20.0
+  ],
+  "ledger": "078731081b369d484ebb91793802148386923a8e80aff377a89d08011ed7fa4e",
+  "paired_delta": 12
+}

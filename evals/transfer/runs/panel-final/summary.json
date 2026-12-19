@@ -1,0 +1,57 @@
+{
+  "candidate": {
+    "displayed": 26,
+    "early_checks": 45,
+    "input_tokens": 86374,
+    "median_ms": 10178.5,
+    "negative_cases": 12,
+    "negative_displays": 0,
+    "opportunities": 36,
+    "output_tokens": 42184,
+    "p95_ms": 13550,
+    "receipt_count": 76,
+    "requests": 80,
+    "status": {
+      "displayed": 26,
+      "interrupted": 3,
+      "transport": 1,
+      "withheld": 18
+    }
+  },
+  "original": {
+    "displayed": 34,
+    "early_checks": 48,
+    "input_tokens": 39555,
+    "median_ms": 2101.0,
+    "negative_cases": 12,
+    "negative_displays": 0,
+    "opportunities": 36,
+    "output_tokens": 10288,
+    "p95_ms": 4254,
+    "receipt_count": 47,
+    "requests": 48,
+    "status": {
+      "displayed": 34,
+      "transport": 1,
+      "withheld": 13
+    }
+  },
+  "screened": {
+    "displayed": 16,
+    "early_checks": 48,
+    "input_tokens": 53276,
+    "median_ms": 3302.5,
+    "negative_cases": 12,
+    "negative_displays": 0,
+    "opportunities": 36,
+    "output_tokens": 12128,
+    "p95_ms": 5275,
+    "receipt_count": 68,
+    "requests": 70,
+    "status": {
+      "displayed": 16,
+      "transport": 2,
+      "withheld": 30
+    }
+  }
+}

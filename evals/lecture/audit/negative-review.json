@@ -1,0 +1,642 @@
+{
+  "ld124": {
+    "status": "likely_absent",
+    "why": "The lecturer integrates e^(at) in continuous time. I found no Z-transform sum for a^n or any other sequence.",
+    "evidence": [
+      {
+        "lesson": "gp-01",
+        "at": 390
+      }
+    ]
+  },
+  "ld125": {
+    "status": "likely_absent",
+    "why": "The lecturer splits a square wave into +1 and −1 intervals for a Laplace integral. He never calculates Fourier coefficients.",
+    "evidence": [
+      {
+        "lesson": "gpt-07",
+        "at": 495
+      },
+      {
+        "lesson": "gpt-07",
+        "at": 560
+      }
+    ]
+  },
+  "ld126": {
+    "status": "likely_absent",
+    "why": "The step delays a function and introduces e^(−as) as a multiplier. The lecturer never identifies it as the transform of a Dirac impulse.",
+    "evidence": [
+      {
+        "lesson": "gp-03",
+        "at": 230
+      },
+      {
+        "lesson": "gpw-12",
+        "at": 370
+      }
+    ]
+  },
+  "ld127": {
+    "status": "likely_absent",
+    "why": "The scaling exercise assumes 1/(s√(1+s²)), with an extra factor of 1/s. Neither scaling example identifies the transform of J₀(t).",
+    "evidence": [
+      {
+        "lesson": "gpt-08",
+        "at": 295
+      },
+      {
+        "lesson": "gpt-08",
+        "at": 410
+      }
+    ]
+  },
+  "ld128": {
+    "status": "likely_absent",
+    "why": "The lecturer mentions beta while using a gamma integral to find the mean of an exponential distribution. He gives no gamma ratio for beta.",
+    "evidence": [
+      {
+        "lesson": "gps-13",
+        "at": 220
+      },
+      {
+        "lesson": "gps-13",
+        "at": 240
+      },
+      {
+        "lesson": "gp-01",
+        "at": 250
+      }
+    ]
+  },
+  "ld129": {
+    "status": "likely_absent",
+    "why": "The examples invert Laplace transforms by convolution and division by s. I found no contour integral or residue calculation.",
+    "evidence": [
+      {
+        "lesson": "gp-06",
+        "at": 60
+      },
+      {
+        "lesson": "gp-05",
+        "at": 400
+      }
+    ]
+  },
+  "ld130": {
+    "status": "likely_absent",
+    "why": "Substituting t = x² in the Laplace integral for cos(√t)/√t would give a Gaussian cosine integral. The lesson stops at the Laplace result.",
+    "evidence": [
+      {
+        "lesson": "gp-01",
+        "at": 910
+      },
+      {
+        "lesson": "gp-01",
+        "at": 1050
+      }
+    ]
+  },
+  "ld131": {
+    "status": "likely_absent",
+    "why": "Eigenvalues appear in a chapter list. The 2×2 determinant example computes ad − bc without forming or solving a characteristic polynomial.",
+    "evidence": [
+      {
+        "lesson": "threeblue-03",
+        "at": 635
+      },
+      {
+        "lesson": "threeblue-06",
+        "at": 510
+      }
+    ]
+  },
+  "ld132": {
+    "status": "likely_absent",
+    "why": "The lectures show a projection and an already orthonormal pair. Neither subtracts a projection and normalizes the remaining vector.",
+    "evidence": [
+      {
+        "lesson": "tbt-09",
+        "at": 110
+      },
+      {
+        "lesson": "tbw-12",
+        "at": 280
+      }
+    ]
+  },
+  "ld133": {
+    "status": "likely_absent",
+    "why": "The lectures explain a rotation followed by a shear and the meaning of rank. Neither factors a matrix into singular vectors and a diagonal matrix.",
+    "evidence": [
+      {
+        "lesson": "threeblue-04",
+        "at": 230
+      },
+      {
+        "lesson": "tbt-07",
+        "at": 505
+      }
+    ]
+  },
+  "ld134": {
+    "status": "likely_absent",
+    "why": "The 3×3 examples multiply matrices or use Cramer’s rule. The lecturer points elsewhere for elimination and never constructs triangular factors.",
+    "evidence": [
+      {
+        "lesson": "threeblue-05",
+        "at": 214
+      },
+      {
+        "lesson": "tbt-07",
+        "at": 45
+      },
+      {
+        "lesson": "tbw-12",
+        "at": 710
+      }
+    ]
+  },
+  "ld135": {
+    "status": "likely_absent",
+    "why": "A matrix rotates space about the y-axis. The graphics example discusses composing rotations without covering quaternions or gimbal lock.",
+    "evidence": [
+      {
+        "lesson": "threeblue-05",
+        "at": 166
+      },
+      {
+        "lesson": "threeblue-05",
+        "at": 230
+      }
+    ]
+  },
+  "ld136": {
+    "status": "likely_absent",
+    "why": "Both lectures derive standard deviations, one for a uniform law and one for an exponential law. Neither uses a standard normal table.",
+    "evidence": [
+      {
+        "lesson": "gps-12",
+        "at": 550
+      },
+      {
+        "lesson": "gps-13",
+        "at": 930
+      }
+    ]
+  },
+  "ld137": {
+    "status": "uncertain",
+    "why": "The captions suggest ILATE. The lecturer differentiates the polynomial in products with sine or an exponential, without stating the general LIATE order.",
+    "evidence": [
+      {
+        "lesson": "gp-06",
+        "at": 930
+      },
+      {
+        "lesson": "gpt-07",
+        "at": 330
+      },
+      {
+        "lesson": "gpt-07",
+        "at": 630
+      }
+    ]
+  },
+  "ld138": {
+    "status": "likely_absent",
+    "why": "The diagonal example uses a product to find the determinant. The eigenvalue preview gives no explanation of why their sum equals the trace.",
+    "evidence": [
+      {
+        "lesson": "threeblue-06",
+        "at": 470
+      },
+      {
+        "lesson": "threeblue-03",
+        "at": 635
+      }
+    ]
+  },
+  "ld139": {
+    "status": "likely_absent",
+    "why": "The power rule gives the first derivative of xⁿ. The lesson never takes the nth derivative of (x²−1)ⁿ to construct a Legendre polynomial.",
+    "evidence": [
+      {
+        "lesson": "tbs-03",
+        "at": 470
+      },
+      {
+        "lesson": "tbs-03",
+        "at": 550
+      }
+    ]
+  },
+  "ld140": {
+    "status": "likely_absent",
+    "why": "A slide uses Euler’s formula in a Laplace example. Neither the slide nor the unit circle shows how to take powers in polar form using De Moivre’s theorem.",
+    "evidence": [
+      {
+        "lesson": "gp-02",
+        "at": 320
+      },
+      {
+        "lesson": "tbs-03",
+        "at": 790
+      }
+    ]
+  },
+  "ld141": {
+    "status": "likely_absent",
+    "why": "The symmetry argument concerns real dot products. The eigenvalue preview gives no proof that Hermitian matrices have real eigenvalues.",
+    "evidence": [
+      {
+        "lesson": "tbt-09",
+        "at": 155
+      },
+      {
+        "lesson": "threeblue-03",
+        "at": 635
+      }
+    ]
+  },
+  "lt002": {
+    "status": "likely_absent",
+    "why": "The wave travels away from the driven end with a delay of x/c. No example shows why a fixed end inverts a returning pulse.",
+    "evidence": [
+      {
+        "lesson": "gpw-12",
+        "at": 370
+      },
+      {
+        "lesson": "gpw-12",
+        "at": 680
+      }
+    ]
+  },
+  "lt007": {
+    "status": "likely_absent",
+    "why": "The two densities appear in separate lessons. Neither shows how to invert an exponential distribution function to turn a uniform draw into a waiting time.",
+    "evidence": [
+      {
+        "lesson": "gps-12",
+        "at": 190
+      },
+      {
+        "lesson": "gps-13",
+        "at": 90
+      },
+      {
+        "lesson": "gps-13",
+        "at": 660
+      }
+    ]
+  },
+  "lt010": {
+    "status": "likely_absent",
+    "why": "The fuse problem asks about at most five defects in a box of 200. It never tracks the order of draws without replacement.",
+    "evidence": [
+      {
+        "lesson": "gps-05",
+        "at": 740
+      },
+      {
+        "lesson": "gps-05",
+        "at": 800
+      }
+    ]
+  },
+  "lt012": {
+    "status": "likely_absent",
+    "why": "The lecturer drives one end sinusoidally and keeps the solution bounded at infinity. There is no interior mass or calculation of reflected amplitude.",
+    "evidence": [
+      {
+        "lesson": "gpw-12",
+        "at": 510
+      },
+      {
+        "lesson": "gpw-12",
+        "at": 580
+      },
+      {
+        "lesson": "gpw-12",
+        "at": 680
+      }
+    ]
+  },
+  "lt021": {
+    "status": "likely_absent",
+    "why": "The lecturer assumes a repair rate of 1/2 and conditions on a job lasting over nine hours. He never estimates the rate from unfinished jobs.",
+    "evidence": [
+      {
+        "lesson": "gps-13",
+        "at": 580
+      },
+      {
+        "lesson": "gps-13",
+        "at": 680
+      }
+    ]
+  },
+  "lt026": {
+    "status": "likely_absent",
+    "why": "The volume example projects a vector onto the common normal. It leaves out how to choose the vector connecting skew lines and why this gives their distance.",
+    "evidence": [
+      {
+        "lesson": "tbw-10",
+        "at": 345
+      },
+      {
+        "lesson": "tbw-11",
+        "at": 635
+      }
+    ]
+  },
+  "lt028": {
+    "status": "likely_absent",
+    "why": "The 3×2 example shows a plane of reachable outputs. The lessons on solving equations cover square systems and give no best fit for an output off that plane.",
+    "evidence": [
+      {
+        "lesson": "tbt-08",
+        "at": 120
+      },
+      {
+        "lesson": "tbt-07",
+        "at": 690
+      },
+      {
+        "lesson": "tbw-12",
+        "at": 100
+      }
+    ]
+  },
+  "lt030": {
+    "status": "likely_absent",
+    "why": "The Poisson examples count defects. The telephone example models call duration. Neither combines independent arrival counts.",
+    "evidence": [
+      {
+        "lesson": "gps-05",
+        "at": 140
+      },
+      {
+        "lesson": "gps-13",
+        "at": 1080
+      }
+    ]
+  },
+  "lt042": {
+    "status": "likely_absent",
+    "why": "The heat problems specify conditions at the ends of one interval. Neither matches temperature and heat flow at a joint between two materials.",
+    "evidence": [
+      {
+        "lesson": "gpw-11",
+        "at": 520
+      },
+      {
+        "lesson": "gpw-11",
+        "at": 750
+      }
+    ]
+  },
+  "lt045": {
+    "status": "likely_absent",
+    "why": "One example relates a cube’s volume to its side length. Neither it nor the chain rule example connects airflow to a sphere’s changing radius.",
+    "evidence": [
+      {
+        "lesson": "tbs-03",
+        "at": 350
+      },
+      {
+        "lesson": "tbs-04",
+        "at": 840
+      }
+    ]
+  },
+  "lt051": {
+    "status": "likely_absent",
+    "why": "The binomial formula counts successes in a fixed number of trials. The exponential mean concerns continuous time. Neither counts rolls until a first six.",
+    "evidence": [
+      {
+        "lesson": "gps-05",
+        "at": 420
+      },
+      {
+        "lesson": "gps-13",
+        "at": 270
+      }
+    ]
+  },
+  "lt054": {
+    "status": "likely_absent",
+    "why": "For both a half-sine pulse and a square wave, the lecturer integrates over a period with a Laplace weight. He never extracts the first Fourier coefficient.",
+    "evidence": [
+      {
+        "lesson": "gpt-07",
+        "at": 90
+      },
+      {
+        "lesson": "gpt-07",
+        "at": 150
+      },
+      {
+        "lesson": "gpt-07",
+        "at": 495
+      }
+    ]
+  },
+  "lt062": {
+    "status": "likely_absent",
+    "why": "The lecturer mentions heat flow in two dimensions, then solves equations in one spatial dimension. I found no temperature map for a plate with a heated edge.",
+    "evidence": [
+      {
+        "lesson": "gpw-11",
+        "at": 110
+      },
+      {
+        "lesson": "gpw-11",
+        "at": 820
+      }
+    ]
+  },
+  "lt067": {
+    "status": "likely_absent",
+    "why": "The 3D-to-2D example uses a linear map that preserves parallelism. I found no camera projection with a vanishing point.",
+    "evidence": [
+      {
+        "lesson": "tbt-08",
+        "at": 180
+      },
+      {
+        "lesson": "threeblue-03",
+        "at": 205
+      }
+    ]
+  },
+  "lt077": {
+    "status": "likely_absent",
+    "why": "The nine-hour and ten-hour thresholds concern a single repair. The example never compares two machines’ completion times.",
+    "evidence": [
+      {
+        "lesson": "gps-13",
+        "at": 580
+      },
+      {
+        "lesson": "gps-13",
+        "at": 730
+      }
+    ]
+  },
+  "lt080": {
+    "status": "likely_absent",
+    "why": "One calculation expands cosine into a series. The sine examples use local approximations without a Taylor error bound or a rule for choosing the term count.",
+    "evidence": [
+      {
+        "lesson": "gp-01",
+        "at": 910
+      },
+      {
+        "lesson": "tbs-03",
+        "at": 970
+      },
+      {
+        "lesson": "tbs-07",
+        "at": 750
+      }
+    ]
+  },
+  "lt083": {
+    "status": "likely_absent",
+    "why": "The lecturer discusses pixels in an animation and rank as output dimension. Neither example explains how many singular values to retain in a photo.",
+    "evidence": [
+      {
+        "lesson": "threeblue-01",
+        "at": 555
+      },
+      {
+        "lesson": "tbt-07",
+        "at": 505
+      }
+    ]
+  },
+  "lt085": {
+    "status": "likely_absent",
+    "why": "The lecturer substitutes a position and time into a continuous heat solution. He never updates a grid point using neighbouring temperatures.",
+    "evidence": [
+      {
+        "lesson": "gpw-11",
+        "at": 810
+      },
+      {
+        "lesson": "gpw-11",
+        "at": 840
+      }
+    ]
+  },
+  "lt109": {
+    "status": "likely_absent",
+    "why": "The lecturer discusses solutions and the null space when the determinant is zero. He never uses a pseudoinverse to pick the shortest solution.",
+    "evidence": [
+      {
+        "lesson": "tbt-07",
+        "at": 450
+      },
+      {
+        "lesson": "tbt-07",
+        "at": 640
+      },
+      {
+        "lesson": "tbw-12",
+        "at": 170
+      }
+    ]
+  },
+  "lt112": {
+    "status": "uncertain",
+    "why": "The zoom shows a tangent direction on the circle without isolating y. The lecturer uses it to differentiate sine and gives no equation of the tangent.",
+    "evidence": [
+      {
+        "lesson": "tbs-03",
+        "at": 930
+      },
+      {
+        "lesson": "tbs-03",
+        "at": 950
+      },
+      {
+        "lesson": "tbs-03",
+        "at": 970
+      }
+    ]
+  },
+  "lt119": {
+    "status": "likely_absent",
+    "why": "The third arrow tests whether the span grows. The lecturer never subtracts both projections from that arrow and normalizes what remains.",
+    "evidence": [
+      {
+        "lesson": "threeblue-02",
+        "at": 430
+      },
+      {
+        "lesson": "threeblue-02",
+        "at": 470
+      },
+      {
+        "lesson": "tbw-12",
+        "at": 280
+      }
+    ]
+  },
+  "lt121": {
+    "status": "likely_absent",
+    "why": "One spring illustrates oscillation. The equations each track a single function, with no coupled system or calculation of normal mode frequencies.",
+    "evidence": [
+      {
+        "lesson": "tbs-03",
+        "at": 50
+      },
+      {
+        "lesson": "tbs-07",
+        "at": 620
+      },
+      {
+        "lesson": "gpt-09",
+        "at": 750
+      }
+    ]
+  },
+  "lt124": {
+    "status": "likely_absent",
+    "why": "The spring plot illustrates a limit. The forced equations use fixed parameters. None shows how the resonance peak changes with damping.",
+    "evidence": [
+      {
+        "lesson": "gpt-09",
+        "at": 450
+      },
+      {
+        "lesson": "gpt-09",
+        "at": 750
+      },
+      {
+        "lesson": "tbs-07",
+        "at": 620
+      }
+    ]
+  },
+  "lt127": {
+    "status": "likely_absent",
+    "why": "The step switches on a continuous-time signal in a Laplace transform. I found no sampled staircase or Z-transform sum.",
+    "evidence": [
+      {
+        "lesson": "gp-03",
+        "at": 65
+      },
+      {
+        "lesson": "gp-03",
+        "at": 230
+      },
+      {
+        "lesson": "gpw-12",
+        "at": 340
+      }
+    ]
+  }
+}

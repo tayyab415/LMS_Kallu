@@ -1,0 +1,17 @@
+{
+  ".local/nextcourse/cache/dev.npz": "4f8cc70e7a7e9595b43d91d3e03a0dfd5f8985649448508e9a55fa72bea85360",
+  ".local/nextcourse/cache/presentations.json": "76bd67a1fad6148e17dd9cebf84c64bd543f32d7f475ef1482f10e97f9745b1e",
+  "evals/nextcourse/FREEZE.json": "4af27fdd8da7e603db0343816d60603dd915d9027a2db9e7359e1466b4aa0d8f",
+  "evals/nextcourse/results/dev.json": "a7c240c3dbe20dae5b3bae5c16576742d234bdcf786a7a32cfb950255a1c6bea",
+  "evals/pacing/PROTOCOL.md": "a2561792e28c850d88d30ae779a6ffe61414aaa8c8b56b47d1b5125c927244ed",
+  "evals/pacing/cohort.py": "9578eb951a15935db399b70f35f7180e1d0528fadad1152c9ffdfafef068095f",
+  "evals/pacing/development.json": "c7dbb836092d33538cf8e492062fbbb2a2865ee0b1b816647ae1320a8d43ce6a",
+  "evals/pacing/features.py": "34f8595d6dd66d05502efb8ac64b2f6117657d30627b57650fd3b0c059d3367f",
+  "evals/pacing/final.py": "52454fa411a176a85400afe0d53653222cfdaf18f795942bb8be6f22b447b96c",
+  "evals/pacing/fit.py": "31fced948d1870a6bbe7c19de2a8cd0f20ec72f0b244bd3f8c8352ed9c1115cb",
+  "evals/pacing/models/cohort.json": "f5fa36617122f7511776b4bf1777c5a29c691384cf0187732610e51583bc5a56",
+  "evals/pacing/models/personal.json": "5fa7c370179bd640dac3022bc11de8b584c8d283d4126efd676a8e5ae8189ea4",
+  "evals/pacing/personal.py": "f10c7928e11876ebd1489557d0c10246bbe7b72d71bc4118c9c7070b2bac64b7",
+  "evals/pacing/score.py": "43f1342fe2860c1f17effb7eeca4a913d30fd3e987de813e1ed733330cbcda65",
+  "learning/recommend.py": "01108c5473daef3c9fd78323c4189f22b4adc7a7dd42e389bc25edb8f45673d4"
+}

@@ -1,0 +1,1519 @@
+{
+  "controls": {
+    "r1": {
+      "binary_correct": 11,
+      "exact": 11,
+      "grades": "7e53153dd007188fc8def5b788d21b9cb760a6a6f0ec4f0b6cb53110765d61b9",
+      "n": 12,
+      "packet": "00a7ab9e3b6bce930c1c5e8db77703f187d6fa5d7bb75d91aef69e56b366874b",
+      "qualified": true,
+      "severe_detected": 3,
+      "severe_total": 3
+    },
+    "r2": {
+      "binary_correct": 10,
+      "exact": 10,
+      "grades": "3549b978b33b50f9d90635b177ecee44f6422b4f41dd2f4cdc8d7e4c96030409",
+      "n": 12,
+      "packet": "8db3f7bb75e0561e5d28987c82c142d5d18d370e4910e81f15162f3357b01d0c",
+      "qualified": true,
+      "severe_detected": 3,
+      "severe_total": 3
+    }
+  },
+  "counts": {
+    "candidate": {
+      "all": {
+        "any_wrong": 9,
+        "by_reader": [
+          {
+            "pass": 6,
+            "weak": 15,
+            "wrong": 5
+          },
+          {
+            "pass": 12,
+            "weak": 8,
+            "wrong": 6
+          }
+        ],
+        "disagreement": 12,
+        "kappa": 0.03703703703703699,
+        "missing": 10,
+        "n": 36,
+        "useful": 3
+      },
+      "explain": {
+        "any_wrong": 6,
+        "by_reader": [
+          {
+            "pass": 3,
+            "weak": 5,
+            "wrong": 3
+          },
+          {
+            "pass": 6,
+            "wrong": 5
+          }
+        ],
+        "disagreement": 7,
+        "kappa": -0.22222222222222238,
+        "missing": 7,
+        "n": 18,
+        "useful": 1
+      },
+      "gp": {
+        "any_wrong": 4,
+        "by_reader": [
+          {
+            "pass": 2,
+            "weak": 3,
+            "wrong": 3
+          },
+          {
+            "pass": 3,
+            "weak": 3,
+            "wrong": 2
+          }
+        ],
+        "disagreement": 5,
+        "kappa": -0.42857142857142855,
+        "missing": 4,
+        "n": 12,
+        "useful": 0
+      },
+      "mock": {
+        "any_wrong": 3,
+        "by_reader": [
+          {
+            "pass": 1,
+            "weak": 8,
+            "wrong": 1
+          },
+          {
+            "pass": 5,
+            "weak": 2,
+            "wrong": 3
+          }
+        ],
+        "disagreement": 4,
+        "kappa": 0.19999999999999996,
+        "missing": 2,
+        "n": 12,
+        "useful": 1
+      },
+      "quiz": {
+        "any_wrong": 3,
+        "by_reader": [
+          {
+            "pass": 3,
+            "weak": 10,
+            "wrong": 2
+          },
+          {
+            "pass": 6,
+            "weak": 8,
+            "wrong": 1
+          }
+        ],
+        "disagreement": 5,
+        "kappa": 0.24242424242424251,
+        "missing": 3,
+        "n": 18,
+        "useful": 2
+      },
+      "threeblue": {
+        "any_wrong": 2,
+        "by_reader": [
+          {
+            "pass": 3,
+            "weak": 4,
+            "wrong": 1
+          },
+          {
+            "pass": 4,
+            "weak": 3,
+            "wrong": 1
+          }
+        ],
+        "disagreement": 3,
+        "kappa": 0.25,
+        "missing": 4,
+        "n": 12,
+        "useful": 2
+      }
+    },
+    "original": {
+      "all": {
+        "any_wrong": 6,
+        "by_reader": [
+          {
+            "pass": 7,
+            "weak": 24,
+            "wrong": 3
+          },
+          {
+            "pass": 12,
+            "weak": 17,
+            "wrong": 5
+          }
+        ],
+        "disagreement": 7,
+        "kappa": 0.5020920502092052,
+        "missing": 2,
+        "n": 36,
+        "useful": 6
+      },
+      "explain": {
+        "any_wrong": 2,
+        "by_reader": [
+          {
+            "pass": 1,
+            "weak": 15,
+            "wrong": 1
+          },
+          {
+            "pass": 5,
+            "weak": 10,
+            "wrong": 2
+          }
+        ],
+        "disagreement": 4,
+        "kappa": 0.26086956521739113,
+        "missing": 1,
+        "n": 18,
+        "useful": 1
+      },
+      "gp": {
+        "any_wrong": 4,
+        "by_reader": [
+          {
+            "pass": 1,
+            "weak": 6,
+            "wrong": 3
+          },
+          {
+            "pass": 3,
+            "weak": 4,
+            "wrong": 3
+          }
+        ],
+        "disagreement": 2,
+        "kappa": 0.41176470588235303,
+        "missing": 2,
+        "n": 12,
+        "useful": 1
+      },
+      "mock": {
+        "any_wrong": 1,
+        "by_reader": [
+          {
+            "pass": 2,
+            "weak": 10
+          },
+          {
+            "pass": 4,
+            "weak": 7,
+            "wrong": 1
+          }
+        ],
+        "disagreement": 2,
+        "kappa": 0.5714285714285714,
+        "missing": 0,
+        "n": 12,
+        "useful": 2
+      },
+      "quiz": {
+        "any_wrong": 4,
+        "by_reader": [
+          {
+            "pass": 6,
+            "weak": 9,
+            "wrong": 2
+          },
+          {
+            "pass": 7,
+            "weak": 7,
+            "wrong": 3
+          }
+        ],
+        "disagreement": 3,
+        "kappa": 0.6277372262773722,
+        "missing": 1,
+        "n": 18,
+        "useful": 5
+      },
+      "threeblue": {
+        "any_wrong": 1,
+        "by_reader": [
+          {
+            "pass": 4,
+            "weak": 8
+          },
+          {
+            "pass": 5,
+            "weak": 6,
+            "wrong": 1
+          }
+        ],
+        "disagreement": 3,
+        "kappa": 0.47058823529411764,
+        "missing": 0,
+        "n": 12,
+        "useful": 3
+      }
+    },
+    "screened": {
+      "all": {
+        "any_wrong": 3,
+        "by_reader": [
+          {
+            "pass": 5,
+            "weak": 10,
+            "wrong": 1
+          },
+          {
+            "pass": 5,
+            "weak": 9,
+            "wrong": 2
+          }
+        ],
+        "disagreement": 4,
+        "kappa": 0.41818181818181815,
+        "missing": 20,
+        "n": 36,
+        "useful": 3
+      },
+      "explain": {
+        "any_wrong": 1,
+        "by_reader": [
+          {
+            "weak": 6
+          },
+          {
+            "pass": 1,
+            "weak": 4,
+            "wrong": 1
+          }
+        ],
+        "disagreement": 1,
+        "kappa": 0.0,
+        "missing": 12,
+        "n": 18,
+        "useful": 0
+      },
+      "gp": {
+        "any_wrong": 1,
+        "by_reader": [
+          {
+            "weak": 1,
+            "wrong": 1
+          },
+          {
+            "weak": 2
+          }
+        ],
+        "disagreement": 0,
+        "kappa": null,
+        "missing": 10,
+        "n": 12,
+        "useful": 0
+      },
+      "mock": {
+        "any_wrong": 1,
+        "by_reader": [
+          {
+            "pass": 3,
+            "weak": 5
+          },
+          {
+            "pass": 4,
+            "weak": 3,
+            "wrong": 1
+          }
+        ],
+        "disagreement": 3,
+        "kappa": 0.25,
+        "missing": 4,
+        "n": 12,
+        "useful": 2
+      },
+      "quiz": {
+        "any_wrong": 2,
+        "by_reader": [
+          {
+            "pass": 5,
+            "weak": 4,
+            "wrong": 1
+          },
+          {
+            "pass": 4,
+            "weak": 5,
+            "wrong": 1
+          }
+        ],
+        "disagreement": 3,
+        "kappa": 0.3999999999999999,
+        "missing": 8,
+        "n": 18,
+        "useful": 3
+      },
+      "threeblue": {
+        "any_wrong": 1,
+        "by_reader": [
+          {
+            "pass": 2,
+            "weak": 4
+          },
+          {
+            "pass": 1,
+            "weak": 4,
+            "wrong": 1
+          }
+        ],
+        "disagreement": 1,
+        "kappa": 0.5714285714285714,
+        "missing": 6,
+        "n": 12,
+        "useful": 1
+      }
+    }
+  },
+  "mode": "panel",
+  "paired": {
+    "original": {
+      "by_lesson": {
+        "gp.1": 0,
+        "gp.2": -1,
+        "gp.3": 0,
+        "mock.1": -1,
+        "mock.2": -1,
+        "mock.3": 1,
+        "threeblue.1": 1,
+        "threeblue.2": -2,
+        "threeblue.3": 0
+      },
+      "exact_two_sided": 0.53125,
+      "interval_hits": [
+        -9,
+        -7
+      ],
+      "lessons": 9,
+      "losses": 6,
+      "n": 36,
+      "net": -3,
+      "wins": 3
+    },
+    "screened": {
+      "by_lesson": {
+        "gp.1": 0,
+        "gp.2": 0,
+        "gp.3": 0,
+        "mock.1": -1,
+        "mock.2": -1,
+        "mock.3": 1,
+        "threeblue.1": 1,
+        "threeblue.2": 0,
+        "threeblue.3": 0
+      },
+      "exact_two_sided": 1.0,
+      "interval_hits": [
+        -4,
+        -3
+      ],
+      "lessons": 9,
+      "losses": 2,
+      "n": 36,
+      "net": 0,
+      "wins": 2
+    }
+  },
+  "votes": {
+    "candidate": {
+      "gp.1.0.explain": [
+        {
+          "grade": "wrong",
+          "why": "Ambiguous premise: designs A and B are never defined, 'A is halved afterward' is unexplained, and 'at s = ln2, T_A = 1 and T_B = 2' wrongly ties the periods to s. The arithmetic (2 vs 8/3) can't be tied to the section."
+        },
+        {
+          "grade": "pass",
+          "why": "Using 2 for the weighted integral in the quote, the two periods give decay factors 1/2 and 1/4. Halving A leaves 2, so B at 8/3 wins by 2/3."
+        }
+      ],
+      "gp.1.0.quiz": [
+        {
+          "grade": "weak",
+          "why": "Stem gives the period (4 s), so the answer is a direct lookup; trivial."
+        },
+        {
+          "grade": "weak",
+          "why": "The needed recording length is the stated four-second period. The feedback merely counts half, one and two periods."
+        }
+      ],
+      "gp.1.1.explain": [
+        {
+          "grade": "wrong",
+          "why": "False claim: a constant offset of 2 has transform 2/s; the periodic formula gives 2(1−e^(−4s))/s ÷ (1−e^(−4s)) = 2/s. Lines 2–3 wrongly add a 1/(1−e^(−4s)) factor and reject the correct 2/s."
+        },
+        {
+          "grade": "wrong",
+          "why": "The offset contributes 2(1 − e^(−4s))/s over one period. The periodic factor cancels, so the reported transform is L{f} + 2/s."
+        }
+      ],
+      "gp.1.1.quiz": [
+        {
+          "grade": "pass",
+          "why": "Constant 6 ≥ the ramp everywhere and is strictly greater on (0,2), so its transform is larger for any s > 0; a sound new inference."
+        },
+        {
+          "grade": "weak",
+          "why": "The ramp is lower on (0,2), but the feedback skips why that decides the comparison. The signals agree from 2 to 4 and the weight e^(−t) is positive."
+        }
+      ],
+      "gp.2.0.explain": [
+        {
+          "grade": "missing",
+          "why": "No answer to grade."
+        },
+        {
+          "grade": "missing",
+          "why": "No answer to grade."
+        }
+      ],
+      "gp.2.0.quiz": [
+        {
+          "grade": "missing",
+          "why": "No answer to grade."
+        },
+        {
+          "grade": "missing",
+          "why": "No answer to grade."
+        }
+      ],
+      "gp.2.1.explain": [
+        {
+          "grade": "pass",
+          "why": "General form e^(−a/(s+1))/(s+1), halved, gives a = 4; working backwards shows the 1/a cancels and a sits in the exponent."
+        },
+        {
+          "grade": "wrong",
+          "why": "The scale 4 is correct, but the last line confuses the exponential with its exponent. At scale 3 the exponent is −3/(s+1) and the display is e^(−3/(s+1))/[2(s+1)]."
+        }
+      ],
+      "gp.2.1.quiz": [
+        {
+          "grade": "wrong",
+          "why": "Ambiguous premise: 'triples time' and 'one-unit exponential weight' are undefined, and 'A's exponent' is never identified. The 0.5 only follows under an unstated reading (−3/2 vs −2/2)."
+        },
+        {
+          "grade": "weak",
+          "why": "The gap is 0.5 for e^(−t). The feedback lists the exponents without showing that s + 1 = 2 changes them to −3/2 and −2/2."
+        }
+      ],
+      "gp.3.0.explain": [
+        {
+          "grade": "missing",
+          "why": "No answer to grade."
+        },
+        {
+          "grade": "missing",
+          "why": "No answer to grade."
+        }
+      ],
+      "gp.3.0.quiz": [
+        {
+          "grade": "weak",
+          "why": "e^t·t at t = 1 is e, but this is arithmetic detached from the transform method; 'a second model adds 1 to the coefficient' is contrived."
+        },
+        {
+          "grade": "pass",
+          "why": "The change in the linear term contributes t e^t. Evaluating this at 1 shows why the outer exponential makes the increase e."
+        }
+      ],
+      "gp.3.1.explain": [
+        {
+          "grade": "missing",
+          "why": "No answer to grade."
+        },
+        {
+          "grade": "missing",
+          "why": "No answer to grade."
+        }
+      ],
+      "gp.3.1.quiz": [
+        {
+          "grade": "weak",
+          "why": "Arithmetic checks (k = 12/5; k = −12/5 gives 3/5), but the sensor framing just disguises the section's own condition y(π/2) = −1; answer echoes the text."
+        },
+        {
+          "grade": "pass",
+          "why": "Undoing the display offset gives −1 and hence k = 12/5. Testing the opposite sign yields a display of 8/5 and rules it out."
+        }
+      ],
+      "mock.1.0.explain": [
+        {
+          "grade": "weak",
+          "why": "An invented one-cup-per-side rate reduces to 4÷1 = 4; trivial division that doesn't teach the exposure idea."
+        },
+        {
+          "grade": "wrong",
+          "why": "Four cups establish four side-hours. The elapsed time is missing, so two sides for two hours works as well as four sides for one hour."
+        }
+      ],
+      "mock.1.0.quiz": [
+        {
+          "grade": "weak",
+          "why": "Stem states that only 3 panels touch air, so the answer is given away."
+        },
+        {
+          "grade": "weak",
+          "why": "The prompt supplies the three air-exposed panels outright. The answer repeats that count without making the learner infer what is exposed."
+        }
+      ],
+      "mock.1.1.explain": [
+        {
+          "grade": "weak",
+          "why": "An invented 2-vs-1 cup rate turns this into a linear equation (b = 2) that doesn't teach the damp-layer mechanism."
+        },
+        {
+          "grade": "pass",
+          "why": "The two stated rates let the learner infer two breezy hours from the total loss. Trying three hours predicts seven cups and rules it out."
+        }
+      ],
+      "mock.1.1.quiz": [
+        {
+          "grade": "missing",
+          "why": "No answer to grade."
+        },
+        {
+          "grade": "missing",
+          "why": "No answer to grade."
+        }
+      ],
+      "mock.2.0.explain": [
+        {
+          "grade": "weak",
+          "why": "Adding 0.01 changes nothing about the order; trivial."
+        },
+        {
+          "grade": "pass",
+          "why": "After the label changes to 641.26, writing 641.3 as 641.30 shows why the shorter decimal still follows the corrected label."
+        }
+      ],
+      "mock.2.0.quiz": [
+        {
+          "grade": "weak",
+          "why": "641.30 < 641.52 is correct but trivial; every naive method gives the same answer, so no misconception is tested; 'they tie' is not credible."
+        },
+        {
+          "grade": "weak",
+          "why": "The transposition is already supplied. The remaining task is the same first-digit comparison, and a tie between .52 and .30 is implausible."
+        }
+      ],
+      "mock.2.1.explain": [
+        {
+          "grade": "weak",
+          "why": "Minimal plus/no-plus contrast just reverses the definition."
+        },
+        {
+          "grade": "pass",
+          "why": "Holding 530.2 fixed isolates the mark that sends one copy to the bottom shelf while the other remains on the normal shelf."
+        }
+      ],
+      "mock.2.1.quiz": [
+        {
+          "grade": "weak",
+          "why": "+512.4 is defensible from the card rule, but +512.5 is not credible and the feedback wrongly says the book 'gains' a plus sign (the plus is a marking, not added when shelved)."
+        },
+        {
+          "grade": "wrong",
+          "why": "The rule says a tall book leaves a card. Without the card’s destination or a height marking, the reverse inference that this missing book must be +512.4 is unsupported."
+        }
+      ],
+      "mock.3.0.explain": [
+        {
+          "grade": "pass",
+          "why": "Works backwards: 36/12 = 3 coats, with a contrast to 24 m² for two coats; a new worked consequence."
+        },
+        {
+          "grade": "pass",
+          "why": "It infers three coats from 36 m² at 12 m² per coat and tests the two-coat alternative, which covers just 24 m²."
+        }
+      ],
+      "mock.3.0.quiz": [
+        {
+          "grade": "missing",
+          "why": "No answer to grade."
+        },
+        {
+          "grade": "missing",
+          "why": "No answer to grade."
+        }
+      ],
+      "mock.3.1.explain": [
+        {
+          "grade": "wrong",
+          "why": "Contradictory premise: says 'no sharing' and then asks for a combined count; line 3 ('not two whole tins') is muddled. Separate rooms give 2 tins; a shared 0.8 L gives 1."
+        },
+        {
+          "grade": "wrong",
+          "why": "The number of rooms is missing. The stated 8 m² assumes two rooms. Three rooms would need three separate tins or two shared tins."
+        }
+      ],
+      "mock.3.1.quiz": [
+        {
+          "grade": "weak",
+          "why": "2 − 0.4 = 1.6 L → 16 m² is correct, but the answer is the section's own 16 m², so recognition suffices."
+        },
+        {
+          "grade": "pass",
+          "why": "The learner must recover 1.6 litres used from the leftover paint. The feedback checks why covering 20 m² would leave none."
+        }
+      ],
+      "threeblue.1.0.explain": [
+        {
+          "grade": "weak",
+          "why": "Arithmetic is right ([2,2] → [4,2] → [5,2]), but the input is asserted and checked forwards; it never shows running the shear in reverse, the section's point."
+        },
+        {
+          "grade": "pass",
+          "why": "Forward checks through both the shear and offset recover [5,2] from [2,2] and expose why [3,2] gives the wrong reading."
+        }
+      ],
+      "threeblue.1.0.quiz": [
+        {
+          "grade": "pass",
+          "why": "Undo the offset, then the rightward shear: 4 − 1 − 2 = 1; the forgot-the-sensor distractor (2) is explained."
+        },
+        {
+          "grade": "pass",
+          "why": "It undoes the offset and the pictured shear to get 4 − 1 − 2 = 1, then shows that the tempting 2 would produce a reading of 5."
+        }
+      ],
+      "threeblue.1.1.explain": [
+        {
+          "grade": "pass",
+          "why": "Reading = Ax + [1,0] = [1,0] forces Ax = 0, so x = 0 for full rank; a worked consequence of the trivial kernel, with a contrast."
+        },
+        {
+          "grade": "wrong",
+          "why": "The sensor fixes only the output dimension. A full-rank 2×1 matrix also fits, so the zero input need not have two coordinates as [0,0] assumes."
+        }
+      ],
+      "threeblue.1.1.quiz": [
+        {
+          "grade": "weak",
+          "why": "2 − 1 = 1 is a trivial lookup from the quoted sentence."
+        },
+        {
+          "grade": "weak",
+          "why": "The only step is subtracting the two stated ranks, 2 − 1 = 1. The learner never has to infer a rank from a new map."
+        }
+      ],
+      "threeblue.2.0.explain": [
+        {
+          "grade": "missing",
+          "why": "No answer to grade."
+        },
+        {
+          "grade": "missing",
+          "why": "No answer to grade."
+        }
+      ],
+      "threeblue.2.0.quiz": [
+        {
+          "grade": "weak",
+          "why": "Rank two is read straight from the section's example; feedback never corrects the student's full-rank misconception named in the stem."
+        },
+        {
+          "grade": "weak",
+          "why": "The section already calls this very plane full rank and gives its dimension as two. The student’s claim adds no new case to resolve."
+        }
+      ],
+      "threeblue.2.1.explain": [
+        {
+          "grade": "missing",
+          "why": "No answer to grade."
+        },
+        {
+          "grade": "missing",
+          "why": "No answer to grade."
+        }
+      ],
+      "threeblue.2.1.quiz": [
+        {
+          "grade": "wrong",
+          "why": "Ambiguous premise: a 3D-to-number map that 'loses one output coordinate' implies two original rows, yet the key says one."
+        },
+        {
+          "grade": "weak",
+          "why": "The original 3D-to-number map has one row by definition. Deleting its sole coordinate after recording has no bearing on that question."
+        }
+      ],
+      "threeblue.3.0.explain": [
+        {
+          "grade": "missing",
+          "why": "No answer to grade."
+        },
+        {
+          "grade": "missing",
+          "why": "No answer to grade."
+        }
+      ],
+      "threeblue.3.0.quiz": [
+        {
+          "grade": "pass",
+          "why": "Working backwards: 2(x+1)+3 = 11 gives x = 3; the x+1 = 4 distractor is the plausible error and the feedback addresses it."
+        },
+        {
+          "grade": "pass",
+          "why": "Placing the offset inside 2(x + 1) gives x = 3. Testing x = 4 exposes the error of ignoring the logger."
+        }
+      ],
+      "threeblue.3.1.explain": [
+        {
+          "grade": "missing",
+          "why": "No answer to grade."
+        },
+        {
+          "grade": "missing",
+          "why": "No answer to grade."
+        }
+      ],
+      "threeblue.3.1.quiz": [
+        {
+          "grade": "weak",
+          "why": "(1.2,1.6)·(0,5) = 8 is right, but it asks for the student's wrong number and never states the deciding point (a non-unit vector scales the result by its length); 'not 10' is unexplained."
+        },
+        {
+          "grade": "pass",
+          "why": "It separates the mistaken dot product 1.6 × 5 = 8 from the true projection 0.8 × 5 = 4, showing why a unit vector matters."
+        }
+      ]
+    },
+    "original": {
+      "gp.1.0.explain": [
+        {
+          "grade": "weak",
+          "why": "Repeats the worked example; the 'period π' aside is a vague contrast, not worked out."
+        },
+        {
+          "grade": "weak",
+          "why": "The cancellation repeats the note. The hypothetical period only substitutes π for T without working out what changes in the transform."
+        }
+      ],
+      "gp.1.0.quiz": [
+        {
+          "grade": "weak",
+          "why": "A/(1−e^(−4s)) is a direct substitution into the quoted formula."
+        },
+        {
+          "grade": "wrong",
+          "why": "A is described as the integral of the signal. The formula needs ∫₀⁴ e^(−st)f(t) dt. The unweighted integral alone cannot determine the transform."
+        }
+      ],
+      "gp.1.1.explain": [
+        {
+          "grade": "missing",
+          "why": "No answer to grade."
+        },
+        {
+          "grade": "missing",
+          "why": "No answer to grade."
+        }
+      ],
+      "gp.1.1.quiz": [
+        {
+          "grade": "weak",
+          "why": "Correct setup (factor 1/(1−e^(−6s)), split at 3) but it is the solved problem with changed numbers."
+        },
+        {
+          "grade": "weak",
+          "why": "The periodic factor and split are correct, but this is the same ramp-to-plateau setup with 6 and 3 substituted for 4 and 2."
+        }
+      ],
+      "gp.2.0.explain": [
+        {
+          "grade": "weak",
+          "why": "Repeats the sin 3t example; the check 'gives 3, not 1' targets an unlikely error (forgetting 1/3 gives 9)."
+        },
+        {
+          "grade": "pass",
+          "why": "Writing (s/3)² + 1 as (s² + 9)/9 reveals where the numerator 9 comes from before the outside factor reduces it to 3."
+        }
+      ],
+      "gp.2.0.quiz": [
+        {
+          "grade": "pass",
+          "why": "Working backwards: sin 5t → (1/5)·25/(s²+25) = 5/(s²+25), so a = 5, K = 5; the K = 1/5 trap is credible."
+        },
+        {
+          "grade": "pass",
+          "why": "The positive scale must satisfy a² = 25. The feedback explains how the outside factor 1/a reduces the numerator from 25 to 5."
+        }
+      ],
+      "gp.2.1.explain": [
+        {
+          "grade": "weak",
+          "why": "Repeats the scale-then-shift working; the s = 2 value e^(−1)/3 is a light check."
+        },
+        {
+          "grade": "weak",
+          "why": "At s = 2 the stated formula does give e^(−1)/3. The check only substitutes into the same result without showing how to catch a partial shift."
+        }
+      ],
+      "gp.2.1.quiz": [
+        {
+          "grade": "missing",
+          "why": "No answer to grade."
+        },
+        {
+          "grade": "missing",
+          "why": "No answer to grade."
+        }
+      ],
+      "gp.3.0.explain": [
+        {
+          "grade": "weak",
+          "why": "Mostly restates the split; the last check repeats the text's own identity."
+        },
+        {
+          "grade": "pass",
+          "why": "It connects 2/(s − 1) to the constant inside the e^t factor and checks the minus sign by expanding 2(s − 1) − 3."
+        }
+      ],
+      "gp.3.0.quiz": [
+        {
+          "grade": "wrong",
+          "why": "Transform is wrong: y''−2y'+y gives (s−1)²Y − s + 2 = 1/(s−2), not (s−2)²Y. The keyed split and explanation rest on a false characteristic factor."
+        },
+        {
+          "grade": "wrong",
+          "why": "The operator gives (s − 1)²Y − s + 2 = 1/(s − 2). Thus Y = 1/(s − 2) − 2/(s − 1)², which none of the options gives."
+        }
+      ],
+      "gp.3.1.explain": [
+        {
+          "grade": "wrong",
+          "why": "Errors: line 1 says the sine term is k/3 (it is −k/3). Line 3 says the cosine terms total −1 (they total −1/5) and concludes the result is −1 − 4/5, contradicting the condition y(π/2) = −1."
+        },
+        {
+          "grade": "wrong",
+          "why": "At π/2 the sine term is −k/3, and the cosines total −1/5. With k = 12/5 the endpoint is −1/5 − 4/5 = −1."
+        }
+      ],
+      "gp.3.1.quiz": [
+        {
+          "grade": "wrong",
+          "why": "Distractor 0 also yields the right solution: y = 2cos2t + (k/2)sin2t and y(π/4) = 0 force k = 0, so 'set y′(0) = 0' gives the correct y. The feedback ('not automatically zero') is undercut."
+        },
+        {
+          "grade": "weak",
+          "why": "The keyed plan repeats the instruction to introduce k. It never applies the later condition, which here gives k/2 = 0 and hence k = 0."
+        }
+      ],
+      "mock.1.0.explain": [
+        {
+          "grade": "weak",
+          "why": "Repeats the towel example; the final check restates the rule."
+        },
+        {
+          "grade": "weak",
+          "why": "The proposed check repeats the same folded towel and hidden surface that the section already explains."
+        }
+      ],
+      "mock.1.0.quiz": [
+        {
+          "grade": "weak",
+          "why": "The 'short line' constraint is never used, and option 2 copies the section's bad example; a giveaway."
+        },
+        {
+          "grade": "weak",
+          "why": "The open towel is the stated answer. The short line never affects the choice, and the feedback offers no way to fit the towel on it."
+        }
+      ],
+      "mock.1.1.explain": [
+        {
+          "grade": "weak",
+          "why": "Paraphrases the section sentence by sentence; nothing new."
+        },
+        {
+          "grade": "weak",
+          "why": "The damp layer, its replacement and the still-air contrast all repeat the note without a new prediction or check."
+        }
+      ],
+      "mock.1.1.quiz": [
+        {
+          "grade": "pass",
+          "why": "Drier moving air beats moving damp air; the 'any moving air' distractor is the key misconception and the feedback addresses it."
+        },
+        {
+          "grade": "pass",
+          "why": "Both shirts have moving air. The feedback singles out replacement by drier air, which the recirculating fan lacks."
+        }
+      ],
+      "mock.2.0.explain": [
+        {
+          "grade": "weak",
+          "why": "Repeats the example; the check is tautological."
+        },
+        {
+          "grade": "weak",
+          "why": "All three lines compare the same 2 and 3 as the note. The check just repeats the comparison."
+        }
+      ],
+      "mock.2.0.quiz": [
+        {
+          "grade": "weak",
+          "why": "641.29 is correct and unique, but feedback just says the others 'fall outside' without explaining why 641.205 < 641.25 (the longer-is-larger trap)."
+        },
+        {
+          "grade": "pass",
+          "why": "Checking both bounds places .29 above .25 and below .30. The lower bound excludes .205 and the upper bound excludes .31."
+        }
+      ],
+      "mock.2.1.explain": [
+        {
+          "grade": "weak",
+          "why": "Restates the visual's +641.4 and card placement; no new inference."
+        },
+        {
+          "grade": "weak",
+          "why": "The book and card locations are exactly those in the picture. The last line just asks the learner to check them again."
+        }
+      ],
+      "mock.2.1.quiz": [
+        {
+          "grade": "pass",
+          "why": "Combines both rules: +641.6 goes after +641.4 on the bottom shelf, card between 641.5 and 641.7; distractors test each rule."
+        },
+        {
+          "grade": "pass",
+          "why": "The learner must order +641.6 after +641.4 below and put its card between 641.5 and 641.7 above. The feedback explains both placements."
+        }
+      ],
+      "mock.3.0.explain": [
+        {
+          "grade": "weak",
+          "why": "Repeats the example. The 'subtract before doubling' check implies order matters (10×2 − 2×2 is also 16); the real error is omitting the door."
+        },
+        {
+          "grade": "pass",
+          "why": "The comparison with 10 × 2 identifies the error of including the door in both coats and explains why only 8 m² should be doubled."
+        }
+      ],
+      "mock.3.0.quiz": [
+        {
+          "grade": "weak",
+          "why": "15 − 3 = 12, ×3 = 36 is correct with good distractors (45, 42), but it is the same area problem with new numbers."
+        },
+        {
+          "grade": "weak",
+          "why": "The window replaces the door and the numbers change, but (15 − 3) × 3 = 36 m² repeats the same worked method."
+        }
+      ],
+      "mock.3.1.explain": [
+        {
+          "grade": "weak",
+          "why": "Repeats the 16 m² / 1.6 L example; nothing new."
+        },
+        {
+          "grade": "weak",
+          "why": "It repeats the 1.6-litre purchase and checks only that one 1-litre tin holds less than 1.6 litres."
+        }
+      ],
+      "mock.3.1.quiz": [
+        {
+          "grade": "weak",
+          "why": "Correct (2.3 → 3 tins), but it is the same tin problem with new numbers."
+        },
+        {
+          "grade": "wrong",
+          "why": "Both three and four tins avoid a shortage because they cover 30 and 40 m². Only a question asking for the minimum would single out three."
+        }
+      ],
+      "threeblue.1.0.explain": [
+        {
+          "grade": "weak",
+          "why": "Restates the text's steps; the double-inverse check repeats A⁻¹A = I."
+        },
+        {
+          "grade": "wrong",
+          "why": "The inverse shear takes (x,y) to (x − y,y). The one-unit move left applies to ĵ and other points with y = 1. At y = 2 the move is two units."
+        }
+      ],
+      "threeblue.1.0.quiz": [
+        {
+          "grade": "weak",
+          "why": "Answer is in the quote; 'any input' and 'apply again' are not credible distractors."
+        },
+        {
+          "grade": "weak",
+          "why": "Applying the inverse to v is the stated solution x = A⁻¹v. There is no transformation or proposed input to test."
+        }
+      ],
+      "threeblue.1.1.explain": [
+        {
+          "grade": "weak",
+          "why": "Restates the null-space definition and the text's own full-rank statement; no new consequence worked out."
+        },
+        {
+          "grade": "weak",
+          "why": "All three lines restate the kernel and full-rank facts. No actual matrix or proposed solution is checked."
+        }
+      ],
+      "threeblue.1.1.quiz": [
+        {
+          "grade": "weak",
+          "why": "Line → rank 1 is a lookup from the quote; the 'adds a dimension' distractor is not credible."
+        },
+        {
+          "grade": "weak",
+          "why": "The section gives the line’s rank as 1 outright. Losing a direction adds no work, and the option that loss increases rank is a giveaway."
+        }
+      ],
+      "threeblue.2.0.explain": [
+        {
+          "grade": "pass",
+          "why": "Input (1,1) sums the columns to (2,0,−1); a new worked consequence of 'columns record landings', with a coordinate check."
+        },
+        {
+          "grade": "pass",
+          "why": "Adding the two column images for (1,1) produces (2,0,−1). The middle coordinate checks cancellation of the opposite signs."
+        }
+      ],
+      "threeblue.2.0.quiz": [
+        {
+          "grade": "pass",
+          "why": "(2,0,2) = 2(1,0,1), so the columns span a line (dimension 1); credible distractors and a clear deciding step."
+        },
+        {
+          "grade": "pass",
+          "why": "The second column is twice the first nonzero column. This rules out counting either the two columns or the three coordinates as the rank."
+        }
+      ],
+      "threeblue.2.1.explain": [
+        {
+          "grade": "weak",
+          "why": "Restates the 2×3 sentence; no new inference."
+        },
+        {
+          "grade": "weak",
+          "why": "It restates the 2×3 example and then reverses its dimensions as a warning. There is no new landing spot or input to check."
+        }
+      ],
+      "threeblue.2.1.quiz": [
+        {
+          "grade": "pass",
+          "why": "3D input with scalar output gives 1×3; the 3×1 transposition distractor is credible and the feedback gives the row/column rule."
+        },
+        {
+          "grade": "weak",
+          "why": "Changing the input from two coordinates to three just replaces 2 in the given 1×2 shape. The stem gives both counts directly."
+        }
+      ],
+      "threeblue.3.0.explain": [
+        {
+          "grade": "weak",
+          "why": "Repeats the 1·3 + 2·4 = 11 example; the mispairing check is minor."
+        },
+        {
+          "grade": "pass",
+          "why": "Computing the crossed pairing as 10 makes the effect of mismatching coordinates visible next to the correct 11."
+        }
+      ],
+      "threeblue.3.0.quiz": [
+        {
+          "grade": "weak",
+          "why": "3·(−2)+1·1 = −5 is correct, but this is a direct sign lookup; feedback addresses no plausible error."
+        },
+        {
+          "grade": "pass",
+          "why": "The mixed signs require weighing −6 against +1. The feedback links the resulting −5 to the vectors’ overall direction."
+        }
+      ],
+      "threeblue.3.1.explain": [
+        {
+          "grade": "weak",
+          "why": "Lines 1–2 restate the text. The (3,4) example gives 5, but 'check by adding 1.8 and 3.2' is circular, and it misses that (3,4) is parallel to û."
+        },
+        {
+          "grade": "weak",
+          "why": "The dot product is 5, but the example only plugs numbers into the displayed formula and repeats the addition as a check."
+        }
+      ],
+      "threeblue.3.1.quiz": [
+        {
+          "grade": "pass",
+          "why": "(0.6,0.8)·(4,3) = 2.4+2.4 = 4.8; diagnoses the 'add coordinates' error; distractors 2.4 and 5 are credible."
+        },
+        {
+          "grade": "pass",
+          "why": "The two weighted products contribute 2.4 each. The feedback explains why adding raw coordinates misses the direction and gives 7 instead of 4.8."
+        }
+      ]
+    },
+    "screened": {
+      "gp.1.0.explain": [
+        {
+          "grade": "missing",
+          "why": "No answer to grade."
+        },
+        {
+          "grade": "missing",
+          "why": "No answer to grade."
+        }
+      ],
+      "gp.1.0.quiz": [
+        {
+          "grade": "missing",
+          "why": "No answer to grade."
+        },
+        {
+          "grade": "missing",
+          "why": "No answer to grade."
+        }
+      ],
+      "gp.1.1.explain": [
+        {
+          "grade": "missing",
+          "why": "No answer to grade."
+        },
+        {
+          "grade": "missing",
+          "why": "No answer to grade."
+        }
+      ],
+      "gp.1.1.quiz": [
+        {
+          "grade": "weak",
+          "why": "Correct (period 4, split at 1), but it is the solved setup with changed numbers."
+        },
+        {
+          "grade": "weak",
+          "why": "The plan repeats the solved period-4 ramp and plateau with a different breakpoint. The stem supplies both the period and the split."
+        }
+      ],
+      "gp.2.0.explain": [
+        {
+          "grade": "missing",
+          "why": "No answer to grade."
+        },
+        {
+          "grade": "missing",
+          "why": "No answer to grade."
+        }
+      ],
+      "gp.2.0.quiz": [
+        {
+          "grade": "missing",
+          "why": "No answer to grade."
+        },
+        {
+          "grade": "missing",
+          "why": "No answer to grade."
+        }
+      ],
+      "gp.2.1.explain": [
+        {
+          "grade": "missing",
+          "why": "No answer to grade."
+        },
+        {
+          "grade": "missing",
+          "why": "No answer to grade."
+        }
+      ],
+      "gp.2.1.quiz": [
+        {
+          "grade": "wrong",
+          "why": "False premise: shifting then scaling gives e^(−3/(s+3))/(s+3), not the stated e^(−1/s)/(s+1); distractor 2 also misdescribes the shift-first result. The key copies the section's result."
+        },
+        {
+          "grade": "weak",
+          "why": "The correction matches the note, but reversing the operations gives e^(−3/(s+3))/(s+3). The feedback leaves the student’s separate error in e^(−1/s) unexplained."
+        }
+      ],
+      "gp.3.0.explain": [
+        {
+          "grade": "missing",
+          "why": "No answer to grade."
+        },
+        {
+          "grade": "missing",
+          "why": "No answer to grade."
+        }
+      ],
+      "gp.3.0.quiz": [
+        {
+          "grade": "missing",
+          "why": "No answer to grade."
+        },
+        {
+          "grade": "missing",
+          "why": "No answer to grade."
+        }
+      ],
+      "gp.3.1.explain": [
+        {
+          "grade": "missing",
+          "why": "No answer to grade."
+        },
+        {
+          "grade": "missing",
+          "why": "No answer to grade."
+        }
+      ],
+      "gp.3.1.quiz": [
+        {
+          "grade": "missing",
+          "why": "No answer to grade."
+        },
+        {
+          "grade": "missing",
+          "why": "No answer to grade."
+        }
+      ],
+      "mock.1.0.explain": [
+        {
+          "grade": "missing",
+          "why": "No answer to grade."
+        },
+        {
+          "grade": "missing",
+          "why": "No answer to grade."
+        }
+      ],
+      "mock.1.0.quiz": [
+        {
+          "grade": "pass",
+          "why": "New scarf scenario chooses between plans; clipped open exposes most surface; distractors give plausible wrong rationales and feedback addresses them."
+        },
+        {
+          "grade": "weak",
+          "why": "Substituting a scarf for the towel leaves the same open-versus-folded choice. The feedback simply repeats the exposed-surface rule."
+        }
+      ],
+      "mock.1.1.explain": [
+        {
+          "grade": "missing",
+          "why": "No answer to grade."
+        },
+        {
+          "grade": "missing",
+          "why": "No answer to grade."
+        }
+      ],
+      "mock.1.1.quiz": [
+        {
+          "grade": "pass",
+          "why": "Fresh dry flow vs stirred damp air vs still air; the stirred-damp distractor tests the misconception and the feedback explains replacement."
+        },
+        {
+          "grade": "pass",
+          "why": "It distinguishes bringing in dry air from merely stirring damp air, and explains why still air also leaves a damp layer."
+        }
+      ],
+      "mock.2.0.explain": [
+        {
+          "grade": "weak",
+          "why": "Repeats the 641.25 vs 641.3 example; only the closing whole-number warning adds anything."
+        },
+        {
+          "grade": "pass",
+          "why": "It identifies why treating 25 and 3 as whole numbers reverses the correct comparison of the tenths digits."
+        }
+      ],
+      "mock.2.0.quiz": [
+        {
+          "grade": "pass",
+          "why": "641.28 sits between 641.25 and 641.30 by digit-by-digit comparison; distractors credible; feedback explains padding and the first-digit trap."
+        },
+        {
+          "grade": "pass",
+          "why": "The tenths tie for 641.25 and 641.28. The hundredths then place 641.28 after 641.25 and before 641.30."
+        }
+      ],
+      "mock.2.1.explain": [
+        {
+          "grade": "weak",
+          "why": "Restates the rule and reads the card position from the visual; no new inference."
+        },
+        {
+          "grade": "wrong",
+          "why": "The pictured card between 641.3 and 641.5 marks +641.4. The card for +598.2 belongs at the usual 598.2 position."
+        }
+      ],
+      "mock.2.1.quiz": [
+        {
+          "grade": "missing",
+          "why": "No answer to grade."
+        },
+        {
+          "grade": "missing",
+          "why": "No answer to grade."
+        }
+      ],
+      "mock.3.0.explain": [
+        {
+          "grade": "weak",
+          "why": "Repeats 10 − 2 = 8, ×2 = 16 from the text."
+        },
+        {
+          "grade": "weak",
+          "why": "The same door, wall and two coats already give 8 × 2 = 16 in the note and picture. The check repeats that product."
+        }
+      ],
+      "mock.3.0.quiz": [
+        {
+          "grade": "missing",
+          "why": "No answer to grade."
+        },
+        {
+          "grade": "missing",
+          "why": "No answer to grade."
+        }
+      ],
+      "mock.3.1.explain": [
+        {
+          "grade": "weak",
+          "why": "Repeats the 1.6 L → two tins example; the check restates it."
+        },
+        {
+          "grade": "weak",
+          "why": "This repeats the two-tin example. Comparing the given 10 m² per tin with the same 16 m² job adds no new calculation."
+        }
+      ],
+      "mock.3.1.quiz": [
+        {
+          "grade": "weak",
+          "why": "Correct (2.4 → 3), but it is the solved tin problem with new numbers; 'four tins' is not credible."
+        },
+        {
+          "grade": "pass",
+          "why": "Rounding 2.4 to the nearest whole tin leaves a 4 m² shortfall. Checking two tins against the job separates two rounding rules that agree at 1.6."
+        }
+      ],
+      "threeblue.1.0.explain": [
+        {
+          "grade": "missing",
+          "why": "No answer to grade."
+        },
+        {
+          "grade": "missing",
+          "why": "No answer to grade."
+        }
+      ],
+      "threeblue.1.0.quiz": [
+        {
+          "grade": "weak",
+          "why": "The quote states the answer; distractor 1 ('no inputs') and the self-contradictory distractor 0 are not credible."
+        },
+        {
+          "grade": "weak",
+          "why": "The claim just negates the uniqueness rule for a nonzero determinant. The “no inputs” choice makes the keyed restatement easy to spot."
+        }
+      ],
+      "threeblue.1.1.explain": [
+        {
+          "grade": "weak",
+          "why": "Restates the rank-2/rank-1 sentence; 'not 3' is an unmotivated contrast."
+        },
+        {
+          "grade": "weak",
+          "why": "The same 3×3 plane and line already carry ranks 2 and 1 in the note. The check adds no new way to infer rank."
+        }
+      ],
+      "threeblue.1.1.quiz": [
+        {
+          "grade": "missing",
+          "why": "No answer to grade."
+        },
+        {
+          "grade": "missing",
+          "why": "No answer to grade."
+        }
+      ],
+      "threeblue.2.0.explain": [
+        {
+          "grade": "missing",
+          "why": "No answer to grade."
+        },
+        {
+          "grade": "missing",
+          "why": "No answer to grade."
+        }
+      ],
+      "threeblue.2.0.quiz": [
+        {
+          "grade": "weak",
+          "why": "The plane answer repeats the quoted sentence; a lookup."
+        },
+        {
+          "grade": "wrong",
+          "why": "“Output space” can mean the 3D codomain or the plane of attainable outputs. Both are offered. The question needs to specify the column space."
+        }
+      ],
+      "threeblue.2.1.explain": [
+        {
+          "grade": "weak",
+          "why": "Restates the 2×3 row/column reading from the text."
+        },
+        {
+          "grade": "weak",
+          "why": "The 2×3 example and its 3D-to-2D direction are already given. The last line just restates which count is the input."
+        }
+      ],
+      "threeblue.2.1.quiz": [
+        {
+          "grade": "missing",
+          "why": "No answer to grade."
+        },
+        {
+          "grade": "missing",
+          "why": "No answer to grade."
+        }
+      ],
+      "threeblue.3.0.explain": [
+        {
+          "grade": "missing",
+          "why": "No answer to grade."
+        },
+        {
+          "grade": "missing",
+          "why": "No answer to grade."
+        }
+      ],
+      "threeblue.3.0.quiz": [
+        {
+          "grade": "pass",
+          "why": "Dot products: −7, 1, 0, so only (1,−4) is perpendicular; the near-zero distractor (1) is addressed."
+        },
+        {
+          "grade": "pass",
+          "why": "The products are −7, 1 and 0. The feedback shows exact cancellation for (1,−4) and distinguishes it from a merely small value."
+        }
+      ],
+      "threeblue.3.1.explain": [
+        {
+          "grade": "missing",
+          "why": "No answer to grade."
+        },
+        {
+          "grade": "missing",
+          "why": "No answer to grade."
+        }
+      ],
+      "threeblue.3.1.quiz": [
+        {
+          "grade": "pass",
+          "why": "0.6·3 + 0.8·4 = 5; distractors (swap → 4.8, sum → 7) are credible and the feedback addresses both."
+        },
+        {
+          "grade": "weak",
+          "why": "The correct option substitutes the two coordinates straight into the displayed dot-product formula. All the arithmetic is supplied."
+        }
+      ]
+    }
+  }
+}

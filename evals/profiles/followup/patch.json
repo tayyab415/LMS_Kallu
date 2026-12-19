@@ -1,0 +1,246 @@
+{
+  "feedback": {
+    "aperture.2.quiz": [
+      [
+        "Narrowing the opening further lets even less light through, which deepens the darkness instead of recovering it.",
+        "A shorter exposure gives the sensor less time to collect light, so the image would darken further.",
+        null
+      ],
+      [
+        "More time open adds light, so a longer exposure brightens the shot. The risk to the outline comes from movement.",
+        "Even a narrow aperture lets light in. The problem is how far the bus moves during the longer exposure.",
+        null
+      ]
+    ],
+    "baseline.1.quiz": [
+      [
+        "Doubling the bar length doubles just the portion above 40. Doubling the full value of 50 would give 100.",
+        null,
+        "A shared line helps only when it sits at zero. Here it sits at 40 and hides that much of each bar."
+      ],
+      [
+        "Moving the starting line changes the visible lengths. Subtract 85 from each value to find the new lengths.",
+        "Almost equal bars would have a ratio near one. These lengths are 5 and 15, a ratio of three.",
+        null
+      ]
+    ],
+    "baseline.2.quiz": [
+      [
+        "Colour can draw the eye, but it cannot double a bar's length. Look at where each bar begins.",
+        "Width can change the appearance of a bar. To check a claim about its height, trace it back to the axis.",
+        null
+      ],
+      [
+        "The labels still read 90 and 100. Only the starting line moved, so no value was corrected.",
+        "For the gap to grow, the values would need to move apart. Subtract 90 from 100 before and after.",
+        null
+      ]
+    ],
+    "clouds.0.quiz": [
+      [
+        null,
+        "Pressure falls as the air rises. With less pressure around the pocket, it can spread out instead of shrinking.",
+        "Lower pressure lets rising air spread out, and spreading air cools, so neither its size nor its warmth stays fixed."
+      ],
+      [
+        "Only one pocket keeps its starting temperature. Expansion cools the rising one as the pressure around it falls.",
+        "The claim that rising air heats up reverses the effect. Rising air expands, and expanding air cools.",
+        null
+      ]
+    ],
+    "contours.2.quiz": [
+      [
+        "Spacing does show steepness. Crowded lines pack the same rise into less ground, which makes that side steeper.",
+        null,
+        "Height changing over a short distance is what makes a slope steep. That describes the harder climb, not the gentler one."
+      ],
+      [
+        null,
+        "Shorter here means the same rise squeezed into 1 km. More climb in each stretch makes a path steeper, not gentler.",
+        "Both walks gain the same height, but B takes three times the distance. Compare the average rise per kilometre."
+      ]
+    ],
+    "eclipse.0.quiz": [
+      [
+        null,
+        "Light from the west falls on the tree's western side. The blocked patch lies on the tree's far side.",
+        "A shadow falls straight down only when the light is overhead. A low Sun throws a long shadow along the ground."
+      ],
+      [
+        null,
+        "Being nearby leaves many directions open. Two equally close spacecraft on opposite sides can have completely different sunlight.",
+        "Between Earth and the Sun nothing blocks the sunlight. That spot faces the light directly, so the craft would stay lit."
+      ]
+    ],
+    "eclipse.2.quiz": [
+      [
+        null,
+        "A full Moon in both months gives two chances. Only one of those paths actually crosses the shadow.",
+        "Riding higher takes the June Moon clear of the shadow. An eclipse needs the Moon inside the shadow, not above it."
+      ],
+      [
+        "Earth casts its shadow away from the Sun. The Moon can reach that shadow only near full Moon.",
+        null,
+        "Then every month would have a lunar eclipse, yet most months have none. Check the Moon's tilted path."
+      ]
+    ],
+    "mixing.0.quiz": [
+      [
+        "In the lesson, yellow needs green light alongside red. Without green in the overlap, that yellow patch cannot form.",
+        "The green lamp is one of the pair. The other lamp needs to supply red light to produce yellow.",
+        null
+      ],
+      [
+        null,
+        "The gap gets no lamp light at all, so it stays dark. Colour from mixing appears only where light lands.",
+        "Each patch gets light from just one lamp. Red alone looks red and green alone looks green, however faint."
+      ]
+    ],
+    "phases.0.quiz": [
+      [
+        "Outside an eclipse, sunlight reaches half the Moon. A crescent shows how little of that half faces us.",
+        "The Moon does not shrink to a sliver and regrow. The dark part is still there, just unlit from our view.",
+        null
+      ],
+      [
+        "The drawing shows only what reflects sunlight towards us. The rest of the Moon is still there.",
+        null,
+        "The Moon reflects sunlight. The thin bright part shows where we see reflected light on a whole Moon."
+      ]
+    ],
+    "phases.1.quiz": [
+      [
+        "Away from eclipses, sunlight still reaches half the Moon. Imagine moving to see that half from a new angle.",
+        null,
+        "Look at which part grows in our view. We see more of the sunlit half without the Moon changing size."
+      ],
+      [
+        "A brighter lamp lights the same half more strongly. The lit shape would glow more but keep the same outline each night.",
+        null,
+        "Enlarging a ball changes the size of both halves together. It cannot change the fraction of the lit half facing you."
+      ]
+    ],
+    "rain.2.quiz": [
+      [
+        "The west side gets the climbing, cooling air that drops rain. That makes it the wetter side, not the drier one.",
+        "The same air does cross, but it changes on the way. It loses water as rain in the west and arrives drier.",
+        null
+      ],
+      [
+        "The air has climbed over a ridge. It lost some moisture as rain and now heads downhill.",
+        null,
+        "Rising, cooling air is what forms droplets and rain. It makes a slope wetter, so it cannot explain a dry one."
+      ]
+    ],
+    "rates.1.quiz": [
+      [
+        "Raw wins ignore that one team played twice as many games. Divide each win count by games played first.",
+        null,
+        "Losses are still raw counts tied to different numbers of games, so they carry the same problem as wins."
+      ],
+      [
+        "A smaller group can have any pass rate. Three of five and thirty of fifty both give 60 percent.",
+        null,
+        "The larger group also had ten times as many people. Scale 3 of 5 up by ten to get 30 of 50."
+      ]
+    ],
+    "rotation.0.quiz": [
+      [
+        "If the tree circled the ride, someone beside the ride would see it completing laps too. Only riders see that sweep.",
+        null,
+        "Moving ground would carry the tree past everyone, not just riders. Step off the ride and the sweeping stops at once."
+      ],
+      [
+        null,
+        "The room was still the whole time, so once the camera stops nothing is left to make the walls drift.",
+        "A reverse drift would need the camera to turn back the other way. A camera that stops simply holds one view."
+      ]
+    ],
+    "shutter.0.quiz": [
+      [
+        null,
+        "A shorter opening gives the sensor less time to gather light, so the dim room comes out even darker.",
+        "With no extra lamps and the same timing, the sensor gathers the same light, so the photo stays dark."
+      ],
+      [
+        "Light keeps arriving the whole time the shutter is open, so extra time adds brightness instead of balancing it.",
+        "If timing had no effect, every shutter setting would collect equal light. Each extra moment actually lets in more.",
+        null
+      ]
+    ],
+    "shutter.1.quiz": [
+      [
+        null,
+        "Equal time only gives equal distances at the same speed. The quicker cyclist travels farther during that time.",
+        "A slower cyclist covers less ground before the shutter closes. Their image spreads over a shorter distance."
+      ],
+      [
+        "Speed is equal, but time open is not. Blur grows with how far the car travels while the shutter stays open.",
+        null,
+        "At 1/500 second the car travels less distance than at 1/30 second. Less movement means a shorter blur."
+      ]
+    ],
+    "shutter.2.quiz": [
+      [
+        null,
+        "A shorter exposure lets light in for less time, so the picture tends to get darker, not brighter.",
+        "Unchanged brightness would require the same amount of light. With less time open, the sensor collects less."
+      ],
+      [
+        null,
+        "Cutting the time also cuts the light reaching the sensor, and dusk is already dim, so the dog looks dark.",
+        "A long exposure does gather light, but the running dog crosses the frame meanwhile and turns into a streak."
+      ]
+    ],
+    "trend.0.quiz": [
+      [
+        null,
+        "One step would land on 2 March if each step meant a day. The next label is 8 March.",
+        "21 days runs from the first date to the last, across three steps. Divide it by the number of steps."
+      ],
+      [
+        "Only the first step, 1 to 2 March, is one day. Subtract each pair of neighbouring dates to check the rest.",
+        "Equal spacing on the page can hide unequal time. Trust the dates on the labels before comparing the distances.",
+        null
+      ]
+    ]
+  },
+  "later": {
+    "framing.2.quiz": {
+      "answer": 1,
+      "choices": [
+        "Cut the left edge close behind her.",
+        "Keep the line and trim the right edge near her.",
+        "Keep the line and add more space ahead."
+      ],
+      "explanation": "Trimming the right edge leaves little room ahead and keeps the line visible behind her. Cutting from the left risks losing the line while leaving space ahead.",
+      "question": "A runner faces right. You want tension but must show the finish line behind her on the left. Which change meets both goals?",
+      "quote": "That tension can be useful if it fits the story.",
+      "topic": 2
+    },
+    "mirror.0.quiz": {
+      "answer": 1,
+      "choices": [
+        "Turn it 20° anticlockwise.",
+        "Turn it 20° clockwise.",
+        "Turn it 40° clockwise."
+      ],
+      "explanation": "A right angle must stay a right angle. Turning both lines 20° together keeps their separation unchanged. Turning them in opposite directions would change the angle by 40°.",
+      "question": "A mirror rotates 20° clockwise on a diagram. Its normal stays fixed on the paper. How should the artist move the normal to keep it perpendicular?",
+      "quote": "Draw a line straight out from the mirror, at a right angle to its surface.",
+      "topic": 0
+    },
+    "rain.0.quiz": {
+      "answer": 2,
+      "choices": [
+        "July, since the wind carries moist air eastwards.",
+        "Both alike, since clouds form wherever moist wind blows.",
+        "January, as the east wind pushes air up its slope."
+      ],
+      "explanation": "Droplets form 'on the side facing the wind'. In January the east wind meets the east slope and rises up it. In July that slope is the far side.",
+      "question": "An east-facing hill has moist winds from the west in July and equally moist winds from the east in January. All else equal, when is its slope likelier to cloud over?",
+      "quote": "The air cools as it rises and droplets can form on the side facing the wind.",
+      "topic": 0
+    }
+  }
+}

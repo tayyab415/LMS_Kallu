@@ -1,0 +1,266 @@
+{
+  "6cc03ba9847b": {
+    "grade": "pass",
+    "why": "Two half-strength green beams add up to the original green light. That keeps the spot white even with four lamps."
+  },
+  "3e9b13e8df95": {
+    "grade": "pass",
+    "why": "Adding the two rises gives 6 + 5 = 11. Subtracting 20 from 31 independently checks the total change."
+  },
+  "32022f48ee69": {
+    "grade": "pass",
+    "why": "Reversing the skaters' directions puts the same gap behind both of them. This shows why lead room depends on motion."
+  },
+  "83f9f1783cdc": {
+    "grade": "pass",
+    "why": "B finishes at two seconds and A at six. B collects more light because its shutter is open for twice as long."
+  },
+  "ce7a1f87349b": {
+    "grade": "pass",
+    "why": "Both turns are clockwise from the same beam. Subtracting the shared 12° leaves a 5° separation and explains the error in adding."
+  },
+  "3d930e382331": {
+    "grade": "pass",
+    "why": "The return trip retraces the first 5 cm. The light travels 10 cm while the streak covers only 5 cm of the ruler."
+  },
+  "1f55d2195ad6": {
+    "grade": "pass",
+    "why": "Three cloudy days still fit a lower chance of clouds. The comparison with twelve helps distinguish a rain shadow from a guarantee of clear skies."
+  },
+  "15c86a9673e2": {
+    "grade": "pass",
+    "why": "Scaling both counts by four gives 36 out of 100. Taking 36% of 25 recovers nine and checks the conversion."
+  },
+  "9089c7a36e50": {
+    "grade": "pass",
+    "why": "The final direction is given for this ray. With no turn inside, the exit must undo the 10° clockwise turn by bending 10° anticlockwise."
+  },
+  "603df02aef92": {
+    "grade": "pass",
+    "why": "The school's position gives a third check. Seeing it on opposite sides suggests verifying which symbol belongs to the temple and which to the tank."
+  },
+  "dd1a17c2a644": {
+    "grade": "pass",
+    "why": "The two overlapping placements share 1 km, so the three bars cover 6 − 1 = 5 km. Placing them end to end fixes the double count."
+  },
+  "569e59677596": {
+    "grade": "wrong",
+    "why": "Four steps back give −7. Five forward give −7 + 5 = −2, choice 0. The key and feedback both lose the minus sign."
+  },
+  "6d71b921a615": {
+    "grade": "pass",
+    "why": "Each angle falls from 25° to 21°. Adding the two sides shows why a 4° turn narrows the gap by 8°, from 50° to 42°."
+  },
+  "be17bb4a5014": {
+    "grade": "pass",
+    "why": "The opaque ball blocks a light behind its dark side. The light reappearing at the edge shows that the ball extends beyond the bright crescent."
+  },
+  "e747e756bca3": {
+    "grade": "pass",
+    "why": "The sealed jar rules out incoming water. Droplets scatter sunlight and reveal the beam using water already present as vapour."
+  },
+  "3af2772e3fe4": {
+    "grade": "pass",
+    "why": "At three units per second, three seconds give only nine units. Four seconds restore the original twelve despite the narrower aperture."
+  },
+  "1fc135fec31b": {
+    "grade": "pass",
+    "why": "One unbroken contour cannot have both heights. Following it exposes the 10 m discrepancy even where the line bends."
+  },
+  "0ccb5d138d4d": {
+    "grade": "pass",
+    "why": "The village and the north arrow both rotate to the right. Their alignment explains why the village stays north of the lake."
+  },
+  "34dd80d813e4": {
+    "grade": "pass",
+    "why": "The depth drops to 12 cm after both changes. Another 2 cm only restores 14 cm, so a net rise requires more than 2 cm."
+  },
+  "5c1021452852": {
+    "grade": "pass",
+    "why": "Pairing the first sixteen flips cancels them. One flip leaves the moon showing at ring 17, and ring 18 checks the return to the sun."
+  },
+  "4890ee75f0b9": {
+    "grade": "pass",
+    "why": "Only the left portrait faces the central title at first. Flipping the other one shows how two faces can direct attention to the same words."
+  },
+  "caa031fbec96": {
+    "grade": "pass",
+    "why": "Sliding the sheet changes which part is in shadow. A stain would travel with the sheet, so the movement distinguishes the two causes."
+  },
+  "1f83299615e6": {
+    "grade": "pass",
+    "why": "With a two-to-one height ratio, the 10-unit gap equals the shorter bar's visible height. Working backwards gives a baseline of 120 − 10 = 110."
+  },
+  "3e8bf0a4b567": {
+    "grade": "pass",
+    "why": "The second quarter turn takes east from down to left. This explains how an eastern village can appear on the left without moving."
+  },
+  "edc6123349af": {
+    "grade": "pass",
+    "why": "Only moon and nectar satisfy all three joins through m, n and r. The feedback catches the k–t break in choice 0 and the l–r break in choice 2."
+  },
+  "1b6d4407500f": {
+    "grade": "pass",
+    "why": "Reversing the photos makes a shrinking bright area appear to grow. Checking the dates identifies the real sequence as waning."
+  },
+  "6d7f0ccf957f": {
+    "grade": "pass",
+    "why": "The same gain of 10 doubles a starting value of 10 but adds only a third to 30. The comparison separates absolute and relative growth."
+  },
+  "ab7f3849a293": {
+    "grade": "pass",
+    "why": "The adjacent angle is 180° − 84° = 96°. Turning 6° into the larger angle brings both to 90°."
+  },
+  "538f0bc306c8": {
+    "grade": "pass",
+    "why": "Reconstructing the total gives 21 m, leaving 8 m after the known 13 m. Trying 7 m shows why copying the mean fails."
+  },
+  "3bedd3890bd5": {
+    "grade": "wrong",
+    "why": "The four marks record an alternating sequence. They establish no hidden lever or switching rule, so either gate remains possible for the fifth marble."
+  },
+  "0b02557eb830": {
+    "grade": "pass",
+    "why": "Moving both beams together preserves their overlap. A yellow patch that follows them rules out a fixed stain as its sole cause."
+  },
+  "134461198a41": {
+    "grade": "pass",
+    "why": "Dividing each 4 cm rise by its duration gives 2 cm per day versus 1 cm per day. The dates decide which rise was faster."
+  },
+  "49c74b451820": {
+    "grade": "pass",
+    "why": "The redirected spot lands above the original hole, so raising the screen realigns the hole. This illustrates a change in direction with no colour split."
+  },
+  "0bf76c0a97f1": {
+    "grade": "pass",
+    "why": "Opposite observers see complementary parts of the lit half. The sliver and nearly full view explain how appearance changes with viewpoint under fixed lighting."
+  },
+  "066c83869291": {
+    "grade": "pass",
+    "why": "Aiming red elsewhere leaves only green and blue at the patch. Cyan can therefore appear even when every lamp is on."
+  },
+  "d9939b0072a1": {
+    "grade": "pass",
+    "why": "The cloud interrupts the recorded light while the shutter stays open. That explains how a single exposure can produce two separated trail segments."
+  },
+  "cae7a8f9adde": {
+    "grade": "weak",
+    "why": "A half-turn can exchange two opposite stars' apparent positions while preserving their separation. The advice to check labels leaves out how to compare them with the rest of the pattern."
+  },
+  "6a36b60fc1d2": {
+    "grade": "pass",
+    "why": "A 4 cm bar for 2 km gives 0.5 km per centimetre. That converts 3 cm to 1.5 km, and the full bar checks the result."
+  },
+  "885c67726451": {
+    "grade": "pass",
+    "why": "Folding along the normal tests whether the two marked 32° angles match in the drawing. The crease also gives the correct line for remeasurement."
+  },
+  "357488f34cf2": {
+    "grade": "pass",
+    "why": "A southward flag at noon means air arrives from the north. That single observation disproves the claim that the wind came from the west all day."
+  },
+  "4d2a241622f8": {
+    "grade": "pass",
+    "why": "Blue alone could explain the light at first. Seeing blue loose while the light stays on eliminates that alternative and forces red to be down."
+  },
+  "39742f2d456c": {
+    "grade": "pass",
+    "why": "The four lines from 20 m to 50 m enclose just three gaps. Subtracting the endpoints shows why counting all four lines overstates the climb by 10 m."
+  },
+  "0b6ade6e76a1": {
+    "grade": "pass",
+    "why": "Tracing the arrow from the town back to its tail at sea explains how an inland-pointing arrow can show wind from the sea."
+  },
+  "38458e0d2838": {
+    "grade": "pass",
+    "why": "The extra 1 cm is one ninth of the shorter 9 cm bar. Comparing that with 10 divided by 90 quantifies the visual difference at about 11%."
+  },
+  "aba79913b617": {
+    "grade": "wrong",
+    "why": "The note never links the lens's 60 mm label to the numerator f in f/3 and f/6. The claimed widths of 20 mm and 10 mm need that relation."
+  },
+  "26415d366649": {
+    "grade": "pass",
+    "why": "Comparing equal cuts to the sky and the water ahead shows why only the second crop might make the ferry seem close to leaving the frame."
+  },
+  "2cd5cc53f043": {
+    "grade": "pass",
+    "why": "Halving a positive gap still leaves a gap. This explains why even the closer full Moon misses the shadow."
+  },
+  "3c393e54fd04": {
+    "grade": "pass",
+    "why": "With no further gains or losses, 10 − 4 = 6 units cross the ridge. Counting suspended droplets distinguishes water still carried from water lost as rain."
+  },
+  "842a4e6f8e6c": {
+    "grade": "pass",
+    "why": "Tracking the same pocket past two sensors shows how air that starts warm can give a cooler reading higher up as it expands."
+  },
+  "c572900dceb5": {
+    "grade": "pass",
+    "why": "The fixed tripod gives a second viewpoint. The stationary door in the film shows why its apparent slide depends on the observer turning."
+  },
+  "39f612074fce": {
+    "grade": "pass",
+    "why": "At first only the leading edge enters the shadow. This explains why part of a full Moon can look dark during an eclipse."
+  },
+  "cc6342c70415": {
+    "grade": "weak",
+    "why": "All three lines paraphrase the symbol key. They never apply it to a sequence, such as humming across a bar line until a filled circle appears."
+  },
+  "09b674ab0f39": {
+    "grade": "pass",
+    "why": "Restoring the missing starters changes Red from 6/10 to 6/20. That puts its 30% below Blue's 8/20 or 40%, reversing the mistaken ranking."
+  },
+  "ef36302af9f1": {
+    "grade": "pass",
+    "why": "The teams tie at twelve finishers, yet 12/15 is 80% and 12/24 is 50%. This shows how the question determines which comparison matters."
+  },
+  "a6cbb2bda57f": {
+    "grade": "pass",
+    "why": "Subtracting the two sharp positions gives 8 − 2 = 6 cm. Comparing shots reveals motion that a single sharp outline can conceal."
+  },
+  "390d34d54c28": {
+    "grade": "pass",
+    "why": "Seven outer hits give 14 points. Each inner hit adds 3 more, so the extra 12 require four inner hits. The alternatives score 29 and 23."
+  },
+  "d65bad3e31ac": {
+    "grade": "weak",
+    "why": "The key correctly gives 8 × 3 = 24, but the only change from the solved example is replacing five repeats with eight."
+  },
+  "ba2eb3ef7a75": {
+    "grade": "pass",
+    "why": "Contrasting level flow with air forced uphill identifies where cooling can produce droplets and why a cloud might follow the slope."
+  },
+  "61f3252748fe": {
+    "grade": "pass",
+    "why": "The stretches sum to 12 km, shorter than the reported 13 km straight line. This catches an inconsistent record without guessing which distance to change."
+  },
+  "67c7ad6bb5b2": {
+    "grade": "pass",
+    "why": "The labels fall from 60 m to 40 m. They establish the downhill direction, while the close spacing establishes steepness."
+  },
+  "574788def9d5": {
+    "grade": "weak",
+    "why": "It ends with a question and leaves the inference unfinished. The red and green crosses rule out those cups, so the key must be under blue."
+  },
+  "ab49ec619f20": {
+    "grade": "pass",
+    "why": "Both the lamp and the aperture could increase the light. Keeping the lamp and exposure time fixed gives a usable test of the aperture alone."
+  },
+  "f00ad90fcf64": {
+    "grade": "wrong",
+    "why": "Choices 0 and 1 both work. Red–white–red and white–blue–red each have one white stripe and different colours across both shared edges."
+  },
+  "73166979f77a": {
+    "grade": "weak",
+    "why": "The last line restates that only some vapour condensed. It adds no consequence beyond the previous line's claim that some vapour remains."
+  },
+  "75209bd593e9": {
+    "grade": "wrong",
+    "why": "The return direction identifies an east wind. A balloon travelling 5 m east and 2 m west would still be 3 m from the start, so the endpoint needs another premise."
+  },
+  "e245bb8e0da9": {
+    "grade": "pass",
+    "why": "Six blue scoops require nine white, so adding three white restores 2:3. The feedback explains why adding just one white or adding blue fails."
+  }
+}

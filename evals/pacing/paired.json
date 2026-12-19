@@ -1,0 +1,13 @@
+{
+  "cases": 6520,
+  "learners": 3964,
+  "lock": "d953d09f684ab95bf95702bf7c2101a381953d6c6dbe782bacbc6b007da6f99e",
+  "losses": 1059,
+  "official": "72d47cdaae6efb6e8f9abd5378ef849499d921f495545083d1f0c2cf538c73a4",
+  "personal_minus_cohort": {
+    "hi": 0.03531884843980087,
+    "lo": 0.02424287979451606,
+    "mean": 0.029838887348702856
+  },
+  "wins": 1523
+}

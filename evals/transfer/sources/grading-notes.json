@@ -1,0 +1,27 @@
+{
+ "_note": "Author grading notes. Our own judgement of what shows understanding and a common error; not claims about what the teacher said. Keep out of tutor input.",
+ "gpt-07": [
+  {"concept": "Uses the one-period integral divided by 1 − e^(−sT), with T the period.", "trap": "Integrates from 0 to ∞, or uses the period in place of t inside the exponential."},
+  {"concept": "Recognises a rule given only over one period as periodic, splits the integral at the break, and keeps the 1/(1 − e^(−sT)) factor.", "trap": "Treats the piecewise rule as ending at t = 4, or drops the boundary terms from integration by parts."}
+ ],
+ "gpt-08": [
+  {"concept": "Replaces s by s/a and multiplies by 1/a.", "trap": "Multiplies by a instead of 1/a, or replaces s by a·s."},
+  {"concept": "Applies scaling and shifting in the right order and substitutes s + 1 everywhere s appears.", "trap": "Shifts before scaling, or uses s − 1 for e^(−t)."}
+ ],
+ "gpt-09": [
+  {"concept": "Writes the derivative transforms with initial values, collects Y, splits by partial fractions and inverts with the shift.", "trap": "Sign errors in −s y(0) − y′(0), or forgets the e^t factor when inverting 1/(s − 1)ⁿ."},
+  {"concept": "Carries an unknown y′(0) = k and fixes it with the extra condition at the end.", "trap": "Sets the missing y′(0) to zero, or applies the boundary condition before solving."}
+ ],
+ "tbt-07": [
+  {"concept": "Links a non-zero determinant to a unique solution found by reversing the transformation; A⁻¹A = I.", "trap": "Thinks an inverse exists whenever a solution exists, or reverses a rotation in the same direction."},
+  {"concept": "Defines rank as the dimension of the column space and the null space as what lands on zero.", "trap": "Confuses column space with null space, or counts rows instead of output dimensions for rank."}
+ ],
+ "tbt-08": [
+  {"concept": "Reads columns as landing spots of input basis vectors and the row count as output dimension.", "trap": "Says a 3×2 matrix maps 3D to 2D."},
+  {"concept": "Infers input and output dimensions from the shape of any matrix.", "trap": "Swaps rows and columns when reading dimensions."}
+ ],
+ "tbt-09": [
+  {"concept": "Computes the coordinate dot product and reads its sign geometrically.", "trap": "Thinks a negative dot product means a short vector rather than opposite directions."},
+  {"concept": "Explains why projecting onto a unit vector's line equals dotting with it, via the 1×2 matrix.", "trap": "Forgets the unit-length requirement and treats any vector's dot product as the plain projection length."}
+ ]
+}

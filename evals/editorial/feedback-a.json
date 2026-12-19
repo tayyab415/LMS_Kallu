@@ -1,0 +1,326 @@
+{
+  "rotation.0.quiz": [
+    [
+      "Someone standing beside the ride sees the tree stay put. Only the riders see it sweep past, again and again.",
+      null,
+      "Moving ground would carry the tree past everyone, not just riders. Step off the ride and the sweeping stops at once."
+    ],
+    [
+      null,
+      "The room was still the whole time, so once the camera stops nothing is left to make the walls drift.",
+      "A reverse drift would need the camera to turn back the other way. A camera that stops simply holds one view."
+    ]
+  ],
+  "rotation.1.quiz": [
+    [
+      "East to west is what we see now, while Earth turns west to east. Reverse the spin and the drift reverses too.",
+      null,
+      "Reversing the spin flips which way the stars drift. It does not bend their path into loops around the horizon."
+    ],
+    [
+      "Wind changes from night to night, yet the stars drift the same way at the same steady pace every night.",
+      "Stars circling the same way as Earth would keep pace with us. Yet they drift the opposite way across the sky.",
+      null
+    ]
+  ],
+  "rotation.2.quiz": [
+    [
+      null,
+      "Earth turns at a steady rate, so these stars drift at the same speed in both photos. Compare how long each recorded.",
+      "Darkness changes how the sky looks, not how far each star drifts. Trail length tracks how much of the drift was recorded."
+    ],
+    [
+      "Five minutes records half the drift of ten minutes, so the trails would shrink rather than grow.",
+      "Swinging the camera smears everything, the skyline included. A still camera keeps the skyline sharp while the stars keep drifting.",
+      null
+    ]
+  ],
+  "phases.0.quiz": [
+    [
+      "Sunlight always covers half the Moon, whatever shape we see. The crescent is the slice of that lit half facing us.",
+      "The Moon does not shrink to a sliver and regrow. The dark part is still there, just unlit from our view.",
+      null
+    ],
+    [
+      "A few nights later the same Moon looks much fuller. Nothing vanishes and returns that fast, so the unlit part never left.",
+      null,
+      "A Moon making its own light would glow as a full disc every night. Its shape changes because it reflects sunlight."
+    ]
+  ],
+  "phases.1.quiz": [
+    [
+      "The Sun always lights the half of the Moon facing it, no more and no less. Look at how our view changes.",
+      null,
+      "A growing Moon would look wider across, not just brighter on one side. Its outline stays the same size each night."
+    ],
+    [
+      "A brighter lamp lights the same half more strongly. The lit shape would glow more but keep the same outline each night.",
+      null,
+      "A growing ball would change its whole outline, yet the Moon's edge stays the same size. Only the lit shape changes."
+    ]
+  ],
+  "phases.2.quiz": [
+    [
+      "Crescents can come after half Moons too. Saturday came later and showed less light, so the order of the nights settles it.",
+      "One half Moon alone cannot settle it, but here there is a second night. Compare Monday with Saturday to see the change.",
+      null
+    ],
+    [
+      null,
+      "After full Moon, the bright part shrinks through half on its way to a crescent. So half can mean waning too.",
+      "A sliver grows into a half Moon before it reaches full. A half Moon seen on the way up is waxing."
+    ]
+  ],
+  "eclipse.0.quiz": [
+    [
+      null,
+      "Light from the west falls on the tree's western side. The blocked patch lies on the tree's far side.",
+      "A shadow falls straight down only when the light is overhead. A low Sun throws a long shadow along the ground."
+    ],
+    [
+      null,
+      "The side facing the Sun is in full daylight. Only the patch behind Earth is blocked, as with a ball and lamp.",
+      "Between Earth and the Sun nothing blocks the sunlight. That spot faces the light directly, so the craft would stay lit."
+    ]
+  ],
+  "eclipse.1.quiz": [
+    [
+      "With the Moon in the middle, it sits nearest the Sun and stays lit. Earth's shadow then points away from it.",
+      null,
+      "From the side, Earth's shadow misses the Moon entirely. Sun, Earth and Moon must line up for the shadow to land."
+    ],
+    [
+      "The Moon orbits Earth, so it cannot slip behind the Sun. In a lunar eclipse it is the Moon itself that darkens.",
+      null,
+      "Ravi's version darkens Earth, while a lunar eclipse darkens the Moon. Look for what could shade the Moon."
+    ]
+  ],
+  "eclipse.2.quiz": [
+    [
+      null,
+      "June's full Moon rides above the shadow, so it stays lit. A full Moon only sets up the chance of an eclipse.",
+      "Riding higher takes the June Moon clear of the shadow. An eclipse needs the Moon inside the shadow, not above it."
+    ],
+    [
+      "A crescent Moon sits off to one side, away from Earth's shadow. Only a full Moon lies where that shadow points.",
+      null,
+      "Then every month would have a lunar eclipse, yet most months have none. Check the Moon's tilted path."
+    ]
+  ],
+  "scale.0.quiz": [
+    [
+      "Five kilometres is a whole bar. The lake covers only half a bar, so it must be narrower than that.",
+      "Ten kilometres would need two full bars. Half a bar means dividing the bar's distance, not doubling it.",
+      null
+    ],
+    [
+      null,
+      "On this map one kilometre is only half a bar. The strip spans a whole bar, so read the whole bar's distance.",
+      "Centimetres give the length on paper. A sign needs ground distance, and the scale bar converts one into the other."
+    ]
+  ],
+  "scale.1.quiz": [
+    [
+      "Seven comes from adding 4 and 3. Each of the four bars adds 3 kilometres, so count 3 kilometres four times.",
+      "Four is the number of bars, not the distance. Each bar stands for 3 kilometres, so convert every bar.",
+      null
+    ],
+    [
+      "Ten bars would cover 20 km, four times the plan. To find the number of bars, divide the distance by 2 km.",
+      null,
+      "Five bars treats each bar as 1 km. At 2 km per bar, five bars reach 10 km, double the plan."
+    ]
+  ],
+  "scale.2.quiz": [
+    [
+      null,
+      "Five kilometres is the straight shortcut between the ends. The path bends, so you walk both stretches in full.",
+      "Twelve adds the shortcut to the two stretches. You walk only the stretches, so leave the straight line out."
+    ],
+    [
+      "A straight line equals the walk only on a straight trail. Every bend adds distance that a single straight measure misses.",
+      "A straight line is the shortest way between two ends. A winding trail can only be longer, never shorter.",
+      null
+    ]
+  ],
+  "contours.0.quiz": [
+    [
+      null,
+      "Position on the page shows direction, not height. On this map, height comes only from the contour lines.",
+      "Count the lines between each point and the summit. Both points cross the same number, so neither sits higher."
+    ],
+    [
+      null,
+      "Climbing would mean crossing onto higher lines. A trail that never leaves its line crosses none, on either side of the hill.",
+      "A curve only changes the trail's direction. With no lines crossed, walkers gain no height however far they go."
+    ]
+  ],
+  "contours.1.quiz": [
+    [
+      null,
+      "Forty-five is three intervals of 15 metres. The question asks about two intervals, so count only two steps up.",
+      "Fifteen is the rise across one interval, from 100 to 115. A second interval adds another 15 metres on top."
+    ],
+    [
+      "Sixty metres lies uphill of the 40-metre line. Going downhill, each line crossed takes away 10 metres.",
+      "Thirty-eight subtracts one metre for each line. Here each line marks a 10-metre step down.",
+      null
+    ]
+  ],
+  "contours.2.quiz": [
+    [
+      "Spacing does show steepness. Crowded lines pack the same rise into less ground, which makes that side steeper.",
+      null,
+      "Height changing over a short distance is what makes a slope steep. That describes the harder climb, not the gentler one."
+    ],
+    [
+      null,
+      "Shorter here means the same rise squeezed into 1 km. More climb in each stretch makes a path steeper, not gentler.",
+      "Equal height gain fixes the total climb, not its steepness. Spread over 3 km or over 1 km, each kilometre rises differently."
+    ]
+  ],
+  "bearing.0.quiz": [
+    [
+      "The top edge points north only on a north-up map. Here the arrow points down, so the top edge faces south.",
+      null,
+      "The map's north arrow already gives the direction. A compass helps on the ground, but on paper the arrow settles it."
+    ],
+    [
+      "The top edge faces north only when the map is held north-up. Turn it a quarter turn and the top faces elsewhere.",
+      "Arrows on different maps face different ways, depending on how each map is turned. Kiran skipped checking it, so the risk stays.",
+      null
+    ]
+  ],
+  "bearing.1.quiz": [
+    [
+      null,
+      "Towards you is where a clockwise turn would send east. Anticlockwise carries the right edge the other way round.",
+      "Reaching your left would take half a turn. A quarter turn moves east only to the next edge, not the opposite one."
+    ],
+    [
+      "Anticlockwise lifts the right side towards the far edge of the desk. Try it with a sheet of paper to check.",
+      null,
+      "Half a turn would carry east right across to the left side. The bottom is only a quarter of the way round."
+    ]
+  ],
+  "bearing.2.quiz": [
+    [
+      "Top facing ahead would place the bridge in front of you on the map. On the ground it lies behind you.",
+      null,
+      "Facing right sets the map's up direction across your path. On the ground, tower and bridge lie straight ahead and behind."
+    ],
+    [
+      "A quarter turn sets the two places one above the other. On the ground they sit side by side.",
+      "Having both places on the map is not enough. Right now the map shows them swapped, left for right.",
+      null
+    ]
+  ],
+  "mirror.0.quiz": [
+    [
+      "A line up the wall lies flat along the glass. The normal sticks straight out from it, like a nail driven in.",
+      null,
+      "A slanting line meets the glass at some odd angle. The normal must meet it square, at a right angle."
+    ],
+    [
+      null,
+      "A line drawn flat on the glass runs along it, not away from it. Picture a pencil standing upright on the glass.",
+      "The slant changes from one ray to the next. The normal depends only on the mirror, so it stays fixed."
+    ]
+  ],
+  "mirror.1.quiz": [
+    [
+      "Measure from the normal, not the surface. Also, the reflected ray crosses to the far side of the normal.",
+      null,
+      "Forty-eight doubles the angle. The ray leaves at a matching angle, so the number should stay the same."
+    ],
+    [
+      "Sixty degrees is measured from the surface. Convert it to the normal first, since the two lines are 90 degrees apart.",
+      "A ray leaving parallel to the mirror would skim along the glass. Leaving and arriving angles from the normal must match.",
+      null
+    ]
+  ],
+  "mirror.2.quiz": [
+    [
+      "The reflected ray is not fixed. It tracks the incoming ray, so a new arriving angle means a new leaving angle.",
+      "Eighty would mean the reflection swings outward as the ray moves in. The leaving angle copies the arriving one instead.",
+      null
+    ],
+    [
+      null,
+      "The reflected angle changes whenever the incoming angle changes. Tilt a torch at a mirror and watch the bright spot move.",
+      "Moving it closer pulls the reflection closer too, the opposite of what you want. Both angles always shift the same way."
+    ]
+  ],
+  "prism.0.quiz": [
+    [
+      null,
+      "Bending happens at a boundary, not only in glass. A spoon dipped in water looks bent right at the surface.",
+      "The pond bottom is not where light changes material. That change happens at the surface, where air meets water."
+    ],
+    [
+      null,
+      "Leaving is a second boundary, but the beam already met one on the way in. The first bend belongs there.",
+      "Inside flat glass the material stays the same, so nothing new turns the beam. Bends belong where the material changes."
+    ]
+  ],
+  "prism.1.quiz": [
+    [
+      "Bending the most carries violet farthest from the original path. The colour that stays nearest is the one that bends least.",
+      "If all colours bent alike, they would leave together and no band would appear. The spread shows they bend by different amounts.",
+      null
+    ],
+    [
+      "A single-wavelength beam passes through the same glass without a rainbow. So the colours must arrive with white light.",
+      null,
+      "Shine one white beam in a dark room and the band still appears. The colours travel in with that beam."
+    ]
+  ],
+  "prism.2.quiz": [
+    [
+      null,
+      "One wavelength still bends at slanted glass. What it lacks is other colours to spread, not the bend itself.",
+      "A rainbow needs several colours to separate. A pure green beam carries just one, so nothing fans out."
+    ],
+    [
+      null,
+      "Spreading into a band needs each colour to bend by its own amount. So bending definitely happened here.",
+      "One wavelength leaves as one colour. Seeing several colours come out means several colours went in."
+    ]
+  ],
+  "mixing.0.quiz": [
+    [
+      "In the lesson, yellow needs green light alongside red. Without green in the overlap, that yellow patch cannot form.",
+      "Green and blue together make cyan, the colour seen when red is switched off. Yellow needs red in the mix.",
+      null
+    ],
+    [
+      null,
+      "The gap gets no lamp light at all, so it stays dark. Colour from mixing appears only where light lands.",
+      "Each patch gets light from just one lamp. Red alone looks red and green alone looks green, however faint."
+    ]
+  ],
+  "mixing.1.quiz": [
+    [
+      null,
+      "That pair alone would make the page look yellow. Something is still missing before the mix can look white.",
+      "The lesson's screen makes every colour by combining coloured light. A white page is one more mix, not a separate white lamp."
+    ],
+    [
+      "Raising all three by the same share keeps their ratio, so the tint just gets brighter. The shares themselves must change.",
+      null,
+      "With blue off, red and green leave a yellow centre. White needs all three lamps on together."
+    ]
+  ],
+  "mixing.2.quiz": [
+    [
+      "Cyan comes from green and blue. With blue switched off, that pair no longer meets in the centre.",
+      null,
+      "White needs red, green and blue together. Losing one lamp changes the mix, so the colour must change too."
+    ],
+    [
+      null,
+      "Switching off one of three lamps still leaves two beams landing there. The centre goes dark only with no beams at all.",
+      "Cyan appears only when red is the lamp switched off. Each missing lamp leaves a different pair and a different colour."
+    ]
+  ]
+}

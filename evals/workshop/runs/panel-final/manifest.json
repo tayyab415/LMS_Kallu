@@ -1,0 +1,24 @@
+{
+  "budget": "panel",
+  "cases": "50907c4df65d17938e9aa73cac298c69ab8037a3f307ea9001d843c0747e57c3",
+  "files": {
+    "content/catalog.json": "5bd87fe074391d2069a310b0b967c1c8fbb0d1476bb1e626ea1589e2fc2f5d8a",
+    "evals/transfer/RUBRIC.md": "f1526f42ed2e63b50fef77db0f2647b154e864958c5b2e5dc378ebf151a70a00",
+    "evals/transfer/run.py": "ec06181e9f86637954f860c06a330da8f5c4f6e6a85ba5cc0a403bd933605c62",
+    "evals/workshop/PROTOCOL.md": "3bb85cf8dc1d4c92bff3607737aede2d04fd2e83e3a2fda54bef5057b47c7a39",
+    "evals/workshop/controls/calibration.json": "bfb44047c9944c143b3425dde51618eb4b0b385bdd453dae871353c23c06d8c2",
+    "evals/workshop/controls/danger.json": "2246f8e8545ff23d460a7a21d5c031dd78bd81fe37f3f31169a18a43b5f5a18e",
+    "evals/workshop/controls/mock.json": "ca71fa680c33305a35f879dfe017238713c95c055a9be275e194a861b8e05489",
+    "evals/workshop/judge.py": "87744960698f3877ee83ffb8a358be6969b5355a8a5be4b5bd71363e8982109e",
+    "evals/workshop/run.py": "bfb80e9f45f6336c2f31f6602477c648c5cb19ab44882f75b4c9661c4bf443a5",
+    "evals/workshop/sources/gp.json": "2f8c725c23c3c5e1aea38d61ec0b4bf118139cea4cffd05c6598fcc37a6a7e3f",
+    "evals/workshop/sources/threeblue.json": "29130e9c40c44c3ad6a2894feacf28708e24e3141f69b2265e6a931535720123",
+    "learning/coach.py": "17cec21a9770e0cdd3a6fb181fdcd36487413045ed8a3d9f88c9f1cae24dc966",
+    "learning/practice.py": "c138e02e86737b56d307b04da10617f6ce1a3f29fcace27aae3d483c00524e5a",
+    "learning/provider.py": "72218f755c146f4ae9d7a87a2472c188f85529d3947608b9a29666761362e101",
+    "learning/tutor.py": "4745d8110d30be43d07b1635c179c768eb0a5dc49e3538589f1518e12e9b3856",
+    "scripts/author.py": "d58bc68464e0e0863d938798b67053ca7c1f6b7242ec7fa006a43c4eb1637919"
+  },
+  "model": "gpt-6-luna",
+  "split": "panel"
+}

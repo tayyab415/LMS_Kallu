@@ -1,0 +1,190 @@
+{
+  "fps": 30,
+  "frames": 3211,
+  "scenes": [
+    {
+      "id": "brief",
+      "start": 0,
+      "voice": 7,
+      "stop": 143,
+      "frames": 153,
+      "caption": "The client asked for an AI-based learning system. What should a learner actually see?"
+    },
+    {
+      "id": "asha",
+      "start": 153,
+      "voice": 156,
+      "stop": 270,
+      "frames": 127,
+      "caption": "Meet Asha, our example learner. She has three courses on the go."
+    },
+    {
+      "id": "resume",
+      "start": 280,
+      "voice": 283,
+      "stop": 400,
+      "frames": 130,
+      "caption": "She can pick up her Moon lesson exactly where she left it, thirteen seconds in."
+    },
+    {
+      "id": "plan",
+      "start": 410,
+      "voice": 413,
+      "stop": 503,
+      "frames": 103,
+      "caption": "With only half a minute to spare, she can choose a shorter path."
+    },
+    {
+      "id": "check",
+      "start": 513,
+      "voice": 516,
+      "stop": 650,
+      "frames": 147,
+      "caption": "She can also answer a few questions to skip familiar lessons, or go straight to the video."
+    },
+    {
+      "id": "pause",
+      "start": 660,
+      "voice": 663,
+      "stop": 776,
+      "frames": 126,
+      "caption": "When she pauses, she can try a question or ask for a closer look."
+    },
+    {
+      "id": "boundary",
+      "start": 786,
+      "voice": 789,
+      "stop": 932,
+      "frames": 156,
+      "caption": "The practice menu offers only completed topics. Later sections stay out of the question."
+    },
+    {
+      "id": "moon",
+      "start": 942,
+      "voice": 945,
+      "stop": 1063,
+      "frames": 131,
+      "caption": "For example, if the Moon looks like a thin crescent, what happened to the rest?"
+    },
+    {
+      "id": "mistake",
+      "start": 1073,
+      "voice": 1076,
+      "stop": 1216,
+      "frames": 153,
+      "caption": "Asha thinks only the crescent exists. She can replay the video with her question still open."
+    },
+    {
+      "id": "light",
+      "start": 1226,
+      "voice": 1229,
+      "stop": 1345,
+      "frames": 129,
+      "caption": "A short replay shows what she missed. The Sun still lights half the Moon."
+    },
+    {
+      "id": "view",
+      "start": 1355,
+      "voice": 1358,
+      "stop": 1438,
+      "frames": 93,
+      "caption": "From Earth, we see only part of that bright half."
+    },
+    {
+      "id": "recheck",
+      "start": 1448,
+      "voice": 1451,
+      "stop": 1576,
+      "frames": 138,
+      "caption": "She gets a different question, so copying the answer she just saw won't clear the mistake."
+    },
+    {
+      "id": "profile",
+      "start": 1586,
+      "voice": 1589,
+      "stop": 1700,
+      "frames": 124,
+      "caption": "Her profile keeps what she watched separate from what she answered correctly."
+    },
+    {
+      "id": "skip",
+      "start": 1710,
+      "voice": 1713,
+      "stop": 1786,
+      "frames": 86,
+      "caption": "Dragging to the end earns no extra watch time."
+    },
+    {
+      "id": "lab",
+      "start": 1796,
+      "voice": 1799,
+      "stop": 1927,
+      "frames": 141,
+      "caption": "Behind the scenes, we tested six lessons each from three teaching styles."
+    },
+    {
+      "id": "error",
+      "start": 1937,
+      "voice": 1940,
+      "stop": 2066,
+      "frames": 139,
+      "caption": "One maths question gave three wrong choices, even though it quoted the lesson correctly."
+    },
+    {
+      "id": "practice",
+      "start": 2076,
+      "voice": 2079,
+      "stop": 2226,
+      "frames": 160,
+      "caption": "So new AI examples are for practice. Only checked questions can change her results."
+    },
+    {
+      "id": "rank",
+      "start": 2236,
+      "voice": 2239,
+      "stop": 2427,
+      "frames": 201,
+      "caption": "We also tested course suggestions against past enrolments. Did any of the top three match a later choice?"
+    },
+    {
+      "id": "before",
+      "start": 2437,
+      "voice": 2440,
+      "stop": 2564,
+      "frames": 137,
+      "caption": "Using course history, the original version matched about four times in a hundred."
+    },
+    {
+      "id": "after",
+      "start": 2574,
+      "voice": 2577,
+      "stop": 2666,
+      "frames": 102,
+      "caption": "Giving more weight to familiar subjects brought that up to eleven."
+    },
+    {
+      "id": "control",
+      "start": 2676,
+      "voice": 2679,
+      "stop": 2812,
+      "frames": 146,
+      "caption": "A simple rule that also knew which courses were opening reached 25."
+    },
+    {
+      "id": "research",
+      "start": 2822,
+      "voice": 2825,
+      "stop": 2996,
+      "frames": 184,
+      "caption": "A separate research model reached 29. It needs data this small demo doesn't have."
+    },
+    {
+      "id": "learning",
+      "start": 3006,
+      "voice": 3009,
+      "stop": 3182,
+      "frames": 205,
+      "caption": "Those numbers measure choices. To test learning, ask someone to solve a new problem later, without help."
+    }
+  ]
+}

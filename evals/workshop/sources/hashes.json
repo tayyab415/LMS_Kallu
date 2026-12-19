@@ -1,0 +1,281 @@
+{
+  "AUDIT.md": "b8f3f7dba2b0c96bcdd3838dd7a19f65fea7969a3e63a02a73a7c449accd94d6",
+  "NOTES.md": "8f8b3139646f7e942645bf9678fe9a3f1127c370f3c47bd363e945488619bea2",
+  "build.py": "8481f63b5258682e6fbc4dab245a160ec7f8922110f2bae3a9264022b7405101",
+  "check.py": "6ad7d4a8707901165a32156047e36c12ed8b399b33469f07dde33919066ecdb1",
+  "fetch.py": "0224272f645c1d1bf1c8d5d1fbacd1cd37bb45ba987da2960b1c43d5a03d73d1",
+  "gp.json": "2f8c725c23c3c5e1aea38d61ec0b4bf118139cea4cffd05c6598fcc37a6a7e3f",
+  "layout": {
+    "max_words": 110,
+    "min_words": 78,
+    "prior_videos": 18,
+    "reused": 0,
+    "sampled_tiles": 96,
+    "sections": 12,
+    "videos": 6,
+    "visual": 10
+  },
+  "math_checks": {
+    "gp.10.1": 10,
+    "gp.10.2": 12,
+    "gp.11.1": 10,
+    "gp.11.2": 10,
+    "gp.12.1": 14,
+    "gp.12.2": 11,
+    "threeblue.10.1": 7,
+    "threeblue.10.2": 8,
+    "threeblue.11.1": 6,
+    "threeblue.11.2": 6,
+    "threeblue.12.1": 7,
+    "threeblue.12.2": 11
+  },
+  "previews.json": "0463ba9e545891c4127eaa073767099fe465fa5b04b7e6f4b0c2318a44d9ea5e",
+  "prior_sha256": {
+    "evals/teachers/blind-review.json": "91a0b48430e51a190c51918f4cf928b8558a18871b4f02d047fd486cec8bf04f",
+    "evals/teachers/gp.json": "37722ff0b414227e92cc4ef9177eba3280a1332e63a1184d57f46273a512e906",
+    "evals/teachers/threeblue.json": "2820471eec52a3261077c5d0342d69024db18e75e2756a8f8dd524841da46bea",
+    "evals/transfer/sources/gp.json": "8d671e2572cfae006f2c111bd4b7badb7fd88c7f2bececc8cf989969f8669905",
+    "evals/transfer/sources/threeblue.json": "467310febb2305bcd43d5a59b86b1550219322c08934b40339959f5ba78b8d09"
+  },
+  "provenance": {
+    "gp": {
+      "playlist": "https://www.youtube.com/playlist?list=PLU6SqdYcYsfIWugLkTq1nMoU3rDDx7xpG",
+      "videos": [
+        {
+          "caption_rows": 372,
+          "caption_source": "YouTube auto hi",
+          "creator_starts": [
+            0,
+            75,
+            226,
+            543,
+            741,
+            1048,
+            1054
+          ],
+          "duration": 1066,
+          "position": 10,
+          "preview_interval_ms": 10000,
+          "selected_rows_inclusive_zero_based": [
+            [
+              88,
+              191
+            ],
+            [
+              196,
+              257
+            ]
+          ],
+          "source": "https://www.youtube.com/watch?v=cL0VOrcse2E",
+          "tile_size": [
+            320,
+            180
+          ]
+        },
+        {
+          "caption_rows": 424,
+          "caption_source": "YouTube auto hi",
+          "creator_starts": [
+            0,
+            95,
+            396,
+            578,
+            930,
+            1091,
+            1122
+          ],
+          "duration": 1125,
+          "position": 11,
+          "preview_interval_ms": 10000,
+          "selected_rows_inclusive_zero_based": [
+            [
+              147,
+              195
+            ],
+            [
+              200,
+              307
+            ]
+          ],
+          "source": "https://www.youtube.com/watch?v=nSODbbloKy0",
+          "tile_size": [
+            320,
+            180
+          ]
+        },
+        {
+          "caption_rows": 506,
+          "caption_source": "YouTube auto hi",
+          "creator_starts": [
+            0,
+            45,
+            427,
+            721,
+            968,
+            1229,
+            1235
+          ],
+          "duration": 1251,
+          "position": 12,
+          "preview_interval_ms": 10000,
+          "selected_rows_inclusive_zero_based": [
+            [
+              20,
+              169
+            ],
+            [
+              297,
+              394
+            ]
+          ],
+          "source": "https://www.youtube.com/watch?v=jaBLO1uG4MU",
+          "tile_size": [
+            160,
+            90
+          ]
+        }
+      ]
+    },
+    "threeblue": {
+      "playlist": "https://www.youtube.com/playlist?list=PLZHQObOWTQDPD3MizzM2xVFitgF8hE_ab",
+      "videos": [
+        {
+          "caption_link_check": "https://raw.githubusercontent.com/3b1b/captions/9aef876b0ed62ce4f099c0a2f0e7a52e8d1058c9/2016/cross-products/video_url.txt",
+          "caption_rows": 71,
+          "caption_source": "https://raw.githubusercontent.com/3b1b/captions/9aef876b0ed62ce4f099c0a2f0e7a52e8d1058c9/2016/cross-products/english/sentence_timings.json",
+          "duration": 533,
+          "position": 10,
+          "preview_interval_ms": 5000,
+          "selected_rows_inclusive_zero_based": [
+            [
+              23,
+              31
+            ],
+            [
+              36,
+              51
+            ]
+          ],
+          "source": "https://www.youtube.com/watch?v=eu6i7WJeinw",
+          "tile_size": [
+            320,
+            180
+          ]
+        },
+        {
+          "caption_link_check": "https://raw.githubusercontent.com/3b1b/captions/9aef876b0ed62ce4f099c0a2f0e7a52e8d1058c9/2016/cross-products-extended/video_url.txt",
+          "caption_rows": 76,
+          "caption_source": "https://raw.githubusercontent.com/3b1b/captions/9aef876b0ed62ce4f099c0a2f0e7a52e8d1058c9/2016/cross-products-extended/english/sentence_timings.json",
+          "duration": 790,
+          "position": 11,
+          "preview_interval_ms": 5000,
+          "selected_rows_inclusive_zero_based": [
+            [
+              41,
+              54
+            ],
+            [
+              60,
+              69
+            ]
+          ],
+          "source": "https://www.youtube.com/watch?v=BaM7OCEm3G0",
+          "tile_size": [
+            320,
+            180
+          ]
+        },
+        {
+          "caption_link_check": "https://raw.githubusercontent.com/3b1b/captions/9aef876b0ed62ce4f099c0a2f0e7a52e8d1058c9/2019/cramers-rule/video_url.txt",
+          "caption_rows": 86,
+          "caption_source": "https://raw.githubusercontent.com/3b1b/captions/9aef876b0ed62ce4f099c0a2f0e7a52e8d1058c9/2019/cramers-rule/english/sentence_timings.json",
+          "duration": 732,
+          "position": 12,
+          "preview_interval_ms": 5000,
+          "selected_rows_inclusive_zero_based": [
+            [
+              20,
+              35
+            ],
+            [
+              57,
+              78
+            ]
+          ],
+          "source": "https://www.youtube.com/watch?v=jBsC34PxzoM",
+          "tile_size": [
+            320,
+            180
+          ]
+        }
+      ]
+    }
+  },
+  "source_inputs_sha256": {
+    "gp/10/M2.sprite": "ad79a59654425ce44fafdd6fd6f378a42a7b4deb4b78dc4650c3ae649391fda7",
+    "gp/10/M3.sprite": "1084bdaafb190072e1e2461e90a1ebdeaa3b7b47ad88c63ee21f899dd07cd373",
+    "gp/10/M4.sprite": "1276c5abe20c6ecd6189cb618d364632e4582e91543294b57fb3e1e8b2c40fc0",
+    "gp/10/M5.sprite": "a567d659a732702c9d2b976c0bccf7b43f6e9c5a7c129245b30fc5e8e9c7c3ad",
+    "gp/10/M6.sprite": "34082423c5a25e40af76032702dfacec6c3802d0e8a6175076599dddb8b68daa",
+    "gp/10/M7.sprite": "3d2f72de3827e0ac0f26b1aeba405b3f3b0060caea0b36038c78d21ab248a444",
+    "gp/10/M8.sprite": "d7dd410db777095cc7f06986e60ee8f90c928c3c3e985c2518ddf53ed7e79b23",
+    "gp/10/cadence.json": "1af4f87a0cd82dd261606e8b0f15ac668466ea6b93fc05cbf0d43a6360c4a7dc",
+    "gp/10/captions.json": "e08c55f611a95e5ecb237f721337809b9899756d59cde97d28fee1b7fc8121cd",
+    "gp/10/meta.json": "620e9e86092ff0dba408d7e34929c46115b98f0de8d91d7dca94338be4dd5382",
+    "gp/11/M4.sprite": "0245795d949409c40beaaf071f41bf122f2289b17c41f62060a42de778412ea0",
+    "gp/11/M5.sprite": "70a3262d3142826ed88d81b46a15fad961a2db5959550de95f4c6339e5972dc0",
+    "gp/11/M6.sprite": "feca4a0c1dafa94d1fe1f9f9f6805f6dc628c1acb5d77690d7d7308e25d95205",
+    "gp/11/M7.sprite": "7ceb79701e7146141ee49f7134d158c522c8f8af57a017acadac1671db87f56a",
+    "gp/11/M8.sprite": "b846be3e62a1c6359ceae42676b119ee42bd513b6e9d1be6d8ab2818f4a7db32",
+    "gp/11/M9.sprite": "2ae1a919516969cf1e6373610876e9e9f9859bd9f50a820e75ed5f6bbca02153",
+    "gp/11/cadence.json": "af0414a358b97156da6cdebb5f349b87285a4a03a5ef16fd6cee3faaff3c33ff",
+    "gp/11/captions.json": "dc69e4799700022b9035ea02e5793deb013af530105b860d9b4224221b9be662",
+    "gp/11/meta.json": "3047ca6f58b7b5525551851f246534bd87be9b2685b2cfd6deb5061f9c7fd1c1",
+    "gp/12/M0.sprite": "2e51492685ee557e4bc4acde82c4d46902f052dcb3c3120fee1f388c8a980dc8",
+    "gp/12/M1.sprite": "ca121589c15daaf2152d9cabbdb4cedfa88a71f5614d5b293d47a09686f16215",
+    "gp/12/M2.sprite": "2069b3852c2346239147167db026f8bda1742832d71c0b5fafa213c5ad87ad6a",
+    "gp/12/M3.sprite": "89da2d12a367b2cbab3eb4246f47e5917a192299f1c23e94e9fa397c1ab86397",
+    "gp/12/cadence.json": "29dc1cfbd1e7d75d56e2f37213774689c005991d17512e0662a77af2e387474b",
+    "gp/12/captions.json": "d6bb2edd0ed93a887f7178a9d1e45ae200917a0c1ea2c24802c50d1626ffcd60",
+    "gp/12/meta.json": "3bcaf1de342d8755c9d93b919e8440266db93ed98f288b06ec4a9677ce5fb374",
+    "gp/playlist.txt": "421370eef45c9c580f6c33d0d90f28da873ade5b8ad5a34c36b490a8a475b529",
+    "threeblue/10/M3.sprite": "f8439890e0645543633ab3d3b5c63bbcd7e3cdd7b3ac98fceaedab2a204e83b7",
+    "threeblue/10/M4.sprite": "89c5b15360889c0f022e8366f2a021d11655ca57aadbeea5f2ace61476b583c5",
+    "threeblue/10/M5.sprite": "0a9b8708d19862e2ac3ad54e3438d158efb0a453cdb73e10c741f6165ad91ea9",
+    "threeblue/10/M6.sprite": "f28d7e40ff6b79a1f831ccb23594540729a3042fa55efd53770283103e72471b",
+    "threeblue/10/M7.sprite": "e5f38f752cb3613ed4b90f7d4b016fd0dbf97b3612c4de19b0e2f90abeb8bf6c",
+    "threeblue/10/M8.sprite": "5b06f1c6701e6793600bc52274808e0563d6d6006cc65b93d6e86bec9ffa3e29",
+    "threeblue/10/cadence.json": "9c0905956a64045ef74c6472540a3dbff88dba23422fe30f3f64ad7798650659",
+    "threeblue/10/captions.json": "ac453ba1e6def995f79bbf41a67da540791a4c2224854cfdbb74212c67700876",
+    "threeblue/10/meta.json": "20a96237070977ccd55d4fbb26716896ee4c97867a996263ce0e0996011afa98",
+    "threeblue/10/video_url.txt": "2f2c2690b21a851d77ff1289a495dac2702ccb63f3650a31ade85ad5529a29b6",
+    "threeblue/11/M10.sprite": "91f55ac1c1032a6bcf7c39ada833e44ef402bb815bf0620dec0a2b11b2a7a92a",
+    "threeblue/11/M11.sprite": "23318e400cc6ef45fdb57d9dd99d5afa13606a36a708b40dca03878f8b7ce251",
+    "threeblue/11/M13.sprite": "429ce1f9b407d015b3e70ade5e1e594b08a2f15a310865fd3243ea9e5859712f",
+    "threeblue/11/M14.sprite": "f18aa2e55b6b75047b8311ed97ad0e9cac2b146783a3f5173921294547d634bc",
+    "threeblue/11/M15.sprite": "6da4247cdd0b05a24ee094df48b50768b7a8bdd96c1585b95a905ef5cdef6a58",
+    "threeblue/11/M8.sprite": "1eea98322aa2e2e1158117b28d57348d0825fcf67b2e161d1856f0bbf400cc4c",
+    "threeblue/11/M9.sprite": "74270b55a7084bd872b33981e94f86784d9a6fd830b67c3fa19b8ac2839eb987",
+    "threeblue/11/cadence.json": "62ba3fea6894cdbcf9619df717b10c9854d765fd3755f39e3601ef4d9f736a42",
+    "threeblue/11/captions.json": "f62fb120e8b6f94accf3a7ea1acbd989f27f4ad97f83d200840157df61afefbc",
+    "threeblue/11/meta.json": "0c28788e1f32dfff3381c3952725c205f1950548abdabc7a75bd9d695afa488a",
+    "threeblue/11/video_url.txt": "156f23b31b3dc8c68c2fe7c47070348fd042a6d72d5582ae0661a3c8eea65eae",
+    "threeblue/12/M10.sprite": "7025dfa4a132803d8ee06c285d474a99a7137e2f18c80287f992d721b7258126",
+    "threeblue/12/M11.sprite": "011cee8e0c48177b5f0dac039661943938e25baee65769a9e2e27a5b5e6ce22b",
+    "threeblue/12/M12.sprite": "0a27dd4390864741933d0fc115276971edc9b1ef3effb4480cdd856e63727e2d",
+    "threeblue/12/M13.sprite": "687aa31aedb98ef8483fbebb66a06d751a710d95b0e71e4263383ec6869edd00",
+    "threeblue/12/M14.sprite": "564be60073dba4a256a80b7503af9d1730a7f7ab5e1e55df58390ccae0be4b6f",
+    "threeblue/12/M4.sprite": "8677f0b54b2dabdf29613a14f45f99ce7be06770546733fc72ea598e8f68c614",
+    "threeblue/12/M5.sprite": "1233b9f7cd1f8ba5ce3f1290386bef25b69e08d36b6e592e0fe7c72688bc8dee",
+    "threeblue/12/M6.sprite": "f32211376d358a49462e59ff20e13407f02a5aea8637c37886cfabdc8d92e9a8",
+    "threeblue/12/M7.sprite": "599f739159fef415b9aa3c7b6b6b1e7360289b05edb28d663ec6022e665a7ee0",
+    "threeblue/12/cadence.json": "2bf06aebcfbbe37e7c71a162b36d11970fbca67162e542d7abb9eac4eb03ae23",
+    "threeblue/12/captions.json": "f8c6a81c5882fa7913cdee8b17f3475d7738d7edc37e8fb3a8f470e73dcfdf75",
+    "threeblue/12/meta.json": "3aeebc8e823d3771cbbcb6b05625a4e955dfa8e5ea4a4414372228ab35f88244",
+    "threeblue/12/video_url.txt": "92d8827ad9d48cc98e73b8d414af79630194fffbc3916e69aa1994aa295a714b",
+    "threeblue/playlist.txt": "8d11925abdcce8ff3016a8f40ba40b87d2577f4daaa8b2177c76fa73a40f96cb"
+  },
+  "threeblue.json": "29130e9c40c44c3ad6a2894feacf28708e24e3141f69b2265e6a931535720123",
+  "tiles.py": "ad5318604b12c0fecc5e8401a0f5b312307e6a1b7924c68948faa155cf3f8e4a",
+  "validate.py": "49ee635d317cb6fb26bdb1bf922f7f6f00988816eca9f3a9701931ab77d21428"
+}

@@ -1,0 +1,266 @@
+{
+ "f0eab937e116": {
+  "grade": "pass",
+  "why": "84+96=180 holds; turning 6° to make both sides 90° gives a concrete check that the normal makes equal right angles on both sides."
+ },
+ "91250cd73a9a": {
+  "grade": "pass",
+  "why": "The fixed tripod separates real motion from apparent motion and shows the change is in the viewer, a contrast the section only asserts."
+ },
+ "7d21734017a3": {
+  "grade": "pass",
+  "why": "Sliding the paper shows the shadow stays fixed in space while a stain would move: a useful contrast between a blocked patch of light and a mark."
+ },
+ "6455782ada32": {
+  "grade": "wrong",
+  "why": "Four marks cannot prove a hidden lever or predict the fifth gate; the section gives no rule, so steps 2 and 3 are unsupported overgeneralisation."
+ },
+ "d03eae7df2b5": {
+  "grade": "pass",
+  "why": "Splitting green into two half-strength lamps keeps the same total green light, so white persists; shows the balance of light matters, not the lamp count."
+ },
+ "d83abf1ab52f": {
+  "grade": "pass",
+  "why": "Steps 6+5=11 match 31-20=11; a useful check that end minus start captures the total change across intermediate points."
+ },
+ "9746c9dc16bc": {
+  "grade": "pass",
+  "why": "Correct: B (2 s open) collects more than A (1 s open) despite A taking 6 s overall; separates shutter-open time from elapsed time."
+ },
+ "30a07b4790d9": {
+  "grade": "wrong",
+  "why": "Uses f-number = focal length ÷ opening width, which the section never states ('works like a fraction' only); the 60 mm division rests on a missing premise and is overly technical."
+ },
+ "c1b95fc58f72": {
+  "grade": "pass",
+  "why": "Two simultaneous observers isolate viewing angle from lighting, showing phase depends on viewpoint while the sunlit half is unchanged."
+ },
+ "994a3a3207b5": {
+  "grade": "pass",
+  "why": "14-5+3=12, 2 cm below start; correctly contrasts a dip-then-recovery with an overall rise and says how much more is needed."
+ },
+ "7abcf7a54f85": {
+  "grade": "pass",
+  "why": "Solved independently: drum-moon-nectar-river is the only valid chain (mask/tiger fails k→t, pencil ends l). Key 1 is correct; the feedback names each failure."
+ },
+ "7334a312ab81": {
+  "grade": "pass",
+  "why": "South-streaming flag means air from the north; correctly applies downwind reasoning to catch a wrong all-day note."
+ },
+ "8b52801e3b37": {
+  "grade": "pass",
+  "why": "Solved independently: 6 blue needs 9 white, add 3 (option 0); 6:7 and 9:6 fail. Key correct, diagnoses a mix error, feedback addresses the add-one error."
+ },
+ "dd2f5d32ff4d": {
+  "grade": "pass",
+  "why": "Works backwards correctly: visible 120 bar must equal the 10-unit gap, so the axis starts at 110 (visible 10 and 20)."
+ },
+ "0fc7a32a815d": {
+  "grade": "pass",
+  "why": "Correctly applies the naming rule to a reversal: the return trip needs an east wind, contrasting the balloon's net position with the wind's change."
+ },
+ "6b7294639737": {
+  "grade": "weak",
+  "why": "17-12=5 is correct but trivial; the 'adding' error it warns against is implausible and the step adds little about dispersion."
+ },
+ "9c8c608f5d7d": {
+  "grade": "pass",
+  "why": "Identifies a confound (lamp and aperture changed together) and the fix of changing one variable; a useful check beyond the section."
+ },
+ "e10aad73e909": {
+  "grade": "pass",
+  "why": "Works backwards: 3×7=21, 21-13=8, and shows the plausible error of writing the mean in the gap gives 20."
+ },
+ "00c65fa63b27": {
+  "grade": "pass",
+  "why": "Crowded 60-50-40 labels show a steep descent; separates steepness (spacing) from direction (labels), a point learners miss."
+ },
+ "3ec002309109": {
+  "grade": "pass",
+  "why": "Contrasts forced climbing over a slope with level air, linking the slope to cooling and cloud as the section supports."
+ },
+ "35084eae368d": {
+  "grade": "weak",
+  "why": "Restates the section's own elimination and ends with an unanswered question; no new inference is worked out."
+ },
+ "f1548dc85171": {
+  "grade": "pass",
+  "why": "A passing cloud leaves a gap in the trail; a new, sound consequence of a trail recording apparent motion while the shutter is open."
+ },
+ "63f57218cf9e": {
+  "grade": "pass",
+  "why": "3+4+2+3=12 < 13, impossible for a bent path; uses the section's rule to diagnose a bad record."
+ },
+ "e51695618fa5": {
+  "grade": "pass",
+  "why": "Two clockwise quarter turns send east right→down→left; correct extension showing map orientation changes, not the village."
+ },
+ "dbd20c80a30b": {
+  "grade": "pass",
+  "why": "Shows comparing nights needs the true order; reversed photos fake waxing, so check dates. Useful check."
+ },
+ "b9a303f7be47": {
+  "grade": "pass",
+  "why": "Facing skaters share the gap as lead room; skating apart puts it behind both. A clear contrast showing lead room depends on direction of motion."
+ },
+ "2a376f72d0f5": {
+  "grade": "pass",
+  "why": "Cyan can appear with all lamps working if red misses the wall; sharpens 'which lights remain' to which lights reach the patch."
+ },
+ "4d8c3b7c3f75": {
+  "grade": "pass",
+  "why": "Fencepost check: four lines, three 10 m gaps, 30 m, confirmed by 50-20. Addresses a likely miscount."
+ },
+ "cfa2fe90497d": {
+  "grade": "pass",
+  "why": "4 cm = 2 km gives 0.5 km/cm, so 3 cm = 1.5 km, with a check back to 2 km; turns the bar into a usable ruler rate."
+ },
+ "9d9ef956317f": {
+  "grade": "pass",
+  "why": "Correct: only the left portrait faces the title; flipping the right one makes both lead inward. Applies the facing rule to a layout choice."
+ },
+ "8b62a8e127ea": {
+  "grade": "pass",
+  "why": "5i+2(7-i)=26 gives i=4 (option 2). Key correct, distractors 25+4=29 and 15+8=23 are explained."
+ },
+ "4f4a41508840": {
+  "grade": "wrong",
+  "why": "Mist forming in sunlit sealed air has no stated cause (cooling is missing, sunlight would warm it); the scene is unsupported and the final point drifts to conservation."
+ },
+ "23508eeade50": {
+  "grade": "pass",
+  "why": "With the parallel exit given, the exit bend must be 10° anticlockwise; a sound deduction that bends at two boundaries can cancel."
+ },
+ "2bd36bb7e175": {
+  "grade": "weak",
+  "why": "10-4=6 is trivial arithmetic restating 'less moisture travels over'; the droplet aside adds little."
+ },
+ "240230c213cd": {
+  "grade": "pass",
+  "why": "The common rotation shifts all stars together (visual: common centre), so a swap signals mislabelling; a useful check."
+ },
+ "53667e5ae118": {
+  "grade": "pass",
+  "why": "Folding along the normal is a practical check of equal angles, and measuring from the crease addresses the error of measuring from the mirror."
+ },
+ "534abcbc6485": {
+  "grade": "wrong",
+  "why": "Two defensible answers: White, blue, red (option 1) also has exactly one white and no touching stripes share a colour. Only option 2 is invalid."
+ },
+ "38f551ca4eed": {
+  "grade": "pass",
+  "why": "4 cm in 2 days vs 4 days gives 2 vs 1 cm/day; correctly shows equal gains can differ in pace when time steps are read."
+ },
+ "6b0fa7276757": {
+  "grade": "pass",
+  "why": "3 vs 12 cloudy days fits 'less likely', not 'never'; corrects the misreading that a rain shadow has no clouds."
+ },
+ "b91fdaa4a60f": {
+  "grade": "pass",
+  "why": "Two heights on one contour contradict the equal-height rule, so a label is wrong; good diagnostic use."
+ },
+ "7b93b8131ff0": {
+  "grade": "weak",
+  "why": "Tautological: a pass that misses the shadow misses it. Halving the gap adds no new inference about the tilt."
+ },
+ "d11a242fafc7": {
+  "grade": "pass",
+  "why": "Resolves the apparent paradox that rising 'warm' air reads cooler higher up, via expansion; sound and useful."
+ },
+ "cc98773b31ef": {
+  "grade": "pass",
+  "why": "17 rings = 8 pairs + 1 flip, so moon; correct parity reasoning with a check for ring 18."
+ },
+ "fe80cd36c88b": {
+  "grade": "wrong",
+  "why": "Wrong key and arithmetic: -3-4=-7, then -7+5=-2 (option 0), not 2. The feedback itself miscalculates."
+ },
+ "68b36155ef04": {
+  "grade": "pass",
+  "why": "9/25 scaled ×4 to 36/100 = 36%, checked by reversing; a correct new rate calculation."
+ },
+ "c5f9196d4cb0": {
+  "grade": "pass",
+  "why": "Blue 8/20=40%, Red 6/20=30%; the half list gives a false 60%. Shows a wrong group size reverses the comparison."
+ },
+ "0bee95c19739": {
+  "grade": "pass",
+  "why": "Occulting a light behind the dark side shows the unlit part is physically there; a concrete, new consequence."
+ },
+ "49d3109797c9": {
+  "grade": "pass",
+  "why": "25+25=50 and 21+21=42, a shrink of 8°; correctly works out the symmetric pivot."
+ },
+ "3b5d7023992f": {
+  "grade": "weak",
+  "why": "The three steps only paraphrase the section's key; there is no new inference or check."
+ },
+ "b1801c806dea": {
+  "grade": "pass",
+  "why": "Out-and-back motion overlaps, so the streak spans 5 cm though the light moved 10 cm; a sharp, correct nuance."
+ },
+ "efed9a14e712": {
+  "grade": "pass",
+  "why": "Each short exposure freezes the marble; comparing two shows the 6 cm shift (8-2). A useful consequence."
+ },
+ "ce619d2ad168": {
+  "grade": "pass",
+  "why": "Tracing from tip back to tail places the source at sea; contrasts where the arrow points with where the wind comes from."
+ },
+ "fa296b8815e9": {
+  "grade": "pass",
+  "why": "12 units in 2 s; at 3 units/s, 4 s restores 12 (3 s gives 9). Correct worked trade-off."
+ },
+ "40f7fa09444f": {
+  "grade": "pass",
+  "why": "9 vs 10 cm is about one ninth more, matching 100 being ~11% above 90; correct quantified check."
+ },
+ "ba743355d785": {
+  "grade": "pass",
+  "why": "After a clockwise quarter turn, the village and north arrow both point right, so the village is still north. Correct and useful."
+ },
+ "01b5aba00785": {
+  "grade": "pass",
+  "why": "Moving the beams together and seeing the yellow follow rules out a stain; a sound test that the colour comes from light."
+ },
+ "a77dd0aeeda1": {
+  "grade": "weak",
+  "why": "8×3=24 is correct (key 2), but it only changes the number in the section's worked 5×3 example."
+ },
+ "c8ac861aae84": {
+  "grade": "pass",
+  "why": "Light alone leaves red open; light on with blue loose forces red down. Correct OR-logic deduction."
+ },
+ "e6659c33b68d": {
+  "grade": "pass",
+  "why": "A 1 km overlap between placements counts a kilometre twice, so coverage is 5 km; diagnoses a plausible measuring error."
+ },
+ "4b1cdd9a5fd1": {
+  "grade": "pass",
+  "why": "Draws out 'some' vapour: droplets do not mean all the water has condensed. Addresses a real misconception."
+ },
+ "aea33d8c5f10": {
+  "grade": "pass",
+  "why": "Equal trims with different results show placement, not amount, creates the tension; a useful contrast."
+ },
+ "9f1b8f5a38fc": {
+  "grade": "wrong",
+  "why": "The geometry is incoherent: a beam through a hole is redirected to a spot on the same screen, then the screen is moved so the spot 'passes through'. The scene is ambiguous."
+ },
+ "ac950c725899": {
+  "grade": "pass",
+  "why": "A left/right mismatch for a third landmark diagnoses a wrongly matched landmark; a useful check before setting off."
+ },
+ "8e067962350c": {
+  "grade": "pass",
+  "why": "10→20 doubles while 30→40 grows a third; correctly separates absolute gap from relative growth."
+ },
+ "e914d5965a27": {
+  "grade": "pass",
+  "why": "A partly darkened Moon can still be full during an eclipse's start; a correct, non-obvious consequence."
+ },
+ "e0a4234383c4": {
+  "grade": "pass",
+  "why": "12/15=80% vs 12/24=50% with tied counts; shows the question chooses the measure."
+ }
+}

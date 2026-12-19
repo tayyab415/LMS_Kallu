@@ -1,0 +1,302 @@
+{
+  "2c0c88f478e2": {
+    "grade": "wrong",
+    "why": "40 × 25 × 20 = 20,000 cm³, or 20 litres. The bag has 5 litres to spare, so choice 0 is correct."
+  },
+  "23f40e86f7e3": {
+    "grade": "pass",
+    "why": "Four unit squares give image area 8. Working back from 6 would give a conflicting scale factor of 1.5."
+  },
+  "12f61d84bb79": {
+    "grade": "weak",
+    "why": "The correct route repeats the contour rule. Lower ground and the hilltop give away which routes change height."
+  },
+  "c4632cfd6b0e": {
+    "grade": "pass",
+    "why": "Two derivatives of 1/(s+2)² give 6/(s+2)⁴. The negative candidate flips the sign and the simple pole gives 2/(s+2)³."
+  },
+  "935d69a90dd2": {
+    "grade": "pass",
+    "why": "At s=2 the terms are −1/8 and +1/8. Only dropping the denominator derivative leaves −1/8."
+  },
+  "2fb830f9067e": {
+    "grade": "pass",
+    "why": "Showing the derivative before the outer minus explains how two negatives give a positive transform for real s>0."
+  },
+  "d54e7c3e5611": {
+    "grade": "pass",
+    "why": "A fixes (2,3), B cannot reach y=3, and the two examples for C show nonuniqueness. In fact any (2−z,3−z,z) works for C."
+  },
+  "5b4f360c3a7a": {
+    "grade": "pass",
+    "why": "Changing only −2 to +2 isolates how the sign reverses the vertical contribution while the horizontal one stays fixed."
+  },
+  "00b630aba976": {
+    "grade": "pass",
+    "why": "The frequencies are 5 and 3. The feedback identifies the missed s−2 substitution on the lower-frequency term."
+  },
+  "a0d21690cec9": {
+    "grade": "weak",
+    "why": "Returning to the starting point checks only that point. Even a route with climbs could finish at its starting height."
+  },
+  "2072e6643c90": {
+    "grade": "pass",
+    "why": "Reversing both differences changes two signs and preserves the quotient. This catches a one-sided sign error."
+  },
+  "33dd2c26921b": {
+    "grade": "pass",
+    "why": "Tracing 3 → 2 → 4 → 8 rules out the reported 14 under either grouping."
+  },
+  "8fa9bfe99200": {
+    "grade": "pass",
+    "why": "The comparison with s²−2 pinpoints the mistake of subtracting 2 after squaring instead of shifting s first."
+  },
+  "505318e1ba7a": {
+    "grade": "weak",
+    "why": "The quoted theorem names the exact procedure in choice 1. Neither reported value is needed to select it, though the feedback checks both correctly."
+  },
+  "59f2b0bce2cb": {
+    "grade": "weak",
+    "why": "The last question restates the two requirements without testing a set or showing how redundancy affects coordinates."
+  },
+  "0b37eeaab1b9": {
+    "grade": "pass",
+    "why": "The two schedules overlap on Wednesday and Friday. Excluding Friday leaves Wednesday, and each distractor misses one requirement."
+  },
+  "080cf7d6c356": {
+    "grade": "weak",
+    "why": "The example already gives both columns and the order. Writing them as a matrix and repeating the order adds no independent check."
+  },
+  "66d9b01b4766": {
+    "grade": "pass",
+    "why": "Writing [1,1] as a sum of the other two vectors shows why spanning alone fails the basis test."
+  },
+  "7cee4f71b98a": {
+    "grade": "pass",
+    "why": "At ln 2 the convolution gives (4−1/2)/3 = 7/6. Multiplying the inverse factors directly would give 2."
+  },
+  "39f44beb4a74": {
+    "grade": "pass",
+    "why": "Computing 12/20 = 60% and 18/40 = 45% shows how choosing the larger count would reverse the answer."
+  },
+  "ea7d136ab2c1": {
+    "grade": "pass",
+    "why": "Completing both squares shows why the +4s case has rate −2 even though the shift reads s+2."
+  },
+  "dc7e15a5605a": {
+    "grade": "pass",
+    "why": "Working backwards gives six centre cuts for 12 slices. The 24-slice comparison exposes the one-cut-per-guest mistake."
+  },
+  "dd8e78c60cac": {
+    "grade": "pass",
+    "why": "Both bases are 1, so the perpendicular heights 1 and 3 explain the areas despite the simultaneous change in slant."
+  },
+  "31e5140eecb2": {
+    "grade": "pass",
+    "why": "The shorter exposure explains the dot at equal speed. The feedback rules out a longer exposure because it allows more movement."
+  },
+  "0a337c1a414f": {
+    "grade": "weak",
+    "why": "The frequencies and shift change, but the task repeats the solved product-to-sum and shift calculation without a new decision."
+  },
+  "3eb6087295b0": {
+    "grade": "pass",
+    "why": "Applying the signed displacement to a nonzero start gives (4−2, −1+3) = (2,2). The feedback ties each change to the correct axis."
+  },
+  "815e97bde1b7": {
+    "grade": "weak",
+    "why": "All three lines repeat the stated C, B, A order. There is no example where reversing it produces a different result."
+  },
+  "d15568433c82": {
+    "grade": "pass",
+    "why": "Working backwards gives 1,000 ÷ 250 = 4 cm. The feedback traces both wrong distances to specific conversion or division errors."
+  },
+  "e91e603f7fe7": {
+    "grade": "weak",
+    "why": "The question lists every intermediate result in order, including the final 6. Neither grouping needs to be worked out."
+  },
+  "9b7e75d0a003": {
+    "grade": "pass",
+    "why": "The intermediate point (2,1) makes the shear-first order clear. Rotation gives (−1,2), while reversing the order would give (0,1)."
+  },
+  "a03f6f841e4a": {
+    "grade": "weak",
+    "why": "The shorter streak, sharper outline and possible need for more light all repeat the note or visual."
+  },
+  "eccf41d67f60": {
+    "grade": "wrong",
+    "why": "At t=π/6, sin(2t) = √3/2. The value is (3−√3)/5, which is absent from the choices."
+  },
+  "ed8f53aa2d26": {
+    "grade": "pass",
+    "why": "Both products equal 60. The heavier child sitting closer gives a useful check on the calculated 1.5 m distance."
+  },
+  "2dcd8e61c917": {
+    "grade": "weak",
+    "why": "The denominator is already correct. Setting s=2 gives 0, but this merely repeats the worked substitution and leaves the supposed error unclear."
+  },
+  "30df4308b657": {
+    "grade": "weak",
+    "why": "Choice 1 reproduces the quoted formula with the numbers already substituted. Recognising the formula gives away 14."
+  },
+  "fb8d03959575": {
+    "grade": "weak",
+    "why": "Changing e^(−t) to e^(−2t) just changes the worked shift from s+1 to s+2 in the same expression."
+  },
+  "23721fd173e3": {
+    "grade": "weak",
+    "why": "The note already gives the 3-by-2 rectangle and area 6. Multiplying 6 by 1 checks nothing new."
+  },
+  "b159a462db42": {
+    "grade": "wrong",
+    "why": "Choices 0 and 1 both break rules. Three puzzles exceed the puzzle cap, and five games plus one puzzle exceed the five-toy cap."
+  },
+  "fc65addb51c3": {
+    "grade": "weak",
+    "why": "Both distractors contradict the observations in the question. The level route is already identified before the learner has to explain it."
+  },
+  "4bbf40d70a39": {
+    "grade": "pass",
+    "why": "Grouping by axis gives 4−2 = 2 and −3+1 = −2. The feedback explains why adding magnitudes loses direction."
+  },
+  "32482bd6ee84": {
+    "grade": "weak",
+    "why": "The visual supplies the crowded right side and the note already calls that side steep. The final line repeats the same route advice."
+  },
+  "eb9c52b6231e": {
+    "grade": "pass",
+    "why": "Both products have frequencies 5 and 3, but at π/2 they give 0 and 1. The observation distinguishes the two products."
+  },
+  "1897824a112b": {
+    "grade": "weak",
+    "why": "The note already evaluates the same integral at s=1. Repeating 5² = 25 does not explain why the denominator is squared."
+  },
+  "2595017a69da": {
+    "grade": "pass",
+    "why": "Holding ad at 4 while bc increases from 1 to 2 isolates why the determinant drops from 3 to 2."
+  },
+  "0a9768754ea3": {
+    "grade": "pass",
+    "why": "Reversing both component signs gives opposite directions with equal lengths, a concrete distinction between size and direction."
+  },
+  "5a6e414b42db": {
+    "grade": "weak",
+    "why": "The final question leaves the comparison unresolved. Group sizes such as 10 and 20 would show why eight finishers can give a lower rate."
+  },
+  "cd5bba3ff54e": {
+    "grade": "pass",
+    "why": "The relation w=u+v shows dependence despite spanning. The feedback explains why meeting only the spanning condition fails."
+  },
+  "945aafc1363c": {
+    "grade": "pass",
+    "why": "At t=0 the integral has zero width, so the inverse is 0. The endpoint product 4 × 3 = 12 exposes the wrong operation."
+  },
+  "0b40fb690bbd": {
+    "grade": "weak",
+    "why": "The example already shows the two sine transforms and both shifted denominators. The final check simply repeats the first substitution."
+  },
+  "6d9bced06114": {
+    "grade": "pass",
+    "why": "Supplying the missing group sizes lets the learner compare 60% with 40% and see why counting finishers alone misleads."
+  },
+  "d11674360ce3": {
+    "grade": "pass",
+    "why": "The feedback compares 6/10 with 8/20 and explicitly explains why the larger count loses on share, 40% versus 60%."
+  },
+  "4fe00d94364b": {
+    "grade": "pass",
+    "why": "Solving 4x−6 = 5 gives x=11/4. Substituting 5/4 exposes the error of ignoring the off-diagonal product."
+  },
+  "b25e748420eb": {
+    "grade": "weak",
+    "why": "The explanation repeats that the taller percentage bar belongs to the group with fewer finishers. It never applies the distinction to a new decision."
+  },
+  "73a0ee2a65be": {
+    "grade": "weak",
+    "why": "It ends before using the 7 in the first column to place 4 in the first blank and 7 in the second."
+  },
+  "b943ea65fd8c": {
+    "grade": "pass",
+    "why": "Pine wins on count, 18 to 12, while Cedar wins on rate, 75% to 60%. The feedback shows why the two comparisons disagree."
+  },
+  "661c532efb3c": {
+    "grade": "pass",
+    "why": "The strict inequality gives n > 13⅓. Checking 13 and 14 establishes the smallest possible whole group size."
+  },
+  "1778d63f19cc": {
+    "grade": "weak",
+    "why": "The longer-shutter answer is stated directly in the quote. The dark photograph adds no competing constraint or inference."
+  },
+  "f7196111b1fc": {
+    "grade": "wrong",
+    "why": "No u is given, so cos u cos(2u) has no fixed value. The keyed 1/3 is its definite integral over [0, π/2]."
+  },
+  "96e82e95633a": {
+    "grade": "pass",
+    "why": "With no extra light available, the example works out a concrete cost of freezing motion. The sharper image may be dimmer."
+  },
+  "904f14a29898": {
+    "grade": "wrong",
+    "why": "The note gives only a summer growth rate. Three weeks gives about 6 cm, but the claimed doubling in winter and the winter schedule lack support."
+  },
+  "7da13dc9c805": {
+    "grade": "pass",
+    "why": "Changing the lighting as well as the shutter time prevents isolating the effect of time. The feedback rules out both extreme claims."
+  },
+  "c1ed9985e324": {
+    "grade": "pass",
+    "why": "Comparing the lower and upper gaps shows why a gentle start on the south route cannot guarantee a gentle finish."
+  },
+  "d4d41121268c": {
+    "grade": "pass",
+    "why": "At s=5 the arguments are 3 and 7. The resulting 1/10 and 1/50 distinguish the two shift signs."
+  },
+  "af571676a3d5": {
+    "grade": "weak",
+    "why": "The quote gives the exact C, B, A sequence in choice 0. The learner can ignore all three functions and the reported result."
+  },
+  "44f2a067d0e9": {
+    "grade": "pass",
+    "why": "With the rise fixed, spreading it over 500 m instead of 200 m gives a gentler average climb. Equal rise alone does not fix steepness."
+  },
+  "14a7f56354e7": {
+    "grade": "pass",
+    "why": "The composite columns are [0,1] and [−1,−2]. Their sum is [−1,−1], isolating the incorrect log entry for [1,1]."
+  },
+  "0727b62fcc65": {
+    "grade": "weak",
+    "why": "Replacing 40 cm with 50 cm repeats the same solved division. The exact quotient of 6 removes even the remainder decision."
+  },
+  "8f4682244dea": {
+    "grade": "wrong",
+    "why": "The two length factors leave the angle unspecified. Sides 4 and 1.5 at 30° give area 3. Area 6 requires perpendicular images."
+  },
+  "5f320b66063d": {
+    "grade": "pass",
+    "why": "The odd numbers advance by two on the left. This distinguishes the neighbours 45 and 49 from the consecutive even numbers across the street."
+  },
+  "5e63844fe286": {
+    "grade": "pass",
+    "why": "Shortening exposure limits motion while the lamp supplies more light. Each alternative fails one of those requirements."
+  },
+  "25b2ef8beca9": {
+    "grade": "weak",
+    "why": "The hardness, smudging, 4B versus 2B comparison and HB position all repeat the note without applying the grades."
+  },
+  "e671a97e724c": {
+    "grade": "pass",
+    "why": "Lines 2 and 3 identify 2 and 30 starters. Pooling their counts gives 31.25%, compared with 40% for the mean of the rates."
+  },
+  "def95eff4f52": {
+    "grade": "pass",
+    "why": "Factoring out e^(−2t) leaves e^(3u) inside the integral. That missing step explains both the exponent and the division by 3."
+  },
+  "ad93d731966c": {
+    "grade": "pass",
+    "why": "Four trays hold 48 eggs. The two leftover eggs explain why rounding down fails and a fifth tray is needed."
+  },
+  "699ba4e78740": {
+    "grade": "weak",
+    "why": "All three lines repeat the same fixed-conditions rule. No comparison shows what goes wrong when lighting changes."
+  }
+}

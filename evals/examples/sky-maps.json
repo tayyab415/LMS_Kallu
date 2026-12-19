@@ -1,0 +1,164 @@
+{
+  "bearing.0.explain": {
+    "topic": 0,
+    "quote": "Maps can be rotated, so the top edge need not point north.",
+    "steps": [
+      "Suppose a north-up map shows a village directly above a lake.",
+      "Turn it a quarter turn clockwise. The village now sits right of the lake.",
+      "The arrow now points right too, so the village stays north."
+    ]
+  },
+  "bearing.1.explain": {
+    "topic": 1,
+    "quote": "Turn the map clockwise by a quarter turn and east points down the page.",
+    "steps": [
+      "Suppose you give a north-up map two clockwise quarter turns.",
+      "The first turn sends east down. The second sends it left.",
+      "North flips from top to bottom, so a half turn reverses every direction."
+    ]
+  },
+  "bearing.2.explain": {
+    "topic": 2,
+    "quote": "Find two places you can see, then turn the map until the line between them points the same way as it does on the ground.",
+    "steps": [
+      "Suppose you lined up your map using a temple and a tank.",
+      "A third visible place, like a school, now checks your work.",
+      "Its map direction should match the ground. If not, recheck your symbols."
+    ]
+  },
+  "contours.0.explain": {
+    "topic": 0,
+    "quote": "Every point along one contour line is at the same height.",
+    "steps": [
+      "Suppose a long contour line is labelled 250 metres at one spot.",
+      "Follow that line round to a far point that has no label.",
+      "That point is also at 250 metres. One label covers the line."
+    ]
+  },
+  "contours.1.explain": {
+    "topic": 1,
+    "quote": "The interval is the height difference between neighbouring lines.",
+    "steps": [
+      "Suppose a path climbs from the 20 metre line to the 50 metre line.",
+      "It touches four lines, but only three ten-metre gaps lie between them.",
+      "So it climbs 30 metres, not 40, as 50 minus 20 shows."
+    ]
+  },
+  "contours.2.explain": {
+    "topic": 2,
+    "quote": "Close contours mean the height changes over a short distance.",
+    "steps": [
+      "Suppose crowded lines read 60, 50 and 40 metres as you walk.",
+      "The heights fall quickly, so here the crowding means a steep drop.",
+      "Crowding shows steepness. The labels show whether you go up or down."
+    ]
+  },
+  "eclipse.0.explain": {
+    "topic": 0,
+    "quote": "Light goes past its edges, but the ball blocks a patch behind it.",
+    "steps": [
+      "Suppose a second ball sits beyond the first, but off to one side.",
+      "Light passing the first ball's edges reaches it, so it stays lit.",
+      "Only the patch straight behind the first ball, away from the lamp, stays dark."
+    ]
+  },
+  "eclipse.1.explain": {
+    "topic": 1,
+    "quote": "A small moon travels through the shadow behind Earth.",
+    "steps": [
+      "Suppose a full Moon is just starting to slide into Earth's shadow.",
+      "Only its leading edge is inside, so only that part darkens.",
+      "That dark part is Earth's shadow, not a crescent. It grows as the Moon enters."
+    ]
+  },
+  "eclipse.2.explain": {
+    "topic": 2,
+    "quote": "Most months the full Moon passes above or below the shadow.",
+    "steps": [
+      "Suppose the Moon's orbit had no tilt at all.",
+      "Then every full Moon would pass straight through Earth's shadow.",
+      "Eclipses would come monthly. The tilt is why most months have none."
+    ]
+  },
+  "phases.0.explain": {
+    "topic": 0,
+    "quote": "Except during an eclipse, the Sun lights half of it.",
+    "steps": [
+      "Suppose a full Moon slips into Earth's shadow during a lunar eclipse.",
+      "Earth now blocks the sunlight that usually lights the half facing us.",
+      "So the half-lit rule fails then. On other nights, sunlight lights a full half."
+    ]
+  },
+  "phases.1.explain": {
+    "topic": 1,
+    "quote": "As the Moon orbits Earth, we see the sunlit half from different angles.",
+    "steps": [
+      "Suppose the Moon moves on until its whole sunlit half faces us.",
+      "We would then see a full bright circle, with no dark part.",
+      "Moving further, it shows less of its lit half, so the bright part shrinks."
+    ]
+  },
+  "phases.2.explain": {
+    "topic": 2,
+    "quote": "The illuminated area shrinks, then starts growing again.",
+    "steps": [
+      "Suppose the Moon shrinks for several nights, then starts to grow again.",
+      "While it shrinks it is waning. The name switches at its smallest.",
+      "After that turn, the same Moon is waxing as its bright part grows."
+    ]
+  },
+  "rotation.0.explain": {
+    "topic": 0,
+    "quote": "The room seems to move around you, even though the walls stay still.",
+    "steps": [
+      "Suppose you spin on a stool while a friend stands still nearby.",
+      "To you, the walls slide past. To your friend, nothing moves.",
+      "Only your view differs, so the motion came from your turning."
+    ]
+  },
+  "rotation.1.explain": {
+    "topic": 1,
+    "quote": "As we turn with it, stars seem to move across the sky in the opposite direction.",
+    "steps": [
+      "Suppose you photograph the same group of stars twice, three hours apart.",
+      "The group has shifted across the sky, but its shape is unchanged.",
+      "One turning Earth shifts every star together, so their spacing stays fixed."
+    ]
+  },
+  "rotation.2.explain": {
+    "topic": 2,
+    "quote": "A longer exposure records more of that apparent motion, so the trails grow longer.",
+    "steps": [
+      "Suppose a cloud hides one star midway through a long exposure.",
+      "The camera records it only while it shows, so its trail breaks.",
+      "Both pieces lie on one arc. The gap marks the hidden minutes."
+    ]
+  },
+  "scale.0.explain": {
+    "topic": 0,
+    "quote": "The little bar at the foot of a map is a ruler.",
+    "steps": [
+      "Suppose this 2 km scale bar measures 4 cm with your ruler.",
+      "Each centimetre then stands for 2 km ÷ 4, or half a kilometre.",
+      "So 3 cm means 1.5 km, and 4 cm gives back 2 km."
+    ]
+  },
+  "scale.1.explain": {
+    "topic": 1,
+    "quote": "Lay that bar along the straight road.",
+    "steps": [
+      "Suppose you step the bar along the road three times.",
+      "Mark where each bar ends, and start the next exactly there.",
+      "Gaps would skip road, so the count and distance come out too low."
+    ]
+  },
+  "scale.2.explain": {
+    "topic": 2,
+    "quote": "A path that bends is longer than the straight line between its ends.",
+    "steps": [
+      "Suppose a bent path's stretches are recorded as 3, 4, 2 and 3 km.",
+      "They total 12 km, yet the straight line between its ends is 13 km.",
+      "A bent path cannot be shorter than that line, so one record is wrong."
+    ]
+  }
+}

@@ -1,0 +1,152 @@
+{
+  "captions": 268,
+  "cells": 272,
+  "effort": "none",
+  "excerpts": 268,
+  "frames": 539,
+  "grid_hash": "a49cb419eec863f3b97190f151cefe0e4e9d134074be7379a5f5ac213176db32",
+  "hashes": {
+    "evals/moments/PROTOCOL.md": "8dfcbad392c3ccb425e9b1deef5eaa734f511e25904d84dd355240a2889c58ea",
+    "evals/moments/generate.py": "b65f1532d51432482221cbb2ec9301877605d872a7e80ca618c02af2bd542ad1",
+    "evals/moments/gp/fetch.py": "21fd4c433cccd76e1f17855436c3686e749d50ec528b37047dca43653bf56f26",
+    "evals/moments/smoke.py": "229b2087e094686b3f060dea9bdb6ee7d8d7e17adf89354faeee6e1b520a4e82",
+    "evals/moments/source.py": "9a3859e4ef16ed8bab55eb001f4acd81f346ac741537d2edbd87390fd6fcaa61",
+    "evals/moments/tb/fetch.py": "64cf99fee8e63b576b696d6fc036c0823536f034d7ee65b5267ea4a892b4a30b",
+    "learning/moments.py": "37994364b060638b26e2e3733ce864a1acc49af5ac0688220482c22c28468d28",
+    "learning/provider.py": "72218f755c146f4ae9d7a87a2472c188f85529d3947608b9a29666761362e101",
+    "scripts/describe_moment.py": "b423fa7513a1472a8c127979412c97bcc2124e58803bfc8a8eaa2b6ebecff8d6"
+  },
+  "limit": 0.5,
+  "model": "gpt-6-luna",
+  "pilot": {
+    "pilot-none-start.json": "beab996f504d552f8cef491a83c5b48ceb4918ac8c8d2fc90c7af5c784d2d9d8",
+    "pilot-none.json": "f494baf1336f348fe84b6c2617f6d7ebf503b6c1c66eaf86ce6e76be2ad2b6b3"
+  },
+  "source_metadata": {
+    "gp": "0ce1283fe27c90ff1f44fcd08c732b0569d7a8aa761ca0797142bb30109cfa90",
+    "tb": "1d0843c127d7bd92d4c5102888e2c5bfd98efc0ecfa11ebb363e8e14fa86770e"
+  },
+  "sources": [
+    {
+      "captions_hash": "7c4ea1bb6dd878eb03ba241c8361bb330d765383d74deb180aaa4bbeb7e001bc",
+      "cues": 339,
+      "duration": 767.84,
+      "frame_hash": "c54c6bdcc9eec4c41fea4ff30703e8049b4375e2ee7d157293eae24c98574060",
+      "frames": 154,
+      "id": "gp-a1",
+      "interval": 5.0,
+      "video_id": "H2Ji-Q4MfqU"
+    },
+    {
+      "captions_hash": "5a720e5d76959c8c2ae65fadad440d3a54c99ca65791fede2d3e839afde3276c",
+      "cues": 237,
+      "duration": 633.6,
+      "frame_hash": "84af3821b7b373719a189b394f8fc157b23bc1234e3eb1cd9d525b8d500b0a68",
+      "frames": 127,
+      "id": "gp-a2",
+      "interval": 5.0,
+      "video_id": "onFv73Btdno"
+    },
+    {
+      "captions_hash": "b81f8c05fccef63aec4d8f464479ccf9ef78fa23967f1722b81a675ef4e32504",
+      "cues": 296,
+      "duration": 780.4,
+      "frame_hash": "d812f28bebcc95b76cfa4dfb18b9a920a193edf8022b3e578b187739158311f7",
+      "frames": 157,
+      "id": "gp-a3",
+      "interval": 5.0,
+      "video_id": "pkpe4aMGRg8"
+    },
+    {
+      "captions_hash": "efed19fc6640e8f077b7f49c05a7c8356ebea3fda0c16ec1b153cf6bde42cca5",
+      "cues": 234,
+      "duration": 642.84,
+      "frame_hash": "dbb29ad1d74473b05ce4635eddc30da32dc46ccb51fa0de8b2d24a1feff0bb8b",
+      "frames": 129,
+      "id": "gp-a4",
+      "interval": 5.0,
+      "video_id": "raySzcgcBFk"
+    },
+    {
+      "captions_hash": "b9929c34b429c2b0639adc030698b225a471ada09249b05134df7708bf008c91",
+      "cues": 231,
+      "duration": 580.88,
+      "frame_hash": "2c53da7d8960b682d04df902a104ab0383a60aa68fd2a234815a98589ed58e47",
+      "frames": 117,
+      "id": "gp-a5",
+      "interval": 5.0,
+      "video_id": "z5gongqrMv8"
+    },
+    {
+      "captions_hash": "dcf1270f2e2d7168693eeb73981ea8861146c51526d31007b18b2c2161022ae3",
+      "cues": 272,
+      "duration": 719.8,
+      "frame_hash": "a5adca5a42722455889270fc0eefba18c5bd3f04b8f2645a242b901c6325039f",
+      "frames": 144,
+      "id": "gp-a6",
+      "interval": 5.0,
+      "video_id": "S8YrED3mf5s"
+    },
+    {
+      "captions_hash": "d33240b04ed00832dbe0cb373f7aef3b60853b3c30d9800d9ce0cc241be9bd3a",
+      "cues": 114,
+      "duration": 1024,
+      "frame_hash": "c955c81b993b4a0c4f2809602ad1eca396feef65e1d73a2e68e68d389313d61a",
+      "frames": 103,
+      "id": "tb-a1",
+      "interval": 10.0,
+      "video_id": "WUvTyaaNkzM"
+    },
+    {
+      "captions_hash": "a4926726ccb6132a1f439d93dd8c23ee7fa610d5bdadd2fc26693d2a3ccf56e6",
+      "cues": 134,
+      "duration": 1010,
+      "frame_hash": "cf7b531d2f71ec5077880f07e5c43987cf29971ef228cfa7e065a128f47df6cb",
+      "frames": 101,
+      "id": "tb-a2",
+      "interval": 10.0,
+      "video_id": "9vKqVkMQHKk"
+    },
+    {
+      "captions_hash": "74060ceac46a7f1888402b3317162ce1c3931b4c0191f73f157eba715d3384f8",
+      "cues": 89,
+      "duration": 830,
+      "frame_hash": "d4524e724684999ddcfa53120659e8b8684e654b96dd33862f5d6c57739c8df4",
+      "frames": 166,
+      "id": "tb-a3",
+      "interval": 5.0,
+      "video_id": "m2MIpDrF7Es"
+    },
+    {
+      "captions_hash": "56523d3cd4eedd93dc6a185528e94e6056d32f7406611bc127af721c6a6d9d71",
+      "cues": 98,
+      "duration": 933,
+      "frame_hash": "9cfc13fa7119f845bcb92427bda8900c1a9bcf35eea1b2f12671bb6f305b6768",
+      "frames": 94,
+      "id": "tb-a4",
+      "interval": 10.0,
+      "video_id": "qb40J4N1fa4"
+    },
+    {
+      "captions_hash": "c1b4673553821c85c3e0fe0983ed7b403eb18eaf60c7bef7c3bd54c4161cc84a",
+      "cues": 81,
+      "duration": 759,
+      "frame_hash": "628f2db3b999331fcbe51de22a7b6cd22bae4500dca6e7db0eebb4faf313ecfa",
+      "frames": 152,
+      "id": "tb-a5",
+      "interval": 5.0,
+      "video_id": "FnJqaIESC2s"
+    },
+    {
+      "captions_hash": "513002ba4eb89c6e9b9c587b50002c35d35305a7a198ba3192f264705880ddcd",
+      "cues": 99,
+      "duration": 866,
+      "frame_hash": "eaa4f4c3c9f45eabb0c794a9d10a95560b3192cd3cf335b1faa333b06c86202b",
+      "frames": 174,
+      "id": "tb-a6",
+      "interval": 5.0,
+      "video_id": "CfW845LNObM"
+    }
+  ],
+  "stride": 36
+}

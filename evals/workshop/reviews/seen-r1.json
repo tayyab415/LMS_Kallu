@@ -1,0 +1,302 @@
+{
+ "1044358096fc": {
+  "grade": "weak",
+  "why": "Giveaway: the correct route restates the quote; both distractors obviously leave the contour."
+ },
+ "64644eb8fc07": {
+  "grade": "pass",
+  "why": "Cedar 12/16=75% vs Pine 18/30=60%; key 'Pine more, Cedar higher rate' correct and separates count from rate."
+ },
+ "d5ae2ba540ee": {
+  "grade": "pass",
+  "why": "4−2=2, −3+1=−2 gives [2,−2]; combining signed coefficients is a real application and key is correct."
+ },
+ "e0e9583a067b": {
+  "grade": "weak",
+  "why": "Plug-in of ad−bc with new numbers (20−6=14); key right but feedback ignores the plausible error."
+ },
+ "3d1b9fe0c552": {
+  "grade": "wrong",
+  "why": "False premise: at t=π/6, sin(at)=sin(π/3)=√3/2, not 0. True value is (3−√3)/5≈0.25, so 3/5 is wrong."
+ },
+ "905de0053737": {
+  "grade": "pass",
+  "why": "Correct derivative gives 0 at s=2; omitting the f·g′ term gives −1/(s²+4)=−1/8. Key correct, other errors give +1/8 and 0."
+ },
+ "5bc8455bef4c": {
+  "grade": "pass",
+  "why": "S(1,1)=(2,1), R(2,1)=(−1,2); key correct and the R-first distractor (0,1) tests the order."
+ },
+ "1cc3d152be99": {
+  "grade": "pass",
+  "why": "A gives unique (2,3); B cannot reach [2,3]; C has infinitely many. Key correct, though feedback skips B."
+ },
+ "17a0e293cd0b": {
+  "grade": "pass",
+  "why": "6/10=60% vs 8/20=40%; key A correct and confronts the larger-count trap."
+ },
+ "da35c06811f0": {
+  "grade": "pass",
+  "why": "(4−2, −1+3)=(2,2); key correct and applies signed scalars to a displacement."
+ },
+ "e42d9bb11a18": {
+  "grade": "pass",
+  "why": "Light differs as well as time, so the effect cannot be isolated; key correct and explains both wrong inferences."
+ },
+ "1f0db381405d": {
+  "grade": "pass",
+  "why": "Works backwards: 1000÷250=4 cm; key correct and feedback explains the 40 and 0.25 errors."
+ },
+ "6a5e78ddf5fa": {
+  "grade": "weak",
+  "why": "Giveaway: the stem states w=u+v, so dependence and the answer are handed to the learner."
+ },
+ "754526247816": {
+  "grade": "weak",
+  "why": "Same solved ribbon problem with a new piece length: 300÷50=6; little new reasoning."
+ },
+ "4e29841bcaaf": {
+  "grade": "pass",
+  "why": "1/((5−2)²+1)=1/10 vs 1/((5+2)²+1)=1/50; key 'first' correct and the sign of the shift decides it."
+ },
+ "5b9b29ba1462": {
+  "grade": "pass",
+  "why": "Room∩caretaker = Wed, Fri; minus Fri leaves Wed. Key correct and combines constraints."
+ },
+ "6349e6287066": {
+  "grade": "weak",
+  "why": "Sound key, but distractors contradict the stem or the quote outright, so the answer is a giveaway."
+ },
+ "e8bef9bda41c": {
+  "grade": "pass",
+  "why": "4x−6=5 gives x=11/4; key correct and works backwards from the result."
+ },
+ "ac32b72fbdd2": {
+  "grade": "pass",
+  "why": "Area factor 2×½=1, so area stays 6; key correct and diagnoses the student's error."
+ },
+ "8fc11b062044": {
+  "grade": "wrong",
+  "why": "Two defensible answers: 5 games + 1 puzzle is 6 toys, over the 5-toy limit, so option 1 also breaks the rules."
+ },
+ "811338d93836": {
+  "grade": "pass",
+  "why": "sin4t cos t=½(sin5t+sin3t), shift s→s−1; key 0 correct, distractors test shift sign and the ½."
+ },
+ "3d46066069cc": {
+  "grade": "wrong",
+  "why": "Arithmetic error: 40×25×20=20,000 cm³=20 L, so the bag is enough with 5 L spare (option 0); key says 30,000/short."
+ },
+ "aec8e94731e1": {
+  "grade": "pass",
+  "why": "C,B,A gives 4→1→2→3; the other orders give 7 and 6. Key correct, working backwards."
+ },
+ "93b2eb4ec367": {
+  "grade": "pass",
+  "why": "50÷12=4 r2, so 5 trays; key correct and names the dropped remainder."
+ },
+ "d2b7f5cc9c6c": {
+  "grade": "pass",
+  "why": "Same speed and light; a dim dot implies shorter exposure. Key correct and links dimness to the light trade-off."
+ },
+ "cc909c54cf42": {
+  "grade": "pass",
+  "why": "Same rise over 500 m vs 200 m means wider spacing; key B correct, count distractor plausible."
+ },
+ "ecfea0e02583": {
+  "grade": "pass",
+  "why": "det = 1 and 3 with base 1; height 1→3 decides. Key correct and rejects the offset and edge-length ideas."
+ },
+ "4ea1fbe6e469": {
+  "grade": "pass",
+  "why": "∫₀ᵗu(t−u+1)du=t³/6+t²/2 gives 2/3 and 10/3; product and ∫f(u)g(u) fail. Key correct."
+ },
+ "c0ea63d38742": {
+  "grade": "weak",
+  "why": "Direct restatement of the quote; no new reasoning."
+ },
+ "3dca52d10554": {
+  "grade": "wrong",
+  "why": "Ambiguous: stem asks the value after 'a classmate multiplies the factors', which gives e^t=2 (option 1); key 7/6 is the true convolution."
+ },
+ "415721ac13c8": {
+  "grade": "pass",
+  "why": "The exponential multiplies the whole product, so both terms shift to s−2; key correct and addresses the partial-shift error."
+ },
+ "aafbe3e00a46": {
+  "grade": "weak",
+  "why": "Trivial lookup chain 5→8→2→6; regrouping is never tested."
+ },
+ "9bd91fcf3c73": {
+  "grade": "wrong",
+  "why": "Muddled premise: keeping (s²+4)² is not an error, so the student's mistake is unclear; −1/32 is unexplained. Value 0 at s=2 is right."
+ },
+ "bf539a136717": {
+  "grade": "pass",
+  "why": "Convolution gives −1/3 for both orderings; cos u cos 2u gives +1/3. Key correct, though computation-heavy."
+ },
+ "d5b2a360b72a": {
+  "grade": "pass",
+  "why": "12/20=60% vs 18/40=45%; key A correct."
+ },
+ "c4f380f655cf": {
+  "grade": "weak",
+  "why": "Repeats the section's own e^(−t) t sin 2t recipe with shift 2; key (s+2) correct but little new reasoning."
+ },
+ "d79ab4900ba2": {
+  "grade": "pass",
+  "why": "Shorter exposure cuts blur and a lamp restores light; key correct and combines both constraints."
+ },
+ "d2819657bfb8": {
+  "grade": "pass",
+  "why": "F=1/(s+2)² gives F''=6/(s+2)⁴; key correct, and the distractors test sign and derivative count."
+ },
+ "6eaca84d9c8b": {
+  "grade": "pass",
+  "why": "6/10=60% vs 8/20=40%; key A correct and rejects the count-only reading."
+ },
+ "8f2c71cd8330": {
+  "grade": "weak",
+  "why": "Restates the result; the endpoint evaluation is never shown. Only the sign-pairing check adds anything."
+ },
+ "fb1fd8c9060d": {
+  "grade": "weak",
+  "why": "Repeats the quote; step 3 is a trivial restatement of order."
+ },
+ "3d1f68add036": {
+  "grade": "weak",
+  "why": "Repeats the worked s=1 example; step 3 is a tautological 5²=25 check."
+ },
+ "11a381ab4d19": {
+  "grade": "weak",
+  "why": "Terse invented north/south map; asks 'gentle overall?' and never settles it."
+ },
+ "0f645991449b": {
+  "grade": "weak",
+  "why": "Restates level-along-contour; closing step is tautological."
+ },
+ "74124ed0aeb7": {
+  "grade": "pass",
+  "why": "Supplies the missing derivative −4s/(s²+4)² and explains the sign flip; correct."
+ },
+ "5595ea3c7552": {
+  "grade": "weak",
+  "why": "Repeats the [3,−2] example; the sign check is trivial."
+ },
+ "64555081f6cd": {
+  "grade": "weak",
+  "why": "Arithmetic correct (composite [1,1]→[−1,−1]), but the cryptic 'log' wording is hard for a learner to follow."
+ },
+ "5a2e19a20f95": {
+  "grade": "weak",
+  "why": "Restates the definition and turns it into a checklist; no new inference."
+ },
+ "3934b0db88e8": {
+  "grade": "pass",
+  "why": "C(3)=2, B=4, A=8 under both groupings, so regrouping cannot explain 14; a correct, useful diagnosis."
+ },
+ "5643c52c9fd7": {
+  "grade": "weak",
+  "why": "Restates the need for group size and ends with a question it doesn't answer."
+ },
+ "9e7b1fa0847a": {
+  "grade": "pass",
+  "why": "Supplies the missing step: factor out e^(−2t), integrate e^(3u), then simplify; all correct."
+ },
+ "15b6b3c365de": {
+  "grade": "weak",
+  "why": "Repeats the L{e^(2t) sin t} example; only the (s−2)² vs s²−2 check adds anything."
+ },
+ "3b4c033f7586": {
+  "grade": "weak",
+  "why": "Pure repetition of the section's three statements."
+ },
+ "240ba9a48c55": {
+  "grade": "weak",
+  "why": "Quote is visual-only and the steps restate 'may need more light' for a runner scene."
+ },
+ "ac645c34ff57": {
+  "grade": "pass",
+  "why": "H(0)=∫₀⁰…=0 versus the pointwise product 12; a correct, useful contrast."
+ },
+ "f1aa23333540": {
+  "grade": "pass",
+  "why": "8/n<0.6 gives n>13⅓, so n=14; checks at 13 and 14 are correct. A good worked-backwards step."
+ },
+ "7de5f5c8c4a0": {
+  "grade": "weak",
+  "why": "Rephrases the reversal; no new inference."
+ },
+ "e7d8fb73f3f6": {
+  "grade": "weak",
+  "why": "Repeats the worked example and its shift."
+ },
+ "a296a2b7e2a9": {
+  "grade": "weak",
+  "why": "Repeats the section almost verbatim."
+ },
+ "8e2f0a9d5e90": {
+  "grade": "weak",
+  "why": "Values check out (0 vs 1 at π/2), but 'observed 0' is a cryptic premise, and it never explains the sin(A−B) sign."
+ },
+ "a9087b324805": {
+  "grade": "pass",
+  "why": "Same ad=4, bc 1 vs 2 gives det 3 vs 2; a correct contrast isolating the bc term."
+ },
+ "b25e41186e5f": {
+  "grade": "pass",
+  "why": "12÷2=6 cuts, with a contrast against 12 cuts giving 24; correct and works backwards."
+ },
+ "3ce6c4372629": {
+  "grade": "weak",
+  "why": "Repeats the section's columns and order statement."
+ },
+ "cd13f3e94a4f": {
+  "grade": "weak",
+  "why": "'Is this a basis' is ambiguous (three vectors or two?) and it never concludes that the two remaining form a basis."
+ },
+ "2707e1a4b788": {
+  "grade": "wrong",
+  "why": "Unsupported invented claim that it grows twice as fast in winter, and the 'every 2 weeks' conclusion is unclear."
+ },
+ "d7cb6136f01c": {
+  "grade": "weak",
+  "why": "Restates 'same conditions'; the check is circular."
+ },
+ "58da421f2afa": {
+  "grade": "weak",
+  "why": "Asks which digit goes where without working it out."
+ },
+ "25c09a688ad2": {
+  "grade": "weak",
+  "why": "Repeats the 3×2=6 example; the check is trivial."
+ },
+ "f730cc81b068": {
+  "grade": "pass",
+  "why": "Odd/even sides make 47's neighbours 45 and 49; a correct new inference."
+ },
+ "3679c3ea5132": {
+  "grade": "pass",
+  "why": "[2,−3] and [−2,3] have negated components, so their directions are opposite; correct and clear."
+ },
+ "0b41446ad83a": {
+  "grade": "pass",
+  "why": "Mean of 50% and 30% is 40%, but the pooled rate is 10/32=31.25%; a correct and useful measure contrast."
+ },
+ "d1e8a7fe02da": {
+  "grade": "pass",
+  "why": "Factor 2 makes a 2×2 square's area 8, not 6; correct use of the one-factor rule."
+ },
+ "b11cbabe8d70": {
+  "grade": "pass",
+  "why": "Completing the square gives (s∓2)²+1, so the rates are ±2; correct inverse use of the shift."
+ },
+ "bc29b4984a93": {
+  "grade": "weak",
+  "why": "Repeats the section's exposure/light trade-off."
+ },
+ "dfc59d83c3f7": {
+  "grade": "pass",
+  "why": "24×2.5=60=40×1.5, and the check shows the heavier child sits closer; correct."
+ }
+}

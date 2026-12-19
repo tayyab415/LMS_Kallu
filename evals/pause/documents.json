@@ -1,0 +1,92 @@
+{
+  "bytes": 1505342,
+  "index": "bcfca14ac7ece72bfe5bee0a1168b4f21a4cef915c2b7d86ab944dac32ff3822",
+  "recordings": {
+    "gp-b1": {
+      "count": 360,
+      "duration": 967,
+      "fingerprint": "49ed2cf8ce2bec9b2f26bd82e8daee3586a8fc85249a95d5fa744dfdfcba11ad",
+      "horizon": 967,
+      "video_id": "yh8ZLXQJA6o"
+    },
+    "gp-b2": {
+      "count": 382,
+      "duration": 1163,
+      "fingerprint": "4e3fedef15cab2bf01f07fd7bb05277e6fa2107d4548893c8a3ce19eaae22dcf",
+      "horizon": 1143.36,
+      "video_id": "sl5kFhpSGvY"
+    },
+    "gp-b3": {
+      "count": 402,
+      "duration": 1120,
+      "fingerprint": "28cd5cf1cefbb4e659da284906922f59bf38902065d65b566eb5dd57a6336f48",
+      "horizon": 1120,
+      "video_id": "5nalI6_fw3M"
+    },
+    "gp-b4": {
+      "count": 333,
+      "duration": 950,
+      "fingerprint": "1d84b22f2230a61d95f887f01269f6bac0bcec371934b27a65da8b21fb441bff",
+      "horizon": 950,
+      "video_id": "elQvtmS0-90"
+    },
+    "gp-b5": {
+      "count": 418,
+      "duration": 1154,
+      "fingerprint": "aa1fd19c98f7f146e492ccdd16d2e6d0faa39b1060c4fa416c99049915349d47",
+      "horizon": 1147.0,
+      "video_id": "PFU5PvQFxg0"
+    },
+    "gp-b6": {
+      "count": 353,
+      "duration": 1113,
+      "fingerprint": "245f2998badbd3ff7c83620fdc232ef823d28565694b798d8ad891f3438bfcad",
+      "horizon": 1113,
+      "video_id": "i3_zoP6BPLM"
+    },
+    "tb-b1": {
+      "count": 79,
+      "duration": 771,
+      "fingerprint": "b9e2b770c69132a2a71c28497c6b7793a5212a57777bf638053745498d27a892",
+      "horizon": 747.55,
+      "video_id": "pQa_tWZmlGs"
+    },
+    "tb-b2": {
+      "count": 136,
+      "duration": 1161,
+      "fingerprint": "d307acd318eb14d2b8e76ed468f0bb9e9bc226acf2508973156f14e0d21daa94",
+      "horizon": 1139.76,
+      "video_id": "yuVqxCSsE7c"
+    },
+    "tb-b3": {
+      "count": 138,
+      "duration": 961,
+      "fingerprint": "8e3628213f03ae7302607949b0a90578393f4b6481cccbfb8c4926fd15a31533",
+      "horizon": 947.88,
+      "video_id": "Cld0p3a43fU"
+    },
+    "tb-b4": {
+      "count": 136,
+      "duration": 1122,
+      "fingerprint": "db22679d3e1eac8893cf1eacef68876c305aad8f84e44a52ddf766f4bc604ca5",
+      "horizon": 1093.9,
+      "video_id": "wTJI_WuZSwE"
+    },
+    "tb-b5": {
+      "count": 106,
+      "duration": 880,
+      "fingerprint": "ba8855d8e668858707c576d9583919b70c495ed9d881fa1d5722112212a3561f",
+      "horizon": 857.08,
+      "video_id": "brU5yLm9DZM"
+    },
+    "tb-b6": {
+      "count": 85,
+      "duration": 793,
+      "fingerprint": "20162de7f6703297151434117c33229e964f2fe050f680708af617afec080648",
+      "horizon": 788.36,
+      "video_id": "cyW5z-M2yzw"
+    }
+  },
+  "seconds": 219.864,
+  "windows": 997
+}

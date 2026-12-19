@@ -1,0 +1,598 @@
+{
+  "cc2934883816": {
+    "grade": "pass",
+    "why": "The learner must compare the 0.5 gap with the full band width. Only twice 0.2 is too small."
+  },
+  "d935927fb783": {
+    "grade": "pass",
+    "why": "Moss is in the customer’s near-left corner. Each distractor reverses just one of the two coordinates."
+  },
+  "abdbc073605f": {
+    "grade": "weak",
+    "why": "It repeats the worked sum with a smaller cutoff and a supplied mean. The question already rules out exactly one."
+  },
+  "2119be89aef3": {
+    "grade": "pass",
+    "why": "Seven outer hits score 14. The extra 12 points require four 3-point upgrades, and the feedback checks both alternatives."
+  },
+  "606789978f72": {
+    "grade": "pass",
+    "why": "Reversing one arrow changes which job can begin. The two worked plans make the direction of the dependency clear."
+  },
+  "8e4ef983bd94": {
+    "grade": "pass",
+    "why": "At zero both original dimensions vanish. This explains how a width rate of 1 can coexist with zero first-order area change."
+  },
+  "ef8510da5e2f": {
+    "grade": "pass",
+    "why": "The two unique phrases keep the first “early” and isolate the second even after timestamps shift."
+  },
+  "ebca11737f7e": {
+    "grade": "pass",
+    "why": "The batch gives λ = 3 while the requested count is 2. The worked estimate retains the easily missed 2! divisor."
+  },
+  "8ad86475bc0a": {
+    "grade": "pass",
+    "why": "Reading the edited sentence back checks that the first “at dawn” survives and only the second copy disappears."
+  },
+  "f901edbc72fe": {
+    "grade": "weak",
+    "why": "It gives the band endpoints but neither finds a working δ nor shows why a width of 0.8 cannot span the jump."
+  },
+  "43413d18a6b3": {
+    "grade": "pass",
+    "why": "Matching first changes conceal different starting numerators. The feedback shows why the 1 in B prevents cancellation."
+  },
+  "6b1d2bf7229f": {
+    "grade": "pass",
+    "why": "The intervals move but both widths stay 8. This directly tests the mistaken link between midpoint and variance."
+  },
+  "037e93989227": {
+    "grade": "pass",
+    "why": "The fivefold change in sample size cancels the change in defect rate, so both means and both exactly-two probabilities match."
+  },
+  "d5870ec51131": {
+    "grade": "pass",
+    "why": "The month phrases uniquely enclose the second “We met at dawn”. The repeated fragments cannot identify those boundaries."
+  },
+  "4b7c886f3cbc": {
+    "grade": "pass",
+    "why": "All three joins must work. The feedback pinpoints the failed middle join in one alternative and the failed last join in the other."
+  },
+  "467d86edf986": {
+    "grade": "pass",
+    "why": "Multiplying the per-minute rate by three minutes explains the exponent −1 and pinpoints the omitted factor behind −3."
+  },
+  "1b2ee5d55d1a": {
+    "grade": "wrong",
+    "why": "The key selects −π/4. Since cos(2π) = 1, the ratio is +π/4, as the feedback itself says."
+  },
+  "8eb4ab4ccf54": {
+    "grade": "pass",
+    "why": "A positive step between two negative inputs combines with a negative inner slope to give about −0.011."
+  },
+  "afa878bc341e": {
+    "grade": "weak",
+    "why": "The quoted rule directly supplies cos(0.8). The feedback repeats it without showing how height and slope differ."
+  },
+  "13fa27d17c42": {
+    "grade": "pass",
+    "why": "Factoring out e^(−2/3) shows exactly why the later interval has less probability despite equal duration."
+  },
+  "d749a749b8d6": {
+    "grade": "pass",
+    "why": "Working back from the 2 cm requirement gives a 1 cm shortfall. This distinguishes the needed lift from the full clearance."
+  },
+  "b0a6a807aff2": {
+    "grade": "pass",
+    "why": "Subtracting the one-unit gap from the four-unit support gives an independent check on the sum of the two tails."
+  },
+  "ab1e0bf2caae": {
+    "grade": "pass",
+    "why": "The zero-count check uses 0! = 1 to explain why a count of zero still has probability e^(−λ)."
+  },
+  "8100069804b1": {
+    "grade": "pass",
+    "why": "It derives both clip lengths and the three shared seconds from the ruler, explaining the difference between 32 and 29 seconds."
+  },
+  "9c5b98304b6e": {
+    "grade": "pass",
+    "why": "The learner compares widths 9 and 6 and uses the linear scaling of standard deviation to reject the squared ratio."
+  },
+  "fe7d7432b79d": {
+    "grade": "pass",
+    "why": "The learner works back from a common mean of 2 to p = 2/80 and checks why keeping 0.05 fails."
+  },
+  "837c6c2eecf7": {
+    "grade": "pass",
+    "why": "The learner must correct the numerator to 30 readers and use 150 delivered invitations. The two errors produce the two distractors."
+  },
+  "9e894c4917ec": {
+    "grade": "pass",
+    "why": "Combining +15 and −8 m²/min explains why adding magnitudes or ignoring the shrinking height fails."
+  },
+  "a880dba9e4a3": {
+    "grade": "weak",
+    "why": "It groups the same two lengths before dividing by four and repeats the warning about the gap. There is no independent check."
+  },
+  "5cb4b2f1b29a": {
+    "grade": "pass",
+    "why": "The squared denominator leaves −π/dx after cancellation. Restricting dx to positive values fixes the direction of divergence."
+  },
+  "984a7df2d892": {
+    "grade": "pass",
+    "why": "The width-4 example uses the square root to show why doubling the width doubles standard deviation despite the square in variance."
+  },
+  "f18088617282": {
+    "grade": "pass",
+    "why": "The delivery count sets a target of 30 replies. Subtracting the 24 already received distinguishes the shortfall from the target."
+  },
+  "b8161d5d53dc": {
+    "grade": "wrong",
+    "why": "For a negative dx the top change is positive and the bottom change negative. Only their opposite signs hold on both sides."
+  },
+  "ebac6d04b19c": {
+    "grade": "pass",
+    "why": "Changing only the denominator halves its leading change. Comparing both ratios explains why the second limit is twice the first."
+  },
+  "2de72562a49b": {
+    "grade": "pass",
+    "why": "A higher mean can reduce the chance of exactly two defects. The probabilities are 0.224 at λ = 3 and 0.271 at λ = 2."
+  },
+  "3830b4051f44": {
+    "grade": "pass",
+    "why": "The two products show how doubling the inner slope offsets halving the outer slope, giving 6 at both inputs."
+  },
+  "af9c7264f6ff": {
+    "grade": "pass",
+    "why": "C must wait for B even with A finished. Starting E and F together rules out a one-job limit."
+  },
+  "ccfc301b89d6": {
+    "grade": "pass",
+    "why": "Dividing the two exact gains by h shows why only the square starting at zero has a negligible change relative to h."
+  },
+  "42614a0ffe97": {
+    "grade": "weak",
+    "why": "It repeats the same two strips and derivative. The final line labels the terms already shown without testing an omission or resolving a new case."
+  },
+  "fd5b0173fddd": {
+    "grade": "wrong",
+    "why": "The exact gain 0.1604 comes with a false strip explanation. The key gives 0.16, but the question never specifies a linear estimate."
+  },
+  "a59c02a92ae4": {
+    "grade": "weak",
+    "why": "After repeating the fuse result it changes only the box size. It asks for a check without explaining why the cutoff is independent of λ."
+  },
+  "53d512f52729": {
+    "grade": "pass",
+    "why": "Applying the derived law to a batch requires finding np = 2 and retaining the factorial for exactly two successes."
+  },
+  "d7ceaa08f9d1": {
+    "grade": "weak",
+    "why": "This is the worked conditional tail ratio with 8 and 6 substituted for 10 and 9."
+  },
+  "00d8801f5abf": {
+    "grade": "pass",
+    "why": "The learner checks a shifted cut against a slot. Counting the 5 shared seconds once gives 27 seconds and 1 second spare."
+  },
+  "1c99d677d439": {
+    "grade": "pass",
+    "why": "The worked pair shows how distinct means of 2 and 4 coexist with the same variance of 1/3."
+  },
+  "29f5d7c56fe0": {
+    "grade": "wrong",
+    "why": "Both red–white–red and white–blue–red have one white stripe and different colours at each shared edge."
+  },
+  "6eddf8c8a7d9": {
+    "grade": "wrong",
+    "why": "The near-row check is ambiguous. Snow, Clay, Moss is the assistant’s far row. The assistant’s near row is Plum, Sand, Iris."
+  },
+  "03e55d4a5df2": {
+    "grade": "pass",
+    "why": "The two integrations verify both rounded percentages and explain the different chances for equal durations using the falling density."
+  },
+  "652c591cf7da": {
+    "grade": "pass",
+    "why": "Working backward through the product gives −4. Testing +4 explains why the inner sign matters."
+  },
+  "fcb5cf110ad0": {
+    "grade": "weak",
+    "why": "The section already works out the factor −1.88 at 1.5 and says the output moves opposite to the nudge."
+  },
+  "0f3ebf367f69": {
+    "grade": "weak",
+    "why": "The starting gap already meets the minimum and the board only rises. The sole yes option gives away the result, and 2 cm would also suffice."
+  },
+  "c46374b83398": {
+    "grade": "pass",
+    "why": "Reversing the conditioning inequality makes the intersection empty. The explanation shows why the cutoff gap no longer works."
+  },
+  "c3a9dc10f0ef": {
+    "grade": "weak",
+    "why": "Only one grid puts A at bottom right as the question specifies. That clue gives the answer without a half-turn."
+  },
+  "f7c0d32dd2ae": {
+    "grade": "pass",
+    "why": "The upper branch now hits only the endpoint 2. Its zero length leaves just the two units from −2 to 0."
+  },
+  "88774962df7a": {
+    "grade": "weak",
+    "why": "It repeats the given strips and corner without distinguishing the finite-step rate 6.01 from the exact tangent slope 6."
+  },
+  "35eb218d8b96": {
+    "grade": "wrong",
+    "why": "The key and feedback lose the minus sign. Starting at −3 gives −3 − 4 + 5 = −2, the first choice."
+  },
+  "074652b7443c": {
+    "grade": "pass",
+    "why": "Evaluating cos(0) turns the qualitative rise through the origin into a quantitative prediction for the tangent slope."
+  },
+  "6248e5ac93ab": {
+    "grade": "pass",
+    "why": "Solving 5 = −3 + 4w′ gives 2 units/s. Substitution shows exactly why 1.25 fails."
+  },
+  "ce3299a6427c": {
+    "grade": "pass",
+    "why": "The two corners distinguish a half-turn from either single-axis flip. The feedback checks the Pine and Fir error."
+  },
+  "11f401c9f414": {
+    "grade": "pass",
+    "why": "The learner must trace both routes to find two ready jobs and explain why Layout still waits."
+  },
+  "eaeb2c7f86d0": {
+    "grade": "pass",
+    "why": "Doubling the sample and halving the rate preserves λ. The two products show why the exactly-two chance stays the same."
+  },
+  "5dd4b80346b8": {
+    "grade": "weak",
+    "why": "This repeats the worked sin(x²) nudge with a new x and a specified step. The same two factors are supplied by the section."
+  },
+  "cf962cefa950": {
+    "grade": "pass",
+    "why": "It links the printed 1024/120 to 4⁵/5! and identifies precisely which term a five-term sum would lose."
+  },
+  "b470f64e6f2b": {
+    "grade": "pass",
+    "why": "Locating Snow requires tracking both changes of viewpoint. Each alternative preserves one wrong coordinate."
+  },
+  "3c053bc15558": {
+    "grade": "pass",
+    "why": "The learner must repair an existing mix. Six blue scoops require nine white, leaving three to add, and both error choices are explained."
+  },
+  "a8856d682a95": {
+    "grade": "pass",
+    "why": "The midpoint and spread must both fit. Checking the variance of (2, 6) shows why matching the mean alone fails."
+  },
+  "5bfad040cbbc": {
+    "grade": "pass",
+    "why": "The target probability requires solving for a two-hour gap. The feedback checks the one-hour error at t = 7."
+  },
+  "0b13e968305e": {
+    "grade": "pass",
+    "why": "The smaller gap determines the common minimum. The feedback checks both why zero fails and why 2 cm is excessive."
+  },
+  "8f21703de96f": {
+    "grade": "pass",
+    "why": "Interpreting the integral as the tail beyond 3 minus the tail beyond 5 explains the order and meaning of the two terms."
+  },
+  "775639212d44": {
+    "grade": "pass",
+    "why": "The calculation cos(0) = 1 checks that the zero crossing has a nonflat tangent, a distinction the graph alone could leave unclear."
+  },
+  "f845a8be04af": {
+    "grade": "pass",
+    "why": "Equal reply counts lead to different rates once the denominators are corrected to 8 and 10."
+  },
+  "90f7be10e8ba": {
+    "grade": "weak",
+    "why": "It repeats the worked limit at 2 instead of 1. The feedback gives the new changes without explaining the sign change."
+  },
+  "86e3e3bac422": {
+    "grade": "pass",
+    "why": "Subtracting the nested tails isolates the hour from 9 to 10. Dividing by 0.10 then distinguishes a 40% conditional chance from zero."
+  },
+  "32b9e7e2ea9e": {
+    "grade": "pass",
+    "why": "Subtracting the exactly-two term exposes the extra zero and one cases and quantifies their contribution as 4e^(−3)."
+  },
+  "8aa9ad0072ae": {
+    "grade": "weak",
+    "why": "Both the slope 6 and the 0.0001 corner are already worked out. The last line repeats the supplied corner size."
+  },
+  "fb8dded2e646": {
+    "grade": "pass",
+    "why": "Doubling the trial count with and without halving p gives products 1 and 2. This isolates the change needed to keep λ fixed."
+  },
+  "b4c1b9a884de": {
+    "grade": "weak",
+    "why": "This changes the upper bound from 5 to 6 in the same worked interval calculation."
+  },
+  "95fe1eeda233": {
+    "grade": "pass",
+    "why": "The blue cord alone is a counterexample to the first guess. Seeing it loose then makes the red cord necessary."
+  },
+  "e4cdbf602b59": {
+    "grade": "wrong",
+    "why": "Full overlap and equal voice lengths are unstated. A 3-second voice starting at 9 would extend playback to 12 seconds."
+  },
+  "58fc74f13fe4": {
+    "grade": "weak",
+    "why": "The cancellation and the numerical check at 1.00001 both appear in the section. The lines give no new sign check or inference."
+  },
+  "3c1a1c6755cf": {
+    "grade": "weak",
+    "why": "It stops at a question. It never identifies the blue cup or explains why the two crosses force that choice."
+  },
+  "54157c35ead4": {
+    "grade": "pass",
+    "why": "Computing both 24/80 and 24/100 makes the error from including undelivered invitations visible as 30% versus 24%."
+  },
+  "8c136b1a9a4d": {
+    "grade": "pass",
+    "why": "The two intervals show that shifting the mean by 7 can leave variance at 3, answering the question about consistency."
+  },
+  "3347d06ab450": {
+    "grade": "wrong",
+    "why": "For positive λ the equal chances force λ = 5. Then P(0) ≈ 0.006737947, which fits 0.0067 only if that stated equality is rounded."
+  },
+  "b33eaaa3fc9b": {
+    "grade": "wrong",
+    "why": "The visual explicitly ticks Photo selection as well as Draft. Caption is ready, and no alternative plan is introduced."
+  },
+  "3dfbe40b9989": {
+    "grade": "pass",
+    "why": "Holding deliveries and replying readers fixed shows why a change in ideas leaves both rates at 50%."
+  },
+  "017abfb18f1b": {
+    "grade": "pass",
+    "why": "Dividing the same rise by each slope gives approximate steps of 0.02 and 0.04. Equal rises can require different steps."
+  },
+  "d88702732f48": {
+    "grade": "pass",
+    "why": "The positive height hides a negative slope. Evaluating cos(2π/3) distinguishes the sign and magnitude from the sine value."
+  },
+  "717b1cb054fa": {
+    "grade": "wrong",
+    "why": "Four alternating marks establish neither a hidden lever nor a rule for the fifth marble. Either gate remains possible."
+  },
+  "ce03b5971d14": {
+    "grade": "pass",
+    "why": "Pairing 16 flips explains why only one of the 17 matters. The eighteenth flip checks the prediction."
+  },
+  "1c61e179568c": {
+    "grade": "weak",
+    "why": "It repeats the section’s 1.5 example and then restates the same downward movement as a sign check."
+  },
+  "92fcbd271faf": {
+    "grade": "weak",
+    "why": "The three lines paraphrase the songbook key without tracing what a singer does through a sequence of marks."
+  },
+  "16c809249000": {
+    "grade": "pass",
+    "why": "Keeping the 24 readers fixed while deliveries fall from 80 to 70 shows how the rate rises from 30% to about 34%."
+  },
+  "5e0c4b16d442": {
+    "grade": "weak",
+    "why": "The feedback repeats both numbers from the answer without explaining how to get them or why the density favors the earlier interval."
+  },
+  "0b11fe6723bf": {
+    "grade": "pass",
+    "why": "The new plan separates jobs ready to run together from a blocked successor and an independent job already finished."
+  },
+  "fbd28dce98b0": {
+    "grade": "pass",
+    "why": "The alleged extra 0.03 would have to lie at exactly two hours. A continuous density gives that single point zero probability."
+  },
+  "3c11247f6f28": {
+    "grade": "pass",
+    "why": "Checking both radii shows that the first event fits in [0, 2] while only the left branch survives for the second."
+  },
+  "f1df197ef146": {
+    "grade": "weak",
+    "why": "Only the defect rate changes in the worked fuse example. The same 0 through 5 sum is requested."
+  },
+  "87bef6543cff": {
+    "grade": "pass",
+    "why": "Both inner functions start at zero, yet their slopes are 0 and 2. Multiplication by the common outer slope isolates the difference."
+  },
+  "9772610f6b94": {
+    "grade": "pass",
+    "why": "Comparing both gaps isolates what moved. Keeping the sample at 9 cm explains why the full 2 cm lift increases the clearance."
+  },
+  "cb93a9622033": {
+    "grade": "wrong",
+    "why": "The excluded set is [0, 1.5). The feedback excludes 1.5 even though |1.5 − 0.5| = 1 satisfies the event. The probability is still 5/8."
+  },
+  "a2bf3297e74c": {
+    "grade": "pass",
+    "why": "Equal inner values give the same cosine factor, but the inner slopes 4 and 2 force different derivatives."
+  },
+  "876f5df49da1": {
+    "grade": "pass",
+    "why": "Working backward gives 21 − 13 = 8 metres. Testing 7 in the gap shows why copying the mean fails."
+  },
+  "74e7d65679ec": {
+    "grade": "pass",
+    "why": "Working back from variance gives width 6. Centering that width at 5 gives (2, 8), with the width-3 error checked."
+  },
+  "d8d4db63ec23": {
+    "grade": "pass",
+    "why": "The two half-unit tails together flag one quarter of the support, which fails the separate one-half requirement."
+  },
+  "4d77e18a3d7f": {
+    "grade": "pass",
+    "why": "A band of radius 0.025 around 6.25 excludes every nearby output below 6.2, regardless of f(0)."
+  },
+  "bee58c36fecd": {
+    "grade": "weak",
+    "why": "The wording supplies two new times for the same conditional survival calculation, with no change in the event structure."
+  },
+  "581e63cbfe08": {
+    "grade": "pass",
+    "why": "Linking the two slopes to opposite horizontal coordinates explains how height can match while direction of change differs."
+  },
+  "956299c0ed00": {
+    "grade": "pass",
+    "why": "The timeline endpoint checks the overlap calculation. The worked total identifies the three seconds double-counted in 32."
+  },
+  "46a1884d434f": {
+    "grade": "pass",
+    "why": "The given limiting ratio lets the learner recover −2dt as the leading denominator change and test the opposite sign."
+  },
+  "79cf58ba3e85": {
+    "grade": "pass",
+    "why": "Working backward requires dropping the right tail beyond 2. The remaining 1.5 units account for the entire 3/8."
+  },
+  "5753754e16fb": {
+    "grade": "pass",
+    "why": "The two subtractions turn the pictured measurements into decisions. One pair fails and the other meets the threshold exactly."
+  },
+  "874141127982": {
+    "grade": "pass",
+    "why": "“Then” and “before noon” occur once and enclose the whole second copy. “Saved the draft” occurs twice."
+  },
+  "e8e2b694996c": {
+    "grade": "pass",
+    "why": "The unequal finite probabilities test whether the learner confuses a shared limiting value with exact equality at finite n."
+  },
+  "3d3d83b0fef2": {
+    "grade": "wrong",
+    "why": "Snow is on the assistant’s left but farthest from them. The last line calls it nearest despite the correct top-left placement."
+  },
+  "425db9c75581": {
+    "grade": "weak",
+    "why": "Matching the reported 6 to the right-hand 6 gives the answer. The feedback never explains why the two-sided limit fails."
+  },
+  "29d6168701ad": {
+    "grade": "pass",
+    "why": "Starting at 4 makes the final timestamp different from the duration. The feedback also explains the double-counted 15 seconds."
+  },
+  "e1b65580a056": {
+    "grade": "pass",
+    "why": "The new Caption tick satisfies just one input to Layout. The feedback identifies the unfinished Headline as the blocker."
+  },
+  "3af31d50353d": {
+    "grade": "pass",
+    "why": "The interval (0, 2) gives variance 1/3 and a distinct midpoint of 1, a concrete check against confusing the two."
+  },
+  "188da0bb41e9": {
+    "grade": "weak",
+    "why": "The question gives the end time of 28 on a timeline starting at zero and repeats the worked one-second shift."
+  },
+  "c7b10bc085d6": {
+    "grade": "weak",
+    "why": "It repeats the supplied intersection and exponential ratio. Saying the same result is below one adds little without testing a possible error."
+  },
+  "f6fd5eb2f7ce": {
+    "grade": "pass",
+    "why": "A whole-unit step adds a full corner square. The feedback contrasts the exact gain of 5 with the 4 from the strips."
+  },
+  "56ef94eaa91b": {
+    "grade": "weak",
+    "why": "The correct choice repeats the supplied limit definition with 7 in place of 12."
+  },
+  "505bd86071ad": {
+    "grade": "wrong",
+    "why": "Choosing the sign requires the derivative of cos(x), which the section and question neither supply nor derive."
+  },
+  "2ea705be890f": {
+    "grade": "pass",
+    "why": "Holding different sides fixed gives 3r versus 2r. The comparison shows why growing the shorter side can add area faster."
+  },
+  "cabd6ccb3162": {
+    "grade": "weak",
+    "why": "The dense first line already asserts the full limit condition for both functions. The rest just reads it back without checking any nearby outputs."
+  },
+  "2c4eb8fda301": {
+    "grade": "wrong",
+    "why": "“Met at dawn” occurs once. Repetition of “We met” and “at dawn” separately does not duplicate that longer phrase."
+  },
+  "71b1511944a3": {
+    "grade": "pass",
+    "why": "It fills in how n^x cancels the denominator in (λ/n)^x, then checks the surviving factorial at x = 2."
+  },
+  "8e19eb4633bd": {
+    "grade": "wrong",
+    "why": "If both A values round to 0.71, a 0.02 arc raises sine by at most 0.014043. The stated 0.0142 treats a linear estimate as an actual rise."
+  },
+  "94afeb689156": {
+    "grade": "wrong",
+    "why": "Ending at 34 assumes shifting later and trimming the tail. An earlier shift with the same trim ends at 28. The direction is unstated."
+  },
+  "d8072f05837f": {
+    "grade": "pass",
+    "why": "Checking the two reports separately shows why K can be far-right while M must be near-right."
+  },
+  "f000be9d02c9": {
+    "grade": "pass",
+    "why": "At zero, unit slope makes the rise approximately the arc step. This explicitly separates starting height from slope."
+  },
+  "ff9fc6ab58dc": {
+    "grade": "weak",
+    "why": "The section already counts both strips and the corner in the same calculation. Changing the side and step only requires repeating it."
+  },
+  "9435ef961fa1": {
+    "grade": "pass",
+    "why": "The four-second trim moves the cue from 00:10 to 00:06 in just one version, showing why an old timestamp fails there."
+  },
+  "fe1d8b6f4180": {
+    "grade": "wrong",
+    "why": "A smaller model probability for 3–6 minutes still permits a larger observed count. Calling the report impossible is unjustified."
+  },
+  "a8ce193f3a79": {
+    "grade": "pass",
+    "why": "For this finite change the strips add 10 and the corner adds 2. The feedback checks the double-counted total of 14."
+  },
+  "6d8ef1ea3bd4": {
+    "grade": "pass",
+    "why": "The total duration determines a 6-second overlap. Subtracting it from the music end recovers the start and rules out a 12-second start."
+  },
+  "883316e51887": {
+    "grade": "pass",
+    "why": "The shifted exclusion crosses the support boundary. The worked comparison explains the 1/8 difference despite equal radii."
+  },
+  "3c3f42a67bbf": {
+    "grade": "pass",
+    "why": "Canceling h for nonzero inputs reveals 12 + 6h + h². The 12.61 check separates a nearby value from the limit."
+  },
+  "5a3f47ca9c67": {
+    "grade": "pass",
+    "why": "The right pair has no spare clearance. Lowering that label by 1 cm shows how a passing pair would fail."
+  },
+  "c14e7d7349ee": {
+    "grade": "weak",
+    "why": "The question repeats the worked count with eight repeats instead of five. The quote supplies the multiplication directly."
+  },
+  "170a808542d8": {
+    "grade": "weak",
+    "why": "This reproduces the worked derivative, then repeats the cancellation of dx in a term it has just simplified."
+  },
+  "c0c79aa46c22": {
+    "grade": "pass",
+    "why": "Tracing the ticks through two stages shows why Caption can start while Layout still needs two unfinished jobs."
+  },
+  "749a3dc8c85d": {
+    "grade": "pass",
+    "why": "Writing −5 − (−9/2) explicitly fills the sign-sensitive step from the quotient to the exponent −1/2."
+  },
+  "d92fc59e9be6": {
+    "grade": "pass",
+    "why": "Accounting for delivery and distinct readers reverses the raw-count ranking. A gets 20% and B gets 16%."
+  },
+  "0ba9091655b0": {
+    "grade": "pass",
+    "why": "The explanation follows the unfinished B through C to D and distinguishes starting C from finishing it."
+  },
+  "e2d18c906b43": {
+    "grade": "pass",
+    "why": "The expression 11 + thickness − 10 keeps the sample fixed and shows both why 1 cm works and why less fails."
+  },
+  "4ea965c919ce": {
+    "grade": "pass",
+    "why": "Comparing two different starting sides isolates the equal 0.01 remainders and shows why only the strips depend on the side."
+  },
+  "b9d8c53f8c6f": {
+    "grade": "pass",
+    "why": "The two zero-reply cases isolate the denominator. One delivery makes 0% meaningful, while no deliveries leave the rate blank."
+  }
+}

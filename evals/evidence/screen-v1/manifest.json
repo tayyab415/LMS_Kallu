@@ -1,0 +1,15 @@
+{
+  "utc": "2026-12-18T12:20:39.853904+00:00",
+  "model": "gpt-6-luna",
+  "limit": 28,
+  "sha256": {
+    "learning/practice.py": "43b1ad60bfba0db77df097b9dcac0526db655492b50f70a258582397d1945656",
+    "learning/tutor.py": "4745d8110d30be43d07b1635c179c768eb0a5dc49e3538589f1518e12e9b3856",
+    "learning/provider.py": "72218f755c146f4ae9d7a87a2472c188f85529d3947608b9a29666761362e101",
+    "content/catalog.json": "5bd87fe074391d2069a310b0b967c1c8fbb0d1476bb1e626ea1589e2fc2f5d8a",
+    "content/study.json": "09842ef3748dcd51eb208fbeea6e67ce6487394d566f53fb53baa8d9d37e91bc",
+    "content/recheck.json": "3387bab7472f2d64c753c5a0aefbaee93932783ad5eb47effaad48859732d0a2",
+    "evals/screen.py": "5fe0acbb9bd73870a95dd877b3b197839cc7bf1ed281a94e2be8a87c19928428",
+    "evals/evidence/screen-decision.md": "c1e4742a02b45ebccf743b2cc3db90e0d2f4ed6532323ddae2a369fe04c50398"
+  }
+}

@@ -1,0 +1,95 @@
+{
+  "gp.2.0.quiz": {
+    "question": "Given L{sin 2t}=2/(s²+4), which expression describes an oscillation that dies away as t grows?",
+    "choices": [
+      "1/(s²+6s+13), because its shift gives decay",
+      "1/(s²−6s+13), because its shift gives decay",
+      "Both, because completing either square leaves the same frequency"
+    ]
+  },
+  "gp.2.1.explain": {
+    "steps": [
+      "Can we multiply transforms? At s=1 both sin t and cos t transform to ½.",
+      "Their product in time is ½ sin 2t. Given L{sin 2t}=2/(s²+4), that yields ⅕.",
+      "Multiplying the separate answers gives ¼ instead. Split the trigonometric product before transforming."
+    ]
+  },
+  "gp.4.0.quiz": {
+    "question": "Given L{e^(3t)}=1/(s−3), someone gets −2/(s−3)³ for L{t²e^(3t)}. Which change repairs their calculation?",
+    "choices": [
+      "Use one minus sign per differentiation, giving 2/(s−3)³",
+      "Differentiate only once, giving 1/(s−3)²",
+      "Just increase the denominator power twice, giving 1/(s−3)³"
+    ],
+    "explanation": "The first derivative is −1/(s−3)² and the second is 2/(s−3)³. The two minus signs cancel. Raising the power alone misses the factor of two from the second derivative."
+  },
+  "gp.6.2.quiz": {
+    "question": "Two distinct positive frequencies give the inverse (3 sin 3t − 2 sin 2t)/5. A classmate instead reports (2 sin 2t − 3 sin 3t)/5. What explains the disagreement?",
+    "choices": [
+      "Swapping the frequencies throughout the calculation reverses the answer.",
+      "Swapping them only in the numerator reverses the answer.",
+      "Relabelling both frequencies gives two equivalent expressions with the same positive denominator."
+    ],
+    "explanation": "With 3 first, 3²−2² gives 5. With 2 first, 2²−3² gives −5. Swapping both signs preserves the result. Leaving the denominator positive while reversing the numerator flips it."
+  },
+  "gp.6.2.explain": {
+    "steps": [
+      "Could we use the same shortcut for two factors with frequency 3?",
+      "The numerator becomes 3 sin 3t − 3 sin 3t. The denominator becomes 9−9.",
+      "That gives 0/0, which cannot establish zero. Keep the original convolution integral instead."
+    ]
+  },
+  "mock.2.0.quiz": {
+    "question": "A hill’s 300 m contour bends towards and away from its summit. A tank sits on that line. Which plan guarantees a level channel around the hill?"
+  },
+  "mock.2.0.explain": {
+    "steps": [
+      "On this map each point has one height. Two labelled contours appear to cross.",
+      "At the crossing, the 300 m line and 310 m line demand different heights.",
+      "Both cannot be right. Check the drawing before planning a level path."
+    ]
+  },
+  "mock.2.2.quiz": {
+    "question": "Contours mark 10 m steps. Two uniform paths climb steadily. A gains 50 m in 500 m horizontally, B gains 30 m in 150 m. Which climb is gentler?"
+  },
+  "mock.4.0.explain": {
+    "steps": [
+      "Suppose light gathered equals brightness times exposure. Can two different exposures collect equal light?",
+      "At dusk brightness halves. A 20 ms exposure now matches 10 ms at noon.",
+      "Shutter times alone cannot settle it. The brightness change cancelled the longer exposure."
+    ]
+  },
+  "mock.4.2.explain": {
+    "steps": [
+      "A 30 ms shot leaves a 6 cm streak. Light gathered equals brightness times exposure.",
+      "At steady speed a 3 ms shot leaves only 6 mm of streak.",
+      "Matching the original light now takes ten times the brightness, since exposure fell tenfold."
+    ]
+  },
+  "mock.6.2.quiz": {
+    "question": "Walk A had 30 finishers from 50, B had 40 from 80. Sponsors pay equal sums per finisher. Which cost more, and which had the higher finishing rate?",
+    "explanation": "B costs more because 40 exceeds 30. A has the higher rate, 30/50 or 60% against 40/80 or 50%. Choosing B twice ignores the different group sizes.",
+    "choices": [
+      "B cost more and B had the higher rate.",
+      "B cost more and A had the higher rate.",
+      "A cost more and A had the higher rate."
+    ]
+  },
+  "threeblue.2.3.explain": {
+    "steps": [
+      "Suppose u and v span the plane. Add w=u+v. Does it help?",
+      "Independence means no vector can be built from the others. Yet w already is.",
+      "For instance, 2u+v and u+w now reach the same point with different coordinates."
+    ]
+  },
+  "threeblue.6.0.explain": {
+    "steps": [
+      "A linear map turns a unit square into a 2-by-2 square, so areas quadruple.",
+      "A 10 cm² sheet with a 3 cm² hole leaves 7 cm², becoming 28 cm².",
+      "Check each area separately. The hole quadruples too, leaving 40−12=28 cm²."
+    ]
+  },
+  "threeblue.6.4.quiz": {
+    "explanation": "The product bc rises by 2×4=8, so ad must rise by 8 too. Since a=2, d must rise by 4. Matching b’s increase would add only 4 to ad."
+  }
+}

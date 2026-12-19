@@ -1,0 +1,78 @@
+{
+ "id": "gp-workshop",
+ "title": "Dr Gajendra Purohit · Laplace Transform 2.O (lectures 10–12)",
+ "lessons": [
+  {
+   "id": "gpw-10",
+   "title": "Transforming first-order partial differential equations",
+   "source": "https://www.youtube.com/watch?v=cL0VOrcse2E",
+   "duration": 1066,
+   "chapters": [
+    {
+     "title": "How the initial value enters the equation",
+     "start": 214,
+     "end": 525,
+     "text": "Let U(x,s) be the Laplace transform of u(x,t) over t ≥ 0. Assume the transforms exist and we can differentiate under the integral. Then u_x becomes U_x and u_t becomes sU − u(x,0). For u_x = 2u_t + u with u(x,0) = 6e^(−3x) on x ≥ 0, this gives U_x − (2s + 1)U = −12e^(−3x). Multiplying by e^(−(2s+1)x) turns the left side into a product derivative. For real s > 0, requiring U to stay bounded as x grows rules out the term C(s)e^((2s+1)x). That leaves U = 6e^(−3x)/(s + 2), so u(x,t) = 6e^(−3x−2t).",
+     "visual": "Around 260 s the slide puts the initial value above a printed transform calculation. By 510 s handwritten work extends down both sides of the slide.",
+     "source": "https://www.youtube.com/watch?v=cL0VOrcse2E&t=214s"
+    },
+    {
+     "title": "An integrating factor that depends on position",
+     "start": 531,
+     "end": 726,
+     "text": "In a Laplace transform over time, x acts as a constant. A source x transforms to x/s, while the factor x multiplying u_x stays outside the transform. For u_t + x u_x = x with u(x,0) = u(0,t) = 0, the transform U satisfies sU + xU_x = x/s. For x > 0 and real s > 0, divide by x and multiply by x^s to get (x^s U)_x = x^s/s. Boundedness near zero removes the integration term C(s)/x^s. Thus U = x/[s(s + 1)] = x/s − x/(s + 1), giving u(x,t) = x(1 − e^(−t)).",
+     "visual": "At about 620 s the equation appears beside a blue 1. The right side of the board shows the transformed equation. By 680 s the integrating factor and integration steps fill the left side.",
+     "source": "https://www.youtube.com/watch?v=cL0VOrcse2E&t=531s"
+    }
+   ]
+  },
+  {
+   "id": "gpw-11",
+   "title": "The heat equation on a finite interval",
+   "source": "https://www.youtube.com/watch?v=nSODbbloKy0",
+   "duration": 1125,
+   "chapters": [
+    {
+     "title": "A cosine with two different end conditions",
+     "start": 385,
+     "end": 564,
+     "text": "A cosine can describe a rod insulated at the left end and held at zero temperature at the right. The slope vanishes at the insulated end. For u_t = 3u_xx on 0 < x < π/2, let u_x(0,t) = 0 and u(π/2,t) = 0. The initial profile 30 cos(5x) fits both ends. Its second derivative is −25 times the profile, so the time transform U satisfies sU − 30 cos(5x) = −75U for this mode. Dividing by s + 75 gives U = 30 cos(5x)/(s + 75). The inverse transform gives u(x,t) = 30 cos(5x)e^(−75t). The shape stays the same while the amplitude falls.",
+     "visual": "At about 400 s the board shows a cosine profile and a derivative in the line of boundary conditions. Near 540 s a fraction with a cosine in the numerator appears below the handwritten work on the left.",
+     "source": "https://www.youtube.com/watch?v=nSODbbloKy0&t=385s"
+    },
+    {
+     "title": "The steady temperature and the part that decays",
+     "start": 568,
+     "end": 858,
+     "text": "For u_t = u_xx on 0 < x < 1, hold the ends at u(0,t) = 1 and u(1,t) = 2. The straight line 1 + x fits both values and has zero second derivative, so it stays fixed. The initial profile adds sin(πx) cos(πx) to that line. This product equals ½ sin(2πx), which vanishes at both ends. Its second derivative multiplies it by −4π², so the solution is u(x,t) = 1 + x + ½ sin(2πx)e^(−4π²t). At x = ½ the sine is zero. The midpoint stays at 3/2 throughout.",
+     "visual": "Around 590 s the slide shows the initial profile and the two end values at the top. At about 850 s the instructor has circled the midpoint coordinates in the first expression.",
+     "source": "https://www.youtube.com/watch?v=nSODbbloKy0&t=568s"
+    }
+   ]
+  },
+  {
+   "id": "gpw-12",
+   "title": "The wave equation with boundary motion or a driving force",
+   "source": "https://www.youtube.com/watch?v=jaBLO1uG4MU",
+   "duration": 1251,
+   "chapters": [
+    {
+     "title": "A moving end sends a delayed ramp",
+     "start": 44,
+     "end": 422,
+     "text": "A string on x ≥ 0 obeys u_tt = c²u_xx with speed c > 0. Initially the interior has zero displacement and velocity. Its left end moves as u(0,t) = t. For real s > 0 the time transform satisfies c²U_xx = s²U. Boundedness as x grows keeps only the decaying exponential. Since U(0,s) = 1/s², we get U(x,s) = e^(−sx/c)/s². The exponential delays the ramp by x/c. At position x the displacement is zero until t = x/c, then equals t − x/c. The slope changes abruptly at the wavefront.",
+     "visual": "",
+     "source": "https://www.youtube.com/watch?v=jaBLO1uG4MU&t=44s"
+    },
+    {
+     "title": "A force proportional to position and time",
+     "start": 722,
+     "end": 964,
+     "text": "For u_tt − u_xx = xt on the whole line, take zero initial displacement and velocity. The Laplace transform in time turns xt into x/s² and the equation into s²U − U_xx = x/s². A term linear in x has zero second spatial derivative, so U = x/s⁴ solves this equation. The inverse transform of 1/s⁴ is t³/6. Thus u(x,t) = xt³/6. Its second time derivative is xt, and both u and u_t vanish at t = 0. At x = 2 and t = 3 the displacement is 2 × 27/6 = 9.",
+     "visual": "",
+     "source": "https://www.youtube.com/watch?v=jaBLO1uG4MU&t=722s"
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,78 @@
+{
+  "id": "secondpass-mock",
+  "title": "Short lessons for the second pass",
+  "lessons": [
+    {
+      "id": "m1",
+      "title": "Editing a podcast",
+      "source": "original",
+      "duration": 64,
+      "chapters": [
+        {
+          "title": "Marking a cut for another editor",
+          "start": 0,
+          "end": 32,
+          "text": "A guest says a few words twice. You want another editor to cut the repeat, but someone is still shortening the opening music. Each trim changes the time shown beside the guest's words. Mark the cut with a short phrase on each side of the repeat. Pick phrases that each occur only once in the interview. The editor keeps both phrases, removes the words between them and listens to the join.",
+          "visual": "The transcript reads 'We met at noon in May. We met at dawn, at dawn, in June.' The editor has underlined 'met at dawn' and 'in June'.",
+          "source": "original"
+        },
+        {
+          "title": "Timing a fade",
+          "start": 32,
+          "end": 64,
+          "text": "The opening tune starts first and fades out while the guest is speaking. Both clips contain those shared seconds, but the listener hears them together. To find the running time, add the lengths of the two clips and subtract the time they overlap once. On this timeline you could start the voice a second earlier without trimming either clip. The overlap would grow by a second and the interview would end a second sooner.",
+          "visual": "Two tracks share a ruler marked in seconds. Music runs from 0 to 12. Speech runs from 9 to 29. A shaded band crosses both tracks from 9 to 12.",
+          "source": "original"
+        }
+      ]
+    },
+    {
+      "id": "m2",
+      "title": "Arranging samples in a showroom",
+      "source": "original",
+      "duration": 66,
+      "chapters": [
+        {
+          "title": "Across the counter",
+          "start": 0,
+          "end": 31,
+          "text": "A customer and an assistant face each other across a tray of colour samples. The customer describes a tile from their side of the counter. For the assistant, left and right swap places. The row nearest the customer is also the row farthest from the assistant. To see the tray as the assistant sees it, turn a drawing of the customer's view half a turn. Leave the tray itself in place.",
+          "visual": "The customer stands at the bottom of the drawing and the assistant at the top. From left to right the top row reads Iris, Sand, Plum. The bottom row reads Moss, Clay, Snow.",
+          "source": "original"
+        },
+        {
+          "title": "Leaving space below a label",
+          "start": 31,
+          "end": 66,
+          "text": "Each small sample stands directly in front of a taller board. Seen from the front, there should be at least 2 cm of clear space above the sample before the board's label begins. Measure up from the counter to the bottom edge of the label, then subtract the height of the sample. A block under the board raises the label by the thickness of the block. The sample stays on the counter.",
+          "visual": "Two pairs seen from the front. On the left, the sample top is 9 cm high and the label starts 10 cm up. On the right, the sample top is 12 cm high and the label starts 14 cm up. Both labels extend upwards.",
+          "source": "original"
+        }
+      ]
+    },
+    {
+      "id": "m3",
+      "title": "At the newsletter desk",
+      "source": "original",
+      "duration": 68,
+      "chapters": [
+        {
+          "title": "Reading a plan for the next issue",
+          "start": 0,
+          "end": 33,
+          "text": "On this plan an arrow points from a job to the job that needs its result. A job with no arrows pointing into it can start straight away. When several arrows point into one job, all the jobs at the other ends must finish before it can start. Each job has its own editor, so any jobs that are ready can run side by side. A tick means the editor has finished.",
+          "visual": "The plan shows Draft → Headline → Layout and Draft → Caption → Layout. Another arrow runs from Photo selection to Caption. Only Draft and Photo selection have ticks.",
+          "source": "original"
+        },
+        {
+          "title": "Measuring reader replies",
+          "start": 33,
+          "end": 68,
+          "text": "The newsletter editor invites readers to suggest stories, sending one invitation per reader for each issue. To find the reply rate, first subtract undelivered invitations from the total sent. Divide the number of readers who replied by the number of invitations delivered. A reader who sends several ideas still counts once. If no invitations reached anyone, leave the rate blank. A zero rate would mean that some invitations arrived and nobody replied.",
+          "visual": "The April row shows 100 sent, 20 undelivered, 24 readers replying and 32 ideas. The May row shows 160 sent, 10 undelivered, 30 readers replying and 36 ideas.",
+          "source": "original"
+        }
+      ]
+    }
+  ]
+}

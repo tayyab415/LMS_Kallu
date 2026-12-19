@@ -1,0 +1,236 @@
+[
+  {
+    "id": "c01",
+    "chapter": {
+      "title": "A spinning sign",
+      "text": "A sign has a sun on one face and a moon on the other. It starts with the sun showing. Every time the bell rings, the sign flips over exactly once. It stays still between rings.",
+      "visual": "A sun faces the crowd before the first ring. A moon faces them just after it."
+    },
+    "kind": "explain",
+    "output": {
+      "quote": "Every time the bell rings, the sign flips over exactly once.",
+      "topic": 0,
+      "steps": [
+        "Two rings take the sign from sun to moon and back to sun.",
+        "Of 17 rings, the first 16 make eight pairs. Each pair leaves the sign as it was.",
+        "That leaves one flip, so the crowd sees the moon after ring 17. One more ring would bring back the sun."
+      ]
+    },
+    "grade": "pass",
+    "why": "Groups the flips into pairs, a shortcut the source never gives. Eight pairs restore the sun, the leftover ring gives the moon and ring 18 restores the sun."
+  },
+  {
+    "id": "c02",
+    "chapter": {
+      "title": "Stripes on a kite",
+      "text": "In this kite pattern there are three stripes. Exactly one stripe must be white. Each other stripe can be red or blue. Stripes that touch along an edge must have different colours.",
+      "visual": "Three horizontal bands run across a kite. Only the middle band touches both of the others."
+    },
+    "kind": "quiz",
+    "output": {
+      "quote": "Stripes that touch along an edge must have different colours.",
+      "topic": 0,
+      "question": "Which order of stripes, from top to bottom, fits the pattern?",
+      "choices": ["Red, white, red", "White, blue, red", "Blue, blue, white"],
+      "answer": 0,
+      "explanation": "The white stripe separates the two red ones, so they never touch. There is exactly one white stripe."
+    },
+    "grade": "wrong",
+    "why": "Choices 0 and 1 both work. In choice 1 white touches blue and blue touches red. No rule requires the white stripe to be in the middle."
+  },
+  {
+    "id": "c03",
+    "chapter": {
+      "title": "Scoring a ring toss",
+      "text": "Each ring lands on one peg or misses. A miss scores zero. Add the points for all the rings to get the final score. Landing one ring on each kind of peg gives 7 points.",
+      "visual": "The score panel reads 'Inner peg 5 points. Outer peg 2 points.'"
+    },
+    "kind": "quiz",
+    "output": {
+      "quote": "Inner peg 5 points. Outer peg 2 points.",
+      "topic": 0,
+      "question": "All 7 rings landed on pegs. The final score was 26 points. How many rings landed on inner pegs?",
+      "choices": ["5 rings", "3 rings", "4 rings"],
+      "answer": 2,
+      "explanation": "Seven outer hits would give 14 points. Each inner hit adds 3 more than an outer hit, so the extra 12 points take 4 inner hits. Five inner hits look close at 25 points, but the two outer hits would raise that to 29. Three inner and four outer hits give only 23."
+    },
+    "grade": "pass",
+    "why": "Works backwards using both the score and the number of rings. The three possible totals for the listed options are 29, 23 and 26. The feedback catches the mistake of ignoring the remaining rings."
+  },
+  {
+    "id": "c04",
+    "chapter": {
+      "title": "Marks in a songbook",
+      "text": "In this songbook an open circle tells the singers to start humming. A filled circle tells them to sing the words again. A vertical line divides the music into bars and leaves the singing instruction unchanged.",
+      "visual": "The key shows an open circle beside 'hum' and a filled circle beside 'words'."
+    },
+    "kind": "explain",
+    "output": {
+      "quote": "A filled circle tells them to sing the words again.",
+      "topic": 0,
+      "steps": [
+        "When singers see an empty circle, they begin to hum.",
+        "A solid circle means they go back to singing the words.",
+        "An upright line separates bars without changing how the singers sing."
+      ]
+    },
+    "grade": "weak",
+    "why": "All three lines just rephrase the three sentences. There is no new sequence of marks to follow or consequence to work out."
+  },
+  {
+    "id": "c05",
+    "chapter": {
+      "title": "Watching a marble run",
+      "text": "Each marble leaves the track through exactly one of two gates, green or orange. As the marbles come out, write down the gate colours in order. One mark stands for one marble.",
+      "visual": "The first four marks, in order, are green, orange, green, orange."
+    },
+    "kind": "explain",
+    "output": {
+      "quote": "The first four marks, in order, are green, orange, green, orange.",
+      "topic": 0,
+      "steps": [
+        "The first four marbles used each gate twice.",
+        "Those marks prove that a hidden lever switches gates after every marble.",
+        "The fourth marble came out through orange, so the fifth must come out through green."
+      ]
+    },
+    "grade": "wrong",
+    "why": "The marks record four outcomes. They establish neither a lever nor a rule for the fifth marble. Either gate is consistent with the record."
+  },
+  {
+    "id": "c06",
+    "chapter": {
+      "title": "Joining words",
+      "text": "In a word chain the last letter of each word must match the first letter of the next word. For instance, lamp can lead to pear because lamp ends in p and pear starts with p.",
+      "visual": "An arc joins the p at the end of lamp to the p at the start of pear."
+    },
+    "kind": "quiz",
+    "output": {
+      "quote": "the last letter of each word must match the first letter of the next word",
+      "topic": 0,
+      "question": "Two words are missing between drum and river. Which pair, in the order shown, completes the chain?",
+      "choices": ["mask, tiger", "moon, nectar", "map, pencil"],
+      "answer": 1,
+      "explanation": "Drum leads to moon through m, moon leads to nectar through n, and nectar leads to river through r. Mask and tiger fit the outside ends but k cannot join t in the middle. Map joins pencil, but pencil ends in l and river starts with r."
+    },
+    "grade": "pass",
+    "why": "The learner must check three joins. Choice 0 fails in the middle, choice 2 fails at the end and only choice 1 works throughout. The feedback explains both tempting partial matches."
+  },
+  {
+    "id": "c07",
+    "chapter": {
+      "title": "The lantern in a puppet show",
+      "text": "A toy lantern has two cords, one red and one blue. It shines exactly when at least one cord is held down. It goes dark as soon as both cords are loose. Either cord can be held down on its own.",
+      "visual": "Two hands hold down both cords and the lantern shines."
+    },
+    "kind": "explain",
+    "output": {
+      "quote": "It shines exactly when at least one cord is held down.",
+      "topic": 0,
+      "steps": [
+        "A child sees the light and guesses that someone is holding down the red cord.",
+        "The blue cord alone could light the lantern, so the light by itself leaves the guess open.",
+        "Now the curtain lifts just enough to show the blue cord hanging loose. If the light is still on, the red cord must be down."
+      ]
+    },
+    "grade": "pass",
+    "why": "A counterexample shows why the light alone cannot identify the cord. Observing a loose blue cord rules out both cases in which blue is down. Red alone is the only lit case left."
+  },
+  {
+    "id": "c08",
+    "chapter": {
+      "title": "Beads in a repeating pattern",
+      "text": "One repeat of this pattern takes 3 black beads and 2 white beads. To find the number of black beads, multiply the number of complete repeats by 3. Five repeats use 5 × 3 = 15 black beads.",
+      "visual": "The first group shows three black beads followed by two white ones."
+    },
+    "kind": "quiz",
+    "output": {
+      "quote": "multiply the number of complete repeats by 3",
+      "topic": 0,
+      "question": "How many black beads are in 8 complete repeats of the same pattern?",
+      "choices": ["16 beads", "40 beads", "24 beads"],
+      "answer": 2,
+      "explanation": "Each repeat uses 3 black beads, so 8 × 3 = 24. The 16 counts the white beads and 40 counts both colours together."
+    },
+    "grade": "weak",
+    "why": "The key and feedback are correct. Replacing 5 with 8 in the worked multiplication is the entire task."
+  },
+  {
+    "id": "c09",
+    "chapter": {
+      "title": "Paper glider distances",
+      "text": "To find the mean distance of three flights, add the distances and divide the total by 3. Flights of 4, 6 and 8 metres give a total of 18 metres and a mean of 6 metres.",
+      "visual": "Three flight records show 4 m, 6 m and 8 m."
+    },
+    "kind": "explain",
+    "output": {
+      "quote": "add the distances and divide the total by 3",
+      "topic": 0,
+      "steps": [
+        "A second glider has a mean of 7 metres over three flights. One entry has faded, but the other two read 4 and 9 metres.",
+        "The three flights must total 3 × 7 = 21 metres. The two we can read account for 13 metres, leaving 8 metres for the faded entry.",
+        "Writing the mean of 7 in the gap would give a total of only 20 metres, one metre short."
+      ]
+    },
+    "grade": "pass",
+    "why": "Reconstructs a missing observation by undoing the division. The three distances 4, 9 and 8 average 7. The last step checks a plausible mistaken substitution."
+  },
+  {
+    "id": "c10",
+    "chapter": {
+      "title": "A number trail",
+      "text": "The trail goes on in both directions, with negative numbers to the left of zero. Each tile is one number higher than the tile to its left. One step forward adds 1 to the number. One step back subtracts 1.",
+      "visual": "A stretch of the trail reads -3, -2, -1, 0, 1, 2, 3 from left to right."
+    },
+    "kind": "quiz",
+    "output": {
+      "quote": "One step forward adds 1 to the number. One step back subtracts 1.",
+      "topic": 0,
+      "question": "A counter starts on -3, moves 4 steps back, then takes 5 steps forward. Where does it finish?",
+      "choices": ["-2", "2", "-4"],
+      "answer": 1,
+      "explanation": "Four steps back take the counter to -7. Adding the five forward steps gives -7 + 5 = 2, so the counter finishes on 2."
+    },
+    "grade": "wrong",
+    "why": "The last addition loses the negative sign. Starting at -7 and advancing five tiles gives -2, choice 0. The net move is one step forward from -3."
+  },
+  {
+    "id": "c11",
+    "chapter": {
+      "title": "The hidden key",
+      "text": "In this guessing game a single key is under one of three cups. A cross on a cup means that cup is empty. Once two cups have crosses, the key has to be under the remaining cup.",
+      "visual": "A red cup and a green cup each have a cross. The blue cup has no mark."
+    },
+    "kind": "explain",
+    "output": {
+      "quote": "A cross on a cup means that cup is empty.",
+      "topic": 0,
+      "steps": [
+        "Start with all three cups in the picture.",
+        "Set aside the two cups with crosses on them.",
+        "Which cup must be hiding the key?"
+      ]
+    },
+    "grade": "weak",
+    "why": "The directions are sound but the explanation stops at a question. It never works through the crosses on red and green to identify blue."
+  },
+  {
+    "id": "c12",
+    "chapter": {
+      "title": "Mixing a mural colour",
+      "text": "The artist's recipe uses 2 scoops of blue paint for every 3 scoops of white. Every scoop holds the same amount. To make a larger batch, multiply both counts by the same number. A double batch uses 4 blue and 6 white.",
+      "visual": "The recipe card shows two blue scoops beside three white scoops."
+    },
+    "kind": "quiz",
+    "output": {
+      "quote": "2 scoops of blue paint for every 3 scoops of white",
+      "topic": 0,
+      "question": "A helper has mixed 6 scoops of blue with 6 scoops of white. Which single addition will bring the mix back to the recipe?",
+      "choices": ["3 scoops of white", "1 scoop of white", "3 scoops of blue"],
+      "answer": 0,
+      "explanation": "Six blue scoops make three batches, so the mix needs 9 white scoops. It has 6, leaving 3 to add. The recipe needs one extra white scoop per batch, so adding just one for the whole mix falls short. Adding blue would move the mix further away."
+    },
+    "grade": "pass",
+    "why": "The question asks how to correct a partial batch. Only choice 0 gives 6 blue to 9 white, equivalent to 2 to 3. The other choices give 6 to 7 and 9 to 6. The feedback distinguishes scaling a ratio from keeping a fixed difference."
+  }
+]

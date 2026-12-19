@@ -1,0 +1,58 @@
+{
+  "author": {
+    "displayed": 24,
+    "estimated_usd": 0.050389,
+    "input_tokens": 60165,
+    "jobs_failed": 3,
+    "missing_usage": 3,
+    "negative": 12,
+    "output_tokens": 88745,
+    "positive": 36,
+    "requests": 40,
+    "section_ms_median": 37865.0,
+    "section_ms_p95": 68099,
+    "unsupported_returns": 0
+  },
+  "original": {
+    "displayed": 35,
+    "estimated_usd": 0.0081916,
+    "input_tokens": 38741,
+    "jobs_failed": 1,
+    "missing_usage": 1,
+    "negative": 12,
+    "output_tokens": 8635,
+    "positive": 36,
+    "requests": 48,
+    "section_ms_median": 4202.0,
+    "section_ms_p95": 7026,
+    "unsupported_returns": 0
+  },
+  "reasoning": {
+    "displayed": 36,
+    "estimated_usd": 0.0272173,
+    "input_tokens": 39698,
+    "jobs_failed": 0,
+    "missing_usage": 0,
+    "negative": 12,
+    "output_tokens": 46495,
+    "positive": 36,
+    "requests": 48,
+    "section_ms_median": 13215.0,
+    "section_ms_p95": 32033,
+    "unsupported_returns": 0
+  },
+  "screened": {
+    "displayed": 15,
+    "estimated_usd": 0.012068200000000001,
+    "input_tokens": 55487,
+    "jobs_failed": 0,
+    "missing_usage": 0,
+    "negative": 12,
+    "output_tokens": 13039,
+    "positive": 36,
+    "requests": 72,
+    "section_ms_median": 7454.0,
+    "section_ms_p95": 9739,
+    "unsupported_returns": 0
+  }
+}

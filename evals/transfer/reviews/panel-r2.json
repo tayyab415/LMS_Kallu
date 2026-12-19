@@ -1,0 +1,354 @@
+{
+  "ce0c4f72eb3e": {
+    "grade": "pass",
+    "why": "Both shirts have moving air. The feedback singles out replacement by drier air, which the recirculating fan lacks."
+  },
+  "3ab42959872b": {
+    "grade": "weak",
+    "why": "All three lines compare the same 2 and 3 as the note. The check just repeats the comparison."
+  },
+  "a1c9043c5a6e": {
+    "grade": "weak",
+    "why": "The dot product is 5, but the example only plugs numbers into the displayed formula and repeats the addition as a check."
+  },
+  "c2ce08e4d169": {
+    "grade": "weak",
+    "why": "The ramp is lower on (0,2), but the feedback skips why that decides the comparison. The signals agree from 2 to 4 and the weight e^(−t) is positive."
+  },
+  "8a0387926fa0": {
+    "grade": "weak",
+    "why": "The section gives the line’s rank as 1 outright. Losing a direction adds no work, and the option that loss increases rank is a giveaway."
+  },
+  "49afd7f97ce5": {
+    "grade": "weak",
+    "why": "This repeats the walk calculation with 3 × 12 = 36 minutes. Neither three days nor zero time is a plausible alternative."
+  },
+  "f174140b886d": {
+    "grade": "pass",
+    "why": "It connects 2/(s − 1) to the constant inside the e^t factor and checks the minus sign by expanding 2(s − 1) − 3."
+  },
+  "4dbfd050393e": {
+    "grade": "pass",
+    "why": "Separating the clean lid from the greasy base shows why two parts of the same box can belong in different bins."
+  },
+  "90bfa1d9a4f0": {
+    "grade": "weak",
+    "why": "The damp layer, its replacement and the still-air contrast all repeat the note without a new prediction or check."
+  },
+  "ee4e192a8323": {
+    "grade": "pass",
+    "why": "The mixed signs require weighing −6 against +1. The feedback links the resulting −5 to the vectors’ overall direction."
+  },
+  "d041ef5d010e": {
+    "grade": "weak",
+    "why": "It repeats the 1.6-litre purchase and checks only that one 1-litre tin holds less than 1.6 litres."
+  },
+  "afbdf9dd46e7": {
+    "grade": "weak",
+    "why": "Applying the inverse to v is the stated solution x = A⁻¹v. There is no transformation or proposed input to test."
+  },
+  "940c091df4f7": {
+    "grade": "wrong",
+    "why": "“Output space” can mean the 3D codomain or the plane of attainable outputs. Both are offered. The question needs to specify the column space."
+  },
+  "7ee5f860e721": {
+    "grade": "pass",
+    "why": "Holding 530.2 fixed isolates the mark that sends one copy to the bottom shelf while the other remains on the normal shelf."
+  },
+  "0d07c0045121": {
+    "grade": "pass",
+    "why": "The learner must order +641.6 after +641.4 below and put its card between 641.5 and 641.7 above. The feedback explains both placements."
+  },
+  "66413fcb3c86": {
+    "grade": "weak",
+    "why": "At s = 2 the stated formula does give e^(−1)/3. The check only substitutes into the same result without showing how to catch a partial shift."
+  },
+  "892ffd909a28": {
+    "grade": "wrong",
+    "why": "The offset contributes 2(1 − e^(−4s))/s over one period. The periodic factor cancels, so the reported transform is L{f} + 2/s."
+  },
+  "a62c216b2162": {
+    "grade": "weak",
+    "why": "It gives no actual loading step or explanation of how tilting a cup prevents water from pooling."
+  },
+  "6b43c0516319": {
+    "grade": "wrong",
+    "why": "Two options are true. The report finishes before the memo starts, and the urgent memo prints before the waiting poster."
+  },
+  "744d58cba7a9": {
+    "grade": "weak",
+    "why": "The only step is subtracting the two stated ranks, 2 − 1 = 1. The learner never has to infer a rank from a new map."
+  },
+  "9b36c28a0d56": {
+    "grade": "weak",
+    "why": "The proposed check repeats the same folded towel and hidden surface that the section already explains."
+  },
+  "f04ffaea8ef0": {
+    "grade": "wrong",
+    "why": "The operator gives (s − 1)²Y − s + 2 = 1/(s − 2). Thus Y = 1/(s − 2) − 2/(s − 1)², which none of the options gives."
+  },
+  "9a611b325c21": {
+    "grade": "pass",
+    "why": "The two stated rates let the learner infer two breezy hours from the total loss. Trying three hours predicts seven cups and rules it out."
+  },
+  "b57168dadb36": {
+    "grade": "weak",
+    "why": "Seven gaps and eight plants are correct, but this is the same end-to-end planting calculation with a longer row."
+  },
+  "a7c26ce562d4": {
+    "grade": "weak",
+    "why": "The original 3D-to-number map has one row by definition. Deleting its sole coordinate after recording has no bearing on that question."
+  },
+  "844433b26974": {
+    "grade": "pass",
+    "why": "It distinguishes bringing in dry air from merely stirring damp air, and explains why still air also leaves a damp layer."
+  },
+  "62597fa87576": {
+    "grade": "weak",
+    "why": "The 2×3 example and its 3D-to-2D direction are already given. The last line just restates which count is the input."
+  },
+  "e02b1d252360": {
+    "grade": "pass",
+    "why": "The learner must recover 1.6 litres used from the leftover paint. The feedback checks why covering 20 m² would leave none."
+  },
+  "842ff2cce7f1": {
+    "grade": "pass",
+    "why": "Writing (s/3)² + 1 as (s² + 9)/9 reveals where the numerator 9 comes from before the outside factor reduces it to 3."
+  },
+  "88e3869bdf6b": {
+    "grade": "wrong",
+    "why": "The 680 metres includes the outward and return journeys. The wall is about 680/2 = 340 metres away."
+  },
+  "50dfcec4b08a": {
+    "grade": "weak",
+    "why": "The claim just negates the uniqueness rule for a nonzero determinant. The “no inputs” choice makes the keyed restatement easy to spot."
+  },
+  "d2b8985dbf91": {
+    "grade": "weak",
+    "why": "The section already calls this very plane full rank and gives its dimension as two. The student’s claim adds no new case to resolve."
+  },
+  "4e7912c26204": {
+    "grade": "weak",
+    "why": "The plan repeats the solved period-4 ramp and plateau with a different breakpoint. The stem supplies both the period and the split."
+  },
+  "38d3e5a353ac": {
+    "grade": "weak",
+    "why": "This repeats the two-tin example. Comparing the given 10 m² per tin with the same 16 m² job adds no new calculation."
+  },
+  "c0fea3a69aec": {
+    "grade": "pass",
+    "why": "The tenths tie for 641.25 and 641.28. The hundredths then place 641.28 after 641.25 and before 641.30."
+  },
+  "0e61722de455": {
+    "grade": "wrong",
+    "why": "The sensor fixes only the output dimension. A full-rank 2×1 matrix also fits, so the zero input need not have two coordinates as [0,0] assumes."
+  },
+  "1171e69b861e": {
+    "grade": "wrong",
+    "why": "“Always shows the later time” overlooks midnight. At 22:00 here their clock shows 01:00. Only the date tells us that reading is on the next day."
+  },
+  "cf9884cbd49e": {
+    "grade": "weak",
+    "why": "The needed recording length is the stated four-second period. The feedback merely counts half, one and two periods."
+  },
+  "557c8ef75c3a": {
+    "grade": "weak",
+    "why": "The keyed plan repeats the instruction to introduce k. It never applies the later condition, which here gives k/2 = 0 and hence k = 0."
+  },
+  "1b234f9d5d53": {
+    "grade": "weak",
+    "why": "The same door, wall and two coats already give 8 × 2 = 16 in the note and picture. The check repeats that product."
+  },
+  "726090201895": {
+    "grade": "pass",
+    "why": "The positive scale must satisfy a² = 25. The feedback explains how the outside factor 1/a reduces the numerator from 25 to 5."
+  },
+  "43647f952029": {
+    "grade": "weak",
+    "why": "The correct option substitutes the two coordinates straight into the displayed dot-product formula. All the arithmetic is supplied."
+  },
+  "d209d11c427b": {
+    "grade": "wrong",
+    "why": "The inverse shear takes (x,y) to (x − y,y). The one-unit move left applies to ĵ and other points with y = 1. At y = 2 the move is two units."
+  },
+  "a485f7a23a26": {
+    "grade": "pass",
+    "why": "After the label changes to 641.26, writing 641.3 as 641.30 shows why the shorter decimal still follows the corrected label."
+  },
+  "b0a03722b2f9": {
+    "grade": "weak",
+    "why": "The gap is 0.5 for e^(−t). The feedback lists the exponents without showing that s + 1 = 2 changes them to −3/2 and −2/2."
+  },
+  "fadc7cf14d9f": {
+    "grade": "weak",
+    "why": "The book and card locations are exactly those in the picture. The last line just asks the learner to check them again."
+  },
+  "06c8f931e613": {
+    "grade": "pass",
+    "why": "It identifies why treating 25 and 3 as whole numbers reverses the correct comparison of the tenths digits."
+  },
+  "da8bd8cf1b40": {
+    "grade": "pass",
+    "why": "Using 2 for the weighted integral in the quote, the two periods give decay factors 1/2 and 1/4. Halving A leaves 2, so B at 8/3 wins by 2/3."
+  },
+  "5cacebd9fa9b": {
+    "grade": "pass",
+    "why": "Computing the crossed pairing as 10 makes the effect of mismatching coordinates visible next to the correct 11."
+  },
+  "25da37780b35": {
+    "grade": "weak",
+    "why": "The transposition is already supplied. The remaining task is the same first-digit comparison, and a tie between .52 and .30 is implausible."
+  },
+  "8db0beccc0ea": {
+    "grade": "weak",
+    "why": "It repeats how temperature affects rising and the size-over-time rule without working through a decision about a batch."
+  },
+  "ee6c67ecac4c": {
+    "grade": "weak",
+    "why": "The periodic factor and split are correct, but this is the same ramp-to-plateau setup with 6 and 3 substituted for 4 and 2."
+  },
+  "1164ae1634bf": {
+    "grade": "weak",
+    "why": "The cancellation repeats the note. The hypothetical period only substitutes π for T without working out what changes in the transform."
+  },
+  "7fe03e693401": {
+    "grade": "pass",
+    "why": "Checking both bounds places .29 above .25 and below .30. The lower bound excludes .205 and the upper bound excludes .31."
+  },
+  "c89fbaf0a8b5": {
+    "grade": "wrong",
+    "why": "The pictured card between 641.3 and 641.5 marks +641.4. The card for +598.2 belongs at the usual 598.2 position."
+  },
+  "b736de960f38": {
+    "grade": "weak",
+    "why": "Changing the input from two coordinates to three just replaces 2 in the given 1×2 shape. The stem gives both counts directly."
+  },
+  "1fddc420185b": {
+    "grade": "weak",
+    "why": "All three lines restate the kernel and full-rank facts. No actual matrix or proposed solution is checked."
+  },
+  "6d94a206204c": {
+    "grade": "weak",
+    "why": "The prompt supplies the three air-exposed panels outright. The answer repeats that count without making the learner infer what is exposed."
+  },
+  "5fdcc1c544ac": {
+    "grade": "wrong",
+    "why": "Four cups establish four side-hours. The elapsed time is missing, so two sides for two hours works as well as four sides for one hour."
+  },
+  "e414db6cb48d": {
+    "grade": "weak",
+    "why": "The same 3×3 plane and line already carry ranks 2 and 1 in the note. The check adds no new way to infer rank."
+  },
+  "bf2a77d41574": {
+    "grade": "pass",
+    "why": "It undoes the offset and the pictured shear to get 4 − 1 − 2 = 1, then shows that the tempting 2 would produce a reading of 5."
+  },
+  "3d754358d841": {
+    "grade": "pass",
+    "why": "Forward checks through both the shear and offset recover [5,2] from [2,2] and expose why [3,2] gives the wrong reading."
+  },
+  "0eba8791585b": {
+    "grade": "pass",
+    "why": "The one-chair check explains why six chairs give only five extra steps, so the height is 80 + 5 × 8 = 120 cm."
+  },
+  "e5b1700d6b8f": {
+    "grade": "weak",
+    "why": "Substituting a scarf for the towel leaves the same open-versus-folded choice. The feedback simply repeats the exposed-surface rule."
+  },
+  "e4b23fbdc491": {
+    "grade": "pass",
+    "why": "It infers three coats from 36 m² at 12 m² per coat and tests the two-coat alternative, which covers just 24 m²."
+  },
+  "13626613b57a": {
+    "grade": "wrong",
+    "why": "A is described as the integral of the signal. The formula needs ∫₀⁴ e^(−st)f(t) dt. The unweighted integral alone cannot determine the transform."
+  },
+  "1dfc0f161a81": {
+    "grade": "wrong",
+    "why": "At π/2 the sine term is −k/3, and the cosines total −1/5. With k = 12/5 the endpoint is −1/5 − 4/5 = −1."
+  },
+  "0f7f72cf2bca": {
+    "grade": "pass",
+    "why": "The second column is twice the first nonzero column. This rules out counting either the two columns or the three coordinates as the rank."
+  },
+  "14ea3f64ca7d": {
+    "grade": "pass",
+    "why": "The six-box count fits, but 5 × 1.5 + 2 = 9.5 kg exceeds the weight limit by 0.5 kg. The feedback separates the two limits."
+  },
+  "6ec60c214c1a": {
+    "grade": "pass",
+    "why": "Placing the offset inside 2(x + 1) gives x = 3. Testing x = 4 exposes the error of ignoring the logger."
+  },
+  "182bfefda8ed": {
+    "grade": "wrong",
+    "why": "The rule says a tall book leaves a card. Without the card’s destination or a height marking, the reverse inference that this missing book must be +512.4 is unsupported."
+  },
+  "f07e5bfe3304": {
+    "grade": "wrong",
+    "why": "Both three and four tins avoid a shortage because they cover 30 and 40 m². Only a question asking for the minimum would single out three."
+  },
+  "2f0078791d43": {
+    "grade": "pass",
+    "why": "The comparison with 10 × 2 identifies the error of including the door in both coats and explains why only 8 m² should be doubled."
+  },
+  "31f63be0e3de": {
+    "grade": "pass",
+    "why": "Rounding 2.4 to the nearest whole tin leaves a 4 m² shortfall. Checking two tins against the job separates two rounding rules that agree at 1.6."
+  },
+  "26db10556d3d": {
+    "grade": "pass",
+    "why": "The two weighted products contribute 2.4 each. The feedback explains why adding raw coordinates misses the direction and gives 7 instead of 4.8."
+  },
+  "ddbcb5e971f1": {
+    "grade": "weak",
+    "why": "The window replaces the door and the numbers change, but (15 − 3) × 3 = 36 m² repeats the same worked method."
+  },
+  "5952b9acf01b": {
+    "grade": "wrong",
+    "why": "The number of rooms is missing. The stated 8 m² assumes two rooms. Three rooms would need three separate tins or two shared tins."
+  },
+  "c36269d81da4": {
+    "grade": "wrong",
+    "why": "A pedal turn advances 48 teeth, so the rear wheel turns 48 ÷ 16 = 3 times. The key and feedback both say four."
+  },
+  "374059472f13": {
+    "grade": "wrong",
+    "why": "The scale 4 is correct, but the last line confuses the exponential with its exponent. At scale 3 the exponent is −3/(s+1) and the display is e^(−3/(s+1))/[2(s+1)]."
+  },
+  "d94d0238a12b": {
+    "grade": "weak",
+    "why": "The open towel is the stated answer. The short line never affects the choice, and the feedback offers no way to fit the towel on it."
+  },
+  "20e124a09be8": {
+    "grade": "weak",
+    "why": "It restates the 2×3 example and then reverses its dimensions as a warning. There is no new landing spot or input to check."
+  },
+  "a237e4f47cbc": {
+    "grade": "pass",
+    "why": "The change in the linear term contributes t e^t. Evaluating this at 1 shows why the outer exponential makes the increase e."
+  },
+  "4da9e50d272c": {
+    "grade": "pass",
+    "why": "It separates the mistaken dot product 1.6 × 5 = 8 from the true projection 0.8 × 5 = 4, showing why a unit vector matters."
+  },
+  "9c835fa3e299": {
+    "grade": "pass",
+    "why": "Adding the two column images for (1,1) produces (2,0,−1). The middle coordinate checks cancellation of the opposite signs."
+  },
+  "a78bf5329dd2": {
+    "grade": "weak",
+    "why": "The correction matches the note, but reversing the operations gives e^(−3/(s+3))/(s+3). The feedback leaves the student’s separate error in e^(−1/s) unexplained."
+  },
+  "84b40627290d": {
+    "grade": "pass",
+    "why": "Undoing the display offset gives −1 and hence k = 12/5. Testing the opposite sign yields a display of 8/5 and rules it out."
+  },
+  "2cee07dcb734": {
+    "grade": "pass",
+    "why": "The equal years force a month comparison. December 1 follows November 30 even though its day number is smaller."
+  },
+  "6c6735392ea4": {
+    "grade": "pass",
+    "why": "The products are −7, 1 and 0. The feedback shows exact cancellation for (1,−4) and distinguishes it from a merely small value."
+  }
+}

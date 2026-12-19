@@ -1,0 +1,29 @@
+{
+  "alternative_ms": {
+    "count": 141,
+    "max": 102.624667,
+    "median": 69.325375,
+    "p95": 89.336333
+  },
+  "bytes": 3159478,
+  "caption_vectors_bytes": 3214848,
+  "cold_ms": 2393.023709,
+  "global_ms": {
+    "count": 141,
+    "max": 173.760917,
+    "median": 71.793292,
+    "p95": 104.7775
+  },
+  "index": "c86e828f71234584becff487ab4905938d306e251b91cbbf4de1c8062341ba24",
+  "model": "daa72c51243991dfcaf9f9137d2c573d8f7790c0",
+  "note": "Cold includes the first query and index and model loading, excluding Python imports. The challenger includes all secondary vector scores, including unused ones.",
+  "paused_ms": {
+    "count": 123,
+    "max": 178.712667,
+    "median": 67.875,
+    "p95": 94.7759131
+  },
+  "selection": "frame-maximum",
+  "visible_slots": 290,
+  "write_ms": 148.895083
+}

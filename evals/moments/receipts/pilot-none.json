@@ -1,0 +1,13 @@
+{
+  "meta": {
+    "input_tokens": 467,
+    "milliseconds": 3058,
+    "model": "gpt-6-luna",
+    "output_tokens": 75,
+    "status": "ok"
+  },
+  "value": {
+    "idea": "Sunlight illuminates half of the Moon at a time; a crescent is a viewing phase, not a change in how much of the Moon is lit.",
+    "scene": "Two Moon spheres appear against a starry blue background: first nearly fully bright, then split into a bright left half and a dark right half."
+  }
+}

@@ -1,0 +1,490 @@
+{
+  "ecdf8bdcad5f": {
+    "grade": "weak",
+    "why": "Both points are past the front. Substituting twice into the given ramp asks for no decision beyond the formula."
+  },
+  "3b436cfa04fe": {
+    "grade": "pass",
+    "why": "Converting 1 km to 1,000 m and reversing the scale gives 4 cm. Both the unit slip and the inverted ratio are explained."
+  },
+  "c296cef7af94": {
+    "grade": "pass",
+    "why": "The six patches show why 10 litres is the amount on one square metre and why using it as the patio total misses five patches."
+  },
+  "7bdc8b699844": {
+    "grade": "weak",
+    "why": "The last line rewrites the same patio multiplication as six additions without explaining any further consequence."
+  },
+  "b3c60d2bf172": {
+    "grade": "pass",
+    "why": "Moving off the midpoint makes the sine term nonzero. The calculation shows why the decaying part adds 0.25 to 1.25."
+  },
+  "c6d6af4f8ebf": {
+    "grade": "weak",
+    "why": "The only change to the worked ribbon problem is the piece length. Dividing 300 by 50 repeats the same procedure."
+  },
+  "324742ea2bc7": {
+    "grade": "weak",
+    "why": "The patio calculation is repeated, then 9 mm replaces 10 mm with no reason to test that depth."
+  },
+  "302cd87cda15": {
+    "grade": "pass",
+    "why": "Comparing the two footprints gives 12 and 10 square metres. This rules out equal collections and gives the larger shed 240 litres."
+  },
+  "9e1ab92d1f3f": {
+    "grade": "pass",
+    "why": "Differentiating the shifted profile gives (x−4)t. The zero at x=4 distinguishes that force from xt for positive time."
+  },
+  "0ad5d305573c": {
+    "grade": "pass",
+    "why": "The opposite bumps close the gap by 1/e, less than the steady gap of 1/2. Their opposite signs alone do not imply equality."
+  },
+  "d7c05b58eaaa": {
+    "grade": "weak",
+    "why": "The sign check simply repeats the quoted negative x result. It gives no way to catch a reversed curl."
+  },
+  "0ac58ca6a935": {
+    "grade": "pass",
+    "why": "B has 8 hours and D has exactly 5. Checking each bed separately excludes both pairs containing a bed below the minimum."
+  },
+  "95c2b270c8de": {
+    "grade": "pass",
+    "why": "The canopy returns heat to the glass. This explains why frost risk can fall even with the same air temperature."
+  },
+  "e94735fc0325": {
+    "grade": "pass",
+    "why": "The three assignments use all three ranges and the feedback resolves the key boundary error at exactly 6 hours."
+  },
+  "9dddeac9ca39": {
+    "grade": "wrong",
+    "why": "The time factor alone has derivative −75 at zero. Matching 3u_xx requires the full derivative −2250 cos(5x) at t=0."
+  },
+  "c54e2a262a66": {
+    "grade": "weak",
+    "why": "The final line restates the lawn and steps observation that opened the explanation. The heat-storage contrast is already given."
+  },
+  "74eaabb026f3": {
+    "grade": "pass",
+    "why": "Twice differentiating xt⁴/12 supplies the required xt² and preserves both zero initial conditions. The cubic would give xt."
+  },
+  "91f43d1e9dd6": {
+    "grade": "weak",
+    "why": "The key is correct, but the unexplained component formula skips why the perpendicular height is 2 while the sloping side is √5."
+  },
+  "b7512a31f2ec": {
+    "grade": "weak",
+    "why": "The new comparison is left unanswered. Even after A rises to 5 hours, B still gets 3 hours more."
+  },
+  "c32a7ddd2fd9": {
+    "grade": "weak",
+    "why": "The section already gives the sign, magnitude and swap rule. The steps never work out the swapped determinant."
+  },
+  "c7f1998f1970": {
+    "grade": "weak",
+    "why": "All three statements repeat the signed area example, including the supplied effect of swapping columns."
+  },
+  "bd56f8ee239d": {
+    "grade": "weak",
+    "why": "The +12 warning just repeats the two volumes already given. It offers no independent check of the signed height."
+  },
+  "8fef89d92e41": {
+    "grade": "wrong",
+    "why": "The section gives only summer growth. The claimed doubling in winter and the resulting trimming schedule have no support."
+  },
+  "add6053227a6": {
+    "grade": "weak",
+    "why": "The identity matrix gives (x,y) = (3,2) immediately. Neither distractor requires a learner to reason about the two ratios."
+  },
+  "107d0a3ea0d0": {
+    "grade": "pass",
+    "why": "Matching exponents gives 150t = 75 × 4. The feedback explains why doubling the rate halves the required time."
+  },
+  "41d569ba50c9": {
+    "grade": "weak",
+    "why": "Replacing 5 with 3 in the same single cosine calculation only changes the numbers. The rate of 27 is correct."
+  },
+  "d225182ef4ba": {
+    "grade": "weak",
+    "why": "Setting x=2c simplifies the given delay to 2 and repeats the stated onset rule without showing a further consequence."
+  },
+  "a2ab6305c5f2": {
+    "grade": "pass",
+    "why": "Reversing the order changes the curl from negative to positive x while the area remains 4. The feedback separates sign from magnitude."
+  },
+  "adf4999a925b": {
+    "grade": "pass",
+    "why": "Comparing 3 with the arrival time of 4 catches the premature use of the ramp and explains why the reading is zero."
+  },
+  "a708a0f206d4": {
+    "grade": "pass",
+    "why": "Holding thickness fixed rules out that explanation and lets the learner connect different daytime heat storage to overnight frost."
+  },
+  "9b7e1ddf3c04": {
+    "grade": "weak",
+    "why": "Giving “a few degrees” the value three only repeats the supplied windscreen example and its explanation."
+  },
+  "1c7449dc4b42": {
+    "grade": "pass",
+    "why": "Scaling the force while keeping zero data requires recognizing linearity. It gives three times the old response, 27, at the same point."
+  },
+  "5078ac5bbeaa": {
+    "grade": "pass",
+    "why": "Substitution back into the first coordinate independently checks the ratio and the minus sign in 6 − 2 = 4."
+  },
+  "60c5e76daf6b": {
+    "grade": "weak",
+    "why": "The result is correct, but the feedback just asserts doubling. It never shows why the source doubles while the coefficient of U stays fixed."
+  },
+  "f93c845755c8": {
+    "grade": "pass",
+    "why": "Choosing the slab applies the heat-storage contrast to seedlings and explains why sharing the outdoor air does not equalize protection."
+  },
+  "959c10c54431": {
+    "grade": "pass",
+    "why": "The area confirms length 10, then the curl from +x to +z exposes the incorrect positive y sign."
+  },
+  "3ad0c675a6ed": {
+    "grade": "pass",
+    "why": "The upward normal selects +3 from u. That excludes both the slanted length √50 and the negative sign, giving +18."
+  },
+  "4c096faf5bad": {
+    "grade": "weak",
+    "why": "The proposed check repeats the very same midpoint substitution and conclusion as the preceding lines and the note."
+  },
+  "c5c4eed65fce": {
+    "grade": "pass",
+    "why": "After the loss, B and D each get 5 hours. A and C are lower still, so no bed meets the 6-hour minimum."
+  },
+  "9a7598cded13": {
+    "grade": "pass",
+    "why": "The two durations straddle the inclusive 6-hour limit. Using exact minutes demonstrates how rounding can misclassify a bed."
+  },
+  "615447af61e6": {
+    "grade": "pass",
+    "why": "Substituting the recovered coordinates checks 2(3) − 2 = 4 against the target and would expose a sign mistake."
+  },
+  "b7fa4518820b": {
+    "grade": "pass",
+    "why": "The plan compares the stated storm volume with the available capacity. Changing the pitch cannot cover the roughly 10-litre shortfall."
+  },
+  "7917080490e8": {
+    "grade": "pass",
+    "why": "Subtracting the two delayed readings gives 4 − 2 = 2. This identifies the nearer point as larger despite the common observation time."
+  },
+  "85f00189aef9": {
+    "grade": "pass",
+    "why": "Testing the ramp at arrival gives zero. This provides a concrete way to catch a missing time shift at a positive distance."
+  },
+  "cb8b28081381": {
+    "grade": "weak",
+    "why": "The closing check uses the same 8 and 4 to recover the value it started with. The fence explanation is already given."
+  },
+  "2b1dc6feee2e": {
+    "grade": "weak",
+    "why": "Computing 2 × 1/2 again only repeats the worked first dot product. The check adds no test of the recovery rule."
+  },
+  "e543d5b8baa0": {
+    "grade": "pass",
+    "why": "Four full trays leave two eggs unpacked. This diagnoses why rounding to the nearest tray fails and why a fifth is needed."
+  },
+  "24a26d90c20a": {
+    "grade": "pass",
+    "why": "Both orders give area 12. Curling from +y to +z selects the only correct order and sign for the required vector."
+  },
+  "616f8b542d67": {
+    "grade": "pass",
+    "why": "The same-side house numbers advance by two. Applying this to 47 distinguishes its actual neighbours from consecutive addresses."
+  },
+  "c7c221ee6440": {
+    "grade": "pass",
+    "why": "The 2-hour bed is forced for ferns. The priority rule then selects 6 hours for lettuce over the otherwise suitable 4."
+  },
+  "5b763d4eff21": {
+    "grade": "pass",
+    "why": "The columns are perpendicular but nonunit. Using their self-products 4 and 9 corrects the raw dots 12 and 36 to (3,4)."
+  },
+  "1aa2438e4225": {
+    "grade": "pass",
+    "why": "The two unit inputs select coefficients −6 and +3. The explanation checks each and identifies the effect of reversing the order."
+  },
+  "9b5611a0874e": {
+    "grade": "pass",
+    "why": "Working back from +40 reveals a height of 5. The signed and unsigned perpendicular heights would give −24 and +24."
+  },
+  "95301bd1bbe5": {
+    "grade": "pass",
+    "why": "The factor must start at 1 and fall for positive time. Checking later values catches an exponent sign error that the initial value misses."
+  },
+  "64f3fbd1526c": {
+    "grade": "weak",
+    "why": "This repeats both replacement determinants and the division by 2 from the example with changed columns. No new decision is needed."
+  },
+  "639f74c1fa93": {
+    "grade": "pass",
+    "why": "The onset fixes c=3, but the later reading requires c=1.5. Computing the incompatible arrival times checks the model both ways."
+  },
+  "2a70166fb90b": {
+    "grade": "pass",
+    "why": "Dividing by 2x changes the exponent to s/2 and the right side to 1/(2s). Boundedness then gives the stated transform."
+  },
+  "4cc67e1de124": {
+    "grade": "pass",
+    "why": "Subtracting the particular solution reveals incompatible constants, 1/6 and 0. Equal readings do not force equal integration constants."
+  },
+  "7874377eb960": {
+    "grade": "pass",
+    "why": "The correction applies the difference in stored heat to a new pair of objects and explains why the thin label is likely to frost first."
+  },
+  "37ab8274cbb0": {
+    "grade": "pass",
+    "why": "Solving the first delay gives c=2 and the second reading confirms it. The feedback also tests a slower candidate."
+  },
+  "2e46fef66ae9": {
+    "grade": "pass",
+    "why": "Writing the full solution exposes the missing limit argument. For s>0 the denominator tends to zero, forcing C(s)=0 for boundedness."
+  },
+  "658b479aaa55": {
+    "grade": "pass",
+    "why": "The correction xt² has zero initial data and contributes 2x. The feedback catches the extra factor of two in the tempting alternative."
+  },
+  "51e5428cf9bd": {
+    "grade": "pass",
+    "why": "Equal sun and common material isolate thickness. The feedback explains the different cooling rates despite the same exposure."
+  },
+  "b6ff800748dc": {
+    "grade": "pass",
+    "why": "The first and second replacements give 4 and 6 respectively. Keeping that order and dividing by 2 corrects the swapped coordinates."
+  },
+  "028640d40525": {
+    "grade": "pass",
+    "why": "The hypothetical extra two hours reduce the original gap from four hours to two. The comparison is worked through to the new ranking."
+  },
+  "7feea8ced1de": {
+    "grade": "pass",
+    "why": "Working backwards from the swapped determinant gives +7. That resolves which column order actually reverses orientation."
+  },
+  "30b508772ea6": {
+    "grade": "pass",
+    "why": "Evaluating the drift coefficient at x=2 exposes the missing factor in the first report while preserving the zero-data transform of u_t."
+  },
+  "f52281173642": {
+    "grade": "pass",
+    "why": "The input (1,0,0) isolates the first coefficient and gives a concrete check that both expressions return 6."
+  },
+  "5418f52a28de": {
+    "grade": "weak",
+    "why": "The suggested check sends the learner back to the same lawn and steps observation. It offers no new prediction or test."
+  },
+  "448b335ea387": {
+    "grade": "pass",
+    "why": "The two spatial rates give different time factors, e^(−2t) and e^(−t). Keeping them separate rules out a single decay rate for both terms."
+  },
+  "951687338de4": {
+    "grade": "weak",
+    "why": "The answer is the only label above 6 on the map. A single direct lookup against the cutoff leaves little to reason through."
+  },
+  "6cd92b708d85": {
+    "grade": "weak",
+    "why": "The last line repeats the given signed volume of −12 and physical volume of 12 cubic units without checking the sign another way."
+  },
+  "e4e709eebe78": {
+    "grade": "weak",
+    "why": "This retells the same shed example from footprint to 150 litres. It skips the useful missing step from millimetres and area to litres."
+  },
+  "80c025c8e6e7": {
+    "grade": "pass",
+    "why": "A change in cloud cover at fixed air temperature tests the cooling mechanism. Returning heat reduces frost risk even at +3°C."
+  },
+  "4a55bcd33f58": {
+    "grade": "weak",
+    "why": "The warning about adding √3 never explains where that term would come from or why it belongs to the other dot product."
+  },
+  "a178996205b1": {
+    "grade": "pass",
+    "why": "Holding the air temperature at 2°C while the frost outcome changes rules out temperature alone and highlights returned heat."
+  },
+  "4378f6927d11": {
+    "grade": "pass",
+    "why": "Swapping cars on a comparable night separates the car from its spot. Measuring glass temperatures alone leaves those factors confounded."
+  },
+  "12f2d606f518": {
+    "grade": "weak",
+    "why": "The product-rule term is correct, but the second line blurs two operations. The quotient equals the original expression before multiplying by x^s."
+  },
+  "f50ccb8d4f33": {
+    "grade": "wrong",
+    "why": "The feedback lists the two distractor results in reverse order. With p=(2,−4,−1), (2,0,1) gives 3 and (1,1,0) gives −2."
+  },
+  "c1212c2ed6d6": {
+    "grade": "wrong",
+    "why": "The roof receives 70 litres, but the question never says all of it enters the tank. Partial collection would leave the tank partly empty."
+  },
+  "d7534957a310": {
+    "grade": "pass",
+    "why": "The subtraction is traced through the coefficient of u_t. This explains why forgetting the 2 produces −6e^(−3x) instead of −12e^(−3x)."
+  },
+  "ed18965f96bb": {
+    "grade": "pass",
+    "why": "Inferring the common depth of 7 mm allows the second area to be recovered as 6 m². The 10.5 m² alternative is checked numerically."
+  },
+  "2e7561f7e416": {
+    "grade": "weak",
+    "why": "The final sign warning says the opposite direction is wrong without performing a new curl or other independent check."
+  },
+  "37377c171914": {
+    "grade": "weak",
+    "why": "All choices supply 240 litres. The pitch rule alone gives away the answer without requiring the two scaling calculations in the feedback."
+  },
+  "2c5ba74f7c7f": {
+    "grade": "pass",
+    "why": "Working from the required slices to six centre cuts shows why one cut per guest would double the intended number of pieces."
+  },
+  "9a5a89c7ad57": {
+    "grade": "weak",
+    "why": "The open car, tree and above-freezing air all repeat the note. The last line offers no actual separate temperature comparison."
+  },
+  "81ba803e3340": {
+    "grade": "weak",
+    "why": "This asks for the exact open-car versus tree outcome shown in the visual. Replacing a few degrees with 2°C adds no decision."
+  },
+  "bf2be1925855": {
+    "grade": "weak",
+    "why": "The first two lines repeat the bean example, and the last only restates the strict meaning of more than six."
+  },
+  "f8e540c5763c": {
+    "grade": "wrong",
+    "why": "The first line assigns x/s² to x alone. A time-independent x transforms to x/s. The full source xt transforms to x/s²."
+  },
+  "f58f1a3252ea": {
+    "grade": "pass",
+    "why": "Solving 24e^(−75t)=6 uses the fraction remaining. The feedback explains why the logarithm uses 4 and rules out using 6 directly."
+  },
+  "371c8b1c8f71": {
+    "grade": "pass",
+    "why": "At t=3/c only 1/c has elapsed since the front arrived. This works out the difference between clock time and motion time."
+  },
+  "01cbafbe94ea": {
+    "grade": "pass",
+    "why": "Substituting the first unit vector isolates the x coefficient and checks the dot product against the determinant at a specific input."
+  },
+  "8ad99b5b4bc4": {
+    "grade": "wrong",
+    "why": "Two loans break the rules. Choice 0 has three puzzles and choice 1 has six toys in total. The key checks only the puzzle cap."
+  },
+  "8c1f6c3ed165": {
+    "grade": "pass",
+    "why": "The actual homogeneous term is Cx^(−s), which must vanish. The bounded Cx^s distractor fails the equation, and the new source requires s+2."
+  },
+  "82e29f31f3ad": {
+    "grade": "pass",
+    "why": "Starting the curl with b gives −z. The area calculation 2 × 3 also rules out adding the two lengths."
+  },
+  "d639678c03f2": {
+    "grade": "pass",
+    "why": "The move respects the 6-hour boundary and the preference for more light while keeping beans and ferns in their required ranges."
+  },
+  "eccf54645ef1": {
+    "grade": "pass",
+    "why": "Dividing the first dot by the self-dot 4 gives 3. This directly corrects the assumption that perpendicularity alone recovers coordinates."
+  },
+  "9fa7dc138d54": {
+    "grade": "pass",
+    "why": "The task distinguishes the 32-litre total from its excess over capacity. Subtracting 30 gives a 2-litre shortfall."
+  },
+  "79ff5090294c": {
+    "grade": "pass",
+    "why": "The quarter-point excess is strictly positive at every finite time. The feedback distinguishes decay from exact cancellation at the midpoint."
+  },
+  "c450f1925d68": {
+    "grade": "pass",
+    "why": "Reversing the base normal changes height from +3 to −3. The worked example distinguishes the resulting sign change from unchanged physical volume."
+  },
+  "56cde1f9a6b7": {
+    "grade": "pass",
+    "why": "Tracing the factor −2 explains the source sign and magnitude. Substituting t=0 independently checks that the recovered profile is correct."
+  },
+  "84068f109692": {
+    "grade": "weak",
+    "why": "The thin-metal versus thick-stone comparison and its correct explanation are supplied almost verbatim. Changing the objects adds little."
+  },
+  "df8cb8603ae7": {
+    "grade": "pass",
+    "why": "Intersecting the two schedules and excluding Friday leaves Wednesday. The feedback explains which requirement each distractor misses."
+  },
+  "855c8c32e698": {
+    "grade": "weak",
+    "why": "The bean placement is repeated twice. Saying exactly six fails the over-six test only rephrases the cutoff."
+  },
+  "ca3287db2c9e": {
+    "grade": "wrong",
+    "why": "The stem asks which mistake to avoid. Choice 2 gives +18 and names the mistake of using the full length. Keyed choice 1 gives correct advice."
+  },
+  "a2f71f56478c": {
+    "grade": "weak",
+    "why": "Only one option has a nonnegative geometric area. That gives the answer away without checking either column order or determinant."
+  },
+  "485c5b610091": {
+    "grade": "weak",
+    "why": "The midpoint value and zero sine are already given. Ending with zero times any factor is zero adds no independent check."
+  },
+  "c25ffbf352e7": {
+    "grade": "pass",
+    "why": "Reconstructing the output from (1,−1) verifies the correction for the nonunit columns and exposes the error in using the raw dots."
+  },
+  "5759bc8b4dce": {
+    "grade": "weak",
+    "why": "All three lines repeat the supplied pencil descriptions. There is no new comparison or application of the grades."
+  },
+  "e462f62b1eaf": {
+    "grade": "pass",
+    "why": "Matching both products at 60 finds the new seat distance. Checking that the heavier child sits closer gives an independent way to spot a reversed ratio."
+  },
+  "7cdf044d460f": {
+    "grade": "pass",
+    "why": "Linearity turns the change into a dot product with (−2,4,1). The three increments give 0, 2 and 4, so only the first preserves the determinant."
+  },
+  "939142c51cee": {
+    "grade": "weak",
+    "why": "The same footprint, depth and catch are repeated. The reminder about tile area just restates the opening rule."
+  },
+  "dd67941394b4": {
+    "grade": "weak",
+    "why": "Only one coordinate changes. Computing −8 and reporting its magnitude and sign follows exactly the solved example."
+  },
+  "f8707dc7d1d7": {
+    "grade": "wrong",
+    "why": "The feedback misclassifies both alternatives. The second determinant is +4, too small, and the third is −14, large enough but reversed."
+  },
+  "5409b49d39a4": {
+    "grade": "pass",
+    "why": "Substitution away from the midpoint makes the sine 1. The feedback shows how the time cancels 4π², excluding both e⁻⁴ and zero."
+  },
+  "98d35e237a9a": {
+    "grade": "wrong",
+    "why": "The product 40 × 25 × 20 is 20,000 cm³, or 20 litres. A 25-litre bag leaves 5 litres spare, so choice 0 is correct."
+  },
+  "845a98dd49c8": {
+    "grade": "pass",
+    "why": "A nonzero input has dot product 2 − 2 + 0 = 0. This concrete counterexample rules out the inference that the input must vanish."
+  },
+  "642e2f5306ee": {
+    "grade": "wrong",
+    "why": "The first spatial derivative of x is 1. Only its second derivative is zero, which is why the proposed U has U_xx=0."
+  },
+  "337a98b20d82": {
+    "grade": "weak",
+    "why": "The question asks for the stated column rule directly. The given output is never used and no coordinate needs to be recovered."
+  },
+  "a3f68bb1a3e9": {
+    "grade": "weak",
+    "why": "The last line asks the learner to finish the row without showing that the existing 7 forces 4 into the first blank and 7 into the second."
+  },
+  "ffc2781380cf": {
+    "grade": "wrong",
+    "why": "The key selects unchanged −5, contradicting its own feedback. The swapped determinant is 2 × 1 − (−3) × 1 = +5, so choice 0 is correct."
+  },
+  "98e89b93c70a": {
+    "grade": "pass",
+    "why": "Working backwards from the target determinant gives −2y=−6. Substituting 6 exposes the mistake of dropping the coefficient."
+  }
+}

@@ -1,0 +1,3240 @@
+{
+  "panels": {
+    "find": {
+      "counts": {
+        "known": 108,
+        "shown": 100,
+        "first": 77,
+        "top3": 92,
+        "earlier_alternatives": 48,
+        "earlier_with_any_eligible": 69,
+        "scoped_shown": 97,
+        "scoped_first": 86,
+        "scoped_top3": 94,
+        "scoped_primary": 94,
+        "missing": 8,
+        "missing_shown": 3
+      },
+      "decisions": [
+        {
+          "id": "ft001",
+          "library": [
+            "rain.0",
+            "rain.2",
+            "rain.1"
+          ],
+          "lesson": "rain",
+          "before": [
+            "rain.0",
+            "rain.1"
+          ],
+          "after": [
+            "rain.0",
+            "rain.2",
+            "rain.1"
+          ]
+        },
+        {
+          "id": "ft002",
+          "library": [
+            "trend.0",
+            "trend.1",
+            "scale.2"
+          ],
+          "lesson": "trend",
+          "before": [],
+          "after": [
+            "trend.0"
+          ]
+        },
+        {
+          "id": "ft003",
+          "library": [
+            "rates.0"
+          ],
+          "lesson": "rates",
+          "before": [
+            "rates.0"
+          ],
+          "after": [
+            "rates.0"
+          ]
+        },
+        {
+          "id": "ft004",
+          "library": [
+            "trend.1"
+          ],
+          "lesson": "trend",
+          "before": [],
+          "after": [
+            "trend.1"
+          ]
+        },
+        {
+          "id": "ft005",
+          "library": [
+            "eclipse.2",
+            "eclipse.1",
+            "phases.0"
+          ],
+          "lesson": "eclipse",
+          "before": [
+            "eclipse.0"
+          ],
+          "after": [
+            "eclipse.1",
+            "eclipse.0"
+          ]
+        },
+        {
+          "id": "ft006",
+          "library": [
+            "phases.1",
+            "phases.0",
+            "phases.2"
+          ],
+          "lesson": "phases",
+          "before": [],
+          "after": [
+            "phases.1",
+            "phases.0",
+            "phases.2"
+          ]
+        },
+        {
+          "id": "ft007",
+          "library": [
+            "scale.1",
+            "scale.0"
+          ]
+        },
+        {
+          "id": "ft008",
+          "library": [
+            "mixing.1",
+            "prism.1",
+            "mixing.2"
+          ],
+          "lesson": "mixing",
+          "before": [
+            "mixing.0"
+          ],
+          "after": [
+            "mixing.1",
+            "mixing.0"
+          ]
+        },
+        {
+          "id": "ft009",
+          "library": [
+            "trend.2",
+            "trend.1",
+            "trend.0"
+          ],
+          "lesson": "trend",
+          "before": [
+            "trend.1",
+            "trend.0"
+          ],
+          "after": [
+            "trend.2",
+            "trend.1",
+            "trend.0"
+          ]
+        },
+        {
+          "id": "ft010",
+          "library": [
+            "bearing.2",
+            "trend.2",
+            "scale.2"
+          ],
+          "lesson": "bearing",
+          "before": [
+            "bearing.1",
+            "bearing.0"
+          ],
+          "after": [
+            "bearing.2",
+            "bearing.1",
+            "bearing.0"
+          ]
+        },
+        {
+          "id": "ft011",
+          "library": [
+            "rain.0",
+            "rain.1",
+            "rain.2"
+          ],
+          "lesson": "rain",
+          "before": [],
+          "after": [
+            "rain.0"
+          ]
+        },
+        {
+          "id": "ft012",
+          "library": [
+            "eclipse.2",
+            "eclipse.1",
+            "phases.0"
+          ],
+          "lesson": "eclipse",
+          "before": [
+            "eclipse.1"
+          ],
+          "after": [
+            "eclipse.2",
+            "eclipse.1"
+          ]
+        },
+        {
+          "id": "ft013",
+          "library": [
+            "mirror.2",
+            "mirror.1",
+            "prism.1"
+          ],
+          "lesson": "prism",
+          "before": [],
+          "after": [
+            "prism.0"
+          ]
+        },
+        {
+          "id": "ft014",
+          "library": [
+            "contours.2"
+          ],
+          "lesson": "contours",
+          "before": [],
+          "after": [
+            "contours.2"
+          ]
+        },
+        {
+          "id": "ft015",
+          "library": [
+            "phases.0",
+            "phases.1",
+            "phases.2"
+          ],
+          "lesson": "phases",
+          "before": [],
+          "after": [
+            "phases.0"
+          ]
+        },
+        {
+          "id": "ft016",
+          "library": [
+            "rain.0",
+            "rain.2",
+            "rain.1"
+          ],
+          "lesson": "rain",
+          "before": [],
+          "after": [
+            "rain.0"
+          ]
+        },
+        {
+          "id": "ft017",
+          "library": [
+            "bearing.1",
+            "bearing.0",
+            "winds.2"
+          ],
+          "lesson": "bearing",
+          "before": [],
+          "after": [
+            "bearing.0"
+          ]
+        },
+        {
+          "id": "ft018",
+          "library": [
+            "rates.0",
+            "baseline.0",
+            "baseline.2"
+          ],
+          "lesson": "rates",
+          "before": [],
+          "after": [
+            "rates.0"
+          ]
+        },
+        {
+          "id": "ft019",
+          "library": []
+        },
+        {
+          "id": "ft020",
+          "library": [
+            "prism.1",
+            "prism.2",
+            "mixing.1"
+          ],
+          "lesson": "prism",
+          "before": [
+            "prism.0"
+          ],
+          "after": [
+            "prism.1",
+            "prism.0"
+          ]
+        },
+        {
+          "id": "ft021",
+          "library": [
+            "contours.1",
+            "scale.1"
+          ],
+          "lesson": "contours",
+          "before": [],
+          "after": [
+            "contours.1"
+          ]
+        },
+        {
+          "id": "ft022",
+          "library": [
+            "rotation.1",
+            "eclipse.2",
+            "rotation.0"
+          ]
+        },
+        {
+          "id": "ft023",
+          "library": [
+            "contours.0",
+            "clouds.0"
+          ],
+          "lesson": "clouds",
+          "before": [],
+          "after": [
+            "clouds.0"
+          ]
+        },
+        {
+          "id": "ft024",
+          "library": [
+            "eclipse.2",
+            "eclipse.1",
+            "eclipse.0"
+          ],
+          "lesson": "eclipse",
+          "before": [
+            "eclipse.1",
+            "eclipse.0"
+          ],
+          "after": [
+            "eclipse.2",
+            "eclipse.1",
+            "eclipse.0"
+          ]
+        },
+        {
+          "id": "ft025",
+          "library": [
+            "prism.0",
+            "prism.2",
+            "prism.1"
+          ],
+          "lesson": "prism",
+          "before": [],
+          "after": [
+            "prism.0"
+          ]
+        },
+        {
+          "id": "ft026",
+          "library": [
+            "rates.0"
+          ],
+          "lesson": "rates",
+          "before": [
+            "rates.0"
+          ],
+          "after": [
+            "rates.0"
+          ]
+        },
+        {
+          "id": "ft027",
+          "library": [
+            "rotation.1",
+            "rotation.0"
+          ]
+        },
+        {
+          "id": "ft028",
+          "library": [
+            "phases.1",
+            "eclipse.2",
+            "phases.0"
+          ],
+          "lesson": "phases",
+          "before": [],
+          "after": [
+            "phases.0"
+          ]
+        },
+        {
+          "id": "ft029",
+          "library": [
+            "mixing.0",
+            "mixing.1",
+            "prism.1"
+          ],
+          "lesson": "mixing",
+          "before": [],
+          "after": [
+            "mixing.0"
+          ]
+        },
+        {
+          "id": "ft030",
+          "library": [
+            "aperture.1"
+          ],
+          "lesson": "aperture",
+          "before": [],
+          "after": [
+            "aperture.1"
+          ]
+        },
+        {
+          "id": "ft031",
+          "library": [
+            "trend.1",
+            "trend.0",
+            "trend.2"
+          ],
+          "lesson": "trend",
+          "before": [
+            "trend.0"
+          ],
+          "after": [
+            "trend.1",
+            "trend.0"
+          ]
+        },
+        {
+          "id": "ft032",
+          "library": [
+            "clouds.2",
+            "clouds.1"
+          ],
+          "lesson": "clouds",
+          "before": [
+            "clouds.1"
+          ],
+          "after": [
+            "clouds.2",
+            "clouds.1"
+          ]
+        },
+        {
+          "id": "ft033",
+          "library": [
+            "eclipse.2",
+            "eclipse.1",
+            "phases.1"
+          ],
+          "lesson": "eclipse",
+          "before": [],
+          "after": [
+            "eclipse.1"
+          ]
+        },
+        {
+          "id": "ft034",
+          "library": [
+            "rain.0"
+          ],
+          "lesson": "clouds",
+          "before": [],
+          "after": []
+        },
+        {
+          "id": "ft035",
+          "library": [
+            "phases.1",
+            "phases.0",
+            "eclipse.2"
+          ],
+          "lesson": "phases",
+          "before": [
+            "phases.0"
+          ],
+          "after": [
+            "phases.1",
+            "phases.0"
+          ]
+        },
+        {
+          "id": "ft036",
+          "library": [
+            "eclipse.0",
+            "eclipse.1"
+          ],
+          "lesson": "eclipse",
+          "before": [],
+          "after": [
+            "eclipse.0"
+          ]
+        },
+        {
+          "id": "ft037",
+          "library": []
+        },
+        {
+          "id": "ft038",
+          "library": [
+            "aperture.0",
+            "aperture.1",
+            "aperture.2"
+          ],
+          "lesson": "aperture",
+          "before": [],
+          "after": [
+            "aperture.0"
+          ]
+        },
+        {
+          "id": "ft039",
+          "library": [],
+          "lesson": "clouds",
+          "before": [],
+          "after": []
+        },
+        {
+          "id": "ft040",
+          "library": [
+            "rain.1",
+            "rain.2",
+            "rain.0"
+          ],
+          "lesson": "rain",
+          "before": [
+            "rain.1",
+            "rain.0"
+          ],
+          "after": [
+            "rain.1",
+            "rain.2",
+            "rain.0"
+          ]
+        },
+        {
+          "id": "ft041",
+          "library": [
+            "prism.1",
+            "mixing.0",
+            "mixing.2"
+          ],
+          "lesson": "mixing",
+          "before": [
+            "mixing.0",
+            "mixing.1"
+          ],
+          "after": [
+            "mixing.0",
+            "mixing.2",
+            "mixing.1"
+          ]
+        },
+        {
+          "id": "ft042",
+          "library": [
+            "scale.2",
+            "baseline.1",
+            "mirror.2"
+          ],
+          "lesson": "aperture",
+          "before": [
+            "aperture.0"
+          ],
+          "after": [
+            "aperture.0"
+          ]
+        },
+        {
+          "id": "ft043",
+          "library": []
+        },
+        {
+          "id": "ft044",
+          "library": [
+            "mixing.2",
+            "mixing.1",
+            "mixing.0"
+          ],
+          "lesson": "mixing",
+          "before": [
+            "mixing.1",
+            "mixing.0"
+          ],
+          "after": [
+            "mixing.2",
+            "mixing.1",
+            "mixing.0"
+          ]
+        },
+        {
+          "id": "ft045",
+          "library": []
+        },
+        {
+          "id": "ft046",
+          "library": [
+            "bearing.0",
+            "bearing.1",
+            "bearing.2"
+          ],
+          "lesson": "bearing",
+          "before": [],
+          "after": [
+            "bearing.0"
+          ]
+        },
+        {
+          "id": "ft047",
+          "library": [
+            "bearing.1",
+            "bearing.0",
+            "bearing.2"
+          ],
+          "lesson": "bearing",
+          "before": [
+            "bearing.0"
+          ],
+          "after": [
+            "bearing.1",
+            "bearing.0"
+          ]
+        },
+        {
+          "id": "ft048",
+          "library": [
+            "eclipse.2",
+            "eclipse.1",
+            "eclipse.0"
+          ],
+          "lesson": "eclipse",
+          "before": [
+            "eclipse.0"
+          ],
+          "after": [
+            "eclipse.1",
+            "eclipse.0"
+          ]
+        },
+        {
+          "id": "ft049",
+          "library": [
+            "bearing.1",
+            "bearing.2",
+            "bearing.0"
+          ],
+          "lesson": "bearing",
+          "before": [
+            "bearing.0"
+          ],
+          "after": [
+            "bearing.1",
+            "bearing.0"
+          ]
+        },
+        {
+          "id": "ft050",
+          "library": [
+            "baseline.2",
+            "baseline.0",
+            "baseline.1"
+          ],
+          "lesson": "rates",
+          "before": [
+            "rates.0"
+          ],
+          "after": [
+            "rates.0",
+            "rates.1"
+          ]
+        },
+        {
+          "id": "ft051",
+          "library": [],
+          "lesson": "rates",
+          "before": [],
+          "after": []
+        },
+        {
+          "id": "ft052",
+          "library": [
+            "bearing.0",
+            "bearing.2",
+            "bearing.1"
+          ],
+          "lesson": "bearing",
+          "before": [],
+          "after": [
+            "bearing.0"
+          ]
+        },
+        {
+          "id": "ft053",
+          "library": [],
+          "lesson": "framing",
+          "before": [],
+          "after": []
+        },
+        {
+          "id": "ft054",
+          "library": [],
+          "lesson": "aperture",
+          "before": [],
+          "after": []
+        },
+        {
+          "id": "ft055",
+          "library": [
+            "rain.0",
+            "rain.2"
+          ],
+          "lesson": "clouds",
+          "before": [],
+          "after": []
+        },
+        {
+          "id": "ft056",
+          "library": [
+            "trend.1",
+            "trend.2",
+            "trend.0"
+          ],
+          "lesson": "trend",
+          "before": [
+            "trend.0"
+          ],
+          "after": [
+            "trend.1",
+            "trend.0"
+          ]
+        },
+        {
+          "id": "ft057",
+          "library": [
+            "contours.2",
+            "contours.0",
+            "contours.1"
+          ],
+          "lesson": "contours",
+          "before": [
+            "contours.0",
+            "contours.1"
+          ],
+          "after": [
+            "contours.2",
+            "contours.0",
+            "contours.1"
+          ]
+        },
+        {
+          "id": "ft058",
+          "library": [
+            "aperture.2",
+            "aperture.1",
+            "aperture.0"
+          ],
+          "lesson": "aperture",
+          "before": [
+            "aperture.1",
+            "aperture.0"
+          ],
+          "after": [
+            "aperture.2",
+            "aperture.1",
+            "aperture.0"
+          ]
+        },
+        {
+          "id": "ft059",
+          "library": [
+            "prism.1",
+            "prism.0",
+            "prism.2"
+          ],
+          "lesson": "prism",
+          "before": [
+            "prism.0"
+          ],
+          "after": [
+            "prism.1",
+            "prism.0"
+          ]
+        },
+        {
+          "id": "ft060",
+          "library": [
+            "trend.1",
+            "trend.0",
+            "trend.2"
+          ],
+          "lesson": "trend",
+          "before": [
+            "trend.0"
+          ],
+          "after": [
+            "trend.1",
+            "trend.0",
+            "trend.2"
+          ]
+        },
+        {
+          "id": "ft061",
+          "library": [
+            "bearing.2",
+            "contours.0",
+            "bearing.0"
+          ],
+          "lesson": "bearing",
+          "before": [
+            "bearing.0",
+            "bearing.1"
+          ],
+          "after": [
+            "bearing.2",
+            "bearing.0",
+            "bearing.1"
+          ]
+        },
+        {
+          "id": "ft062",
+          "library": [
+            "aperture.0",
+            "shutter.0"
+          ],
+          "lesson": "aperture",
+          "before": [],
+          "after": [
+            "aperture.0"
+          ]
+        },
+        {
+          "id": "ft063",
+          "library": [
+            "clouds.2",
+            "clouds.1"
+          ],
+          "lesson": "clouds",
+          "before": [
+            "clouds.1"
+          ],
+          "after": [
+            "clouds.2",
+            "clouds.1"
+          ]
+        },
+        {
+          "id": "ft064",
+          "library": [
+            "framing.1",
+            "framing.0"
+          ],
+          "lesson": "framing",
+          "before": [
+            "framing.0"
+          ],
+          "after": [
+            "framing.1",
+            "framing.0"
+          ]
+        },
+        {
+          "id": "ft065",
+          "library": [
+            "aperture.1"
+          ],
+          "lesson": "aperture",
+          "before": [],
+          "after": [
+            "aperture.1"
+          ]
+        },
+        {
+          "id": "ft066",
+          "library": [
+            "phases.2",
+            "phases.1",
+            "phases.0"
+          ],
+          "lesson": "phases",
+          "before": [
+            "phases.1",
+            "phases.0"
+          ],
+          "after": [
+            "phases.2",
+            "phases.1",
+            "phases.0"
+          ]
+        },
+        {
+          "id": "ft067",
+          "library": [
+            "phases.0",
+            "eclipse.2",
+            "phases.1"
+          ],
+          "lesson": "phases",
+          "before": [],
+          "after": [
+            "phases.0"
+          ]
+        },
+        {
+          "id": "ft068",
+          "library": [
+            "rain.1",
+            "rain.0",
+            "rain.2"
+          ],
+          "lesson": "rain",
+          "before": [
+            "rain.1",
+            "rain.0"
+          ],
+          "after": [
+            "rain.1",
+            "rain.0",
+            "rain.2"
+          ]
+        },
+        {
+          "id": "ft069",
+          "library": [],
+          "lesson": "framing",
+          "before": [],
+          "after": []
+        },
+        {
+          "id": "ft070",
+          "library": [
+            "eclipse.0",
+            "eclipse.1"
+          ],
+          "lesson": "eclipse",
+          "before": [],
+          "after": [
+            "eclipse.0"
+          ]
+        },
+        {
+          "id": "ft071",
+          "library": [
+            "mixing.1"
+          ],
+          "lesson": "mixing",
+          "before": [],
+          "after": [
+            "mixing.1"
+          ]
+        },
+        {
+          "id": "ft072",
+          "library": [
+            "eclipse.1",
+            "eclipse.2",
+            "phases.1"
+          ],
+          "lesson": "phases",
+          "before": [],
+          "after": [
+            "phases.1"
+          ]
+        },
+        {
+          "id": "ft073",
+          "library": [
+            "trend.0",
+            "trend.1"
+          ],
+          "lesson": "trend",
+          "before": [],
+          "after": [
+            "trend.0"
+          ]
+        },
+        {
+          "id": "ft074",
+          "library": [
+            "rain.1",
+            "rain.0",
+            "rain.2"
+          ],
+          "lesson": "rain",
+          "before": [
+            "rain.0"
+          ],
+          "after": [
+            "rain.1",
+            "rain.0"
+          ]
+        },
+        {
+          "id": "ft075",
+          "library": [
+            "contours.2",
+            "contours.0"
+          ],
+          "lesson": "contours",
+          "before": [
+            "contours.0"
+          ],
+          "after": [
+            "contours.2",
+            "contours.0"
+          ]
+        },
+        {
+          "id": "ft076",
+          "library": [
+            "bearing.1",
+            "bearing.0",
+            "bearing.2"
+          ],
+          "lesson": "bearing",
+          "before": [
+            "bearing.0"
+          ],
+          "after": [
+            "bearing.1",
+            "bearing.0"
+          ]
+        },
+        {
+          "id": "ft077",
+          "library": [
+            "mixing.1",
+            "mixing.2"
+          ],
+          "lesson": "mixing",
+          "before": [],
+          "after": [
+            "mixing.1"
+          ]
+        },
+        {
+          "id": "ft078",
+          "library": []
+        },
+        {
+          "id": "ft079",
+          "library": [
+            "phases.2",
+            "phases.1",
+            "phases.0"
+          ],
+          "lesson": "phases",
+          "before": [
+            "phases.1",
+            "phases.0"
+          ],
+          "after": [
+            "phases.2",
+            "phases.1",
+            "phases.0"
+          ]
+        },
+        {
+          "id": "ft080",
+          "library": [
+            "aperture.1"
+          ],
+          "lesson": "aperture",
+          "before": [],
+          "after": [
+            "aperture.1"
+          ]
+        },
+        {
+          "id": "ft081",
+          "library": [
+            "mirror.2"
+          ],
+          "lesson": "prism",
+          "before": [],
+          "after": []
+        },
+        {
+          "id": "ft082",
+          "library": [
+            "framing.1",
+            "framing.0",
+            "framing.2"
+          ],
+          "lesson": "framing",
+          "before": [
+            "framing.0"
+          ],
+          "after": [
+            "framing.1",
+            "framing.0"
+          ]
+        },
+        {
+          "id": "ft083",
+          "library": [
+            "prism.1",
+            "prism.2"
+          ],
+          "lesson": "prism",
+          "before": [
+            "prism.1"
+          ],
+          "after": [
+            "prism.1",
+            "prism.2"
+          ]
+        },
+        {
+          "id": "ft084",
+          "library": [
+            "rain.1",
+            "rain.0",
+            "rain.2"
+          ],
+          "lesson": "rain",
+          "before": [
+            "rain.0"
+          ],
+          "after": [
+            "rain.1",
+            "rain.0"
+          ]
+        },
+        {
+          "id": "ft085",
+          "library": [
+            "contours.1",
+            "contours.0",
+            "contours.2"
+          ],
+          "lesson": "contours",
+          "before": [
+            "contours.0"
+          ],
+          "after": [
+            "contours.1",
+            "contours.0"
+          ]
+        },
+        {
+          "id": "ft086",
+          "library": [
+            "rain.0",
+            "rain.1",
+            "rain.2"
+          ],
+          "lesson": "rain",
+          "before": [],
+          "after": [
+            "rain.0"
+          ]
+        },
+        {
+          "id": "ft087",
+          "library": [
+            "mixing.0"
+          ],
+          "lesson": "mixing",
+          "before": [],
+          "after": [
+            "mixing.0"
+          ]
+        },
+        {
+          "id": "ft088",
+          "library": [
+            "contours.0"
+          ],
+          "lesson": "contours",
+          "before": [],
+          "after": [
+            "contours.0"
+          ]
+        },
+        {
+          "id": "ft089",
+          "library": [
+            "phases.1",
+            "phases.0",
+            "phases.2"
+          ],
+          "lesson": "phases",
+          "before": [
+            "phases.0"
+          ],
+          "after": [
+            "phases.1",
+            "phases.0"
+          ]
+        },
+        {
+          "id": "ft090",
+          "library": [],
+          "lesson": "eclipse",
+          "before": [],
+          "after": []
+        },
+        {
+          "id": "ft091",
+          "library": [
+            "clouds.1",
+            "rain.0",
+            "rain.1"
+          ],
+          "lesson": "clouds",
+          "before": [],
+          "after": [
+            "clouds.1"
+          ]
+        },
+        {
+          "id": "ft092",
+          "library": [
+            "aperture.0",
+            "aperture.1"
+          ],
+          "lesson": "aperture",
+          "before": [],
+          "after": [
+            "aperture.0"
+          ]
+        },
+        {
+          "id": "ft093",
+          "library": [
+            "clouds.2"
+          ],
+          "lesson": "clouds",
+          "before": [],
+          "after": [
+            "clouds.2"
+          ]
+        },
+        {
+          "id": "ft094",
+          "library": [
+            "rates.2",
+            "rates.0"
+          ],
+          "lesson": "rates",
+          "before": [],
+          "after": [
+            "rates.0"
+          ]
+        },
+        {
+          "id": "ft095",
+          "library": [
+            "trend.2",
+            "trend.1",
+            "trend.0"
+          ],
+          "lesson": "trend",
+          "before": [
+            "trend.1",
+            "trend.0"
+          ],
+          "after": [
+            "trend.2",
+            "trend.1",
+            "trend.0"
+          ]
+        },
+        {
+          "id": "ft096",
+          "library": [
+            "rain.1"
+          ],
+          "lesson": "rain",
+          "before": [],
+          "after": [
+            "rain.1"
+          ]
+        },
+        {
+          "id": "ft097",
+          "library": [
+            "framing.0"
+          ],
+          "lesson": "framing",
+          "before": [],
+          "after": [
+            "framing.0"
+          ]
+        },
+        {
+          "id": "ft098",
+          "library": [],
+          "lesson": "rates",
+          "before": [],
+          "after": []
+        },
+        {
+          "id": "ft099",
+          "library": [
+            "clouds.1",
+            "clouds.2"
+          ],
+          "lesson": "clouds",
+          "before": [],
+          "after": [
+            "clouds.1"
+          ]
+        },
+        {
+          "id": "ft100",
+          "library": [],
+          "lesson": "eclipse",
+          "before": [],
+          "after": []
+        },
+        {
+          "id": "ft101",
+          "library": [
+            "contours.0",
+            "contours.2",
+            "contours.1"
+          ],
+          "lesson": "contours",
+          "before": [],
+          "after": [
+            "contours.0"
+          ]
+        },
+        {
+          "id": "ft102",
+          "library": [
+            "contours.1",
+            "contours.2",
+            "contours.0"
+          ],
+          "lesson": "contours",
+          "before": [
+            "contours.0"
+          ],
+          "after": [
+            "contours.1",
+            "contours.0"
+          ]
+        },
+        {
+          "id": "ft103",
+          "library": [
+            "framing.0",
+            "framing.1",
+            "mirror.0"
+          ],
+          "lesson": "framing",
+          "before": [],
+          "after": [
+            "framing.0",
+            "framing.1"
+          ]
+        },
+        {
+          "id": "ft104",
+          "library": [
+            "trend.0"
+          ],
+          "lesson": "trend",
+          "before": [],
+          "after": [
+            "trend.0"
+          ]
+        },
+        {
+          "id": "ft105",
+          "library": [
+            "mixing.0",
+            "mixing.2",
+            "mixing.1"
+          ],
+          "lesson": "mixing",
+          "before": [],
+          "after": [
+            "mixing.0"
+          ]
+        },
+        {
+          "id": "ft106",
+          "library": [
+            "prism.1"
+          ],
+          "lesson": "prism",
+          "before": [],
+          "after": [
+            "prism.1"
+          ]
+        },
+        {
+          "id": "ft107",
+          "library": [
+            "contours.0"
+          ],
+          "lesson": "contours",
+          "before": [],
+          "after": [
+            "contours.0"
+          ]
+        },
+        {
+          "id": "ft108",
+          "library": [
+            "framing.0",
+            "framing.1",
+            "bearing.1"
+          ],
+          "lesson": "framing",
+          "before": [],
+          "after": [
+            "framing.0"
+          ]
+        },
+        {
+          "id": "ft109",
+          "library": [
+            "bearing.2",
+            "bearing.1",
+            "bearing.0"
+          ],
+          "lesson": "bearing",
+          "before": [
+            "bearing.1",
+            "bearing.0"
+          ],
+          "after": [
+            "bearing.2",
+            "bearing.1",
+            "bearing.0"
+          ]
+        },
+        {
+          "id": "ft110",
+          "library": [
+            "framing.0",
+            "mirror.2"
+          ],
+          "lesson": "framing",
+          "before": [],
+          "after": [
+            "framing.0"
+          ]
+        },
+        {
+          "id": "ft111",
+          "library": [
+            "prism.1",
+            "prism.2",
+            "prism.0"
+          ],
+          "lesson": "prism",
+          "before": [
+            "prism.1",
+            "prism.0"
+          ],
+          "after": [
+            "prism.1",
+            "prism.2",
+            "prism.0"
+          ]
+        },
+        {
+          "id": "ft112",
+          "library": [
+            "mixing.2",
+            "mixing.1",
+            "mixing.0"
+          ],
+          "lesson": "mixing",
+          "before": [
+            "mixing.1",
+            "mixing.0"
+          ],
+          "after": [
+            "mixing.2",
+            "mixing.1",
+            "mixing.0"
+          ]
+        },
+        {
+          "id": "ft113",
+          "library": [
+            "baseline.2",
+            "rates.2",
+            "rates.1"
+          ],
+          "lesson": "rates",
+          "before": [
+            "rates.0"
+          ],
+          "after": [
+            "rates.2",
+            "rates.1",
+            "rates.0"
+          ]
+        },
+        {
+          "id": "ft114",
+          "library": [
+            "prism.2",
+            "prism.1",
+            "prism.0"
+          ],
+          "lesson": "prism",
+          "before": [
+            "prism.1",
+            "prism.0"
+          ],
+          "after": [
+            "prism.2",
+            "prism.1",
+            "prism.0"
+          ]
+        },
+        {
+          "id": "ft115",
+          "library": [
+            "rates.0"
+          ],
+          "lesson": "rates",
+          "before": [],
+          "after": [
+            "rates.0"
+          ]
+        },
+        {
+          "id": "ft116",
+          "library": [
+            "framing.2",
+            "mirror.0",
+            "framing.0"
+          ],
+          "lesson": "framing",
+          "before": [
+            "framing.0"
+          ],
+          "after": [
+            "framing.2",
+            "framing.0"
+          ]
+        }
+      ]
+    },
+    "discovery": {
+      "counts": {
+        "missing": 30,
+        "missing_shown": 5,
+        "known": 108,
+        "shown": 100,
+        "first": 86,
+        "top3": 98,
+        "earlier_alternatives": 52,
+        "earlier_with_any_eligible": 71,
+        "scoped_shown": 98,
+        "scoped_first": 93,
+        "scoped_top3": 98,
+        "scoped_primary": 98
+      },
+      "decisions": [
+        {
+          "id": "q210029ca03",
+          "library": []
+        },
+        {
+          "id": "q7869e2f1d3",
+          "library": [
+            "contours.1",
+            "contours.0",
+            "contours.2"
+          ],
+          "lesson": "contours",
+          "before": [
+            "contours.0"
+          ],
+          "after": [
+            "contours.1",
+            "contours.0"
+          ]
+        },
+        {
+          "id": "qcc46e547cb",
+          "library": []
+        },
+        {
+          "id": "qbb69575027",
+          "library": []
+        },
+        {
+          "id": "qf490d7fb16",
+          "library": [
+            "eclipse.1",
+            "eclipse.2",
+            "eclipse.0"
+          ],
+          "lesson": "eclipse",
+          "before": [
+            "eclipse.0"
+          ],
+          "after": [
+            "eclipse.1",
+            "eclipse.0"
+          ]
+        },
+        {
+          "id": "qcb9d6e41a3",
+          "library": [
+            "rain.0",
+            "rain.1",
+            "rain.2"
+          ],
+          "lesson": "rain",
+          "before": [],
+          "after": [
+            "rain.0"
+          ]
+        },
+        {
+          "id": "qa9cb306679",
+          "library": [
+            "prism.1",
+            "prism.0",
+            "mirror.2"
+          ],
+          "lesson": "prism",
+          "before": [],
+          "after": [
+            "prism.0"
+          ]
+        },
+        {
+          "id": "q43d4006c08",
+          "library": [
+            "aperture.1"
+          ],
+          "lesson": "aperture",
+          "before": [],
+          "after": [
+            "aperture.1"
+          ]
+        },
+        {
+          "id": "q87aef00cea",
+          "library": [
+            "mirror.1",
+            "mirror.2",
+            "mirror.0"
+          ],
+          "lesson": "mirror",
+          "before": [
+            "mirror.0"
+          ],
+          "after": [
+            "mirror.1",
+            "mirror.0"
+          ]
+        },
+        {
+          "id": "q01d96e4283",
+          "library": [],
+          "lesson": "framing",
+          "before": [],
+          "after": []
+        },
+        {
+          "id": "q9f93b59805",
+          "library": [],
+          "lesson": "clouds",
+          "before": [],
+          "after": []
+        },
+        {
+          "id": "q0f7e2609bb",
+          "library": []
+        },
+        {
+          "id": "qdb10bf4078",
+          "library": [
+            "scale.2",
+            "scale.1"
+          ],
+          "lesson": "scale",
+          "before": [
+            "scale.1"
+          ],
+          "after": [
+            "scale.2",
+            "scale.1"
+          ]
+        },
+        {
+          "id": "q10cbdd6fc5",
+          "library": [
+            "rates.0",
+            "baseline.0"
+          ],
+          "lesson": "rates",
+          "before": [],
+          "after": [
+            "rates.0"
+          ]
+        },
+        {
+          "id": "q23a27cdd79",
+          "library": [
+            "rain.1",
+            "rain.0",
+            "rain.2"
+          ],
+          "lesson": "rain",
+          "before": [
+            "rain.0"
+          ],
+          "after": [
+            "rain.1",
+            "rain.0"
+          ]
+        },
+        {
+          "id": "qf1ab8cbea7",
+          "library": [],
+          "lesson": "shutter",
+          "before": [],
+          "after": []
+        },
+        {
+          "id": "qdf1a915134",
+          "library": [
+            "shutter.0",
+            "aperture.0",
+            "aperture.2"
+          ],
+          "lesson": "shutter",
+          "before": [],
+          "after": [
+            "shutter.0"
+          ]
+        },
+        {
+          "id": "q39ee8e80ee",
+          "library": [
+            "rain.1",
+            "rain.0",
+            "rain.2"
+          ],
+          "lesson": "rain",
+          "before": [
+            "rain.0"
+          ],
+          "after": [
+            "rain.1",
+            "rain.0",
+            "rain.2"
+          ]
+        },
+        {
+          "id": "q7e813a2333",
+          "library": [
+            "contours.0",
+            "contours.1",
+            "contours.2"
+          ],
+          "lesson": "contours",
+          "before": [],
+          "after": [
+            "contours.0"
+          ]
+        },
+        {
+          "id": "qe8faddc6b1",
+          "library": []
+        },
+        {
+          "id": "qe540117476",
+          "library": [
+            "prism.1",
+            "prism.2"
+          ],
+          "lesson": "prism",
+          "before": [
+            "prism.1"
+          ],
+          "after": [
+            "prism.1",
+            "prism.2"
+          ]
+        },
+        {
+          "id": "q367ad9027f",
+          "library": [
+            "baseline.0",
+            "baseline.1",
+            "baseline.2"
+          ],
+          "lesson": "baseline",
+          "before": [],
+          "after": [
+            "baseline.0"
+          ]
+        },
+        {
+          "id": "qa8008e4784",
+          "library": [],
+          "lesson": "eclipse",
+          "before": [],
+          "after": []
+        },
+        {
+          "id": "q1aa7c76b76",
+          "library": [
+            "bearing.0",
+            "bearing.1",
+            "bearing.2"
+          ],
+          "lesson": "bearing",
+          "before": [],
+          "after": [
+            "bearing.0"
+          ]
+        },
+        {
+          "id": "q604faebe6c",
+          "library": [
+            "bearing.2",
+            "bearing.1",
+            "bearing.0"
+          ],
+          "lesson": "bearing",
+          "before": [
+            "bearing.1",
+            "bearing.0"
+          ],
+          "after": [
+            "bearing.2",
+            "bearing.1",
+            "bearing.0"
+          ]
+        },
+        {
+          "id": "q8028bd91d6",
+          "library": []
+        },
+        {
+          "id": "qda9f696453",
+          "library": [
+            "scale.1",
+            "scale.0",
+            "scale.2"
+          ],
+          "lesson": "scale",
+          "before": [],
+          "after": [
+            "scale.1",
+            "scale.0"
+          ]
+        },
+        {
+          "id": "q9120835e1b",
+          "library": [
+            "phases.2",
+            "phases.1",
+            "phases.0"
+          ],
+          "lesson": "phases",
+          "before": [
+            "phases.1",
+            "phases.0"
+          ],
+          "after": [
+            "phases.2",
+            "phases.1",
+            "phases.0"
+          ]
+        },
+        {
+          "id": "q4e1cb683ea",
+          "library": [
+            "rain.0"
+          ],
+          "lesson": "clouds",
+          "before": [],
+          "after": []
+        },
+        {
+          "id": "qaa759aeb2c",
+          "library": [],
+          "lesson": "clouds",
+          "before": [],
+          "after": []
+        },
+        {
+          "id": "q8c9593e9c3",
+          "library": [
+            "trend.1"
+          ],
+          "lesson": "trend",
+          "before": [],
+          "after": [
+            "trend.1"
+          ]
+        },
+        {
+          "id": "qc8f872d57b",
+          "library": [
+            "phases.0",
+            "phases.1",
+            "phases.2"
+          ],
+          "lesson": "phases",
+          "before": [
+            "phases.0"
+          ],
+          "after": [
+            "phases.0",
+            "phases.1",
+            "phases.2"
+          ]
+        },
+        {
+          "id": "q53e335a8cb",
+          "library": [
+            "bearing.0",
+            "bearing.1",
+            "bearing.2"
+          ],
+          "lesson": "bearing",
+          "before": [],
+          "after": [
+            "bearing.0"
+          ]
+        },
+        {
+          "id": "qea0d3c2733",
+          "library": [
+            "mixing.2",
+            "mixing.1"
+          ],
+          "lesson": "mixing",
+          "before": [
+            "mixing.1"
+          ],
+          "after": [
+            "mixing.2",
+            "mixing.1"
+          ]
+        },
+        {
+          "id": "q1bb3311227",
+          "library": [
+            "phases.1",
+            "phases.0",
+            "eclipse.2"
+          ],
+          "lesson": "phases",
+          "before": [],
+          "after": [
+            "phases.0"
+          ]
+        },
+        {
+          "id": "qd978234245",
+          "library": [
+            "scale.0",
+            "scale.1",
+            "scale.2"
+          ],
+          "lesson": "scale",
+          "before": [],
+          "after": [
+            "scale.0"
+          ]
+        },
+        {
+          "id": "q5946222194",
+          "library": [
+            "framing.0"
+          ],
+          "lesson": "framing",
+          "before": [],
+          "after": [
+            "framing.0"
+          ]
+        },
+        {
+          "id": "q2d7ad7fab0",
+          "library": [
+            "shutter.0",
+            "aperture.2",
+            "aperture.1"
+          ],
+          "lesson": "shutter",
+          "before": [],
+          "after": [
+            "shutter.0"
+          ]
+        },
+        {
+          "id": "q41b572a8cb",
+          "library": [
+            "rotation.2"
+          ],
+          "lesson": "rotation",
+          "before": [],
+          "after": [
+            "rotation.2"
+          ]
+        },
+        {
+          "id": "q21f7f59551",
+          "library": [
+            "rates.2"
+          ],
+          "lesson": "rates",
+          "before": [],
+          "after": [
+            "rates.2"
+          ]
+        },
+        {
+          "id": "q9ece30b7af",
+          "library": [
+            "rain.0",
+            "rain.1",
+            "rain.2"
+          ],
+          "lesson": "rain",
+          "before": [
+            "rain.0",
+            "rain.1"
+          ],
+          "after": [
+            "rain.0",
+            "rain.1",
+            "rain.2"
+          ]
+        },
+        {
+          "id": "q8d201fec34",
+          "library": []
+        },
+        {
+          "id": "q2150d20e40",
+          "library": [
+            "trend.2",
+            "bearing.2",
+            "trend.1"
+          ],
+          "lesson": "trend",
+          "before": [
+            "trend.1",
+            "trend.0"
+          ],
+          "after": [
+            "trend.2",
+            "trend.1",
+            "trend.0"
+          ]
+        },
+        {
+          "id": "qb4f65491ec",
+          "library": [
+            "mixing.1",
+            "prism.1"
+          ],
+          "lesson": "mixing",
+          "before": [],
+          "after": [
+            "mixing.1"
+          ]
+        },
+        {
+          "id": "qc7e9a2ff00",
+          "library": [
+            "shutter.1",
+            "framing.0",
+            "shutter.2"
+          ],
+          "lesson": "shutter",
+          "before": [
+            "shutter.0"
+          ],
+          "after": [
+            "shutter.1",
+            "shutter.0"
+          ]
+        },
+        {
+          "id": "qdd99a0f2d8",
+          "library": [
+            "framing.1",
+            "framing.0",
+            "framing.2"
+          ],
+          "lesson": "framing",
+          "before": [
+            "framing.0"
+          ],
+          "after": [
+            "framing.1",
+            "framing.0"
+          ]
+        },
+        {
+          "id": "q6538e6d8b1",
+          "library": [
+            "mirror.0",
+            "mirror.1",
+            "mirror.2"
+          ],
+          "lesson": "mirror",
+          "before": [],
+          "after": [
+            "mirror.0"
+          ]
+        },
+        {
+          "id": "qe3afd37806",
+          "library": [
+            "winds.2",
+            "bearing.1",
+            "bearing.2"
+          ],
+          "lesson": "winds",
+          "before": [
+            "winds.0",
+            "winds.1"
+          ],
+          "after": [
+            "winds.2",
+            "winds.0",
+            "winds.1"
+          ]
+        },
+        {
+          "id": "qaeb821a73a",
+          "library": [
+            "aperture.2",
+            "aperture.0"
+          ],
+          "lesson": "aperture",
+          "before": [
+            "aperture.0"
+          ],
+          "after": [
+            "aperture.2",
+            "aperture.0"
+          ]
+        },
+        {
+          "id": "qf9b75daa63",
+          "library": [
+            "bearing.0",
+            "bearing.2",
+            "bearing.1"
+          ]
+        },
+        {
+          "id": "q42a8f9cc75",
+          "library": [
+            "clouds.2"
+          ],
+          "lesson": "clouds",
+          "before": [],
+          "after": [
+            "clouds.2"
+          ]
+        },
+        {
+          "id": "q946adc47aa",
+          "library": [
+            "aperture.1"
+          ],
+          "lesson": "aperture",
+          "before": [],
+          "after": []
+        },
+        {
+          "id": "q93cf1119b9",
+          "library": [
+            "mixing.0",
+            "mixing.2"
+          ],
+          "lesson": "mixing",
+          "before": [],
+          "after": [
+            "mixing.0"
+          ]
+        },
+        {
+          "id": "q7155b4a7ac",
+          "library": []
+        },
+        {
+          "id": "q7e12a23ca1",
+          "library": [
+            "rotation.0"
+          ],
+          "lesson": "rotation",
+          "before": [],
+          "after": [
+            "rotation.0"
+          ]
+        },
+        {
+          "id": "q0aaf048fc4",
+          "library": [
+            "contours.2",
+            "rain.0",
+            "contours.0"
+          ],
+          "lesson": "contours",
+          "before": [
+            "contours.0"
+          ],
+          "after": [
+            "contours.2",
+            "contours.0"
+          ]
+        },
+        {
+          "id": "qee2969555e",
+          "library": [
+            "baseline.0",
+            "baseline.2",
+            "rates.0"
+          ],
+          "lesson": "baseline",
+          "before": [],
+          "after": [
+            "baseline.0"
+          ]
+        },
+        {
+          "id": "q81c648baf7",
+          "library": [
+            "clouds.2",
+            "clouds.1"
+          ],
+          "lesson": "clouds",
+          "before": [
+            "clouds.1"
+          ],
+          "after": [
+            "clouds.2",
+            "clouds.1"
+          ]
+        },
+        {
+          "id": "qd8a28aea65",
+          "library": []
+        },
+        {
+          "id": "q8efa191b3d",
+          "library": [
+            "contours.2",
+            "contours.0"
+          ],
+          "lesson": "contours",
+          "before": [
+            "contours.0"
+          ],
+          "after": [
+            "contours.2",
+            "contours.0"
+          ]
+        },
+        {
+          "id": "q0d1fd78447",
+          "library": [
+            "prism.1"
+          ],
+          "lesson": "prism",
+          "before": [],
+          "after": [
+            "prism.1"
+          ]
+        },
+        {
+          "id": "qd2e026968c",
+          "library": [
+            "mirror.2"
+          ]
+        },
+        {
+          "id": "q2f819afd64",
+          "library": [
+            "mirror.2",
+            "mirror.1",
+            "mirror.0"
+          ],
+          "lesson": "mirror",
+          "before": [
+            "mirror.1",
+            "mirror.0"
+          ],
+          "after": [
+            "mirror.2",
+            "mirror.1",
+            "mirror.0"
+          ]
+        },
+        {
+          "id": "q24074f2268",
+          "library": [
+            "mirror.2",
+            "prism.0"
+          ],
+          "lesson": "prism",
+          "before": [],
+          "after": [
+            "prism.0"
+          ]
+        },
+        {
+          "id": "q025ec74db5",
+          "library": []
+        },
+        {
+          "id": "q2ed55e4de0",
+          "library": [
+            "rain.1",
+            "rain.0",
+            "rain.2"
+          ],
+          "lesson": "rain",
+          "before": [
+            "rain.0"
+          ],
+          "after": [
+            "rain.1",
+            "rain.0"
+          ]
+        },
+        {
+          "id": "q64e6d8e2df",
+          "library": [
+            "baseline.2",
+            "baseline.1",
+            "baseline.0"
+          ],
+          "lesson": "baseline",
+          "before": [
+            "baseline.1",
+            "baseline.0"
+          ],
+          "after": [
+            "baseline.2",
+            "baseline.1",
+            "baseline.0"
+          ]
+        },
+        {
+          "id": "q9a62bd08f2",
+          "library": [
+            "rain.0",
+            "rain.1",
+            "contours.2"
+          ],
+          "lesson": "rain",
+          "before": [],
+          "after": [
+            "rain.0"
+          ]
+        },
+        {
+          "id": "q83dc90dfb4",
+          "library": [
+            "contours.0",
+            "rotation.0",
+            "rotation.1"
+          ],
+          "lesson": "rotation",
+          "before": [],
+          "after": [
+            "rotation.0"
+          ]
+        },
+        {
+          "id": "q90e13dc5c2",
+          "library": [
+            "bearing.1",
+            "bearing.0",
+            "bearing.2"
+          ],
+          "lesson": "bearing",
+          "before": [
+            "bearing.0"
+          ],
+          "after": [
+            "bearing.1",
+            "bearing.0"
+          ]
+        },
+        {
+          "id": "q2a5e31c09e",
+          "library": [
+            "phases.1",
+            "phases.0",
+            "phases.2"
+          ],
+          "lesson": "phases",
+          "before": [
+            "phases.0"
+          ],
+          "after": [
+            "phases.1",
+            "phases.0"
+          ]
+        },
+        {
+          "id": "qbfac6b628c",
+          "library": [
+            "aperture.0",
+            "aperture.1",
+            "shutter.0"
+          ],
+          "lesson": "aperture",
+          "before": [],
+          "after": [
+            "aperture.0"
+          ]
+        },
+        {
+          "id": "q731507d7ba",
+          "library": []
+        },
+        {
+          "id": "q64c3d2a8dc",
+          "library": [
+            "scale.1",
+            "scale.2",
+            "scale.0"
+          ],
+          "lesson": "scale",
+          "before": [
+            "scale.0"
+          ],
+          "after": [
+            "scale.1",
+            "scale.0"
+          ]
+        },
+        {
+          "id": "q7b0d6eb81e",
+          "library": [
+            "eclipse.0",
+            "eclipse.1",
+            "eclipse.2"
+          ],
+          "lesson": "eclipse",
+          "before": [],
+          "after": [
+            "eclipse.0"
+          ]
+        },
+        {
+          "id": "q02bd636056",
+          "library": []
+        },
+        {
+          "id": "q88f58201fb",
+          "library": [
+            "bearing.2",
+            "scale.1",
+            "scale.0"
+          ],
+          "lesson": "bearing",
+          "before": [],
+          "after": [
+            "bearing.2"
+          ]
+        },
+        {
+          "id": "q474785d440",
+          "library": [
+            "clouds.1",
+            "clouds.2",
+            "rain.1"
+          ],
+          "lesson": "clouds",
+          "before": [],
+          "after": [
+            "clouds.1"
+          ]
+        },
+        {
+          "id": "qec7398b916",
+          "library": [
+            "winds.1",
+            "winds.2",
+            "winds.0"
+          ],
+          "lesson": "winds",
+          "before": [
+            "winds.0"
+          ],
+          "after": [
+            "winds.1",
+            "winds.0"
+          ]
+        },
+        {
+          "id": "qb16420664f",
+          "library": [
+            "shutter.1"
+          ],
+          "lesson": "shutter",
+          "before": [],
+          "after": [
+            "shutter.1"
+          ]
+        },
+        {
+          "id": "q9a0833a926",
+          "library": [
+            "rates.2",
+            "rates.0",
+            "baseline.0"
+          ],
+          "lesson": "rates",
+          "before": [
+            "rates.0",
+            "rates.1"
+          ],
+          "after": [
+            "rates.2",
+            "rates.0",
+            "rates.1"
+          ]
+        },
+        {
+          "id": "q4fc5a73f48",
+          "library": []
+        },
+        {
+          "id": "qdd394994ec",
+          "library": []
+        },
+        {
+          "id": "q3272eaea6d",
+          "library": [
+            "eclipse.1",
+            "eclipse.0",
+            "phases.1"
+          ],
+          "lesson": "eclipse",
+          "before": [
+            "eclipse.0"
+          ],
+          "after": [
+            "eclipse.1",
+            "eclipse.0"
+          ]
+        },
+        {
+          "id": "q14c70495c5",
+          "library": [
+            "rotation.1",
+            "rotation.0"
+          ]
+        },
+        {
+          "id": "qa76af69226",
+          "library": []
+        },
+        {
+          "id": "q597ddaaaff",
+          "library": [
+            "prism.1",
+            "prism.2",
+            "mixing.1"
+          ],
+          "lesson": "prism",
+          "before": [],
+          "after": [
+            "prism.1"
+          ]
+        },
+        {
+          "id": "q35a04320a1",
+          "library": [
+            "phases.1",
+            "phases.0",
+            "phases.2"
+          ],
+          "lesson": "phases",
+          "before": [],
+          "after": [
+            "phases.0"
+          ]
+        },
+        {
+          "id": "q9b7452adfe",
+          "library": [],
+          "lesson": "mixing",
+          "before": [],
+          "after": []
+        },
+        {
+          "id": "qbeaa477ff3",
+          "library": []
+        },
+        {
+          "id": "q37c2be880c",
+          "library": [
+            "eclipse.2"
+          ]
+        },
+        {
+          "id": "q99b4c2dfdc",
+          "library": [
+            "trend.2",
+            "trend.1",
+            "trend.0"
+          ],
+          "lesson": "trend",
+          "before": [
+            "trend.1",
+            "trend.0"
+          ],
+          "after": [
+            "trend.2",
+            "trend.1",
+            "trend.0"
+          ]
+        },
+        {
+          "id": "q916e504ea8",
+          "library": [
+            "baseline.2",
+            "baseline.1",
+            "baseline.0"
+          ],
+          "lesson": "baseline",
+          "before": [
+            "baseline.0"
+          ],
+          "after": [
+            "baseline.2",
+            "baseline.1",
+            "baseline.0"
+          ]
+        },
+        {
+          "id": "q6a8cacbba4",
+          "library": [
+            "prism.1",
+            "prism.2",
+            "prism.0"
+          ],
+          "lesson": "prism",
+          "before": [
+            "prism.1",
+            "prism.0"
+          ],
+          "after": [
+            "prism.1",
+            "prism.2",
+            "prism.0"
+          ]
+        },
+        {
+          "id": "q5d439774c4",
+          "library": [
+            "baseline.1",
+            "baseline.2",
+            "trend.1"
+          ],
+          "lesson": "baseline",
+          "before": [],
+          "after": [
+            "baseline.1"
+          ]
+        },
+        {
+          "id": "q1191d35783",
+          "library": [
+            "baseline.1",
+            "baseline.2",
+            "baseline.0"
+          ],
+          "lesson": "baseline",
+          "before": [
+            "baseline.0"
+          ],
+          "after": [
+            "baseline.1",
+            "baseline.0"
+          ]
+        },
+        {
+          "id": "q8e643cb302",
+          "library": []
+        },
+        {
+          "id": "q4a5af1ca23",
+          "library": [
+            "winds.0",
+            "bearing.0",
+            "bearing.1"
+          ],
+          "lesson": "winds",
+          "before": [],
+          "after": [
+            "winds.0"
+          ]
+        },
+        {
+          "id": "q711d5d347c",
+          "library": [
+            "trend.0",
+            "trend.1"
+          ],
+          "lesson": "trend",
+          "before": [],
+          "after": [
+            "trend.0"
+          ]
+        },
+        {
+          "id": "q403ef1d1ca",
+          "library": []
+        },
+        {
+          "id": "q4f7f5de2c8",
+          "library": [
+            "rotation.2",
+            "rotation.1",
+            "rotation.0"
+          ],
+          "lesson": "rotation",
+          "before": [
+            "rotation.0"
+          ],
+          "after": [
+            "rotation.2",
+            "rotation.1",
+            "rotation.0"
+          ]
+        },
+        {
+          "id": "q02d9961402",
+          "library": [
+            "scale.0",
+            "bearing.0",
+            "bearing.2"
+          ],
+          "lesson": "scale",
+          "before": [],
+          "after": [
+            "scale.0"
+          ]
+        },
+        {
+          "id": "q721fd5e6d7",
+          "library": [
+            "winds.2",
+            "bearing.0",
+            "bearing.1"
+          ],
+          "lesson": "winds",
+          "before": [
+            "winds.0"
+          ],
+          "after": [
+            "winds.2",
+            "winds.0"
+          ]
+        },
+        {
+          "id": "q41cc05f1f1",
+          "library": [
+            "framing.0",
+            "framing.1",
+            "bearing.1"
+          ],
+          "lesson": "framing",
+          "before": [],
+          "after": [
+            "framing.0"
+          ]
+        },
+        {
+          "id": "q2a162aae28",
+          "library": [
+            "eclipse.2",
+            "eclipse.1",
+            "eclipse.0"
+          ],
+          "lesson": "eclipse",
+          "before": [
+            "eclipse.1",
+            "eclipse.0"
+          ],
+          "after": [
+            "eclipse.2",
+            "eclipse.1",
+            "eclipse.0"
+          ]
+        },
+        {
+          "id": "qab0ac67433",
+          "library": [
+            "contours.1",
+            "contours.0",
+            "contours.2"
+          ],
+          "lesson": "contours",
+          "before": [
+            "contours.0"
+          ],
+          "after": [
+            "contours.1",
+            "contours.0"
+          ]
+        },
+        {
+          "id": "q152cf761b8",
+          "library": [
+            "mirror.2",
+            "mirror.1",
+            "mirror.0"
+          ],
+          "lesson": "mirror",
+          "before": [
+            "mirror.1",
+            "mirror.0"
+          ],
+          "after": [
+            "mirror.2",
+            "mirror.1",
+            "mirror.0"
+          ]
+        },
+        {
+          "id": "q792935aa81",
+          "library": [
+            "winds.1",
+            "bearing.1",
+            "winds.2"
+          ],
+          "lesson": "winds",
+          "before": [
+            "winds.0"
+          ],
+          "after": [
+            "winds.1",
+            "winds.0"
+          ]
+        },
+        {
+          "id": "q6783f2876b",
+          "library": [
+            "trend.0",
+            "scale.1"
+          ],
+          "lesson": "trend",
+          "before": [],
+          "after": [
+            "trend.0"
+          ]
+        },
+        {
+          "id": "qbbe0ba80b4",
+          "library": []
+        },
+        {
+          "id": "q0999c7efd4",
+          "library": [
+            "scale.2",
+            "shutter.2",
+            "shutter.1"
+          ],
+          "lesson": "shutter",
+          "before": [
+            "shutter.1"
+          ],
+          "after": [
+            "shutter.2",
+            "shutter.1"
+          ]
+        },
+        {
+          "id": "q46773fff18",
+          "library": [
+            "bearing.1",
+            "framing.0",
+            "winds.2"
+          ],
+          "lesson": "bearing",
+          "before": [],
+          "after": [
+            "bearing.1"
+          ]
+        },
+        {
+          "id": "q35f360d755",
+          "library": [
+            "mixing.1",
+            "prism.1",
+            "mixing.2"
+          ],
+          "lesson": "mixing",
+          "before": [
+            "mixing.0"
+          ],
+          "after": [
+            "mixing.1",
+            "mixing.0"
+          ]
+        },
+        {
+          "id": "qfb5f44142f",
+          "library": []
+        },
+        {
+          "id": "q8d77734e21",
+          "library": [
+            "phases.1",
+            "phases.0",
+            "eclipse.2"
+          ]
+        },
+        {
+          "id": "q11c7c93e8c",
+          "library": [],
+          "lesson": "scale",
+          "before": [],
+          "after": []
+        },
+        {
+          "id": "q23563a20b3",
+          "library": []
+        },
+        {
+          "id": "q74bf264bd3",
+          "library": [
+            "mirror.0",
+            "mirror.2",
+            "mirror.1"
+          ],
+          "lesson": "mirror",
+          "before": [],
+          "after": [
+            "mirror.0"
+          ]
+        },
+        {
+          "id": "qde1cafcc5c",
+          "library": [
+            "eclipse.2",
+            "eclipse.1",
+            "phases.0"
+          ],
+          "lesson": "eclipse",
+          "before": [
+            "eclipse.1"
+          ],
+          "after": [
+            "eclipse.2",
+            "eclipse.1"
+          ]
+        },
+        {
+          "id": "q7d8f613710",
+          "library": [
+            "rotation.1",
+            "rotation.0",
+            "rotation.2"
+          ],
+          "lesson": "rotation",
+          "before": [
+            "rotation.0"
+          ],
+          "after": [
+            "rotation.1",
+            "rotation.0"
+          ]
+        },
+        {
+          "id": "qe25191b3c9",
+          "library": []
+        },
+        {
+          "id": "q6a063c2f82",
+          "library": [
+            "trend.1",
+            "baseline.2",
+            "trend.0"
+          ],
+          "lesson": "trend",
+          "before": [
+            "trend.0"
+          ],
+          "after": [
+            "trend.1",
+            "trend.0"
+          ]
+        },
+        {
+          "id": "q70f94d54b4",
+          "library": [
+            "contours.0",
+            "scale.2",
+            "contours.2"
+          ],
+          "lesson": "contours",
+          "before": [],
+          "after": [
+            "contours.0"
+          ]
+        },
+        {
+          "id": "q3e5afdf6a7",
+          "library": [
+            "rates.0",
+            "rates.2",
+            "baseline.0"
+          ],
+          "lesson": "rates",
+          "before": [],
+          "after": [
+            "rates.0"
+          ]
+        },
+        {
+          "id": "q409a225c3d",
+          "library": [
+            "mixing.1",
+            "mixing.2",
+            "mixing.0"
+          ],
+          "lesson": "mixing",
+          "before": [
+            "mixing.1",
+            "mixing.0"
+          ],
+          "after": [
+            "mixing.1",
+            "mixing.2",
+            "mixing.0"
+          ]
+        },
+        {
+          "id": "q55e3662141",
+          "library": []
+        },
+        {
+          "id": "q6372fdd5a1",
+          "library": [
+            "aperture.1"
+          ],
+          "lesson": "aperture",
+          "before": [],
+          "after": [
+            "aperture.1"
+          ]
+        },
+        {
+          "id": "qf856fc5ce5",
+          "library": [
+            "rates.1",
+            "rates.2",
+            "baseline.2"
+          ],
+          "lesson": "rates",
+          "before": [
+            "rates.0"
+          ],
+          "after": [
+            "rates.1",
+            "rates.0"
+          ]
+        },
+        {
+          "id": "q8cbcf27516",
+          "library": [
+            "aperture.2",
+            "aperture.1",
+            "shutter.0"
+          ],
+          "lesson": "aperture",
+          "before": [
+            "aperture.1",
+            "aperture.0"
+          ],
+          "after": [
+            "aperture.2",
+            "aperture.1",
+            "aperture.0"
+          ]
+        },
+        {
+          "id": "qdb72054958",
+          "library": [
+            "mirror.2",
+            "mirror.1",
+            "mirror.0"
+          ],
+          "lesson": "mirror",
+          "before": [
+            "mirror.0"
+          ],
+          "after": [
+            "mirror.1",
+            "mirror.0"
+          ]
+        },
+        {
+          "id": "qb00cba6556",
+          "library": []
+        },
+        {
+          "id": "qd0790115df",
+          "library": []
+        },
+        {
+          "id": "q7488a63a62",
+          "library": [
+            "bearing.1",
+            "winds.0",
+            "bearing.0"
+          ],
+          "lesson": "winds",
+          "before": [],
+          "after": [
+            "winds.0"
+          ]
+        },
+        {
+          "id": "q8a3e43587f",
+          "library": [
+            "phases.1",
+            "phases.0",
+            "eclipse.2"
+          ],
+          "lesson": "phases",
+          "before": [
+            "phases.0"
+          ],
+          "after": [
+            "phases.1",
+            "phases.0"
+          ]
+        },
+        {
+          "id": "q3ea91d1786",
+          "library": [
+            "framing.2",
+            "framing.0",
+            "framing.1"
+          ],
+          "lesson": "framing",
+          "before": [
+            "framing.0",
+            "framing.1"
+          ],
+          "after": [
+            "framing.2",
+            "framing.0",
+            "framing.1"
+          ]
+        },
+        {
+          "id": "qce9920ee31",
+          "library": [],
+          "lesson": "framing",
+          "before": [],
+          "after": []
+        },
+        {
+          "id": "q1b34a61a63",
+          "library": [
+            "rotation.1",
+            "rotation.0",
+            "rotation.2"
+          ],
+          "lesson": "rotation",
+          "before": [
+            "rotation.0"
+          ],
+          "after": [
+            "rotation.1",
+            "rotation.0"
+          ]
+        },
+        {
+          "id": "q70aea1da0f",
+          "library": [
+            "rates.1",
+            "baseline.0",
+            "rates.0"
+          ],
+          "lesson": "rates",
+          "before": [
+            "rates.0"
+          ],
+          "after": [
+            "rates.1",
+            "rates.0"
+          ]
+        }
+      ]
+    }
+  },
+  "previews": {
+    "find": {
+      "counts": {
+        "visual": 224,
+        "text": 259
+      },
+      "blind_pairs": 0,
+      "sequence_sha256": "ff2c0c7ac4b18f23d80117d3a9dc8ff5deadcbc26d0cfb51227551f25ef3a177"
+    },
+    "discovery": {
+      "counts": {
+        "visual": 281,
+        "text": 230
+      },
+      "blind_pairs": 164,
+      "sequence_sha256": "9c5bd1dbfa24c117ede9a52f23fc84e28fe6239300b85c87555a181cb54a2d64"
+    }
+  },
+  "sha256": {
+    "learning/server.py": "7e23d32ca4a5f7ce3459e5d6de30625fa3eadb77223d6aec099baa337633db0f",
+    "learning/lookup.py": "87813fce6f9e4e968bde077a59258be36fafe1b35aa4d15a05be3ffe028212a3",
+    "learning/find.py": "e1abf8c7c50e9fb332e0795e366b4bc6e9cf70e269212c122f5e857f9c9cf5e3",
+    "learning/encoding.py": "c16dc76aa2d7924e5b30e4a8be68c7cb6d55f1e696299ef9e73d023325c7c0b4",
+    "content/catalog.json": "5bd87fe074391d2069a310b0b967c1c8fbb0d1476bb1e626ea1589e2fc2f5d8a",
+    "content/moments.json": "cda9e0809b58ce18ec9b202d8a191b9a8a7b7ac26af1e3bd86533cec43187532",
+    "evals/profiles/search_flow.py": "e4cb06b0854b816a3a235776909e3690cd93de3f1aeb6d2d02ac860868b65886",
+    "evals/find/probes/test.json": "68c881d1a724b5cd981bc3e1ace7609c86396d1f33a954305b4d43d57b7aeebe",
+    "evals/find/results/test.json": "deeab7706470bd2e7323d86fb0faf0f3afce6a4510a6a5e37027a9be0e4327b6",
+    "evals/discovery/queries.json": "1a5a9beee01bebe48395b82f7e417cff5072080b4d9caa513941d05c55ed73da",
+    "evals/discovery/results.json": "6c3dc6781607dd8e7767e0864062e9acf1e2e6d53a9c4efcd6c3f5bdee835528",
+    "learning/excerpts.py": "554726f2091123ba3c8474e9b02d873cd37333669139f38ee6bf051b311e5cf2",
+    "content/excerpts.json": "9b8d76de8bd8dec54d3de97908d65f40703e80118d4d25f4605180bbbe7a2cd4",
+    "evals/excerpts/seal.json": "078731081b369d484ebb91793802148386923a8e80aff377a89d08011ed7fa4e"
+  },
+  "timing": {
+    "calls": 686,
+    "median_ms": 58.11,
+    "p95_ms": 83.49
+  }
+}

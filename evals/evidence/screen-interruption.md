@@ -1,0 +1,7 @@
+# Recovery of the second development check
+
+The runner recorded eight rows and stopped when the API returned an incomplete response to the ninth example. It had already scheduled a tenth example in the same two-worker batch. There is no receipt or saved outcome for the tenth. The two cases are the good and faulty aperture explanations. No subsequent pair could have been submitted. The first eight rows used seven model requests. The negative question was stopped locally.
+
+Reserve two calls for the interrupted pair. Record the first as incomplete and the second as unknown. Neither counts as an accepted example or a verified rejection. Do not resubmit either. Run only cases eleven to twenty-two, with an allowance of eighteen calls. Log any further missing results and distinguish them from a model verdict. No change to the two prompts, controls, original thresholds or model. The original runner's count of accepted items alone cannot certify a missing rejection. Report the partial result as such.
+
+A decision about the replay check needs new evidence of whether a reversed relationship slips through. Independently test four previously unused topics with a correct three-step explanation and a reversed relationship in each, without repeating either lost input. Require all four faulty variants to be rejected by an actual verdict and at least two intact examples retained. Any lost verdict makes this extra check inconclusive. Limit the extra check to eight requests with no retries. Record this separately from the main pass and the frozen results.

@@ -1,0 +1,102 @@
+{
+  "protocol_version": 1,
+  "dataset": {
+    "name": "ASSISTments 2009-2010 skill-builder (corrected, one row per student-problem)",
+    "page": "https://sites.google.com/site/assistmentsdata/home/2009-2010-assistment-data/skill-builder-data-2009-2010",
+    "terms": "https://sites.google.com/site/assistmentsdata/termsofuseforusingdata",
+    "download": "https://drive.usercontent.google.com/download?id=1NNXHFRxcArrU0ZJSb9BIL56vmUt5FhlE&export=download&confirm=t",
+    "path": ".local/knowledge/raw/skill_builder_2009_corrected.csv",
+    "bytes": 64412812,
+    "sha256": "162ef8d2d28bcbfea6591a282994062bd8d5eaa00636544292a0d268dca6e5da"
+  },
+  "split": {
+    "salt": "lms-kallu-kt-2026-12-18",
+    "train_below": 60,
+    "dev_below": 80
+  },
+  "temporal_cut_quantile": 0.7,
+  "oof_folds": 5,
+  "priors": {
+    "skill_m": 20
+  },
+  "elo": {
+    "a": 0.05
+  },
+  "gru": {
+    "emb": 16,
+    "head": 32,
+    "batch_learners": 32,
+    "weight_decay": 1e-05,
+    "max_epochs": 20,
+    "patience": 2,
+    "seed": 0
+  },
+  "lr": {
+    "max_iter": 3000
+  },
+  "history_bins": [
+    0,
+    1,
+    5,
+    20,
+    100
+  ],
+  "bootstrap": {
+    "n": 2000,
+    "seed": 7
+  },
+  "nc_seed": 11,
+  "dev_grid": {
+    "item_k": [
+      5,
+      20
+    ],
+    "C": [
+      0.1,
+      1.0,
+      10.0
+    ],
+    "elo_K": [
+      0.2,
+      0.4,
+      0.8,
+      1.6,
+      3.2
+    ],
+    "gru_hidden": [
+      32,
+      64
+    ],
+    "gru_lr": [
+      0.01,
+      0.003,
+      0.001
+    ]
+  },
+  "decisions": {
+    "personal_value_min_nats": 0.005,
+    "neural_over_logistic_min_nats": 0.003,
+    "calibration_slope_range": [
+      0.9,
+      1.1
+    ],
+    "nc1_max_gain_over_item_nats": 0.002,
+    "nc2_tolerance_nats": 0.001
+  },
+  "dev_stop": {
+    "max_rounds": 3,
+    "min_improvement_nats": 0.0005
+  },
+  "nc2_supplement_seeds": [
+    100,
+    101,
+    102,
+    103,
+    104,
+    105,
+    106,
+    107,
+    108,
+    109
+  ]
+}

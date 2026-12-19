@@ -1,0 +1,12 @@
+{
+  "utc": "2026-12-18T11:44:22.000346+00:00",
+  "sha256": {
+    "evals/challenger/features.py": "97ff832115e6156af8c9d20b009741b9dbd879a326a5649615c09eb528c5b9e6",
+    "evals/evidence/advance-registration.md": "86b15ceb79267a55c8db221aaabca643f065d270815a48a0313b3fa689ec32d6"
+  },
+  "identical_dev_metrics": true,
+  "compared": [
+    "dev-2026-12-18T112732+0000.json",
+    "dev-2026-12-18T114407+0000.json"
+  ]
+}

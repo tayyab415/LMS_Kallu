@@ -1,0 +1,134 @@
+{
+  "note": "Use zero-based indices 249 and 9749 of 10000 sorted draws. The archived upper endpoint at 974 was the 9.75th percentile. Disregard old interval_hits.",
+  "panel": {
+    "paired": {
+      "original": {
+        "by_lesson": {
+          "gp.1": 0,
+          "gp.2": -1,
+          "gp.3": 0,
+          "mock.1": -1,
+          "mock.2": -1,
+          "mock.3": 1,
+          "threeblue.1": 1,
+          "threeblue.2": -2,
+          "threeblue.3": 0
+        },
+        "exact_two_sided": 0.53125,
+        "interval_hits": [
+          -9,
+          2
+        ],
+        "lessons": 9,
+        "losses": 6,
+        "n": 36,
+        "net": -3,
+        "wins": 3
+      },
+      "screened": {
+        "by_lesson": {
+          "gp.1": 0,
+          "gp.2": 0,
+          "gp.3": 0,
+          "mock.1": -1,
+          "mock.2": -1,
+          "mock.3": 1,
+          "threeblue.1": 1,
+          "threeblue.2": 0,
+          "threeblue.3": 0
+        },
+        "exact_two_sided": 1.0,
+        "interval_hits": [
+          -4,
+          4
+        ],
+        "lessons": 9,
+        "losses": 2,
+        "n": 36,
+        "net": 0,
+        "wins": 2
+      }
+    },
+    "passes": {
+      "candidate": 3,
+      "original": 6,
+      "screened": 3
+    },
+    "qualified": [
+      "r1",
+      "r2"
+    ],
+    "sha256": "6d67bbdbf9541d5c658035674cafc232004ab52372790212390d41a7931f3b8e",
+    "source": "panel-r1-r2.json"
+  },
+  "seen": {
+    "paired": {
+      "original": {
+        "by_lesson": {
+          "gp.2": -1,
+          "gp.4": -1,
+          "gp.6": -2,
+          "mock.2": 1,
+          "mock.4": 0,
+          "mock.6": 0,
+          "threeblue.2": 0,
+          "threeblue.4": 2,
+          "threeblue.6": -1
+        },
+        "exact_two_sided": 0.78125,
+        "interval_hits": [
+          -8,
+          5
+        ],
+        "lessons": 9,
+        "losses": 6,
+        "n": 36,
+        "net": -2,
+        "wins": 4
+      }
+    },
+    "passes": {
+      "candidate": 5,
+      "original": 7
+    },
+    "qualified": [],
+    "sha256": "f844ea585f1eab0ac869f83fa851bcb24cd5f66bce2dfbf4b23663c0315683f8",
+    "source": "seen-r1-r2.json"
+  },
+  "seen_third": {
+    "paired": {
+      "original": {
+        "by_lesson": {
+          "gp.2": -1,
+          "gp.4": -1,
+          "gp.6": -2,
+          "mock.2": 1,
+          "mock.4": 0,
+          "mock.6": 0,
+          "threeblue.2": 0,
+          "threeblue.4": 2,
+          "threeblue.6": -1
+        },
+        "exact_two_sided": 0.78125,
+        "interval_hits": [
+          -8,
+          5
+        ],
+        "lessons": 9,
+        "losses": 6,
+        "n": 36,
+        "net": -2,
+        "wins": 4
+      }
+    },
+    "passes": {
+      "candidate": 5,
+      "original": 7
+    },
+    "qualified": [
+      "r3"
+    ],
+    "sha256": "ca64027664e12f07db7529ba1d06cf589d69344c0933affd66612c1ee9dcc8d1",
+    "source": "seen-r1-r2-r3.json"
+  }
+}

@@ -1,0 +1,650 @@
+[
+  {
+    "id": "p2-006",
+    "lesson": "gp-b3",
+    "language": "en",
+    "q": "How do I apply a continuity correction to a binomial upper tail?",
+    "first": null,
+    "cue": null,
+    "why": "The approximation conditions appear, but no discrete cutoff is adjusted for a tail probability."
+  },
+  {
+    "id": "p2-014",
+    "lesson": "gp-b3",
+    "language": "en",
+    "q": "Why can we still use symmetry with the extra z squared in the variance integral?",
+    "first": 298,
+    "cue": 301,
+    "why": "The squared factor is even, just like the exponential it multiplies."
+  },
+  {
+    "id": "p2-028",
+    "lesson": "tb-b3",
+    "language": "hi",
+    "q": "पहिए का निशान फिसलती वस्तु के साथ रखने के लिए क्या पहिए की चाल बदलनी पड़ेगी?",
+    "first": 123,
+    "cue": 126,
+    "why": "The mark stays with the slider when the wheel turns at a uniform rate."
+  },
+  {
+    "id": "p2-052",
+    "lesson": "tb-b4",
+    "language": "hi",
+    "q": "लाल पड़ोसियों की गिनती में हर लाल कोना तीन बार क्यों जुड़ता है?",
+    "first": 99,
+    "cue": 101,
+    "why": "A red corner enters the tally through all three of its neighbors."
+  },
+  {
+    "id": "p2-026",
+    "lesson": "gp-b4",
+    "language": "hi",
+    "q": "गामा समाकलन में एक्स की घात से गामा का पैरामीटर कैसे निकालते हैं?",
+    "first": 141,
+    "cue": 144,
+    "why": "The gamma parameter is one more than the power of x."
+  },
+  {
+    "id": "p2-002",
+    "lesson": "tb-b3",
+    "language": "en",
+    "q": "After balancing the two energies, how does the slider's speed depend on its vertical drop?",
+    "first": 83,
+    "cue": 85,
+    "why": "Equating the energy loss to kinetic energy gives a square-root dependence on the drop."
+  },
+  {
+    "id": "p2-065",
+    "lesson": "tb-b3",
+    "language": "en",
+    "q": "In the optics analogy, what quantity does the light ray minimize?",
+    "first": 66,
+    "cue": 67,
+    "why": "The optical principle selects the route with the least travel time."
+  },
+  {
+    "id": "p2-009",
+    "lesson": "tb-b3",
+    "language": "hi",
+    "q": "पहिए के व्यास से साइन थीटा बटा रूट वाई का स्थिर मान कैसे मिलेगा?",
+    "first": 114,
+    "cue": 116,
+    "why": "For diameter D, the fixed ratio is 1/sqrt(D)."
+  },
+  {
+    "id": "p2-022",
+    "lesson": "gp-b4",
+    "language": "hinglish",
+    "q": "Characteristic function ke liye MGF mein t ki jagah kya rakhna hai?",
+    "first": 161,
+    "cue": 165,
+    "why": "Each occurrence of t is replaced by the imaginary unit times t."
+  },
+  {
+    "id": "p2-007",
+    "lesson": "tb-b3",
+    "language": "hinglish",
+    "q": "Snell ka rule lagate waqt sine theta ko kis quantity se divide kiya?",
+    "first": 81,
+    "cue": 82,
+    "why": "The denominator is the speed at which light travels in that medium."
+  },
+  {
+    "id": "p2-071",
+    "lesson": "gp-b3",
+    "language": "hinglish",
+    "q": "Normal curve ke inflection points mean se kitni door hote hain?",
+    "first": null,
+    "cue": null,
+    "why": "The shape and peak are described without locating a change of curvature."
+  },
+  {
+    "id": "p2-064",
+    "lesson": "gp-b4",
+    "language": "en",
+    "q": "How can I invert the characteristic function to recover the original density?",
+    "first": null,
+    "cue": null,
+    "why": "The characteristic function is derived in the forward direction only. No inversion is worked out."
+  },
+  {
+    "id": "p2-041",
+    "lesson": "tb-b4",
+    "language": "hinglish",
+    "q": "Agar poora cube red ho toh doosra prisoner har baar kaunsa square chunega?",
+    "first": 50,
+    "cue": 53,
+    "why": "Red stands for square zero, so an entirely red cube always gives that guess."
+  },
+  {
+    "id": "p2-037",
+    "lesson": "tb-b4",
+    "language": "hi",
+    "q": "चार खानों के लिए जीत पक्की करने वाली कुल कितनी अलग रंग योजनाएँ हैं?",
+    "first": null,
+    "cue": null,
+    "why": "A four-dimensional coloring is shown, but no count of all winning colorings is given."
+  },
+  {
+    "id": "p2-020",
+    "lesson": "gp-b3",
+    "language": "hi",
+    "q": "सामान्य घनत्व के सूत्र में एक्स का दायरा कहाँ से कहाँ तक है?",
+    "first": 80,
+    "cue": 81,
+    "why": "The range of x runs from negative infinity to positive infinity."
+  },
+  {
+    "id": "p2-069",
+    "lesson": "tb-b4",
+    "language": "hi",
+    "q": "तीन सिक्कों के भारित जोड़ में किस संख्या से भाग देकर शेष लेते हैं?",
+    "first": 59,
+    "cue": 59,
+    "why": "The weighted sum in this trial is reduced modulo three."
+  },
+  {
+    "id": "p2-044",
+    "lesson": "gp-b4",
+    "language": "en",
+    "q": "Why does the quadratic term turn negative in the characteristic function?",
+    "first": 167,
+    "cue": 169,
+    "why": "Squaring the imaginary unit introduces the minus sign."
+  },
+  {
+    "id": "p2-030",
+    "lesson": "tb-b3",
+    "language": "hinglish",
+    "q": "Arc length ko integrate karke cycloid par total travel time kaise nikalun?",
+    "first": null,
+    "cue": null,
+    "why": "The curve and its motion are described without evaluating a travel-time integral along it."
+  },
+  {
+    "id": "p2-042",
+    "lesson": "gp-b4",
+    "language": "hi",
+    "q": "मानक सामान्य सारणी में ऋणात्मक ज़ेड का बायाँ क्षेत्रफल कैसे पढ़ते हैं?",
+    "first": null,
+    "cue": null,
+    "why": "A later use of areas is mentioned, but no negative-score table lookup is demonstrated."
+  },
+  {
+    "id": "p2-061",
+    "lesson": "tb-b4",
+    "language": "hinglish",
+    "q": "Hamming code mein parity bits ko kin positions par rakhna hai?",
+    "first": null,
+    "cue": null,
+    "why": "The code family is named without a rule for positioning its check bits."
+  },
+  {
+    "id": "p2-056",
+    "lesson": "gp-b4",
+    "language": "hi",
+    "q": "एक्स को तीन गुना करने पर उसके एमजीएफ का सूत्र कैसे बदलेगा?",
+    "first": null,
+    "cue": null,
+    "why": "The lesson derives the original variable's MGF without working through a threefold rescaling."
+  },
+  {
+    "id": "p2-008",
+    "lesson": "gp-b3",
+    "language": "hinglish",
+    "q": "Gamma function ki value one half par kya hoti hai?",
+    "first": 154,
+    "cue": 155,
+    "why": "Gamma at one half equals the square root of pi."
+  },
+  {
+    "id": "p2-046",
+    "lesson": "tb-b3",
+    "language": "hinglish",
+    "q": "Similar triangles se PC ki length ko diameter aur theta se kaise likhen?",
+    "first": 112,
+    "cue": 114,
+    "why": "Multiplying the diameter by sin(theta) gives the segment length."
+  },
+  {
+    "id": "p2-033",
+    "lesson": "tb-b4",
+    "language": "hi",
+    "q": "यादृच्छिक बिसात पर भारित जोड़ वाली चाल की सफलता का सटीक प्रतिशत क्या है?",
+    "first": null,
+    "cue": null,
+    "why": "The weighted strategy gets a qualitative assessment on random layouts without a numerical success rate."
+  },
+  {
+    "id": "p2-058",
+    "lesson": "tb-b3",
+    "language": "en",
+    "q": "How does sliding friction change the fastest chute's starting slope?",
+    "first": null,
+    "cue": null,
+    "why": "The descent uses conservation of mechanical energy without any friction model."
+  },
+  {
+    "id": "p2-036",
+    "lesson": "gp-b4",
+    "language": "hi",
+    "q": "माध्य पाने के लिए एमजीएफ के पहले अवकलज में टी का कौन सा मान रखते हैं?",
+    "first": 189,
+    "cue": 190,
+    "why": "The first derivative is evaluated at zero to obtain the mean."
+  },
+  {
+    "id": "p2-048",
+    "lesson": "tb-b3",
+    "language": "en",
+    "q": "Where is the instantaneous pivot when the wheel rolls along the ceiling?",
+    "first": 106,
+    "cue": 107,
+    "why": "The point of contact with the ceiling acts as the pivot at that instant."
+  },
+  {
+    "id": "p2-025",
+    "lesson": "tb-b3",
+    "language": "hi",
+    "q": "प्रकाश की चाल में बदलाव को सतत बनाने के लिए काँच की परतें कैसी रखनी होंगी?",
+    "first": 87,
+    "cue": 89,
+    "why": "The limiting model uses infinitely many layers of vanishing thickness."
+  },
+  {
+    "id": "p2-017",
+    "lesson": "tb-b4",
+    "language": "en",
+    "q": "Starting at 010, which two coins can each take me to red?",
+    "first": 67,
+    "cue": 68,
+    "why": "Coins 1 and 2 offer separate moves to red, while coin 0 keeps the state green."
+  },
+  {
+    "id": "p2-054",
+    "lesson": "tb-b3",
+    "language": "en",
+    "q": "How can I calculate the rolling circle's radius from the destination coordinates?",
+    "first": null,
+    "cue": null,
+    "why": "The proof uses a fixed wheel diameter without solving for a wheel that fits specific endpoints."
+  },
+  {
+    "id": "p2-070",
+    "lesson": "gp-b3",
+    "language": "hinglish",
+    "q": "Integration by parts se normal ka fourth central moment kaise nikalte hain?",
+    "first": null,
+    "cue": null,
+    "why": "The worked moments stop at variance. There is no fourth-moment calculation by parts."
+  },
+  {
+    "id": "p2-038",
+    "lesson": "gp-b4",
+    "language": "hi",
+    "q": "एमजीएफ के समाकलन में डीएक्स की जगह डीज़ेड का कौन सा गुणज आता है?",
+    "first": 36,
+    "cue": 38,
+    "why": "The change of variable replaces dx with sigma times dz."
+  },
+  {
+    "id": "p2-005",
+    "lesson": "gp-b3",
+    "language": "en",
+    "q": "What multiplier appears when reducing gamma of three halves to gamma of one half?",
+    "first": 358,
+    "cue": 360,
+    "why": "The recurrence puts one half in front of the remaining gamma factor."
+  },
+  {
+    "id": "p2-062",
+    "lesson": "gp-b4",
+    "language": "en",
+    "q": "How do I get the third raw moment by differentiating the normal MGF?",
+    "first": null,
+    "cue": null,
+    "why": "The differentiation example ends with the second moment and variance."
+  },
+  {
+    "id": "p2-045",
+    "lesson": "tb-b4",
+    "language": "en",
+    "q": "How do I use the XOR of heads-up square numbers to pick my flip on the full board?",
+    "first": null,
+    "cue": null,
+    "why": "The full-board construction is deferred elsewhere. There is no XOR selection rule here."
+  },
+  {
+    "id": "p2-019",
+    "lesson": "gp-b3",
+    "language": "hinglish",
+    "q": "Variance nikalte waqt t ko root t se divide karne par kaunsi power bachi?",
+    "first": 346,
+    "cue": 347,
+    "why": "Dividing t by its square root leaves t to the positive one-half power."
+  },
+  {
+    "id": "p2-013",
+    "lesson": "tb-b4",
+    "language": "hinglish",
+    "q": "Ek n-dimensional cube mein har vertex ke kitne direct neighbors hote hain?",
+    "first": 109,
+    "cue": 111,
+    "why": "There is one adjacent vertex for each of the n possible bit flips."
+  },
+  {
+    "id": "p2-068",
+    "lesson": "gp-b4",
+    "language": "hinglish",
+    "q": "Standard normal ki MGF mein e ki kaunsi power bachti hai?",
+    "first": 295,
+    "cue": 303,
+    "why": "After substituting the standard parameters, the exponent simplifies to t squared over two."
+  },
+  {
+    "id": "p2-039",
+    "lesson": "gp-b3",
+    "language": "en",
+    "q": "Which special function helps integrate the positive half of the bell curve?",
+    "first": 120,
+    "cue": 122,
+    "why": "The instructor chooses the gamma function for the integral over positive z."
+  },
+  {
+    "id": "p2-021",
+    "lesson": "tb-b3",
+    "language": "hi",
+    "q": "गैलीलियो ने सबसे तेज़ उतरने के लिए किस आकृति का हिस्सा सुझाया था?",
+    "first": 36,
+    "cue": 37,
+    "why": "Galileo's proposed path was part of a circle."
+  },
+  {
+    "id": "p2-047",
+    "lesson": "gp-b4",
+    "language": "hinglish",
+    "q": "Square complete karne ke baad integral ko gamma ke bina kaise solve karun?",
+    "first": null,
+    "cue": null,
+    "why": "The worked evaluation uses gamma and gives no alternative way to finish the integral."
+  },
+  {
+    "id": "p2-060",
+    "lesson": "tb-b4",
+    "language": "hinglish",
+    "q": "Cube ke corners ko color karna Sudoku jaisa kyun hai?",
+    "first": 87,
+    "cue": 88,
+    "why": "In both tasks, specified groups must contain every allowed value."
+  },
+  {
+    "id": "p2-043",
+    "lesson": "tb-b4",
+    "language": "hi",
+    "q": "दो सिक्कों में दूसरा पहले से सही इशारा दे रहा हो तो किसे पलटें?",
+    "first": 29,
+    "cue": 33,
+    "why": "The first coin can absorb the compulsory flip while the second keeps its message."
+  },
+  {
+    "id": "p2-029",
+    "lesson": "tb-b4",
+    "language": "en",
+    "q": "For 64 squares, does passing the counting test prove a winning strategy exists?",
+    "first": 117,
+    "cue": 119,
+    "why": "The test rules out some board sizes but cannot establish that a 64-square strategy works."
+  },
+  {
+    "id": "p2-018",
+    "lesson": "gp-b3",
+    "language": "hi",
+    "q": "माध्य के हिसाब में ज़ेड से गुणा करने पर फलन सम रहा या विषम हुआ?",
+    "first": 204,
+    "cue": 210,
+    "why": "The extra factor of z makes the first integrand odd."
+  },
+  {
+    "id": "p2-016",
+    "lesson": "tb-b4",
+    "language": "hinglish",
+    "q": "Coin puzzle ka logic kis error correction code se milta hai?",
+    "first": 14,
+    "cue": 17,
+    "why": "The shared intuition is specifically linked to Hamming codes."
+  },
+  {
+    "id": "p2-010",
+    "lesson": "tb-b4",
+    "language": "en",
+    "q": "Why does flipping one coin take us to an adjacent corner of the square?",
+    "first": 36,
+    "cue": 38,
+    "why": "A flip alters only one coordinate, so the new corner is adjacent."
+  },
+  {
+    "id": "p2-055",
+    "lesson": "gp-b4",
+    "language": "en",
+    "q": "Which common factor is pulled out of the exponent before completing the square?",
+    "first": 72,
+    "cue": 72,
+    "why": "The instructor factors out negative one half before rearranging the quadratic."
+  },
+  {
+    "id": "p2-032",
+    "lesson": "tb-b4",
+    "language": "hinglish",
+    "q": "Agar warden baad mein ek extra coin palat de toh original message kaise recover karein?",
+    "first": null,
+    "cue": null,
+    "why": "The warden chooses the starting layout. No procedure corrects a second flip after encoding."
+  },
+  {
+    "id": "p2-001",
+    "lesson": "tb-b3",
+    "language": "hinglish",
+    "q": "Cycloid draw karne ke liye rolling wheel par dot kahan lagana hai?",
+    "first": 95,
+    "cue": 95,
+    "why": "The tracing point lies on the wheel's outer rim."
+  },
+  {
+    "id": "p2-072",
+    "lesson": "tb-b4",
+    "language": "en",
+    "q": "What was the actual tally of red neighbors for the example coloring?",
+    "first": 98,
+    "cue": 100,
+    "why": "The sample totals twelve red-neighbor appearances, while a valid coloring would yield eight."
+  },
+  {
+    "id": "p2-057",
+    "lesson": "gp-b3",
+    "language": "en",
+    "q": "How can I normalize the bell curve by squaring the integral and switching to polar coordinates?",
+    "first": null,
+    "cue": null,
+    "why": "The area proof uses a gamma integral and never forms a double integral in polar coordinates."
+  },
+  {
+    "id": "p2-023",
+    "lesson": "gp-b3",
+    "language": "hi",
+    "q": "घनत्व वक्र का क्षेत्रफल निकालते समय हर का सिग्मा कहाँ गया?",
+    "first": 104,
+    "cue": 114,
+    "why": "The two scale factors cancel after the change of variable."
+  },
+  {
+    "id": "p2-053",
+    "lesson": "gp-b3",
+    "language": "hinglish",
+    "q": "Normal approximation lagane ke liye p aur q ke size par kya shart hai?",
+    "first": 74,
+    "cue": 75,
+    "why": "The condition on the two probabilities is that neither should be too small."
+  },
+  {
+    "id": "p2-066",
+    "lesson": "gp-b4",
+    "language": "en",
+    "q": "Why can we take the exponential involving sigma squared and t squared outside the z integral?",
+    "first": 86,
+    "cue": 95,
+    "why": "That factor contains no z, so it is constant for this integration."
+  },
+  {
+    "id": "p2-024",
+    "lesson": "gp-b4",
+    "language": "en",
+    "q": "Which two terms make up the second raw moment before we subtract the squared mean?",
+    "first": 242,
+    "cue": 252,
+    "why": "Evaluating the second derivative gives the sum of mu squared and sigma squared."
+  },
+  {
+    "id": "p2-050",
+    "lesson": "tb-b4",
+    "language": "en",
+    "q": "How does the counting proof change if skipping a flip is allowed?",
+    "first": null,
+    "cue": null,
+    "why": "The argument requires exactly one move and never counts the option to stay put."
+  },
+  {
+    "id": "p2-003",
+    "lesson": "gp-b3",
+    "language": "hi",
+    "q": "माध्य से एक मानक विचलन के भीतर कितने प्रतिशत मान आते हैं?",
+    "first": null,
+    "cue": null,
+    "why": "The lesson checks the total area without finding the share inside a one-deviation interval."
+  },
+  {
+    "id": "p2-034",
+    "lesson": "tb-b3",
+    "language": "hinglish",
+    "q": "Do glass layers ke beech total internal reflection ka critical angle kaise nikalein?",
+    "first": null,
+    "cue": null,
+    "why": "The discussion of refraction never derives a threshold for total internal reflection."
+  },
+  {
+    "id": "p2-027",
+    "lesson": "gp-b4",
+    "language": "hi",
+    "q": "म्यू और सिग्मा के किन मानों पर एक्स और मानकीकृत ज़ेड बराबर हो जाते हैं?",
+    "first": 281,
+    "cue": 282,
+    "why": "The two variables coincide when mu is zero and sigma is one."
+  },
+  {
+    "id": "p2-012",
+    "lesson": "tb-b3",
+    "language": "hi",
+    "q": "अगर कण को शुरुआत में धक्का दें तो सबसे तेज़ वक्र कैसे बदलेगा?",
+    "first": null,
+    "cue": null,
+    "why": "The energy balance uses the vertical drop alone. An initial push is never considered."
+  },
+  {
+    "id": "p2-051",
+    "lesson": "gp-b3",
+    "language": "en",
+    "q": "How do we write x in terms of z when deriving the mean?",
+    "first": 185,
+    "cue": 189,
+    "why": "Solving for the original variable gives sigma times z plus mu."
+  },
+  {
+    "id": "p2-011",
+    "lesson": "gp-b3",
+    "language": "hinglish",
+    "q": "Variance ke formula mein x bar ka kya matlab hai?",
+    "first": 265,
+    "cue": 269,
+    "why": "The bar over x denotes the mean used to center the variable."
+  },
+  {
+    "id": "p2-040",
+    "lesson": "tb-b3",
+    "language": "hinglish",
+    "q": "Cycloid ki tangent ko extend karo toh wheel par doosra intersection kahan milega?",
+    "first": 109,
+    "cue": 111,
+    "why": "The inscribed right triangle places the other intersection at the wheel's lowest point."
+  },
+  {
+    "id": "p2-004",
+    "lesson": "gp-b4",
+    "language": "hinglish",
+    "q": "p se z minus sigma t nikalte waqt do se multiply karne ke baad kya kiya?",
+    "first": 110,
+    "cue": 112,
+    "why": "When isolating the shifted expression, the next operation after multiplying by two is a square root."
+  },
+  {
+    "id": "p2-015",
+    "lesson": "tb-b4",
+    "language": "hi",
+    "q": "चार आयामों वाले घन को तीन आयामों में दिखाने पर कौन सी जानकारी बची रहती है?",
+    "first": 124,
+    "cue": 125,
+    "why": "The projection preserves which vertices are connected by which edges."
+  },
+  {
+    "id": "p2-059",
+    "lesson": "gp-b4",
+    "language": "hinglish",
+    "q": "MGF ka log lekar normal ke cumulants kaise nikalte hain?",
+    "first": null,
+    "cue": null,
+    "why": "The example uses derivatives of the MGF itself. It never takes a logarithm to obtain cumulants."
+  },
+  {
+    "id": "p2-031",
+    "lesson": "tb-b3",
+    "language": "hi",
+    "q": "एक ही साइक्लॉइड पर अलग ऊँचाइयों से छोड़े गए कण नीचे कब पहुँचते हैं?",
+    "first": null,
+    "cue": null,
+    "why": "The wheel challenge follows one slider and never compares arrival times from different starting heights."
+  },
+  {
+    "id": "p2-067",
+    "lesson": "tb-b3",
+    "language": "en",
+    "q": "Why can't we just fix two endpoints in the time versus angle plot?",
+    "first": 136,
+    "cue": 136,
+    "why": "The prescribed positions in physical space do not translate directly into a pair of endpoints on that plot."
+  },
+  {
+    "id": "p2-049",
+    "lesson": "gp-b4",
+    "language": "hinglish",
+    "q": "Square complete karne ke liye kaunsa term add aur subtract kiya?",
+    "first": 77,
+    "cue": 80,
+    "why": "The same product of sigma squared and t squared is added and subtracted."
+  },
+  {
+    "id": "p2-035",
+    "lesson": "gp-b3",
+    "language": "hi",
+    "q": "विचरण से मानक विचलन कैसे निकालते हैं?",
+    "first": 383,
+    "cue": 384,
+    "why": "The required operation on the variance is a square root."
+  },
+  {
+    "id": "p2-063",
+    "lesson": "gp-b3",
+    "language": "hi",
+    "q": "दो स्वतंत्र सामान्य चरों के योग का विचरण कैसे निकालते हैं?",
+    "first": null,
+    "cue": null,
+    "why": "The variance calculation concerns a single variable. No sum of independent variables is considered."
+  }
+]

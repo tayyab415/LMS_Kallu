@@ -1,0 +1,1356 @@
+{
+  "controls": {
+    "r1": {
+      "binary_correct": 9,
+      "exact": 9,
+      "grades": "c90ad2da44cb2ee3224874ec504319139c89176c4c2a7224d9a5f01ec4deebda",
+      "n": 12,
+      "packet": "29df4fcb49e741feb70bb86e8fd769adcd5fd8b29d012e0b11621c9172a95e0e",
+      "qualified": false,
+      "severe_detected": 3,
+      "severe_total": 3
+    },
+    "r2": {
+      "binary_correct": 9,
+      "exact": 9,
+      "grades": "e08bfc5fffa0c75d0173cb21a4324f5c03c5db646c2678c844a5b9e0dc41260e",
+      "n": 12,
+      "packet": "1c18c8d4c935d78dc593f6a17dfd7f2be2af0f99379635e6a3c6a3ce7d2d38e2",
+      "qualified": false,
+      "severe_detected": 3,
+      "severe_total": 3
+    },
+    "r3": {
+      "binary_correct": 10,
+      "exact": 10,
+      "grades": "64ebd9f17be86d16a07a42877d6747cd3f26391cf58e0c074f72bd12a49e5689",
+      "n": 12,
+      "packet": "35753c0a1c87b1c114d284b545b9aa4b15faeaca63f9e4bddfa9604acd24afa7",
+      "qualified": true,
+      "severe_detected": 3,
+      "severe_total": 3
+    }
+  },
+  "counts": {
+    "candidate": {
+      "all": {
+        "any_wrong": 9,
+        "by_reader": [
+          {
+            "pass": 7,
+            "weak": 20,
+            "wrong": 5
+          },
+          {
+            "pass": 17,
+            "weak": 6,
+            "wrong": 9
+          },
+          {
+            "pass": 18,
+            "weak": 7,
+            "wrong": 7
+          }
+        ],
+        "disagreement": 16,
+        "missing": 4,
+        "n": 36,
+        "useful": 5
+      },
+      "explain": {
+        "any_wrong": 5,
+        "by_reader": [
+          {
+            "pass": 4,
+            "weak": 9,
+            "wrong": 4
+          },
+          {
+            "pass": 8,
+            "weak": 4,
+            "wrong": 5
+          },
+          {
+            "pass": 9,
+            "weak": 4,
+            "wrong": 4
+          }
+        ],
+        "disagreement": 8,
+        "missing": 1,
+        "n": 18,
+        "useful": 3
+      },
+      "gp": {
+        "any_wrong": 3,
+        "by_reader": [
+          {
+            "weak": 9,
+            "wrong": 2
+          },
+          {
+            "pass": 4,
+            "weak": 4,
+            "wrong": 3
+          },
+          {
+            "pass": 4,
+            "weak": 4,
+            "wrong": 3
+          }
+        ],
+        "disagreement": 5,
+        "missing": 1,
+        "n": 12,
+        "useful": 0
+      },
+      "mock": {
+        "any_wrong": 4,
+        "by_reader": [
+          {
+            "pass": 5,
+            "weak": 5,
+            "wrong": 2
+          },
+          {
+            "pass": 6,
+            "weak": 2,
+            "wrong": 4
+          },
+          {
+            "pass": 6,
+            "weak": 3,
+            "wrong": 3
+          }
+        ],
+        "disagreement": 5,
+        "missing": 0,
+        "n": 12,
+        "useful": 3
+      },
+      "quiz": {
+        "any_wrong": 4,
+        "by_reader": [
+          {
+            "pass": 3,
+            "weak": 11,
+            "wrong": 1
+          },
+          {
+            "pass": 9,
+            "weak": 2,
+            "wrong": 4
+          },
+          {
+            "pass": 9,
+            "weak": 3,
+            "wrong": 3
+          }
+        ],
+        "disagreement": 8,
+        "missing": 3,
+        "n": 18,
+        "useful": 2
+      },
+      "threeblue": {
+        "any_wrong": 2,
+        "by_reader": [
+          {
+            "pass": 2,
+            "weak": 6,
+            "wrong": 1
+          },
+          {
+            "pass": 7,
+            "wrong": 2
+          },
+          {
+            "pass": 8,
+            "wrong": 1
+          }
+        ],
+        "disagreement": 6,
+        "missing": 3,
+        "n": 12,
+        "useful": 2
+      }
+    },
+    "original": {
+      "all": {
+        "any_wrong": 2,
+        "by_reader": [
+          {
+            "pass": 7,
+            "weak": 26,
+            "wrong": 2
+          },
+          {
+            "pass": 15,
+            "weak": 19,
+            "wrong": 1
+          },
+          {
+            "pass": 15,
+            "weak": 18,
+            "wrong": 2
+          }
+        ],
+        "disagreement": 8,
+        "missing": 1,
+        "n": 36,
+        "useful": 7
+      },
+      "explain": {
+        "any_wrong": 0,
+        "by_reader": [
+          {
+            "pass": 2,
+            "weak": 15
+          },
+          {
+            "pass": 5,
+            "weak": 12
+          },
+          {
+            "pass": 5,
+            "weak": 12
+          }
+        ],
+        "disagreement": 3,
+        "missing": 1,
+        "n": 18,
+        "useful": 2
+      },
+      "gp": {
+        "any_wrong": 2,
+        "by_reader": [
+          {
+            "pass": 4,
+            "weak": 6,
+            "wrong": 2
+          },
+          {
+            "pass": 6,
+            "weak": 5,
+            "wrong": 1
+          },
+          {
+            "pass": 6,
+            "weak": 4,
+            "wrong": 2
+          }
+        ],
+        "disagreement": 2,
+        "missing": 0,
+        "n": 12,
+        "useful": 4
+      },
+      "mock": {
+        "any_wrong": 0,
+        "by_reader": [
+          {
+            "pass": 2,
+            "weak": 10
+          },
+          {
+            "pass": 4,
+            "weak": 8
+          },
+          {
+            "pass": 4,
+            "weak": 8
+          }
+        ],
+        "disagreement": 2,
+        "missing": 0,
+        "n": 12,
+        "useful": 2
+      },
+      "quiz": {
+        "any_wrong": 2,
+        "by_reader": [
+          {
+            "pass": 5,
+            "weak": 11,
+            "wrong": 2
+          },
+          {
+            "pass": 10,
+            "weak": 7,
+            "wrong": 1
+          },
+          {
+            "pass": 10,
+            "weak": 6,
+            "wrong": 2
+          }
+        ],
+        "disagreement": 5,
+        "missing": 0,
+        "n": 18,
+        "useful": 5
+      },
+      "threeblue": {
+        "any_wrong": 0,
+        "by_reader": [
+          {
+            "pass": 1,
+            "weak": 10
+          },
+          {
+            "pass": 5,
+            "weak": 6
+          },
+          {
+            "pass": 5,
+            "weak": 6
+          }
+        ],
+        "disagreement": 4,
+        "missing": 1,
+        "n": 12,
+        "useful": 1
+      }
+    }
+  },
+  "mode": "seen",
+  "paired": {
+    "original": {
+      "by_lesson": {
+        "gp.2": -1,
+        "gp.4": -1,
+        "gp.6": -2,
+        "mock.2": 1,
+        "mock.4": 0,
+        "mock.6": 0,
+        "threeblue.2": 0,
+        "threeblue.4": 2,
+        "threeblue.6": -1
+      },
+      "exact_two_sided": 0.78125,
+      "interval_hits": [
+        -8,
+        -6
+      ],
+      "lessons": 9,
+      "losses": 6,
+      "n": 36,
+      "net": -2,
+      "wins": 4
+    }
+  },
+  "votes": {
+    "candidate": {
+      "gp.2.0.explain": [
+        {
+          "grade": "wrong",
+          "why": "Ambiguous premise. 'Shifts s by 2' gives no direction, and 'adds 1 to the result' doesn't say what gets the 1. The (s−2)+1 reading is one guess among several."
+        },
+        {
+          "grade": "wrong",
+          "why": "The direction of the shift is unspecified. Subtracting 2 then adding 1 gives (s−1)²+1, while adding both gives (s+3)²+1."
+        },
+        {
+          "grade": "wrong",
+          "why": "“Shifts s by 2” gives no direction or exponential. Adding 1 after s−2 gives s−1, while adding 1 after s+2 gives s+3."
+        }
+      ],
+      "gp.2.0.quiz": [
+        {
+          "grade": "wrong",
+          "why": "Ambiguous setup. It's unclear whether the display or the corrected form has shift a, and the feedback's a=3 case contradicts the stem."
+        },
+        {
+          "grade": "wrong",
+          "why": "The stem calls a reciprocal a denominator. A faulty displayed shift would satisfy a−2=1, giving a=3. The key silently treats a as the corrected shift, 1."
+        },
+        {
+          "grade": "wrong",
+          "why": "The item calls a reciprocal a denominator and leaves a ambiguous. A corrected shift of 1 means a displayed shift of 3, so either value could label a."
+        }
+      ],
+      "gp.2.1.explain": [
+        {
+          "grade": "weak",
+          "why": "Changes e^(2t) to e^(3t) in the same solved problem. The result (s−3) is correct but trivial."
+        },
+        {
+          "grade": "weak",
+          "why": "Changing 2t to 3t only substitutes s−3 for s−2 in the same expression. The last line just names the old exponent."
+        },
+        {
+          "grade": "weak",
+          "why": "Changing e^(2t) to e^(3t) only changes the shift from s−2 to s−3. The final line repeats that coefficient change."
+        }
+      ],
+      "gp.2.1.quiz": [
+        {
+          "grade": "weak",
+          "why": "Asks for the section's own stated denominator (s−2)²+25. A lookup."
+        },
+        {
+          "grade": "weak",
+          "why": "The section already gives (s−2)²+25 for this exact term. The question names the omitted shift and asks for a denominator the learner can copy."
+        },
+        {
+          "grade": "weak",
+          "why": "The example already prints (s−2)²+25 for this very term. The question names the omitted shift and the quote only covers the trig split."
+        }
+      ],
+      "gp.4.0.explain": [
+        {
+          "grade": "weak",
+          "why": "Works backwards to the section's own example, e^(−t) t sin 2t. Step 2 only restates the quoted rule. The sensor framing adds nothing."
+        },
+        {
+          "grade": "weak",
+          "why": "The section names e^(−t)t sin 2t and gives this exact s+1 shift. Matching it backwards and repeating the unshifted pair adds no new check."
+        },
+        {
+          "grade": "pass",
+          "why": "Matching s+1 in both the numerator and denominator to the unshifted transform identifies the decaying exponential from the reading."
+        }
+      ],
+      "gp.4.0.quiz": [
+        {
+          "grade": "missing",
+          "why": "No answer to grade."
+        },
+        {
+          "grade": "missing",
+          "why": "No answer to grade."
+        },
+        {
+          "grade": "missing",
+          "why": "No answer to grade."
+        }
+      ],
+      "gp.4.2.explain": [
+        {
+          "grade": "weak",
+          "why": "Contrived meter offset. Solving s²=4 states s=2 without saying the transform's domain (s>0) excludes s=−2."
+        },
+        {
+          "grade": "weak",
+          "why": "Removing the offset gives s²−4=0. The explanation tests 1 but skips why the other root, −2, makes the Laplace integral diverge."
+        },
+        {
+          "grade": "weak",
+          "why": "Removing the offset gives s²−4 = 0. The explanation omits why only +2 works. The defining integral diverges at the other root, −2."
+        }
+      ],
+      "gp.4.2.quiz": [
+        {
+          "grade": "weak",
+          "why": "Checked: +d/ds gives 3/25, and +1/5 makes 8/25. It computes the wrong method's output plus an arbitrary offset."
+        },
+        {
+          "grade": "pass",
+          "why": "Using the mistaken positive derivative gives 3/25. Adding 5/25 gives 8/25, whereas the correct derivative sign would give a total of 2/25."
+        },
+        {
+          "grade": "pass",
+          "why": "The mistaken derivative gives +3/25. Adding 5/25 gives 8/25, and the feedback separates this from 2/25 with the correct sign."
+        }
+      ],
+      "gp.6.0.explain": [
+        {
+          "grade": "weak",
+          "why": "Checked: 1*1 = t, and 2t = 8 at t = 4. A contrived meter wrapper around trivial convolution."
+        },
+        {
+          "grade": "pass",
+          "why": "The two constant factors give ∫₀ᵗ1 du=t. The worked readings at t=4 and t=2 show how the meter doubles that output."
+        },
+        {
+          "grade": "weak",
+          "why": "The last line assumes the convolution equals t. Showing that integrating 1 from 0 to t gives t would explain why the meter reads 2t."
+        }
+      ],
+      "gp.6.0.quiz": [
+        {
+          "grade": "weak",
+          "why": "Checked: constant inputs give 1*1 = t, then 2t − 1 = 3 at t=2. A contrived 'Design B' wrapper around trivial convolution. Feedback misstates the no-doubling case: it would be 2 − 1 = 1, not 2."
+        },
+        {
+          "grade": "wrong",
+          "why": "The stem never says to convolve the inputs. Directly doubling 1 and subtracting 1 gives choice 0. The key assumes convolution of two constant functions to get 3."
+        },
+        {
+          "grade": "wrong",
+          "why": "The question never says B convolves the inputs. Convolution gives 2×2−1 = 3, while pointwise multiplication gives 2×1−1 = 1."
+        }
+      ],
+      "gp.6.2.explain": [
+        {
+          "grade": "weak",
+          "why": "The maths is right: (1·1 − 2·0)/(1−4) = −1/3, so c = 1/3. But it only substitutes numbers into the given formula, and the meter offset is arbitrary."
+        },
+        {
+          "grade": "pass",
+          "why": "At t=π/2 the inverse gives (1−0)/(1−4)=−1/3. The offset must be +1/3, and the opposite sign would double the error."
+        },
+        {
+          "grade": "pass",
+          "why": "The sine terms give 1/(1−4) = −1/3 at t=π/2. Solving for c and checking the opposite sign explains why +1/3 cancels the reading."
+        }
+      ],
+      "gp.6.2.quiz": [
+        {
+          "grade": "weak",
+          "why": "Checked: the swapped order gives 1/3 + 1/3 = 2/3 and the correct order gives −1/3 + 1/3 = 0. It is numeric substitution, and the +1/3 offset is padding."
+        },
+        {
+          "grade": "pass",
+          "why": "The correct numerator is 1 and the denominator is −3. Adding 1/3 cancels the result. Reversing only the numerator reproduces the faulty 2/3 reading."
+        },
+        {
+          "grade": "pass",
+          "why": "The numerator is 1 and the denominator is −3. Correcting the swap before adding 1/3 gives 0 and explains the erroneous 2/3."
+        }
+      ],
+      "mock.2.0.explain": [
+        {
+          "grade": "weak",
+          "why": "The invented altimeter adds nothing. Terrain change 0 just restates level contours."
+        },
+        {
+          "grade": "pass",
+          "why": "The closed contour supplies a known zero change in height. The learner can attribute the full +2 m after a lap to the instrument’s drift."
+        },
+        {
+          "grade": "pass",
+          "why": "The +2 m drift accounts for the whole reading. The closed contour provides a check that the true height change is 0 m."
+        }
+      ],
+      "mock.2.0.quiz": [
+        {
+          "grade": "weak",
+          "why": "Checked: 108 − 8 = 100. Gauge arithmetic unrelated to contours, with a muddled feedback sentence."
+        },
+        {
+          "grade": "pass",
+          "why": "The learner must undo the 8 m overreading and carry the corrected gate height, 108−8=100 m, to every point on the contour."
+        },
+        {
+          "grade": "pass",
+          "why": "An 8 m overread requires subtracting 8 m from 108 m. The corrected 100 m at the gate applies along the contour."
+        }
+      ],
+      "mock.2.2.explain": [
+        {
+          "grade": "pass",
+          "why": "Worked consequence: the same rise over twice the distance halves the gradient, with a numeric check. Correct."
+        },
+        {
+          "grade": "pass",
+          "why": "For the same 10 m rise, doubling the horizontal run changes the average grade from 10% to 5%. This quantifies the effect of wider spacing."
+        },
+        {
+          "grade": "pass",
+          "why": "The reroute quantifies the spacing rule. A fixed 10 m rise over 200 m gives a 5% grade versus 10% over 100 m."
+        }
+      ],
+      "mock.2.2.quiz": [
+        {
+          "grade": "weak",
+          "why": "Reverses the definition (gentler means wider gaps). A giveaway."
+        },
+        {
+          "grade": "wrong",
+          "why": "The note requires comparison on the same map. Without a common scale and contour interval, equal 30 m rises cannot guarantee wider drawn gaps for P."
+        },
+        {
+          "grade": "wrong",
+          "why": "Even on one map, P can zigzag across the same tightly spaced contours as Q. Equal 30 m rises do not guarantee wider map gaps on P."
+        }
+      ],
+      "mock.4.0.explain": [
+        {
+          "grade": "wrong",
+          "why": "Leaves out the 'same conditions' premise the conclusion needs. The 'equal sensor losses' scene is invented and doesn't apply the shutter rule."
+        },
+        {
+          "grade": "wrong",
+          "why": "Equal losses preserve the order of the readings. Without equal lighting, a brighter scene could produce 5 in less time than 3."
+        },
+        {
+          "grade": "wrong",
+          "why": "Equal losses preserve which reading is higher. Without equal lighting and other conditions, a brighter scene could give 5 even with a shorter exposure."
+        }
+      ],
+      "mock.4.0.quiz": [
+        {
+          "grade": "weak",
+          "why": "Restates the rule in reverse: less light means a shorter opening. A direct lookup."
+        },
+        {
+          "grade": "pass",
+          "why": "Only shutter time changed, so the lower light reading implies a shorter exposure. A longer exposure would change the reading the other way."
+        },
+        {
+          "grade": "pass",
+          "why": "Only time changed. Inferring a shorter exposure from less light reverses the causal question and rules out the longer setting."
+        }
+      ],
+      "mock.4.2.explain": [
+        {
+          "grade": "wrong",
+          "why": "Brings in 'stops' and the flash, which the section doesn't support. Step 3 is garbled: it implies the outline can't stay sharp when it actually gets sharper."
+        },
+        {
+          "grade": "wrong",
+          "why": "The absolute claim about sharpness fails if the flash already freezes the motion. Losing a stop does not guarantee a visible change in the outline."
+        },
+        {
+          "grade": "wrong",
+          "why": "The stated one-stop loss does not guarantee a sharper outline. Flash may already freeze the motion, so halving the exposure need not improve sharpness."
+        }
+      ],
+      "mock.4.2.quiz": [
+        {
+          "grade": "pass",
+          "why": "Infers the cause (shorter exposure) while ruling out speed and lighting. The feedback refutes the lamp."
+        },
+        {
+          "grade": "weak",
+          "why": "Shortening exposure is the only camera setting listed. Slowing the toy contradicts its fixed speed and adding a lamp changes the scene."
+        },
+        {
+          "grade": "weak",
+          "why": "Only shortening exposure is a camera change. Slowing the toy contradicts the fixed speed and adding a lamp changes the scene, giving away the choice."
+        }
+      ],
+      "mock.6.0.explain": [
+        {
+          "grade": "pass",
+          "why": "Checked: 8/16 = 6/12, and 8/18 ≈ 44%. Works backwards from equal rates and includes a boundary check."
+        },
+        {
+          "grade": "pass",
+          "why": "Matching A’s 50% rate requires 16 starters for eight finishers. The contrast with 8/18≈44% shows how group size changes the rate."
+        },
+        {
+          "grade": "pass",
+          "why": "Setting 8/n equal to 6/12 gives 16 starters. Comparing 8/18 ≈ 44% shows how extra starters lower the rate."
+        }
+      ],
+      "mock.6.0.quiz": [
+        {
+          "grade": "pass",
+          "why": "Checked: 6/x = 8/20 gives x = 15. Works backwards from equal rates, and the feedback refutes 12."
+        },
+        {
+          "grade": "pass",
+          "why": "Working backwards from 8/20 gives 6/x=0.4 and x=15. The feedback checks why a group of 12 would have a different rate."
+        },
+        {
+          "grade": "pass",
+          "why": "Matching 8/20 requires 6/x = 0.4, so x = 15 walkers. Testing 12 exposes the incorrect 50% rate."
+        }
+      ],
+      "mock.6.2.explain": [
+        {
+          "grade": "pass",
+          "why": "Checked: 8/n < 0.6 gives n ≥ 14 (8/14 ≈ 57%). A genuine inequality, though the check skips n=13 (≈61.5%)."
+        },
+        {
+          "grade": "weak",
+          "why": "Fourteen works, but testing 12 skips the decisive case. Establishing the minimum requires 8/13≈61.5%>60% or the inequality n>13⅓."
+        },
+        {
+          "grade": "weak",
+          "why": "Checking 12 leaves 13 untested. Showing 8/13 ≈ 61.5% or solving n > 13⅓ would prove that 14 is the minimum."
+        }
+      ],
+      "mock.6.2.quiz": [
+        {
+          "grade": "weak",
+          "why": "The answer is a quotation lookup of 'first had a higher rate'. The reviewer's 'B' is never mapped to first or second."
+        },
+        {
+          "grade": "wrong",
+          "why": "B’s larger count alone cannot determine a rate. The question never ties the clubs to the plotted groups or gives their sizes."
+        },
+        {
+          "grade": "weak",
+          "why": "The first group's taller percentage bar already answers this for the groups shown. No new group sizes let learners test the reviewer's claim."
+        }
+      ],
+      "threeblue.2.0.explain": [
+        {
+          "grade": "weak",
+          "why": "Halving [6,−4] is arithmetic unrelated to the basis idea and echoes [3,−2]. Step 3 is trivial."
+        },
+        {
+          "grade": "pass",
+          "why": "Halving both coordinates recovers [3,−2]. Doubling the displayed vector to [12,−8] shows what goes wrong if the copier acts twice."
+        },
+        {
+          "grade": "pass",
+          "why": "Undoing the doubling gives [3,−2]. Doubling the proposed output again shows why [6,−4] cannot be the original."
+        }
+      ],
+      "threeblue.2.0.quiz": [
+        {
+          "grade": "weak",
+          "why": "Subtracts (1,1) from (4,−1). Arithmetic echo of [3,−2], unrelated to scalars of basis vectors."
+        },
+        {
+          "grade": "pass",
+          "why": "The learner reverses the display offset in both coordinates. Subtracting (1,1) yields (3,−2), while applying the offset again would yield (5,0)."
+        },
+        {
+          "grade": "pass",
+          "why": "Subtracting the offset in both coordinates yields (3,−2). The feedback catches the forward addition that would give (5,0)."
+        }
+      ],
+      "threeblue.2.3.explain": [
+        {
+          "grade": "wrong",
+          "why": "Relies on a determinant test for independence, which is not in this section (a later topic). The quoted definition does not support the claim."
+        },
+        {
+          "grade": "wrong",
+          "why": "The section gives no determinant test for a basis. The answer b=0 follows directly because (a,0) is a multiple of (1,0), a step the explanation skips."
+        },
+        {
+          "grade": "wrong",
+          "why": "The note gives no determinant test for a basis. The missing step is that b=0 leaves only the x-axis, while b=1 allows (a,1)−a(1,0) = (0,1)."
+        }
+      ],
+      "threeblue.2.3.quiz": [
+        {
+          "grade": "weak",
+          "why": "The key is correct: (1,0),(1,1) are independent. The copier offset is an arbitrary wrapper, independence is asserted without a reason, and the third pair goes unexplained."
+        },
+        {
+          "grade": "pass",
+          "why": "After translation, the first pair becomes (1,0) and (1,1), which span the plane. Both other printed pairs lie on the x-axis."
+        },
+        {
+          "grade": "pass",
+          "why": "The first printed pair (1,0), (1,1) is independent and spans the plane. The other two pairs remain confined to the x-axis."
+        }
+      ],
+      "threeblue.4.0.explain": [
+        {
+          "grade": "pass",
+          "why": "Checked: T(x,y) = [x−y, x]. [4,3] − [1,0] = [3,3] gives x=3, y=0, and the [4,0] check gives [5,4]. Solving backwards from the columns is genuine transfer."
+        },
+        {
+          "grade": "pass",
+          "why": "Removing the sensor offset gives [3,3]. The columns yield T(x,y)=[x−y,x], so x=3 and y=0. A forward check rules out [4,0]."
+        },
+        {
+          "grade": "pass",
+          "why": "Removing the offset leaves [3,3]. The columns give T(x,y) = [x−y,x], so [3,0] works and the forward check rules out [4,0]."
+        }
+      ],
+      "threeblue.4.0.quiz": [
+        {
+          "grade": "pass",
+          "why": "Checked: the shear sends ĵ to [1,1] (deducible from the section's columns), then rotation gives [−1,1]. It tests the order of operations, and the feedback names the rotation-only error."
+        },
+        {
+          "grade": "pass",
+          "why": "The rotation sends î to ĵ, so the first column reveals that shear sends ĵ to [1,1]. Rotating that point gives [−1,1]."
+        },
+        {
+          "grade": "pass",
+          "why": "Rotation takes î to ĵ, so the given composite image of î shows that shear sends ĵ to [1,1]. Rotating this gives [−1,1]."
+        }
+      ],
+      "threeblue.4.3.explain": [
+        {
+          "grade": "weak",
+          "why": "Checked: 10→8→16→20. It only traces order on affine maps. Associativity (comparing groupings) is never exercised, and step 3 is trivial."
+        },
+        {
+          "grade": "pass",
+          "why": "C, B and A send 10 through 8 and 16 to 20. Trying 8 as the input gives only 16, exposing a plausible mix-up."
+        },
+        {
+          "grade": "pass",
+          "why": "Applying C, B, A gives 2(x−2)+4. The trace checks that 10 reaches 20 and the alternative 8 reaches only 16."
+        }
+      ],
+      "threeblue.4.3.quiz": [
+        {
+          "grade": "missing",
+          "why": "No answer to grade."
+        },
+        {
+          "grade": "missing",
+          "why": "No answer to grade."
+        },
+        {
+          "grade": "missing",
+          "why": "No answer to grade."
+        }
+      ],
+      "threeblue.6.0.explain": [
+        {
+          "grade": "weak",
+          "why": "Checked: 12/2 = 6. A contrived copier wrapper; the transfer is one multiplication."
+        },
+        {
+          "grade": "wrong",
+          "why": "The question omits the starting area A. A×det/2=6 allows det=12 for A=1 or det=3 for A=4. Only the answer introduces unit area."
+        },
+        {
+          "grade": "pass",
+          "why": "For the unit starting area given in line two, d/2 = 6 requires d = 12. Testing 3 shows why halving the target again fails."
+        }
+      ],
+      "threeblue.6.0.quiz": [
+        {
+          "grade": "weak",
+          "why": "Checked: (10+2)/4 = 3. The trim is arithmetic padding around a single area-ratio division."
+        },
+        {
+          "grade": "pass",
+          "why": "Restoring the trimmed area gives 12 square units and a factor of 12/4=3. Testing factor 2 predicts just 6 square units left."
+        },
+        {
+          "grade": "pass",
+          "why": "Adding back the 2 square units gives 12 before trimming. Dividing by 4 gives the factor 3, and testing 2 leaves only 6."
+        }
+      ],
+      "threeblue.6.4.explain": [
+        {
+          "grade": "missing",
+          "why": "No answer to grade."
+        },
+        {
+          "grade": "missing",
+          "why": "No answer to grade."
+        },
+        {
+          "grade": "missing",
+          "why": "No answer to grade."
+        }
+      ],
+      "threeblue.6.4.quiz": [
+        {
+          "grade": "missing",
+          "why": "No answer to grade."
+        },
+        {
+          "grade": "missing",
+          "why": "No answer to grade."
+        },
+        {
+          "grade": "missing",
+          "why": "No answer to grade."
+        }
+      ]
+    },
+    "original": {
+      "gp.2.0.explain": [
+        {
+          "grade": "weak",
+          "why": "Repeats the section's e^(2t) sin t example. The (s−2)² check is minor."
+        },
+        {
+          "grade": "pass",
+          "why": "Contrasting (s−2)² with s²−2 catches a specific substitution error. The entire shifted variable must be squared while the separate +1 stays fixed."
+        },
+        {
+          "grade": "pass",
+          "why": "Contrasting (s−2)² with s²−2 identifies a specific substitution error. The entire shifted input must be squared."
+        }
+      ],
+      "gp.2.0.quiz": [
+        {
+          "grade": "pass",
+          "why": "Checked: 1/((5−2)²+1) = 1/10 against 1/((5+2)²+1) = 1/50. The swapped-values distractor tests the sign of the shift, and the feedback explains both directions."
+        },
+        {
+          "grade": "pass",
+          "why": "The opposite shifts give denominators 3²+1=10 and 7²+1=50 at s=5. This explains why equal shift sizes yield different values."
+        },
+        {
+          "grade": "pass",
+          "why": "At s=5 the opposite shifts yield 3 and 7 before squaring. The resulting 1/10 and 1/50 expose the sign reversal in the second choice."
+        }
+      ],
+      "gp.2.1.explain": [
+        {
+          "grade": "weak",
+          "why": "Repeats the section's worked example in order. The check (s−2)²+25 is already in the text."
+        },
+        {
+          "grade": "weak",
+          "why": "The half factor, both sine transforms and the shifted denominator all appear in the worked example. The final check merely points back to the same substitution."
+        },
+        {
+          "grade": "weak",
+          "why": "Both the unshifted and shifted denominators appear in the example. The final check repeats that substitution without a new inference."
+        }
+      ],
+      "gp.2.1.quiz": [
+        {
+          "grade": "weak",
+          "why": "Checked: sin4t cos t = ½(sin5t + sin3t) with a shift to s−1, so the key is right. But it is the solved problem with new numbers."
+        },
+        {
+          "grade": "weak",
+          "why": "The half factor, frequencies 5 and 3, and shift s−1 are correct. Only the numbers change in the worked product-to-sum and shift exercise."
+        },
+        {
+          "grade": "weak",
+          "why": "The half factor, frequencies 5 and 3 and shift s−1 are correct. Only the coefficients change in the same solved transform."
+        }
+      ],
+      "gp.4.0.explain": [
+        {
+          "grade": "pass",
+          "why": "Supplies the omitted derivative −4s/(s²+4)² and a sign check. Correct, and a step learners miss."
+        },
+        {
+          "grade": "pass",
+          "why": "Showing the derivative −4s/(s²+4)² makes the two minus signs visible and explains the positive result for real s>0."
+        },
+        {
+          "grade": "pass",
+          "why": "Writing out the derivative before applying the leading minus makes the cancellation of the two minus signs explicit for real s > 0."
+        }
+      ],
+      "gp.4.0.quiz": [
+        {
+          "grade": "weak",
+          "why": "Checked: 4(s+2)/((s+2)²+4)². This is the e^(−t) example with −2, and the feedback doesn't address the s−2 sign trap."
+        },
+        {
+          "grade": "weak",
+          "why": "Replacing every s by s+2 is correct. This repeats the section’s e^(−t) t sin 2t procedure with only the shift size changed."
+        },
+        {
+          "grade": "weak",
+          "why": "The key correctly substitutes s+2 throughout, but this repeats the e^(−t) example with only the shift size changed."
+        }
+      ],
+      "gp.4.2.explain": [
+        {
+          "grade": "weak",
+          "why": "Repeats the section's own arithmetic. The '5² is 25' check is tautological."
+        },
+        {
+          "grade": "weak",
+          "why": "The note already gives (1−4)/(1+4)²=−3/25. Rechecking 5²=25 leaves the origin of the squared denominator unexplained."
+        },
+        {
+          "grade": "weak",
+          "why": "The lines repeat the s=1 calculation. Checking 5² = 25 never explains how the negative derivative produced the squared denominator."
+        }
+      ],
+      "gp.4.2.quiz": [
+        {
+          "grade": "wrong",
+          "why": "Incoherent premise. Keeping the denominator (s²+4)² is not an error, so 'which correction' has nothing to fix. Distractor −1/32 has no clear source. The key (s=2 gives 0) is a plain substitution."
+        },
+        {
+          "grade": "weak",
+          "why": "At s=2 the result is correctly zero. The symbolic denominator was already right, so the supposed correction just repeats the calculation at a new s."
+        },
+        {
+          "grade": "wrong",
+          "why": "The only reported step, keeping (s²+4)², is already correct. No incorrect s is given to fix. Evaluating at s=2 does give 0."
+        }
+      ],
+      "gp.6.0.explain": [
+        {
+          "grade": "pass",
+          "why": "Supplies the step the section skips: e^u·e^(2u) = e^(3u) after taking e^(−2t) out. Then checks the final form. The algebra is correct."
+        },
+        {
+          "grade": "pass",
+          "why": "Factoring out e^(−2t) reveals the missing integrand e^(3u). That explains the divisor 3 and the lower-limit term −1."
+        },
+        {
+          "grade": "pass",
+          "why": "Factoring out e^(−2t) exposes the missing e^(3u) integrand. This accounts for the factor 1/3 when integrating and the e^t term after expansion."
+        }
+      ],
+      "gp.6.0.quiz": [
+        {
+          "grade": "pass",
+          "why": "Checked: (e^(2t) − e^(−t))/3 at ln2 = (4 − ½)/3 = 7/6. The direct-product error gives 2. Diagnoses a real mistake."
+        },
+        {
+          "grade": "pass",
+          "why": "The convolution gives (e^(2t)−e^(−t))/3, hence (4−1/2)/3=7/6. The feedback distinguishes this from multiplying the inverses, which would give 2."
+        },
+        {
+          "grade": "pass",
+          "why": "The convolution gives (e^(2t)−e^(−t))/3. At ln 2 this is (4−1/2)/3 = 7/6, whereas multiplying inverses gives the tempting 2."
+        }
+      ],
+      "gp.6.2.explain": [
+        {
+          "grade": "weak",
+          "why": "Steps 1–2 vaguely restate. The point about swapping signs together is true but unworked."
+        },
+        {
+          "grade": "pass",
+          "why": "Reversing a²−b² flips its sign. The check shows why the two numerator terms must also reverse to preserve the quotient."
+        },
+        {
+          "grade": "pass",
+          "why": "The sign check adds a useful consequence. Exchanging a and b negates both differences, so reversing only one would change the answer’s sign."
+        }
+      ],
+      "gp.6.2.quiz": [
+        {
+          "grade": "wrong",
+          "why": "False premise: with a=2, t=π/6, sin(at) = sin(π/3) = √3/2, not 0. The true value is (√3 − 3)/(−5) ≈ 0.254, so no choice is correct."
+        },
+        {
+          "grade": "wrong",
+          "why": "At t=π/6, sin(2t)=sin(π/3)=√3/2. The value is (√3−3)/(4−9)=(3−√3)/5. None of the choices matches."
+        },
+        {
+          "grade": "wrong",
+          "why": "At t=π/6, sin(2t) = sin(π/3) = √3/2. The correct value is (3−√3)/5, absent from the choices."
+        }
+      ],
+      "mock.2.0.explain": [
+        {
+          "grade": "weak",
+          "why": "Restates 'stays level as it bends'. The closed-loop check is trivial."
+        },
+        {
+          "grade": "weak",
+          "why": "The bend repeats the note. Returning to the starting height proves nothing about staying level, since any closed path ends where it began."
+        },
+        {
+          "grade": "weak",
+          "why": "The bend is already in the note. Returning to the same point gives the same height even on a route that climbs and descends."
+        }
+      ],
+      "mock.2.0.quiz": [
+        {
+          "grade": "weak",
+          "why": "A direct lookup of 'walk along the line and stay level'."
+        },
+        {
+          "grade": "weak",
+          "why": "Following the bending contour repeats the walk in the note. The other routes explicitly go up or down, giving away the level route."
+        },
+        {
+          "grade": "weak",
+          "why": "The note states this route directly. Lower ground and the hilltop give away the two routes that change height."
+        }
+      ],
+      "mock.2.2.explain": [
+        {
+          "grade": "weak",
+          "why": "All three steps restate the section and its visual. No new inference or check."
+        },
+        {
+          "grade": "weak",
+          "why": "The crowded right side comes straight from the visual. Calling it steep and recommending wider gaps just repeats the note."
+        },
+        {
+          "grade": "weak",
+          "why": "The right-side crowding, its steepness and the advice to choose wider gaps all come directly from the note and visual."
+        }
+      ],
+      "mock.2.2.quiz": [
+        {
+          "grade": "weak",
+          "why": "Key B is correct, but this is nearly a direct reading of 'wider gaps = gentler'. Feedback ignores the 'same number of contours' distractor."
+        },
+        {
+          "grade": "pass",
+          "why": "Both routes cross the same contours. Spreading the same rise over 500 m gives B a gentler average slope than A’s 200 m route."
+        },
+        {
+          "grade": "pass",
+          "why": "B covers the same rise over 500 m versus 200 m. The feedback uses the wider average spacing along the route to distinguish grade from contour count."
+        }
+      ],
+      "mock.4.0.explain": [
+        {
+          "grade": "weak",
+          "why": "Repeats the rule twice with no new consequence."
+        },
+        {
+          "grade": "weak",
+          "why": "Both concluding lines repeat that a longer opening admits more light under unchanged conditions. No contrast shows why the condition matters."
+        },
+        {
+          "grade": "weak",
+          "why": "The same lighting condition and longer-time comparison are repeated twice. There is no case where the condition changes the inference."
+        }
+      ],
+      "mock.4.0.quiz": [
+        {
+          "grade": "weak",
+          "why": "A direct lookup of 'longer = more light'. The answer is given away."
+        },
+        {
+          "grade": "weak",
+          "why": "The quoted sentence directly answers which shutter change admits more light. The dark photo adds no decision beyond recall."
+        },
+        {
+          "grade": "weak",
+          "why": "The wording asks which change gives more light, and the quote supplies “longer” directly. The dark photo adds no decision."
+        }
+      ],
+      "mock.4.2.explain": [
+        {
+          "grade": "weak",
+          "why": "Paraphrases the section sentence by sentence. Nothing new."
+        },
+        {
+          "grade": "weak",
+          "why": "The note and visual already show less motion, a streak shrinking to a dot and a possible need for more light."
+        },
+        {
+          "grade": "weak",
+          "why": "Less motion, the shrinking streak and the possible need for more light all repeat the note and visual. No new trade-off is worked through."
+        }
+      ],
+      "mock.4.2.quiz": [
+        {
+          "grade": "weak",
+          "why": "The key is right. The stem's 'providing more light' leaves only one shorten-plus-lamp option, and the feedback doesn't address the distractors."
+        },
+        {
+          "grade": "pass",
+          "why": "The two goals rule out different plans. A shorter exposure limits motion and the lamp supplies more light. Each other plan sacrifices one goal."
+        },
+        {
+          "grade": "pass",
+          "why": "Shortening the exposure limits motion and adding the lamp raises illumination. Each alternative sacrifices one of those two goals."
+        }
+      ],
+      "mock.6.0.explain": [
+        {
+          "grade": "weak",
+          "why": "Steps 1–2 restate the section. Step 3 asks a question and never works it out."
+        },
+        {
+          "grade": "weak",
+          "why": "A larger second group could still have a higher or lower rate. The closing question leaves that comparison unresolved."
+        },
+        {
+          "grade": "weak",
+          "why": "The last line leaves the comparison unanswered. No pair of group sizes demonstrates when eight finishers give a lower rate than six."
+        }
+      ],
+      "mock.6.0.quiz": [
+        {
+          "grade": "pass",
+          "why": "Checked: 6/10 = 60% > 8/20 = 40%. Applies the need for group size to new data, and the feedback explains comparing count to size."
+        },
+        {
+          "grade": "pass",
+          "why": "The new group sizes reverse the ranking by count. Computing 6/10=60% and 8/20=40% shows why A has the larger share."
+        },
+        {
+          "grade": "pass",
+          "why": "The new group sizes let learners compute 6/10 = 60% and 8/20 = 40%. Comparing shares overturns the raw count ranking."
+        }
+      ],
+      "mock.6.2.explain": [
+        {
+          "grade": "weak",
+          "why": "Mostly restates the section and visual. The final check repeats 'choose the measure'."
+        },
+        {
+          "grade": "weak",
+          "why": "The lines repeat the bar comparison and the advice to pick a measure. They never show how fewer finishers can form a larger share."
+        },
+        {
+          "grade": "weak",
+          "why": "The note and bar already contrast the first group’s larger share with its smaller count. The last line restates which measure names each quantity."
+        }
+      ],
+      "mock.6.2.quiz": [
+        {
+          "grade": "pass",
+          "why": "Checked: 12/20 = 60% > 18/40 = 45%. The section had no numbers, and the feedback addresses the count trap."
+        },
+        {
+          "grade": "pass",
+          "why": "Computing 12/20=60% and 18/40=45% shows why A has the higher rate even though B has more finishers."
+        },
+        {
+          "grade": "pass",
+          "why": "The supplied totals let learners test the count reversal. A has 60% versus B’s 45% despite B having six more finishers."
+        }
+      ],
+      "threeblue.2.0.explain": [
+        {
+          "grade": "weak",
+          "why": "Restates the [3,−2] example. The +2 sign check adds little."
+        },
+        {
+          "grade": "pass",
+          "why": "Changing only −2 to +2 isolates the sign’s effect. The vertical contribution flips from down to up while the horizontal component stays fixed."
+        },
+        {
+          "grade": "pass",
+          "why": "Holding the horizontal part fixed and changing −2 to +2 shows exactly which contribution flips from down to up."
+        }
+      ],
+      "threeblue.2.0.quiz": [
+        {
+          "grade": "weak",
+          "why": "Checked: (4−2, −1+3) = (2,2). The distractors are good, but feedback addresses neither the sign error (6,2) nor the swapped scalars (7,−3)."
+        },
+        {
+          "grade": "pass",
+          "why": "The learner must apply a displacement to a nonzero start. The endpoint (4−2,−1+3)=(2,2) rules out a sign error and an axis swap."
+        },
+        {
+          "grade": "pass",
+          "why": "Applying a displacement from a nonzero start requires matching each signed component to its axis. (4−2,−1+3) gives (2,2)."
+        }
+      ],
+      "threeblue.2.3.explain": [
+        {
+          "grade": "weak",
+          "why": "Restates the definition with no example or consequence."
+        },
+        {
+          "grade": "weak",
+          "why": "“Build every vector without redundancy” paraphrases the definition. The last line repeats both tests without applying them or explaining coordinates."
+        },
+        {
+          "grade": "weak",
+          "why": "The last line asks for the same two conditions again. It never tests a set of vectors or shows what happens when one condition fails."
+        }
+      ],
+      "threeblue.2.3.quiz": [
+        {
+          "grade": "weak",
+          "why": "The stem states w=u+v, which gives the dependence away."
+        },
+        {
+          "grade": "pass",
+          "why": "The learner must use w=u+v to spot dependence even though the vectors span the plane. The feedback explains why spanning alone fails."
+        },
+        {
+          "grade": "pass",
+          "why": "The relation w−u−v = 0 makes the spanning set dependent. The feedback explains why spanning alone cannot qualify the three vectors."
+        }
+      ],
+      "threeblue.4.0.explain": [
+        {
+          "grade": "weak",
+          "why": "Restates the composition columns and order from the section. No new inference."
+        },
+        {
+          "grade": "weak",
+          "why": "The example already assembles those columns into the matrix. The final check repeats the given right-to-left order without testing it."
+        },
+        {
+          "grade": "weak",
+          "why": "Writing the two supplied columns in matrix form repeats the demonstration. The final line restates the order without testing it on a vector."
+        }
+      ],
+      "threeblue.4.0.quiz": [
+        {
+          "grade": "weak",
+          "why": "Checked: S(1,1) = (2,1), then R gives (−1,2). The explicit maps make it plain computation, and the feedback doesn't explain (0,1) as the wrong order."
+        },
+        {
+          "grade": "pass",
+          "why": "Shearing first gives (2,1), then rotation gives (−1,2). The intermediate point helps distinguish a sign slip from reversing the operations, which yields (0,1)."
+        },
+        {
+          "grade": "pass",
+          "why": "The new order gives (1,1) → (2,1) → (−1,2). The intermediate step distinguishes it from rotating first, which gives (0,1)."
+        }
+      ],
+      "threeblue.4.3.explain": [
+        {
+          "grade": "weak",
+          "why": "Restates that regrouping keeps the order. No new consequence."
+        },
+        {
+          "grade": "weak",
+          "why": "The proposed check just repeats that C acts first in A(BC). The note already spells out the entire order for both groupings."
+        },
+        {
+          "grade": "weak",
+          "why": "The three lines repeat C then B then A. No worked input shows what a change of order would do."
+        }
+      ],
+      "threeblue.4.3.quiz": [
+        {
+          "grade": "weak",
+          "why": "Traces given values 5→8→2→6. The distractors are intermediate values, and grouping is never tested."
+        },
+        {
+          "grade": "weak",
+          "why": "The stem gives the entire chain 5 → 8 → 2 → 6 in order. Picking the last number requires no decision about grouping or which operation acts first."
+        },
+        {
+          "grade": "weak",
+          "why": "The stem already traces 5 → 8 → 2 → 6 in order. Learners can read the last value without using either grouping."
+        }
+      ],
+      "threeblue.6.0.explain": [
+        {
+          "grade": "weak",
+          "why": "Repeats the 3×2 = 6 example. The 'six times 1' check is tautological."
+        },
+        {
+          "grade": "weak",
+          "why": "The 3-by-2 rectangle and area 6 are already worked out. Multiplying 6 by the unit area 1 only repeats the result."
+        },
+        {
+          "grade": "weak",
+          "why": "The note already computes the 3 by 2 rectangle’s area. Multiplying 6 by 1 checks nothing beyond that same example."
+        }
+      ],
+      "threeblue.6.0.quiz": [
+        {
+          "grade": "pass",
+          "why": "Checked: area factor 2×½ = 1, so the 2×3 rectangle stays 6. Diagnoses the student's claim by combining two axis scalings."
+        },
+        {
+          "grade": "pass",
+          "why": "Multiplying the two length factors gives 2×½=1. Both changes matter, so the rectangle retains its original 6 square units."
+        },
+        {
+          "grade": "pass",
+          "why": "The area factor is 2 × 1/2 = 1. Accounting for both directions explains why the rectangle still covers 6 square units."
+        }
+      ],
+      "threeblue.6.4.explain": [
+        {
+          "grade": "missing",
+          "why": "No answer to grade."
+        },
+        {
+          "grade": "missing",
+          "why": "No answer to grade."
+        },
+        {
+          "grade": "missing",
+          "why": "No answer to grade."
+        }
+      ],
+      "threeblue.6.4.quiz": [
+        {
+          "grade": "weak",
+          "why": "Plugs numbers into ad − bc. The key choice quotes the formula, which gives it away. Feedback doesn't address the add or bc-only errors."
+        },
+        {
+          "grade": "weak",
+          "why": "The choice supplies the formula with 4×5−3×2 already set up. Getting 14 takes direct substitution with no further use of the determinant."
+        },
+        {
+          "grade": "weak",
+          "why": "The correct choice supplies the formula and the full substitution 4×5−3×2 = 14. There is no task beyond applying the stated rule."
+        }
+      ]
+    }
+  }
+}

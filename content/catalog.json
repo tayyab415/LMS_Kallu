@@ -1,0 +1,820 @@
+[
+  {
+    "id": "sky",
+    "title": "The night sky",
+    "description": "Read the changing sky, from the first stars at dusk to the shadow of an eclipse.",
+    "skills": [
+      "astronomy",
+      "light"
+    ],
+    "lessons": [
+      {
+        "id": "rotation",
+        "title": "Why stars appear to move",
+        "skill": "rotation",
+        "requires": [],
+        "summary": "Turn slowly on a stool. The room seems to move around you, even though the walls stay still. Your viewpoint is changing. Our planet turns from west to east. As we turn with it, stars seem to move across the sky in the opposite direction. Keep the camera still and leave the shutter open. A longer exposure records more of that apparent motion, so the trails grow longer.",
+        "diagnostic": {
+          "question": "A camera stays pointed at the stars for an hour. Why might the stars leave curved trails?",
+          "choices": [
+            "The Moon pulls them along",
+            "Earth turns under the camera",
+            "The stars switch on and off"
+          ],
+          "answer": 1,
+          "explanation": "The camera turns with Earth. Stars appear to sweep across its view."
+        },
+        "chapters": [
+          {
+            "title": "A turning viewpoint",
+            "text": "Turn slowly on a stool. The room seems to move around you, even though the walls stay still. Your viewpoint is changing.",
+            "visual": "The viewing direction sweeps past fixed points on a circle.",
+            "start": 0,
+            "end": 8
+          },
+          {
+            "title": "The night sky",
+            "text": "Our planet turns from west to east. As we turn with it, stars seem to move across the sky in the opposite direction.",
+            "visual": "Star trails sweep around a common centre.",
+            "start": 8,
+            "end": 16
+          },
+          {
+            "title": "A long exposure",
+            "text": "Keep the camera still and leave the shutter open. A longer exposure records more of that apparent motion, so the trails grow longer.",
+            "visual": "Longer arcs trace the stars over time.",
+            "start": 16,
+            "end": 25
+          }
+        ],
+        "duration": 25
+      },
+      {
+        "id": "phases",
+        "title": "Why the Moon changes shape",
+        "skill": "moon-phases",
+        "requires": [
+          "rotation"
+        ],
+        "summary": "The Moon reflects sunlight. Except during an eclipse, the Sun lights half of it. Even when we see a thin crescent, the whole Moon is still there. As the Moon orbits Earth, we see the sunlit half from different angles. A sliver appears at first. Later, much more of the bright side faces us. When the bright part grows from night to night, we call that waxing. When it shrinks, we call it waning. Compare two nights to tell which way it is changing.",
+        "diagnostic": {
+          "question": "A friend says a crescent means part of the Moon has gone missing. What would you show them?",
+          "choices": [
+            "A ball lit by a lamp, seen from different sides",
+            "A lamp that changes colour",
+            "A ball that shrinks when it spins"
+          ],
+          "answer": 0,
+          "explanation": "From each angle you see a different fraction of the same lit half."
+        },
+        "chapters": [
+          {
+            "title": "A sunlit sphere",
+            "text": "The Moon reflects sunlight. Except during an eclipse, the Sun lights half of it. Even when we see a thin crescent, the whole Moon is still there.",
+            "visual": "A bright lunar surface gradually narrows to a crescent.",
+            "start": 0,
+            "end": 10
+          },
+          {
+            "title": "Our changing view",
+            "text": "As the Moon orbits Earth, we see the sunlit half from different angles. A sliver appears at first. Later, much more of the bright side faces us.",
+            "visual": "The visible bright area grows from a sliver to almost a full circle.",
+            "start": 10,
+            "end": 20
+          },
+          {
+            "title": "Reading the pattern",
+            "text": "When the bright part grows from night to night, we call that waxing. When it shrinks, we call it waning. Compare two nights to tell which way it is changing.",
+            "visual": "The illuminated area shrinks, then starts growing again.",
+            "start": 20,
+            "end": 30
+          }
+        ],
+        "duration": 30
+      },
+      {
+        "id": "eclipse",
+        "title": "When shadows line up",
+        "skill": "eclipses",
+        "requires": [
+          "moon-phases"
+        ],
+        "summary": "Hold a ball in front of a lamp. Light goes past its edges, but the ball blocks a patch behind it. Earth casts a shadow in space in much the same way. When Earth sits between the Sun and Moon, the full Moon can travel through Earth's shadow. That event is a lunar eclipse. The Moon's orbit tilts a little. Most months the full Moon passes above or below the shadow. A full Moon alone is not enough for an eclipse.",
+        "diagnostic": {
+          "question": "Earth is between the Sun and a full Moon. Why might the Moon still miss Earth's shadow?",
+          "choices": [
+            "Only crescents cast shadows",
+            "The Sun turns off at night",
+            "The Moon's orbit is tilted"
+          ],
+          "answer": 2,
+          "explanation": "The Moon usually passes above or below Earth's shadow."
+        },
+        "chapters": [
+          {
+            "title": "A shadow in space",
+            "text": "Hold a ball in front of a lamp. Light goes past its edges, but the ball blocks a patch behind it. Earth casts a shadow in space in much the same way.",
+            "visual": "A cone of shadow extends behind Earth, away from the Sun.",
+            "start": 0,
+            "end": 11
+          },
+          {
+            "title": "A lunar eclipse",
+            "text": "When Earth sits between the Sun and Moon, the full Moon can travel through Earth's shadow. That event is a lunar eclipse.",
+            "visual": "A small moon travels through the shadow behind Earth.",
+            "start": 11,
+            "end": 19
+          },
+          {
+            "title": "A tilted path",
+            "text": "The Moon's orbit tilts a little. Most months the full Moon passes above or below the shadow. A full Moon alone is not enough for an eclipse.",
+            "visual": "The tilted track passes above the shadow.",
+            "start": 19,
+            "end": 29
+          }
+        ],
+        "duration": 29
+      }
+    ]
+  },
+  {
+    "id": "maps",
+    "title": "Reading maps",
+    "description": "Find the gentler climb, measure a winding path and keep your bearings.",
+    "skills": [
+      "geography",
+      "data"
+    ],
+    "lessons": [
+      {
+        "id": "scale",
+        "title": "From paper to distance",
+        "skill": "scale",
+        "requires": [],
+        "summary": "The little bar at the foot of a map is a ruler. Here, one bar stands for two kilometres on the ground. Lay that bar along the straight road. The road is three bars long. Each bar represents two kilometres, so the road covers six kilometres. A path that bends is longer than the straight line between its ends. Follow each stretch with the ruler and add the distances together.",
+        "diagnostic": {
+          "question": "The scale bar stands for 2 km. A path measures three bars. How far is it?",
+          "choices": [
+            "3 km",
+            "6 km",
+            "5 km"
+          ],
+          "answer": 1,
+          "explanation": "Three equal lengths of 2 km make 6 km."
+        },
+        "chapters": [
+          {
+            "title": "The scale bar",
+            "text": "The little bar at the foot of a map is a ruler. Here, one bar stands for two kilometres on the ground.",
+            "visual": "A scale bar runs from 0 to 2 km.",
+            "start": 0,
+            "end": 8
+          },
+          {
+            "title": "Joining lengths",
+            "text": "Lay that bar along the straight road. The road is three bars long. Each bar represents two kilometres, so the road covers six kilometres.",
+            "visual": "Three equal lengths mark a 6 km road.",
+            "start": 8,
+            "end": 19
+          },
+          {
+            "title": "Around a bend",
+            "text": "A path that bends is longer than the straight line between its ends. Follow each stretch with the ruler and add the distances together.",
+            "visual": "A broken path goes farther than a dashed straight shortcut.",
+            "start": 19,
+            "end": 27
+          }
+        ],
+        "duration": 27
+      },
+      {
+        "id": "contours",
+        "title": "Reading contour lines",
+        "skill": "contours",
+        "requires": [
+          "scale"
+        ],
+        "summary": "Every point along one contour line is at the same height. Walk along the line and you stay level, even as the path bends. The interval is the height difference between neighbouring lines. Here it is ten metres. Two intervals take you twenty metres higher on the uphill side. Close contours mean the height changes over a short distance. That side is steep. For a gentler climb, look for wider gaps on the same map.",
+        "diagnostic": {
+          "question": "Two paths climb the same height. One crosses contour lines that are closer together on the same map. Which path is steeper?",
+          "choices": [
+            "Both are equally steep",
+            "The one with wider gaps",
+            "The one with closer lines"
+          ],
+          "answer": 2,
+          "explanation": "The same rise over less ground makes a steeper climb."
+        },
+        "chapters": [
+          {
+            "title": "Equal height",
+            "text": "Every point along one contour line is at the same height. Walk along the line and you stay level, even as the path bends.",
+            "visual": "One closed contour is traced around a hill.",
+            "start": 0,
+            "end": 9
+          },
+          {
+            "title": "The interval",
+            "text": "The interval is the height difference between neighbouring lines. Here it is ten metres. Two intervals take you twenty metres higher on the uphill side.",
+            "visual": "The hill has contours marked 20, 30 and 40 metres.",
+            "start": 9,
+            "end": 18
+          },
+          {
+            "title": "Choosing a climb",
+            "text": "Close contours mean the height changes over a short distance. That side is steep. For a gentler climb, look for wider gaps on the same map.",
+            "visual": "The contour lines crowd together on the right side of the hill.",
+            "start": 18,
+            "end": 28
+          }
+        ],
+        "duration": 28
+      },
+      {
+        "id": "bearing",
+        "title": "Which way is north?",
+        "skill": "direction",
+        "requires": [],
+        "summary": "Check the north arrow before you choose a direction. Maps can be rotated, so the top edge need not point north. On a map with north at the top, east is to the right. Turn the map clockwise by a quarter turn and east points down the page. Find two places you can see, then turn the map until the line between them points the same way as it does on the ground.",
+        "diagnostic": {
+          "question": "A north-up map turns a quarter turn clockwise. Where does its north arrow point now?",
+          "choices": [
+            "Right",
+            "Left",
+            "Down"
+          ],
+          "answer": 0,
+          "explanation": "The north arrow rotates with the map."
+        },
+        "chapters": [
+          {
+            "title": "Finding north",
+            "text": "Check the north arrow before you choose a direction. Maps can be rotated, so the top edge need not point north.",
+            "visual": "A north arrow turns with the map.",
+            "start": 0,
+            "end": 8
+          },
+          {
+            "title": "Facing east",
+            "text": "On a map with north at the top, east is to the right. Turn the map clockwise by a quarter turn and east points down the page.",
+            "visual": "East moves from the right to the bottom.",
+            "start": 8,
+            "end": 18
+          },
+          {
+            "title": "Matching landmarks",
+            "text": "Find two places you can see, then turn the map until the line between them points the same way as it does on the ground.",
+            "visual": "A path between two landmarks lines up with a reference line.",
+            "start": 18,
+            "end": 27
+          }
+        ],
+        "duration": 27
+      }
+    ]
+  },
+  {
+    "id": "optics",
+    "title": "Light and colour",
+    "description": "Trace light through a mirror, a prism and a pair of coloured lamps.",
+    "skills": [
+      "light",
+      "photography"
+    ],
+    "lessons": [
+      {
+        "id": "mirror",
+        "title": "A mirror's rule",
+        "skill": "reflection",
+        "requires": [],
+        "summary": "Draw a line straight out from the mirror, at a right angle to its surface. That guide is called the normal. Measure each ray from the normal. A ray that arrives thirty degrees from the normal leaves thirty degrees from it on the other side. Move the incoming ray closer to the normal. The reflected ray moves closer too. The two angles still match.",
+        "diagnostic": {
+          "question": "A ray hits a mirror at 30 degrees from the line straight out of the surface. How far from that line does it leave?",
+          "choices": [
+            "60 degrees",
+            "90 degrees",
+            "30 degrees"
+          ],
+          "answer": 2,
+          "explanation": "The two angles match when measured from the same normal."
+        },
+        "chapters": [
+          {
+            "title": "The normal",
+            "text": "Draw a line straight out from the mirror, at a right angle to its surface. That guide is called the normal.",
+            "visual": "A dashed line meets the horizontal mirror at a right angle.",
+            "start": 0,
+            "end": 8
+          },
+          {
+            "title": "Equal angles",
+            "text": "Measure each ray from the normal. A ray that arrives thirty degrees from the normal leaves thirty degrees from it on the other side.",
+            "visual": "The incoming and reflected rays make matching angles.",
+            "start": 8,
+            "end": 16
+          },
+          {
+            "title": "Changing the angle",
+            "text": "Move the incoming ray closer to the normal. The reflected ray moves closer too. The two angles still match.",
+            "visual": "Two rays pivot symmetrically towards the guide.",
+            "start": 16,
+            "end": 24
+          }
+        ],
+        "duration": 24
+      },
+      {
+        "id": "prism",
+        "title": "How a prism splits light",
+        "skill": "refraction",
+        "requires": [],
+        "summary": "A light ray entering glass at a slant can change direction. This bending at a boundary is called refraction. White light contains many wavelengths. In an ordinary glass prism, violet light bends more than red light. The colours spread apart. Now send in a beam with just one wavelength. It still bends, but there are no other colours to separate into a rainbow.",
+        "diagnostic": {
+          "question": "A prism spreads white light into a band. What would a narrow beam of just one wavelength do?",
+          "choices": [
+            "Bend without making a whole rainbow",
+            "Produce every colour again",
+            "Always travel straight"
+          ],
+          "answer": 0,
+          "explanation": "The beam can bend, but it has no other wavelengths to separate."
+        },
+        "chapters": [
+          {
+            "title": "Changing direction",
+            "text": "A light ray entering glass at a slant can change direction. This bending at a boundary is called refraction.",
+            "visual": "A ray changes direction as it enters the triangular glass.",
+            "start": 0,
+            "end": 8
+          },
+          {
+            "title": "A mixture of colours",
+            "text": "White light contains many wavelengths. In an ordinary glass prism, violet light bends more than red light. The colours spread apart.",
+            "visual": "A narrow white beam fans out into a band from red to violet.",
+            "start": 8,
+            "end": 17
+          },
+          {
+            "title": "One wavelength",
+            "text": "Now send in a beam with just one wavelength. It still bends, but there are no other colours to separate into a rainbow.",
+            "visual": "One red ray leaves the prism.",
+            "start": 17,
+            "end": 25
+          }
+        ],
+        "duration": 25
+      },
+      {
+        "id": "mixing",
+        "title": "Mixing coloured light",
+        "skill": "colour-mixing",
+        "requires": [
+          "refraction"
+        ],
+        "summary": "Shine a red lamp and a green lamp on a white wall. Where the beams overlap, the extra light can make the patch look yellow. Add blue light. With the right balance of red, green and blue, the centre looks white. A screen makes colours by combining light this way. Switch the red lamp off. The remaining green and blue overlap to make cyan. You can predict the result by checking which lights remain.",
+        "diagnostic": {
+          "question": "A white screen has overlapping red and green light. You switch off green. What stays in the overlap?",
+          "choices": [
+            "Yellow",
+            "Red",
+            "Blue"
+          ],
+          "answer": 1,
+          "explanation": "The yellow appearance needed both lights. Only the red lamp remains."
+        },
+        "chapters": [
+          {
+            "title": "Adding light",
+            "text": "Shine a red lamp and a green lamp on a white wall. Where the beams overlap, the extra light can make the patch look yellow.",
+            "visual": "The overlapping area of red and green light appears yellow.",
+            "start": 0,
+            "end": 8
+          },
+          {
+            "title": "Making white",
+            "text": "Add blue light. With the right balance of red, green and blue, the centre looks white. A screen makes colours by combining light this way.",
+            "visual": "All three beams meet in a white centre.",
+            "start": 8,
+            "end": 18
+          },
+          {
+            "title": "Removing a beam",
+            "text": "Switch the red lamp off. The remaining green and blue overlap to make cyan. You can predict the result by checking which lights remain.",
+            "visual": "The red circle fades and the overlap becomes cyan.",
+            "start": 18,
+            "end": 27
+          }
+        ],
+        "duration": 27
+      }
+    ]
+  },
+  {
+    "id": "camera",
+    "title": "Better photographs",
+    "description": "Use light, time and framing to change the way a photograph reads.",
+    "skills": [
+      "photography",
+      "light"
+    ],
+    "lessons": [
+      {
+        "id": "shutter",
+        "title": "Freezing movement",
+        "skill": "shutter",
+        "requires": [],
+        "summary": "A camera collects light for a stretch of time. The longer the shutter stays open, the more light reaches the sensor under the same conditions. A moving object travels farther while a long exposure is being taken. Its image spreads along that path, making a blur. Shorten the exposure and the object has less time to move. Its outline looks sharper, but you may need more light.",
+        "diagnostic": {
+          "question": "A cyclist looks blurred in bright light. What change would freeze more of the motion?",
+          "choices": [
+            "Use a longer exposure",
+            "Use a shorter exposure",
+            "Move the cyclist faster"
+          ],
+          "answer": 1,
+          "explanation": "A shorter exposure records less movement."
+        },
+        "chapters": [
+          {
+            "title": "The shutter",
+            "text": "A camera collects light for a stretch of time. The longer the shutter stays open, the more light reaches the sensor under the same conditions.",
+            "visual": "A shutter opens to reveal a bright circle.",
+            "start": 0,
+            "end": 9
+          },
+          {
+            "title": "Motion blur",
+            "text": "A moving object travels farther while a long exposure is being taken. Its image spreads along that path, making a blur.",
+            "visual": "A moving point leaves a streak.",
+            "start": 9,
+            "end": 18
+          },
+          {
+            "title": "Freezing motion",
+            "text": "Shorten the exposure and the object has less time to move. Its outline looks sharper, but you may need more light.",
+            "visual": "The streak shortens to a single dot.",
+            "start": 18,
+            "end": 26
+          }
+        ],
+        "duration": 26
+      },
+      {
+        "id": "aperture",
+        "title": "The opening in a lens",
+        "skill": "aperture",
+        "requires": [
+          "shutter"
+        ],
+        "summary": "Inside a lens, a set of blades makes an opening called the aperture. A wider opening lets more light through in the same time. The aperture number works like a fraction. On the same lens, f four gives a wider opening than f eight. Closing the aperture lets in less light. If the scene stays still, a longer exposure can help you collect the light you lost.",
+        "diagnostic": {
+          "question": "You want more light without changing the exposure time. Which change helps?",
+          "choices": [
+            "Close the lens opening",
+            "Make the opening wider",
+            "Dim the room"
+          ],
+          "answer": 1,
+          "explanation": "A wider aperture admits more light in the same time."
+        },
+        "chapters": [
+          {
+            "title": "A wider opening",
+            "text": "Inside a lens, a set of blades makes an opening called the aperture. A wider opening lets more light through in the same time.",
+            "visual": "The blades open and the bright centre grows.",
+            "start": 0,
+            "end": 8
+          },
+          {
+            "title": "Reading the number",
+            "text": "The aperture number works like a fraction. On the same lens, f four gives a wider opening than f eight.",
+            "visual": "The circle marked f/4 is wider than the one marked f/8.",
+            "start": 8,
+            "end": 16
+          },
+          {
+            "title": "A trade",
+            "text": "Closing the aperture lets in less light. If the scene stays still, a longer exposure can help you collect the light you lost.",
+            "visual": "The opening shrinks as the exposure time increases.",
+            "start": 16,
+            "end": 24
+          }
+        ],
+        "duration": 24
+      },
+      {
+        "id": "framing",
+        "title": "Space to move",
+        "skill": "composition",
+        "requires": [],
+        "summary": "Look at the direction a subject faces. Your eyes often follow that direction across the picture. Leave some space in front of a subject that is moving. That empty space is called lead room. It gives us a sense of where the subject can go. Cut that space away and the same subject can feel close to leaving the frame. That tension can be useful if it fits the story.",
+        "diagnostic": {
+          "question": "A runner faces right. Where would you leave more space to suggest the route ahead?",
+          "choices": [
+            "On the right",
+            "Behind the runner",
+            "Only above the runner"
+          ],
+          "answer": 0,
+          "explanation": "Space in front leaves room for the eye to follow the movement."
+        },
+        "chapters": [
+          {
+            "title": "Direction",
+            "text": "Look at the direction a subject faces. Your eyes often follow that direction across the picture.",
+            "visual": "An arrow points right from a moving subject.",
+            "start": 0,
+            "end": 8
+          },
+          {
+            "title": "Lead room",
+            "text": "Leave some space in front of a subject that is moving. That empty space is called lead room. It gives us a sense of where the subject can go.",
+            "visual": "A subject on the left has open space to its right.",
+            "start": 8,
+            "end": 17
+          },
+          {
+            "title": "A tighter crop",
+            "text": "Cut that space away and the same subject can feel close to leaving the frame. That tension can be useful if it fits the story.",
+            "visual": "The right edge moves closer to the subject.",
+            "start": 17,
+            "end": 26
+          }
+        ],
+        "duration": 26
+      }
+    ]
+  },
+  {
+    "id": "weather",
+    "title": "Weather patterns",
+    "description": "Follow a weather chart and see how clouds and shadows form.",
+    "skills": [
+      "geography",
+      "weather"
+    ],
+    "lessons": [
+      {
+        "id": "winds",
+        "title": "Where wind comes from",
+        "skill": "wind",
+        "requires": [],
+        "summary": "We name a wind for the direction it comes from. A north wind comes from the north and heads south. The free end of a flag moves downwind. A flag streaming east tells you the air is arriving from the west. Check the map key. If an arrow shows where air is going, trace backwards along it to find the direction the wind comes from.",
+        "diagnostic": {
+          "question": "A westerly wind reaches a flag. Which direction does the loose end tend to point?",
+          "choices": [
+            "North",
+            "West",
+            "East"
+          ],
+          "answer": 2,
+          "explanation": "A westerly arrives from the west and travels east."
+        },
+        "chapters": [
+          {
+            "title": "Wind names",
+            "text": "We name a wind for the direction it comes from. A north wind comes from the north and heads south.",
+            "visual": "An arrow runs from north to south.",
+            "start": 0,
+            "end": 8
+          },
+          {
+            "title": "A flag",
+            "text": "The free end of a flag moves downwind. A flag streaming east tells you the air is arriving from the west.",
+            "visual": "A flag streams towards the east.",
+            "start": 8,
+            "end": 16
+          },
+          {
+            "title": "A map arrow",
+            "text": "Check the map key. If an arrow shows where air is going, trace backwards along it to find the direction the wind comes from.",
+            "visual": "An eastward arrow is traced back to the west.",
+            "start": 16,
+            "end": 24
+          }
+        ],
+        "duration": 24
+      },
+      {
+        "id": "clouds",
+        "title": "How clouds form",
+        "skill": "condensation",
+        "requires": [],
+        "summary": "A warm pocket of air can rise. As it rises into lower pressure it expands and cools. Cool moist air enough and some water vapour turns into tiny liquid droplets. This change is called condensation. Water vapour itself is invisible. The tiny droplets scatter sunlight, so together they make a cloud you can see.",
+        "diagnostic": {
+          "question": "What can happen when moist air rises and cools enough?",
+          "choices": [
+            "Tiny droplets form",
+            "The air turns into sunlight",
+            "All the water vanishes"
+          ],
+          "answer": 0,
+          "explanation": "Water vapour can condense into droplets as air cools."
+        },
+        "chapters": [
+          {
+            "title": "Rising air",
+            "text": "A warm pocket of air can rise. As it rises into lower pressure it expands and cools.",
+            "visual": "A growing pocket rises away from the ground.",
+            "start": 0,
+            "end": 8
+          },
+          {
+            "title": "Droplets",
+            "text": "Cool moist air enough and some water vapour turns into tiny liquid droplets. This change is called condensation.",
+            "visual": "Small droplets gather as the air rises.",
+            "start": 8,
+            "end": 16
+          },
+          {
+            "title": "Seeing a cloud",
+            "text": "Water vapour itself is invisible. The tiny droplets scatter sunlight, so together they make a cloud you can see.",
+            "visual": "Many droplets form a bright cloud.",
+            "start": 16,
+            "end": 24
+          }
+        ],
+        "duration": 24
+      },
+      {
+        "id": "rain",
+        "title": "The dry side of a mountain",
+        "skill": "rain-shadow",
+        "requires": [
+          "wind",
+          "condensation"
+        ],
+        "summary": "Wind pushes moist air up a mountain. The air cools as it rises and droplets can form on the side facing the wind. When droplets grow large enough, some water falls as rain. Less moisture travels over the ridge. Air descending the far side warms. Clouds are less likely to form there. This drier area is called a rain shadow.",
+        "diagnostic": {
+          "question": "Wet winds approach a ridge from the west. Which slope is likely to get more rain?",
+          "choices": [
+            "The sheltered eastern slope",
+            "The western slope",
+            "Both must get equal rain"
+          ],
+          "answer": 1,
+          "explanation": "Moist air rises and cools as it meets the western slope."
+        },
+        "chapters": [
+          {
+            "title": "The uphill side",
+            "text": "Wind pushes moist air up a mountain. The air cools as it rises and droplets can form on the side facing the wind.",
+            "visual": "Air rises up the left side of a ridge.",
+            "start": 0,
+            "end": 8
+          },
+          {
+            "title": "Losing water",
+            "text": "When droplets grow large enough, some water falls as rain. Less moisture travels over the ridge.",
+            "visual": "Rain falls on the windward slope.",
+            "start": 8,
+            "end": 16
+          },
+          {
+            "title": "The rain shadow",
+            "text": "Air descending the far side warms. Clouds are less likely to form there. This drier area is called a rain shadow.",
+            "visual": "Descending air reaches a dry slope on the right.",
+            "start": 16,
+            "end": 24
+          }
+        ],
+        "duration": 24
+      }
+    ]
+  },
+  {
+    "id": "data",
+    "title": "Reading charts",
+    "description": "Compare values fairly and question what a chart seems to say.",
+    "skills": [
+      "data"
+    ],
+    "lessons": [
+      {
+        "id": "baseline",
+        "title": "When a bar looks too tall",
+        "skill": "baseline",
+        "requires": [],
+        "summary": "We compare bars by their lengths. Start both bars at zero, and a bar for twenty is twice the height of a bar for ten. Now compare ninety and a hundred. Start the bars at eighty. The visible lengths become ten and twenty, so the taller bar looks twice as long. Move the starting line back to zero. The same numbers now look much closer. Read the axis before you compare the bars.",
+        "diagnostic": {
+          "question": "A chart shows 99 and 100 as bars starting at 98. What makes the difference look so large?",
+          "choices": [
+            "The bars share a colour",
+            "The vertical axis starts near both values",
+            "Both values are whole numbers"
+          ],
+          "answer": 1,
+          "explanation": "Starting at 98 leaves visible lengths of one and two, even though the values differ by one."
+        },
+        "chapters": [
+          {
+            "title": "Bar length",
+            "text": "We compare bars by their lengths. Start both bars at zero, and a bar for twenty is twice the height of a bar for ten.",
+            "visual": "The two bars rise from zero to 10 and 20.",
+            "start": 0,
+            "end": 9
+          },
+          {
+            "title": "A cropped axis",
+            "text": "Now compare ninety and a hundred. Start the bars at eighty. The visible lengths become ten and twenty, so the taller bar looks twice as long.",
+            "visual": "The cropped axis starts at 80 under bars labelled 90 and 100.",
+            "start": 9,
+            "end": 19
+          },
+          {
+            "title": "Restoring zero",
+            "text": "Move the starting line back to zero. The same numbers now look much closer. Read the axis before you compare the bars.",
+            "visual": "Two bars marked 90 and 100 rise from the same zero line.",
+            "start": 19,
+            "end": 28
+          }
+        ],
+        "duration": 28
+      },
+      {
+        "id": "rates",
+        "title": "Totals versus rates",
+        "skill": "rates",
+        "requires": [
+          "baseline"
+        ],
+        "summary": "Six people finished a walk in one group. Eight finished in another. To compare how often people finished, we also need each group's size. Six out of ten is sixty percent. Eight out of twenty is forty percent. Rates put these groups on a common scale. The second group had more finishers, but the first had a higher finishing rate. Choose the measure that answers your question.",
+        "diagnostic": {
+          "question": "One club has 10 finishers out of 20. Another has 12 out of 30. Which has the higher finishing rate?",
+          "choices": [
+            "The first club",
+            "The second club",
+            "The rates match"
+          ],
+          "answer": 0,
+          "explanation": "Half of the first club finished. Only two fifths of the second did."
+        },
+        "chapters": [
+          {
+            "title": "Count the whole",
+            "text": "Six people finished a walk in one group. Eight finished in another. To compare how often people finished, we also need each group's size.",
+            "visual": "Two bars show 6 and 8 finishers.",
+            "start": 0,
+            "end": 9
+          },
+          {
+            "title": "Same units",
+            "text": "Six out of ten is sixty percent. Eight out of twenty is forty percent. Rates put these groups on a common scale.",
+            "visual": "The rates are 60 percent and 40 percent.",
+            "start": 9,
+            "end": 17
+          },
+          {
+            "title": "A reversal",
+            "text": "The second group had more finishers, but the first had a higher finishing rate. Choose the measure that answers your question.",
+            "visual": "The first group has the taller percentage bar.",
+            "start": 17,
+            "end": 25
+          }
+        ],
+        "duration": 25
+      },
+      {
+        "id": "trend",
+        "title": "Following a trend",
+        "skill": "trend",
+        "requires": [],
+        "summary": "Start on the left and follow the dates. With evenly spaced days, each step to the right covers the same amount of time. On this chart the line rises from ten to eighteen. The change is eight. Subtract the starting value from the ending value. The path dips in the middle. The final point still sits above the starting point. One falling stretch can be part of an overall rise.",
+        "diagnostic": {
+          "question": "A line rises from 10 to 15 and falls to 12. What can you say about the whole period?",
+          "choices": [
+            "It only went down",
+            "It ended where it started",
+            "It ended above the start"
+          ],
+          "answer": 2,
+          "explanation": "The last point is two units above the first, even after the dip."
+        },
+        "chapters": [
+          {
+            "title": "Following time",
+            "text": "Start on the left and follow the dates. With evenly spaced days, each step to the right covers the same amount of time.",
+            "visual": "Four dates are equally spaced along the horizontal axis.",
+            "start": 0,
+            "end": 8
+          },
+          {
+            "title": "Reading a change",
+            "text": "On this chart the line rises from ten to eighteen. The change is eight. Subtract the starting value from the ending value.",
+            "visual": "The line rises from 10 to 18.",
+            "start": 8,
+            "end": 16
+          },
+          {
+            "title": "A temporary dip",
+            "text": "The path dips in the middle. The final point still sits above the starting point. One falling stretch can be part of an overall rise.",
+            "visual": "The final point ends above the first after a dip.",
+            "start": 16,
+            "end": 25
+          }
+        ],
+        "duration": 25
+      }
+    ]
+  }
+]

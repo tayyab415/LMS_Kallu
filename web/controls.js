@@ -1,0 +1,350 @@
+import { $, $$, escape as e, icon, modal, modalTitle, time, toast } from './shared.js'
+
+const rates=[.25,.5,.75,1,1.25,1.5,1.75,2]
+const button=(action,glyph,label,key='',size=21)=>
+  `<button type="button" class="control ctrl-${action}" data-action="${action}" aria-label="${label}" title="${label}${key?' ('+key+')':''}">${icon(glyph,size)}</button>`
+
+export function stageHTML(lesson) {
+  return `<div class="stage paused" id="stage" role="region" tabindex="0" aria-label="Video player for ${e(lesson.title)}">
+    <video id="film" aria-label="${e(lesson.title)}" preload="auto" playsinline src="/media/${lesson.id}.mp4">
+      <track label="English" kind="captions" srclang="en" src="/media/${lesson.id}.vtt">
+    </video>
+    <div class="hud">
+      <div class="peek"><button class="peek-button" aria-expanded="false" aria-controls="peek-details"></button>
+        <div id="peek-details" hidden></div></div>
+      <button class="centre-play" aria-label="Play lesson" data-action="toggle">${icon('play',33)}</button>
+      <div class="flash" aria-hidden="true"></div>
+      <div class="subtitles" hidden></div>
+      <div class="controls">
+        <div class="scrub"><div class="rail"><div class="played"></div>
+          ${lesson.chapters.slice(1).map(ch=>`<i style="left:${ch.start/lesson.duration*100}%"></i>`).join('')}</div>
+          <input class="seek" type="range" min="0" max="${lesson.duration}" step=".01" value="0" aria-label="Seek">
+          <output class="preview-time" hidden></output>
+        </div>
+        <div class="control-row">
+          ${button('toggle','play','Play','K',24)}${button('next','next','Next lesson','Shift+N',20)}
+          <div class="volume">${button('mute','volume','Mute','M',22)}
+            <input aria-label="Volume" class="level" type="range" min="0" max="1" step=".05" value="1"></div>
+          <span class="timestamp"><b>0:00</b> <i>/</i> ${time(lesson.duration)}</span>
+          <div class="control-end">
+            ${button('cc','cc','Captions','C',23)}
+            <div class="rate-wrap"><button class="rate control" data-action="speed" aria-label="Playback speed" aria-expanded="false" title="Playback speed">1×</button>
+            <div class="rates" hidden>${rates.map(r=>`<button data-rate="${r}">${r===1?'Normal':r+'×'}</button>`).join('')}</div></div>
+            ${button('theatre','theater','Theatre mode','T',23)}
+            ${button('full','expand','Full screen','F',21)}
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="film-error" role="alert" hidden><span>We couldn’t load this lesson.</span><button class="button light" data-action="reload">Try again</button></div>
+  </div>`
+}
+
+export function shortcuts() {
+  const keys=[
+    ['Play or pause','Space / K'],['Skip 10 seconds','J / L'],['Step 5 seconds','← / →'],
+    ['Volume','↑ / ↓'],['Mute or unmute','M'],['Captions','C'],['Jump to a tenth','0 – 9'],
+    ['Start or end','Home / End'],['Speed','< / >'],['Previous or next frame while paused',', / .'],
+    ['Previous or next lesson','Shift P / N'],['Theatre mode','T'],['Full screen','F'],['Keyboard shortcuts','?'],
+  ]
+  modal(`${modalTitle('Keyboard shortcuts')}<dl class="key-guide">${keys.map(([label,key])=>
+    `<div><dt>${e(label)}</dt><dd><kbd>${e(key)}</kbd></dd></div>`).join('')}</dl>`)
+}
+
+function getSetting(key,fallback) {
+  try {return localStorage.getItem('orbit.'+key) ?? fallback} catch {return fallback}
+}
+function storeSetting(key,value) {
+  try {localStorage.setItem('orbit.'+key,value)} catch { /* A private window can still play. */ }
+}
+
+export function bindControls(ctx) {
+  const {root,video,lesson,event,save,signal,changeTime,onPause,onPlay,next} = ctx
+  const stage=$('#stage',root)
+  const seek=$('.seek',stage)
+  const level=$('.level',stage)
+  const captions=$('.subtitles',stage)
+  const flash=$('.flash',stage)
+  const ce=$('.ctrl-cc',stage)
+  const label=$('.timestamp b',stage)
+  const speedMenu=$('.rates',stage)
+  const speedButton=$('.rate',stage)
+  const end=lesson.duration
+  const track=video.textTracks[0]
+  let captioned=getSetting('captions','false')==='true'
+  let dragStart=null, loaded=false, moving=false, pointerType='mouse', peekOpen=false
+  let initialPosition=ctx.startAt
+  let feedbackTimer,hideTimer,singleTap,peekTimer,savedVolume=.7
+  const on=(node,name,fn,opts={})=>node.addEventListener(name,fn,{...opts,signal})
+  const bounded=s=>Math.max(0,Math.min(end,s))
+  const elapsed=()=>bounded(video.currentTime)
+  const chapter=t=>lesson.chapters.find(ch=>t>=ch.start && t<ch.end) || lesson.chapters.at(-1)
+  function wake() {
+    stage.classList.remove('idle')
+    clearTimeout(hideTimer)
+    hideTimer=setTimeout(()=>{
+      if(!video.paused&&!moving&&speedMenu.hidden&&!peekOpen&&!stage.querySelector(':focus-visible:not(.stage)'))stage.classList.add('idle')
+    },2350)
+  }
+  function hint(message) {
+    flash.textContent=message
+    flash.classList.add('show')
+    clearTimeout(feedbackTimer)
+    feedbackTimer=setTimeout(()=>flash.classList.remove('show'),640)
+  }
+  function refreshCaptions() {
+    const active=captioned && track?.activeCues?.[0]
+    captions.hidden=!active
+    captions.textContent=active?.text || ''
+    ce.setAttribute('aria-pressed',String(captioned))
+    ce.title=(captioned?'Hide':'Show')+' captions (C)'
+  }
+  function draw() {
+    const at=elapsed()
+    if (!moving) seek.value=at
+    $('.played',stage).style.width=`${Number(seek.value)/end*100}%`
+    label.textContent=time(Number(seek.value))
+    seek.setAttribute('aria-valuetext',time(at)+' of '+time(end))
+    changeTime(at)
+  }
+  function jump(t,description) {
+    const origin=elapsed(), to=bounded(t)
+    if (!loaded) return
+    if(to<origin-.15)event('replay',to)
+    else if(to>origin+.15)event('seek',to)
+    video.currentTime=to
+    if(description)hint(description)
+    wake()
+    draw()
+  }
+  function skip(delta) {jump(elapsed()+delta,`${delta>0?'+':'−'}${Math.abs(delta)} s`)}
+  function rate(speed, tell=true) {
+    const r=rates.includes(speed)?speed:1
+    video.playbackRate=r
+    storeSetting('speed',r)
+    speedButton.textContent=r+'×'
+    $$('[data-rate]',stage).forEach(b=>b.setAttribute('aria-pressed',String(Number(b.dataset.rate)===r)))
+    if(tell){event('speed',r); hint(r+'×')}
+    menu(false)
+  }
+  function menu(open) {
+    speedMenu.hidden=!open
+    speedButton.setAttribute('aria-expanded',String(open))
+    wake()
+  }
+  function updateVolume() {
+    const value=video.muted?0:video.volume
+    $('.ctrl-mute',stage).innerHTML=icon(value?'volume':'mute',22)
+    const action=value?'Mute':'Unmute'
+    $('.ctrl-mute',stage).setAttribute('aria-label',action)
+    $('.ctrl-mute',stage).title=action+' (M)'
+    level.value=value
+    level.style.setProperty('--value',value*100+'%')
+  }
+  function volume(n) {
+    const value=Math.min(1,Math.max(0,Math.round(n*100)/100))
+    video.muted=false
+    video.volume=value
+    if(value>0)savedVolume=value
+    storeSetting('volume',value)
+    updateVolume()
+    hint(Math.round(value*100)+'%')
+  }
+  async function toggle() {
+    if (!video.paused) {video.pause();return}
+    if (video.ended || elapsed()>=end)jump(0)
+    try { await video.play() } catch (err) {
+      if (err.name!=='AbortError' && err.name!=='NotAllowedError')toast('Press play to try again.')
+    }
+  }
+  const isFull=()=>Boolean(document.fullscreenElement || stage.classList.contains('expanded'))
+  function fullState() {
+    const full=isFull()
+    const b=$('.ctrl-full',stage)
+    b.innerHTML=icon(full?'collapse':'expand',21)
+    b.title=(full?'Exit full screen':'Full screen')+' (F)'
+    b.setAttribute('aria-label',full?'Exit full screen':'Full screen')
+    document.body.classList.toggle('expanded-player',full)
+    wake()
+  }
+  async function fullscreen() {
+    try{
+      if(document.fullscreenElement) await document.exitFullscreen()
+      else if(stage.classList.contains('expanded')) stage.classList.remove('expanded')
+      else if(stage.requestFullscreen) await stage.requestFullscreen()
+      else stage.classList.add('expanded')
+    }catch{ stage.classList.toggle('expanded') }
+    fullState()
+  }
+  function playState() {
+    const paused=video.paused
+    stage.classList.toggle('paused',paused)
+    const op=video.ended?'Replay':paused?'Play':'Pause'
+    const center=$('.centre-play',stage)
+    center.innerHTML=icon(video.ended?'replay':'play',32)
+    center.setAttribute('aria-label',op+' lesson')
+    const b=$('.ctrl-toggle',stage)
+    b.innerHTML=icon(video.ended?'replay':paused?'play':'pause',24)
+    b.setAttribute('aria-label',op)
+    b.title=op+' (K)'
+    wake()
+  }
+  function showPeek(open) {
+    clearTimeout(peekTimer)
+    peekOpen=open
+    $('.peek-button',stage).setAttribute('aria-expanded',String(open))
+    $('#peek-details',stage).hidden=!open
+    wake()
+  }
+  function act(action) {
+    switch(action) {
+      case 'toggle': toggle();break
+      case 'next': next(1);break
+      case 'mute':
+        if (!video.volume)volume(savedVolume)
+        else {video.muted=!video.muted;updateVolume();hint(video.muted?'Muted':'Sound on')}
+        break
+      case 'cc':captioned=!captioned;storeSetting('captions',captioned);refreshCaptions();hint(captioned?'Captions on':'Captions off');break
+      case 'speed':menu(speedMenu.hidden);break
+      case 'theatre':
+        root.classList.toggle('theatre')
+        $('.ctrl-theatre',stage).setAttribute('aria-pressed',String(root.classList.contains('theatre')))
+        break
+      case 'full':fullscreen();break
+      case 'reload':
+        $('.film-error',stage).hidden=true
+        if(loaded)initialPosition=elapsed() || lesson.position
+        loaded=false
+        video.load()
+        break
+    }
+    wake()
+  }
+  const peek=$('.peek',stage)
+  on(peek,'pointerenter',ev=>{if(ev.pointerType==='mouse')showPeek(true)})
+  on(peek,'pointerleave',()=>{peekTimer=setTimeout(()=>showPeek(false),180)})
+  on(peek,'focusin',()=>{if(pointerType==='keyboard')showPeek(true)})
+  on(peek,'focusout',ev=>{if(!peek.contains(ev.relatedTarget))showPeek(false)})
+  on($('.peek-button',stage),'click',()=>showPeek(pointerType==='mouse'?true:!peekOpen))
+  on(document,'pointerdown',ev=>{
+    pointerType=ev.pointerType
+    if (!ev.target.closest('.rate-wrap') && !speedMenu.hidden)menu(false)
+    if(!peek.contains(ev.target))showPeek(false)
+  })
+  on(stage,'click',ev=>{
+    const action=ev.target.closest('[data-action]')?.dataset.action
+    const choice=ev.target.closest('[data-rate]')?.dataset.rate
+    if (action) {act(action);return}
+    if (choice) {rate(Number(choice));speedButton.focus();return}
+    if(ev.target.closest('a,button,input,.controls,.peek,.film-error'))return
+    if(pointerType==='touch'){
+      const {left,width}=stage.getBoundingClientRect()
+      const frac=(ev.clientX-left)/width
+      if(singleTap){
+        clearTimeout(singleTap);singleTap=null
+        if(frac<.4)skip(-10);else if(frac>.6)skip(10);else toggle()
+      }else{
+        const hidden=stage.classList.contains('idle')
+        singleTap=setTimeout(()=>{singleTap=null;if(hidden)wake();else toggle()},245)
+      }
+    }else if(ev.detail===2){
+      clearTimeout(singleTap);singleTap=null;fullscreen()
+    }else{
+      singleTap=setTimeout(()=>{singleTap=null;toggle()},190)
+    }
+  })
+  on(stage,'pointermove',ev=>{if(ev.pointerType!=='touch')wake()})
+  on(stage,'focusin',wake)
+  on(stage,'keydown',ev=>{if(ev.key==='Tab')wake()})
+  on(document,'fullscreenchange',fullState)
+  on(document,'keydown',ev=>{
+    if (ev.key==='Tab') {pointerType='keyboard';return}
+    if (ev.altKey||ev.ctrlKey||ev.metaKey||ev.defaultPrevented||$('#dialog').open) return
+    if(ev.target.closest('textarea,select,[contenteditable=true],input:not([type=range])'))return
+    if (ev.key===' ' && ev.target.closest('a,button'))return
+    const key=ev.key.toLowerCase()
+    if (ev.target===level && key.startsWith('arrow'))return
+    const keys={
+      k:()=>act('toggle'),' ':()=>act('toggle'),j:()=>skip(-10),l:()=>skip(10),
+      arrowright:()=>skip(5),arrowleft:()=>skip(-5),
+      arrowup:()=>volume((video.muted?0:video.volume)+.05),
+      arrowdown:()=>volume((video.muted?0:video.volume)-.05),
+      m:()=>act('mute'),c:()=>act('cc'),f:()=>act('full'),t:()=>act('theatre'),
+      '<':()=>rate(rates[Math.max(0,rates.indexOf(video.playbackRate)-1)]),
+      '>':()=>rate(rates[Math.min(rates.length-1,rates.indexOf(video.playbackRate)+1)]),
+      '.':()=>{if(video.paused)jump(elapsed()+1/24)},',':()=>{if(video.paused)jump(elapsed()-1/24)},
+      home:()=>jump(0),end:()=>jump(end),
+      '?':()=>{if(!isFull()){video.pause();shortcuts()}},
+      escape:()=>{menu(false);showPeek(false);if(stage.classList.contains('expanded'))fullscreen()},
+    }
+    if(ev.shiftKey && (key==='n'||key==='p'))keys[key]=()=>next(key==='n'?1:-1)
+    if(/^[0-9]$/.test(key))keys[key]=()=>jump(end*Number(key)/10)
+    if(!Object.hasOwn(keys,key))return
+    ev.preventDefault()
+    if(ev.repeat&&[' ','k','f','t','m','c'].includes(key))return
+    keys[key]()
+    wake()
+  })
+  on(level,'input',()=>volume(Number(level.value)))
+  on(video,'volumechange',updateVolume)
+  const output=$('.preview-time',stage)
+  on(seek,'pointermove',ev=>{
+    const box=seek.getBoundingClientRect()
+    const when=bounded((ev.clientX-box.left)/box.width*end)
+    output.textContent=time(when)+' · '+chapter(when).title
+    output.hidden=false
+    output.style.left=`clamp(${output.offsetWidth/2}px,${when/end*100}%,100% - ${output.offsetWidth/2}px)`
+    wake()
+  })
+  on(seek,'pointerleave',()=>{output.hidden=true})
+  on(seek,'pointerdown',()=>{moving=true;dragStart=elapsed()})
+  on(seek,'input',()=>{
+    dragStart??=elapsed()
+    video.currentTime=Number(seek.value)
+    draw()
+  })
+  on(seek,'change',()=>{
+    moving=false
+    const target=Number(seek.value)
+    if(dragStart!==null && Math.abs(target-dragStart)>.15)event(target<dragStart?'replay':'seek',target)
+    dragStart=null
+    draw();save()
+  })
+  on(seek,'pointercancel',()=>{moving=false;dragStart=null;draw()})
+  on(seek,'pointerup',()=>{moving=false;draw()})
+  function ready() {
+    if (loaded) return
+    loaded=true
+    const start=initialPosition??(lesson.position>=end-.2?0:Math.max(0,lesson.position))
+    if(start>0)video.currentTime=start
+    rate(Number(getSetting('speed','1')),false)
+    draw();playState()
+    if(ctx.autoplay)toggle()
+  }
+  if(track){track.mode='hidden';on(track,'cuechange',refreshCaptions)}
+  refreshCaptions()
+  on(video,'loadedmetadata',ready)
+  on(video,'play',()=>{playState();onPlay()})
+  on(video,'pause',()=>{
+    if(signal.aborted)return
+    playState();draw()
+    if(!video.ended)event('pause',elapsed())
+    save();onPause()
+  })
+  on(video,'ended',()=>{playState();draw();onPause()})
+  on(video,'timeupdate',draw)
+  on(video,'seeked',()=>{draw();if(video.paused&&!moving)save()})
+  on(video,'error',()=>{$('.film-error',stage).hidden=false})
+  if(video.error)$('.film-error',stage).hidden=false
+  const vol=Number(getSetting('volume','1'))
+  if(vol>=0 && vol<=1)video.volume=vol
+  if(vol>0)savedVolume=vol
+  updateVolume()
+  if(video.readyState>=1)ready()
+  signal.addEventListener('abort',()=>{
+    for(const id of [feedbackTimer,hideTimer,singleTap,peekTimer])clearTimeout(id)
+    document.body.classList.remove('expanded-player')
+    if(document.fullscreenElement===stage)document.exitFullscreen().catch(()=>{})
+  })
+  return {jump,toggle,fullscreen}
+}

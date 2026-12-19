@@ -1,0 +1,78 @@
+{
+ "id": "gp-transfer",
+ "title": "Dr Gajendra Purohit · Laplace Transform 2.O (lectures 7–9)",
+ "lessons": [
+  {
+   "id": "gpt-07",
+   "title": "Laplace transform of a periodic function",
+   "source": "https://www.youtube.com/watch?v=MM3vi7mQ60U",
+   "duration": 784,
+   "chapters": [
+    {
+     "title": "One period is enough",
+     "start": 34,
+     "end": 236,
+     "text": "If f repeats with period T, so f(t + T) = f(t), its transform needs only one period: L{f} = [1/(1 − e^(−sT))] ∫₀^T e^(−st) f(t) dt. Capital T is the period; small t is the variable. Example: f(t) = sin t for 0 < t < π and 0 for π < t < 2π, repeating, so T = 2π. The integral over 0 to π is (1 + e^(−πs))/(s² + 1). Since 1 − e^(−2πs) = (1 − e^(−πs))(1 + e^(−πs)), the result simplifies to 1/[(s² + 1)(1 − e^(−πs))].",
+     "visual": "Timeline preview (~40–230 s): slide titled \"Laplace transform of periodic function\" with the one-period formula and the example f(t) = sin t on 0 < t < π, 0 on π < t < 2π; \"period T = 2π\" is circled. Handwritten working fills the board later.",
+     "source": "https://www.youtube.com/watch?v=MM3vi7mQ60U&t=34s"
+    },
+    {
+     "title": "Piecewise over one period",
+     "start": 236,
+     "end": 449,
+     "text": "f(t) = 3t on 0 < t < 2 and 6 on 2 < t < 4, with period 4. If a piecewise rule were given all the way to infinity, you would use the ordinary definition or unit steps. Here it is given only up to 4 and then repeats, so use the periodic formula with T = 4. Split the integral at 2 and integrate 3t e^(−st) by parts. The e^(−2s)/s terms cancel, leaving L{f} = [3/s² − 3e^(−2s)/s² − 6e^(−4s)/s] / (1 − e^(−4s)).",
+     "visual": "Timeline preview (~250–440 s): question 1 shows f(t) = 3t on 0 < t < 2 and 6 on 2 < t < 4, \"where f(t) has period 4\". The board work starts from L{f(t)} = 1/(1 − e^(−4s)) ∫₀⁴ e^(−st) f(t) dt and splits the integral at 2.",
+     "source": "https://www.youtube.com/watch?v=MM3vi7mQ60U&t=236s"
+    }
+   ]
+  },
+  {
+   "id": "gpt-08",
+   "title": "Change of scale property",
+   "source": "https://www.youtube.com/watch?v=NKVvqQPCdv0",
+   "duration": 511,
+   "chapters": [
+    {
+     "title": "Scaling time",
+     "start": 45,
+     "end": 114,
+     "text": "If L{f(t)} = F(s), then for a > 0, L{f(at)} = (1/a) F(s/a): wherever s appears in F, write s/a, then multiply by 1/a. Check with a known pair. L{sin t} = 1/(s² + 1). For sin 3t, a = 3, so the rule gives (1/3) · 1/((s/3)² + 1) = (1/3) · 9/(s² + 9) = 3/(s² + 9). That matches the standard result for sin 3t.",
+     "visual": "Timeline preview (~50–110 s): the slide states that if L{f(t)} = f(s), then L{f(at)} = (1/a) f(s/a). Handwritten work below starts from L{sin t} = 1/(1 + s²); the later lines are too small to read reliably.",
+     "source": "https://www.youtube.com/watch?v=NKVvqQPCdv0&t=45s"
+    },
+    {
+     "title": "Scale first, then shift",
+     "start": 408,
+     "end": 476,
+     "text": "Given L{f(t)} = (1/s) e^(−1/s), find L{e^(−t) f(3t)}. Do it in two steps. First the change of scale with a = 3: (1/3) F(s/3) = (1/3) · (3/s) · e^(−3/s) = (1/s) e^(−3/s). Then the first shifting theorem for the factor e^(−t): replace s by s + 1. The result is [1/(s + 1)] e^(−3/(s + 1)).",
+     "visual": "Timeline preview (~410–470 s): question 3 gives L{f(t)} = (1/s) e^(−1/s) and asks to prove L{e^(−t) f(3t)} = e^(−3/(s+1))/(s + 1). The working first finds L{f(3t)}, then shifts s to s + 1.",
+     "source": "https://www.youtube.com/watch?v=NKVvqQPCdv0&t=408s"
+    }
+   ]
+  },
+  {
+   "id": "gpt-09",
+   "title": "Solving ordinary differential equations",
+   "source": "https://www.youtube.com/watch?v=KaRx67h5xzk",
+   "duration": 1449,
+   "chapters": [
+    {
+     "title": "Transform, solve for Y, invert",
+     "start": 50,
+     "end": 346,
+     "text": "Take the transform of both sides, using L{y′} = sY − y(0) and L{y″} = s²Y − s y(0) − y′(0), where Y = L{y}. Example: y″ − 2y′ + y = e^t with y(0) = 2, y′(0) = −1. This gives (s − 1)² Y − 2s + 5 = 1/(s − 1). So Y = 1/(s − 1)³ + (2s − 5)/(s − 1)². Write 2s − 5 as 2(s − 1) − 3 to split it: Y = 1/(s − 1)³ + 2/(s − 1) − 3/(s − 1)². Inverting gives y = e^t (t²/2 − 3t + 2).",
+     "visual": "Timeline preview (~70–330 s): slide titled \"Application of Laplace transform in solution to ordinary differential equation\" lists the transforms of y, Dy and D²y. The next slide solves (D² − 2D + 1)y = e^t with y(0) = 2, y′(0) = −1; its final line reads as e^t(2 − 3t) + t²e^t/2. Small symbols are blurred.",
+     "source": "https://www.youtube.com/watch?v=KaRx67h5xzk&t=50s"
+    },
+    {
+     "title": "When y′(0) is not given",
+     "start": 346,
+     "end": 720,
+     "text": "If y′(0) is missing but another condition is given, call y′(0) = k, solve, then use the extra condition to find k. Example: y″ + 9y = cos 2t, y(0) = 1, y(π/2) = −1. Then (s² + 9) Y = s/(s² + 4) + s + k. Using L⁻¹{s/((s² + a²)(s² + b²))} = (cos at − cos bt)/(b² − a²), y = (cos 2t − cos 3t)/5 + cos 3t + (k/3) sin 3t. At t = π/2 this gives −1/5 − k/3 = −1, so k = 12/5 and y = (cos 2t)/5 + (4/5) cos 3t + (4/5) sin 3t.",
+     "visual": "Timeline preview (~370–700 s): the earlier example stays on the board while the missing-condition case is discussed. Then question 1 reads \"Solve (D² + 9)y = cos 2t if y(0) = 1, y(π/2) = −1\", with y′(0) = K circled. Later lines show the condition y(π/2) = −1 being applied in green.",
+     "source": "https://www.youtube.com/watch?v=KaRx67h5xzk&t=346s"
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,20 @@
+{
+  "arms": [
+    "candidate"
+  ],
+  "budget": "dev",
+  "files": {
+    "case_list": "6b799cb835c9adaea284b99b5b88a983398d8585c90fc76cab56d3919154ac03",
+    "evals/transfer/PROTOCOL.md": "4915eca1d5b25a62315caf385bee05b5f1b2269c292dbbd0921d3b0281cd11ce",
+    "evals/transfer/RUBRIC.md": "f1526f42ed2e63b50fef77db0f2647b154e864958c5b2e5dc378ebf151a70a00",
+    "evals/transfer/judge.py": "50b382d1cf6b9509bd4d30d8299383f31a48b6d9b7292c424120cc181452f780",
+    "evals/transfer/run.py": "9d5d385887b5d7387a970c47ddd8dd7a8e62cf99ce37a9f6f739d05eb5e62832",
+    "learning/coach.py": "dac8e3e217548c7cda821e872218ac596ae68ffb0d747b6de84d75b0c82837db",
+    "learning/practice.py": "c138e02e86737b56d307b04da10617f6ce1a3f29fcace27aae3d483c00524e5a",
+    "learning/provider.py": "72218f755c146f4ae9d7a87a2472c188f85529d3947608b9a29666761362e101",
+    "learning/tutor.py": "4745d8110d30be43d07b1635c179c768eb0a5dc49e3538589f1518e12e9b3856"
+  },
+  "model": "gpt-6-luna",
+  "split": "pilot",
+  "utc": "2026-12-18T15:11:16+00:00"
+}

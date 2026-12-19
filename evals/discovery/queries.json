@@ -1,0 +1,1206 @@
+[
+ {
+  "id": "q210029ca03",
+  "kind": "unknown",
+  "query": "how to read a pie chart slice percentages",
+  "targets": [],
+  "why": "Pie charts are not taught; data lessons use bars and lines"
+ },
+ {
+  "id": "q7869e2f1d3",
+  "kind": "visual",
+  "query": "hill with rings labelled 20 30 and 40 metres",
+  "targets": [
+   "contours.1"
+  ],
+  "why": "Contours marked 20, 30, 40 m"
+ },
+ {
+  "id": "qcc46e547cb",
+  "kind": "unknown",
+  "query": "average aur median mein kya fark hai",
+  "targets": [],
+  "why": "Mean vs median is not covered"
+ },
+ {
+  "id": "qbb69575027",
+  "kind": "unknown",
+  "query": "पोर्ट्रेट में पीछे का बैकग्राउंड धुंधला कैसे करें",
+  "targets": [],
+  "why": "Depth of field is not covered; aperture lessons discuss light amount only"
+ },
+ {
+  "id": "qf490d7fb16",
+  "kind": "en",
+  "query": "what happens when a full moon passes into earths shadow",
+  "targets": [
+   "eclipse.1"
+  ],
+  "why": "Full Moon travelling through Earth's shadow is a lunar eclipse"
+ },
+ {
+  "id": "qcb9d6e41a3",
+  "kind": "hinglish",
+  "query": "pahad ki hawa wali side pe badal kyun bante hai",
+  "targets": [
+   "rain.0"
+  ],
+  "why": "Wind pushes moist air up; it cools and droplets form windward"
+ },
+ {
+  "id": "qa9cb306679",
+  "kind": "visual",
+  "query": "ray bends as it goes into the triangle shaped glass",
+  "targets": [
+   "prism.0"
+  ],
+  "why": "Ray changes direction entering triangular glass"
+ },
+ {
+  "id": "q43d4006c08",
+  "kind": "visual",
+  "query": "two circles labelled f/4 and f/8, one noticeably wider",
+  "targets": [
+   "aperture.1"
+  ],
+  "why": "Circle marked f/4 wider than f/8"
+ },
+ {
+  "id": "q87aef00cea",
+  "kind": "visual",
+  "query": "incoming ray at 30 degrees and the bounced ray matching on the other side",
+  "targets": [
+   "mirror.1"
+  ],
+  "why": "Incoming and reflected rays make matching angles"
+ },
+ {
+  "id": "q01d96e4283",
+  "kind": "hi",
+  "query": "फोटो को कसकर काटने पर विषय फ्रेम से बाहर जाता क्यों लगता है",
+  "targets": [
+   "framing.2"
+  ],
+  "why": "Cutting lead room makes subject feel close to leaving"
+ },
+ {
+  "id": "q9f93b59805",
+  "kind": "hinglish",
+  "query": "bhaap thandi hokar paani ki boondein kaise banti",
+  "targets": [
+   "clouds.1"
+  ],
+  "why": "Cooling moist air condenses vapour into droplets"
+ },
+ {
+  "id": "q0f7e2609bb",
+  "kind": "unknown",
+  "query": "ऑप्टिकल फाइबर में रोशनी अंदर कैसे फँसी रहती है",
+  "targets": [],
+  "why": "Total internal reflection is not covered"
+ },
+ {
+  "id": "qdb10bf4078",
+  "kind": "visual",
+  "query": "zigzag route next to a dashed straight shortcut, which one is longer",
+  "targets": [
+   "scale.2"
+  ],
+  "why": "Broken path longer than dashed straight shortcut"
+ },
+ {
+  "id": "q10cbdd6fc5",
+  "kind": "hi",
+  "query": "सिर्फ़ गिनती से दो समूहों की तुलना अधूरी क्यों है",
+  "targets": [
+   "rates.0",
+   "rates.1"
+  ],
+  "why": "Need each group's size to compare how often"
+ },
+ {
+  "id": "q23a27cdd79",
+  "kind": "en",
+  "query": "why is less moisture left once air gets over a mountain",
+  "targets": [
+   "rain.1",
+   "rain.2"
+  ],
+  "why": "Rain falls on windward side so less moisture crosses"
+ },
+ {
+  "id": "qf1ab8cbea7",
+  "kind": "hinglish",
+  "query": "tez bhagti cheez ki sharp photo ke liye kya kare",
+  "targets": [
+   "shutter.2"
+  ],
+  "why": "Shorter exposure gives sharper outline"
+ },
+ {
+  "id": "qdf1a915134",
+  "kind": "visual",
+  "query": "shutter opening up to reveal a bright circle",
+  "targets": [
+   "shutter.0",
+   "aperture.0"
+  ],
+  "why": "Shutter opens to bright circle; aperture blades opening look similar"
+ },
+ {
+  "id": "q39ee8e80ee",
+  "kind": "hi",
+  "query": "पहाड़ के पीछे वाला इलाका सूखा क्यों रहता है",
+  "targets": [
+   "rain.2",
+   "rain.1"
+  ],
+  "why": "Descending air warms; drier area is a rain shadow"
+ },
+ {
+  "id": "q7e813a2333",
+  "kind": "hi",
+  "query": "कंटूर रेखा के साथ चलने पर ऊँचाई बदलती है या नहीं",
+  "targets": [
+   "contours.0"
+  ],
+  "why": "Every point on one contour is the same height"
+ },
+ {
+  "id": "qe8faddc6b1",
+  "kind": "unknown",
+  "query": "map se kisi khet ka area square km mein kaise nikale",
+  "targets": [],
+  "why": "Area calculation is not taught; scale lesson covers lengths only"
+ },
+ {
+  "id": "qe540117476",
+  "kind": "en",
+  "query": "single colour beam through a prism, why no rainbow",
+  "targets": [
+   "prism.2"
+  ],
+  "why": "One wavelength bends but has no colours to separate"
+ },
+ {
+  "id": "q367ad9027f",
+  "kind": "en",
+  "query": "why is a bar for 20 twice as tall as one for 10",
+  "targets": [
+   "baseline.0"
+  ],
+  "why": "Bars from zero: 20 is twice the height of 10"
+ },
+ {
+  "id": "qa8008e4784",
+  "kind": "hinglish",
+  "query": "dharti ki parchhai space mein kaise banti hai",
+  "targets": [
+   "eclipse.0"
+  ],
+  "why": "Ball in front of lamp; Earth casts a shadow in space"
+ },
+ {
+  "id": "q1aa7c76b76",
+  "kind": "visual",
+  "query": "north arrow turning along with the map",
+  "targets": [
+   "bearing.0",
+   "bearing.1"
+  ],
+  "why": "North arrow turns with map; rotated-map scene is similar"
+ },
+ {
+  "id": "q604faebe6c",
+  "kind": "hi",
+  "query": "दो दिखने वाली जगहों से नक्शे को सही दिशा में कैसे घुमाएँ",
+  "targets": [
+   "bearing.2"
+  ],
+  "why": "Turn map until line between two landmarks matches ground"
+ },
+ {
+  "id": "q8028bd91d6",
+  "kind": "unknown",
+  "query": "photos look too yellow indoors, white balance fix",
+  "targets": [],
+  "why": "White balance is not covered"
+ },
+ {
+  "id": "qda9f696453",
+  "kind": "hi",
+  "query": "नक्शे पर सीधी सड़क की लंबाई किलोमीटर में कैसे नापें",
+  "targets": [
+   "scale.1",
+   "scale.0"
+  ],
+  "why": "Lay bar along road: 3 bars x 2 km = 6 km"
+ },
+ {
+  "id": "q9120835e1b",
+  "kind": "en",
+  "query": "how to tell if the moon is waxng or waning",
+  "targets": [
+   "phases.2"
+  ],
+  "why": "Defines waxing and waning; compare two nights"
+ },
+ {
+  "id": "q4e1cb683ea",
+  "kind": "hi",
+  "query": "गरम हवा ऊपर जाकर ठंडी क्यों हो जाती है",
+  "targets": [
+   "clouds.0"
+  ],
+  "why": "Rising air enters lower pressure, expands and cools"
+ },
+ {
+  "id": "qaa759aeb2c",
+  "kind": "visual",
+  "query": "a growing bubble of air lifting off the ground",
+  "targets": [
+   "clouds.0"
+  ],
+  "why": "Growing pocket rises away from ground"
+ },
+ {
+  "id": "q8c9593e9c3",
+  "kind": "visual",
+  "query": "line climbing from 10 to 18",
+  "targets": [
+   "trend.1"
+  ],
+  "why": "Line rises from 10 to 18"
+ },
+ {
+  "id": "qc8f872d57b",
+  "kind": "visual",
+  "query": "moon's bright area gets smaller then starts getting bigger again",
+  "targets": [
+   "phases.2",
+   "phases.1"
+  ],
+  "why": "Illuminated area shrinks then grows again"
+ },
+ {
+  "id": "q53e335a8cb",
+  "kind": "hinglish",
+  "query": "map ka upar wala side hamesha north hota hai kya",
+  "targets": [
+   "bearing.0"
+  ],
+  "why": "Maps can be rotated; check the north arrow"
+ },
+ {
+  "id": "qea0d3c2733",
+  "kind": "visual",
+  "query": "photo mein red circle gayab hote hi overlap cyan ho gaya",
+  "targets": [
+   "mixing.2"
+  ],
+  "why": "Red circle fades and overlap becomes cyan"
+ },
+ {
+  "id": "q1bb3311227",
+  "kind": "hi",
+  "query": "पतला चाँद दिखे तो बाकी चाँद कहाँ चला जाता है",
+  "targets": [
+   "phases.0"
+  ],
+  "why": "Whole Moon is still there; Sun lights half"
+ },
+ {
+  "id": "qd978234245",
+  "kind": "visual",
+  "query": "bar marked 0 to 2 km at the foot of the map",
+  "targets": [
+   "scale.0",
+   "scale.1"
+  ],
+  "why": "Scale bar 0-2 km; reused when measuring the road"
+ },
+ {
+  "id": "q5946222194",
+  "kind": "hinglish",
+  "query": "photo mein subject jis taraf dekhe nazar bhi udhar jaati hai kya",
+  "targets": [
+   "framing.0"
+  ],
+  "why": "Eyes follow the direction a subject faces"
+ },
+ {
+  "id": "q2d7ad7fab0",
+  "kind": "en",
+  "query": "how long the shutter stays open vs how bright the pic gets",
+  "targets": [
+   "shutter.0",
+   "aperture.2"
+  ],
+  "why": "Longer open shutter lets more light reach sensor; trade lesson also uses longer exposure for light"
+ },
+ {
+  "id": "q41b572a8cb",
+  "kind": "hinglish",
+  "query": "shutter khula rakhne pe star trails lambi kyu hoti hai",
+  "targets": [
+   "rotation.2",
+   "shutter.1"
+  ],
+  "why": "Longer exposure records more apparent motion; motion blur covers the same mechanism"
+ },
+ {
+  "id": "q21f7f59551",
+  "kind": "en",
+  "query": "more finishers but a lower rate, which number should i use",
+  "targets": [
+   "rates.2"
+  ],
+  "why": "Second group more finishers, first higher rate; choose measure for question"
+ },
+ {
+  "id": "q9ece30b7af",
+  "kind": "visual",
+  "query": "air sinking down onto a dry slope on the right",
+  "targets": [
+   "rain.2"
+  ],
+  "why": "Descending air reaches dry slope on right"
+ },
+ {
+  "id": "q8d201fec34",
+  "kind": "unknown",
+  "query": "लॉग स्केल वाले ग्राफ़ को कैसे पढ़ें",
+  "targets": [],
+  "why": "Logarithmic axes are not covered; baseline lesson only covers zero vs cropped linear axis"
+ },
+ {
+  "id": "q2150d20e40",
+  "kind": "visual",
+  "query": "line dips midway but the last point is still higher than the first",
+  "targets": [
+   "trend.2"
+  ],
+  "why": "Final point ends above first after a dip"
+ },
+ {
+  "id": "qb4f65491ec",
+  "kind": "en",
+  "query": "how does a phone screen make white from coloured lights",
+  "targets": [
+   "mixing.1"
+  ],
+  "why": "Red, green, blue balanced make white; screens combine light this way"
+ },
+ {
+  "id": "qc7e9a2ff00",
+  "kind": "visual",
+  "query": "a moving dot leaving a long streak behind it",
+  "targets": [
+   "shutter.1"
+  ],
+  "why": "Moving point leaves a streak"
+ },
+ {
+  "id": "qdd99a0f2d8",
+  "kind": "visual",
+  "query": "subject placed on the left with open space to its right",
+  "targets": [
+   "framing.1"
+  ],
+  "why": "Subject on left has open space to right"
+ },
+ {
+  "id": "q6538e6d8b1",
+  "kind": "visual",
+  "query": "dashed line meeting a flat mirror at 90 degrees",
+  "targets": [
+   "mirror.0"
+  ],
+  "why": "Dashed line meets horizontal mirror at right angle"
+ },
+ {
+  "id": "qe3afd37806",
+  "kind": "visual",
+  "query": "an eastward arrow being traced backwards to the west",
+  "targets": [
+   "winds.2"
+  ],
+  "why": "Eastward arrow traced back to west"
+ },
+ {
+  "id": "qaeb821a73a",
+  "kind": "en",
+  "query": "made the lens opening smaller and pic is too dark what now",
+  "targets": [
+   "aperture.2"
+  ],
+  "why": "Closing aperture loses light; longer exposure recovers it for still scene"
+ },
+ {
+  "id": "qf9b75daa63",
+  "kind": "unknown",
+  "query": "difference between magnetic north and true north on a compass",
+  "targets": [],
+  "why": "Declination is not covered; bearing lesson only says check the north arrow"
+ },
+ {
+  "id": "q42a8f9cc75",
+  "kind": "en",
+  "query": "why can we see clouds if water vapor is invisable",
+  "targets": [
+   "clouds.2"
+  ],
+  "why": "Vapour invisible; droplets scatter sunlight"
+ },
+ {
+  "id": "q946adc47aa",
+  "kind": "hi",
+  "query": "लेंस के अंदर का छेद बड़ा करने से क्या होता है",
+  "targets": [
+   "aperture.0"
+  ],
+  "why": "Wider aperture lets more light through in same time"
+ },
+ {
+  "id": "q93cf1119b9",
+  "kind": "visual",
+  "query": "red and green circles on a wall overlapping as yellow",
+  "targets": [
+   "mixing.0"
+  ],
+  "why": "Overlap of red and green appears yellow"
+ },
+ {
+  "id": "q7155b4a7ac",
+  "kind": "unknown",
+  "query": "rule of thirds grid for placing the subject",
+  "targets": [],
+  "why": "Rule of thirds is not taught; framing covers direction and lead room only"
+ },
+ {
+  "id": "q7e12a23ca1",
+  "kind": "en",
+  "query": "why does the room seem to spin when i turn around on a chair",
+  "targets": [
+   "rotation.0"
+  ],
+  "why": "Spinning on a stool makes still walls appear to move"
+ },
+ {
+  "id": "q0aaf048fc4",
+  "kind": "visual",
+  "query": "lines bunched up tight on the right side of the hill",
+  "targets": [
+   "contours.2"
+  ],
+  "why": "Contours crowd together on right side = steep"
+ },
+ {
+  "id": "qee2969555e",
+  "kind": "visual",
+  "query": "two bars going up from zero to 10 and 20",
+  "targets": [
+   "baseline.0"
+  ],
+  "why": "Two bars rise from zero to 10 and 20"
+ },
+ {
+  "id": "q81c648baf7",
+  "kind": "visual",
+  "query": "lots of droplets bunched together into a bright white cloud",
+  "targets": [
+   "clouds.2"
+  ],
+  "why": "Many droplets form a bright cloud"
+ },
+ {
+  "id": "qd8a28aea65",
+  "kind": "unknown",
+  "query": "cyclone ke naam kaun rakhta hai",
+  "targets": [],
+  "why": "Storm naming is not covered; wind names are about direction"
+ },
+ {
+  "id": "q8efa191b3d",
+  "kind": "en",
+  "query": "easiest way up a hill on a topo map",
+  "targets": [
+   "contours.2"
+  ],
+  "why": "Wider gaps mean a gentler climb"
+ },
+ {
+  "id": "q0d1fd78447",
+  "kind": "hinglish",
+  "query": "safed roshni prism se rang birangi kyu ho jaati",
+  "targets": [
+   "prism.1"
+  ],
+  "why": "White light has many wavelengths; violet bends more than red"
+ },
+ {
+  "id": "qd2e026968c",
+  "kind": "unknown",
+  "query": "why does a spoon look bigger in a curved mirror",
+  "targets": [],
+  "why": "Curved mirrors and magnification are not covered; mirror lesson is angle rule only"
+ },
+ {
+  "id": "q2f819afd64",
+  "kind": "visual",
+  "query": "two rays swinging together symmetrically towards the dashed guide",
+  "targets": [
+   "mirror.2"
+  ],
+  "why": "Two rays pivot symmetrically towards the guide"
+ },
+ {
+  "id": "q24074f2268",
+  "kind": "hi",
+  "query": "काँच में घुसते ही रोशनी की दिशा क्यों मुड़ जाती है",
+  "targets": [
+   "prism.0"
+  ],
+  "why": "Bending at a boundary is refraction"
+ },
+ {
+  "id": "q025ec74db5",
+  "kind": "unknown",
+  "query": "shooting star yaani meteor kya hota hai",
+  "targets": [],
+  "why": "No section on meteors; star trails are about Earth's rotation"
+ },
+ {
+  "id": "q2ed55e4de0",
+  "kind": "visual",
+  "query": "rain pouring on the slope that faces the wind",
+  "targets": [
+   "rain.1"
+  ],
+  "why": "Rain falls on the windward slope"
+ },
+ {
+  "id": "q64e6d8e2df",
+  "kind": "visual",
+  "query": "90 and 100 bars both rising from a zero line look nearly the same",
+  "targets": [
+   "baseline.2"
+  ],
+  "why": "Bars 90 and 100 from same zero line look close"
+ },
+ {
+  "id": "q9a62bd08f2",
+  "kind": "visual",
+  "query": "air climbing up the left slope of a ridge",
+  "targets": [
+   "rain.0"
+  ],
+  "why": "Air rises up left side of ridge"
+ },
+ {
+  "id": "q83dc90dfb4",
+  "kind": "visual",
+  "query": "circle diagram where the line of sight sweeps past dots that stay put",
+  "targets": [
+   "rotation.0"
+  ],
+  "why": "Viewing direction sweeps past fixed points on a circle"
+ },
+ {
+  "id": "q90e13dc5c2",
+  "kind": "en",
+  "query": "if i rotate my map a quarter turn clockwise where does east end up",
+  "targets": [
+   "bearing.1"
+  ],
+  "why": "Quarter turn clockwise: east points down the page"
+ },
+ {
+  "id": "q2a5e31c09e",
+  "kind": "visual",
+  "query": "lit part of the moon grows from a sliver to nearly a full circle",
+  "targets": [
+   "phases.1",
+   "phases.2"
+  ],
+  "why": "Visible bright area grows sliver to almost full"
+ },
+ {
+  "id": "qbfac6b628c",
+  "kind": "visual",
+  "query": "blades inside the lens open up and the bright centre gets bigger",
+  "targets": [
+   "aperture.0",
+   "shutter.0"
+  ],
+  "why": "Blades open, bright centre grows; shutter opening scene is similar"
+ },
+ {
+  "id": "q731507d7ba",
+  "kind": "unknown",
+  "query": "how to tell a planet from a star by eye",
+  "targets": [],
+  "why": "Identifying planets is not taught anywhere"
+ },
+ {
+  "id": "q64c3d2a8dc",
+  "kind": "visual",
+  "query": "road split into three equal pieces adding up to 6 km",
+  "targets": [
+   "scale.1"
+  ],
+  "why": "Three equal lengths mark a 6 km road"
+ },
+ {
+  "id": "q7b0d6eb81e",
+  "kind": "visual",
+  "query": "dark cone stretching behind earth on the side away from the sun",
+  "targets": [
+   "eclipse.0",
+   "eclipse.1"
+  ],
+  "why": "Shadow cone behind Earth; also drawn in the lunar eclipse scene"
+ },
+ {
+  "id": "q02bd636056",
+  "kind": "unknown",
+  "query": "बादल गरजने और बिजली चमकने का कारण",
+  "targets": [],
+  "why": "Thunder and lightning are not covered; cloud lessons stop at visible cloud"
+ },
+ {
+  "id": "q88f58201fb",
+  "kind": "visual",
+  "query": "line between two landmarks lined up with a reference line",
+  "targets": [
+   "bearing.2"
+  ],
+  "why": "Path between landmarks lines up with reference line"
+ },
+ {
+  "id": "q474785d440",
+  "kind": "visual",
+  "query": "tiny droplets collecting as the air goes up",
+  "targets": [
+   "clouds.1"
+  ],
+  "why": "Small droplets gather as air rises"
+ },
+ {
+  "id": "qec7398b916",
+  "kind": "hi",
+  "query": "झंडे को देखकर हवा किधर से आ रही है कैसे पता करें",
+  "targets": [
+   "winds.1"
+  ],
+  "why": "Free end of a flag moves downwind"
+ },
+ {
+  "id": "qb16420664f",
+  "kind": "hi",
+  "query": "चलती चीज़ की फोटो धुंधली क्यों आती है",
+  "targets": [
+   "shutter.1",
+   "shutter.2"
+  ],
+  "why": "Object moves during long exposure and spreads into blur"
+ },
+ {
+  "id": "q9a0833a926",
+  "kind": "visual",
+  "query": "first group's percent bar is taller even tho fewer people finished",
+  "targets": [
+   "rates.2"
+  ],
+  "why": "First group has taller percentage bar"
+ },
+ {
+  "id": "q4fc5a73f48",
+  "kind": "unknown",
+  "query": "how is wind speed measured in knots",
+  "targets": [],
+  "why": "Wind speed measurement is not covered; wind lessons cover direction only"
+ },
+ {
+  "id": "qdd394994ec",
+  "kind": "unknown",
+  "query": "camera mein ISO badhane se kya hota",
+  "targets": [],
+  "why": "ISO/sensor sensitivity is not taught; camera lessons cover shutter, aperture, framing"
+ },
+ {
+  "id": "q3272eaea6d",
+  "kind": "visual",
+  "query": "small moon moving through the dark patch behind the earth",
+  "targets": [
+   "eclipse.1"
+  ],
+  "why": "Small moon travels through shadow behind Earth"
+ },
+ {
+  "id": "q14c70495c5",
+  "kind": "unknown",
+  "query": "why do stars twinkle at night",
+  "targets": [],
+  "why": "Twinkling (atmospheric turbulence) is not taught; sky lessons cover apparent motion, phases and eclipses only"
+ },
+ {
+  "id": "qa76af69226",
+  "kind": "unknown",
+  "query": "why is the sky blue during the day",
+  "targets": [],
+  "why": "Sky colour scattering is not covered in optics or weather"
+ },
+ {
+  "id": "q597ddaaaff",
+  "kind": "visual",
+  "query": "thin white beam fanning out into a red to violet band",
+  "targets": [
+   "prism.1"
+  ],
+  "why": "White beam fans into red-to-violet band"
+ },
+ {
+  "id": "q35a04320a1",
+  "kind": "visual",
+  "query": "bright moon surface slowly narrowing down to a thin crescent",
+  "targets": [
+   "phases.0",
+   "phases.2"
+  ],
+  "why": "Lunar surface narrows to crescent; waning picture is similar"
+ },
+ {
+  "id": "q9b7452adfe",
+  "kind": "hinglish",
+  "query": "laal aur hari light milake peela kaise banta",
+  "targets": [
+   "mixing.0"
+  ],
+  "why": "Red and green beams overlap to look yellow"
+ },
+ {
+  "id": "qbeaa477ff3",
+  "kind": "unknown",
+  "query": "चश्मे का लेंस आँख की नज़र कैसे ठीक करता है",
+  "targets": [],
+  "why": "Corrective lenses and the eye are not covered"
+ },
+ {
+  "id": "q37c2be880c",
+  "kind": "unknown",
+  "query": "चाँद की वजह से समुद्र में ज्वार भाटा कैसे आता है",
+  "targets": [],
+  "why": "Tides are not covered; Moon lessons cover lighting and shadow only"
+ },
+ {
+  "id": "q99b4c2dfdc",
+  "kind": "hi",
+  "query": "बीच में गिरावट के बाद भी कुल बढ़त कैसे मानें",
+  "targets": [
+   "trend.2"
+  ],
+  "why": "Final point above start despite a mid dip"
+ },
+ {
+  "id": "q916e504ea8",
+  "kind": "hinglish",
+  "query": "bar chart compare karne se pehle axis zero se shuru hai ki nahi dekho",
+  "targets": [
+   "baseline.2",
+   "baseline.1"
+  ],
+  "why": "Move start back to zero; read axis before comparing"
+ },
+ {
+  "id": "q6a8cacbba4",
+  "kind": "visual",
+  "query": "just one red ray coming out the far side of the prism",
+  "targets": [
+   "prism.2"
+  ],
+  "why": "One red ray leaves the prism"
+ },
+ {
+  "id": "q5d439774c4",
+  "kind": "hi",
+  "query": "ग्राफ़ का अक्ष 80 से शुरू हो तो फर्क बड़ा क्यों दिखता है",
+  "targets": [
+   "baseline.1",
+   "baseline.2"
+  ],
+  "why": "Cropped axis makes 90 vs 100 look 10 vs 20"
+ },
+ {
+  "id": "q1191d35783",
+  "kind": "visual",
+  "query": "axis starting at 80 under bars marked 90 and 100",
+  "targets": [
+   "baseline.1"
+  ],
+  "why": "Cropped axis at 80 under bars 90 and 100"
+ },
+ {
+  "id": "q8e643cb302",
+  "kind": "unknown",
+  "query": "zoom lens ka focal length mm kya batata hai",
+  "targets": [],
+  "why": "Focal length and zoom are not covered"
+ },
+ {
+  "id": "q4a5af1ca23",
+  "kind": "en",
+  "query": "does a north wind blow towards the north",
+  "targets": [
+   "winds.0"
+  ],
+  "why": "Winds named for where they come from; north wind heads south"
+ },
+ {
+  "id": "q711d5d347c",
+  "kind": "hinglish",
+  "query": "line graph mein dates barabar doori pe kyun rakhte",
+  "targets": [
+   "trend.0"
+  ],
+  "why": "Evenly spaced days: each step covers same time"
+ },
+ {
+  "id": "q403ef1d1ca",
+  "kind": "unknown",
+  "query": "ओले कैसे बनते हैं",
+  "targets": [],
+  "why": "Hail formation is not covered"
+ },
+ {
+  "id": "q4f7f5de2c8",
+  "kind": "visual",
+  "query": "arcs behind the stars keep getting longer as time passes",
+  "targets": [
+   "rotation.2",
+   "rotation.1"
+  ],
+  "why": "Longer arcs trace stars over time"
+ },
+ {
+  "id": "q02d9961402",
+  "kind": "en",
+  "query": "what does the tiny ruler at the bottom of a map mean",
+  "targets": [
+   "scale.0"
+  ],
+  "why": "Scale bar at foot of map is a ruler; 1 bar = 2 km"
+ },
+ {
+  "id": "q721fd5e6d7",
+  "kind": "hinglish",
+  "query": "weather map pe arrow dekh ke hawa kahan se aa rahi kaise pata kare",
+  "targets": [
+   "winds.2"
+  ],
+  "why": "Check key; trace arrow backwards to find source"
+ },
+ {
+  "id": "q41cc05f1f1",
+  "kind": "visual",
+  "query": "arrow pointing right from a subject that is moving",
+  "targets": [
+   "framing.0",
+   "framing.1"
+  ],
+  "why": "Arrow points right from moving subject; lead-room scene similar"
+ },
+ {
+  "id": "q2a162aae28",
+  "kind": "visual",
+  "query": "moon's slanted track going over the top of the shadow",
+  "targets": [
+   "eclipse.2"
+  ],
+  "why": "Tilted track passes above the shadow"
+ },
+ {
+  "id": "qab0ac67433",
+  "kind": "hinglish",
+  "query": "do contour lines ke beech height ka farak kitna hota",
+  "targets": [
+   "contours.1"
+  ],
+  "why": "Interval is height difference between neighbouring lines, 10 m"
+ },
+ {
+  "id": "q152cf761b8",
+  "kind": "hinglish",
+  "query": "ray ko normal ke paas laaye to reflected ray ka kya hota",
+  "targets": [
+   "mirror.2"
+  ],
+  "why": "Move incoming ray closer; reflected moves closer too"
+ },
+ {
+  "id": "q792935aa81",
+  "kind": "visual",
+  "query": "flag streaming towards the east, so the wind is from where",
+  "targets": [
+   "winds.1"
+  ],
+  "why": "Flag streams east: air arrives from west"
+ },
+ {
+  "id": "q6783f2876b",
+  "kind": "visual",
+  "query": "four dates evenly spaced along the bottom axis",
+  "targets": [
+   "trend.0"
+  ],
+  "why": "Four dates equally spaced on horizontal axis"
+ },
+ {
+  "id": "qbbe0ba80b4",
+  "kind": "unknown",
+  "query": "हिस्टोग्राम में बिन की चौड़ाई कैसे चुनें",
+  "targets": [],
+  "why": "Histograms are not covered"
+ },
+ {
+  "id": "q0999c7efd4",
+  "kind": "visual",
+  "query": "the streak shrinks down to a single point",
+  "targets": [
+   "shutter.2"
+  ],
+  "why": "Streak shortens to a single dot"
+ },
+ {
+  "id": "q46773fff18",
+  "kind": "visual",
+  "query": "east label sliding from the right side to the bottom of the page",
+  "targets": [
+   "bearing.1"
+  ],
+  "why": "East moves from right to bottom"
+ },
+ {
+  "id": "q35f360d755",
+  "kind": "visual",
+  "query": "three coloured beams meeting in a white middle",
+  "targets": [
+   "mixing.1"
+  ],
+  "why": "All three beams meet in a white centre"
+ },
+ {
+  "id": "qfb5f44142f",
+  "kind": "unknown",
+  "query": "map pe green aur brown colour shading ka matlab",
+  "targets": [],
+  "why": "Colour/height tint shading is not covered; contour lessons use lines only"
+ },
+ {
+  "id": "q8d77734e21",
+  "kind": "unknown",
+  "query": "chaand hamesha ek hi side kyun dikhata hai",
+  "targets": [],
+  "why": "Why the same face shows (tidal locking) is not explained; phases cover the sunlit half only"
+ },
+ {
+  "id": "q11c7c93e8c",
+  "kind": "hinglish",
+  "query": "ghumavdaar raaste ki doori map pe kaise naape",
+  "targets": [
+   "scale.2"
+  ],
+  "why": "Follow each stretch of a bending path and add"
+ },
+ {
+  "id": "q23563a20b3",
+  "kind": "unknown",
+  "query": "monsoon India mein June mein hi kyun aata",
+  "targets": [],
+  "why": "Monsoon timing/seasons not taught; rain lesson is a generic mountain rain shadow"
+ },
+ {
+  "id": "q74bf264bd3",
+  "kind": "en",
+  "query": "whats the perpendicular guide line on a mirror called",
+  "targets": [
+   "mirror.0"
+  ],
+  "why": "Line at right angle to the mirror is the normal"
+ },
+ {
+  "id": "qde1cafcc5c",
+  "kind": "hi",
+  "query": "हर पूर्णिमा को ग्रहण क्यों नहीं लगता",
+  "targets": [
+   "eclipse.2"
+  ],
+  "why": "Tilted orbit takes full Moon above or below shadow"
+ },
+ {
+  "id": "q7d8f613710",
+  "kind": "hi",
+  "query": "तारे रात भर आसमान में घूमते हुए क्यों दिखते हैं",
+  "targets": [
+   "rotation.1"
+  ],
+  "why": "Earth turns west to east so stars appear to move opposite"
+ },
+ {
+  "id": "qe25191b3c9",
+  "kind": "unknown",
+  "query": "does correlation on a scatter plot prove cause",
+  "targets": [],
+  "why": "Scatter plots and causation are not covered"
+ },
+ {
+  "id": "q6a063c2f82",
+  "kind": "en",
+  "query": "how to work out how much a line chart went up",
+  "targets": [
+   "trend.1"
+  ],
+  "why": "Subtract start from end: 18 - 10 = 8"
+ },
+ {
+  "id": "q70f94d54b4",
+  "kind": "visual",
+  "query": "one closed loop line drawn all the way round a hill",
+  "targets": [
+   "contours.0"
+  ],
+  "why": "One closed contour traced around a hill"
+ },
+ {
+  "id": "q3e5afdf6a7",
+  "kind": "visual",
+  "query": "two bars showing 6 and 8 people who finished",
+  "targets": [
+   "rates.0"
+  ],
+  "why": "Two bars show 6 and 8 finishers"
+ },
+ {
+  "id": "q409a225c3d",
+  "kind": "hi",
+  "query": "हरी और नीली रोशनी मिलाने पर कौन सा रंग दिखता है",
+  "targets": [
+   "mixing.2"
+  ],
+  "why": "Green and blue overlap make cyan"
+ },
+ {
+  "id": "q55e3662141",
+  "kind": "unknown",
+  "query": "अक्षांश और देशांतर रेखाएँ क्या होती हैं",
+  "targets": [],
+  "why": "Latitude/longitude grids are not covered; map lessons cover scale, contours and orientation"
+ },
+ {
+  "id": "q6372fdd5a1",
+  "kind": "hinglish",
+  "query": "f4 aur f8 mein kaunsa opening bada hai",
+  "targets": [
+   "aperture.1"
+  ],
+  "why": "f/4 wider than f/8 on the same lens"
+ },
+ {
+  "id": "qf856fc5ce5",
+  "kind": "visual",
+  "query": "bars showing 60 percent and 40 percent",
+  "targets": [
+   "rates.1",
+   "rates.2"
+  ],
+  "why": "Rates 60% and 40%; reversal scene shows same bars"
+ },
+ {
+  "id": "q8cbcf27516",
+  "kind": "visual",
+  "query": "opening getting smaller while the exposure time goes up",
+  "targets": [
+   "aperture.2"
+  ],
+  "why": "Opening shrinks as exposure time increases"
+ },
+ {
+  "id": "qdb72054958",
+  "kind": "hi",
+  "query": "आईने से टकराकर किरण किस कोण पर लौटती है",
+  "targets": [
+   "mirror.1",
+   "mirror.2"
+  ],
+  "why": "Ray arriving 30 deg from normal leaves at 30 deg; angles still match when changed"
+ },
+ {
+  "id": "qb00cba6556",
+  "kind": "unknown",
+  "query": "paint mein laal aur peela milake kaunsa rang banta",
+  "targets": [],
+  "why": "Pigment (subtractive) mixing is not taught; mixing lesson is coloured light only"
+ },
+ {
+  "id": "qd0790115df",
+  "kind": "unknown",
+  "query": "why greenland looks huge on world maps",
+  "targets": [],
+  "why": "Map projections and distortion are not taught"
+ },
+ {
+  "id": "q7488a63a62",
+  "kind": "visual",
+  "query": "arrow running from north down to south",
+  "targets": [
+   "winds.0"
+  ],
+  "why": "Arrow runs north to south"
+ },
+ {
+  "id": "q8a3e43587f",
+  "kind": "hinglish",
+  "query": "chaand ka roshan hissa alag alag angle se kyun dikhta hai",
+  "targets": [
+   "phases.1"
+  ],
+  "why": "Orbit shows sunlit half from different angles"
+ },
+ {
+  "id": "q3ea91d1786",
+  "kind": "visual",
+  "query": "right edge of the frame closing in on the subject",
+  "targets": [
+   "framing.2"
+  ],
+  "why": "Right edge moves closer to subject"
+ },
+ {
+  "id": "qce9920ee31",
+  "kind": "en",
+  "query": "leaving empty space in front of a runner in a photo",
+  "targets": [
+   "framing.1"
+  ],
+  "why": "Space in front of moving subject is lead room"
+ },
+ {
+  "id": "q1b34a61a63",
+  "kind": "visual",
+  "query": "star streaks curving round one centre point in the sky",
+  "targets": [
+   "rotation.1",
+   "rotation.2"
+  ],
+  "why": "Star trails around a common centre; long-exposure arcs look alike"
+ },
+ {
+  "id": "q70aea1da0f",
+  "kind": "hinglish",
+  "query": "6 out of 10 aur 8 out of 20 ka percent kaise compare kare",
+  "targets": [
+   "rates.1"
+  ],
+  "why": "6/10 = 60%, 8/20 = 40%; rates use common scale"
+ }
+]

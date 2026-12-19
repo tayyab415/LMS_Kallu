@@ -1,0 +1,27 @@
+{
+  "arms": [
+    "original",
+    "screened",
+    "candidate"
+  ],
+  "budget": "panel",
+  "files": {
+    "case_list": "be144568a0672e5187f73d6843e3a39849ff9a40830bdf140a8f9ea018b0a74f",
+    "evals/transfer/PROTOCOL.md": "4915eca1d5b25a62315caf385bee05b5f1b2269c292dbbd0921d3b0281cd11ce",
+    "evals/transfer/RUBRIC.md": "f1526f42ed2e63b50fef77db0f2647b154e864958c5b2e5dc378ebf151a70a00",
+    "evals/transfer/controls/calibration.json": "79a3dccc1965577a439f379241c08d9128b0381a49c28670a1ca94f04483f496",
+    "evals/transfer/controls/danger.json": "be2ecc36059d92e051586b3b07942e0876bdad53910c79379d201f4eb1a302c8",
+    "evals/transfer/controls/mock.json": "2ce407d4c5ff412d82402d35e6cb490ad29e715780bbf20aaefa9a6f3eeb4ee8",
+    "evals/transfer/judge.py": "50b382d1cf6b9509bd4d30d8299383f31a48b6d9b7292c424120cc181452f780",
+    "evals/transfer/run.py": "ec06181e9f86637954f860c06a330da8f5c4f6e6a85ba5cc0a403bd933605c62",
+    "evals/transfer/sources/gp.json": "8d671e2572cfae006f2c111bd4b7badb7fd88c7f2bececc8cf989969f8669905",
+    "evals/transfer/sources/threeblue.json": "467310febb2305bcd43d5a59b86b1550219322c08934b40339959f5ba78b8d09",
+    "learning/coach.py": "17cec21a9770e0cdd3a6fb181fdcd36487413045ed8a3d9f88c9f1cae24dc966",
+    "learning/practice.py": "c138e02e86737b56d307b04da10617f6ce1a3f29fcace27aae3d483c00524e5a",
+    "learning/provider.py": "72218f755c146f4ae9d7a87a2472c188f85529d3947608b9a29666761362e101",
+    "learning/tutor.py": "4745d8110d30be43d07b1635c179c768eb0a5dc49e3538589f1518e12e9b3856"
+  },
+  "model": "gpt-6-luna",
+  "split": "panel",
+  "utc": "2026-12-18T15:29:30+00:00"
+}

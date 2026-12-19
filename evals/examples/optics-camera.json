@@ -1,0 +1,164 @@
+{
+  "aperture.0.explain": {
+    "topic": 0,
+    "quote": "A wider opening lets more light through in the same time.",
+    "steps": [
+      "Suppose you widen the aperture and brighten the lamp between shots.",
+      "Both changes can add light, even with equal exposure times.",
+      "Keep the lamp steady and compare both openings for equal times."
+    ]
+  },
+  "aperture.1.explain": {
+    "topic": 1,
+    "quote": "The aperture number works like a fraction.",
+    "steps": [
+      "Suppose f stands for 60 mm on a particular lens.",
+      "Then f/3 is 20 mm across and f/6 is 10 mm.",
+      "Halfway is 15 mm, a quarter of 60 mm. Choose f/4."
+    ]
+  },
+  "aperture.2.explain": {
+    "topic": 2,
+    "quote": "If the scene stays still, a longer exposure can help you collect the light you lost.",
+    "steps": [
+      "Suppose a two-second exposure of a statue collects twelve units of light.",
+      "A narrower opening now lets through three units per second.",
+      "After three seconds you have nine units. After four you have twelve."
+    ]
+  },
+  "framing.0.explain": {
+    "topic": 0,
+    "quote": "Look at the direction a subject faces. Your eyes often follow that direction across the picture.",
+    "steps": [
+      "Imagine a title between two portraits that both face right.",
+      "Only the face on the left looks towards the words.",
+      "Flip the right portrait so both can guide your eye inwards."
+    ]
+  },
+  "framing.1.explain": {
+    "topic": 1,
+    "quote": "Leave some space in front of a subject that is moving. That empty space is called lead room.",
+    "steps": [
+      "Imagine two skaters gliding towards each other on a rink.",
+      "The gap between them gives both skaters lead room.",
+      "If they skate apart instead, that gap lies behind both."
+    ]
+  },
+  "framing.2.explain": {
+    "topic": 2,
+    "quote": "Cut that space away and the same subject can feel close to leaving the frame.",
+    "steps": [
+      "Suppose two editors trim equal strips from a photo of a ferry.",
+      "One trims the sky. The other leaves almost no water ahead.",
+      "The ferry may seem about to sail out of the second picture."
+    ]
+  },
+  "mirror.0.explain": {
+    "topic": 0,
+    "quote": "Draw a line straight out from the mirror, at a right angle to its surface.",
+    "steps": [
+      "Suppose a guide meets a mirror at 84° on one side.",
+      "The angles total 180°, so the other side measures 96°.",
+      "Turn the guide 6° into the larger angle. Both now measure 90°."
+    ]
+  },
+  "mirror.1.explain": {
+    "topic": 1,
+    "quote": "Measure each ray from the normal.",
+    "steps": [
+      "Imagine checking a reflection sketch with both angles marked 32°.",
+      "Fold along the normal. Equal angles should make the paths overlap.",
+      "If they fail to line up, measure both angles from the crease."
+    ]
+  },
+  "mirror.2.explain": {
+    "topic": 2,
+    "quote": "Two rays pivot symmetrically towards the guide.",
+    "steps": [
+      "Suppose both rays start 25° from the normal, on opposite sides.",
+      "Bring the incoming ray 4° closer. Its reflection moves 4° closer too.",
+      "The angle between them shrinks by 8°, from 50° to 42°."
+    ]
+  },
+  "mixing.0.explain": {
+    "topic": 0,
+    "quote": "Where the beams overlap, the extra light can make the patch look yellow.",
+    "steps": [
+      "Imagine a yellow patch where two beams overlap on a white wall.",
+      "Trace its outline, then move both beams sideways together.",
+      "If the yellow follows, a fixed stain cannot explain it."
+    ]
+  },
+  "mixing.1.explain": {
+    "topic": 1,
+    "quote": "With the right balance of red, green and blue, the centre looks white.",
+    "steps": [
+      "Suppose red, green and blue lamps make a white spot.",
+      "Replace green with two lamps, each supplying half the original green light.",
+      "Both shine on that spot, so four lamps keep it white."
+    ]
+  },
+  "mixing.2.explain": {
+    "topic": 2,
+    "quote": "The remaining green and blue overlap to make cyan.",
+    "steps": [
+      "Imagine the red lamp lighting the ceiling instead of the wall.",
+      "Only the green and blue beams still overlap on the wall.",
+      "The patch can turn cyan with all three lamps still working."
+    ]
+  },
+  "prism.0.explain": {
+    "topic": 0,
+    "quote": "A light ray entering glass at a slant can change direction.",
+    "steps": [
+      "Suppose a slanting ray turns 10° clockwise as it enters glass.",
+      "It travels straight inside, then leaves in its original direction.",
+      "The exit bend must be 10° anticlockwise. The two turns cancel."
+    ]
+  },
+  "prism.1.explain": {
+    "topic": 1,
+    "quote": "In an ordinary glass prism, violet light bends more than red light.",
+    "steps": [
+      "Imagine a narrow white beam entering an ordinary glass prism.",
+      "Suppose red turns 12° clockwise and violet turns 17° clockwise.",
+      "The gap is 5°. Adding would count the shared turn twice."
+    ]
+  },
+  "prism.2.explain": {
+    "topic": 2,
+    "quote": "It still bends, but there are no other colours to separate into a rainbow.",
+    "steps": [
+      "Suppose light of one wavelength passes through a hole in a card.",
+      "Add a prism. One spot lands 2 cm above the hole.",
+      "Raise the card 2 cm. Lowering it would widen the gap."
+    ]
+  },
+  "shutter.0.explain": {
+    "topic": 0,
+    "quote": "The longer the shutter stays open, the more light reaches the sensor under the same conditions.",
+    "steps": [
+      "Suppose camera A waits five seconds before a one-second exposure.",
+      "Under identical conditions, camera B starts a two-second exposure straight away.",
+      "B finishes first yet collects more light. A's wait adds none."
+    ]
+  },
+  "shutter.1.explain": {
+    "topic": 1,
+    "quote": "A moving object travels farther while a long exposure is being taken. Its image spreads along that path, making a blur.",
+    "steps": [
+      "Imagine a fixed camera recording a light moving along a ruler.",
+      "During one exposure, it moves 5 cm out and 5 cm back.",
+      "The paths overlap, so the streak spans 5 cm on the ruler."
+    ]
+  },
+  "shutter.2.explain": {
+    "topic": 2,
+    "quote": "Shorten the exposure and the object has less time to move.",
+    "steps": [
+      "Imagine two short exposures of a marble rolling alongside a ruler.",
+      "It looks sharp at 2 cm, then again at 8 cm.",
+      "Each shot hides the motion. Together they show a 6 cm shift."
+    ]
+  }
+}

@@ -1,0 +1,326 @@
+{
+ "rotation.0.quiz": {
+  "choice": 0,
+  "grade": "weak",
+  "why": "Key right. But the stem says the camera 'pans', which gives away option 0. The turning camera filming still objects repeats the recheck item. Option 2 cannot explain why the lamp post moves.",
+  "suggestion": "Drop 'pans': a fixed-mount camera's video shows everything, lamp post included, sliding together. Ask what this shows."
+ },
+ "rotation.1.quiz": {
+  "choice": 0,
+  "grade": "pass",
+  "why": "New task: predict a later position from the east-to-west drift. Study and recheck items only ask for the direction or the cause. 'Higher up' is a small inference beyond the chapter, but only option 0 moves west.",
+  "suggestion": ""
+ },
+ "rotation.2.quiz": {
+  "choice": 1,
+  "grade": "weak",
+  "why": "Key right. Same idea as the study item (longer exposure, longer trails) with numbers and an irrelevant start time added. Option 2 ('same stars') is weak.",
+  "suggestion": "Ask what trails a camera would record if it turned with Earth during a one-hour exposure (none: dots). That links the turning view to the exposure."
+ },
+ "phases.0.quiz": {
+  "choice": 0,
+  "grade": "pass",
+  "why": "New viewpoint. Seen from the Sun's direction, the whole lit half shows. Study and recheck items only establish that the whole Moon is there. The distractors are plausible.",
+  "suggestion": ""
+ },
+ "phases.1.quiz": {
+  "choice": 1,
+  "grade": "weak",
+  "why": "Key right. The lamp-and-ball model is already the recheck answer. Options 0, 1 and 2 match the study item's three options: more lit, more seen, bigger.",
+  "suggestion": "Ask for a prediction from the model, e.g. where Meena must stand for Dev to see only a thin sliver (near the lamp side)."
+ },
+ "phases.2.quiz": {
+  "choice": 2,
+  "grade": "pass",
+  "why": "New task: predict the next night from percentage data instead of naming the direction from shapes. Option 1 ('holds steady') is weak but harmless.",
+  "suggestion": ""
+ },
+ "eclipse.0.quiz": {
+  "choice": 1,
+  "grade": "pass",
+  "why": "Reverses the study item: find the light from the shadow, not the shadow from the light. The geometry step is real. Option 2 (lamp overhead) gives a short shadow, a fair trap.",
+  "suggestion": ""
+ },
+ "eclipse.1.quiz": {
+  "choice": 2,
+  "grade": "weak",
+  "why": "Key right. The answer restates the chapter ('the full Moon'). Option 2 also repeats the study answer, 'Earth between'. Low new application.",
+  "suggestion": "Ask which Moon could never enter Earth's shadow and why (new Moon on the Sun's side). Or give a sky-watcher plan for a crescent-night eclipse and ask what is wrong."
+ },
+ "eclipse.2.quiz": {
+  "choice": 0,
+  "grade": "pass",
+  "why": "New scale. Turns 'most months miss' into an estimate for a year. Both distractors are clear opposite errors.",
+  "suggestion": ""
+ },
+ "scale.0.quiz": {
+  "choice": 2,
+  "grade": "pass",
+  "why": "New application: compares two maps with different bars and catches the 500-versus-2 unit trap. Study and recheck items each use one map.",
+  "suggestion": ""
+ },
+ "scale.1.quiz": {
+  "choice": 0,
+  "grade": "weak",
+  "why": "Key right (10 km, 2 h). The bars-times-length step is the study item with new numbers. The walking-time step is arithmetic outside the idea.",
+  "suggestion": "Convert between maps: a road three 1 km bars long on map A. How many 500 m bars on map B?"
+ },
+ "scale.2.quiz": {
+  "choice": 0,
+  "grade": "pass",
+  "why": "New task: explain why two devices disagree, using bend versus straight line. Study and recheck items compute or critique one measurement. The faulty-device distractors are realistic.",
+  "suggestion": ""
+ },
+ "contours.0.quiz": {
+  "choice": 2,
+  "grade": "weak",
+  "why": "Key right. Exact converse of the recheck item (follow a contour, stay level). It adds only a canal setting.",
+  "suggestion": "Points X and Y both lie on the 150 m line. A straight route between them crosses the 160 m line. What does a walker do? (Climbs, then descends.)"
+ },
+ "contours.1.quiz": {
+  "choice": 1,
+  "grade": "pass",
+  "why": "New: infer the interval from labels, with unlabelled lines between. The 20 m fencepost error is a strong distractor. Arithmetic is ordinary.",
+  "suggestion": ""
+ },
+ "contours.2.quiz": {
+  "choice": 1,
+  "grade": "weak",
+  "why": "Key right. Answer restates the chapter sentence (steep = close). The study item already maps spacing to steepness. Only the 'bigger labels' distractor adds value.",
+  "suggestion": "Describe a climb where lines are spread near the base and bunched near the top (gentle start, steep finish)."
+ },
+ "bearing.0.quiz": {
+  "choice": 1,
+  "grade": "pass",
+  "why": "New: reconcile two maps that look conflicting. Study and recheck items use one map. Scale and printing date are plausible wrong checks.",
+  "suggestion": ""
+ },
+ "bearing.1.quiz": {
+  "choice": 2,
+  "grade": "pass",
+  "why": "Extends the chapter: after a clockwise quarter turn, west lies opposite east, so up. Study and recheck items ask only about east.",
+  "suggestion": ""
+ },
+ "bearing.2.quiz": {
+  "choice": 0,
+  "grade": "pass",
+  "why": "New angle: why one landmark cannot orient a map when your position is unknown. Option 1 is a tempting real error.",
+  "suggestion": ""
+ },
+ "mirror.0.quiz": {
+  "choice": 1,
+  "grade": "pass",
+  "why": "New case: normal on a tilted mirror, where the misconception is 'normal = vertical'. Study covers an upright wall, recheck a normal drawn along the surface. Minor cue: both distractors say 'always'.",
+  "suggestion": "Optionally remove 'always' from one distractor."
+ },
+ "mirror.1.quiz": {
+  "choice": 2,
+  "grade": "pass",
+  "why": "New: work back from the total angle between beams to each angle (70/2 = 35). Option 0 is the natural error.",
+  "suggestion": ""
+ },
+ "mirror.2.quiz": {
+  "choice": 1,
+  "grade": "pass",
+  "why": "New limit case: a ray along the normal returns on itself. Study and recheck items move the angle but never reach zero. The along-the-glass distractor confuses 0 with 90.",
+  "suggestion": ""
+ },
+ "prism.0.quiz": {
+  "choice": 2,
+  "grade": "pass",
+  "why": "New phenomenon: the 'broken' straw comes from bending at the surface. The gradual-curve distractor mirrors a known misconception. Light goes water to air here, which a learner can reasonably infer.",
+  "suggestion": ""
+ },
+ "prism.1.quiz": {
+  "choice": 2,
+  "grade": "pass",
+  "why": "New: interpolate to in-between colours using the order the stem gives. Study and recheck items use only red and violet, or the spreading idea.",
+  "suggestion": ""
+ },
+ "prism.2.quiz": {
+  "choice": 0,
+  "grade": "weak",
+  "why": "Key right. Predicts the same result as the study item (one wavelength bends, stays one colour), framed as testing a claim. The recheck item already covers the evidence direction.",
+  "suggestion": "Red and violet single-wavelength beams enter together. Predict: both bend, violet more, so they separate, each staying one colour."
+ },
+ "mixing.0.quiz": {
+  "choice": 1,
+  "grade": "pass",
+  "why": "New angle: added light means more light, against the paint-style 'beams block' idea. Study and recheck items cover which colours and where.",
+  "suggestion": ""
+ },
+ "mixing.1.quiz": {
+  "choice": 1,
+  "grade": "weak",
+  "why": "Key right. Same fact as the study item (a white screen = balanced RGB), with only a magnifier setting added. The magnifier-splits distractor is good.",
+  "suggestion": "Ask what a magnified yellow area shows: red and green dots lit, blue dark."
+ },
+ "mixing.2.quiz": {
+  "choice": 2,
+  "grade": "weak",
+  "why": "Key right. Inverse of the recheck item with the same lamp (green off gives red+blue). The stem defines magenta as red+blue, so the answer is almost given.",
+  "suggestion": "The centre turns pure green. Which lamps failed? (Red and blue.) Uses the chapter's 'check which lights remain'."
+ },
+ "shutter.0.quiz": {
+  "choice": 1,
+  "grade": "pass",
+  "why": "New: read fraction shutter times (1/50 is longer than 1/100). Study and recheck items use words only. Choosing the direction alone gives the answer, and that is acceptable.",
+  "suggestion": ""
+ },
+ "shutter.1.quiz": {
+  "choice": 2,
+  "grade": "pass",
+  "why": "New: tell subject motion from camera shake by what stays sharp. Study and recheck items compare streak lengths. Option 1 is weak.",
+  "suggestion": ""
+ },
+ "shutter.2.quiz": {
+  "choice": 0,
+  "grade": "weak",
+  "why": "Key right. Same trade as the study and recheck items (shorter = sharper, less light). Option 0 is the only 'less light' option, so the 'quarter' figure is never needed.",
+  "suggestion": "Ask how many times more light keeps brightness at 1/240 (2x, 4x, same). That makes the arithmetic count."
+ },
+ "aperture.0.quiz": {
+  "choice": 0,
+  "grade": "weak",
+  "why": "Key right. The answer restates the chapter sentence. Study and recheck items already apply wider/narrower in both directions.",
+  "suggestion": "Photos A and B are equally bright, and A used the wider aperture. What must differ for B? (Longer exposure.)"
+ },
+ "aperture.1.quiz": {
+  "choice": 0,
+  "grade": "weak",
+  "why": "Key right. Recheck uses the same f/4 vs f/8 pair. This is the study item reversed with recycled numbers. Option 2 is a decent new distractor.",
+  "suggestion": "Rank f/2, f/5.6 and f/16 from brightest to darkest at a fixed exposure time."
+ },
+ "aperture.2.quiz": {
+  "choice": 1,
+  "grade": "weak",
+  "why": "Key right. Both distractors are moving subjects, so the answer is 'the still one', taken straight from the chapter. Recheck covers the moving-subject case.",
+  "suggestion": "You must narrow the aperture for a fluttering flag. How do you keep it sharp and bright? (Short exposure, add light.)"
+ },
+ "framing.0.quiz": {
+  "choice": 2,
+  "grade": "pass",
+  "why": "New: diagnose a composition fault from viewer behaviour. Study and recheck items predict or prescribe. The size and camera-look distractors are realistic.",
+  "suggestion": ""
+ },
+ "framing.1.quiz": {
+  "choice": 0,
+  "grade": "pass",
+  "why": "New: lead room on a vertical axis. Study and recheck items are horizontal. The 'below, where she has been' trap tests understanding of 'in front'.",
+  "suggestion": ""
+ },
+ "framing.2.quiz": {
+  "choice": 1,
+  "grade": "weak",
+  "why": "Key right. Inverse of the study item (tight crop = tension). Options 0 and 2 are near-duplicates ('relaxed', 'at ease'), and option 2 contradicts the crop the stem describes.",
+  "suggestion": "Ask which story suits this crop (escape, a parked picnic, a slow parade), or replace one 'calm' option with a distinct misconception."
+ },
+ "winds.0.quiz": {
+  "choice": 2,
+  "grade": "pass",
+  "why": "New: a practical need combined with geography, solved by naming. Two north-wind distractors with different reasons separate naming from heading.",
+  "suggestion": ""
+ },
+ "winds.1.quiz": {
+  "choice": 1,
+  "grade": "pass",
+  "why": "New: a tailwind decision from a flag. The recheck uses the flag only to predict drift. Option 0 has an internally false premise, which works as a misreading trap.",
+  "suggestion": ""
+ },
+ "winds.2.quiz": {
+  "choice": 2,
+  "grade": "pass",
+  "why": "New: apply a reversed key. The study item uses the usual key, and the recheck only says to check the key.",
+  "suggestion": ""
+ },
+ "clouds.0.quiz": {
+  "choice": 0,
+  "grade": "pass",
+  "why": "Strong transfer: sealed air in a packet expands as outside pressure falls, with temperature held constant. Distractors target cold and sealing misconceptions.",
+  "suggestion": ""
+ },
+ "clouds.1.quiz": {
+  "choice": 2,
+  "grade": "pass",
+  "why": "New phenomenon (visible breath), contrasting cold with hot conditions. The vapour-amount and ice distractors are plausible.",
+  "suggestion": ""
+ },
+ "clouds.2.quiz": {
+  "choice": 2,
+  "grade": "pass",
+  "why": "New: reverse process. 'Still damp' cues that the water remains as invisible vapour. Droplets evaporating back is everyday knowledge the chapter does not state, but it is reasonable.",
+  "suggestion": ""
+ },
+ "rain.0.quiz": {
+  "choice": 2,
+  "grade": "weak",
+  "why": "Key right. The study item already has wind from the east, so cloud on the east slope. This adds only a summer lead-in. Option 1 contradicts itself (sinking air).",
+  "suggestion": "A town sits on the hill's east slope. In which season is it cloudier? Requires mapping wind side to the town."
+ },
+ "rain.1.quiz": {
+  "choice": 1,
+  "grade": "weak",
+  "why": "Key right. Extends the study item's two ridges to three. Option 0 ('not yet cooled') is weak.",
+  "suggestion": "Compare the windward slope of ridge 2 with the leeward slope of ridge 1, or ask why a ridge behind another range is drier."
+ },
+ "rain.2.quiz": {
+  "choice": 2,
+  "grade": "pass",
+  "why": "New: infer the wind direction from which town is wet and which dry. The study item goes from wind to dry side. Option 1 (along the range) is a fair trap.",
+  "suggestion": ""
+ },
+ "baseline.0.quiz": {
+  "choice": 1,
+  "grade": "weak",
+  "why": "Key right (9 cm). Proportional scaling from the study item with a 1.5 ratio instead of 2. The 4 cm inversion is a good distractor.",
+  "suggestion": "A headline says sales grew 50%. Zero-based bars are 6 cm and 12 cm. Is the chart consistent?"
+ },
+ "baseline.1.quiz": {
+  "choice": 2,
+  "grade": "pass",
+  "why": "New: compute drawn length on a cropped axis (40 units / 10 per cm = 4 cm). The 3 cm (from 70) and 1.4 cm (zero-based) distractors are both real errors; my own blind pass fell for 3 cm.",
+  "suggestion": ""
+ },
+ "baseline.2.quiz": {
+  "choice": 0,
+  "grade": "pass",
+  "why": "New: reason with missing axis information. Option 2 is a good over-correction trap.",
+  "suggestion": ""
+ },
+ "rates.0.quiz": {
+  "choice": 0,
+  "grade": "weak",
+  "why": "Key right (75% to 40%). The study item's share comparison, reframed as one club over time with recycled 6/8 numbers.",
+  "suggestion": "Use a reversal: finishers fall from 10 to 8 while members fall from 25 to 10. Is finishing more or less common?"
+ },
+ "rates.1.quiz": {
+  "choice": 0,
+  "grade": "weak",
+  "why": "Key right (75% vs 70%). Same task as the study and recheck items with new numbers. Option 2 is a miscalculation trap.",
+  "suggestion": "A has 18 of 24. How many of B's 40 must pass to match A's rate? (30.)"
+ },
+ "rates.2.quiz": {
+  "choice": 0,
+  "grade": "weak",
+  "why": "Key right. Recombines the study (rate) and recheck (count) answers. Both distractors are plainly count questions, so picking the odd one out works.",
+  "suggestion": "Give two questions where count and rate both seem plausible, e.g. 'which group's training works better' versus 'which group needs the bigger bus'."
+ },
+ "trend.0.quiz": {
+  "choice": 1,
+  "grade": "pass",
+  "why": "New: count gaps, not ticks (the fencepost error). Study and recheck items ask about step size and unequal spacing.",
+  "suggestion": ""
+ },
+ "trend.1.quiz": {
+  "choice": 0,
+  "grade": "pass",
+  "why": "New: a negative start value tests sign handling (5 - (-3) = 8). The 2-degree distractor is the real error.",
+  "suggestion": ""
+ },
+ "trend.2.quiz": {
+  "choice": 1,
+  "grade": "pass",
+  "why": "New: compare two shapes with tempting cues (highest peak, last-step rise). Study and recheck items use one line.",
+  "suggestion": ""
+ }
+}

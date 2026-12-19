@@ -1,0 +1,303 @@
+{
+  "id": "gp",
+  "title": "Laplace Transform (Dr. Gajendra Purohit, Laplace Transform 2.O)",
+  "creator": "Dr.Gajendra Purohit",
+  "playlist": "https://www.youtube.com/playlist?list=PLU6SqdYcYsfIWugLkTq1nMoU3rDDx7xpG",
+  "skills": [
+    "laplace-elementary-transforms",
+    "first-shifting-theorem",
+    "second-shifting-unit-step",
+    "multiplication-by-t",
+    "division-by-t",
+    "convolution-inverse"
+  ],
+  "lessons": [
+    {
+      "id": "gp-01",
+      "title": "Laplace Transform: overview and transforms of elementary functions",
+      "video_id": "OA1OJrfpP20",
+      "url": "https://www.youtube.com/watch?v=OA1OJrfpP20",
+      "duration": 1078,
+      "skill": "laplace-elementary-transforms",
+      "requires": [],
+      "language": "hi (Hindi speech with English maths terms)",
+      "evidence_kind": "creator-chapters+auto-captions+timeline-previews",
+      "chapters": [
+        {
+          "start": 57,
+          "end": 176,
+          "title": "Definition, why we transform, linearity",
+          "text": "Defines L{f(t)} = ∫₀^∞ e^(−st) f(t) dt for a function on positive time, where the integral converges. Uses a live match telecast as the analogy: picture → signal → transmit → back to picture, so after solving in the s-world you must take the inverse to get the final answer (\"inverse lena aana chahiye, tabhi final answer aayega\"). Linearity: L{a₁f₁ + a₂f₂ + a₃f₃} = a₁L{f₁} + a₂L{f₂} + a₃L{f₃}.",
+          "visual": "The definition slide puts a convergence condition underneath the transform integral. A separate line shows linearity.",
+          "source": "https://www.youtube.com/watch?v=OA1OJrfpP20&t=57s",
+          "evidence_kind": "creator-chapter+auto-captions+timeline-previews",
+          "concept": "Uses linearity plus the transform pair, then the inverse, to move a problem to s and back.",
+          "trap": "Treats the Laplace transform as the final answer and forgets that an inverse transform is needed to return to t."
+        },
+        {
+          "start": 176,
+          "end": 625,
+          "title": "Formulas for 1, tⁿ, e^(at), sin at, cos at, sinh, cosh",
+          "text": "Derives L{1} = 1/s from the integral, then L{tⁿ} = Γ(n+1)/s^(n+1) via the gamma function: L{t⁴} = Γ5/s⁵ = 4!/s⁵ and L{t^(3/2)} = Γ(5/2)/s^(5/2) = (3/4)√π / s^(5/2). For the inverse, \"power gamma mein aa jaati hai aur upar ek kam\": L⁻¹{1/s⁹} = t⁸/8!. L{e^(at)} = 1/(s−a), so e^(4t) → 1/(s−4) and e^(−5t) → 1/(s+5). L{sin at} = a/(s²+a²), L{cos at} = s/(s²+a²): 1/(s²+49) inverts to sin 7t / 7, s/(s²+64) to cos 8t. A minus sign in the denominator gives the hyperbolic versions: cosh 2t → s/(s²−4).",
+          "visual": "The power rule and transform of a constant appear on the slide with handwritten working on both sides.",
+          "source": "https://www.youtube.com/watch?v=OA1OJrfpP20&t=176s",
+          "evidence_kind": "creator-chapter+auto-captions+timeline-previews",
+          "concept": "Recalls when an s appears in the numerator (cos, cosh) versus a constant (sin, sinh), and scales the inverse of 1/(s²+k²) by 1/√k.",
+          "trap": "Writes L⁻¹{1/(s²+49)} = sin 7t, forgetting to divide by 7; or uses tⁿ/n instead of tⁿ/n! (Γ(n+1))."
+        },
+        {
+          "start": 773,
+          "end": 885,
+          "title": "Q2: L{sin 3t sin 4t} by product-to-sum",
+          "text": "Builds sin A sin B = −½[cos(A+B) − cos(A−B)] from the cos(A±B) identities, so sin 3t sin 4t = ½[cos t − cos 7t] (cos(−t) = cos t). By linearity the answer is ½[s/(s²+1) − s/(s²+49)].",
+          "visual": "The question at the top shows a product of sines. The handwritten lines expand the two cosines before simplifying.",
+          "source": "https://www.youtube.com/watch?v=OA1OJrfpP20&t=773s",
+          "evidence_kind": "creator-chapter+auto-captions+timeline-previews",
+          "concept": "Converts a product of trig functions to a sum before transforming.",
+          "trap": "Multiplies the separate transforms, writing L{sin 3t}·L{sin 4t}, as if the transform of a product were the product of transforms."
+        },
+        {
+          "start": 885,
+          "end": 1058,
+          "title": "Q3: L{cos √t / √t} via a power series",
+          "text": "Expands cos √t as a series, divides by √t to get t^(−1/2) − t^(1/2)/2! + t^(3/2)/4! − …, transforms each term with Γ(n+1)/s^(n+1) and Γ(1/2) = √π, then recognises the result as √(π/s) · e^(−1/(4s)). He flags a small correction to a power while finishing.",
+          "visual": "The top line has a cosine of a square root divided by a square root. The working below expands it in powers.",
+          "source": "https://www.youtube.com/watch?v=OA1OJrfpP20&t=885s",
+          "evidence_kind": "creator-chapter+auto-captions+timeline-previews",
+          "concept": "Transforms a non-standard function term by term from its series and resums the result.",
+          "trap": "Thinks L{t^(−1/2)} does not exist because the exponent is negative; it is Γ(1/2)/s^(1/2) = √(π/s)."
+        }
+      ]
+    },
+    {
+      "id": "gp-02",
+      "title": "First Shifting Theorem",
+      "video_id": "s2IuoytNhL4",
+      "url": "https://www.youtube.com/watch?v=s2IuoytNhL4",
+      "duration": 734,
+      "skill": "first-shifting-theorem",
+      "requires": [
+        "laplace-elementary-transforms"
+      ],
+      "language": "hi (Hindi speech with English maths terms)",
+      "evidence_kind": "creator-chapters+auto-captions+timeline-previews",
+      "chapters": [
+        {
+          "start": 35,
+          "end": 288,
+          "title": "Statement, forward and inverse examples",
+          "text": "If L{f(t)} = F(s), then L{e^(at) f(t)} = F(s−a): \"jahan par bhi s hai wahan s − a\". So L{e^(2t) sin t} = 1/((s−2)² + 1), and L{e^(3t) t⁴} = 4!/(s−3)⁵; using e^(−at) instead shifts s to s + a. Inverse form: L⁻¹{F(s−a)} = e^(at) L⁻¹{F(s)}. Examples: L⁻¹{1/(s−2)³} = t² e^(2t)/2, and 1/(s²+4s+13) is rewritten as 1/((s+2)² + 9), giving e^(−2t) sin 3t / 3.",
+          "visual": "A handwritten substitution on the left accompanies the shifting statement. A later line completes the square in a denominator.",
+          "source": "https://www.youtube.com/watch?v=s2IuoytNhL4&t=35s",
+          "evidence_kind": "creator-chapter+auto-captions+timeline-previews",
+          "concept": "Recognises an e^(at) factor as a shift in s, and completes the square to apply the inverse shift.",
+          "trap": "Shifts the wrong way: writes F(s+a) for e^(at) f(t), or forgets the e^(at) factor when inverting F(s−a)."
+        },
+        {
+          "start": 481,
+          "end": 595,
+          "title": "Q2: L{e^(2t) sin 3t cos 2t}",
+          "text": "Uses sin A cos B = ½[sin(A+B) + sin(A−B)] (\"11th class ka concept\") to get sin 3t cos 2t = ½(sin 5t + sin t). Transforms that to ½[5/(s²+25) + 1/(s²+1)], then replaces s by s − 2 for the e^(2t) factor: ½[5/((s−2)²+25) + 1/((s−2)²+1)].",
+          "visual": "A product with an exponential is written across the top. The teacher splits the trigonometric part before substituting.",
+          "source": "https://www.youtube.com/watch?v=s2IuoytNhL4&t=481s",
+          "evidence_kind": "creator-chapter+auto-captions+timeline-previews",
+          "concept": "Combines a trig identity with the first shifting theorem in the right order.",
+          "trap": "Replaces s by s − 2 in only one of the two terms, or applies the shift before simplifying the product."
+        }
+      ]
+    },
+    {
+      "id": "gp-03",
+      "title": "Second Shifting Theorem and the unit step function",
+      "video_id": "xAlWXV0nfvI",
+      "url": "https://www.youtube.com/watch?v=xAlWXV0nfvI",
+      "duration": 751,
+      "skill": "second-shifting-unit-step",
+      "requires": [
+        "laplace-elementary-transforms"
+      ],
+      "language": "hi (Hindi speech with English maths terms)",
+      "evidence_kind": "creator-chapters+auto-captions+timeline-previews",
+      "chapters": [
+        {
+          "start": 35,
+          "end": 330,
+          "title": "Unit step function and the theorem",
+          "text": "H(t−a) (some books write u(t−a)) is 0 for t < a and 1 for t > a. A piecewise function such as sin(t−π/3) for t > π/3 and 0 before can be written sin(t−π/3)·H(t−π/3). Direct integration from π/3 to ∞ is heavy, so use the theorem: L{f(t−a) H(t−a)} = e^(−as) F(s). Here f = sin t, so the answer is e^(−πs/3)/(s²+1). Same idea: (t−1)² for t ≥ 1 gives 2e^(−s)/s³.",
+          "visual": "A piecewise step with values one and zero appears above the second shifting formula.",
+          "source": "https://www.youtube.com/watch?v=xAlWXV0nfvI&t=35s",
+          "evidence_kind": "auto-captions+timeline-previews",
+          "concept": "Rewrites a delayed piecewise function as f(t−a)H(t−a) and multiplies the transform of f(t) by e^(−as).",
+          "trap": "Transforms sin(t−π/3) itself (expanding it) instead of sin t, or multiplies by e^(as) instead of e^(−as)."
+        },
+        {
+          "start": 330,
+          "end": 496,
+          "title": "Inverse form of the second shifting theorem",
+          "text": "L⁻¹{e^(−as) F(s)} = f(t−a) H(t−a). Example: e^(−πs/3)/(s²+1) → first invert 1/(s²+1) to sin t, then shift: sin(t−π/3) H(t−π/3), i.e. sin(t−π/3) for t ≥ π/3 and 0 before. He teaches the forward and inverse forms side by side so students see the pair.",
+          "visual": "The teacher writes the inverse on the left while the forward shifting formula remains visible.",
+          "source": "https://www.youtube.com/watch?v=xAlWXV0nfvI&t=330s",
+          "evidence_kind": "auto-captions+timeline-previews",
+          "concept": "Splits off the exponential, inverts the rest, then delays it and attaches the step.",
+          "trap": "Drops the H(t−a) factor, so the answer is nonzero before t = a."
+        },
+        {
+          "start": 516,
+          "end": 653,
+          "title": "Q1–Q3: e^(t−2) for t ≥ 2, (t−1)H(t−1), and an inverse to cosh",
+          "text": "e^(t−2) for t ≥ 2 (0 before) is e^(t−2)H(t−2); L{e^t} = 1/(s−1), so the answer is e^(−2s)/(s−1). (t−1)H(t−1) gives e^(−s)/s². For an inverse, s/(s²−1) is cosh t because of the minus in the denominator, so e^(−2s)·s/(s²−1) inverts to cosh(t−2) for t ≥ 2 and 0 before.",
+          "visual": "The first question has one expression from t = 2 onwards and zero before. A later question has an inverse with a minus sign in the denominator.",
+          "source": "https://www.youtube.com/watch?v=xAlWXV0nfvI&t=516s",
+          "evidence_kind": "creator-chapter+auto-captions+timeline-previews",
+          "concept": "Applies both directions of the theorem to exponential, linear and hyperbolic cases.",
+          "trap": "Writes L{e^(t−2)H(t−2)} = e^(−2)/(s−1), confusing the constant e^(−2) with e^(−2s)."
+        }
+      ]
+    },
+    {
+      "id": "gp-04",
+      "title": "Multiplication by t property",
+      "video_id": "Idzba9dV6Hc",
+      "url": "https://www.youtube.com/watch?v=Idzba9dV6Hc",
+      "duration": 830,
+      "skill": "multiplication-by-t",
+      "requires": [
+        "laplace-elementary-transforms",
+        "first-shifting-theorem"
+      ],
+      "language": "hi (Hindi speech with English maths terms)",
+      "evidence_kind": "creator-chapters+auto-captions+timeline-previews",
+      "chapters": [
+        {
+          "start": 30,
+          "end": 182,
+          "title": "Property and first examples",
+          "text": "If L{f(t)} = F(s), then L{t f(t)} = −dF/ds, and L{tⁿ f(t)} = (−1)ⁿ dⁿF/dsⁿ: differentiate once for each t. Example: L{sin 2t} = 2/(s²+4), so L{t sin 2t} = −d/ds[2/(s²+4)] = 4s/(s²+4)². Same for t cos 3t from s/(s²+9). For e^(−t) t sin 2t, first get the t sin 2t result, then replace s by s + 1 (first shifting).",
+          "visual": "The multiplication slide pairs a time factor with a derivative. A sine example sits below the rule.",
+          "source": "https://www.youtube.com/watch?v=Idzba9dV6Hc&t=30s",
+          "evidence_kind": "creator-chapter+auto-captions+timeline-previews",
+          "concept": "Differentiates the transform with respect to s and keeps the sign, then layers a shift if an exponential is present.",
+          "trap": "Drops the minus sign, or differentiates with respect to t instead of s."
+        },
+        {
+          "start": 182,
+          "end": 300,
+          "title": "Inverse form: removing the derivative",
+          "text": "From L{t f(t)} = −F′(s): L⁻¹{F′(s)} = −t L⁻¹{F(s)}. \"Jab t andar daala, derivative aaya; jab t bahar nikla, derivative hat jaata hai.\" Used when the inverse of a log function of s is asked, because its derivative is a simple rational function.",
+          "visual": "The inverse property slide shows a logarithm of a quotient and a derivative written as a difference of fractions.",
+          "source": "https://www.youtube.com/watch?v=Idzba9dV6Hc&t=182s",
+          "evidence_kind": "creator-chapter+auto-captions+timeline-previews",
+          "concept": "Inverts a log or inverse-trig F(s) by inverting its derivative and dividing by −t.",
+          "trap": "Forgets the −1/t factor when inverting through F′(s)."
+        },
+        {
+          "start": 456,
+          "end": 577,
+          "title": "Q1: L{t cos 2t} and an integral from it",
+          "text": "L{cos 2t} = s/(s²+4); applying −d/ds with the quotient rule gives L{t cos 2t} = (s²−4)/(s²+4)². Because L is ∫₀^∞ e^(−st)(…)dt, setting s = 1 gives ∫₀^∞ e^(−t) t cos 2t dt = (1−4)/(1+4)² = −3/25.",
+          "visual": "The exercise line reads t cos 2t. The handwritten transform has a squared denominator.",
+          "source": "https://www.youtube.com/watch?v=Idzba9dV6Hc&t=456s",
+          "evidence_kind": "creator-chapter+auto-captions+timeline-previews",
+          "concept": "Evaluates a definite integral by reading it as a Laplace transform at a specific s.",
+          "trap": "Substitutes s = 1 before differentiating, or matches e^(−t) to s = −1."
+        }
+      ]
+    },
+    {
+      "id": "gp-05",
+      "title": "Division by t property",
+      "video_id": "lWBQWk4NjLU",
+      "url": "https://www.youtube.com/watch?v=lWBQWk4NjLU",
+      "duration": 872,
+      "skill": "division-by-t",
+      "requires": [
+        "laplace-elementary-transforms"
+      ],
+      "language": "hi (Hindi speech with English maths terms)",
+      "evidence_kind": "creator-chapters+auto-captions+timeline-previews",
+      "chapters": [
+        {
+          "start": 38,
+          "end": 365,
+          "title": "L{f(t)/t} = ∫ₛ^∞ F(u) du, with existence check",
+          "text": "Dividing by t turns into integrating the transform from s to ∞. L{sin t / t} = ∫ₛ^∞ du/(u²+1) = π/2 − tan⁻¹ s. Put s = 1 to get ∫₀^∞ e^(−t) sin t / t dt = π/2 − π/4 = π/4. For cos t / t the integral gives ½ log(u²+1) evaluated at ∞, which diverges, so L{cos t / t} does not exist and exams ask you to show this.",
+          "visual": "The slide integrates from s to infinity. Handwritten work tests a logarithm at the upper limit.",
+          "source": "https://www.youtube.com/watch?v=lWBQWk4NjLU&t=38s",
+          "evidence_kind": "creator-chapter+auto-captions+timeline-previews",
+          "concept": "Integrates F from s to ∞ and checks whether the upper limit converges.",
+          "trap": "Integrates from 0 to s, or assumes L{f/t} exists whenever L{f} does (cos t / t is the counterexample)."
+        },
+        {
+          "start": 365,
+          "end": 450,
+          "title": "Inverse form: dividing F(s) by s",
+          "text": "He notes \"division property\" is a teaching name. L⁻¹{F(s)/s} = ∫₀^t f(u) du. For 1/(s(s²+1)): L⁻¹{1/(s²+1)} = sin t, integrate 0 to t → 1 − cos t. Divide by s again: ∫₀^t (1 − cos u) du = t − sin t, which is L⁻¹{1/(s²(s²+1))}.",
+          "visual": "The inverse slide integrates from zero to t. The working on the left applies the rule again.",
+          "source": "https://www.youtube.com/watch?v=lWBQWk4NjLU&t=365s",
+          "evidence_kind": "creator-chapter+auto-captions+timeline-previews",
+          "concept": "Turns each 1/s factor into one integration from 0 to t.",
+          "trap": "Integrates without limits and keeps an arbitrary constant, or drops the −cos 0 = 1 term."
+        },
+        {
+          "start": 574,
+          "end": 647,
+          "title": "Q2: L{(e^(−4t) − e^(2t))/t}",
+          "text": "∫ₛ^∞ [1/(u+4) − 1/(u−2)] du = [log((u+4)/(u−2))]ₛ^∞ = 0 − log((s+4)/(s−2)) = log((s−2)/(s+4)). For s > 2 the ratio tends to one at infinity. With a plus sign between the exponentials, the logarithms add instead of cancelling and the transform diverges.",
+          "visual": "A difference of exponentials is divided by t. The lower working combines logarithms into one ratio.",
+          "source": "https://www.youtube.com/watch?v=lWBQWk4NjLU&t=574s",
+          "evidence_kind": "creator-chapter+auto-captions+timeline-previews",
+          "concept": "Combines logs into one ratio so the limit at ∞ is log 1 = 0.",
+          "trap": "Evaluates each log separately at ∞ and declares the answer undefined, or keeps the wrong sign order."
+        }
+      ]
+    },
+    {
+      "id": "gp-06",
+      "title": "Convolution Theorem for inverse Laplace",
+      "video_id": "I1svK4H6vrk",
+      "url": "https://www.youtube.com/watch?v=I1svK4H6vrk",
+      "duration": 1014,
+      "skill": "convolution-inverse",
+      "requires": [
+        "laplace-elementary-transforms"
+      ],
+      "language": "hi (Hindi speech with English maths terms)",
+      "evidence_kind": "auto-captions+timeline-previews",
+      "chapters": [
+        {
+          "start": 51,
+          "end": 213,
+          "title": "Theorem and first example",
+          "text": "If L⁻¹{F(s)} = f(t) and L⁻¹{G(s)} = g(t), then L⁻¹{F(s)G(s)} = ∫₀^t f(u) g(t−u) du; either function may take the u. Partial fractions also work, but convolution is often easier. Example: 1/((s−1)(s+2)) → f = e^t, g = e^(−2t); ∫₀^t e^u e^(−2(t−u)) du = e^(−2t)(e^(3t) − 1)/3 = (e^t − e^(−2t))/3.",
+          "visual": "The slide separates the definition of convolution from the theorem. The next slide splits a denominator into two linear factors.",
+          "source": "https://www.youtube.com/watch?v=I1svK4H6vrk&t=51s",
+          "evidence_kind": "auto-captions+timeline-previews",
+          "concept": "Splits a product into two invertible factors, inverts each, then integrates the convolution in u with t held constant.",
+          "trap": "Multiplies the two inverses: writes L⁻¹{FG} = f(t)·g(t)."
+        },
+        {
+          "start": 213,
+          "end": 420,
+          "title": "s/(s²+a²)² → t sin at / (2a)",
+          "text": "For nonzero a, he writes s/(s²+a²)² as [s/(s²+a²)]·[1/(s²+a²)], inverts to cos at and sin at / a, and integrates (1/a)∫₀^t cos au · sin(at − au) du using cos A sin B = ½[sin(A+B) − sin(A−B)]. The u-terms cancel and the result is t sin at / (2a).",
+          "visual": "Two fractions with the same quadratic denominator sit beside the integral. The working underneath expands a product of trigonometric functions.",
+          "source": "https://www.youtube.com/watch?v=I1svK4H6vrk&t=213s",
+          "evidence_kind": "auto-captions+timeline-previews",
+          "concept": "Chooses a factorisation that gives known inverses and uses product-to-sum inside the integral.",
+          "trap": "Treats t as the integration variable and integrates with respect to t instead of u."
+        },
+        {
+          "start": 608,
+          "end": 858,
+          "title": "s²/((s²+a²)(s²+b²)) → (a sin at − b sin bt)/(a²−b²)",
+          "text": "For distinct squared frequencies, he splits into s/(s²+a²) and s/(s²+b²) with inverses cos at and cos bt. Integrates ∫₀^t cos au cos(bt − bu) du using cos A cos B = ½[cos(A+B) + cos(A−B)], evaluates the sine terms at u = t and u = 0, and simplifies to (a sin at − b sin bt)/(a² − b²).",
+          "visual": "The exercise has two quadratic factors. The long working on the left evaluates the limits of a trigonometric integral.",
+          "source": "https://www.youtube.com/watch?v=I1svK4H6vrk&t=608s",
+          "evidence_kind": "auto-captions+timeline-previews",
+          "concept": "Carries the convolution through two different frequencies and simplifies.",
+          "trap": "Assumes a = b is allowed; the formula divides by a² − b²."
+        }
+      ]
+    }
+  ]
+}

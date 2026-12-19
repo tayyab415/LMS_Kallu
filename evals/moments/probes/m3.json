@@ -1,0 +1,602 @@
+[
+ {
+  "id": "m3-729",
+  "lesson": "tb-a5",
+  "at": 77.5,
+  "kind": "visual",
+  "language": "en",
+  "q": "Show the daylight-hours chart split into a summer half and a winter half.",
+  "evidence": 15,
+  "why": "Frame shows daylight sine chart with shaded summer and winter halves."
+ },
+ {
+  "id": "m3-288",
+  "lesson": "gp-a6",
+  "at": 107.88,
+  "kind": "concept",
+  "language": "hi",
+  "q": "इस संकेतन में सिग्मा मानक विचलन दर्शाता है या प्रसरण?",
+  "evidence": 48,
+  "why": "Cue states sigma in the notation is the standard deviation."
+ },
+ {
+  "id": "m3-522",
+  "lesson": "tb-a6",
+  "at": 243.67,
+  "kind": "concept",
+  "language": "hinglish",
+  "q": "Ek chauthai ke aas paas points sikud kyun jaate hain, derivative ke hisaab se?",
+  "evidence": 26,
+  "why": "Cue: near one fourth region contracts by one half, derivative below 1."
+ },
+ {
+  "id": "m3-609",
+  "lesson": "gp-a6",
+  "at": 63.2,
+  "kind": "concept",
+  "language": "en",
+  "q": "Why would almost any distribution end up looking normal when n becomes very large?",
+  "evidence": 27,
+  "why": "Cue states every distribution follows normal as n tends to infinity."
+ },
+ {
+  "id": "m3-631",
+  "lesson": "gp-a5",
+  "at": 197.5,
+  "kind": "visual",
+  "language": "hi",
+  "q": "बोर्ड के दाईं ओर बॉक्स में लिखा गामा फलन वाला सूत्र दिखाइए।",
+  "evidence": 39,
+  "why": "Frame shows lecturer writing the gamma integral formula in a box at right."
+ },
+ {
+  "id": "m3-924",
+  "lesson": "gp-a6",
+  "at": 243.079,
+  "kind": "concept",
+  "language": "en",
+  "q": "Why does the integral of the odd term become zero over limits from minus to plus infinity?",
+  "evidence": 92,
+  "why": "Cue says z to the power one is odd so the symmetric integral is zero."
+ },
+ {
+  "id": "m3-107",
+  "lesson": "gp-a6",
+  "at": 617.5,
+  "kind": "visual",
+  "language": "hi",
+  "q": "जब शिक्षक ऊपर गोले में घिरे गामा सूत्र की ओर इशारा करते हैं, वह दृश्य दिखाइए।",
+  "evidence": 123,
+  "why": "Frame shows lecturer pointing at the circled gamma formula top left."
+ },
+ {
+  "id": "m3-830",
+  "lesson": "gp-a6",
+  "at": 422.5,
+  "kind": "visual",
+  "language": "en",
+  "q": "Show the close-up where a term in the expanded square is circled on the board.",
+  "evidence": 84,
+  "why": "Zoomed frame shows a circled cross term in the variance expansion."
+ },
+ {
+  "id": "m3-769",
+  "lesson": null,
+  "at": null,
+  "kind": "unknown",
+  "language": "hi",
+  "q": "सिम्पसन नियम से संख्यात्मक समाकलन कैसे किया जाता है?",
+  "evidence": null,
+  "why": "Simpson rule numerical integration absent."
+ },
+ {
+  "id": "m3-710",
+  "lesson": "gp-a5",
+  "at": 488.679,
+  "kind": "concept",
+  "language": "hinglish",
+  "q": "Call 3 minute se pehle khatam hone ki probability ka final answer kya aaya?",
+  "evidence": 196,
+  "why": "Cue simplifies P(X<3) to one minus 1/e."
+ },
+ {
+  "id": "m3-939",
+  "lesson": null,
+  "at": null,
+  "kind": "unknown",
+  "language": "hinglish",
+  "q": "Uniform distribution ka mean aur variance kaise nikalte hain?",
+  "evidence": null,
+  "why": "Uniform distribution not taught in any lesson."
+ },
+ {
+  "id": "m3-175",
+  "lesson": null,
+  "at": null,
+  "kind": "unknown",
+  "language": "en",
+  "q": "Can you explain how to take the Laplace transform of a unit step function?",
+  "evidence": null,
+  "why": "Laplace transform absent from all captions."
+ },
+ {
+  "id": "m3-645",
+  "lesson": null,
+  "at": null,
+  "kind": "unknown",
+  "language": "hinglish",
+  "q": "Markov chain mein transition matrix kaise banate hain, simple example ke saath?",
+  "evidence": null,
+  "why": "Markov chains absent."
+ },
+ {
+  "id": "m3-961",
+  "lesson": "gp-a5",
+  "at": 368.26,
+  "kind": "concept",
+  "language": "hi",
+  "q": "अगर परीक्षा में अभिलक्षणिक फलन पूछा जाए तो उसे कैसे निकालते हैं?",
+  "evidence": 148,
+  "why": "Cue introduces the characteristic function and its formula."
+ },
+ {
+  "id": "m3-605",
+  "lesson": "tb-a6",
+  "at": 602.5,
+  "kind": "visual",
+  "language": "hi",
+  "q": "बिंदुदार आयतों वाला जाल जैसा चित्र दिखाइए जो बार-बार फलन लगाने को दिखाता है।",
+  "evidence": 120,
+  "why": "Frame shows cobweb diagram with dotted rectangles on the graph."
+ },
+ {
+  "id": "m3-752",
+  "lesson": "tb-a5",
+  "at": 352.23,
+  "kind": "concept",
+  "language": "en",
+  "q": "Which function has sine as its derivative, and why does the sign flip?",
+  "evidence": 41,
+  "why": "Cue: negating cosine gives the antiderivative of sine."
+ },
+ {
+  "id": "m3-267",
+  "lesson": "tb-a5",
+  "at": 642.5,
+  "kind": "visual",
+  "language": "hinglish",
+  "q": "Antiderivative graph par a se b tak ki slanted line aur b minus a wala brace dikhao.",
+  "evidence": 128,
+  "why": "Frame shows secant line on F(x) with F(b)-F(a) and b-a braces."
+ },
+ {
+  "id": "m3-664",
+  "lesson": "gp-a6",
+  "at": 362.5,
+  "kind": "visual",
+  "language": "hinglish",
+  "q": "Woh frame dikhao jisme mean ka final result right side box mein likha hai.",
+  "evidence": 72,
+  "why": "Frame shows boxed E(X) = mu in the right column."
+ },
+ {
+  "id": "m3-739",
+  "lesson": null,
+  "at": null,
+  "kind": "unknown",
+  "language": "hi",
+  "q": "फूरियर श्रेणी में गुणांक कैसे निकाले जाते हैं?",
+  "evidence": null,
+  "why": "Fourier series absent."
+ },
+ {
+  "id": "m3-490",
+  "lesson": "gp-a6",
+  "at": 667.5,
+  "kind": "visual",
+  "language": "hinglish",
+  "q": "Pura bhara hua board dikhao jab sir camera ki taraf mudkar variance ka result samjhate hain.",
+  "evidence": 133,
+  "why": "Frame shows full board with variance result, lecturer facing camera."
+ },
+ {
+  "id": "m3-075",
+  "lesson": "tb-a6",
+  "at": 703.54,
+  "kind": "concept",
+  "language": "hinglish",
+  "q": "Golden ratio par 1 plus 1 by x ka derivative roughly kitna aata hai?",
+  "evidence": 82,
+  "why": "Cue: derivative at phi is about -0.38."
+ },
+ {
+  "id": "m3-866",
+  "lesson": "tb-a6",
+  "at": 271.64,
+  "kind": "concept",
+  "language": "en",
+  "q": "What does a zero derivative look like when you zoom in near the input zero?",
+  "evidence": 30,
+  "why": "Cue: neighborhood around 0 collapses into 0 itself."
+ },
+ {
+  "id": "m3-801",
+  "lesson": "tb-a6",
+  "at": 327.5,
+  "kind": "visual",
+  "language": "hi",
+  "q": "माइनस दो के पास ज़ूम बॉक्स दिखाइए जहाँ बिंदु उलटकर चार गुना फैलते हैं।",
+  "evidence": 65,
+  "why": "Frame shows df/dx(-2) = -4 with a zoom box and flip arrows."
+ },
+ {
+  "id": "m3-258",
+  "lesson": "tb-a6",
+  "at": 369.33,
+  "kind": "concept",
+  "language": "hi",
+  "q": "अनंत भिन्न को x मानकर उसका मान निकालने की तरकीब समझाइए।",
+  "evidence": 41,
+  "why": "Cue: set expression equal to x and use the copy inside itself."
+ },
+ {
+  "id": "m3-010",
+  "lesson": "tb-a5",
+  "at": 267.5,
+  "kind": "visual",
+  "language": "hinglish",
+  "q": "Woh screen dikhao jisme spacing 0.1 lekar samples ki ginti lagbhag 31 aati hai.",
+  "evidence": 53,
+  "why": "Frame shows Num. samples approx pi/0.1 approx 31."
+ },
+ {
+  "id": "m3-976",
+  "lesson": "gp-a5",
+  "at": 432.777,
+  "kind": "concept",
+  "language": "hinglish",
+  "q": "Agar average call 3 minute ki hai toh lambda ki value kitni leni padegi?",
+  "evidence": 176,
+  "why": "Cue gives lambda as one third from mean three minutes."
+ },
+ {
+  "id": "m3-142",
+  "lesson": "gp-a5",
+  "at": 87.5,
+  "kind": "visual",
+  "language": "en",
+  "q": "Show me the board where the density formula is drawn inside a box.",
+  "evidence": 17,
+  "why": "Frame shows boxed pdf lambda e^-lambda x on the definition board."
+ },
+ {
+  "id": "m3-384",
+  "lesson": "gp-a5",
+  "at": 417.5,
+  "kind": "visual",
+  "language": "hi",
+  "q": "टेलीफोन बातचीत वाला प्रश्न बोर्ड पर पूरा लिखा हुआ दिखाइए।",
+  "evidence": 83,
+  "why": "Frame shows the telephone-call word problem fully written, lecturer facing camera."
+ },
+ {
+  "id": "m3-699",
+  "lesson": "tb-a6",
+  "at": 215.74,
+  "kind": "concept",
+  "language": "hi",
+  "q": "x वर्ग का 1 पर अवकलज 2 होने का खिंचाव के रूप में क्या अर्थ है?",
+  "evidence": 22,
+  "why": "Cue: locally looks like multiplying by 2 near input 1."
+ },
+ {
+  "id": "m3-627",
+  "lesson": "tb-a5",
+  "at": 422.5,
+  "kind": "visual",
+  "language": "en",
+  "q": "Show the shaded area labelled 2 next to the negative cosine curve with the 2 over pi fraction.",
+  "evidence": 84,
+  "why": "Frame shows area 2, the height brace on -cos, and the 2/pi result."
+ },
+ {
+  "id": "m3-586",
+  "lesson": "tb-a6",
+  "at": 752.5,
+  "kind": "visual",
+  "language": "hinglish",
+  "q": "Stable aur unstable fixed point ke labels wali animation dikhao jahan lines phi par jud jaati hain.",
+  "evidence": 150,
+  "why": "Frame shows both fixed point labels with lines converging at 1.618."
+ },
+ {
+  "id": "m3-061",
+  "lesson": null,
+  "at": null,
+  "kind": "unknown",
+  "language": "en",
+  "q": "How do I use Bayes' theorem to update a probability after seeing new evidence?",
+  "evidence": null,
+  "why": "Bayes theorem; no lesson covers it."
+ },
+ {
+  "id": "m3-806",
+  "lesson": "tb-a6",
+  "at": 507.5,
+  "kind": "visual",
+  "language": "en",
+  "q": "Show the code screen where x is repeatedly replaced by one plus one over x.",
+  "evidence": 101,
+  "why": "Frame shows terminal cells iterating x = 1 + 1.0/x."
+ },
+ {
+  "id": "m3-960",
+  "lesson": "tb-a5",
+  "at": 211.55,
+  "kind": "concept",
+  "language": "hi",
+  "q": "तकनीकी रूप से समाकलन इस योग से अलग कैसे है जब dx शून्य की ओर जाता है?",
+  "evidence": 23,
+  "why": "Cue says the integral is the limit of the sum as dx approaches 0."
+ },
+ {
+  "id": "m3-480",
+  "lesson": null,
+  "at": null,
+  "kind": "unknown",
+  "language": "hinglish",
+  "q": "L'Hopital rule kab lagate hain, zero by zero form mein kaise use karein?",
+  "evidence": null,
+  "why": "L'Hopital rule absent."
+ },
+ {
+  "id": "m3-972",
+  "lesson": "gp-a5",
+  "at": 517.5,
+  "kind": "visual",
+  "language": "hinglish",
+  "q": "Board ke right side pe 3 se 5 minute wala integral solve karte hue dikhao.",
+  "evidence": 103,
+  "why": "Frame shows part (ii) integral being worked in the right column."
+ },
+ {
+  "id": "m3-909",
+  "lesson": "gp-a6",
+  "at": 192.5,
+  "kind": "visual",
+  "language": "hi",
+  "q": "वह हिस्सा दिखाइए जहाँ दाईं तरफ z वाला प्रतिस्थापन और dx = σ dz लिखा है।",
+  "evidence": 38,
+  "why": "Frame shows substitution (x-mu)/sigma = z and dx = sigma dz on the right."
+ },
+ {
+  "id": "m3-730",
+  "lesson": null,
+  "at": null,
+  "kind": "unknown",
+  "language": "en",
+  "q": "How do you find the eigenvalues of a two by two matrix?",
+  "evidence": null,
+  "why": "Matrices and eigenvalues absent."
+ },
+ {
+  "id": "m3-340",
+  "lesson": "gp-a5",
+  "at": 302.5,
+  "kind": "visual",
+  "language": "hinglish",
+  "q": "Woh moment dikhao jab khaali board par moment generating function ka derivation shuru hota hai.",
+  "evidence": 60,
+  "why": "Frame shows fresh board with MGF heading and first line being written."
+ },
+ {
+  "id": "m3-262",
+  "lesson": "gp-a5",
+  "at": 135.12,
+  "kind": "concept",
+  "language": "hi",
+  "q": "यहाँ माध्य के सूत्र में योग की जगह समाकलन क्यों इस्तेमाल हुआ?",
+  "evidence": 61,
+  "why": "Cue explains integration replaces summation for a continuous variable."
+ },
+ {
+  "id": "m3-718",
+  "lesson": "tb-a5",
+  "at": 537.5,
+  "kind": "visual",
+  "language": "hi",
+  "q": "वह ग्राफ दिखाइए जिसमें अक्ष के ऊपर का क्षेत्र नीला धनात्मक और नीचे का लाल ऋणात्मक है।",
+  "evidence": 107,
+  "why": "Frame shows general f(x) with blue plus region and red minus region."
+ },
+ {
+  "id": "m3-460",
+  "lesson": "gp-a6",
+  "at": 48.12,
+  "kind": "concept",
+  "language": "hinglish",
+  "q": "Energy level pehle badhkar phir girne wala example normal curve ko kaise samjhata hai?",
+  "evidence": 19,
+  "why": "Cue gives the rising then falling energy level analogy."
+ },
+ {
+  "id": "m3-352",
+  "lesson": "tb-a5",
+  "at": 324.75,
+  "kind": "concept",
+  "language": "hinglish",
+  "q": "Area ko width se divide karne par average height kyun milti hai, units ke hisaab se?",
+  "evidence": 37,
+  "why": "Cue: area divided by width gives an average height."
+ },
+ {
+  "id": "m3-931",
+  "lesson": "tb-a5",
+  "at": 202.5,
+  "kind": "visual",
+  "language": "hi",
+  "q": "साइन वक्र के नीचे एक पतली पट्टी की ऊँचाई और चौड़ाई dx दिखाने वाला चित्र दिखाइए।",
+  "evidence": 40,
+  "why": "Frame shows a brace for sin(x) height and dx width under the curve."
+ },
+ {
+  "id": "m3-254",
+  "lesson": null,
+  "at": null,
+  "kind": "unknown",
+  "language": "hinglish",
+  "q": "t-test se hypothesis kaise check karte hain, step by step batao?",
+  "evidence": null,
+  "why": "Hypothesis testing absent."
+ },
+ {
+  "id": "m3-642",
+  "lesson": "gp-a6",
+  "at": 346.839,
+  "kind": "concept",
+  "language": "hinglish",
+  "q": "Gamma half ki value kya hoti hai, aur mean nikalne mein wo kaise kaam aayi?",
+  "evidence": 128,
+  "why": "Cue reaches gamma of one half, valued root pi, to finish the mean."
+ },
+ {
+  "id": "m3-476",
+  "lesson": "gp-a5",
+  "at": 392.5,
+  "kind": "visual",
+  "language": "en",
+  "q": "Show the right-hand column where the characteristic function is written beside the earlier working.",
+  "evidence": 78,
+  "why": "Frame shows characteristic function written in a separate right column."
+ },
+ {
+  "id": "m3-003",
+  "lesson": "tb-a6",
+  "at": 412.5,
+  "kind": "visual",
+  "language": "hinglish",
+  "q": "Graph dikhao jahan y = x line hyperbola ko do jagah kaatti hai, 1.618 aur minus 0.618 par.",
+  "evidence": 82,
+  "why": "Frame shows y=x crossing y=1+1/x at phi and -0.618 with labels."
+ },
+ {
+  "id": "m3-620",
+  "lesson": "tb-a5",
+  "at": 613.28,
+  "kind": "concept",
+  "language": "hinglish",
+  "q": "Antiderivative ko upar neeche shift karne se answer change kyun nahi hota?",
+  "evidence": 68,
+  "why": "Cue: shifting by any constant still gives a valid antiderivative."
+ },
+ {
+  "id": "m3-849",
+  "lesson": "tb-a6",
+  "at": 187.5,
+  "kind": "visual",
+  "language": "en",
+  "q": "Show the arrows carrying 1, 2 and 3 on the input line to their squares below.",
+  "evidence": 37,
+  "why": "Frame shows arrows mapping 1,2,3 to 1,4,9 on the output line."
+ },
+ {
+  "id": "m3-981",
+  "lesson": "tb-a5",
+  "at": 483.88,
+  "kind": "concept",
+  "language": "hi",
+  "q": "साइन का औसत मान सभी स्पर्श रेखाओं के औसत ढलान के रूप में कैसे समझें?",
+  "evidence": 57,
+  "why": "Cue frames average of sine as average tangent slope from 0 to pi."
+ },
+ {
+  "id": "m3-794",
+  "lesson": "gp-a6",
+  "at": 107.5,
+  "kind": "visual",
+  "language": "en",
+  "q": "Show the board where the shorthand notation for a normal variable is boxed at the bottom.",
+  "evidence": 21,
+  "why": "Frame shows X ~ N(mu, sigma) boxed under the definition."
+ },
+ {
+  "id": "m3-714",
+  "lesson": null,
+  "at": null,
+  "kind": "unknown",
+  "language": "en",
+  "q": "What does Chebyshev's inequality guarantee about values lying far from the mean?",
+  "evidence": null,
+  "why": "Chebyshev inequality absent."
+ },
+ {
+  "id": "m3-839",
+  "lesson": "gp-a5",
+  "at": 281.4,
+  "kind": "concept",
+  "language": "en",
+  "q": "After finding the second moment, how does the variance simplify to its final form?",
+  "evidence": 117,
+  "why": "Cue is the step subtracting the squared mean to get the variance."
+ },
+ {
+  "id": "m3-531",
+  "lesson": null,
+  "at": null,
+  "kind": "unknown",
+  "language": "hi",
+  "q": "किसी वक्र को घुमाने से बने ठोस का आयतन कैसे निकालते हैं?",
+  "evidence": null,
+  "why": "Volume of revolution absent."
+ },
+ {
+  "id": "m3-356",
+  "lesson": "gp-a6",
+  "at": 649.36,
+  "kind": "concept",
+  "language": "hi",
+  "q": "दूसरे आघूर्ण से माध्य का वर्ग घटाने पर अंत में क्या बचता है?",
+  "evidence": 236,
+  "why": "Cue cancels mu squared leaving the variance sigma squared."
+ },
+ {
+  "id": "m3-451",
+  "lesson": "tb-a6",
+  "at": 127.71,
+  "kind": "concept",
+  "language": "en",
+  "q": "If not slope, what is a better way to think about what a derivative measures?",
+  "evidence": 11,
+  "why": "Cue: derivative is about sensitivity to tiny nudges of the input."
+ },
+ {
+  "id": "m3-041",
+  "lesson": null,
+  "at": null,
+  "kind": "unknown",
+  "language": "hi",
+  "q": "दो चरों के बीच सहसंबंध गुणांक कैसे निकालें?",
+  "evidence": null,
+  "why": "Correlation coefficient absent."
+ },
+ {
+  "id": "m3-958",
+  "lesson": "gp-a5",
+  "at": 103.559,
+  "kind": "concept",
+  "language": "en",
+  "q": "In queueing problems, which part follows this distribution, the arrivals or the service times?",
+  "evidence": 46,
+  "why": "Cue says arrivals are Poisson and service follows exponential."
+ },
+ {
+  "id": "m3-593",
+  "lesson": "tb-a5",
+  "at": 108.7,
+  "kind": "concept",
+  "language": "en",
+  "q": "Why can't the average of sine over that interval be found by summing all values and dividing?",
+  "evidence": 13,
+  "why": "Cue explains infinitely many values cannot be summed and divided by infinity."
+ }
+]

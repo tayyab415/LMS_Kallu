@@ -1,0 +1,19 @@
+{
+  "protocol": "nextcourse-v1",
+  "frozen_utc": "2026-12-18T15:42:03Z",
+  "files": {
+    "PROTOCOL.md": "fd9c76e8cfb70ef3e2895bcb13505a532b1e0629920e61227659d823e26fbc83",
+    "data.py": "a8f399a7fe5974d02ff106ff9f980ab1eda65f54b80ae92bd01d384ec6f24b4a",
+    "methods.py": "8c795fcfe2226248343894df05cd35f7caa45faf2d7b2801f47fb4d57357d87f",
+    "metrics.py": "ff89a602bae13d0ea01f8d139a4afb5339ab6305892f26fefb22d79530a11424",
+    "run.py": "bcb82f68916b3db7f3605bc136a13c736f1892b1d87cd47ffa4169bd967809b1",
+    "prepare.py": "a73e950e8e8fe435dc56cd7ee8e0a2696fa82939edb2898252c14795dd73b1ab",
+    "fetch.py": "b7013dc02e5099e00679b48978e7073145cccf6371aefa8a5f6318a89e8f3558",
+    "candidates/peer_next.py": "037c63a7d3a8cd790aa9e3e7a8402deb1c6f59eccd64f79a0916028fb7ae61fa",
+    "candidates/peer_next.json": "c4858ad015dcc2b283555a03d71c87ae79a1c78348e5b91f90e2054afb70ba34"
+  },
+  "product_learning_recommend_sha256": "01108c5473daef3c9fd78323c4189f22b4adc7a7dd42e389bc25edb8f45673d4",
+  "best_dev_control": "recent_trend",
+  "archive_sha256": "f2ed1902616c1fe8d2824d872c0b7d2d72be435bf0124d077044fe4be2c6d3e4",
+  "final_cache_sha256": "eb12c75562b366d8581984be9f3eaa84a3f7ed3944b611d328f551597ed8bf72"
+}

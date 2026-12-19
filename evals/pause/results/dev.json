@@ -1,0 +1,1421 @@
+{
+  "gates": null,
+  "measurements": null,
+  "results": {
+    "boundaries": 660,
+    "comparisons": {
+      "all": {
+        "absent": {
+          "ci95": [
+            -0.8333333333333334,
+            -0.7083333333333333
+          ],
+          "delta": -0.7916666666666666
+        },
+        "early": {
+          "ci95": [
+            -0.9166666666666666,
+            -0.7916666666666666
+          ],
+          "delta": -0.8541666666666666
+        },
+        "first": {
+          "ci95": [
+            -0.25,
+            -0.08333333333333333
+          ],
+          "delta": -0.16666666666666666
+        },
+        "hit": {
+          "ci95": [
+            -0.3333333333333333,
+            -0.20833333333333331
+          ],
+          "delta": -0.2708333333333333
+        },
+        "utility": {
+          "ci95": [
+            0.25520833333333337,
+            0.3020833333333333
+          ],
+          "delta": 0.2760416666666667
+        }
+      },
+      "archive": {
+        "absent": {
+          "ci95": [
+            -0.5,
+            -0.16666666666666666
+          ],
+          "delta": -0.3333333333333333
+        },
+        "early": {
+          "ci95": [
+            -0.6875,
+            -0.33333333333333337
+          ],
+          "delta": -0.5208333333333334
+        },
+        "first": {
+          "ci95": [
+            -0.20833333333333334,
+            -0.08333333333333333
+          ],
+          "delta": -0.14583333333333334
+        },
+        "hit": {
+          "ci95": [
+            -0.29166666666666663,
+            -0.10416666666666666
+          ],
+          "delta": -0.18749999999999997
+        },
+        "utility": {
+          "ci95": [
+            0.05208333333333333,
+            0.18229166666666669
+          ],
+          "delta": 0.11979166666666667
+        }
+      },
+      "individual": {
+        "absent": {
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "delta": 0.0
+        },
+        "early": {
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "delta": 0.0
+        },
+        "first": {
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "delta": 0.0
+        },
+        "hit": {
+          "ci95": [
+            0.0,
+            0.08333333333333333
+          ],
+          "delta": 0.041666666666666664
+        },
+        "utility": {
+          "ci95": [
+            0.0,
+            0.041666666666666664
+          ],
+          "delta": 0.020833333333333332
+        }
+      },
+      "recent": {
+        "absent": {
+          "ci95": [
+            -0.8333333333333334,
+            -0.7083333333333333
+          ],
+          "delta": -0.7916666666666666
+        },
+        "early": {
+          "ci95": [
+            -0.9166666666666666,
+            -0.7916666666666666
+          ],
+          "delta": -0.8541666666666666
+        },
+        "first": {
+          "ci95": [
+            0.041666666666666664,
+            0.5
+          ],
+          "delta": 0.27083333333333337
+        },
+        "hit": {
+          "ci95": [
+            -0.20833333333333331,
+            0.33333333333333337
+          ],
+          "delta": 0.06250000000000001
+        },
+        "utility": {
+          "ci95": [
+            0.33333333333333337,
+            0.5520833333333334
+          ],
+          "delta": 0.44270833333333337
+        }
+      }
+    },
+    "embeddings": "66a846d5274a7b0fb1291dd244ad989f46bbf4e165b3f028eee26c6e399b02e5",
+    "folds": {
+      "gp-b1": {
+        "intercept": -9.58578933486071,
+        "rows": 90,
+        "weights": [
+          7.6103027091307895,
+          10.066691616701236,
+          0.3106218278643934,
+          15.90023205571378,
+          3.5733040788948713
+        ]
+      },
+      "gp-b2": {
+        "intercept": -8.524067307717468,
+        "rows": 90,
+        "weights": [
+          7.210923301572733,
+          8.108385642400036,
+          0.18651201610283055,
+          14.39692490372757,
+          5.1984815688762644
+        ]
+      },
+      "tb-b1": {
+        "intercept": -8.435108720506467,
+        "rows": 90,
+        "weights": [
+          7.698228735107426,
+          4.011715800583874,
+          0.09840802125774396,
+          9.645317803394812,
+          11.445859760898971
+        ]
+      },
+      "tb-b2": {
+        "intercept": -5.702596735994675,
+        "rows": 90,
+        "weights": [
+          3.3653861210300446,
+          9.062780085733047,
+          0.01982036436758402,
+          21.581853864822047,
+          6.926795839532514
+        ]
+      }
+    },
+    "methods": {
+      "adjusted": {
+        "instructor": {
+          "gp": {
+            "absent": 12,
+            "absent_suggestions": 0,
+            "before": 24,
+            "early_suggestions": 0,
+            "first": 0,
+            "hit": 1,
+            "known": 24,
+            "shown": 1,
+            "utility": 0.5208333333333334
+          },
+          "tb": {
+            "absent": 12,
+            "absent_suggestions": 1,
+            "before": 24,
+            "early_suggestions": 1,
+            "first": 7,
+            "hit": 8,
+            "known": 24,
+            "shown": 9,
+            "utility": 0.6354166666666666
+          }
+        },
+        "language": {
+          "en": {
+            "absent": 8,
+            "absent_suggestions": 1,
+            "before": 16,
+            "early_suggestions": 1,
+            "first": 5,
+            "hit": 6,
+            "known": 16,
+            "shown": 6,
+            "utility": 0.640625
+          },
+          "hi": {
+            "absent": 8,
+            "absent_suggestions": 0,
+            "before": 16,
+            "early_suggestions": 0,
+            "first": 0,
+            "hit": 0,
+            "known": 16,
+            "shown": 0,
+            "utility": 0.5
+          },
+          "hinglish": {
+            "absent": 8,
+            "absent_suggestions": 0,
+            "before": 16,
+            "early_suggestions": 0,
+            "first": 2,
+            "hit": 3,
+            "known": 16,
+            "shown": 4,
+            "utility": 0.59375
+          }
+        },
+        "lesson": {
+          "gp-b1": {
+            "absent": 6,
+            "absent_suggestions": 0,
+            "before": 12,
+            "early_suggestions": 0,
+            "first": 0,
+            "hit": 0,
+            "known": 12,
+            "shown": 0,
+            "utility": 0.5
+          },
+          "gp-b2": {
+            "absent": 6,
+            "absent_suggestions": 0,
+            "before": 12,
+            "early_suggestions": 0,
+            "first": 0,
+            "hit": 1,
+            "known": 12,
+            "shown": 1,
+            "utility": 0.5416666666666666
+          },
+          "tb-b1": {
+            "absent": 6,
+            "absent_suggestions": 0,
+            "before": 12,
+            "early_suggestions": 1,
+            "first": 3,
+            "hit": 3,
+            "known": 12,
+            "shown": 4,
+            "utility": 0.6041666666666666
+          },
+          "tb-b2": {
+            "absent": 6,
+            "absent_suggestions": 1,
+            "before": 12,
+            "early_suggestions": 0,
+            "first": 4,
+            "hit": 5,
+            "known": 12,
+            "shown": 5,
+            "utility": 0.6666666666666667
+          }
+        },
+        "overall": {
+          "absent": 24,
+          "absent_suggestions": 1,
+          "before": 48,
+          "early_suggestions": 1,
+          "first": 7,
+          "hit": 9,
+          "known": 48,
+          "shown": 10,
+          "utility": 0.578125
+        }
+      },
+      "all": {
+        "instructor": {
+          "gp": {
+            "absent": 12,
+            "absent_suggestions": 12,
+            "before": 24,
+            "early_suggestions": 24,
+            "first": 5,
+            "hit": 10,
+            "known": 24,
+            "shown": 24,
+            "utility": 0.20833333333333337
+          },
+          "tb": {
+            "absent": 12,
+            "absent_suggestions": 12,
+            "before": 24,
+            "early_suggestions": 24,
+            "first": 16,
+            "hit": 19,
+            "known": 24,
+            "shown": 24,
+            "utility": 0.39583333333333326
+          }
+        },
+        "language": {
+          "en": {
+            "absent": 8,
+            "absent_suggestions": 8,
+            "before": 16,
+            "early_suggestions": 16,
+            "first": 7,
+            "hit": 10,
+            "known": 16,
+            "shown": 16,
+            "utility": 0.3125
+          },
+          "hi": {
+            "absent": 8,
+            "absent_suggestions": 8,
+            "before": 16,
+            "early_suggestions": 16,
+            "first": 7,
+            "hit": 9,
+            "known": 16,
+            "shown": 16,
+            "utility": 0.28125
+          },
+          "hinglish": {
+            "absent": 8,
+            "absent_suggestions": 8,
+            "before": 16,
+            "early_suggestions": 16,
+            "first": 7,
+            "hit": 10,
+            "known": 16,
+            "shown": 16,
+            "utility": 0.3125
+          }
+        },
+        "lesson": {
+          "gp-b1": {
+            "absent": 6,
+            "absent_suggestions": 6,
+            "before": 12,
+            "early_suggestions": 12,
+            "first": 4,
+            "hit": 6,
+            "known": 12,
+            "shown": 12,
+            "utility": 0.25
+          },
+          "gp-b2": {
+            "absent": 6,
+            "absent_suggestions": 6,
+            "before": 12,
+            "early_suggestions": 12,
+            "first": 1,
+            "hit": 4,
+            "known": 12,
+            "shown": 12,
+            "utility": 0.16666666666666663
+          },
+          "tb-b1": {
+            "absent": 6,
+            "absent_suggestions": 6,
+            "before": 12,
+            "early_suggestions": 12,
+            "first": 8,
+            "hit": 9,
+            "known": 12,
+            "shown": 12,
+            "utility": 0.375
+          },
+          "tb-b2": {
+            "absent": 6,
+            "absent_suggestions": 6,
+            "before": 12,
+            "early_suggestions": 12,
+            "first": 8,
+            "hit": 10,
+            "known": 12,
+            "shown": 12,
+            "utility": 0.41666666666666674
+          }
+        },
+        "overall": {
+          "absent": 24,
+          "absent_suggestions": 24,
+          "before": 48,
+          "early_suggestions": 48,
+          "first": 21,
+          "hit": 29,
+          "known": 48,
+          "shown": 48,
+          "utility": 0.30208333333333326
+        }
+      },
+      "archive": {
+        "instructor": {
+          "gp": {
+            "absent": 12,
+            "absent_suggestions": 6,
+            "before": 24,
+            "early_suggestions": 11,
+            "first": 4,
+            "hit": 6,
+            "known": 24,
+            "shown": 16,
+            "utility": 0.38541666666666663
+          },
+          "tb": {
+            "absent": 12,
+            "absent_suggestions": 7,
+            "before": 24,
+            "early_suggestions": 21,
+            "first": 16,
+            "hit": 19,
+            "known": 24,
+            "shown": 24,
+            "utility": 0.5312499999999999
+          }
+        },
+        "language": {
+          "en": {
+            "absent": 8,
+            "absent_suggestions": 2,
+            "before": 16,
+            "early_suggestions": 11,
+            "first": 6,
+            "hit": 7,
+            "known": 16,
+            "shown": 11,
+            "utility": 0.484375
+          },
+          "hi": {
+            "absent": 8,
+            "absent_suggestions": 6,
+            "before": 16,
+            "early_suggestions": 9,
+            "first": 7,
+            "hit": 8,
+            "known": 16,
+            "shown": 14,
+            "utility": 0.421875
+          },
+          "hinglish": {
+            "absent": 8,
+            "absent_suggestions": 5,
+            "before": 16,
+            "early_suggestions": 12,
+            "first": 7,
+            "hit": 10,
+            "known": 16,
+            "shown": 15,
+            "utility": 0.46875
+          }
+        },
+        "lesson": {
+          "gp-b1": {
+            "absent": 6,
+            "absent_suggestions": 2,
+            "before": 12,
+            "early_suggestions": 4,
+            "first": 3,
+            "hit": 4,
+            "known": 12,
+            "shown": 8,
+            "utility": 0.49999999999999994
+          },
+          "gp-b2": {
+            "absent": 6,
+            "absent_suggestions": 4,
+            "before": 12,
+            "early_suggestions": 7,
+            "first": 1,
+            "hit": 2,
+            "known": 12,
+            "shown": 8,
+            "utility": 0.27083333333333337
+          },
+          "tb-b1": {
+            "absent": 6,
+            "absent_suggestions": 4,
+            "before": 12,
+            "early_suggestions": 11,
+            "first": 8,
+            "hit": 9,
+            "known": 12,
+            "shown": 12,
+            "utility": 0.47916666666666674
+          },
+          "tb-b2": {
+            "absent": 6,
+            "absent_suggestions": 3,
+            "before": 12,
+            "early_suggestions": 10,
+            "first": 8,
+            "hit": 10,
+            "known": 12,
+            "shown": 12,
+            "utility": 0.5833333333333334
+          }
+        },
+        "overall": {
+          "absent": 24,
+          "absent_suggestions": 13,
+          "before": 48,
+          "early_suggestions": 32,
+          "first": 20,
+          "hit": 25,
+          "known": 48,
+          "shown": 40,
+          "utility": 0.4583333333333335
+        }
+      },
+      "difference": {
+        "instructor": {
+          "gp": {
+            "absent": 12,
+            "absent_suggestions": 0,
+            "before": 24,
+            "early_suggestions": 0,
+            "first": 0,
+            "hit": 0,
+            "known": 24,
+            "shown": 0,
+            "utility": 0.5
+          },
+          "tb": {
+            "absent": 12,
+            "absent_suggestions": 1,
+            "before": 24,
+            "early_suggestions": 2,
+            "first": 10,
+            "hit": 11,
+            "known": 24,
+            "shown": 12,
+            "utility": 0.6874999999999999
+          }
+        },
+        "language": {
+          "en": {
+            "absent": 8,
+            "absent_suggestions": 1,
+            "before": 16,
+            "early_suggestions": 1,
+            "first": 4,
+            "hit": 5,
+            "known": 16,
+            "shown": 5,
+            "utility": 0.609375
+          },
+          "hi": {
+            "absent": 8,
+            "absent_suggestions": 0,
+            "before": 16,
+            "early_suggestions": 1,
+            "first": 2,
+            "hit": 2,
+            "known": 16,
+            "shown": 2,
+            "utility": 0.546875
+          },
+          "hinglish": {
+            "absent": 8,
+            "absent_suggestions": 0,
+            "before": 16,
+            "early_suggestions": 0,
+            "first": 4,
+            "hit": 4,
+            "known": 16,
+            "shown": 5,
+            "utility": 0.625
+          }
+        },
+        "lesson": {
+          "gp-b1": {
+            "absent": 6,
+            "absent_suggestions": 0,
+            "before": 12,
+            "early_suggestions": 0,
+            "first": 0,
+            "hit": 0,
+            "known": 12,
+            "shown": 0,
+            "utility": 0.5
+          },
+          "gp-b2": {
+            "absent": 6,
+            "absent_suggestions": 0,
+            "before": 12,
+            "early_suggestions": 0,
+            "first": 0,
+            "hit": 0,
+            "known": 12,
+            "shown": 0,
+            "utility": 0.5
+          },
+          "tb-b1": {
+            "absent": 6,
+            "absent_suggestions": 0,
+            "before": 12,
+            "early_suggestions": 0,
+            "first": 4,
+            "hit": 4,
+            "known": 12,
+            "shown": 4,
+            "utility": 0.6666666666666666
+          },
+          "tb-b2": {
+            "absent": 6,
+            "absent_suggestions": 1,
+            "before": 12,
+            "early_suggestions": 2,
+            "first": 6,
+            "hit": 7,
+            "known": 12,
+            "shown": 8,
+            "utility": 0.7083333333333335
+          }
+        },
+        "overall": {
+          "absent": 24,
+          "absent_suggestions": 1,
+          "before": 48,
+          "early_suggestions": 2,
+          "first": 10,
+          "hit": 11,
+          "known": 48,
+          "shown": 12,
+          "utility": 0.5937500000000001
+        }
+      },
+      "half": {
+        "instructor": {
+          "gp": {
+            "absent": 12,
+            "absent_suggestions": 0,
+            "before": 24,
+            "early_suggestions": 1,
+            "first": 0,
+            "hit": 1,
+            "known": 24,
+            "shown": 1,
+            "utility": 0.5104166666666667
+          },
+          "tb": {
+            "absent": 12,
+            "absent_suggestions": 3,
+            "before": 24,
+            "early_suggestions": 4,
+            "first": 11,
+            "hit": 12,
+            "known": 24,
+            "shown": 14,
+            "utility": 0.6458333333333334
+          }
+        },
+        "language": {
+          "en": {
+            "absent": 8,
+            "absent_suggestions": 2,
+            "before": 16,
+            "early_suggestions": 3,
+            "first": 5,
+            "hit": 6,
+            "known": 16,
+            "shown": 6,
+            "utility": 0.578125
+          },
+          "hi": {
+            "absent": 8,
+            "absent_suggestions": 1,
+            "before": 16,
+            "early_suggestions": 1,
+            "first": 2,
+            "hit": 2,
+            "known": 16,
+            "shown": 2,
+            "utility": 0.515625
+          },
+          "hinglish": {
+            "absent": 8,
+            "absent_suggestions": 0,
+            "before": 16,
+            "early_suggestions": 1,
+            "first": 4,
+            "hit": 5,
+            "known": 16,
+            "shown": 7,
+            "utility": 0.640625
+          }
+        },
+        "lesson": {
+          "gp-b1": {
+            "absent": 6,
+            "absent_suggestions": 0,
+            "before": 12,
+            "early_suggestions": 0,
+            "first": 0,
+            "hit": 0,
+            "known": 12,
+            "shown": 0,
+            "utility": 0.5
+          },
+          "gp-b2": {
+            "absent": 6,
+            "absent_suggestions": 0,
+            "before": 12,
+            "early_suggestions": 1,
+            "first": 0,
+            "hit": 1,
+            "known": 12,
+            "shown": 1,
+            "utility": 0.5208333333333333
+          },
+          "tb-b1": {
+            "absent": 6,
+            "absent_suggestions": 1,
+            "before": 12,
+            "early_suggestions": 1,
+            "first": 5,
+            "hit": 5,
+            "known": 12,
+            "shown": 6,
+            "utility": 0.6458333333333334
+          },
+          "tb-b2": {
+            "absent": 6,
+            "absent_suggestions": 2,
+            "before": 12,
+            "early_suggestions": 3,
+            "first": 6,
+            "hit": 7,
+            "known": 12,
+            "shown": 8,
+            "utility": 0.6458333333333334
+          }
+        },
+        "overall": {
+          "absent": 24,
+          "absent_suggestions": 3,
+          "before": 48,
+          "early_suggestions": 5,
+          "first": 11,
+          "hit": 13,
+          "known": 48,
+          "shown": 15,
+          "utility": 0.578125
+        }
+      },
+      "individual": {
+        "instructor": {
+          "gp": {
+            "absent": 12,
+            "absent_suggestions": 2,
+            "before": 24,
+            "early_suggestions": 2,
+            "first": 1,
+            "hit": 1,
+            "known": 24,
+            "shown": 4,
+            "utility": 0.4583333333333333
+          },
+          "tb": {
+            "absent": 12,
+            "absent_suggestions": 3,
+            "before": 24,
+            "early_suggestions": 5,
+            "first": 12,
+            "hit": 13,
+            "known": 24,
+            "shown": 16,
+            "utility": 0.6562499999999999
+          }
+        },
+        "language": {
+          "en": {
+            "absent": 8,
+            "absent_suggestions": 2,
+            "before": 16,
+            "early_suggestions": 5,
+            "first": 6,
+            "hit": 7,
+            "known": 16,
+            "shown": 8,
+            "utility": 0.578125
+          },
+          "hi": {
+            "absent": 8,
+            "absent_suggestions": 3,
+            "before": 16,
+            "early_suggestions": 0,
+            "first": 1,
+            "hit": 1,
+            "known": 16,
+            "shown": 1,
+            "utility": 0.4375
+          },
+          "hinglish": {
+            "absent": 8,
+            "absent_suggestions": 0,
+            "before": 16,
+            "early_suggestions": 2,
+            "first": 6,
+            "hit": 6,
+            "known": 16,
+            "shown": 11,
+            "utility": 0.65625
+          }
+        },
+        "lesson": {
+          "gp-b1": {
+            "absent": 6,
+            "absent_suggestions": 1,
+            "before": 12,
+            "early_suggestions": 1,
+            "first": 1,
+            "hit": 1,
+            "known": 12,
+            "shown": 2,
+            "utility": 0.4791666666666666
+          },
+          "gp-b2": {
+            "absent": 6,
+            "absent_suggestions": 1,
+            "before": 12,
+            "early_suggestions": 1,
+            "first": 0,
+            "hit": 0,
+            "known": 12,
+            "shown": 2,
+            "utility": 0.4375
+          },
+          "tb-b1": {
+            "absent": 6,
+            "absent_suggestions": 1,
+            "before": 12,
+            "early_suggestions": 2,
+            "first": 5,
+            "hit": 5,
+            "known": 12,
+            "shown": 7,
+            "utility": 0.6250000000000001
+          },
+          "tb-b2": {
+            "absent": 6,
+            "absent_suggestions": 2,
+            "before": 12,
+            "early_suggestions": 3,
+            "first": 7,
+            "hit": 8,
+            "known": 12,
+            "shown": 9,
+            "utility": 0.6874999999999999
+          }
+        },
+        "overall": {
+          "absent": 24,
+          "absent_suggestions": 5,
+          "before": 48,
+          "early_suggestions": 7,
+          "first": 13,
+          "hit": 14,
+          "known": 48,
+          "shown": 20,
+          "utility": 0.5572916666666666
+        }
+      },
+      "learned": {
+        "instructor": {
+          "gp": {
+            "absent": 12,
+            "absent_suggestions": 0,
+            "before": 24,
+            "early_suggestions": 1,
+            "first": 0,
+            "hit": 1,
+            "known": 24,
+            "shown": 1,
+            "utility": 0.5104166666666667
+          },
+          "tb": {
+            "absent": 12,
+            "absent_suggestions": 2,
+            "before": 24,
+            "early_suggestions": 3,
+            "first": 11,
+            "hit": 12,
+            "known": 24,
+            "shown": 13,
+            "utility": 0.6770833333333334
+          }
+        },
+        "language": {
+          "en": {
+            "absent": 8,
+            "absent_suggestions": 1,
+            "before": 16,
+            "early_suggestions": 2,
+            "first": 5,
+            "hit": 6,
+            "known": 16,
+            "shown": 6,
+            "utility": 0.625
+          },
+          "hi": {
+            "absent": 8,
+            "absent_suggestions": 1,
+            "before": 16,
+            "early_suggestions": 1,
+            "first": 3,
+            "hit": 3,
+            "known": 16,
+            "shown": 3,
+            "utility": 0.546875
+          },
+          "hinglish": {
+            "absent": 8,
+            "absent_suggestions": 0,
+            "before": 16,
+            "early_suggestions": 1,
+            "first": 3,
+            "hit": 4,
+            "known": 16,
+            "shown": 5,
+            "utility": 0.609375
+          }
+        },
+        "lesson": {
+          "gp-b1": {
+            "absent": 6,
+            "absent_suggestions": 0,
+            "before": 12,
+            "early_suggestions": 0,
+            "first": 0,
+            "hit": 0,
+            "known": 12,
+            "shown": 0,
+            "utility": 0.5
+          },
+          "gp-b2": {
+            "absent": 6,
+            "absent_suggestions": 0,
+            "before": 12,
+            "early_suggestions": 1,
+            "first": 0,
+            "hit": 1,
+            "known": 12,
+            "shown": 1,
+            "utility": 0.5208333333333333
+          },
+          "tb-b1": {
+            "absent": 6,
+            "absent_suggestions": 0,
+            "before": 12,
+            "early_suggestions": 1,
+            "first": 4,
+            "hit": 4,
+            "known": 12,
+            "shown": 4,
+            "utility": 0.6458333333333333
+          },
+          "tb-b2": {
+            "absent": 6,
+            "absent_suggestions": 2,
+            "before": 12,
+            "early_suggestions": 2,
+            "first": 7,
+            "hit": 8,
+            "known": 12,
+            "shown": 9,
+            "utility": 0.7083333333333333
+          }
+        },
+        "overall": {
+          "absent": 24,
+          "absent_suggestions": 2,
+          "before": 48,
+          "early_suggestions": 4,
+          "first": 11,
+          "hit": 13,
+          "known": 48,
+          "shown": 14,
+          "utility": 0.5937499999999999
+        }
+      },
+      "peak": {
+        "instructor": {
+          "gp": {
+            "absent": 12,
+            "absent_suggestions": 2,
+            "before": 24,
+            "early_suggestions": 2,
+            "first": 1,
+            "hit": 3,
+            "known": 24,
+            "shown": 4,
+            "utility": 0.49999999999999994
+          },
+          "tb": {
+            "absent": 12,
+            "absent_suggestions": 3,
+            "before": 24,
+            "early_suggestions": 5,
+            "first": 12,
+            "hit": 13,
+            "known": 24,
+            "shown": 16,
+            "utility": 0.6562499999999999
+          }
+        },
+        "language": {
+          "en": {
+            "absent": 8,
+            "absent_suggestions": 2,
+            "before": 16,
+            "early_suggestions": 5,
+            "first": 6,
+            "hit": 7,
+            "known": 16,
+            "shown": 8,
+            "utility": 0.578125
+          },
+          "hi": {
+            "absent": 8,
+            "absent_suggestions": 3,
+            "before": 16,
+            "early_suggestions": 0,
+            "first": 1,
+            "hit": 1,
+            "known": 16,
+            "shown": 1,
+            "utility": 0.4375
+          },
+          "hinglish": {
+            "absent": 8,
+            "absent_suggestions": 0,
+            "before": 16,
+            "early_suggestions": 2,
+            "first": 6,
+            "hit": 8,
+            "known": 16,
+            "shown": 11,
+            "utility": 0.71875
+          }
+        },
+        "lesson": {
+          "gp-b1": {
+            "absent": 6,
+            "absent_suggestions": 1,
+            "before": 12,
+            "early_suggestions": 1,
+            "first": 1,
+            "hit": 2,
+            "known": 12,
+            "shown": 2,
+            "utility": 0.5208333333333334
+          },
+          "gp-b2": {
+            "absent": 6,
+            "absent_suggestions": 1,
+            "before": 12,
+            "early_suggestions": 1,
+            "first": 0,
+            "hit": 1,
+            "known": 12,
+            "shown": 2,
+            "utility": 0.4791666666666666
+          },
+          "tb-b1": {
+            "absent": 6,
+            "absent_suggestions": 1,
+            "before": 12,
+            "early_suggestions": 2,
+            "first": 5,
+            "hit": 5,
+            "known": 12,
+            "shown": 7,
+            "utility": 0.6250000000000001
+          },
+          "tb-b2": {
+            "absent": 6,
+            "absent_suggestions": 2,
+            "before": 12,
+            "early_suggestions": 3,
+            "first": 7,
+            "hit": 8,
+            "known": 12,
+            "shown": 9,
+            "utility": 0.6874999999999999
+          }
+        },
+        "overall": {
+          "absent": 24,
+          "absent_suggestions": 5,
+          "before": 48,
+          "early_suggestions": 7,
+          "first": 13,
+          "hit": 16,
+          "known": 48,
+          "shown": 20,
+          "utility": 0.5781249999999999
+        }
+      },
+      "recent": {
+        "instructor": {
+          "gp": {
+            "absent": 12,
+            "absent_suggestions": 12,
+            "before": 24,
+            "early_suggestions": 24,
+            "first": 0,
+            "hit": 8,
+            "known": 24,
+            "shown": 24,
+            "utility": 0.16666666666666663
+          },
+          "tb": {
+            "absent": 12,
+            "absent_suggestions": 12,
+            "before": 24,
+            "early_suggestions": 24,
+            "first": 0,
+            "hit": 5,
+            "known": 24,
+            "shown": 24,
+            "utility": 0.10416666666666663
+          }
+        },
+        "language": {
+          "en": {
+            "absent": 8,
+            "absent_suggestions": 8,
+            "before": 16,
+            "early_suggestions": 16,
+            "first": 0,
+            "hit": 4,
+            "known": 16,
+            "shown": 16,
+            "utility": 0.125
+          },
+          "hi": {
+            "absent": 8,
+            "absent_suggestions": 8,
+            "before": 16,
+            "early_suggestions": 16,
+            "first": 0,
+            "hit": 3,
+            "known": 16,
+            "shown": 16,
+            "utility": 0.09375
+          },
+          "hinglish": {
+            "absent": 8,
+            "absent_suggestions": 8,
+            "before": 16,
+            "early_suggestions": 16,
+            "first": 0,
+            "hit": 6,
+            "known": 16,
+            "shown": 16,
+            "utility": 0.1875
+          }
+        },
+        "lesson": {
+          "gp-b1": {
+            "absent": 6,
+            "absent_suggestions": 6,
+            "before": 12,
+            "early_suggestions": 12,
+            "first": 0,
+            "hit": 5,
+            "known": 12,
+            "shown": 12,
+            "utility": 0.20833333333333337
+          },
+          "gp-b2": {
+            "absent": 6,
+            "absent_suggestions": 6,
+            "before": 12,
+            "early_suggestions": 12,
+            "first": 0,
+            "hit": 3,
+            "known": 12,
+            "shown": 12,
+            "utility": 0.125
+          },
+          "tb-b1": {
+            "absent": 6,
+            "absent_suggestions": 6,
+            "before": 12,
+            "early_suggestions": 12,
+            "first": 0,
+            "hit": 2,
+            "known": 12,
+            "shown": 12,
+            "utility": 0.08333333333333337
+          },
+          "tb-b2": {
+            "absent": 6,
+            "absent_suggestions": 6,
+            "before": 12,
+            "early_suggestions": 12,
+            "first": 0,
+            "hit": 3,
+            "known": 12,
+            "shown": 12,
+            "utility": 0.125
+          }
+        },
+        "overall": {
+          "absent": 24,
+          "absent_suggestions": 24,
+          "before": 48,
+          "early_suggestions": 48,
+          "first": 0,
+          "hit": 13,
+          "known": 48,
+          "shown": 48,
+          "utility": 0.13541666666666663
+        }
+      },
+      "standard": {
+        "instructor": {
+          "gp": {
+            "absent": 12,
+            "absent_suggestions": 3,
+            "before": 24,
+            "early_suggestions": 2,
+            "first": 1,
+            "hit": 3,
+            "known": 24,
+            "shown": 6,
+            "utility": 0.47916666666666663
+          },
+          "tb": {
+            "absent": 12,
+            "absent_suggestions": 0,
+            "before": 24,
+            "early_suggestions": 5,
+            "first": 6,
+            "hit": 7,
+            "known": 24,
+            "shown": 8,
+            "utility": 0.59375
+          }
+        },
+        "language": {
+          "en": {
+            "absent": 8,
+            "absent_suggestions": 1,
+            "before": 16,
+            "early_suggestions": 0,
+            "first": 3,
+            "hit": 3,
+            "known": 16,
+            "shown": 3,
+            "utility": 0.5625
+          },
+          "hi": {
+            "absent": 8,
+            "absent_suggestions": 1,
+            "before": 16,
+            "early_suggestions": 5,
+            "first": 2,
+            "hit": 4,
+            "known": 16,
+            "shown": 5,
+            "utility": 0.515625
+          },
+          "hinglish": {
+            "absent": 8,
+            "absent_suggestions": 1,
+            "before": 16,
+            "early_suggestions": 2,
+            "first": 2,
+            "hit": 3,
+            "known": 16,
+            "shown": 6,
+            "utility": 0.53125
+          }
+        },
+        "lesson": {
+          "gp-b1": {
+            "absent": 6,
+            "absent_suggestions": 1,
+            "before": 12,
+            "early_suggestions": 0,
+            "first": 1,
+            "hit": 1,
+            "known": 12,
+            "shown": 2,
+            "utility": 0.49999999999999994
+          },
+          "gp-b2": {
+            "absent": 6,
+            "absent_suggestions": 2,
+            "before": 12,
+            "early_suggestions": 2,
+            "first": 0,
+            "hit": 2,
+            "known": 12,
+            "shown": 4,
+            "utility": 0.4583333333333334
+          },
+          "tb-b1": {
+            "absent": 6,
+            "absent_suggestions": 0,
+            "before": 12,
+            "early_suggestions": 1,
+            "first": 2,
+            "hit": 2,
+            "known": 12,
+            "shown": 3,
+            "utility": 0.5625
+          },
+          "tb-b2": {
+            "absent": 6,
+            "absent_suggestions": 0,
+            "before": 12,
+            "early_suggestions": 4,
+            "first": 4,
+            "hit": 5,
+            "known": 12,
+            "shown": 5,
+            "utility": 0.625
+          }
+        },
+        "overall": {
+          "absent": 24,
+          "absent_suggestions": 3,
+          "before": 48,
+          "early_suggestions": 7,
+          "first": 7,
+          "hit": 10,
+          "known": 48,
+          "shown": 14,
+          "utility": 0.5364583333333333
+        }
+      }
+    },
+    "requests": {
+      "length_issues": 0,
+      "n": 72,
+      "shared_five": 0
+    },
+    "selected": "peak",
+    "settings": {
+      "learner": {
+        "intercept": -8.336128005889865,
+        "rows": 120,
+        "weights": [
+          6.910422381899242,
+          7.8490899456047885,
+          0.14653832216489518,
+          14.264224630317683,
+          6.620004499080991
+        ]
+      },
+      "minimum": {
+        "adjusted": 0.886687048536345,
+        "all": 0.0,
+        "archive": 0.7392835021018982,
+        "difference": 0.1270211802588569,
+        "half": 0.46252983146243626,
+        "individual": 0.7904052138328552,
+        "learned": -0.44427455000386473,
+        "peak": 0.7904052138328552,
+        "recent": 0.0,
+        "standard": 2.5654738951722496
+      },
+      "selected": "peak"
+    },
+    "split": "dev",
+    "verified_archive": 120
+  },
+  "rows": "685eb7555e47095928af72ca926013a635763013d5d91d73b260dbe89b85154e"
+}

@@ -1,0 +1,6446 @@
+{
+  "evaluated": "2026-12-18T17:30:58+00:00",
+  "preparation_seconds": {
+    "board": 76.59258133417461,
+    "e5": 36.50490433489904,
+    "frame": 271.74093712714966,
+    "gemma": 593.7451365828747,
+    "read": 154.4705952971708,
+    "reviewed": 42.26362845802214,
+    "titled": 375.6233842029469
+  },
+  "results": {
+    "audits": {
+      "frame-maximum": {
+        "expanded_cutoffs": 0,
+        "own_video": {
+          "by_kind": {
+            "en": {
+              "covers": 23,
+              "first": 20,
+              "hit": 28,
+              "incorrect_first": 15,
+              "known": 41,
+              "mrr3": 0.573170731707317,
+              "section": 30,
+              "shown": 35,
+              "suggested": 0,
+              "unknown": 0,
+              "video": 35,
+              "within15": 21
+            },
+            "hi": {
+              "covers": 9,
+              "first": 9,
+              "hit": 10,
+              "incorrect_first": 9,
+              "known": 21,
+              "mrr3": 0.4523809523809524,
+              "section": 11,
+              "shown": 18,
+              "suggested": 0,
+              "unknown": 0,
+              "video": 18,
+              "within15": 8
+            },
+            "hinglish": {
+              "covers": 8,
+              "first": 10,
+              "hit": 13,
+              "incorrect_first": 4,
+              "known": 20,
+              "mrr3": 0.575,
+              "section": 13,
+              "shown": 14,
+              "suggested": 0,
+              "unknown": 0,
+              "video": 14,
+              "within15": 7
+            },
+            "visual": {
+              "covers": 23,
+              "first": 20,
+              "hit": 26,
+              "incorrect_first": 11,
+              "known": 41,
+              "mrr3": 0.5609756097560976,
+              "section": 30,
+              "shown": 31,
+              "suggested": 0,
+              "unknown": 0,
+              "video": 31,
+              "within15": 23
+            }
+          },
+          "by_teacher": {
+            "3Blue1Brown": {
+              "covers": 49,
+              "first": 48,
+              "hit": 59,
+              "incorrect_first": 15,
+              "known": 69,
+              "mrr3": 0.7705314009661837,
+              "section": 61,
+              "shown": 63,
+              "suggested": 0,
+              "unknown": 0,
+              "video": 63,
+              "within15": 46
+            },
+            "Purohit": {
+              "covers": 14,
+              "first": 11,
+              "hit": 18,
+              "incorrect_first": 24,
+              "known": 54,
+              "mrr3": 0.26543209876543206,
+              "section": 23,
+              "shown": 35,
+              "suggested": 0,
+              "unknown": 0,
+              "video": 35,
+              "within15": 13
+            }
+          },
+          "raw": {
+            "covers": 79,
+            "first": 68,
+            "hit": 97,
+            "incorrect_first": 55,
+            "known": 123,
+            "mrr3": 0.66260162601626,
+            "section": 112,
+            "shown": 123,
+            "suggested": 0,
+            "unknown": 0,
+            "video": 123,
+            "within15": 75
+          },
+          "raw_by_teacher": {
+            "3Blue1Brown": {
+              "covers": 57,
+              "first": 52,
+              "hit": 67,
+              "incorrect_first": 17,
+              "known": 69,
+              "mrr3": 0.855072463768116,
+              "section": 68,
+              "shown": 69,
+              "suggested": 0,
+              "unknown": 0,
+              "video": 69,
+              "within15": 54
+            },
+            "Purohit": {
+              "covers": 22,
+              "first": 16,
+              "hit": 30,
+              "incorrect_first": 38,
+              "known": 54,
+              "mrr3": 0.4166666666666667,
+              "section": 44,
+              "shown": 54,
+              "suggested": 0,
+              "unknown": 0,
+              "video": 54,
+              "within15": 21
+            }
+          },
+          "threshold": 0.7552881240844727,
+          "visible": {
+            "covers": 63,
+            "first": 59,
+            "hit": 77,
+            "incorrect_first": 39,
+            "known": 123,
+            "mrr3": 0.5487804878048781,
+            "section": 84,
+            "shown": 98,
+            "suggested": 0,
+            "unknown": 0,
+            "video": 98,
+            "within15": 59
+          }
+        },
+        "paused": {
+          "by_kind": {
+            "en": {
+              "covers": 24,
+              "first": 24,
+              "hit": 29,
+              "incorrect_first": 7,
+              "known": 41,
+              "mrr3": 0.6422764227642277,
+              "section": 29,
+              "shown": 31,
+              "suggested": 0,
+              "unknown": 0,
+              "video": 31,
+              "within15": 21
+            },
+            "hi": {
+              "covers": 9,
+              "first": 9,
+              "hit": 10,
+              "incorrect_first": 6,
+              "known": 21,
+              "mrr3": 0.4444444444444445,
+              "section": 13,
+              "shown": 15,
+              "suggested": 0,
+              "unknown": 0,
+              "video": 15,
+              "within15": 9
+            },
+            "hinglish": {
+              "covers": 8,
+              "first": 11,
+              "hit": 12,
+              "incorrect_first": 3,
+              "known": 20,
+              "mrr3": 0.575,
+              "section": 13,
+              "shown": 14,
+              "suggested": 0,
+              "unknown": 0,
+              "video": 14,
+              "within15": 8
+            },
+            "visual": {
+              "covers": 20,
+              "first": 21,
+              "hit": 25,
+              "incorrect_first": 9,
+              "known": 41,
+              "mrr3": 0.5569105691056911,
+              "section": 30,
+              "shown": 30,
+              "suggested": 0,
+              "unknown": 0,
+              "video": 30,
+              "within15": 20
+            }
+          },
+          "by_teacher": {
+            "3Blue1Brown": {
+              "covers": 47,
+              "first": 50,
+              "hit": 57,
+              "incorrect_first": 11,
+              "known": 69,
+              "mrr3": 0.7705314009661837,
+              "section": 61,
+              "shown": 61,
+              "suggested": 0,
+              "unknown": 0,
+              "video": 61,
+              "within15": 45
+            },
+            "Purohit": {
+              "covers": 14,
+              "first": 15,
+              "hit": 19,
+              "incorrect_first": 14,
+              "known": 54,
+              "mrr3": 0.3117283950617284,
+              "section": 24,
+              "shown": 29,
+              "suggested": 0,
+              "unknown": 0,
+              "video": 29,
+              "within15": 13
+            }
+          },
+          "raw": {
+            "covers": 86,
+            "first": 77,
+            "hit": 104,
+            "incorrect_first": 46,
+            "known": 123,
+            "mrr3": 0.7276422764227642,
+            "section": 118,
+            "shown": 123,
+            "suggested": 0,
+            "unknown": 0,
+            "video": 123,
+            "within15": 81
+          },
+          "raw_by_teacher": {
+            "3Blue1Brown": {
+              "covers": 57,
+              "first": 55,
+              "hit": 66,
+              "incorrect_first": 14,
+              "known": 69,
+              "mrr3": 0.8719806763285025,
+              "section": 69,
+              "shown": 69,
+              "suggested": 0,
+              "unknown": 0,
+              "video": 69,
+              "within15": 55
+            },
+            "Purohit": {
+              "covers": 29,
+              "first": 22,
+              "hit": 38,
+              "incorrect_first": 32,
+              "known": 54,
+              "mrr3": 0.5432098765432098,
+              "section": 49,
+              "shown": 54,
+              "suggested": 0,
+              "unknown": 0,
+              "video": 54,
+              "within15": 26
+            }
+          },
+          "threshold": 0.7552881240844727,
+          "visible": {
+            "covers": 61,
+            "first": 65,
+            "hit": 76,
+            "incorrect_first": 25,
+            "known": 123,
+            "mrr3": 0.5691056910569106,
+            "section": 85,
+            "shown": 90,
+            "suggested": 0,
+            "unknown": 0,
+            "video": 90,
+            "within15": 58
+          }
+        },
+        "preceding_cutoffs": 123,
+        "replayed": 141
+      },
+      "gemma": {
+        "expanded_cutoffs": 0,
+        "own_video": {
+          "by_kind": {
+            "en": {
+              "covers": 26,
+              "first": 22,
+              "hit": 31,
+              "incorrect_first": 15,
+              "known": 41,
+              "mrr3": 0.6341463414634145,
+              "section": 35,
+              "shown": 37,
+              "suggested": 0,
+              "unknown": 0,
+              "video": 37,
+              "within15": 24
+            },
+            "hi": {
+              "covers": 13,
+              "first": 10,
+              "hit": 15,
+              "incorrect_first": 11,
+              "known": 21,
+              "mrr3": 0.5952380952380952,
+              "section": 17,
+              "shown": 21,
+              "suggested": 0,
+              "unknown": 0,
+              "video": 21,
+              "within15": 12
+            },
+            "hinglish": {
+              "covers": 9,
+              "first": 11,
+              "hit": 14,
+              "incorrect_first": 5,
+              "known": 20,
+              "mrr3": 0.625,
+              "section": 15,
+              "shown": 16,
+              "suggested": 0,
+              "unknown": 0,
+              "video": 16,
+              "within15": 8
+            },
+            "visual": {
+              "covers": 16,
+              "first": 14,
+              "hit": 18,
+              "incorrect_first": 9,
+              "known": 41,
+              "mrr3": 0.3902439024390244,
+              "section": 19,
+              "shown": 23,
+              "suggested": 0,
+              "unknown": 0,
+              "video": 23,
+              "within15": 16
+            }
+          },
+          "by_teacher": {
+            "3Blue1Brown": {
+              "covers": 54,
+              "first": 47,
+              "hit": 61,
+              "incorrect_first": 17,
+              "known": 69,
+              "mrr3": 0.7777777777777779,
+              "section": 62,
+              "shown": 64,
+              "suggested": 0,
+              "unknown": 0,
+              "video": 64,
+              "within15": 51
+            },
+            "Purohit": {
+              "covers": 10,
+              "first": 10,
+              "hit": 17,
+              "incorrect_first": 23,
+              "known": 54,
+              "mrr3": 0.2469135802469136,
+              "section": 24,
+              "shown": 33,
+              "suggested": 0,
+              "unknown": 0,
+              "video": 33,
+              "within15": 9
+            }
+          },
+          "raw": {
+            "covers": 77,
+            "first": 65,
+            "hit": 98,
+            "incorrect_first": 58,
+            "known": 123,
+            "mrr3": 0.6517615176151762,
+            "section": 110,
+            "shown": 123,
+            "suggested": 0,
+            "unknown": 0,
+            "video": 123,
+            "within15": 71
+          },
+          "raw_by_teacher": {
+            "3Blue1Brown": {
+              "covers": 56,
+              "first": 49,
+              "hit": 66,
+              "incorrect_first": 20,
+              "known": 69,
+              "mrr3": 0.8260869565217391,
+              "section": 67,
+              "shown": 69,
+              "suggested": 0,
+              "unknown": 0,
+              "video": 69,
+              "within15": 53
+            },
+            "Purohit": {
+              "covers": 21,
+              "first": 16,
+              "hit": 32,
+              "incorrect_first": 38,
+              "known": 54,
+              "mrr3": 0.4290123456790124,
+              "section": 43,
+              "shown": 54,
+              "suggested": 0,
+              "unknown": 0,
+              "video": 54,
+              "within15": 18
+            }
+          },
+          "threshold": 0.7392835021018982,
+          "visible": {
+            "covers": 64,
+            "first": 57,
+            "hit": 78,
+            "incorrect_first": 40,
+            "known": 123,
+            "mrr3": 0.5447154471544715,
+            "section": 86,
+            "shown": 97,
+            "suggested": 0,
+            "unknown": 0,
+            "video": 97,
+            "within15": 60
+          }
+        },
+        "paused": {
+          "by_kind": {
+            "en": {
+              "covers": 26,
+              "first": 27,
+              "hit": 32,
+              "incorrect_first": 9,
+              "known": 41,
+              "mrr3": 0.7154471544715447,
+              "section": 34,
+              "shown": 36,
+              "suggested": 0,
+              "unknown": 0,
+              "video": 36,
+              "within15": 24
+            },
+            "hi": {
+              "covers": 16,
+              "first": 11,
+              "hit": 18,
+              "incorrect_first": 9,
+              "known": 21,
+              "mrr3": 0.6825396825396826,
+              "section": 19,
+              "shown": 20,
+              "suggested": 0,
+              "unknown": 0,
+              "video": 20,
+              "within15": 16
+            },
+            "hinglish": {
+              "covers": 10,
+              "first": 12,
+              "hit": 13,
+              "incorrect_first": 3,
+              "known": 20,
+              "mrr3": 0.625,
+              "section": 15,
+              "shown": 15,
+              "suggested": 0,
+              "unknown": 0,
+              "video": 15,
+              "within15": 10
+            },
+            "visual": {
+              "covers": 14,
+              "first": 15,
+              "hit": 18,
+              "incorrect_first": 5,
+              "known": 41,
+              "mrr3": 0.4024390243902439,
+              "section": 19,
+              "shown": 20,
+              "suggested": 0,
+              "unknown": 0,
+              "video": 20,
+              "within15": 14
+            }
+          },
+          "by_teacher": {
+            "3Blue1Brown": {
+              "covers": 54,
+              "first": 51,
+              "hit": 61,
+              "incorrect_first": 11,
+              "known": 69,
+              "mrr3": 0.8091787439613527,
+              "section": 62,
+              "shown": 62,
+              "suggested": 0,
+              "unknown": 0,
+              "video": 62,
+              "within15": 53
+            },
+            "Purohit": {
+              "covers": 12,
+              "first": 14,
+              "hit": 20,
+              "incorrect_first": 15,
+              "known": 54,
+              "mrr3": 0.3117283950617284,
+              "section": 25,
+              "shown": 29,
+              "suggested": 0,
+              "unknown": 0,
+              "video": 29,
+              "within15": 11
+            }
+          },
+          "raw": {
+            "covers": 84,
+            "first": 74,
+            "hit": 107,
+            "incorrect_first": 49,
+            "known": 123,
+            "mrr3": 0.7262872628726286,
+            "section": 116,
+            "shown": 123,
+            "suggested": 0,
+            "unknown": 0,
+            "video": 123,
+            "within15": 79
+          },
+          "raw_by_teacher": {
+            "3Blue1Brown": {
+              "covers": 58,
+              "first": 53,
+              "hit": 66,
+              "incorrect_first": 16,
+              "known": 69,
+              "mrr3": 0.855072463768116,
+              "section": 68,
+              "shown": 69,
+              "suggested": 0,
+              "unknown": 0,
+              "video": 69,
+              "within15": 57
+            },
+            "Purohit": {
+              "covers": 26,
+              "first": 21,
+              "hit": 41,
+              "incorrect_first": 33,
+              "known": 54,
+              "mrr3": 0.5617283950617283,
+              "section": 48,
+              "shown": 54,
+              "suggested": 0,
+              "unknown": 0,
+              "video": 54,
+              "within15": 22
+            }
+          },
+          "threshold": 0.7392835021018982,
+          "visible": {
+            "covers": 66,
+            "first": 65,
+            "hit": 81,
+            "incorrect_first": 26,
+            "known": 123,
+            "mrr3": 0.5907859078590785,
+            "section": 87,
+            "shown": 91,
+            "suggested": 0,
+            "unknown": 0,
+            "video": 91,
+            "within15": 64
+          }
+        },
+        "preceding_cutoffs": 123,
+        "replayed": 141
+      },
+      "gemma-context": {
+        "expanded_cutoffs": 88,
+        "own_video": {
+          "by_kind": {
+            "en": {
+              "covers": 30,
+              "first": 25,
+              "hit": 30,
+              "incorrect_first": 9,
+              "known": 41,
+              "mrr3": 0.6666666666666667,
+              "section": 31,
+              "shown": 34,
+              "suggested": 0,
+              "unknown": 0,
+              "video": 34,
+              "within15": 24
+            },
+            "hi": {
+              "covers": 14,
+              "first": 10,
+              "hit": 14,
+              "incorrect_first": 9,
+              "known": 21,
+              "mrr3": 0.5634920634920635,
+              "section": 14,
+              "shown": 19,
+              "suggested": 0,
+              "unknown": 0,
+              "video": 19,
+              "within15": 11
+            },
+            "hinglish": {
+              "covers": 14,
+              "first": 13,
+              "hit": 14,
+              "incorrect_first": 2,
+              "known": 20,
+              "mrr3": 0.675,
+              "section": 15,
+              "shown": 15,
+              "suggested": 0,
+              "unknown": 0,
+              "video": 15,
+              "within15": 10
+            },
+            "visual": {
+              "covers": 14,
+              "first": 13,
+              "hit": 14,
+              "incorrect_first": 6,
+              "known": 41,
+              "mrr3": 0.32926829268292684,
+              "section": 14,
+              "shown": 19,
+              "suggested": 0,
+              "unknown": 0,
+              "video": 19,
+              "within15": 12
+            }
+          },
+          "by_teacher": {
+            "3Blue1Brown": {
+              "covers": 55,
+              "first": 50,
+              "hit": 55,
+              "incorrect_first": 11,
+              "known": 69,
+              "mrr3": 0.7584541062801933,
+              "section": 55,
+              "shown": 61,
+              "suggested": 0,
+              "unknown": 0,
+              "video": 61,
+              "within15": 47
+            },
+            "Purohit": {
+              "covers": 17,
+              "first": 11,
+              "hit": 17,
+              "incorrect_first": 15,
+              "known": 54,
+              "mrr3": 0.2561728395061728,
+              "section": 19,
+              "shown": 26,
+              "suggested": 0,
+              "unknown": 0,
+              "video": 26,
+              "within15": 10
+            }
+          },
+          "raw": {
+            "covers": 97,
+            "first": 70,
+            "hit": 97,
+            "incorrect_first": 53,
+            "known": 123,
+            "mrr3": 0.6666666666666666,
+            "section": 106,
+            "shown": 123,
+            "suggested": 0,
+            "unknown": 0,
+            "video": 123,
+            "within15": 74
+          },
+          "raw_by_teacher": {
+            "3Blue1Brown": {
+              "covers": 64,
+              "first": 54,
+              "hit": 64,
+              "incorrect_first": 15,
+              "known": 69,
+              "mrr3": 0.8502415458937199,
+              "section": 62,
+              "shown": 69,
+              "suggested": 0,
+              "unknown": 0,
+              "video": 69,
+              "within15": 54
+            },
+            "Purohit": {
+              "covers": 33,
+              "first": 16,
+              "hit": 33,
+              "incorrect_first": 38,
+              "known": 54,
+              "mrr3": 0.4320987654320988,
+              "section": 44,
+              "shown": 54,
+              "suggested": 0,
+              "unknown": 0,
+              "video": 54,
+              "within15": 20
+            }
+          },
+          "threshold": 0.740564227104187,
+          "visible": {
+            "covers": 72,
+            "first": 61,
+            "hit": 72,
+            "incorrect_first": 26,
+            "known": 123,
+            "mrr3": 0.5379403794037939,
+            "section": 74,
+            "shown": 87,
+            "suggested": 0,
+            "unknown": 0,
+            "video": 87,
+            "within15": 57
+          }
+        },
+        "paused": {
+          "by_kind": {
+            "en": {
+              "covers": 31,
+              "first": 26,
+              "hit": 31,
+              "incorrect_first": 5,
+              "known": 41,
+              "mrr3": 0.6910569105691058,
+              "section": 30,
+              "shown": 31,
+              "suggested": 0,
+              "unknown": 0,
+              "video": 31,
+              "within15": 22
+            },
+            "hi": {
+              "covers": 14,
+              "first": 10,
+              "hit": 14,
+              "incorrect_first": 5,
+              "known": 21,
+              "mrr3": 0.5555555555555556,
+              "section": 13,
+              "shown": 15,
+              "suggested": 0,
+              "unknown": 0,
+              "video": 15,
+              "within15": 12
+            },
+            "hinglish": {
+              "covers": 11,
+              "first": 11,
+              "hit": 11,
+              "incorrect_first": 1,
+              "known": 20,
+              "mrr3": 0.55,
+              "section": 12,
+              "shown": 12,
+              "suggested": 0,
+              "unknown": 0,
+              "video": 12,
+              "within15": 6
+            },
+            "visual": {
+              "covers": 13,
+              "first": 13,
+              "hit": 13,
+              "incorrect_first": 3,
+              "known": 41,
+              "mrr3": 0.3170731707317073,
+              "section": 14,
+              "shown": 16,
+              "suggested": 0,
+              "unknown": 0,
+              "video": 16,
+              "within15": 11
+            }
+          },
+          "by_teacher": {
+            "3Blue1Brown": {
+              "covers": 50,
+              "first": 46,
+              "hit": 50,
+              "incorrect_first": 7,
+              "known": 69,
+              "mrr3": 0.6932367149758455,
+              "section": 49,
+              "shown": 53,
+              "suggested": 0,
+              "unknown": 0,
+              "video": 53,
+              "within15": 39
+            },
+            "Purohit": {
+              "covers": 19,
+              "first": 14,
+              "hit": 19,
+              "incorrect_first": 7,
+              "known": 54,
+              "mrr3": 0.29938271604938266,
+              "section": 20,
+              "shown": 21,
+              "suggested": 0,
+              "unknown": 0,
+              "video": 21,
+              "within15": 12
+            }
+          },
+          "raw": {
+            "covers": 109,
+            "first": 77,
+            "hit": 109,
+            "incorrect_first": 46,
+            "known": 123,
+            "mrr3": 0.7398373983739838,
+            "section": 117,
+            "shown": 123,
+            "suggested": 0,
+            "unknown": 0,
+            "video": 123,
+            "within15": 80
+          },
+          "raw_by_teacher": {
+            "3Blue1Brown": {
+              "covers": 66,
+              "first": 55,
+              "hit": 66,
+              "incorrect_first": 14,
+              "known": 69,
+              "mrr3": 0.8695652173913043,
+              "section": 65,
+              "shown": 69,
+              "suggested": 0,
+              "unknown": 0,
+              "video": 69,
+              "within15": 54
+            },
+            "Purohit": {
+              "covers": 43,
+              "first": 22,
+              "hit": 43,
+              "incorrect_first": 32,
+              "known": 54,
+              "mrr3": 0.574074074074074,
+              "section": 52,
+              "shown": 54,
+              "suggested": 0,
+              "unknown": 0,
+              "video": 54,
+              "within15": 26
+            }
+          },
+          "threshold": 0.740564227104187,
+          "visible": {
+            "covers": 69,
+            "first": 60,
+            "hit": 69,
+            "incorrect_first": 14,
+            "known": 123,
+            "mrr3": 0.5203252032520326,
+            "section": 69,
+            "shown": 74,
+            "suggested": 0,
+            "unknown": 0,
+            "video": 74,
+            "within15": 51
+          }
+        },
+        "preceding_cutoffs": 123,
+        "replayed": 141
+      },
+      "logistic": {
+        "expanded_cutoffs": 88,
+        "own_video": {
+          "by_kind": {
+            "en": {
+              "covers": 2,
+              "first": 2,
+              "hit": 2,
+              "incorrect_first": 1,
+              "known": 41,
+              "mrr3": 0.04878048780487805,
+              "section": 3,
+              "shown": 3,
+              "suggested": 0,
+              "unknown": 0,
+              "video": 3,
+              "within15": 1
+            },
+            "hi": {
+              "covers": 0,
+              "first": 0,
+              "hit": 0,
+              "incorrect_first": 0,
+              "known": 21,
+              "mrr3": 0.0,
+              "section": 0,
+              "shown": 0,
+              "suggested": 0,
+              "unknown": 0,
+              "video": 0,
+              "within15": 0
+            },
+            "hinglish": {
+              "covers": 0,
+              "first": 0,
+              "hit": 0,
+              "incorrect_first": 0,
+              "known": 20,
+              "mrr3": 0.0,
+              "section": 0,
+              "shown": 0,
+              "suggested": 0,
+              "unknown": 0,
+              "video": 0,
+              "within15": 0
+            },
+            "visual": {
+              "covers": 1,
+              "first": 1,
+              "hit": 1,
+              "incorrect_first": 1,
+              "known": 41,
+              "mrr3": 0.024390243902439025,
+              "section": 1,
+              "shown": 2,
+              "suggested": 0,
+              "unknown": 0,
+              "video": 2,
+              "within15": 0
+            }
+          },
+          "by_teacher": {
+            "3Blue1Brown": {
+              "covers": 2,
+              "first": 2,
+              "hit": 2,
+              "incorrect_first": 2,
+              "known": 69,
+              "mrr3": 0.028985507246376812,
+              "section": 3,
+              "shown": 4,
+              "suggested": 0,
+              "unknown": 0,
+              "video": 4,
+              "within15": 0
+            },
+            "Purohit": {
+              "covers": 1,
+              "first": 1,
+              "hit": 1,
+              "incorrect_first": 0,
+              "known": 54,
+              "mrr3": 0.018518518518518517,
+              "section": 1,
+              "shown": 1,
+              "suggested": 0,
+              "unknown": 0,
+              "video": 1,
+              "within15": 1
+            }
+          },
+          "raw": {
+            "covers": 101,
+            "first": 66,
+            "hit": 102,
+            "incorrect_first": 57,
+            "known": 123,
+            "mrr3": 0.6680216802168021,
+            "section": 111,
+            "shown": 123,
+            "suggested": 0,
+            "unknown": 0,
+            "video": 123,
+            "within15": 74
+          },
+          "raw_by_teacher": {
+            "3Blue1Brown": {
+              "covers": 68,
+              "first": 48,
+              "hit": 68,
+              "incorrect_first": 21,
+              "known": 69,
+              "mrr3": 0.8236714975845411,
+              "section": 67,
+              "shown": 69,
+              "suggested": 0,
+              "unknown": 0,
+              "video": 69,
+              "within15": 53
+            },
+            "Purohit": {
+              "covers": 33,
+              "first": 18,
+              "hit": 34,
+              "incorrect_first": 36,
+              "known": 54,
+              "mrr3": 0.4691358024691358,
+              "section": 44,
+              "shown": 54,
+              "suggested": 0,
+              "unknown": 0,
+              "video": 54,
+              "within15": 21
+            }
+          },
+          "threshold": -0.7600595324197332,
+          "visible": {
+            "covers": 3,
+            "first": 3,
+            "hit": 3,
+            "incorrect_first": 2,
+            "known": 123,
+            "mrr3": 0.024390243902439025,
+            "section": 4,
+            "shown": 5,
+            "suggested": 0,
+            "unknown": 0,
+            "video": 5,
+            "within15": 1
+          }
+        },
+        "paused": {
+          "by_kind": {
+            "en": {
+              "covers": 2,
+              "first": 2,
+              "hit": 2,
+              "incorrect_first": 0,
+              "known": 41,
+              "mrr3": 0.04878048780487805,
+              "section": 2,
+              "shown": 2,
+              "suggested": 0,
+              "unknown": 0,
+              "video": 2,
+              "within15": 0
+            },
+            "hi": {
+              "covers": 0,
+              "first": 0,
+              "hit": 0,
+              "incorrect_first": 0,
+              "known": 21,
+              "mrr3": 0.0,
+              "section": 0,
+              "shown": 0,
+              "suggested": 0,
+              "unknown": 0,
+              "video": 0,
+              "within15": 0
+            },
+            "hinglish": {
+              "covers": 0,
+              "first": 0,
+              "hit": 0,
+              "incorrect_first": 0,
+              "known": 20,
+              "mrr3": 0.0,
+              "section": 0,
+              "shown": 0,
+              "suggested": 0,
+              "unknown": 0,
+              "video": 0,
+              "within15": 0
+            },
+            "visual": {
+              "covers": 0,
+              "first": 0,
+              "hit": 0,
+              "incorrect_first": 0,
+              "known": 41,
+              "mrr3": 0.0,
+              "section": 0,
+              "shown": 0,
+              "suggested": 0,
+              "unknown": 0,
+              "video": 0,
+              "within15": 0
+            }
+          },
+          "by_teacher": {
+            "3Blue1Brown": {
+              "covers": 2,
+              "first": 2,
+              "hit": 2,
+              "incorrect_first": 0,
+              "known": 69,
+              "mrr3": 0.028985507246376812,
+              "section": 2,
+              "shown": 2,
+              "suggested": 0,
+              "unknown": 0,
+              "video": 2,
+              "within15": 0
+            },
+            "Purohit": {
+              "covers": 0,
+              "first": 0,
+              "hit": 0,
+              "incorrect_first": 0,
+              "known": 54,
+              "mrr3": 0.0,
+              "section": 0,
+              "shown": 0,
+              "suggested": 0,
+              "unknown": 0,
+              "video": 0,
+              "within15": 0
+            }
+          },
+          "raw": {
+            "covers": 104,
+            "first": 76,
+            "hit": 105,
+            "incorrect_first": 47,
+            "known": 123,
+            "mrr3": 0.7222222222222222,
+            "section": 116,
+            "shown": 123,
+            "suggested": 0,
+            "unknown": 0,
+            "video": 123,
+            "within15": 74
+          },
+          "raw_by_teacher": {
+            "3Blue1Brown": {
+              "covers": 65,
+              "first": 51,
+              "hit": 65,
+              "incorrect_first": 18,
+              "known": 69,
+              "mrr3": 0.8260869565217391,
+              "section": 65,
+              "shown": 69,
+              "suggested": 0,
+              "unknown": 0,
+              "video": 69,
+              "within15": 46
+            },
+            "Purohit": {
+              "covers": 39,
+              "first": 25,
+              "hit": 40,
+              "incorrect_first": 29,
+              "known": 54,
+              "mrr3": 0.5895061728395061,
+              "section": 51,
+              "shown": 54,
+              "suggested": 0,
+              "unknown": 0,
+              "video": 54,
+              "within15": 28
+            }
+          },
+          "threshold": -0.7600595324197332,
+          "visible": {
+            "covers": 2,
+            "first": 2,
+            "hit": 2,
+            "incorrect_first": 0,
+            "known": 123,
+            "mrr3": 0.016260162601626018,
+            "section": 2,
+            "shown": 2,
+            "suggested": 0,
+            "unknown": 0,
+            "video": 2,
+            "within15": 0
+          }
+        },
+        "preceding_cutoffs": 123,
+        "replayed": 141
+      }
+    },
+    "controls": {
+      "actual-0": {
+        "by_kind": {
+          "en": {
+            "covers": 26,
+            "first": 27,
+            "hit": 32,
+            "incorrect_first": 9,
+            "known": 41,
+            "mrr3": 0.7154471544715447,
+            "section": 34,
+            "shown": 36,
+            "suggested": 0,
+            "unknown": 0,
+            "video": 36,
+            "within15": 24
+          },
+          "hi": {
+            "covers": 16,
+            "first": 11,
+            "hit": 18,
+            "incorrect_first": 9,
+            "known": 21,
+            "mrr3": 0.6825396825396826,
+            "section": 19,
+            "shown": 20,
+            "suggested": 0,
+            "unknown": 0,
+            "video": 20,
+            "within15": 16
+          },
+          "hinglish": {
+            "covers": 10,
+            "first": 12,
+            "hit": 13,
+            "incorrect_first": 3,
+            "known": 20,
+            "mrr3": 0.625,
+            "section": 15,
+            "shown": 15,
+            "suggested": 0,
+            "unknown": 0,
+            "video": 15,
+            "within15": 10
+          },
+          "visual": {
+            "covers": 14,
+            "first": 15,
+            "hit": 18,
+            "incorrect_first": 5,
+            "known": 41,
+            "mrr3": 0.4024390243902439,
+            "section": 19,
+            "shown": 20,
+            "suggested": 0,
+            "unknown": 0,
+            "video": 20,
+            "within15": 14
+          }
+        },
+        "by_teacher": {
+          "3Blue1Brown": {
+            "covers": 54,
+            "first": 51,
+            "hit": 61,
+            "incorrect_first": 11,
+            "known": 69,
+            "mrr3": 0.8091787439613527,
+            "section": 62,
+            "shown": 62,
+            "suggested": 0,
+            "unknown": 0,
+            "video": 62,
+            "within15": 53
+          },
+          "Purohit": {
+            "covers": 12,
+            "first": 14,
+            "hit": 20,
+            "incorrect_first": 15,
+            "known": 54,
+            "mrr3": 0.3117283950617284,
+            "section": 25,
+            "shown": 29,
+            "suggested": 0,
+            "unknown": 0,
+            "video": 29,
+            "within15": 11
+          }
+        },
+        "raw": {
+          "covers": 84,
+          "first": 74,
+          "hit": 107,
+          "incorrect_first": 49,
+          "known": 123,
+          "mrr3": 0.7262872628726286,
+          "section": 116,
+          "shown": 123,
+          "suggested": 0,
+          "unknown": 0,
+          "video": 123,
+          "within15": 79
+        },
+        "raw_by_teacher": {
+          "3Blue1Brown": {
+            "covers": 58,
+            "first": 53,
+            "hit": 66,
+            "incorrect_first": 16,
+            "known": 69,
+            "mrr3": 0.855072463768116,
+            "section": 68,
+            "shown": 69,
+            "suggested": 0,
+            "unknown": 0,
+            "video": 69,
+            "within15": 57
+          },
+          "Purohit": {
+            "covers": 26,
+            "first": 21,
+            "hit": 41,
+            "incorrect_first": 33,
+            "known": 54,
+            "mrr3": 0.5617283950617283,
+            "section": 48,
+            "shown": 54,
+            "suggested": 0,
+            "unknown": 0,
+            "video": 54,
+            "within15": 22
+          }
+        },
+        "threshold": 0.7392835021018982,
+        "visible": {
+          "covers": 66,
+          "first": 65,
+          "hit": 81,
+          "incorrect_first": 26,
+          "known": 123,
+          "mrr3": 0.5907859078590785,
+          "section": 87,
+          "shown": 91,
+          "suggested": 0,
+          "unknown": 0,
+          "video": 91,
+          "within15": 64
+        }
+      },
+      "actual-120": {
+        "by_kind": {
+          "en": {
+            "covers": 26,
+            "first": 24,
+            "hit": 31,
+            "incorrect_first": 13,
+            "known": 41,
+            "mrr3": 0.6626016260162602,
+            "section": 35,
+            "shown": 37,
+            "suggested": 0,
+            "unknown": 0,
+            "video": 37,
+            "within15": 24
+          },
+          "hi": {
+            "covers": 16,
+            "first": 11,
+            "hit": 18,
+            "incorrect_first": 10,
+            "known": 21,
+            "mrr3": 0.6746031746031746,
+            "section": 18,
+            "shown": 21,
+            "suggested": 0,
+            "unknown": 0,
+            "video": 21,
+            "within15": 15
+          },
+          "hinglish": {
+            "covers": 10,
+            "first": 13,
+            "hit": 14,
+            "incorrect_first": 2,
+            "known": 20,
+            "mrr3": 0.675,
+            "section": 15,
+            "shown": 15,
+            "suggested": 0,
+            "unknown": 0,
+            "video": 15,
+            "within15": 9
+          },
+          "visual": {
+            "covers": 16,
+            "first": 14,
+            "hit": 18,
+            "incorrect_first": 7,
+            "known": 41,
+            "mrr3": 0.3902439024390244,
+            "section": 19,
+            "shown": 21,
+            "suggested": 0,
+            "unknown": 0,
+            "video": 21,
+            "within15": 16
+          }
+        },
+        "by_teacher": {
+          "3Blue1Brown": {
+            "covers": 55,
+            "first": 49,
+            "hit": 61,
+            "incorrect_first": 13,
+            "known": 69,
+            "mrr3": 0.7922705314009663,
+            "section": 62,
+            "shown": 62,
+            "suggested": 0,
+            "unknown": 0,
+            "video": 62,
+            "within15": 52
+          },
+          "Purohit": {
+            "covers": 13,
+            "first": 13,
+            "hit": 20,
+            "incorrect_first": 19,
+            "known": 54,
+            "mrr3": 0.29938271604938266,
+            "section": 25,
+            "shown": 32,
+            "suggested": 0,
+            "unknown": 0,
+            "video": 32,
+            "within15": 12
+          }
+        },
+        "raw": {
+          "covers": 85,
+          "first": 72,
+          "hit": 105,
+          "incorrect_first": 51,
+          "known": 123,
+          "mrr3": 0.7073170731707316,
+          "section": 115,
+          "shown": 123,
+          "suggested": 0,
+          "unknown": 0,
+          "video": 123,
+          "within15": 79
+        },
+        "raw_by_teacher": {
+          "3Blue1Brown": {
+            "covers": 60,
+            "first": 53,
+            "hit": 68,
+            "incorrect_first": 16,
+            "known": 69,
+            "mrr3": 0.8671497584541064,
+            "section": 69,
+            "shown": 69,
+            "suggested": 0,
+            "unknown": 0,
+            "video": 69,
+            "within15": 57
+          },
+          "Purohit": {
+            "covers": 25,
+            "first": 19,
+            "hit": 37,
+            "incorrect_first": 35,
+            "known": 54,
+            "mrr3": 0.5030864197530865,
+            "section": 46,
+            "shown": 54,
+            "suggested": 0,
+            "unknown": 0,
+            "video": 54,
+            "within15": 22
+          }
+        },
+        "threshold": 0.7392835021018982,
+        "visible": {
+          "covers": 68,
+          "first": 62,
+          "hit": 81,
+          "incorrect_first": 32,
+          "known": 123,
+          "mrr3": 0.575880758807588,
+          "section": 87,
+          "shown": 94,
+          "suggested": 0,
+          "unknown": 0,
+          "video": 94,
+          "within15": 64
+        }
+      },
+      "end": {
+        "any_match": 1,
+        "pairs": 540,
+        "pairs_with_match": 2,
+        "requests": 18
+      },
+      "half": {
+        "any_match": 1,
+        "pairs": 540,
+        "pairs_with_match": 2,
+        "requests": 18
+      },
+      "latest-0": {
+        "by_kind": {
+          "en": {
+            "covers": 31,
+            "first": 20,
+            "hit": 31,
+            "incorrect_first": 21,
+            "known": 41,
+            "mrr3": 0.6138211382113821,
+            "section": 41,
+            "shown": 41,
+            "suggested": 0,
+            "unknown": 0,
+            "video": 41,
+            "within15": 28
+          },
+          "hi": {
+            "covers": 19,
+            "first": 15,
+            "hit": 19,
+            "incorrect_first": 6,
+            "known": 21,
+            "mrr3": 0.8095238095238095,
+            "section": 21,
+            "shown": 21,
+            "suggested": 0,
+            "unknown": 0,
+            "video": 21,
+            "within15": 18
+          },
+          "hinglish": {
+            "covers": 19,
+            "first": 11,
+            "hit": 19,
+            "incorrect_first": 9,
+            "known": 20,
+            "mrr3": 0.7333333333333333,
+            "section": 20,
+            "shown": 20,
+            "suggested": 0,
+            "unknown": 0,
+            "video": 20,
+            "within15": 15
+          },
+          "visual": {
+            "covers": 38,
+            "first": 31,
+            "hit": 39,
+            "incorrect_first": 10,
+            "known": 41,
+            "mrr3": 0.845528455284553,
+            "section": 41,
+            "shown": 41,
+            "suggested": 0,
+            "unknown": 0,
+            "video": 41,
+            "within15": 33
+          }
+        },
+        "by_teacher": {
+          "3Blue1Brown": {
+            "covers": 67,
+            "first": 53,
+            "hit": 68,
+            "incorrect_first": 16,
+            "known": 69,
+            "mrr3": 0.8719806763285024,
+            "section": 69,
+            "shown": 69,
+            "suggested": 0,
+            "unknown": 0,
+            "video": 69,
+            "within15": 59
+          },
+          "Purohit": {
+            "covers": 40,
+            "first": 24,
+            "hit": 40,
+            "incorrect_first": 30,
+            "known": 54,
+            "mrr3": 0.5802469135802469,
+            "section": 54,
+            "shown": 54,
+            "suggested": 0,
+            "unknown": 0,
+            "video": 54,
+            "within15": 35
+          }
+        },
+        "raw": {
+          "covers": 107,
+          "first": 77,
+          "hit": 108,
+          "incorrect_first": 46,
+          "known": 123,
+          "mrr3": 0.7439024390243902,
+          "section": 123,
+          "shown": 123,
+          "suggested": 0,
+          "unknown": 0,
+          "video": 123,
+          "within15": 94
+        },
+        "raw_by_teacher": {
+          "3Blue1Brown": {
+            "covers": 67,
+            "first": 53,
+            "hit": 68,
+            "incorrect_first": 16,
+            "known": 69,
+            "mrr3": 0.8719806763285024,
+            "section": 69,
+            "shown": 69,
+            "suggested": 0,
+            "unknown": 0,
+            "video": 69,
+            "within15": 59
+          },
+          "Purohit": {
+            "covers": 40,
+            "first": 24,
+            "hit": 40,
+            "incorrect_first": 30,
+            "known": 54,
+            "mrr3": 0.5802469135802469,
+            "section": 54,
+            "shown": 54,
+            "suggested": 0,
+            "unknown": 0,
+            "video": 54,
+            "within15": 35
+          }
+        },
+        "threshold": 0,
+        "visible": {
+          "covers": 107,
+          "first": 77,
+          "hit": 108,
+          "incorrect_first": 46,
+          "known": 123,
+          "mrr3": 0.7439024390243902,
+          "section": 123,
+          "shown": 123,
+          "suggested": 0,
+          "unknown": 0,
+          "video": 123,
+          "within15": 94
+        }
+      },
+      "latest-120": {
+        "by_kind": {
+          "en": {
+            "covers": 4,
+            "first": 1,
+            "hit": 5,
+            "incorrect_first": 40,
+            "known": 41,
+            "mrr3": 0.06097560975609756,
+            "section": 8,
+            "shown": 41,
+            "suggested": 0,
+            "unknown": 0,
+            "video": 41,
+            "within15": 4
+          },
+          "hi": {
+            "covers": 3,
+            "first": 0,
+            "hit": 3,
+            "incorrect_first": 21,
+            "known": 21,
+            "mrr3": 0.06349206349206349,
+            "section": 5,
+            "shown": 21,
+            "suggested": 0,
+            "unknown": 0,
+            "video": 21,
+            "within15": 2
+          },
+          "hinglish": {
+            "covers": 1,
+            "first": 1,
+            "hit": 2,
+            "incorrect_first": 19,
+            "known": 20,
+            "mrr3": 0.06666666666666667,
+            "section": 3,
+            "shown": 20,
+            "suggested": 0,
+            "unknown": 0,
+            "video": 20,
+            "within15": 0
+          },
+          "visual": {
+            "covers": 8,
+            "first": 1,
+            "hit": 8,
+            "incorrect_first": 40,
+            "known": 41,
+            "mrr3": 0.0934959349593496,
+            "section": 8,
+            "shown": 41,
+            "suggested": 0,
+            "unknown": 0,
+            "video": 41,
+            "within15": 6
+          }
+        },
+        "by_teacher": {
+          "3Blue1Brown": {
+            "covers": 15,
+            "first": 3,
+            "hit": 16,
+            "incorrect_first": 66,
+            "known": 69,
+            "mrr3": 0.12077294685990336,
+            "section": 21,
+            "shown": 69,
+            "suggested": 0,
+            "unknown": 0,
+            "video": 69,
+            "within15": 11
+          },
+          "Purohit": {
+            "covers": 1,
+            "first": 0,
+            "hit": 2,
+            "incorrect_first": 54,
+            "known": 54,
+            "mrr3": 0.012345679012345678,
+            "section": 3,
+            "shown": 54,
+            "suggested": 0,
+            "unknown": 0,
+            "video": 54,
+            "within15": 1
+          }
+        },
+        "raw": {
+          "covers": 16,
+          "first": 3,
+          "hit": 18,
+          "incorrect_first": 120,
+          "known": 123,
+          "mrr3": 0.07317073170731705,
+          "section": 24,
+          "shown": 123,
+          "suggested": 0,
+          "unknown": 0,
+          "video": 123,
+          "within15": 12
+        },
+        "raw_by_teacher": {
+          "3Blue1Brown": {
+            "covers": 15,
+            "first": 3,
+            "hit": 16,
+            "incorrect_first": 66,
+            "known": 69,
+            "mrr3": 0.12077294685990336,
+            "section": 21,
+            "shown": 69,
+            "suggested": 0,
+            "unknown": 0,
+            "video": 69,
+            "within15": 11
+          },
+          "Purohit": {
+            "covers": 1,
+            "first": 0,
+            "hit": 2,
+            "incorrect_first": 54,
+            "known": 54,
+            "mrr3": 0.012345679012345678,
+            "section": 3,
+            "shown": 54,
+            "suggested": 0,
+            "unknown": 0,
+            "video": 54,
+            "within15": 1
+          }
+        },
+        "threshold": 0,
+        "visible": {
+          "covers": 16,
+          "first": 3,
+          "hit": 18,
+          "incorrect_first": 120,
+          "known": 123,
+          "mrr3": 0.07317073170731705,
+          "section": 24,
+          "shown": 123,
+          "suggested": 0,
+          "unknown": 0,
+          "video": 123,
+          "within15": 12
+        }
+      },
+      "query_vs_recency-0": {
+        "delta": -0.21951219512195122,
+        "interval": [
+          -0.3418803418803419,
+          -0.1111111111111111
+        ],
+        "known": 123,
+        "losses": 34,
+        "recordings": 12,
+        "wins": 7
+      },
+      "query_vs_recency-120": {
+        "delta": 0.5121951219512195,
+        "interval": [
+          0.36507936507936506,
+          0.6583333333333333
+        ],
+        "known": 123,
+        "losses": 5,
+        "recordings": 12,
+        "wins": 68
+      },
+      "query_vs_swapped-0": {
+        "delta": 0.5934959349593496,
+        "interval": [
+          0.43902439024390244,
+          0.7317073170731707
+        ],
+        "known": 123,
+        "losses": 0,
+        "recordings": 12,
+        "wins": 73
+      },
+      "query_vs_swapped-120": {
+        "delta": 0.5853658536585366,
+        "interval": [
+          0.42735042735042733,
+          0.7286821705426356
+        ],
+        "known": 123,
+        "losses": 1,
+        "recordings": 12,
+        "wins": 73
+      },
+      "swapped-0": {
+        "by_kind": {
+          "en": {
+            "covers": 2,
+            "first": 2,
+            "hit": 2,
+            "incorrect_first": 11,
+            "known": 41,
+            "mrr3": 0.04878048780487805,
+            "section": 2,
+            "shown": 13,
+            "suggested": 0,
+            "unknown": 0,
+            "video": 13,
+            "within15": 2
+          },
+          "hi": {
+            "covers": 2,
+            "first": 1,
+            "hit": 2,
+            "incorrect_first": 3,
+            "known": 21,
+            "mrr3": 0.07142857142857142,
+            "section": 2,
+            "shown": 4,
+            "suggested": 0,
+            "unknown": 0,
+            "video": 4,
+            "within15": 2
+          },
+          "hinglish": {
+            "covers": 1,
+            "first": 2,
+            "hit": 2,
+            "incorrect_first": 2,
+            "known": 20,
+            "mrr3": 0.1,
+            "section": 2,
+            "shown": 4,
+            "suggested": 0,
+            "unknown": 0,
+            "video": 4,
+            "within15": 1
+          },
+          "visual": {
+            "covers": 2,
+            "first": 2,
+            "hit": 2,
+            "incorrect_first": 3,
+            "known": 41,
+            "mrr3": 0.04878048780487805,
+            "section": 3,
+            "shown": 5,
+            "suggested": 0,
+            "unknown": 0,
+            "video": 5,
+            "within15": 2
+          }
+        },
+        "by_teacher": {
+          "3Blue1Brown": {
+            "covers": 5,
+            "first": 6,
+            "hit": 6,
+            "incorrect_first": 13,
+            "known": 69,
+            "mrr3": 0.08695652173913043,
+            "section": 7,
+            "shown": 19,
+            "suggested": 0,
+            "unknown": 0,
+            "video": 19,
+            "within15": 5
+          },
+          "Purohit": {
+            "covers": 2,
+            "first": 1,
+            "hit": 2,
+            "incorrect_first": 6,
+            "known": 54,
+            "mrr3": 0.027777777777777776,
+            "section": 2,
+            "shown": 7,
+            "suggested": 0,
+            "unknown": 0,
+            "video": 7,
+            "within15": 2
+          }
+        },
+        "raw": {
+          "covers": 41,
+          "first": 23,
+          "hit": 56,
+          "incorrect_first": 100,
+          "known": 123,
+          "mrr3": 0.3062330623306233,
+          "section": 74,
+          "shown": 123,
+          "suggested": 0,
+          "unknown": 0,
+          "video": 123,
+          "within15": 37
+        },
+        "raw_by_teacher": {
+          "3Blue1Brown": {
+            "covers": 25,
+            "first": 16,
+            "hit": 33,
+            "incorrect_first": 53,
+            "known": 69,
+            "mrr3": 0.33816425120772947,
+            "section": 35,
+            "shown": 69,
+            "suggested": 0,
+            "unknown": 0,
+            "video": 69,
+            "within15": 23
+          },
+          "Purohit": {
+            "covers": 16,
+            "first": 7,
+            "hit": 23,
+            "incorrect_first": 47,
+            "known": 54,
+            "mrr3": 0.26543209876543217,
+            "section": 39,
+            "shown": 54,
+            "suggested": 0,
+            "unknown": 0,
+            "video": 54,
+            "within15": 14
+          }
+        },
+        "threshold": 0.7392835021018982,
+        "visible": {
+          "covers": 7,
+          "first": 7,
+          "hit": 8,
+          "incorrect_first": 19,
+          "known": 123,
+          "mrr3": 0.06097560975609756,
+          "section": 9,
+          "shown": 26,
+          "suggested": 0,
+          "unknown": 0,
+          "video": 26,
+          "within15": 7
+        }
+      },
+      "swapped-120": {
+        "by_kind": {
+          "en": {
+            "covers": 2,
+            "first": 2,
+            "hit": 2,
+            "incorrect_first": 14,
+            "known": 41,
+            "mrr3": 0.04878048780487805,
+            "section": 2,
+            "shown": 16,
+            "suggested": 0,
+            "unknown": 0,
+            "video": 16,
+            "within15": 2
+          },
+          "hi": {
+            "covers": 2,
+            "first": 1,
+            "hit": 2,
+            "incorrect_first": 4,
+            "known": 21,
+            "mrr3": 0.07142857142857142,
+            "section": 2,
+            "shown": 5,
+            "suggested": 0,
+            "unknown": 0,
+            "video": 5,
+            "within15": 2
+          },
+          "hinglish": {
+            "covers": 1,
+            "first": 2,
+            "hit": 2,
+            "incorrect_first": 4,
+            "known": 20,
+            "mrr3": 0.1,
+            "section": 2,
+            "shown": 6,
+            "suggested": 0,
+            "unknown": 0,
+            "video": 6,
+            "within15": 1
+          },
+          "visual": {
+            "covers": 3,
+            "first": 2,
+            "hit": 3,
+            "incorrect_first": 5,
+            "known": 41,
+            "mrr3": 0.06097560975609756,
+            "section": 4,
+            "shown": 7,
+            "suggested": 0,
+            "unknown": 0,
+            "video": 7,
+            "within15": 3
+          }
+        },
+        "by_teacher": {
+          "3Blue1Brown": {
+            "covers": 6,
+            "first": 6,
+            "hit": 7,
+            "incorrect_first": 19,
+            "known": 69,
+            "mrr3": 0.09420289855072464,
+            "section": 8,
+            "shown": 25,
+            "suggested": 0,
+            "unknown": 0,
+            "video": 25,
+            "within15": 6
+          },
+          "Purohit": {
+            "covers": 2,
+            "first": 1,
+            "hit": 2,
+            "incorrect_first": 8,
+            "known": 54,
+            "mrr3": 0.027777777777777776,
+            "section": 2,
+            "shown": 9,
+            "suggested": 0,
+            "unknown": 0,
+            "video": 9,
+            "within15": 2
+          }
+        },
+        "raw": {
+          "covers": 30,
+          "first": 22,
+          "hit": 49,
+          "incorrect_first": 101,
+          "known": 123,
+          "mrr3": 0.2750677506775067,
+          "section": 71,
+          "shown": 123,
+          "suggested": 0,
+          "unknown": 0,
+          "video": 123,
+          "within15": 28
+        },
+        "raw_by_teacher": {
+          "3Blue1Brown": {
+            "covers": 21,
+            "first": 15,
+            "hit": 32,
+            "incorrect_first": 54,
+            "known": 69,
+            "mrr3": 0.32367149758454106,
+            "section": 35,
+            "shown": 69,
+            "suggested": 0,
+            "unknown": 0,
+            "video": 69,
+            "within15": 20
+          },
+          "Purohit": {
+            "covers": 9,
+            "first": 7,
+            "hit": 17,
+            "incorrect_first": 47,
+            "known": 54,
+            "mrr3": 0.212962962962963,
+            "section": 36,
+            "shown": 54,
+            "suggested": 0,
+            "unknown": 0,
+            "video": 54,
+            "within15": 8
+          }
+        },
+        "threshold": 0.7392835021018982,
+        "visible": {
+          "covers": 8,
+          "first": 7,
+          "hit": 9,
+          "incorrect_first": 27,
+          "known": 123,
+          "mrr3": 0.06504065040650407,
+          "section": 10,
+          "shown": 34,
+          "suggested": 0,
+          "unknown": 0,
+          "video": 34,
+          "within15": 8
+        }
+      }
+    },
+    "index": {
+      "board": {
+        "nonempty": 1442,
+        "os": [
+          "14.8.7"
+        ],
+        "readings": "ee36d184f66d1d469bedcc165b926bf76bc8c905605c1d24ac247c8a8c3d18d3"
+      },
+      "frame_inputs": "edfdedde6544867d2ab1eb1db10f8e1c372a3c0c7ca87963b3c5cffb740eb953",
+      "frames": 2093,
+      "lessons_with_images": 30,
+      "matrix_sha256": {
+        "board": "dd66e350cc590d638342783a72aaeffd14cc5c0fd9fe4f8a88e8d32db2acf9c2",
+        "e5": "78781ef9a7bb44ace47ac61f9ebbb29f3f4f9264807c0aff0f69b038efd5af31",
+        "frame": "4c13e93f4c3144176e10d15bb56f29740e034a308b2705b2ab82bdc969da9afe",
+        "gemma": "dc1f082674363051a5464f1b4f6dc1fc4a6e440c2e57cb8f350abbe64e988d6b",
+        "titled": "925ac13b3169f83b629b0ab67128467072b9da3f8fdc1b64f7f4550f80fb60c9"
+      },
+      "passages": 2093,
+      "reviewed": "5aaab8848bacd30d14cd697211f1d013148a42f43fee4f88e589d9e72d584979",
+      "reviewed_sha256": "11d0fe2b120a54c2329b1cc40e7f2d3eaeae348bc1db9b44d5468e678d5d50cf",
+      "timeline": "c86e828f71234584becff487ab4905938d306e251b91cbbf4de1c8062341ba24",
+      "visual_windows": 2093
+    },
+    "methods": {
+      "bm25": {
+        "by_kind": {
+          "en": {
+            "covers": 15,
+            "first": 12,
+            "hit": 17,
+            "incorrect_first": 10,
+            "known": 41,
+            "mrr3": 0.34959349593495936,
+            "section": 17,
+            "shown": 22,
+            "suggested": 0,
+            "unknown": 0,
+            "video": 18,
+            "within15": 13
+          },
+          "hi": {
+            "covers": 0,
+            "first": 1,
+            "hit": 1,
+            "incorrect_first": 0,
+            "known": 21,
+            "mrr3": 0.047619047619047616,
+            "section": 1,
+            "shown": 1,
+            "suggested": 0,
+            "unknown": 0,
+            "video": 1,
+            "within15": 0
+          },
+          "hinglish": {
+            "covers": 4,
+            "first": 4,
+            "hit": 4,
+            "incorrect_first": 2,
+            "known": 20,
+            "mrr3": 0.2,
+            "section": 3,
+            "shown": 6,
+            "suggested": 0,
+            "unknown": 0,
+            "video": 5,
+            "within15": 4
+          },
+          "visual": {
+            "covers": 7,
+            "first": 6,
+            "hit": 8,
+            "incorrect_first": 16,
+            "known": 41,
+            "mrr3": 0.17073170731707318,
+            "section": 9,
+            "shown": 22,
+            "suggested": 0,
+            "unknown": 0,
+            "video": 9,
+            "within15": 7
+          }
+        },
+        "by_teacher": {
+          "3Blue1Brown": {
+            "covers": 26,
+            "first": 22,
+            "hit": 29,
+            "incorrect_first": 19,
+            "known": 69,
+            "mrr3": 0.36714975845410625,
+            "section": 29,
+            "shown": 41,
+            "suggested": 0,
+            "unknown": 0,
+            "video": 32,
+            "within15": 24
+          },
+          "Purohit": {
+            "covers": 0,
+            "first": 1,
+            "hit": 1,
+            "incorrect_first": 9,
+            "known": 54,
+            "mrr3": 0.018518518518518517,
+            "section": 1,
+            "shown": 10,
+            "suggested": 0,
+            "unknown": 0,
+            "video": 1,
+            "within15": 0
+          }
+        },
+        "raw": {
+          "covers": 34,
+          "first": 29,
+          "hit": 39,
+          "incorrect_first": 94,
+          "known": 123,
+          "mrr3": 0.27371273712737126,
+          "section": 40,
+          "shown": 123,
+          "suggested": 18,
+          "unknown": 18,
+          "video": 46,
+          "within15": 32
+        },
+        "raw_by_teacher": {
+          "3Blue1Brown": {
+            "covers": 33,
+            "first": 28,
+            "hit": 37,
+            "incorrect_first": 41,
+            "known": 69,
+            "mrr3": 0.46859903381642504,
+            "section": 38,
+            "shown": 69,
+            "suggested": 0,
+            "unknown": 0,
+            "video": 43,
+            "within15": 31
+          },
+          "Purohit": {
+            "covers": 1,
+            "first": 1,
+            "hit": 2,
+            "incorrect_first": 53,
+            "known": 54,
+            "mrr3": 0.024691358024691357,
+            "section": 2,
+            "shown": 54,
+            "suggested": 0,
+            "unknown": 0,
+            "video": 3,
+            "within15": 1
+          }
+        },
+        "threshold": 22.63707871546562,
+        "visible": {
+          "covers": 26,
+          "first": 23,
+          "hit": 30,
+          "incorrect_first": 28,
+          "known": 123,
+          "mrr3": 0.2140921409214092,
+          "section": 30,
+          "shown": 51,
+          "suggested": 0,
+          "unknown": 18,
+          "video": 33,
+          "within15": 24
+        }
+      },
+      "board-maximum": {
+        "by_kind": {
+          "en": {
+            "covers": 18,
+            "first": 15,
+            "hit": 22,
+            "incorrect_first": 21,
+            "known": 41,
+            "mrr3": 0.4430894308943089,
+            "section": 24,
+            "shown": 36,
+            "suggested": 0,
+            "unknown": 0,
+            "video": 27,
+            "within15": 18
+          },
+          "hi": {
+            "covers": 8,
+            "first": 8,
+            "hit": 9,
+            "incorrect_first": 9,
+            "known": 21,
+            "mrr3": 0.39682539682539675,
+            "section": 9,
+            "shown": 17,
+            "suggested": 0,
+            "unknown": 0,
+            "video": 11,
+            "within15": 7
+          },
+          "hinglish": {
+            "covers": 6,
+            "first": 7,
+            "hit": 10,
+            "incorrect_first": 7,
+            "known": 20,
+            "mrr3": 0.41666666666666663,
+            "section": 9,
+            "shown": 14,
+            "suggested": 0,
+            "unknown": 0,
+            "video": 11,
+            "within15": 6
+          },
+          "visual": {
+            "covers": 17,
+            "first": 12,
+            "hit": 17,
+            "incorrect_first": 12,
+            "known": 41,
+            "mrr3": 0.3495934959349593,
+            "section": 20,
+            "shown": 24,
+            "suggested": 0,
+            "unknown": 0,
+            "video": 22,
+            "within15": 15
+          }
+        },
+        "by_teacher": {
+          "3Blue1Brown": {
+            "covers": 42,
+            "first": 38,
+            "hit": 49,
+            "incorrect_first": 23,
+            "known": 69,
+            "mrr3": 0.6231884057971014,
+            "section": 50,
+            "shown": 61,
+            "suggested": 0,
+            "unknown": 0,
+            "video": 56,
+            "within15": 39
+          },
+          "Purohit": {
+            "covers": 7,
+            "first": 4,
+            "hit": 9,
+            "incorrect_first": 26,
+            "known": 54,
+            "mrr3": 0.11419753086419752,
+            "section": 12,
+            "shown": 30,
+            "suggested": 0,
+            "unknown": 0,
+            "video": 15,
+            "within15": 7
+          }
+        },
+        "raw": {
+          "covers": 57,
+          "first": 45,
+          "hit": 68,
+          "incorrect_first": 78,
+          "known": 123,
+          "mrr3": 0.448509485094851,
+          "section": 77,
+          "shown": 123,
+          "suggested": 18,
+          "unknown": 18,
+          "video": 91,
+          "within15": 53
+        },
+        "raw_by_teacher": {
+          "3Blue1Brown": {
+            "covers": 48,
+            "first": 39,
+            "hit": 55,
+            "incorrect_first": 30,
+            "known": 69,
+            "mrr3": 0.6690821256038647,
+            "section": 55,
+            "shown": 69,
+            "suggested": 0,
+            "unknown": 0,
+            "video": 63,
+            "within15": 45
+          },
+          "Purohit": {
+            "covers": 9,
+            "first": 6,
+            "hit": 13,
+            "incorrect_first": 48,
+            "known": 54,
+            "mrr3": 0.16666666666666666,
+            "section": 22,
+            "shown": 54,
+            "suggested": 0,
+            "unknown": 0,
+            "video": 28,
+            "within15": 8
+          }
+        },
+        "threshold": 0.7690995335578918,
+        "visible": {
+          "covers": 49,
+          "first": 42,
+          "hit": 58,
+          "incorrect_first": 49,
+          "known": 123,
+          "mrr3": 0.39972899728997296,
+          "section": 62,
+          "shown": 91,
+          "suggested": 1,
+          "unknown": 18,
+          "video": 71,
+          "within15": 46
+        }
+      },
+      "board-quarter": {
+        "by_kind": {
+          "en": {
+            "covers": 15,
+            "first": 13,
+            "hit": 20,
+            "incorrect_first": 25,
+            "known": 41,
+            "mrr3": 0.3902439024390244,
+            "section": 25,
+            "shown": 38,
+            "suggested": 0,
+            "unknown": 0,
+            "video": 31,
+            "within15": 14
+          },
+          "hi": {
+            "covers": 8,
+            "first": 8,
+            "hit": 9,
+            "incorrect_first": 11,
+            "known": 21,
+            "mrr3": 0.40476190476190477,
+            "section": 9,
+            "shown": 19,
+            "suggested": 0,
+            "unknown": 0,
+            "video": 13,
+            "within15": 7
+          },
+          "hinglish": {
+            "covers": 7,
+            "first": 8,
+            "hit": 11,
+            "incorrect_first": 9,
+            "known": 20,
+            "mrr3": 0.4583333333333333,
+            "section": 13,
+            "shown": 17,
+            "suggested": 0,
+            "unknown": 0,
+            "video": 14,
+            "within15": 7
+          },
+          "visual": {
+            "covers": 15,
+            "first": 11,
+            "hit": 15,
+            "incorrect_first": 10,
+            "known": 41,
+            "mrr3": 0.3170731707317073,
+            "section": 15,
+            "shown": 21,
+            "suggested": 0,
+            "unknown": 0,
+            "video": 20,
+            "within15": 15
+          }
+        },
+        "by_teacher": {
+          "3Blue1Brown": {
+            "covers": 40,
+            "first": 37,
+            "hit": 48,
+            "incorrect_first": 25,
+            "known": 69,
+            "mrr3": 0.6086956521739131,
+            "section": 52,
+            "shown": 62,
+            "suggested": 0,
+            "unknown": 0,
+            "video": 60,
+            "within15": 39
+          },
+          "Purohit": {
+            "covers": 5,
+            "first": 3,
+            "hit": 7,
+            "incorrect_first": 30,
+            "known": 54,
+            "mrr3": 0.08641975308641975,
+            "section": 10,
+            "shown": 33,
+            "suggested": 0,
+            "unknown": 0,
+            "video": 18,
+            "within15": 4
+          }
+        },
+        "raw": {
+          "covers": 50,
+          "first": 43,
+          "hit": 61,
+          "incorrect_first": 80,
+          "known": 123,
+          "mrr3": 0.41192411924119243,
+          "section": 73,
+          "shown": 123,
+          "suggested": 18,
+          "unknown": 18,
+          "video": 94,
+          "within15": 48
+        },
+        "raw_by_teacher": {
+          "3Blue1Brown": {
+            "covers": 42,
+            "first": 38,
+            "hit": 50,
+            "incorrect_first": 31,
+            "known": 69,
+            "mrr3": 0.6280193236714975,
+            "section": 54,
+            "shown": 69,
+            "suggested": 0,
+            "unknown": 0,
+            "video": 64,
+            "within15": 41
+          },
+          "Purohit": {
+            "covers": 8,
+            "first": 5,
+            "hit": 11,
+            "incorrect_first": 49,
+            "known": 54,
+            "mrr3": 0.13580246913580243,
+            "section": 19,
+            "shown": 54,
+            "suggested": 0,
+            "unknown": 0,
+            "video": 30,
+            "within15": 7
+          }
+        },
+        "threshold": 0.7392835021018982,
+        "visible": {
+          "covers": 45,
+          "first": 40,
+          "hit": 55,
+          "incorrect_first": 55,
+          "known": 123,
+          "mrr3": 0.37940379403794033,
+          "section": 62,
+          "shown": 95,
+          "suggested": 1,
+          "unknown": 18,
+          "video": 78,
+          "within15": 43
+        }
+      },
+      "e5": {
+        "by_kind": {
+          "en": {
+            "covers": 16,
+            "first": 10,
+            "hit": 18,
+            "incorrect_first": 19,
+            "known": 41,
+            "mrr3": 0.34146341463414637,
+            "section": 18,
+            "shown": 29,
+            "suggested": 0,
+            "unknown": 0,
+            "video": 20,
+            "within15": 14
+          },
+          "hi": {
+            "covers": 1,
+            "first": 1,
+            "hit": 1,
+            "incorrect_first": 6,
+            "known": 21,
+            "mrr3": 0.047619047619047616,
+            "section": 1,
+            "shown": 7,
+            "suggested": 0,
+            "unknown": 0,
+            "video": 3,
+            "within15": 1
+          },
+          "hinglish": {
+            "covers": 1,
+            "first": 1,
+            "hit": 1,
+            "incorrect_first": 4,
+            "known": 20,
+            "mrr3": 0.05,
+            "section": 1,
+            "shown": 5,
+            "suggested": 0,
+            "unknown": 0,
+            "video": 2,
+            "within15": 1
+          },
+          "visual": {
+            "covers": 1,
+            "first": 2,
+            "hit": 3,
+            "incorrect_first": 7,
+            "known": 41,
+            "mrr3": 0.05691056910569106,
+            "section": 3,
+            "shown": 9,
+            "suggested": 0,
+            "unknown": 0,
+            "video": 4,
+            "within15": 1
+          }
+        },
+        "by_teacher": {
+          "3Blue1Brown": {
+            "covers": 17,
+            "first": 12,
+            "hit": 21,
+            "incorrect_first": 16,
+            "known": 69,
+            "mrr3": 0.23671497584541065,
+            "section": 21,
+            "shown": 28,
+            "suggested": 0,
+            "unknown": 0,
+            "video": 25,
+            "within15": 15
+          },
+          "Purohit": {
+            "covers": 2,
+            "first": 2,
+            "hit": 2,
+            "incorrect_first": 20,
+            "known": 54,
+            "mrr3": 0.037037037037037035,
+            "section": 2,
+            "shown": 22,
+            "suggested": 0,
+            "unknown": 0,
+            "video": 4,
+            "within15": 2
+          }
+        },
+        "raw": {
+          "covers": 29,
+          "first": 21,
+          "hit": 35,
+          "incorrect_first": 102,
+          "known": 123,
+          "mrr3": 0.2249322493224932,
+          "section": 34,
+          "shown": 123,
+          "suggested": 18,
+          "unknown": 18,
+          "video": 50,
+          "within15": 27
+        },
+        "raw_by_teacher": {
+          "3Blue1Brown": {
+            "covers": 27,
+            "first": 18,
+            "hit": 32,
+            "incorrect_first": 51,
+            "known": 69,
+            "mrr3": 0.357487922705314,
+            "section": 31,
+            "shown": 69,
+            "suggested": 0,
+            "unknown": 0,
+            "video": 39,
+            "within15": 25
+          },
+          "Purohit": {
+            "covers": 2,
+            "first": 3,
+            "hit": 3,
+            "incorrect_first": 51,
+            "known": 54,
+            "mrr3": 0.05555555555555555,
+            "section": 3,
+            "shown": 54,
+            "suggested": 0,
+            "unknown": 0,
+            "video": 11,
+            "within15": 2
+          }
+        },
+        "threshold": 0.8819332122802734,
+        "visible": {
+          "covers": 19,
+          "first": 14,
+          "hit": 23,
+          "incorrect_first": 36,
+          "known": 123,
+          "mrr3": 0.14905149051490513,
+          "section": 23,
+          "shown": 50,
+          "suggested": 1,
+          "unknown": 18,
+          "video": 29,
+          "within15": 17
+        }
+      },
+      "e5-context": {
+        "by_kind": {
+          "en": {
+            "covers": 18,
+            "first": 14,
+            "hit": 18,
+            "incorrect_first": 16,
+            "known": 41,
+            "mrr3": 0.3902439024390244,
+            "section": 18,
+            "shown": 30,
+            "suggested": 0,
+            "unknown": 0,
+            "video": 21,
+            "within15": 14
+          },
+          "hi": {
+            "covers": 1,
+            "first": 1,
+            "hit": 1,
+            "incorrect_first": 8,
+            "known": 21,
+            "mrr3": 0.047619047619047616,
+            "section": 1,
+            "shown": 9,
+            "suggested": 0,
+            "unknown": 0,
+            "video": 2,
+            "within15": 1
+          },
+          "hinglish": {
+            "covers": 1,
+            "first": 1,
+            "hit": 1,
+            "incorrect_first": 6,
+            "known": 20,
+            "mrr3": 0.05,
+            "section": 1,
+            "shown": 7,
+            "suggested": 0,
+            "unknown": 0,
+            "video": 2,
+            "within15": 1
+          },
+          "visual": {
+            "covers": 4,
+            "first": 3,
+            "hit": 4,
+            "incorrect_first": 6,
+            "known": 41,
+            "mrr3": 0.08536585365853659,
+            "section": 4,
+            "shown": 9,
+            "suggested": 0,
+            "unknown": 0,
+            "video": 4,
+            "within15": 3
+          }
+        },
+        "by_teacher": {
+          "3Blue1Brown": {
+            "covers": 22,
+            "first": 17,
+            "hit": 22,
+            "incorrect_first": 12,
+            "known": 69,
+            "mrr3": 0.2826086956521739,
+            "section": 22,
+            "shown": 29,
+            "suggested": 0,
+            "unknown": 0,
+            "video": 26,
+            "within15": 17
+          },
+          "Purohit": {
+            "covers": 2,
+            "first": 2,
+            "hit": 2,
+            "incorrect_first": 24,
+            "known": 54,
+            "mrr3": 0.037037037037037035,
+            "section": 2,
+            "shown": 26,
+            "suggested": 0,
+            "unknown": 0,
+            "video": 3,
+            "within15": 2
+          }
+        },
+        "raw": {
+          "covers": 38,
+          "first": 25,
+          "hit": 38,
+          "incorrect_first": 98,
+          "known": 123,
+          "mrr3": 0.25203252032520324,
+          "section": 39,
+          "shown": 123,
+          "suggested": 18,
+          "unknown": 18,
+          "video": 51,
+          "within15": 31
+        },
+        "raw_by_teacher": {
+          "3Blue1Brown": {
+            "covers": 35,
+            "first": 22,
+            "hit": 35,
+            "incorrect_first": 47,
+            "known": 69,
+            "mrr3": 0.40579710144927533,
+            "section": 34,
+            "shown": 69,
+            "suggested": 0,
+            "unknown": 0,
+            "video": 42,
+            "within15": 29
+          },
+          "Purohit": {
+            "covers": 3,
+            "first": 3,
+            "hit": 3,
+            "incorrect_first": 51,
+            "known": 54,
+            "mrr3": 0.05555555555555555,
+            "section": 5,
+            "shown": 54,
+            "suggested": 0,
+            "unknown": 0,
+            "video": 9,
+            "within15": 2
+          }
+        },
+        "threshold": 0.875734269618988,
+        "visible": {
+          "covers": 24,
+          "first": 19,
+          "hit": 24,
+          "incorrect_first": 36,
+          "known": 123,
+          "mrr3": 0.17479674796747968,
+          "section": 24,
+          "shown": 55,
+          "suggested": 1,
+          "unknown": 18,
+          "video": 29,
+          "within15": 19
+        }
+      },
+      "frame": {
+        "by_kind": {
+          "en": {
+            "covers": 3,
+            "first": 4,
+            "hit": 5,
+            "incorrect_first": 24,
+            "known": 41,
+            "mrr3": 0.10975609756097561,
+            "section": 9,
+            "shown": 28,
+            "suggested": 0,
+            "unknown": 0,
+            "video": 12,
+            "within15": 2
+          },
+          "hi": {
+            "covers": 0,
+            "first": 0,
+            "hit": 0,
+            "incorrect_first": 1,
+            "known": 21,
+            "mrr3": 0.0,
+            "section": 0,
+            "shown": 1,
+            "suggested": 0,
+            "unknown": 0,
+            "video": 0,
+            "within15": 0
+          },
+          "hinglish": {
+            "covers": 3,
+            "first": 2,
+            "hit": 4,
+            "incorrect_first": 8,
+            "known": 20,
+            "mrr3": 0.15,
+            "section": 5,
+            "shown": 10,
+            "suggested": 0,
+            "unknown": 0,
+            "video": 6,
+            "within15": 3
+          },
+          "visual": {
+            "covers": 17,
+            "first": 13,
+            "hit": 21,
+            "incorrect_first": 16,
+            "known": 41,
+            "mrr3": 0.40650406504065034,
+            "section": 23,
+            "shown": 29,
+            "suggested": 0,
+            "unknown": 0,
+            "video": 27,
+            "within15": 16
+          }
+        },
+        "by_teacher": {
+          "3Blue1Brown": {
+            "covers": 17,
+            "first": 15,
+            "hit": 23,
+            "incorrect_first": 29,
+            "known": 69,
+            "mrr3": 0.27294685990338163,
+            "section": 27,
+            "shown": 44,
+            "suggested": 0,
+            "unknown": 0,
+            "video": 32,
+            "within15": 15
+          },
+          "Purohit": {
+            "covers": 6,
+            "first": 4,
+            "hit": 7,
+            "incorrect_first": 20,
+            "known": 54,
+            "mrr3": 0.09876543209876543,
+            "section": 10,
+            "shown": 24,
+            "suggested": 0,
+            "unknown": 0,
+            "video": 13,
+            "within15": 6
+          }
+        },
+        "raw": {
+          "covers": 30,
+          "first": 25,
+          "hit": 41,
+          "incorrect_first": 98,
+          "known": 123,
+          "mrr3": 0.26287262872628725,
+          "section": 45,
+          "shown": 123,
+          "suggested": 18,
+          "unknown": 18,
+          "video": 62,
+          "within15": 28
+        },
+        "raw_by_teacher": {
+          "3Blue1Brown": {
+            "covers": 23,
+            "first": 21,
+            "hit": 31,
+            "incorrect_first": 48,
+            "known": 69,
+            "mrr3": 0.37198067632850246,
+            "section": 33,
+            "shown": 69,
+            "suggested": 0,
+            "unknown": 0,
+            "video": 44,
+            "within15": 21
+          },
+          "Purohit": {
+            "covers": 7,
+            "first": 4,
+            "hit": 10,
+            "incorrect_first": 50,
+            "known": 54,
+            "mrr3": 0.12345679012345678,
+            "section": 12,
+            "shown": 54,
+            "suggested": 0,
+            "unknown": 0,
+            "video": 18,
+            "within15": 7
+          }
+        },
+        "threshold": 0.7552881240844727,
+        "visible": {
+          "covers": 23,
+          "first": 19,
+          "hit": 30,
+          "incorrect_first": 49,
+          "known": 123,
+          "mrr3": 0.19647696476964768,
+          "section": 37,
+          "shown": 68,
+          "suggested": 0,
+          "unknown": 18,
+          "video": 45,
+          "within15": 21
+        }
+      },
+      "frame-maximum": {
+        "by_kind": {
+          "en": {
+            "covers": 17,
+            "first": 16,
+            "hit": 23,
+            "incorrect_first": 23,
+            "known": 41,
+            "mrr3": 0.4674796747967479,
+            "section": 25,
+            "shown": 39,
+            "suggested": 0,
+            "unknown": 0,
+            "video": 29,
+            "within15": 17
+          },
+          "hi": {
+            "covers": 8,
+            "first": 8,
+            "hit": 9,
+            "incorrect_first": 11,
+            "known": 21,
+            "mrr3": 0.39682539682539675,
+            "section": 9,
+            "shown": 19,
+            "suggested": 0,
+            "unknown": 0,
+            "video": 14,
+            "within15": 7
+          },
+          "hinglish": {
+            "covers": 7,
+            "first": 8,
+            "hit": 11,
+            "incorrect_first": 7,
+            "known": 20,
+            "mrr3": 0.4583333333333333,
+            "section": 10,
+            "shown": 15,
+            "suggested": 0,
+            "unknown": 0,
+            "video": 12,
+            "within15": 7
+          },
+          "visual": {
+            "covers": 23,
+            "first": 16,
+            "hit": 26,
+            "incorrect_first": 16,
+            "known": 41,
+            "mrr3": 0.5040650406504065,
+            "section": 28,
+            "shown": 32,
+            "suggested": 0,
+            "unknown": 0,
+            "video": 31,
+            "within15": 23
+          }
+        },
+        "by_teacher": {
+          "3Blue1Brown": {
+            "covers": 43,
+            "first": 40,
+            "hit": 54,
+            "incorrect_first": 24,
+            "known": 69,
+            "mrr3": 0.6714975845410628,
+            "section": 53,
+            "shown": 64,
+            "suggested": 0,
+            "unknown": 0,
+            "video": 61,
+            "within15": 42
+          },
+          "Purohit": {
+            "covers": 12,
+            "first": 8,
+            "hit": 15,
+            "incorrect_first": 33,
+            "known": 54,
+            "mrr3": 0.2037037037037037,
+            "section": 19,
+            "shown": 41,
+            "suggested": 0,
+            "unknown": 0,
+            "video": 25,
+            "within15": 12
+          }
+        },
+        "raw": {
+          "covers": 63,
+          "first": 51,
+          "hit": 78,
+          "incorrect_first": 72,
+          "known": 123,
+          "mrr3": 0.5135501355013551,
+          "section": 83,
+          "shown": 123,
+          "suggested": 18,
+          "unknown": 18,
+          "video": 96,
+          "within15": 62
+        },
+        "raw_by_teacher": {
+          "3Blue1Brown": {
+            "covers": 48,
+            "first": 42,
+            "hit": 59,
+            "incorrect_first": 27,
+            "known": 69,
+            "mrr3": 0.7198067632850242,
+            "section": 58,
+            "shown": 69,
+            "suggested": 0,
+            "unknown": 0,
+            "video": 65,
+            "within15": 47
+          },
+          "Purohit": {
+            "covers": 15,
+            "first": 9,
+            "hit": 19,
+            "incorrect_first": 45,
+            "known": 54,
+            "mrr3": 0.25,
+            "section": 25,
+            "shown": 54,
+            "suggested": 0,
+            "unknown": 0,
+            "video": 31,
+            "within15": 15
+          }
+        },
+        "threshold": 0.7552881240844727,
+        "visible": {
+          "covers": 55,
+          "first": 48,
+          "hit": 69,
+          "incorrect_first": 57,
+          "known": 123,
+          "mrr3": 0.4661246612466125,
+          "section": 72,
+          "shown": 105,
+          "suggested": 1,
+          "unknown": 18,
+          "video": 86,
+          "within15": 54
+        }
+      },
+      "frame-quarter": {
+        "by_kind": {
+          "en": {
+            "covers": 24,
+            "first": 20,
+            "hit": 27,
+            "incorrect_first": 19,
+            "known": 41,
+            "mrr3": 0.5650406504065041,
+            "section": 28,
+            "shown": 39,
+            "suggested": 0,
+            "unknown": 0,
+            "video": 31,
+            "within15": 20
+          },
+          "hi": {
+            "covers": 6,
+            "first": 9,
+            "hit": 9,
+            "incorrect_first": 12,
+            "known": 21,
+            "mrr3": 0.42857142857142855,
+            "section": 9,
+            "shown": 21,
+            "suggested": 0,
+            "unknown": 0,
+            "video": 16,
+            "within15": 5
+          },
+          "hinglish": {
+            "covers": 7,
+            "first": 11,
+            "hit": 11,
+            "incorrect_first": 6,
+            "known": 20,
+            "mrr3": 0.55,
+            "section": 12,
+            "shown": 17,
+            "suggested": 0,
+            "unknown": 0,
+            "video": 13,
+            "within15": 7
+          },
+          "visual": {
+            "covers": 15,
+            "first": 12,
+            "hit": 15,
+            "incorrect_first": 12,
+            "known": 41,
+            "mrr3": 0.32926829268292684,
+            "section": 16,
+            "shown": 24,
+            "suggested": 0,
+            "unknown": 0,
+            "video": 20,
+            "within15": 14
+          }
+        },
+        "by_teacher": {
+          "3Blue1Brown": {
+            "covers": 44,
+            "first": 44,
+            "hit": 51,
+            "incorrect_first": 20,
+            "known": 69,
+            "mrr3": 0.6859903381642513,
+            "section": 52,
+            "shown": 64,
+            "suggested": 0,
+            "unknown": 0,
+            "video": 58,
+            "within15": 41
+          },
+          "Purohit": {
+            "covers": 8,
+            "first": 8,
+            "hit": 11,
+            "incorrect_first": 29,
+            "known": 54,
+            "mrr3": 0.1728395061728395,
+            "section": 13,
+            "shown": 37,
+            "suggested": 0,
+            "unknown": 0,
+            "video": 22,
+            "within15": 5
+          }
+        },
+        "raw": {
+          "covers": 58,
+          "first": 54,
+          "hit": 69,
+          "incorrect_first": 69,
+          "known": 123,
+          "mrr3": 0.49457994579945797,
+          "section": 75,
+          "shown": 123,
+          "suggested": 18,
+          "unknown": 18,
+          "video": 90,
+          "within15": 52
+        },
+        "raw_by_teacher": {
+          "3Blue1Brown": {
+            "covers": 48,
+            "first": 45,
+            "hit": 55,
+            "incorrect_first": 24,
+            "known": 69,
+            "mrr3": 0.7198067632850241,
+            "section": 56,
+            "shown": 69,
+            "suggested": 0,
+            "unknown": 0,
+            "video": 61,
+            "within15": 45
+          },
+          "Purohit": {
+            "covers": 10,
+            "first": 9,
+            "hit": 14,
+            "incorrect_first": 45,
+            "known": 54,
+            "mrr3": 0.20679012345679015,
+            "section": 19,
+            "shown": 54,
+            "suggested": 0,
+            "unknown": 0,
+            "video": 29,
+            "within15": 7
+          }
+        },
+        "threshold": 0.7314705848693848,
+        "visible": {
+          "covers": 52,
+          "first": 52,
+          "hit": 62,
+          "incorrect_first": 49,
+          "known": 123,
+          "mrr3": 0.46070460704607047,
+          "section": 65,
+          "shown": 101,
+          "suggested": 1,
+          "unknown": 18,
+          "video": 80,
+          "within15": 46
+        }
+      },
+      "gemma": {
+        "by_kind": {
+          "en": {
+            "covers": 20,
+            "first": 17,
+            "hit": 26,
+            "incorrect_first": 22,
+            "known": 41,
+            "mrr3": 0.516260162601626,
+            "section": 27,
+            "shown": 39,
+            "suggested": 0,
+            "unknown": 0,
+            "video": 32,
+            "within15": 20
+          },
+          "hi": {
+            "covers": 12,
+            "first": 9,
+            "hit": 13,
+            "incorrect_first": 12,
+            "known": 21,
+            "mrr3": 0.5079365079365079,
+            "section": 14,
+            "shown": 21,
+            "suggested": 0,
+            "unknown": 0,
+            "video": 17,
+            "within15": 11
+          },
+          "hinglish": {
+            "covers": 7,
+            "first": 9,
+            "hit": 13,
+            "incorrect_first": 8,
+            "known": 20,
+            "mrr3": 0.525,
+            "section": 13,
+            "shown": 17,
+            "suggested": 0,
+            "unknown": 0,
+            "video": 14,
+            "within15": 7
+          },
+          "visual": {
+            "covers": 16,
+            "first": 13,
+            "hit": 17,
+            "incorrect_first": 14,
+            "known": 41,
+            "mrr3": 0.36585365853658536,
+            "section": 17,
+            "shown": 27,
+            "suggested": 0,
+            "unknown": 0,
+            "video": 22,
+            "within15": 16
+          }
+        },
+        "by_teacher": {
+          "3Blue1Brown": {
+            "covers": 48,
+            "first": 41,
+            "hit": 57,
+            "incorrect_first": 24,
+            "known": 69,
+            "mrr3": 0.6980676328502418,
+            "section": 55,
+            "shown": 65,
+            "suggested": 0,
+            "unknown": 0,
+            "video": 62,
+            "within15": 47
+          },
+          "Purohit": {
+            "covers": 7,
+            "first": 7,
+            "hit": 12,
+            "incorrect_first": 32,
+            "known": 54,
+            "mrr3": 0.16975308641975306,
+            "section": 16,
+            "shown": 39,
+            "suggested": 0,
+            "unknown": 0,
+            "video": 23,
+            "within15": 7
+          }
+        },
+        "raw": {
+          "covers": 57,
+          "first": 50,
+          "hit": 72,
+          "incorrect_first": 73,
+          "known": 123,
+          "mrr3": 0.4850948509485095,
+          "section": 78,
+          "shown": 123,
+          "suggested": 18,
+          "unknown": 18,
+          "video": 91,
+          "within15": 55
+        },
+        "raw_by_teacher": {
+          "3Blue1Brown": {
+            "covers": 48,
+            "first": 41,
+            "hit": 58,
+            "incorrect_first": 28,
+            "known": 69,
+            "mrr3": 0.7028985507246378,
+            "section": 56,
+            "shown": 69,
+            "suggested": 0,
+            "unknown": 0,
+            "video": 63,
+            "within15": 47
+          },
+          "Purohit": {
+            "covers": 9,
+            "first": 9,
+            "hit": 14,
+            "incorrect_first": 45,
+            "known": 54,
+            "mrr3": 0.20679012345679013,
+            "section": 22,
+            "shown": 54,
+            "suggested": 0,
+            "unknown": 0,
+            "video": 28,
+            "within15": 8
+          }
+        },
+        "threshold": 0.7392835021018982,
+        "visible": {
+          "covers": 55,
+          "first": 48,
+          "hit": 69,
+          "incorrect_first": 56,
+          "known": 123,
+          "mrr3": 0.46612466124661256,
+          "section": 71,
+          "shown": 104,
+          "suggested": 1,
+          "unknown": 18,
+          "video": 85,
+          "within15": 54
+        }
+      },
+      "gemma-context": {
+        "by_kind": {
+          "en": {
+            "covers": 29,
+            "first": 20,
+            "hit": 29,
+            "incorrect_first": 18,
+            "known": 41,
+            "mrr3": 0.5813008130081301,
+            "section": 30,
+            "shown": 38,
+            "suggested": 0,
+            "unknown": 0,
+            "video": 33,
+            "within15": 22
+          },
+          "hi": {
+            "covers": 11,
+            "first": 9,
+            "hit": 11,
+            "incorrect_first": 11,
+            "known": 21,
+            "mrr3": 0.47619047619047616,
+            "section": 12,
+            "shown": 20,
+            "suggested": 0,
+            "unknown": 0,
+            "video": 16,
+            "within15": 10
+          },
+          "hinglish": {
+            "covers": 12,
+            "first": 10,
+            "hit": 12,
+            "incorrect_first": 6,
+            "known": 20,
+            "mrr3": 0.55,
+            "section": 13,
+            "shown": 16,
+            "suggested": 0,
+            "unknown": 0,
+            "video": 14,
+            "within15": 8
+          },
+          "visual": {
+            "covers": 14,
+            "first": 12,
+            "hit": 14,
+            "incorrect_first": 7,
+            "known": 41,
+            "mrr3": 0.31300813008130085,
+            "section": 14,
+            "shown": 19,
+            "suggested": 0,
+            "unknown": 0,
+            "video": 17,
+            "within15": 12
+          }
+        },
+        "by_teacher": {
+          "3Blue1Brown": {
+            "covers": 53,
+            "first": 43,
+            "hit": 53,
+            "incorrect_first": 19,
+            "known": 69,
+            "mrr3": 0.6884057971014492,
+            "section": 53,
+            "shown": 62,
+            "suggested": 0,
+            "unknown": 0,
+            "video": 60,
+            "within15": 43
+          },
+          "Purohit": {
+            "covers": 13,
+            "first": 8,
+            "hit": 13,
+            "incorrect_first": 23,
+            "known": 54,
+            "mrr3": 0.18827160493827158,
+            "section": 16,
+            "shown": 31,
+            "suggested": 0,
+            "unknown": 0,
+            "video": 20,
+            "within15": 9
+          }
+        },
+        "raw": {
+          "covers": 75,
+          "first": 54,
+          "hit": 75,
+          "incorrect_first": 69,
+          "known": 123,
+          "mrr3": 0.5149051490514905,
+          "section": 80,
+          "shown": 123,
+          "suggested": 18,
+          "unknown": 18,
+          "video": 93,
+          "within15": 59
+        },
+        "raw_by_teacher": {
+          "3Blue1Brown": {
+            "covers": 58,
+            "first": 44,
+            "hit": 58,
+            "incorrect_first": 25,
+            "known": 69,
+            "mrr3": 0.7294685990338164,
+            "section": 56,
+            "shown": 69,
+            "suggested": 0,
+            "unknown": 0,
+            "video": 64,
+            "within15": 48
+          },
+          "Purohit": {
+            "covers": 17,
+            "first": 10,
+            "hit": 17,
+            "incorrect_first": 44,
+            "known": 54,
+            "mrr3": 0.24074074074074073,
+            "section": 24,
+            "shown": 54,
+            "suggested": 0,
+            "unknown": 0,
+            "video": 29,
+            "within15": 11
+          }
+        },
+        "threshold": 0.740564227104187,
+        "visible": {
+          "covers": 66,
+          "first": 51,
+          "hit": 66,
+          "incorrect_first": 42,
+          "known": 123,
+          "mrr3": 0.4688346883468835,
+          "section": 69,
+          "shown": 93,
+          "suggested": 1,
+          "unknown": 18,
+          "video": 80,
+          "within15": 52
+        }
+      },
+      "half": {
+        "by_kind": {
+          "en": {
+            "covers": 9,
+            "first": 5,
+            "hit": 12,
+            "incorrect_first": 13,
+            "known": 41,
+            "mrr3": 0.19918699186991867,
+            "section": 14,
+            "shown": 18,
+            "suggested": 0,
+            "unknown": 0,
+            "video": 14,
+            "within15": 6
+          },
+          "hi": {
+            "covers": 4,
+            "first": 4,
+            "hit": 5,
+            "incorrect_first": 3,
+            "known": 21,
+            "mrr3": 0.20634920634920634,
+            "section": 5,
+            "shown": 7,
+            "suggested": 0,
+            "unknown": 0,
+            "video": 5,
+            "within15": 3
+          },
+          "hinglish": {
+            "covers": 6,
+            "first": 7,
+            "hit": 8,
+            "incorrect_first": 2,
+            "known": 20,
+            "mrr3": 0.36666666666666664,
+            "section": 6,
+            "shown": 9,
+            "suggested": 0,
+            "unknown": 0,
+            "video": 8,
+            "within15": 5
+          },
+          "visual": {
+            "covers": 14,
+            "first": 15,
+            "hit": 16,
+            "incorrect_first": 7,
+            "known": 41,
+            "mrr3": 0.3739837398373984,
+            "section": 19,
+            "shown": 22,
+            "suggested": 0,
+            "unknown": 0,
+            "video": 19,
+            "within15": 14
+          }
+        },
+        "by_teacher": {
+          "3Blue1Brown": {
+            "covers": 31,
+            "first": 29,
+            "hit": 38,
+            "incorrect_first": 22,
+            "known": 69,
+            "mrr3": 0.47584541062801927,
+            "section": 40,
+            "shown": 51,
+            "suggested": 0,
+            "unknown": 0,
+            "video": 42,
+            "within15": 26
+          },
+          "Purohit": {
+            "covers": 2,
+            "first": 2,
+            "hit": 3,
+            "incorrect_first": 3,
+            "known": 54,
+            "mrr3": 0.043209876543209874,
+            "section": 4,
+            "shown": 5,
+            "suggested": 0,
+            "unknown": 0,
+            "video": 4,
+            "within15": 2
+          }
+        },
+        "raw": {
+          "covers": 56,
+          "first": 45,
+          "hit": 67,
+          "incorrect_first": 78,
+          "known": 123,
+          "mrr3": 0.4444444444444445,
+          "section": 73,
+          "shown": 123,
+          "suggested": 18,
+          "unknown": 18,
+          "video": 90,
+          "within15": 46
+        },
+        "raw_by_teacher": {
+          "3Blue1Brown": {
+            "covers": 46,
+            "first": 37,
+            "hit": 53,
+            "incorrect_first": 32,
+            "known": 69,
+            "mrr3": 0.6352657004830918,
+            "section": 54,
+            "shown": 69,
+            "suggested": 0,
+            "unknown": 0,
+            "video": 60,
+            "within15": 40
+          },
+          "Purohit": {
+            "covers": 10,
+            "first": 8,
+            "hit": 14,
+            "incorrect_first": 46,
+            "known": 54,
+            "mrr3": 0.2006172839506173,
+            "section": 19,
+            "shown": 54,
+            "suggested": 0,
+            "unknown": 0,
+            "video": 30,
+            "within15": 6
+          }
+        },
+        "threshold": 3.281732076418461,
+        "visible": {
+          "covers": 33,
+          "first": 31,
+          "hit": 41,
+          "incorrect_first": 25,
+          "known": 123,
+          "mrr3": 0.28590785907859073,
+          "section": 44,
+          "shown": 56,
+          "suggested": 2,
+          "unknown": 18,
+          "video": 46,
+          "within15": 28
+        }
+      },
+      "half-context": {
+        "by_kind": {
+          "en": {
+            "covers": 13,
+            "first": 10,
+            "hit": 13,
+            "incorrect_first": 8,
+            "known": 41,
+            "mrr3": 0.2764227642276422,
+            "section": 14,
+            "shown": 18,
+            "suggested": 0,
+            "unknown": 0,
+            "video": 15,
+            "within15": 10
+          },
+          "hi": {
+            "covers": 5,
+            "first": 4,
+            "hit": 5,
+            "incorrect_first": 2,
+            "known": 21,
+            "mrr3": 0.21428571428571427,
+            "section": 5,
+            "shown": 6,
+            "suggested": 0,
+            "unknown": 0,
+            "video": 5,
+            "within15": 4
+          },
+          "hinglish": {
+            "covers": 8,
+            "first": 7,
+            "hit": 8,
+            "incorrect_first": 2,
+            "known": 20,
+            "mrr3": 0.375,
+            "section": 8,
+            "shown": 9,
+            "suggested": 0,
+            "unknown": 0,
+            "video": 9,
+            "within15": 8
+          },
+          "visual": {
+            "covers": 13,
+            "first": 11,
+            "hit": 13,
+            "incorrect_first": 6,
+            "known": 41,
+            "mrr3": 0.2886178861788618,
+            "section": 14,
+            "shown": 17,
+            "suggested": 0,
+            "unknown": 0,
+            "video": 15,
+            "within15": 11
+          }
+        },
+        "by_teacher": {
+          "3Blue1Brown": {
+            "covers": 38,
+            "first": 31,
+            "hit": 38,
+            "incorrect_first": 18,
+            "known": 69,
+            "mrr3": 0.49516908212560395,
+            "section": 40,
+            "shown": 49,
+            "suggested": 0,
+            "unknown": 0,
+            "video": 43,
+            "within15": 32
+          },
+          "Purohit": {
+            "covers": 1,
+            "first": 1,
+            "hit": 1,
+            "incorrect_first": 0,
+            "known": 54,
+            "mrr3": 0.018518518518518517,
+            "section": 1,
+            "shown": 1,
+            "suggested": 0,
+            "unknown": 0,
+            "video": 1,
+            "within15": 1
+          }
+        },
+        "raw": {
+          "covers": 65,
+          "first": 46,
+          "hit": 66,
+          "incorrect_first": 77,
+          "known": 123,
+          "mrr3": 0.448509485094851,
+          "section": 75,
+          "shown": 123,
+          "suggested": 18,
+          "unknown": 18,
+          "video": 85,
+          "within15": 55
+        },
+        "raw_by_teacher": {
+          "3Blue1Brown": {
+            "covers": 50,
+            "first": 36,
+            "hit": 50,
+            "incorrect_first": 33,
+            "known": 69,
+            "mrr3": 0.6135265700483092,
+            "section": 54,
+            "shown": 69,
+            "suggested": 0,
+            "unknown": 0,
+            "video": 58,
+            "within15": 44
+          },
+          "Purohit": {
+            "covers": 15,
+            "first": 10,
+            "hit": 16,
+            "incorrect_first": 44,
+            "known": 54,
+            "mrr3": 0.23765432098765432,
+            "section": 21,
+            "shown": 54,
+            "suggested": 0,
+            "unknown": 0,
+            "video": 27,
+            "within15": 11
+          }
+        },
+        "threshold": 3.015080038762807,
+        "visible": {
+          "covers": 39,
+          "first": 32,
+          "hit": 39,
+          "incorrect_first": 18,
+          "known": 123,
+          "mrr3": 0.2859078590785908,
+          "section": 41,
+          "shown": 50,
+          "suggested": 2,
+          "unknown": 18,
+          "video": 44,
+          "within15": 33
+        }
+      },
+      "logistic": {
+        "by_kind": {
+          "en": {
+            "covers": 20,
+            "first": 14,
+            "hit": 20,
+            "incorrect_first": 7,
+            "known": 41,
+            "mrr3": 0.4146341463414634,
+            "section": 19,
+            "shown": 21,
+            "suggested": 0,
+            "unknown": 0,
+            "video": 20,
+            "within15": 13
+          },
+          "hi": {
+            "covers": 6,
+            "first": 5,
+            "hit": 6,
+            "incorrect_first": 2,
+            "known": 21,
+            "mrr3": 0.2619047619047619,
+            "section": 6,
+            "shown": 7,
+            "suggested": 0,
+            "unknown": 0,
+            "video": 6,
+            "within15": 5
+          },
+          "hinglish": {
+            "covers": 10,
+            "first": 9,
+            "hit": 11,
+            "incorrect_first": 3,
+            "known": 20,
+            "mrr3": 0.5,
+            "section": 10,
+            "shown": 12,
+            "suggested": 0,
+            "unknown": 0,
+            "video": 11,
+            "within15": 6
+          },
+          "visual": {
+            "covers": 11,
+            "first": 10,
+            "hit": 11,
+            "incorrect_first": 8,
+            "known": 41,
+            "mrr3": 0.25609756097560976,
+            "section": 12,
+            "shown": 18,
+            "suggested": 0,
+            "unknown": 0,
+            "video": 14,
+            "within15": 9
+          }
+        },
+        "by_teacher": {
+          "3Blue1Brown": {
+            "covers": 44,
+            "first": 35,
+            "hit": 44,
+            "incorrect_first": 17,
+            "known": 69,
+            "mrr3": 0.572463768115942,
+            "section": 43,
+            "shown": 52,
+            "suggested": 0,
+            "unknown": 0,
+            "video": 46,
+            "within15": 31
+          },
+          "Purohit": {
+            "covers": 3,
+            "first": 3,
+            "hit": 4,
+            "incorrect_first": 3,
+            "known": 54,
+            "mrr3": 0.06481481481481481,
+            "section": 4,
+            "shown": 6,
+            "suggested": 0,
+            "unknown": 0,
+            "video": 5,
+            "within15": 2
+          }
+        },
+        "raw": {
+          "covers": 71,
+          "first": 47,
+          "hit": 72,
+          "incorrect_first": 76,
+          "known": 123,
+          "mrr3": 0.47560975609756095,
+          "section": 76,
+          "shown": 123,
+          "suggested": 18,
+          "unknown": 18,
+          "video": 91,
+          "within15": 52
+        },
+        "raw_by_teacher": {
+          "3Blue1Brown": {
+            "covers": 55,
+            "first": 39,
+            "hit": 55,
+            "incorrect_first": 30,
+            "known": 69,
+            "mrr3": 0.673913043478261,
+            "section": 56,
+            "shown": 69,
+            "suggested": 0,
+            "unknown": 0,
+            "video": 62,
+            "within15": 40
+          },
+          "Purohit": {
+            "covers": 16,
+            "first": 8,
+            "hit": 17,
+            "incorrect_first": 46,
+            "known": 54,
+            "mrr3": 0.2222222222222222,
+            "section": 20,
+            "shown": 54,
+            "suggested": 0,
+            "unknown": 0,
+            "video": 29,
+            "within15": 12
+          }
+        },
+        "threshold": -0.7600595324197332,
+        "visible": {
+          "covers": 47,
+          "first": 38,
+          "hit": 48,
+          "incorrect_first": 20,
+          "known": 123,
+          "mrr3": 0.34959349593495936,
+          "section": 47,
+          "shown": 58,
+          "suggested": 1,
+          "unknown": 18,
+          "video": 51,
+          "within15": 33
+        }
+      },
+      "quarter": {
+        "by_kind": {
+          "en": {
+            "covers": 21,
+            "first": 17,
+            "hit": 23,
+            "incorrect_first": 11,
+            "known": 41,
+            "mrr3": 0.48373983739837406,
+            "section": 24,
+            "shown": 28,
+            "suggested": 0,
+            "unknown": 0,
+            "video": 24,
+            "within15": 18
+          },
+          "hi": {
+            "covers": 7,
+            "first": 7,
+            "hit": 10,
+            "incorrect_first": 5,
+            "known": 21,
+            "mrr3": 0.39682539682539675,
+            "section": 9,
+            "shown": 12,
+            "suggested": 0,
+            "unknown": 0,
+            "video": 11,
+            "within15": 6
+          },
+          "hinglish": {
+            "covers": 7,
+            "first": 11,
+            "hit": 11,
+            "incorrect_first": 2,
+            "known": 20,
+            "mrr3": 0.55,
+            "section": 10,
+            "shown": 13,
+            "suggested": 0,
+            "unknown": 0,
+            "video": 12,
+            "within15": 7
+          },
+          "visual": {
+            "covers": 18,
+            "first": 13,
+            "hit": 19,
+            "incorrect_first": 17,
+            "known": 41,
+            "mrr3": 0.37804878048780494,
+            "section": 23,
+            "shown": 30,
+            "suggested": 0,
+            "unknown": 0,
+            "video": 24,
+            "within15": 18
+          }
+        },
+        "by_teacher": {
+          "3Blue1Brown": {
+            "covers": 49,
+            "first": 43,
+            "hit": 56,
+            "incorrect_first": 25,
+            "known": 69,
+            "mrr3": 0.7053140096618358,
+            "section": 55,
+            "shown": 68,
+            "suggested": 0,
+            "unknown": 0,
+            "video": 60,
+            "within15": 46
+          },
+          "Purohit": {
+            "covers": 4,
+            "first": 5,
+            "hit": 7,
+            "incorrect_first": 10,
+            "known": 54,
+            "mrr3": 0.1111111111111111,
+            "section": 11,
+            "shown": 15,
+            "suggested": 0,
+            "unknown": 0,
+            "video": 11,
+            "within15": 3
+          }
+        },
+        "raw": {
+          "covers": 59,
+          "first": 52,
+          "hit": 70,
+          "incorrect_first": 71,
+          "known": 123,
+          "mrr3": 0.4878048780487805,
+          "section": 76,
+          "shown": 123,
+          "suggested": 18,
+          "unknown": 18,
+          "video": 93,
+          "within15": 53
+        },
+        "raw_by_teacher": {
+          "3Blue1Brown": {
+            "covers": 50,
+            "first": 43,
+            "hit": 57,
+            "incorrect_first": 26,
+            "known": 69,
+            "mrr3": 0.71256038647343,
+            "section": 57,
+            "shown": 69,
+            "suggested": 0,
+            "unknown": 0,
+            "video": 62,
+            "within15": 47
+          },
+          "Purohit": {
+            "covers": 9,
+            "first": 9,
+            "hit": 13,
+            "incorrect_first": 45,
+            "known": 54,
+            "mrr3": 0.20061728395061726,
+            "section": 19,
+            "shown": 54,
+            "suggested": 0,
+            "unknown": 0,
+            "video": 31,
+            "within15": 6
+          }
+        },
+        "threshold": 2.91964918747583,
+        "visible": {
+          "covers": 53,
+          "first": 48,
+          "hit": 63,
+          "incorrect_first": 35,
+          "known": 123,
+          "mrr3": 0.4444444444444445,
+          "section": 66,
+          "shown": 83,
+          "suggested": 4,
+          "unknown": 18,
+          "video": 71,
+          "within15": 49
+        }
+      },
+      "quarter-context": {
+        "by_kind": {
+          "en": {
+            "covers": 26,
+            "first": 19,
+            "hit": 26,
+            "incorrect_first": 11,
+            "known": 41,
+            "mrr3": 0.5447154471544716,
+            "section": 27,
+            "shown": 30,
+            "suggested": 0,
+            "unknown": 0,
+            "video": 27,
+            "within15": 22
+          },
+          "hi": {
+            "covers": 9,
+            "first": 8,
+            "hit": 9,
+            "incorrect_first": 5,
+            "known": 21,
+            "mrr3": 0.40476190476190477,
+            "section": 10,
+            "shown": 13,
+            "suggested": 0,
+            "unknown": 0,
+            "video": 11,
+            "within15": 9
+          },
+          "hinglish": {
+            "covers": 13,
+            "first": 11,
+            "hit": 13,
+            "incorrect_first": 4,
+            "known": 20,
+            "mrr3": 0.5916666666666667,
+            "section": 14,
+            "shown": 15,
+            "suggested": 0,
+            "unknown": 0,
+            "video": 15,
+            "within15": 10
+          },
+          "visual": {
+            "covers": 18,
+            "first": 15,
+            "hit": 19,
+            "incorrect_first": 19,
+            "known": 41,
+            "mrr3": 0.4024390243902439,
+            "section": 21,
+            "shown": 34,
+            "suggested": 0,
+            "unknown": 0,
+            "video": 23,
+            "within15": 16
+          }
+        },
+        "by_teacher": {
+          "3Blue1Brown": {
+            "covers": 55,
+            "first": 45,
+            "hit": 55,
+            "incorrect_first": 23,
+            "known": 69,
+            "mrr3": 0.7149758454106282,
+            "section": 57,
+            "shown": 68,
+            "suggested": 0,
+            "unknown": 0,
+            "video": 60,
+            "within15": 49
+          },
+          "Purohit": {
+            "covers": 11,
+            "first": 8,
+            "hit": 12,
+            "incorrect_first": 16,
+            "known": 54,
+            "mrr3": 0.18209876543209877,
+            "section": 15,
+            "shown": 24,
+            "suggested": 0,
+            "unknown": 0,
+            "video": 16,
+            "within15": 8
+          }
+        },
+        "raw": {
+          "covers": 74,
+          "first": 54,
+          "hit": 74,
+          "incorrect_first": 69,
+          "known": 123,
+          "mrr3": 0.5121951219512195,
+          "section": 80,
+          "shown": 123,
+          "suggested": 18,
+          "unknown": 18,
+          "video": 91,
+          "within15": 62
+        },
+        "raw_by_teacher": {
+          "3Blue1Brown": {
+            "covers": 56,
+            "first": 45,
+            "hit": 56,
+            "incorrect_first": 24,
+            "known": 69,
+            "mrr3": 0.7222222222222223,
+            "section": 58,
+            "shown": 69,
+            "suggested": 0,
+            "unknown": 0,
+            "video": 61,
+            "within15": 50
+          },
+          "Purohit": {
+            "covers": 18,
+            "first": 9,
+            "hit": 18,
+            "incorrect_first": 45,
+            "known": 54,
+            "mrr3": 0.2438271604938272,
+            "section": 22,
+            "shown": 54,
+            "suggested": 0,
+            "unknown": 0,
+            "video": 30,
+            "within15": 12
+          }
+        },
+        "threshold": 2.486678054247535,
+        "visible": {
+          "covers": 66,
+          "first": 53,
+          "hit": 67,
+          "incorrect_first": 39,
+          "known": 123,
+          "mrr3": 0.48102981029810304,
+          "section": 72,
+          "shown": 92,
+          "suggested": 5,
+          "unknown": 18,
+          "video": 76,
+          "within15": 57
+        }
+      },
+      "reviewed": {
+        "by_kind": {
+          "en": {
+            "covers": 33,
+            "first": 21,
+            "hit": 24,
+            "incorrect_first": 18,
+            "known": 41,
+            "mrr3": 0.5487804878048781,
+            "section": 33,
+            "shown": 39,
+            "suggested": 0,
+            "unknown": 0,
+            "video": 36,
+            "within15": 18
+          },
+          "hi": {
+            "covers": 9,
+            "first": 6,
+            "hit": 7,
+            "incorrect_first": 6,
+            "known": 21,
+            "mrr3": 0.30158730158730157,
+            "section": 9,
+            "shown": 12,
+            "suggested": 0,
+            "unknown": 0,
+            "video": 10,
+            "within15": 5
+          },
+          "hinglish": {
+            "covers": 11,
+            "first": 4,
+            "hit": 4,
+            "incorrect_first": 9,
+            "known": 20,
+            "mrr3": 0.2,
+            "section": 11,
+            "shown": 13,
+            "suggested": 0,
+            "unknown": 0,
+            "video": 11,
+            "within15": 3
+          },
+          "visual": {
+            "covers": 30,
+            "first": 20,
+            "hit": 24,
+            "incorrect_first": 13,
+            "known": 41,
+            "mrr3": 0.5365853658536586,
+            "section": 30,
+            "shown": 33,
+            "suggested": 0,
+            "unknown": 0,
+            "video": 31,
+            "within15": 18
+          }
+        },
+        "by_teacher": {
+          "3Blue1Brown": {
+            "covers": 50,
+            "first": 37,
+            "hit": 41,
+            "incorrect_first": 18,
+            "known": 69,
+            "mrr3": 0.5652173913043478,
+            "section": 50,
+            "shown": 55,
+            "suggested": 0,
+            "unknown": 0,
+            "video": 52,
+            "within15": 33
+          },
+          "Purohit": {
+            "covers": 33,
+            "first": 14,
+            "hit": 18,
+            "incorrect_first": 28,
+            "known": 54,
+            "mrr3": 0.2932098765432099,
+            "section": 33,
+            "shown": 42,
+            "suggested": 0,
+            "unknown": 0,
+            "video": 36,
+            "within15": 11
+          }
+        },
+        "raw": {
+          "covers": 105,
+          "first": 56,
+          "hit": 71,
+          "incorrect_first": 67,
+          "known": 123,
+          "mrr3": 0.5121951219512195,
+          "section": 105,
+          "shown": 123,
+          "suggested": 18,
+          "unknown": 18,
+          "video": 113,
+          "within15": 51
+        },
+        "raw_by_teacher": {
+          "3Blue1Brown": {
+            "covers": 62,
+            "first": 42,
+            "hit": 51,
+            "incorrect_first": 27,
+            "known": 69,
+            "mrr3": 0.6690821256038648,
+            "section": 62,
+            "shown": 69,
+            "suggested": 0,
+            "unknown": 0,
+            "video": 65,
+            "within15": 39
+          },
+          "Purohit": {
+            "covers": 43,
+            "first": 14,
+            "hit": 20,
+            "incorrect_first": 40,
+            "known": 54,
+            "mrr3": 0.31172839506172845,
+            "section": 43,
+            "shown": 54,
+            "suggested": 0,
+            "unknown": 0,
+            "video": 48,
+            "within15": 12
+          }
+        },
+        "threshold": 0.7494337558746338,
+        "visible": {
+          "covers": 83,
+          "first": 51,
+          "hit": 59,
+          "incorrect_first": 46,
+          "known": 123,
+          "mrr3": 0.44579945799458,
+          "section": 83,
+          "shown": 97,
+          "suggested": 3,
+          "unknown": 18,
+          "video": 88,
+          "within15": 44
+        }
+      },
+      "short": {
+        "by_kind": {
+          "en": {
+            "covers": 22,
+            "first": 17,
+            "hit": 25,
+            "incorrect_first": 19,
+            "known": 41,
+            "mrr3": 0.49593495934959353,
+            "section": 25,
+            "shown": 36,
+            "suggested": 0,
+            "unknown": 0,
+            "video": 29,
+            "within15": 20
+          },
+          "hi": {
+            "covers": 8,
+            "first": 5,
+            "hit": 9,
+            "incorrect_first": 14,
+            "known": 21,
+            "mrr3": 0.3253968253968254,
+            "section": 10,
+            "shown": 19,
+            "suggested": 0,
+            "unknown": 0,
+            "video": 13,
+            "within15": 7
+          },
+          "hinglish": {
+            "covers": 6,
+            "first": 8,
+            "hit": 10,
+            "incorrect_first": 7,
+            "known": 20,
+            "mrr3": 0.45,
+            "section": 10,
+            "shown": 15,
+            "suggested": 0,
+            "unknown": 0,
+            "video": 12,
+            "within15": 5
+          },
+          "visual": {
+            "covers": 11,
+            "first": 11,
+            "hit": 12,
+            "incorrect_first": 7,
+            "known": 41,
+            "mrr3": 0.2804878048780488,
+            "section": 13,
+            "shown": 18,
+            "suggested": 0,
+            "unknown": 0,
+            "video": 16,
+            "within15": 11
+          }
+        },
+        "by_teacher": {
+          "3Blue1Brown": {
+            "covers": 40,
+            "first": 36,
+            "hit": 47,
+            "incorrect_first": 23,
+            "known": 69,
+            "mrr3": 0.5942028985507247,
+            "section": 47,
+            "shown": 59,
+            "suggested": 0,
+            "unknown": 0,
+            "video": 55,
+            "within15": 38
+          },
+          "Purohit": {
+            "covers": 7,
+            "first": 5,
+            "hit": 9,
+            "incorrect_first": 24,
+            "known": 54,
+            "mrr3": 0.1234567901234568,
+            "section": 11,
+            "shown": 29,
+            "suggested": 0,
+            "unknown": 0,
+            "video": 15,
+            "within15": 5
+          }
+        },
+        "raw": {
+          "covers": 54,
+          "first": 45,
+          "hit": 66,
+          "incorrect_first": 78,
+          "known": 123,
+          "mrr3": 0.44173441734417346,
+          "section": 71,
+          "shown": 123,
+          "suggested": 18,
+          "unknown": 18,
+          "video": 85,
+          "within15": 50
+        },
+        "raw_by_teacher": {
+          "3Blue1Brown": {
+            "covers": 46,
+            "first": 39,
+            "hit": 54,
+            "incorrect_first": 30,
+            "known": 69,
+            "mrr3": 0.6666666666666666,
+            "section": 52,
+            "shown": 69,
+            "suggested": 0,
+            "unknown": 0,
+            "video": 61,
+            "within15": 44
+          },
+          "Purohit": {
+            "covers": 8,
+            "first": 6,
+            "hit": 12,
+            "incorrect_first": 48,
+            "known": 54,
+            "mrr3": 0.15432098765432098,
+            "section": 19,
+            "shown": 54,
+            "suggested": 0,
+            "unknown": 0,
+            "video": 24,
+            "within15": 6
+          }
+        },
+        "threshold": 0.784149169921875,
+        "visible": {
+          "covers": 47,
+          "first": 41,
+          "hit": 56,
+          "incorrect_first": 47,
+          "known": 123,
+          "mrr3": 0.38753387533875344,
+          "section": 58,
+          "shown": 88,
+          "suggested": 1,
+          "unknown": 18,
+          "video": 70,
+          "within15": 43
+        }
+      },
+      "title-half": {
+        "by_kind": {
+          "en": {
+            "covers": 22,
+            "first": 16,
+            "hit": 25,
+            "incorrect_first": 23,
+            "known": 41,
+            "mrr3": 0.4878048780487805,
+            "section": 27,
+            "shown": 39,
+            "suggested": 0,
+            "unknown": 0,
+            "video": 32,
+            "within15": 21
+          },
+          "hi": {
+            "covers": 11,
+            "first": 9,
+            "hit": 12,
+            "incorrect_first": 12,
+            "known": 21,
+            "mrr3": 0.4841269841269841,
+            "section": 11,
+            "shown": 21,
+            "suggested": 0,
+            "unknown": 0,
+            "video": 18,
+            "within15": 10
+          },
+          "hinglish": {
+            "covers": 8,
+            "first": 9,
+            "hit": 12,
+            "incorrect_first": 8,
+            "known": 20,
+            "mrr3": 0.5083333333333333,
+            "section": 12,
+            "shown": 17,
+            "suggested": 0,
+            "unknown": 0,
+            "video": 13,
+            "within15": 8
+          },
+          "visual": {
+            "covers": 15,
+            "first": 11,
+            "hit": 15,
+            "incorrect_first": 14,
+            "known": 41,
+            "mrr3": 0.31300813008130085,
+            "section": 17,
+            "shown": 25,
+            "suggested": 0,
+            "unknown": 0,
+            "video": 20,
+            "within15": 15
+          }
+        },
+        "by_teacher": {
+          "3Blue1Brown": {
+            "covers": 46,
+            "first": 40,
+            "hit": 52,
+            "incorrect_first": 25,
+            "known": 69,
+            "mrr3": 0.6570048309178744,
+            "section": 53,
+            "shown": 65,
+            "suggested": 0,
+            "unknown": 0,
+            "video": 62,
+            "within15": 45
+          },
+          "Purohit": {
+            "covers": 10,
+            "first": 5,
+            "hit": 12,
+            "incorrect_first": 32,
+            "known": 54,
+            "mrr3": 0.14506172839506173,
+            "section": 14,
+            "shown": 37,
+            "suggested": 0,
+            "unknown": 0,
+            "video": 21,
+            "within15": 9
+          }
+        },
+        "raw": {
+          "covers": 60,
+          "first": 46,
+          "hit": 69,
+          "incorrect_first": 77,
+          "known": 123,
+          "mrr3": 0.4552845528455285,
+          "section": 73,
+          "shown": 123,
+          "suggested": 18,
+          "unknown": 18,
+          "video": 89,
+          "within15": 57
+        },
+        "raw_by_teacher": {
+          "3Blue1Brown": {
+            "covers": 47,
+            "first": 40,
+            "hit": 53,
+            "incorrect_first": 29,
+            "known": 69,
+            "mrr3": 0.6618357487922706,
+            "section": 54,
+            "shown": 69,
+            "suggested": 0,
+            "unknown": 0,
+            "video": 63,
+            "within15": 46
+          },
+          "Purohit": {
+            "covers": 13,
+            "first": 6,
+            "hit": 16,
+            "incorrect_first": 48,
+            "known": 54,
+            "mrr3": 0.19135802469135804,
+            "section": 19,
+            "shown": 54,
+            "suggested": 0,
+            "unknown": 0,
+            "video": 26,
+            "within15": 11
+          }
+        },
+        "threshold": 0.7392835021018982,
+        "visible": {
+          "covers": 56,
+          "first": 45,
+          "hit": 64,
+          "incorrect_first": 57,
+          "known": 123,
+          "mrr3": 0.43224932249322495,
+          "section": 67,
+          "shown": 102,
+          "suggested": 1,
+          "unknown": 18,
+          "video": 83,
+          "within15": 54
+        }
+      },
+      "titled": {
+        "by_kind": {
+          "en": {
+            "covers": 20,
+            "first": 18,
+            "hit": 24,
+            "incorrect_first": 21,
+            "known": 41,
+            "mrr3": 0.5,
+            "section": 26,
+            "shown": 39,
+            "suggested": 0,
+            "unknown": 0,
+            "video": 31,
+            "within15": 20
+          },
+          "hi": {
+            "covers": 10,
+            "first": 9,
+            "hit": 11,
+            "incorrect_first": 12,
+            "known": 21,
+            "mrr3": 0.4682539682539682,
+            "section": 10,
+            "shown": 21,
+            "suggested": 0,
+            "unknown": 0,
+            "video": 16,
+            "within15": 9
+          },
+          "hinglish": {
+            "covers": 10,
+            "first": 10,
+            "hit": 13,
+            "incorrect_first": 7,
+            "known": 20,
+            "mrr3": 0.55,
+            "section": 12,
+            "shown": 17,
+            "suggested": 0,
+            "unknown": 0,
+            "video": 14,
+            "within15": 9
+          },
+          "visual": {
+            "covers": 12,
+            "first": 11,
+            "hit": 13,
+            "incorrect_first": 12,
+            "known": 41,
+            "mrr3": 0.2926829268292683,
+            "section": 16,
+            "shown": 23,
+            "suggested": 0,
+            "unknown": 0,
+            "video": 20,
+            "within15": 12
+          }
+        },
+        "by_teacher": {
+          "3Blue1Brown": {
+            "covers": 44,
+            "first": 43,
+            "hit": 51,
+            "incorrect_first": 20,
+            "known": 69,
+            "mrr3": 0.6714975845410629,
+            "section": 50,
+            "shown": 63,
+            "suggested": 0,
+            "unknown": 0,
+            "video": 59,
+            "within15": 42
+          },
+          "Purohit": {
+            "covers": 8,
+            "first": 5,
+            "hit": 10,
+            "incorrect_first": 32,
+            "known": 54,
+            "mrr3": 0.12962962962962962,
+            "section": 14,
+            "shown": 37,
+            "suggested": 0,
+            "unknown": 0,
+            "video": 22,
+            "within15": 8
+          }
+        },
+        "raw": {
+          "covers": 58,
+          "first": 52,
+          "hit": 69,
+          "incorrect_first": 71,
+          "known": 123,
+          "mrr3": 0.47967479674796754,
+          "section": 74,
+          "shown": 123,
+          "suggested": 18,
+          "unknown": 18,
+          "video": 94,
+          "within15": 55
+        },
+        "raw_by_teacher": {
+          "3Blue1Brown": {
+            "covers": 47,
+            "first": 44,
+            "hit": 54,
+            "incorrect_first": 25,
+            "known": 69,
+            "mrr3": 0.6980676328502416,
+            "section": 53,
+            "shown": 69,
+            "suggested": 0,
+            "unknown": 0,
+            "video": 62,
+            "within15": 45
+          },
+          "Purohit": {
+            "covers": 11,
+            "first": 8,
+            "hit": 15,
+            "incorrect_first": 46,
+            "known": 54,
+            "mrr3": 0.2006172839506173,
+            "section": 21,
+            "shown": 54,
+            "suggested": 0,
+            "unknown": 0,
+            "video": 32,
+            "within15": 10
+          }
+        },
+        "threshold": 0.7410956025123596,
+        "visible": {
+          "covers": 52,
+          "first": 48,
+          "hit": 61,
+          "incorrect_first": 52,
+          "known": 123,
+          "mrr3": 0.43360433604336046,
+          "section": 64,
+          "shown": 100,
+          "suggested": 1,
+          "unknown": 18,
+          "video": 81,
+          "within15": 50
+        }
+      },
+      "triple": {
+        "by_kind": {
+          "en": {
+            "covers": 18,
+            "first": 13,
+            "hit": 19,
+            "incorrect_first": 10,
+            "known": 41,
+            "mrr3": 0.38211382113821135,
+            "section": 20,
+            "shown": 23,
+            "suggested": 0,
+            "unknown": 0,
+            "video": 21,
+            "within15": 14
+          },
+          "hi": {
+            "covers": 5,
+            "first": 5,
+            "hit": 6,
+            "incorrect_first": 1,
+            "known": 21,
+            "mrr3": 0.253968253968254,
+            "section": 6,
+            "shown": 6,
+            "suggested": 0,
+            "unknown": 0,
+            "video": 6,
+            "within15": 5
+          },
+          "hinglish": {
+            "covers": 6,
+            "first": 9,
+            "hit": 10,
+            "incorrect_first": 1,
+            "known": 20,
+            "mrr3": 0.475,
+            "section": 8,
+            "shown": 10,
+            "suggested": 0,
+            "unknown": 0,
+            "video": 10,
+            "within15": 5
+          },
+          "visual": {
+            "covers": 10,
+            "first": 11,
+            "hit": 13,
+            "incorrect_first": 12,
+            "known": 41,
+            "mrr3": 0.2886178861788618,
+            "section": 14,
+            "shown": 23,
+            "suggested": 0,
+            "unknown": 0,
+            "video": 17,
+            "within15": 10
+          }
+        },
+        "by_teacher": {
+          "3Blue1Brown": {
+            "covers": 37,
+            "first": 35,
+            "hit": 44,
+            "incorrect_first": 19,
+            "known": 69,
+            "mrr3": 0.5628019323671498,
+            "section": 43,
+            "shown": 54,
+            "suggested": 0,
+            "unknown": 0,
+            "video": 49,
+            "within15": 33
+          },
+          "Purohit": {
+            "covers": 2,
+            "first": 3,
+            "hit": 4,
+            "incorrect_first": 5,
+            "known": 54,
+            "mrr3": 0.06481481481481481,
+            "section": 5,
+            "shown": 8,
+            "suggested": 0,
+            "unknown": 0,
+            "video": 5,
+            "within15": 1
+          }
+        },
+        "raw": {
+          "covers": 54,
+          "first": 49,
+          "hit": 67,
+          "incorrect_first": 74,
+          "known": 123,
+          "mrr3": 0.4607046070460705,
+          "section": 71,
+          "shown": 123,
+          "suggested": 18,
+          "unknown": 18,
+          "video": 90,
+          "within15": 48
+        },
+        "raw_by_teacher": {
+          "3Blue1Brown": {
+            "covers": 45,
+            "first": 41,
+            "hit": 53,
+            "incorrect_first": 28,
+            "known": 69,
+            "mrr3": 0.6666666666666666,
+            "section": 51,
+            "shown": 69,
+            "suggested": 0,
+            "unknown": 0,
+            "video": 60,
+            "within15": 41
+          },
+          "Purohit": {
+            "covers": 9,
+            "first": 8,
+            "hit": 14,
+            "incorrect_first": 46,
+            "known": 54,
+            "mrr3": 0.19753086419753088,
+            "section": 20,
+            "shown": 54,
+            "suggested": 0,
+            "unknown": 0,
+            "video": 30,
+            "within15": 7
+          }
+        },
+        "threshold": 2.7764222662170734,
+        "visible": {
+          "covers": 39,
+          "first": 38,
+          "hit": 48,
+          "incorrect_first": 24,
+          "known": 123,
+          "mrr3": 0.3441734417344174,
+          "section": 48,
+          "shown": 62,
+          "suggested": 2,
+          "unknown": 18,
+          "video": 54,
+          "within15": 34
+        }
+      },
+      "triple-context": {
+        "by_kind": {
+          "en": {
+            "covers": 16,
+            "first": 14,
+            "hit": 16,
+            "incorrect_first": 9,
+            "known": 41,
+            "mrr3": 0.36585365853658536,
+            "section": 19,
+            "shown": 23,
+            "suggested": 0,
+            "unknown": 0,
+            "video": 19,
+            "within15": 12
+          },
+          "hi": {
+            "covers": 4,
+            "first": 4,
+            "hit": 4,
+            "incorrect_first": 1,
+            "known": 21,
+            "mrr3": 0.19047619047619047,
+            "section": 4,
+            "shown": 5,
+            "suggested": 0,
+            "unknown": 0,
+            "video": 4,
+            "within15": 4
+          },
+          "hinglish": {
+            "covers": 9,
+            "first": 8,
+            "hit": 9,
+            "incorrect_first": 2,
+            "known": 20,
+            "mrr3": 0.425,
+            "section": 9,
+            "shown": 10,
+            "suggested": 0,
+            "unknown": 0,
+            "video": 10,
+            "within15": 9
+          },
+          "visual": {
+            "covers": 12,
+            "first": 11,
+            "hit": 12,
+            "incorrect_first": 7,
+            "known": 41,
+            "mrr3": 0.2804878048780488,
+            "section": 13,
+            "shown": 18,
+            "suggested": 0,
+            "unknown": 0,
+            "video": 14,
+            "within15": 10
+          }
+        },
+        "by_teacher": {
+          "3Blue1Brown": {
+            "covers": 39,
+            "first": 35,
+            "hit": 39,
+            "incorrect_first": 18,
+            "known": 69,
+            "mrr3": 0.5362318840579711,
+            "section": 43,
+            "shown": 53,
+            "suggested": 0,
+            "unknown": 0,
+            "video": 45,
+            "within15": 33
+          },
+          "Purohit": {
+            "covers": 2,
+            "first": 2,
+            "hit": 2,
+            "incorrect_first": 1,
+            "known": 54,
+            "mrr3": 0.037037037037037035,
+            "section": 2,
+            "shown": 3,
+            "suggested": 0,
+            "unknown": 0,
+            "video": 2,
+            "within15": 2
+          }
+        },
+        "raw": {
+          "covers": 62,
+          "first": 51,
+          "hit": 63,
+          "incorrect_first": 72,
+          "known": 123,
+          "mrr3": 0.4579945799457994,
+          "section": 72,
+          "shown": 123,
+          "suggested": 18,
+          "unknown": 18,
+          "video": 84,
+          "within15": 51
+        },
+        "raw_by_teacher": {
+          "3Blue1Brown": {
+            "covers": 50,
+            "first": 42,
+            "hit": 50,
+            "incorrect_first": 27,
+            "known": 69,
+            "mrr3": 0.6618357487922706,
+            "section": 52,
+            "shown": 69,
+            "suggested": 0,
+            "unknown": 0,
+            "video": 56,
+            "within15": 45
+          },
+          "Purohit": {
+            "covers": 12,
+            "first": 9,
+            "hit": 13,
+            "incorrect_first": 45,
+            "known": 54,
+            "mrr3": 0.19753086419753085,
+            "section": 20,
+            "shown": 54,
+            "suggested": 0,
+            "unknown": 0,
+            "video": 28,
+            "within15": 6
+          }
+        },
+        "threshold": 2.62154327433608,
+        "visible": {
+          "covers": 41,
+          "first": 37,
+          "hit": 41,
+          "incorrect_first": 19,
+          "known": 123,
+          "mrr3": 0.3170731707317073,
+          "section": 45,
+          "shown": 56,
+          "suggested": 2,
+          "unknown": 18,
+          "video": 47,
+          "within15": 35
+        }
+      },
+      "two": {
+        "by_kind": {
+          "en": {
+            "covers": 16,
+            "first": 13,
+            "hit": 18,
+            "incorrect_first": 9,
+            "known": 41,
+            "mrr3": 0.3739837398373984,
+            "section": 19,
+            "shown": 22,
+            "suggested": 0,
+            "unknown": 0,
+            "video": 21,
+            "within15": 15
+          },
+          "hi": {
+            "covers": 7,
+            "first": 6,
+            "hit": 7,
+            "incorrect_first": 1,
+            "known": 21,
+            "mrr3": 0.30952380952380953,
+            "section": 7,
+            "shown": 7,
+            "suggested": 0,
+            "unknown": 0,
+            "video": 7,
+            "within15": 7
+          },
+          "hinglish": {
+            "covers": 7,
+            "first": 6,
+            "hit": 10,
+            "incorrect_first": 5,
+            "known": 20,
+            "mrr3": 0.4,
+            "section": 9,
+            "shown": 11,
+            "suggested": 0,
+            "unknown": 0,
+            "video": 11,
+            "within15": 6
+          },
+          "visual": {
+            "covers": 11,
+            "first": 10,
+            "hit": 13,
+            "incorrect_first": 11,
+            "known": 41,
+            "mrr3": 0.2804878048780488,
+            "section": 16,
+            "shown": 21,
+            "suggested": 0,
+            "unknown": 0,
+            "video": 18,
+            "within15": 11
+          }
+        },
+        "by_teacher": {
+          "3Blue1Brown": {
+            "covers": 40,
+            "first": 32,
+            "hit": 45,
+            "incorrect_first": 22,
+            "known": 69,
+            "mrr3": 0.5555555555555556,
+            "section": 47,
+            "shown": 54,
+            "suggested": 0,
+            "unknown": 0,
+            "video": 53,
+            "within15": 38
+          },
+          "Purohit": {
+            "covers": 1,
+            "first": 3,
+            "hit": 3,
+            "incorrect_first": 4,
+            "known": 54,
+            "mrr3": 0.05555555555555555,
+            "section": 4,
+            "shown": 7,
+            "suggested": 0,
+            "unknown": 0,
+            "video": 4,
+            "within15": 1
+          }
+        },
+        "raw": {
+          "covers": 54,
+          "first": 45,
+          "hit": 63,
+          "incorrect_first": 78,
+          "known": 123,
+          "mrr3": 0.4363143631436315,
+          "section": 72,
+          "shown": 123,
+          "suggested": 18,
+          "unknown": 18,
+          "video": 88,
+          "within15": 51
+        },
+        "raw_by_teacher": {
+          "3Blue1Brown": {
+            "covers": 44,
+            "first": 36,
+            "hit": 50,
+            "incorrect_first": 33,
+            "known": 69,
+            "mrr3": 0.6207729468599034,
+            "section": 51,
+            "shown": 69,
+            "suggested": 0,
+            "unknown": 0,
+            "video": 59,
+            "within15": 42
+          },
+          "Purohit": {
+            "covers": 10,
+            "first": 9,
+            "hit": 13,
+            "incorrect_first": 45,
+            "known": 54,
+            "mrr3": 0.2006172839506173,
+            "section": 21,
+            "shown": 54,
+            "suggested": 0,
+            "unknown": 0,
+            "video": 29,
+            "within15": 9
+          }
+        },
+        "threshold": 3.1085777977915043,
+        "visible": {
+          "covers": 41,
+          "first": 35,
+          "hit": 48,
+          "incorrect_first": 26,
+          "known": 123,
+          "mrr3": 0.33604336043360433,
+          "section": 51,
+          "shown": 61,
+          "suggested": 2,
+          "unknown": 18,
+          "video": 57,
+          "within15": 39
+        }
+      },
+      "two-context": {
+        "by_kind": {
+          "en": {
+            "covers": 16,
+            "first": 15,
+            "hit": 16,
+            "incorrect_first": 4,
+            "known": 41,
+            "mrr3": 0.3780487804878049,
+            "section": 17,
+            "shown": 19,
+            "suggested": 0,
+            "unknown": 0,
+            "video": 18,
+            "within15": 12
+          },
+          "hi": {
+            "covers": 4,
+            "first": 3,
+            "hit": 4,
+            "incorrect_first": 1,
+            "known": 21,
+            "mrr3": 0.16666666666666666,
+            "section": 4,
+            "shown": 4,
+            "suggested": 0,
+            "unknown": 0,
+            "video": 4,
+            "within15": 4
+          },
+          "hinglish": {
+            "covers": 9,
+            "first": 8,
+            "hit": 9,
+            "incorrect_first": 2,
+            "known": 20,
+            "mrr3": 0.425,
+            "section": 9,
+            "shown": 10,
+            "suggested": 0,
+            "unknown": 0,
+            "video": 10,
+            "within15": 7
+          },
+          "visual": {
+            "covers": 11,
+            "first": 9,
+            "hit": 11,
+            "incorrect_first": 8,
+            "known": 41,
+            "mrr3": 0.2398373983739837,
+            "section": 13,
+            "shown": 17,
+            "suggested": 0,
+            "unknown": 0,
+            "video": 15,
+            "within15": 9
+          }
+        },
+        "by_teacher": {
+          "3Blue1Brown": {
+            "covers": 38,
+            "first": 33,
+            "hit": 38,
+            "incorrect_first": 13,
+            "known": 69,
+            "mrr3": 0.5120772946859903,
+            "section": 40,
+            "shown": 46,
+            "suggested": 0,
+            "unknown": 0,
+            "video": 44,
+            "within15": 31
+          },
+          "Purohit": {
+            "covers": 2,
+            "first": 2,
+            "hit": 2,
+            "incorrect_first": 2,
+            "known": 54,
+            "mrr3": 0.037037037037037035,
+            "section": 3,
+            "shown": 4,
+            "suggested": 0,
+            "unknown": 0,
+            "video": 3,
+            "within15": 1
+          }
+        },
+        "raw": {
+          "covers": 66,
+          "first": 48,
+          "hit": 66,
+          "incorrect_first": 75,
+          "known": 123,
+          "mrr3": 0.456639566395664,
+          "section": 72,
+          "shown": 123,
+          "suggested": 18,
+          "unknown": 18,
+          "video": 85,
+          "within15": 53
+        },
+        "raw_by_teacher": {
+          "3Blue1Brown": {
+            "covers": 54,
+            "first": 42,
+            "hit": 54,
+            "incorrect_first": 27,
+            "known": 69,
+            "mrr3": 0.6859903381642513,
+            "section": 53,
+            "shown": 69,
+            "suggested": 0,
+            "unknown": 0,
+            "video": 59,
+            "within15": 46
+          },
+          "Purohit": {
+            "covers": 12,
+            "first": 6,
+            "hit": 12,
+            "incorrect_first": 48,
+            "known": 54,
+            "mrr3": 0.16358024691358022,
+            "section": 19,
+            "shown": 54,
+            "suggested": 0,
+            "unknown": 0,
+            "video": 26,
+            "within15": 7
+          }
+        },
+        "threshold": 2.9150840807873877,
+        "visible": {
+          "covers": 40,
+          "first": 35,
+          "hit": 40,
+          "incorrect_first": 15,
+          "known": 123,
+          "mrr3": 0.3035230352303523,
+          "section": 43,
+          "shown": 50,
+          "suggested": 1,
+          "unknown": 18,
+          "video": 47,
+          "within15": 32
+        }
+      },
+      "visual": {
+        "by_kind": {
+          "en": {
+            "covers": 12,
+            "first": 8,
+            "hit": 13,
+            "incorrect_first": 17,
+            "known": 41,
+            "mrr3": 0.2520325203252033,
+            "section": 17,
+            "shown": 25,
+            "suggested": 0,
+            "unknown": 0,
+            "video": 18,
+            "within15": 7
+          },
+          "hi": {
+            "covers": 3,
+            "first": 3,
+            "hit": 4,
+            "incorrect_first": 3,
+            "known": 21,
+            "mrr3": 0.15873015873015872,
+            "section": 4,
+            "shown": 6,
+            "suggested": 0,
+            "unknown": 0,
+            "video": 4,
+            "within15": 3
+          },
+          "hinglish": {
+            "covers": 6,
+            "first": 7,
+            "hit": 8,
+            "incorrect_first": 2,
+            "known": 20,
+            "mrr3": 0.36666666666666664,
+            "section": 6,
+            "shown": 9,
+            "suggested": 0,
+            "unknown": 0,
+            "video": 8,
+            "within15": 5
+          },
+          "visual": {
+            "covers": 13,
+            "first": 12,
+            "hit": 15,
+            "incorrect_first": 12,
+            "known": 41,
+            "mrr3": 0.3252032520325203,
+            "section": 17,
+            "shown": 24,
+            "suggested": 0,
+            "unknown": 0,
+            "video": 21,
+            "within15": 12
+          }
+        },
+        "by_teacher": {
+          "3Blue1Brown": {
+            "covers": 31,
+            "first": 28,
+            "hit": 37,
+            "incorrect_first": 29,
+            "known": 69,
+            "mrr3": 0.4613526570048309,
+            "section": 40,
+            "shown": 57,
+            "suggested": 0,
+            "unknown": 0,
+            "video": 46,
+            "within15": 25
+          },
+          "Purohit": {
+            "covers": 3,
+            "first": 2,
+            "hit": 3,
+            "incorrect_first": 5,
+            "known": 54,
+            "mrr3": 0.046296296296296294,
+            "section": 4,
+            "shown": 7,
+            "suggested": 0,
+            "unknown": 0,
+            "video": 5,
+            "within15": 2
+          }
+        },
+        "raw": {
+          "covers": 50,
+          "first": 39,
+          "hit": 58,
+          "incorrect_first": 84,
+          "known": 123,
+          "mrr3": 0.38346883468834686,
+          "section": 64,
+          "shown": 123,
+          "suggested": 18,
+          "unknown": 18,
+          "video": 80,
+          "within15": 40
+        },
+        "raw_by_teacher": {
+          "3Blue1Brown": {
+            "covers": 39,
+            "first": 32,
+            "hit": 45,
+            "incorrect_first": 37,
+            "known": 69,
+            "mrr3": 0.5458937198067633,
+            "section": 47,
+            "shown": 69,
+            "suggested": 0,
+            "unknown": 0,
+            "video": 54,
+            "within15": 32
+          },
+          "Purohit": {
+            "covers": 11,
+            "first": 7,
+            "hit": 13,
+            "incorrect_first": 47,
+            "known": 54,
+            "mrr3": 0.17592592592592593,
+            "section": 17,
+            "shown": 54,
+            "suggested": 0,
+            "unknown": 0,
+            "video": 26,
+            "within15": 8
+          }
+        },
+        "threshold": 2.7733049096172864,
+        "visible": {
+          "covers": 34,
+          "first": 30,
+          "hit": 40,
+          "incorrect_first": 34,
+          "known": 123,
+          "mrr3": 0.27913279132791324,
+          "section": 44,
+          "shown": 64,
+          "suggested": 1,
+          "unknown": 18,
+          "video": 51,
+          "within15": 27
+        }
+      },
+      "visual-context": {
+        "by_kind": {
+          "en": {
+            "covers": 15,
+            "first": 11,
+            "hit": 15,
+            "incorrect_first": 13,
+            "known": 41,
+            "mrr3": 0.30894308943089427,
+            "section": 18,
+            "shown": 24,
+            "suggested": 0,
+            "unknown": 0,
+            "video": 19,
+            "within15": 10
+          },
+          "hi": {
+            "covers": 4,
+            "first": 4,
+            "hit": 4,
+            "incorrect_first": 1,
+            "known": 21,
+            "mrr3": 0.19047619047619047,
+            "section": 4,
+            "shown": 5,
+            "suggested": 0,
+            "unknown": 0,
+            "video": 4,
+            "within15": 3
+          },
+          "hinglish": {
+            "covers": 7,
+            "first": 6,
+            "hit": 7,
+            "incorrect_first": 2,
+            "known": 20,
+            "mrr3": 0.325,
+            "section": 7,
+            "shown": 8,
+            "suggested": 0,
+            "unknown": 0,
+            "video": 8,
+            "within15": 7
+          },
+          "visual": {
+            "covers": 14,
+            "first": 9,
+            "hit": 14,
+            "incorrect_first": 12,
+            "known": 41,
+            "mrr3": 0.2682926829268293,
+            "section": 18,
+            "shown": 21,
+            "suggested": 0,
+            "unknown": 0,
+            "video": 19,
+            "within15": 11
+          }
+        },
+        "by_teacher": {
+          "3Blue1Brown": {
+            "covers": 37,
+            "first": 28,
+            "hit": 37,
+            "incorrect_first": 24,
+            "known": 69,
+            "mrr3": 0.4613526570048309,
+            "section": 41,
+            "shown": 52,
+            "suggested": 0,
+            "unknown": 0,
+            "video": 44,
+            "within15": 29
+          },
+          "Purohit": {
+            "covers": 3,
+            "first": 2,
+            "hit": 3,
+            "incorrect_first": 4,
+            "known": 54,
+            "mrr3": 0.043209876543209874,
+            "section": 6,
+            "shown": 6,
+            "suggested": 0,
+            "unknown": 0,
+            "video": 6,
+            "within15": 2
+          }
+        },
+        "raw": {
+          "covers": 62,
+          "first": 42,
+          "hit": 63,
+          "incorrect_first": 81,
+          "known": 123,
+          "mrr3": 0.41598915989159896,
+          "section": 72,
+          "shown": 123,
+          "suggested": 18,
+          "unknown": 18,
+          "video": 86,
+          "within15": 48
+        },
+        "raw_by_teacher": {
+          "3Blue1Brown": {
+            "covers": 47,
+            "first": 34,
+            "hit": 47,
+            "incorrect_first": 35,
+            "known": 69,
+            "mrr3": 0.5748792270531401,
+            "section": 49,
+            "shown": 69,
+            "suggested": 0,
+            "unknown": 0,
+            "video": 55,
+            "within15": 37
+          },
+          "Purohit": {
+            "covers": 15,
+            "first": 8,
+            "hit": 16,
+            "incorrect_first": 46,
+            "known": 54,
+            "mrr3": 0.21296296296296297,
+            "section": 23,
+            "shown": 54,
+            "suggested": 0,
+            "unknown": 0,
+            "video": 31,
+            "within15": 11
+          }
+        },
+        "threshold": 2.429567218028305,
+        "visible": {
+          "covers": 40,
+          "first": 30,
+          "hit": 40,
+          "incorrect_first": 28,
+          "known": 123,
+          "mrr3": 0.27777777777777773,
+          "section": 47,
+          "shown": 58,
+          "suggested": 2,
+          "unknown": 18,
+          "video": 50,
+          "within15": 31
+        }
+      }
+    },
+    "query_embeddings": {
+      "e5": "63749694543b6e84ea7b1bdb66daafa2e576d358e318058a5d2abd2ef544247b",
+      "gemma": "7849f3cd1e54152eae01fbbe92c54493fd9e1068f628d2d7a0859cf43b0c4bea"
+    },
+    "query_file": "82a27c868529a79382f014943d95a77f8bc7b3cf8fa8f229df2a53d93327ada6",
+    "repeat_queries": [],
+    "selection": {
+      "alternative": "frame-maximum",
+      "model": {
+        "full": {
+          "intercept": -13.193051558634181,
+          "weights": [
+            2.645010412095713,
+            -0.8372761711384981,
+            1.5995540465007738,
+            3.5432205474463214,
+            -0.5390396439423113,
+            0.23796780413194063,
+            6.984326925519823,
+            -0.6069456442697706,
+            0.6330983334418184,
+            0.17078678093530109
+          ]
+        },
+        "held": {
+          "gp-01": {
+            "intercept": -12.243336666294296,
+            "weights": [
+              1.9653002476736707,
+              -0.7450980169954284,
+              1.6104064570926069,
+              3.5196207571935596,
+              -0.5275792759613387,
+              0.24186098581359053,
+              5.954291195084634,
+              -0.571509128649979,
+              0.6540298535776838,
+              0.17606168697756278
+            ]
+          },
+          "gp-02": {
+            "intercept": -12.456663394655113,
+            "weights": [
+              2.6607877533930337,
+              -0.815801714236711,
+              1.6237315667938863,
+              2.532239802766034,
+              -0.5056546642164185,
+              0.22908415460890885,
+              6.941212618493152,
+              -0.6073871553877493,
+              0.6636985874645663,
+              0.17435962591636467
+            ]
+          },
+          "gp-03": {
+            "intercept": -13.137937753634533,
+            "weights": [
+              2.2781980330506837,
+              -0.7810891047460974,
+              1.6097970688137406,
+              4.014037783412826,
+              -0.534318234226519,
+              0.2323147730775581,
+              6.556931911409836,
+              -0.5759385375355901,
+              0.6156068421106682,
+              0.16864811283666536
+            ]
+          },
+          "gp-04": {
+            "intercept": -11.900594931014979,
+            "weights": [
+              2.8907001015119396,
+              -0.8058807306806818,
+              1.6345720759806062,
+              2.167840625347446,
+              -0.48933201706443347,
+              0.2781026352453727,
+              6.1805542657395085,
+              -0.5747688690776841,
+              0.6412838689798489,
+              0.1344348029053052
+            ]
+          },
+          "gp-05": {
+            "intercept": -12.504794827339015,
+            "weights": [
+              2.6122387421164794,
+              -0.7693354103042453,
+              1.6092423984816915,
+              3.062996929295496,
+              -0.43918084831092313,
+              0.284647970729818,
+              6.24927526986413,
+              -0.5946850572751771,
+              0.6860391095943349,
+              0.042533050025556914
+            ]
+          },
+          "gp-06": {
+            "intercept": -12.282150753289738,
+            "weights": [
+              2.992734006686238,
+              -0.7986555080042533,
+              1.6037110079918353,
+              2.2891795523316563,
+              -0.5177486633380282,
+              0.28644511638781905,
+              6.6416042739670855,
+              -0.5945115413404415,
+              0.646259486596579,
+              0.14277739335316703
+            ]
+          },
+          "threeblue-01": {
+            "intercept": -14.130722243189847,
+            "weights": [
+              2.936549024486391,
+              -0.8011202557022485,
+              1.5074338256364397,
+              4.284010429769888,
+              -0.5344043521370644,
+              0.22282890439745257,
+              7.315766482394447,
+              -0.604434265133157,
+              0.6433526280470938,
+              0.15995587952287424
+            ]
+          },
+          "threeblue-02": {
+            "intercept": -13.388066061721437,
+            "weights": [
+              2.200779906373712,
+              -0.8171193084398048,
+              1.5630389872625654,
+              4.0797183355505915,
+              -0.5423901447210375,
+              0.18271835025561647,
+              7.31696140156818,
+              -0.6022849525967537,
+              0.5519856269503749,
+              0.22374911663142488
+            ]
+          },
+          "threeblue-03": {
+            "intercept": -15.318400274506795,
+            "weights": [
+              1.981809395677894,
+              -0.7381183937733548,
+              1.5501718027211977,
+              5.561422154250781,
+              -0.5201933218740155,
+              0.18196727099892637,
+              8.354289180317448,
+              -0.6192455281367112,
+              0.6294563363375323,
+              0.13689421671413424
+            ]
+          },
+          "threeblue-04": {
+            "intercept": -13.711107112374798,
+            "weights": [
+              3.352384104657734,
+              -0.7917363393688168,
+              1.5264100561951877,
+              3.632511346089465,
+              -0.48455042525888103,
+              0.24594554778787991,
+              6.8984739483379025,
+              -0.5771000012242845,
+              0.6725378764621616,
+              0.11478163552859642
+            ]
+          },
+          "threeblue-05": {
+            "intercept": -13.380536895873703,
+            "weights": [
+              2.7650864341625123,
+              -0.7134951423215696,
+              1.4489345515864611,
+              3.67635085157916,
+              -0.647427165389578,
+              0.37838518562801154,
+              7.057740243152995,
+              -0.5747554303167046,
+              0.60683041451592,
+              0.12452411845827265
+            ]
+          },
+          "threeblue-06": {
+            "intercept": -13.81615874483706,
+            "weights": [
+              2.9851455051491103,
+              -0.7651351686843052,
+              1.4612214439913762,
+              4.127856643129478,
+              -0.5660108885524885,
+              0.2482660364036598,
+              7.137362344337418,
+              -0.5866287567577687,
+              0.5514718738825034,
+              0.17560852693788553
+            ]
+          }
+        }
+      },
+      "selected": "gemma",
+      "thresholds": {
+        "bm25": 22.63707871546562,
+        "board-maximum": 0.7690995335578918,
+        "board-quarter": 0.7392835021018982,
+        "e5": 0.8819332122802734,
+        "e5-context": 0.875734269618988,
+        "frame": 0.7552881240844727,
+        "frame-maximum": 0.7552881240844727,
+        "frame-quarter": 0.7314705848693848,
+        "gemma": 0.7392835021018982,
+        "gemma-context": 0.740564227104187,
+        "half": 3.281732076418461,
+        "half-context": 3.015080038762807,
+        "logistic": -0.7600595324197332,
+        "quarter": 2.91964918747583,
+        "quarter-context": 2.486678054247535,
+        "reviewed": 0.7494337558746338,
+        "short": 0.784149169921875,
+        "title-half": 0.7392835021018982,
+        "titled": 0.7410956025123596,
+        "triple": 2.7764222662170734,
+        "triple-context": 2.62154327433608,
+        "two": 3.1085777977915043,
+        "two-context": 2.9150840807873877,
+        "visual": 2.7733049096172864,
+        "visual-context": 2.429567218028305
+      }
+    },
+    "split": "dev",
+    "versus_gemma": {
+      "bm25": {
+        "delta": -0.3170731707317073,
+        "interval": [
+          -0.4065040650406504,
+          -0.2246376811594203
+        ],
+        "known": 123,
+        "losses": 42,
+        "recordings": 12,
+        "wins": 3
+      },
+      "board-maximum": {
+        "delta": -0.08943089430894309,
+        "interval": [
+          -0.17117117117117117,
+          -0.015503875968992248
+        ],
+        "known": 123,
+        "losses": 15,
+        "recordings": 12,
+        "wins": 4
+      },
+      "board-quarter": {
+        "delta": -0.11382113821138211,
+        "interval": [
+          -0.16312056737588654,
+          -0.06504065040650407
+        ],
+        "known": 123,
+        "losses": 15,
+        "recordings": 12,
+        "wins": 1
+      },
+      "e5": {
+        "delta": -0.37398373983739835,
+        "interval": [
+          -0.4782608695652174,
+          -0.25577825377397034
+        ],
+        "known": 123,
+        "losses": 48,
+        "recordings": 12,
+        "wins": 2
+      },
+      "e5-context": {
+        "delta": -0.36585365853658536,
+        "interval": [
+          -0.4700854700854701,
+          -0.25
+        ],
+        "known": 123,
+        "losses": 48,
+        "recordings": 12,
+        "wins": 3
+      },
+      "frame": {
+        "delta": -0.3170731707317073,
+        "interval": [
+          -0.4864864864864865,
+          -0.15833333333333333
+        ],
+        "known": 123,
+        "losses": 53,
+        "recordings": 12,
+        "wins": 14
+      },
+      "frame-maximum": {
+        "delta": 0.0,
+        "interval": [
+          -0.08943089430894309,
+          0.08547008547008547
+        ],
+        "known": 123,
+        "losses": 12,
+        "recordings": 12,
+        "wins": 12
+      },
+      "frame-quarter": {
+        "delta": -0.056910569105691054,
+        "interval": [
+          -0.12280701754385964,
+          0.0
+        ],
+        "known": 123,
+        "losses": 10,
+        "recordings": 12,
+        "wins": 3
+      },
+      "gemma": {
+        "delta": 0.0,
+        "interval": [
+          0.0,
+          0.0
+        ],
+        "known": 123,
+        "losses": 0,
+        "recordings": 12,
+        "wins": 0
+      },
+      "gemma-context": {
+        "delta": -0.024390243902439025,
+        "interval": [
+          -0.08771929824561403,
+          0.04065040650406504
+        ],
+        "known": 123,
+        "losses": 8,
+        "recordings": 12,
+        "wins": 5
+      },
+      "half": {
+        "delta": -0.22764227642276422,
+        "interval": [
+          -0.3721160944998154,
+          -0.1111111111111111
+        ],
+        "known": 123,
+        "losses": 35,
+        "recordings": 12,
+        "wins": 7
+      },
+      "half-context": {
+        "delta": -0.24390243902439024,
+        "interval": [
+          -0.38596491228070173,
+          -0.12877331002331024
+        ],
+        "known": 123,
+        "losses": 34,
+        "recordings": 12,
+        "wins": 4
+      },
+      "logistic": {
+        "delta": -0.17073170731707318,
+        "interval": [
+          -0.24324324324324326,
+          -0.10869565217391304
+        ],
+        "known": 123,
+        "losses": 24,
+        "recordings": 12,
+        "wins": 3
+      },
+      "quarter": {
+        "delta": -0.04878048780487805,
+        "interval": [
+          -0.11764705882352941,
+          0.015503875968992248
+        ],
+        "known": 123,
+        "losses": 11,
+        "recordings": 12,
+        "wins": 5
+      },
+      "quarter-context": {
+        "delta": -0.016260162601626018,
+        "interval": [
+          -0.08333333333333333,
+          0.045454545454545456
+        ],
+        "known": 123,
+        "losses": 10,
+        "recordings": 12,
+        "wins": 8
+      },
+      "reviewed": {
+        "delta": -0.08130081300813008,
+        "interval": [
+          -0.2028985507246377,
+          0.05555555555555555
+        ],
+        "known": 123,
+        "losses": 32,
+        "recordings": 12,
+        "wins": 22
+      },
+      "short": {
+        "delta": -0.10569105691056911,
+        "interval": [
+          -0.16666666666666666,
+          -0.04504504504504504
+        ],
+        "known": 123,
+        "losses": 15,
+        "recordings": 12,
+        "wins": 2
+      },
+      "title-half": {
+        "delta": -0.04065040650406504,
+        "interval": [
+          -0.08527131782945736,
+          0.008130081300813009
+        ],
+        "known": 123,
+        "losses": 6,
+        "recordings": 12,
+        "wins": 1
+      },
+      "titled": {
+        "delta": -0.06504065040650407,
+        "interval": [
+          -0.1282051282051282,
+          -0.007575757575757576
+        ],
+        "known": 123,
+        "losses": 10,
+        "recordings": 12,
+        "wins": 2
+      },
+      "triple": {
+        "delta": -0.17073170731707318,
+        "interval": [
+          -0.26666666666666666,
+          -0.10526315789473684
+        ],
+        "known": 123,
+        "losses": 23,
+        "recordings": 12,
+        "wins": 2
+      },
+      "triple-context": {
+        "delta": -0.22764227642276422,
+        "interval": [
+          -0.3425925925925926,
+          -0.13821138211382114
+        ],
+        "known": 123,
+        "losses": 30,
+        "recordings": 12,
+        "wins": 2
+      },
+      "two": {
+        "delta": -0.17073170731707318,
+        "interval": [
+          -0.225,
+          -0.12195121951219512
+        ],
+        "known": 123,
+        "losses": 22,
+        "recordings": 12,
+        "wins": 1
+      },
+      "two-context": {
+        "delta": -0.23577235772357724,
+        "interval": [
+          -0.34234234234234234,
+          -0.14393939393939395
+        ],
+        "known": 123,
+        "losses": 30,
+        "recordings": 12,
+        "wins": 1
+      },
+      "visual": {
+        "delta": -0.23577235772357724,
+        "interval": [
+          -0.37719298245614036,
+          -0.12696267696267727
+        ],
+        "known": 123,
+        "losses": 35,
+        "recordings": 12,
+        "wins": 6
+      },
+      "visual-context": {
+        "delta": -0.23577235772357724,
+        "interval": [
+          -0.37606837606837606,
+          -0.12318840579710146
+        ],
+        "known": 123,
+        "losses": 34,
+        "recordings": 12,
+        "wins": 5
+      }
+    }
+  },
+  "rows_sha256": "1dbb0b9341c2cd74636144d0ee998ebfa88d204194f1ed8de2b8ac6dcbfda4b8"
+}

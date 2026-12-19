@@ -1,0 +1,188 @@
+{
+  "aperture.0.explain": {
+    "quote": "A wider opening lets more light through in the same time.",
+    "steps": [
+      "Watch the blades swing apart as the bright centre grows.",
+      "A larger opening lets in more light each second, like a wider window.",
+      "So a wider opening brightens a photo without a longer wait."
+    ],
+    "topic": 0
+  },
+  "aperture.1.quiz": {
+    "answer": 2,
+    "choices": [
+      "f/11 gives the wider opening.",
+      "Both settings give equally wide openings.",
+      "f/5.6 gives the wider opening."
+    ],
+    "explanation": "The aperture number works like a fraction, so the smaller f-number gives the wider opening.",
+    "question": "You need a wider opening for a dim room. Your lens offers f/5.6 and f/11. Which setting should you choose?",
+    "quote": "The aperture number works like a fraction.",
+    "topic": 1
+  },
+  "baseline.1.explain": {
+    "quote": "The visible lengths become ten and twenty, so the taller bar looks twice as long.",
+    "steps": [
+      "Notice both bars start at 80, not zero.",
+      "From 80, the bars extend 10 and 20 units, making one look twice as long.",
+      "Start at zero and the bars look much closer in height."
+    ],
+    "topic": 1
+  },
+  "bearing.0.quiz": {
+    "answer": 1,
+    "choices": [
+      "The well, near the top edge",
+      "The temple, near the bottom edge",
+      "You cannot tell without a compass"
+    ],
+    "explanation": "North is wherever the arrow points. Here it points to the bottom edge, so the temple, near the bottom, is farther north.",
+    "question": "On a map, the north arrow points to the bottom edge. A well is near the top edge. A temple is near the bottom. Which is farther north?",
+    "quote": "Maps can be rotated, so the top edge need not point north.",
+    "topic": 0
+  },
+  "bearing.1.quiz": {
+    "answer": 0,
+    "choices": [
+      "Away from you",
+      "Towards you",
+      "To your left"
+    ],
+    "explanation": "An anticlockwise quarter turn moves the right side to the top, so east points up.",
+    "question": "Your map shows east to your right. Turn the map anticlockwise a quarter turn while you stay still. Where does the east arrow point now?",
+    "quote": "Turn the map clockwise by a quarter turn and east points down the page.",
+    "topic": 1
+  },
+  "bearing.2.explain": {
+    "quote": "turn the map until the line between them points the same way as it does on the ground.",
+    "steps": [
+      "Look at the line joining the two landmarks on the map.",
+      "Turn the map until each point faces its matching landmark.",
+      "Now every direction on the map matches the ground, not just this one."
+    ],
+    "topic": 2
+  },
+  "clouds.2.quiz": {
+    "answer": 2,
+    "choices": [
+      "Bright sunlight hides the vapour from view",
+      "Clouds only form when rain is falling",
+      "Water vapour is invisible until droplets form"
+    ],
+    "explanation": "Water vapour is invisible. When it turns into many tiny droplets, they scatter sunlight and a cloud becomes visible.",
+    "question": "The air is humid, but no droplets have formed. Why can you see straight through it?",
+    "quote": "The tiny droplets scatter sunlight, so together they make a cloud you can see.",
+    "topic": 2
+  },
+  "contours.0.quiz": {
+    "answer": 0,
+    "choices": [
+      "They are at the same height",
+      "The one drawn nearer the top of the page",
+      "The one closer to the hilltop"
+    ],
+    "explanation": "Every point along one contour line is at the same height. Where the points sit on the page or around the hill does not change that.",
+    "question": "Points A and B sit on the same contour line, on opposite sides of a hill. Which point is higher?",
+    "quote": "Every point along one contour line is at the same height.",
+    "topic": 0
+  },
+  "eclipse.1.explain": {
+    "quote": "When Earth sits between the Sun and Moon, the full Moon can travel through Earth's shadow.",
+    "steps": [
+      "Watch the small Moon slide into the shadow behind Earth.",
+      "Earth sits between the Sun and the Moon, blocking the sunlight.",
+      "A crescent Moon cannot pass through this shadow. It is on the wrong side."
+    ],
+    "topic": 1
+  },
+  "mirror.2.explain": {
+    "quote": "The two angles still match.",
+    "steps": [
+      "Watch both rays swing towards the guide line together.",
+      "Whatever the incoming angle, the reflected angle copies it.",
+      "Aim straight along the normal and the ray reflects straight back."
+    ],
+    "topic": 2
+  },
+  "phases.0.explain": {
+    "quote": "Even when we see a thin crescent, the whole Moon is still there.",
+    "steps": [
+      "Watch the bright surface narrow to a thin crescent.",
+      "The dark part is still there. It faces away from the Sun.",
+      "Like a ball beside one lamp, half stays lit whatever we see."
+    ],
+    "topic": 0
+  },
+  "phases.1.explain": {
+    "quote": "As the Moon orbits Earth, we see the sunlit half from different angles.",
+    "steps": [
+      "Watch the bright area grow from a sliver to almost a full circle.",
+      "The Sun keeps lighting half the Moon. Our viewing angle changes.",
+      "Like walking around a lamp-lit ball: its lit half shows more or less."
+    ],
+    "topic": 1
+  },
+  "phases.2.quiz": {
+    "answer": 2,
+    "choices": [
+      "Waxing, since crescents come before half Moons.",
+      "You cannot tell, since a half Moon can wax or wane.",
+      "Waning, since the bright part shrank between the two nights."
+    ],
+    "explanation": "Compare the two nights. The bright part went from half to a thin crescent, so it shrank. A shrinking bright part is waning.",
+    "question": "On Monday the Moon looks half lit. On Saturday it is a thin crescent. What is it doing?",
+    "quote": "When it shrinks, we call it waning.",
+    "topic": 2
+  },
+  "rain.0.explain": {
+    "quote": "The air cools as it rises and droplets can form on the side facing the wind.",
+    "steps": [
+      "Notice the air rising up the ridge's left side.",
+      "Rising air cools, and cooling lets droplets form.",
+      "Reverse the moist wind and the other slope gets the rising air."
+    ],
+    "topic": 0
+  },
+  "rain.1.explain": {
+    "quote": "When droplets grow large enough, some water falls as rain.",
+    "steps": [
+      "Notice rain falling on the windward slope.",
+      "As rain falls, the air crossing the ridge loses some of its water.",
+      "With smaller droplets, less water falls as rain and more moisture can cross the ridge."
+    ],
+    "topic": 1
+  },
+  "rates.0.quiz": {
+    "answer": 1,
+    "choices": [
+      "Group B, because 8 finishers is more",
+      "Group A, because 6 of 12 is a larger share",
+      "They had the same share, since both totals are even"
+    ],
+    "explanation": "Compare finishers with each group's size: 6/12 is 1/2, while 8/20 is 2/5. Group A had the higher share.",
+    "question": "In group A, 6 of 12 people finish a race. In group B, 8 of 20 finish. Which group has a higher finishing rate?",
+    "quote": "To compare how often people finished, we also need each group's size.",
+    "topic": 0
+  },
+  "rates.2.quiz": {
+    "answer": 2,
+    "choices": [
+      "The total number of participants in each group",
+      "The number of finishers in each group",
+      "The finishing rate in each group"
+    ],
+    "explanation": "Finishing rates compare finishers with each group’s size, which answers how likely a participant was to finish.",
+    "question": "Group A had 12 finishers out of 20. Group B had 18 out of 60. To compare how likely a participant was to finish, what should you compare?",
+    "quote": "Choose the measure that answers your question.",
+    "topic": 2
+  },
+  "shutter.1.explain": {
+    "quote": "A moving object travels farther while a long exposure is being taken.",
+    "steps": [
+      "Focus on the streak left by the moving point.",
+      "A longer exposure lets it travel farther, spreading its image more than a shorter exposure.",
+      "At the same speed, halving the exposure halves the distance the point travels."
+    ],
+    "topic": 1
+  }
+}
