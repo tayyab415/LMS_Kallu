@@ -132,6 +132,8 @@ function hiddenCourses(state) {
 
 export function today(state) {
   const m = metrics(state)
+  const ranked = state.nextCourses?.map(id=>m.courses.find(c=>c.id===id)).filter(Boolean) || []
+  const dashboardCourses = ranked.length ? ranked : m.courses.slice(0,3)
   const name = state.name ? ', '+e(state.name.split(/\s+/)[0]) : ''
   const greeting = m.courses.length ? 'Welcome back' : 'Welcome'
   const featured=!m.courses.length && state.interests.length && state.picks.length
@@ -142,7 +144,10 @@ export function today(state) {
     <div class="overview">${feature(state,m)}${summary(m)}</div>
     ${dueNow(state)}
     ${m.courses.length?`<section class="collection">${head('My courses',mainLink('courses','View all'))}
-      <div class="grid">${m.courses.slice(0,3).map(c=>card(c)).join('')}</div></section>`:''}
+      ${ranked.length?`<details class="course-order"><summary>${icon('info',16)} Why this order?</summary>
+        <p>Orbit uses the order you watched lessons and the time between visits. Each course keeps its own plan.
+          <a href="#profile">Manage activity in your profile</a></p></details>`:''}
+      <div class="grid">${dashboardCourses.map(c=>card(c)).join('')}</div></section>`:''}
     ${picks.length?`<section class="collection">${head(featured?'More courses':m.courses.length?'Recommended for you':'Explore courses',mainLink('explore','Browse all'))}
       <div class="grid">${picks.map(suggestion).join('')}</div></section>`:''}
     ${state.hidden.length?`<a class="text-link manage-hidden" href="#profile">Manage hidden suggestions (${state.hidden.length})</a>`:''}`
@@ -224,7 +229,7 @@ export function profile(state) {
       <h2>Personalise your courses</h2>
       <label class="field">Name<input name="name" autocomplete="given-name" maxlength="36" value="${e(state.name)}" placeholder="Your name"></label>
       <fieldset><legend>What interests you?</legend>${interestChoices(state)}</fieldset>
-      <label class="toggle"><input name="signals" type="checkbox" ${state.signals?'checked':''}><span>Use activity to tailor suggestions</span></label>
+      <label class="toggle"><input name="signals" type="checkbox" ${state.signals?'checked':''}><span>Use viewing history and time between visits to tailor suggestions</span></label>
       <p>Replays, transcripts and requests for help can guide suggestions. Turning this off clears these events. Your courses, time limits, answers and video progress stay saved.</p>
       <button type="submit" class="button primary">Save changes</button>
     </form>${hiddenCourses(state)}</div></div>`
