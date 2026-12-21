@@ -51,6 +51,17 @@ class Records:
                 correct INTEGER NOT NULL CHECK(correct IN (0,1)), detail TEXT NOT NULL,
                 PRIMARY KEY(learner,seq)
             ) WITHOUT ROWID""")
+            # Teacher decisions on prepared items, live classes and who attended them.
+            db.execute("CREATE TABLE IF NOT EXISTS reviews (key TEXT PRIMARY KEY, status TEXT NOT NULL, "
+                       "changes TEXT NOT NULL, reason TEXT NOT NULL, at REAL NOT NULL)")
+            db.execute("CREATE TABLE IF NOT EXISTS sessions (id TEXT PRIMARY KEY, title TEXT NOT NULL, "
+                       "course TEXT NOT NULL, start TEXT NOT NULL, minutes INTEGER NOT NULL, "
+                       "provider TEXT NOT NULL, join_url TEXT NOT NULL, created REAL NOT NULL, recording TEXT)")
+            db.execute("CREATE TABLE IF NOT EXISTS attendance (session TEXT NOT NULL, name TEXT NOT NULL, "
+                       "student TEXT, minutes INTEGER NOT NULL, joined TEXT NOT NULL, left TEXT NOT NULL)")
+            if "owner" not in [c[1] for c in db.execute("PRAGMA table_info(sessions)")]:
+                # Which browser's class a live session belongs to, as a hash of its base key.
+                db.execute("ALTER TABLE sessions ADD COLUMN owner TEXT")
         self.database.chmod(0o600)
 
     def get(self, token):
@@ -62,15 +73,15 @@ class Records:
             return _load(db,token)[1]
 
     @contextmanager
-    def edit(self, token, *, create=False):
+    def edit(self, token, *, create=False, sample=True):
         with closing(sqlite3.connect(self.database, timeout=5)) as db, db:
             db.execute("PRAGMA foreign_keys=ON")
             db.execute("BEGIN IMMEDIATE")
             old, data = _load(db,token)
             if create:
                 require(old is None)
-                data = new_record()
-            require(data is not None,"Refresh this page to start a new session.")
+                data = new_record(sample)
+            require(data is not None,"Refresh this page to start a new session.","session_missing")
             # Every answer is flat. Dismissing a review changes just its own row.
             migrated = old is not None and "attempts" not in json.loads(old)
             before = [a.copy() for a in data["attempts"]] if migrated else []

@@ -24,7 +24,8 @@ if __name__ == "__main__":
         marker.write_text("0")
         def clock():
             return time.time()+int(marker.read_text() or "0")
-        app=create_app(d,clock=clock)
+        # A known code lets the browser suite schedule a live class through the teacher API.
+        app=create_app(d,clock=clock,teacher_code="246810")
         server=make_server("127.0.0.1",0,app,threaded=True)
         t=threading.Thread(target=server.serve_forever,daemon=True)
         t.start()
@@ -33,6 +34,7 @@ if __name__ == "__main__":
             env["NODE_PATH"]=os.pathsep.join([str(ROOT/".local/tools/node_modules"),env.get("NODE_PATH","")])
             env["ORBIT_URL"]=f"http://127.0.0.1:{server.server_port}/"
             env["ORBIT_TEST_CLOCK"]=str(marker)
+            env["ORBIT_TEST_CODE"]="246810"
             script = ("explainers/learner-explainer/capture.cjs" if "--walkthrough" in sys.argv
                       else "tests/ui.cjs")
             sys.exit(subprocess.run(["node",script,*sys.argv[1:]],cwd=ROOT,env=env).returncode)

@@ -1,3 +1,5 @@
+import { t } from './i18n.js'
+
 export const $ = (selector, root = document) => root.querySelector(selector)
 export const $$ = (selector, root = document) => [...root.querySelectorAll(selector)]
 export const escape = value => String(value ?? '').replace(/[&<>"']/g,
@@ -5,19 +7,33 @@ export const escape = value => String(value ?? '').replace(/[&<>"']/g,
 export const capital = s => s[0].toUpperCase() + s.slice(1)
 export const time = n => {
   const s = Math.max(0, Math.floor(n || 0))
-  return `${Math.floor(s/60)}:${String(s%60).padStart(2, '0')}`
+  const m = Math.floor(s/60), pad = v => String(v).padStart(2, '0')
+  return s >= 3600 ? `${Math.floor(m/60)}:${pad(m%60)}:${pad(s%60)}` : `${m}:${pad(s%60)}`
 }
 export const duration = n => {
   const s = Math.round(n)
-  return [s>=60 && Math.floor(s/60)+' min', s%60 && (s%60)+' sec'].filter(Boolean).join(' ') || '0 sec'
+  if (s >= 3600) return [t('unit.hour',{n:Math.floor(s/3600)}), s%3600 >= 60 && t('unit.min',{n:Math.floor(s%3600/60)})].filter(Boolean).join(' ')
+  return [s>=60 && t('unit.min',{n:Math.floor(s/60)}), s%60 && t('unit.sec',{n:s%60})].filter(Boolean).join(' ') || t('unit.sec',{n:0})
 }
-export const courseArt = (course, cls='') => `<img class="art ${cls}" width="800" height="320" src="/assets/art/${course.id}.svg" alt="">`
+// A lecture course has no drawn cover, so it borrows the night-sky plate.
+export const courseArt = (course, cls='') => `<img class="art ${cls}" width="800" height="320" src="/assets/art/${course.kind==='lecture'?'stars':course.id}.svg" alt="">`
+// The moment strip: the lesson cut into its chapters. Blue is what has played, ink is the chapter cited.
+export const strip = (lesson, at=0, cited=null) => `<div class="strip" aria-hidden="true">${lesson.chapters.map((ch,i)=>
+  `<i ${i===cited?'class="cited" ':''}style="flex:${ch.end-ch.start}"><b style="width:${Math.max(0,Math.min(1,(at-ch.start)/(ch.end-ch.start)))*100}%"></b></i>`).join('')}</div>`
+// One track per lesson, sized by its length, so the bar and the count beside it agree.
+export const segments = c => `<div class="segments" aria-hidden="true">${c.lessons.map(l=>
+  `<div class="track" style="flex:${l.duration}"><i style="width:${Math.min(l.seconds/l.duration,1)*100}%"></i></div>`).join('')}</div>`
+export const chip = (kind, glyph, text) => `<span class="chip ${kind}">${icon(glyph,12)}${text}</span>`
+// One answer choice. The letter stays Latin in every language.
+export const option = (attr, n, text, pressed=false) => `<button class="option" aria-pressed="${pressed}" ${attr}="${n}">
+  <i lang="en">${String.fromCharCode(65+n)}</i><span>${escape(text)}</span></button>`
 export const findLesson = (state, id) => state.courses.flatMap(c => c.lessons).find(l => l.id === id)
 export const owner = (state, id) => state.courses.find(c => c.lessons.some(l => l.id === id))
 export const targetLesson = c => c.lessons.find(l => l.id === c.path[0])
-export const lessonStatus = l => l.result === false ? 'Revisit' :
-  l.kind === 'diagnostic' && l.result ? 'Checked' :
-  l.watched ? 'Watched' : l.seconds > 0 ? 'In progress' : 'New'
+// Returns a key. Show it with t('status.'+key).
+export const lessonStatus = l => l.result === false ? 'revisit' :
+  l.kind === 'diagnostic' && l.result ? 'checked' :
+  l.watched ? 'watched' : l.seconds > 0 ? 'progress' : 'new'
 
 const paths = {
   home:'M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1Z',
@@ -71,14 +87,24 @@ export function icon(name, size=20) {
     stroke-linecap="round" stroke-linejoin="round"><path d="${paths[name]}"/></svg>`
 }
 
+// The student this tab shows. The server refuses a change meant for another one.
+let shown
+export const showing = persona => { shown = persona }
 export async function api(path, payload, options={}) {
+  const headers = {...(payload === undefined ? {} : {'Content-Type':'application/json'}),
+    ...(shown === undefined ? {} : {'X-Orbit-Persona':shown})}
   const response = await fetch('/api/'+path, {
-    ...(payload === undefined ? {} : {method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify(payload)}),
-    ...options,
+    ...(payload === undefined ? {} : {method:'POST', body:JSON.stringify(payload)}),
+    headers, ...options,
   })
   const data = await response.json().catch(() => ({}))
-  if (!response.ok) throw Object.assign(new Error(data.error || 'Couldn’t save this time. Please try again.'),
-                                       {status:response.status})
+  if (!response.ok) {
+    // The server names each refusal with a code; the words come from the page's language.
+    const key = ['staff.error.','error.code.'].map(k => k+data.code).find(k => t(k) !== k)
+    if (data.code === 'persona_changed') window.dispatchEvent(new Event('orbit:persona'))
+    throw Object.assign(new Error(key ? t(key, data) : data.error || t('error.save')),
+      {status:response.status, code:data.code, wait:data.wait, known:Boolean(key)})
+  }
   return data
 }
 
@@ -88,7 +114,7 @@ export function toast(message, undo) {
   box.textContent = message
   if(undo) {
     const button=document.createElement('button')
-    button.textContent='Undo'
+    button.textContent=t('common.undo')
     button.onclick=()=>busy(button,undo)
     box.append(button)
   }
@@ -118,7 +144,7 @@ export function modal(content, cls='', onClose=null) {
 }
 export function modalTitle(title) {
   return `<div class="modal-head"><h2 id="dialog-title">${escape(title)}</h2>
-    <button type="button" class="icon-button" data-close aria-label="Close">${icon('close')}</button></div>`
+    <button type="button" class="icon-button" data-close aria-label="${t('common.close')}">${icon('close')}</button></div>`
 }
 export function dismiss() { if ($('#dialog').open) $('#dialog').close() }
 $('#dialog').addEventListener('click', e => {

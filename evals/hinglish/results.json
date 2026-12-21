@@ -1,0 +1,65 @@
+{
+ "probes": "evals/hinglish/probes.json",
+ "before": {
+  "en": {
+   "probes": 18,
+   "right_lesson": 17,
+   "right_chapter": 12,
+   "lesson_in_top3": 17,
+   "wrong_lesson": 0,
+   "nothing": 1
+  },
+  "hi": {
+   "probes": 18,
+   "right_lesson": 13,
+   "right_chapter": 11,
+   "lesson_in_top3": 14,
+   "wrong_lesson": 1,
+   "nothing": 4
+  },
+  "hinglish": {
+   "probes": 36,
+   "right_lesson": 17,
+   "right_chapter": 13,
+   "lesson_in_top3": 19,
+   "wrong_lesson": 3,
+   "nothing": 16
+  },
+  "absent": {
+   "probes": 6,
+   "silent": 6,
+   "shown": 0
+  }
+ },
+ "after": {
+  "en": {
+   "probes": 18,
+   "right_lesson": 17,
+   "right_chapter": 12,
+   "lesson_in_top3": 17,
+   "wrong_lesson": 0,
+   "nothing": 1
+  },
+  "hi": {
+   "probes": 18,
+   "right_lesson": 13,
+   "right_chapter": 11,
+   "lesson_in_top3": 14,
+   "wrong_lesson": 1,
+   "nothing": 4
+  },
+  "hinglish": {
+   "probes": 36,
+   "right_lesson": 23,
+   "right_chapter": 17,
+   "lesson_in_top3": 25,
+   "wrong_lesson": 4,
+   "nothing": 9
+  },
+  "absent": {
+   "probes": 6,
+   "silent": 5,
+   "shown": 1
+  }
+ }
+}

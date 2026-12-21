@@ -2,17 +2,21 @@
 from __future__ import annotations
 
 import argparse
+import hashlib
+import logging
 import re
 import secrets
 import subprocess
+import tempfile
 from threading import Thread
 import time
 from pathlib import Path
 
-from flask import Flask, g, jsonify, request, send_from_directory
+from flask import Flask, g, jsonify, request, send_file, send_from_directory
 
-from . import clips, learner, materials, practice, provider, review as reviews, tutor
-from .lookup import Library
+from . import clips, learner, live, materials, practice, provider, review as reviews, teacher, tutor
+from .hinglish import Search as Library, gloss
+from .lectures import load as load_lectures
 from .materials import BANK, LATER, RECHECKS
 from .storage import Records
 from .learner import COURSES, LESSONS, PARENT, ROOT, InputError, require
@@ -31,8 +35,34 @@ def find(index, key):
     return index[key]
 
 
+NO_PRACTICE = "There's no practice for this part yet."
+
+
+def language(data):
+    # Rows saved before languages existed are English.
+    return data.get("lang", "en") if data else "en"
+
+
+def still(lesson, topic, cache, src):
+    """One cached frame from late in the section, where the picture shows the finished idea."""
+    ch = lesson["chapters"][topic]
+    at = ch["start"] + .72 * (ch["end"] - ch["start"])
+    stat = src.stat()
+    key = hashlib.sha256(repr((src.name, stat.st_size, stat.st_mtime_ns, at)).encode()).hexdigest()
+    dest = cache / (key + ".jpg")
+    if not dest.exists():
+        cache.mkdir(parents=True, exist_ok=True)
+        with tempfile.TemporaryDirectory(dir=cache) as temp:
+            output = Path(temp) / "still.jpg"
+            subprocess.run(["ffmpeg", "-v", "error", "-nostdin", "-ss", str(at), "-i", str(src),
+                            "-frames:v", "1", "-q:v", "4", str(output)],
+                           capture_output=True, check=True, timeout=20)
+            output.replace(dest)
+    return f"/clips/{key}.jpg"
+
+
 def item_for(lesson, at, topic, kind, engine, *, another):
-    fallback = BANK[f"{lesson['id']}.{topic}.{kind}"]
+    fallback = BANK.get(f"{lesson['id']}.{topic}.{kind}")
     if engine:
         try:
             result = practice.extra(lesson, at, topic, kind, engine, retry=another)
@@ -49,10 +79,28 @@ def issue(data, lid, item, variant, counts, **details):
     pending[nonce]=dict(lesson=lid,item=item,variant=variant,counts=counts,**details)
     while len(pending)>8:
         del pending[next(iter(pending))]
-    return dict(id=nonce,question=item["question"],choices=item["choices"],counts=counts)
+    return dict(id=nonce,question=item["question"],choices=item["choices"],counts=counts,
+                lang=item.get("lang","en"))
 
 
-def create_app(storage=None, engine=None, *, clock=time.time, finder=None):
+def warm(finder, pack=None):
+    """Load the search model before the first question, for the short films and for each lecture."""
+    finder.warm()
+    for lesson in (l for c in pack.courses for l in c["lessons"]) if pack else ():
+        try:
+            pack.search(lesson["id"], "warm", until=lesson["duration"], k=1)
+        except Exception as exc:
+            logging.getLogger(__name__).warning("Lecture search unavailable (%s)", type(exc).__name__)
+
+
+def create_app(storage=None, engine=None, *, clock=time.time, finder=None, teacher_code=None,
+               lectures=None):
+    """lectures is an optional learning.lectures.Pack. Its courses exist for this app only."""
+    library = lectures.courses if lectures else []
+    # This app's catalogue: the shared one plus its own lecture courses.
+    COURSES = {**learner.COURSES, **{c["id"]: c for c in library}}
+    LESSONS = {**learner.LESSONS, **{l["id"]: l for c in library for l in c["lessons"]}}
+    PARENT = {**learner.PARENT, **{l["id"]: c["id"] for c in library for l in c["lessons"]}}
     app = Flask(__name__, static_folder=None)
     app.config.update(MAX_CONTENT_LENGTH=32768)
     folder = Path(storage or ROOT / ".local" / "orbit")
@@ -61,21 +109,58 @@ def create_app(storage=None, engine=None, *, clock=time.time, finder=None):
     cache = folder / "clips"
     search = Library() if finder is None else finder
 
+    def row(base, persona):
+        return base if persona == "asha" else f"{base}~{persona}"
+
+    def persona_of(data):
+        # Rows saved before personas existed: a sample row was always Asha.
+        return data.get("persona", "asha" if data["sample"] else "")
+
     def dashboard(data):
-        return learner.dashboard(data,clock())
+        view = learner.dashboard(data,clock(),content.single)
+        view["sessions"] = sessions([c["id"] for c in view["courses"] if c["enrolled"]])
+        base = g.token.split("~")[0]
+        for p in view["personas"]:
+            saved = records.get(row(base, p["id"]))
+            if saved:
+                # The language that student uses, and whether "Start fresh" has replaced them.
+                p.update(name=saved["name"] or p["name"], lang=language(saved),
+                         sample=persona_of(saved) == p["id"])
+        decided = content.saved()
+        for c in view["courses"]:
+            for l in c["lessons"]:
+                # What the learner can open per section. Nothing about the items themselves.
+                l["sections"] = content.sections(LESSONS[l["id"]], decided)
+        # A review whose question the teacher has withdrawn cannot be started, so it is not due.
+        view["review"]["due"] = [r for r in view["review"]["due"] if content.approved(
+            f"{r['lesson']}.{r['topic']}." + ("review" if r["lesson"] in learner.LESSONS else "quiz"), decided)]
+        return materials.state_text(view, view["lang"])
 
     @app.before_request
     def local_only():
+        g.library = learner.EXTRA.set(library)
         if not re.fullmatch(r"(?:localhost|127\.0\.0\.1)(?::\d{1,5})?", request.host):
-            return jsonify(error="Use the local app address."), 403
+            return jsonify(error="Use the local app address.", code="local_address"), 403
+        if re.fullmatch(r"/api/teacher/sessions/[^/]+/attendance", request.path):
+            # An attendance export is the one upload larger than a form.
+            request.max_content_length = 262144
         origin = request.headers.get("Origin")
         if (request.headers.get("Sec-Fetch-Site") == "cross-site" and request.method != "GET"
                 or origin and origin != request.host_url.rstrip("/")):
-            return jsonify(error="Open this lesson in the original tab."), 403
+            return jsonify(error="Open this lesson in the original tab.", code="original_tab"), 403
         if request.method == "POST" and not request.is_json:
-            return jsonify(error="The request could not be read."), 415
+            return jsonify(error="The request could not be read.", code="unreadable"), 415
         g.token = request.cookies.get(COOKIE)
         g.issue = False
+        # A tab says which student it is showing. If another tab switched student since,
+        # a change from this one would land on the wrong record.
+        shown = request.headers.get("X-Orbit-Persona")
+        if (shown is not None and request.method != "GET" and request.path.startswith("/api/")
+                and not request.path.startswith(("/api/teacher/", "/api/persona"))):
+            current = records.get(g.token)
+            if current is not None and shown != persona_of(current):
+                return jsonify(error="The student was changed in another tab. Reload to continue.",
+                               code="persona_changed"), 409
 
     @app.after_request
     def headers(response):
@@ -90,9 +175,21 @@ def create_app(storage=None, engine=None, *, clock=time.time, finder=None):
             response.headers["Cache-Control"] = "private, no-store"
         return response
 
+    @app.teardown_request
+    def forget_library(_):
+        if "library" in g:
+            learner.EXTRA.reset(g.pop("library"))
+
     @app.errorhandler(InputError)
     def bad(err):
-        return jsonify(error=str(err)), 400
+        return jsonify(error=str(err), code=err.code), err.status
+
+    # Registered after the guards above, so they apply to every teacher route.
+    # Lecture questions are drafts until a teacher approves them.
+    staff = teacher.register(app, records, teacher_code, clock, courses=library,
+                             drafts=lectures.items if lectures else None)
+    sessions = live.register(app, staff, records, clock)
+    content = staff.content
 
     @app.get("/")
     def home():
@@ -104,16 +201,29 @@ def create_app(storage=None, engine=None, *, clock=time.time, finder=None):
 
     @app.get("/media/<lesson>.<extension>")
     def video(lesson, extension):
-        if lesson not in LESSONS or extension not in ("mp4", "vtt"):
+        # Hindi captions are optional files named <lesson>.hi.vtt.
+        lid, _, tag = lesson.partition(".")
+        if lid not in LESSONS or (tag, extension) not in (("", "mp4"), ("", "vtt"), ("hi", "vtt")):
             return "", 404
         return send_from_directory(ROOT / "media", f"{lesson}.{extension}", conditional=True,
                                    mimetype="text/vtt" if extension == "vtt" else "video/mp4")
 
-    @app.get("/clips/<key>.mp4")
-    def explanation(key):
-        if not re.fullmatch(r"[a-f0-9]{64}", key):
+    @app.get("/lectures/<lesson>/<name>")
+    def lecture_file(lesson, name):
+        # Only the video and caption files the pack lists for that lesson.
+        try:
+            path = lectures.file(lesson, name)
+        except (AttributeError, FileNotFoundError):
             return "", 404
-        return send_from_directory(cache, key + ".mp4", mimetype="video/mp4", conditional=True)
+        return send_file(path, conditional=True,
+                         mimetype="text/vtt" if name.endswith(".vtt") else "video/mp4")
+
+    @app.get("/clips/<key>.<extension>")
+    def explanation(key, extension):
+        if not re.fullmatch(r"[a-f0-9]{64}", key) or extension not in ("mp4", "jpg"):
+            return "", 404
+        return send_from_directory(cache, f"{key}.{extension}", conditional=True,
+                                   mimetype="video/mp4" if extension == "mp4" else "image/jpeg")
 
     @app.get("/api/state")
     def state():
@@ -135,7 +245,7 @@ def create_app(storage=None, engine=None, *, clock=time.time, finder=None):
         options={"preview":True} if preview else {}
         require(isinstance(phrase,str) and 2<=len(phrase.strip()) and len(phrase)<=180
                 and all(ch.isprintable() or ch.isspace() or ch in "\u200c\u200d" for ch in phrase),
-                "Try a short description of the idea or picture.")
+                "Try a short description of the idea or picture.", "search_input")
         if "lesson" in params or "at" in params:
             lesson=find(LESSONS,params.get("lesson"))
             lid=lesson["id"]
@@ -146,11 +256,31 @@ def create_app(storage=None, engine=None, *, clock=time.time, finder=None):
             saved=data["progress"].get(lid,{})
             reached=saved.get("reached",saved.get("position",0))
             require(at<=reached+.001,
-                    "Pause again after your progress saves.")
+                    "Pause again after your progress saves.", "save_first")
             eligible=tutor.available(lesson,min(at,reached))
-            hits=search.within(phrase.strip(),lid,eligible,**options) if eligible else []
+            if lid not in learner.LESSONS:
+                # A lecture is searched by caption passage, and only up to the pause.
+                until=min(at,reached)
+                try:
+                    # Captions are English, so a Roman-Hindi question is searched by its English words.
+                    found=lectures.search(lid,gloss(phrase)or phrase.strip(),until=until)
+                except Exception as exc:
+                    # As in lookup.py: an encoder error can carry the phrase, so log its type only.
+                    logging.getLogger(__name__).warning("Lecture search unavailable (%s)",type(exc).__name__)
+                    found=None
+                hits=found and [
+                    dict(lesson=lid,start=h["start"],end=h["end"],text=h["text"],lang="en",
+                         topic=next(i for i,ch in enumerate(lesson["chapters"])
+                                    if h["start"]<ch["end"] or ch is lesson["chapters"][-1]))
+                    for h in found if h["end"]<=until]
+            else:
+                hits=search.within(phrase.strip(),lid,eligible,**options) if eligible else []
         else:
             hits=search.search(phrase.strip(),**options)
+        lang=language(records.get(g.token))
+        for h in hits or []:
+            if "preview" in h:
+                h["preview"]=materials.preview_text(LESSONS[h["lesson"]],h["topic"],h["preview"],lang)
         return jsonify(available=hits is not None, hits=hits or [])
 
     @app.post("/api/suggestion")
@@ -168,28 +298,61 @@ def create_app(storage=None, engine=None, *, clock=time.time, finder=None):
             learner.set_preferences(data, params)
         return jsonify(dashboard(data))
 
+    @app.post("/api/persona")
+    def persona():
+        params = body()
+        chosen, restore = params.get("id"), params.get("restore", False)
+        require(type(chosen) is str and chosen in learner.SAMPLES and type(restore) is bool)
+        require(records.get(g.token) is not None, "Refresh this page to start a new session.", "session_missing")
+        target = row(g.token.split("~")[0], chosen)
+        if records.get(target) is None:
+            with records.edit(target, create=True, sample=chosen):
+                pass
+        elif restore:
+            # Bring the sample student back after "Start fresh". The row's own history is replaced.
+            with records.edit(target) as data:
+                data.clear()
+                data.update(learner.new_record(chosen), epoch=secrets.token_urlsafe(12))
+        g.token = target
+        g.issue = True
+        return jsonify(dashboard(records.get(target)))
+
+    @app.post("/api/language")
+    def set_language():
+        lang = body().get("lang")
+        require(lang in ("en", "hi"))
+        with records.edit(g.token) as data:
+            data["lang"] = lang
+        return jsonify(dashboard(data))
+
     @app.post("/api/reset")
     def reset():
         require(body().get("confirm") is True)
+        # Only this row. The other seeded student keeps their history.
         with records.edit(g.token) as data:
-            signals = data["signals"]
+            kept = dict(signals=data["signals"], lang=language(data))
             data.clear()
-            data.update(learner.new_record(sample=False), signals=signals, epoch=secrets.token_urlsafe(12))
+            data.update(learner.new_record(sample=False), **kept, epoch=secrets.token_urlsafe(12))
         return jsonify(dashboard(data))
 
     @app.get("/api/entry/<course>")
     def entry(course):
         c = find(COURSES, course)
+        lang = language(records.get(g.token))
         return jsonify([{"id":l["id"], "title":l["title"],
                          "question":l["diagnostic"]["question"], "choices":l["diagnostic"]["choices"]}
-                        for l in c["lessons"]])
+                        for l in (materials.lesson_text(l, lang) for l in c["lessons"])
+                        if "diagnostic" in l])
 
     @app.post("/api/path")
     def tailor():
         params = body()
         c = find(COURSES, params.get("course"))
         with records.edit(g.token) as data:
-            results = learner.set_path(data, c, params.get("budget"), params.get("answers", {}))
+            results = learner.set_path(data, c, params.get("budget"), params.get("answers", {}), clock())
+            for r in results:
+                r["explanation"] = materials.lesson_text(
+                    LESSONS[r["lesson"]], language(data))["diagnostic"]["explanation"]
         return jsonify(results=results, state=dashboard(data))
 
     @app.post("/api/view")
@@ -217,58 +380,85 @@ def create_app(storage=None, engine=None, *, clock=time.time, finder=None):
         require(kind in ("quiz", "explain") and learner.numeric(at) and 0 <= at <= lesson["duration"]+.5)
         topic = params.get("topic")
         fresh = params.get("fresh", False)
-        require(type(fresh) is bool and "example" not in params)
+        wants_video = params.get("video", True)
+        require(type(fresh) is bool and type(wants_video) is bool and "example" not in params)
         with records.edit(g.token) as data:
             require(PARENT[lid] in data["enrolled"])
             epoch = data["epoch"]
             saved = data["progress"].get(lid,{})
             reached = saved.get("reached",saved.get("position",0))
             require(at <= reached+.05,
-                    "Return to the lesson and pause again after your progress saves.")
+                    "Return to the lesson and pause again after your progress saves.", "save_first")
             # Tolerate small clock differences, but never give a model or a quiz
             # access to an interval beyond the saved position or the actual pause.
             at = min(at,reached)
             previous = {learner.topic_of(a) for a in data["attempts"]
                         if a["lesson"] == lid and a["kind"]=="practice"}
             if kind == "quiz" and "topic" not in params:
+                # Choose among the sections whose question the teacher has approved.
+                ready = [i for i in tutor.available(lesson,at) if content.approved(f"{lid}.{i}.quiz")]
                 gaps = [i for (lesson_id,i),a in learner.checks(data).items()
-                        if lesson_id==lid and not a["correct"] and i in tutor.available(lesson,at)
+                        if lesson_id==lid and not a["correct"] and i in ready
                         and len(learner.variants_seen(data,lid,i))<2]
                 topic = gaps[-1] if gaps else tutor.select_topic(lesson, at, data["activity"], previous)
+                if topic not in ready and ready:
+                    topic = ready[-1]
             ch = tutor.source(lesson, at, topic)
-            require(ch is not None, "Finish this part of the lesson first.")
-            chapter = lesson["chapters"][topic]
+            require(ch is not None, "Finish this part of the lesson first.", "not_reached")
+            lang = language(data)
+            # Approved items only, with the teacher's edits.
+            prepared = content.item("study", f"{lid}.{topic}.{kind}", lang)
+            chapter = materials.lesson_text(lesson, lang)["chapters"][topic]
             if kind == "explain":
                 learner.record_event(data, lid, "explain", chapter["start"])
             else:
                 learner.record_event(data, lid, "help", at)
             seen = learner.variants_seen(data,lid,topic)
             needs_check = not learner.checks(data).get((lid,topic), {}).get("correct")
+            # One question to serve: a lecture section, or a follow-up the teacher has withdrawn.
+            single = content.single(lid, topic)
         # The first question has an edited, checked answer key. An on-demand
         # variant is extra practice and cannot steer the learner's path.
-        item, live = item_for(lesson, at, topic, kind, engine if fresh else None,
+        # Lecture sections serve their teacher-approved item only, never one made on demand.
+        lecture = lid not in learner.LESSONS
+        item, live = item_for(lesson, at, topic, kind, engine if fresh and not lecture else None,
                               another=topic in previous)
         common = dict(topic=topic, title=chapter["title"], start=chapter["start"], live=live,
-                      canCreate=engine is not None and (not fresh or live))
+                      canCreate=engine is not None and not lecture and (not fresh or live))
+        if not live:
+            item = prepared
         if kind == "explain":
+            video = image = None
+            # The rendered clip cannot draw Devanagari, so Hindi gets the step cards alone.
+            if wants_video and lang != "hi" and not lecture:
+                try:
+                    key = clips.clip(lesson, topic, item["steps"], cache, live=live)
+                    video = f"/clips/{key}.mp4"
+                except (OSError, subprocess.SubprocessError, ValueError):
+                    # The same three steps are readable when the encoder is unavailable.
+                    pass
             try:
-                key = clips.clip(lesson, topic, item["steps"], cache, live=live)
-                video = f"/clips/{key}.mp4"
-            except (OSError, subprocess.SubprocessError, ValueError):
-                # The same three steps are readable when the encoder is unavailable.
-                video = None
-            return jsonify(**common, steps=item["steps"], quote=item["quote"], video=video,
-                           fallback=fresh and not live)
+                image = still(lesson, topic, cache, lectures.file(lid, lesson["media"]) if lecture
+                              else ROOT / "media" / (lid + ".mp4"))
+            except (OSError, subprocess.SubprocessError):
+                pass
+            return jsonify(**common, end=chapter["end"], visual=chapter["visual"], image=image,
+                           steps=item["steps"], quote=item["quote"], video=video,
+                           lang=item.get("lang","en"), fallback=fresh and not live)
         variant = 0
-        if seen == {0} and not fresh and needs_check:
+        # With one question, a second request repeats it without credit.
+        if seen == {0} and not fresh and needs_check and not single:
             variant = 1
-            item = RECHECKS[f"{lid}.{topic}.quiz"]
+            item = content.item("recheck", f"{lid}.{topic}.quiz", lang)
+        # The prepared item as approved now. The answer is refused if the teacher changes it meanwhile.
+        key = f"{lid}.{topic}." + ("recheck" if variant else "quiz")
+        served = {} if live else dict(key=key, stamp=content.stamp(key))
         with records.edit(g.token) as data:
             require(PARENT[lid] in data["enrolled"])
-            require(data["epoch"] == epoch, "Your profile changed. Start a new check.")
+            require(data["epoch"] == epoch, "Your profile changed. Start a new check.", "profile_changed")
             counts = not fresh and variant not in learner.variants_seen(data,lid,topic)
-            q=issue(data,lid,item,variant,counts,fallback=fresh and not live)
-        return jsonify(**common,**q,followUp=bool(variant))
+            q=issue(data,lid,item,variant,counts,fallback=fresh and not live,**served)
+        return jsonify(**common,**q,followUp=bool(variant),single=single)
 
     @app.post("/api/later")
     def later():
@@ -278,19 +468,22 @@ def create_app(storage=None, engine=None, *, clock=time.time, finder=None):
         i=params.get("topic")
         action=params.get("action","start")
         require(type(i) is int and 0<=i<len(lesson["chapters"]) and action in ("start","hint","snooze"))
-        chapter=lesson["chapters"][i]
         ref=reviews.topic_id(lid,i)
         with records.edit(g.token) as data:
             now=clock()
+            lang=language(data)
+            chapter=materials.lesson_text(lesson,lang)["chapters"][i]
             due=reviews.schedule(data,now).get((lid,i))
             require(PARENT[lid] in data["enrolled"] and due,
-                    "This review is no longer due. Refresh to see what’s ready.")
+                    "This review is no longer due. Refresh to see what’s ready.", "review_closed")
             if action=="hint":
                 data.setdefault("hints",{})[ref]=True
                 return jsonify(text=chapter["text"],start=chapter["start"],end=chapter["end"])
             if action=="start":
-                item=LATER[ref+".quiz"]
-                q=issue(data,lid,item,2,True,due=list(due))
+                # A lecture section's one approved question also serves as its review.
+                item=content.item("later" if lid in learner.LESSONS else "study",ref+".quiz",lang)
+                key=ref+(".review" if lid in learner.LESSONS else ".quiz")
+                q=issue(data,lid,item,2,True,due=list(due),key=key,stamp=content.stamp(key))
                 return jsonify(**q,topic=i,title=chapter["title"],start=chapter["start"],
                                hint=chapter["text"] if data.get("hints",{}).get(ref) else None)
             data.setdefault("snooze",{})[ref]=now+reviews.DELAY
@@ -301,7 +494,8 @@ def create_app(storage=None, engine=None, *, clock=time.time, finder=None):
         params = body()
         lesson = find(LESSONS, params.get("lesson"))
         with records.edit(g.token) as data:
-            learner.close_review(data,lesson["id"],params.get("topic"))
+            topic = params.get("topic")
+            learner.close_review(data,lesson["id"],topic,content.single(lesson["id"],topic))
         return jsonify(dashboard(data))
 
     @app.post("/api/check")
@@ -312,9 +506,14 @@ def create_app(storage=None, engine=None, *, clock=time.time, finder=None):
         with records.edit(g.token) as data:
             pending = data["pending"]
             key = params.get("id")
-            require(type(key) is str and key in pending, "This check has closed. Start a new one.")
+            require(type(key) is str and key in pending, "This check has closed. Start a new one.", "check_closed")
             task = pending.pop(key)
-            lesson, item = LESSONS[task["lesson"]], task["item"]
+            lesson, item = find(LESSONS, task["lesson"]), task["item"]
+            # A question the teacher rejected or reworded after it was shown earns nothing.
+            require("key" not in task or content.stamp(task["key"]) == task["stamp"],
+                    "Your teacher has changed this question. Start a new check.", "item_withdrawn")
+            # The answer is kept with its wording in the teacher's language.
+            wording = content.look(task["key"])[0] if "key" in task else item
             ok = item["answer"] == choice
             lid=lesson["id"]
             topic=item["topic"]
@@ -329,17 +528,18 @@ def create_app(storage=None, engine=None, *, clock=time.time, finder=None):
             used_hint=False
             if variant==2:
                 due=reviews.schedule(data,now).get((lid,topic))
-                require(due and list(due)==task.get("due"), "This review has closed. Refresh your profile.")
+                require(due and list(due)==task.get("due"), "This review has closed. Refresh your profile.",
+                        "review_closed")
                 used_hint=data.get("hints",{}).pop(ref,False)
                 data.get("snooze",{}).pop(ref,None)
                 counts=True
                 learner.record_answer(data,lesson,ok,"later",topic=topic,variant=2,when=now,
-                                      choice=choice,hint=used_hint)
+                                      choice=choice,hint=used_hint,item=wording)
             elif counts:
                 learner.record_answer(data,lesson,ok,"practice",topic=topic,variant=variant,
-                                      when=now,choice=choice)
+                                      when=now,choice=choice,item=wording)
                 if not ok:
-                    feedback=materials.note(lid,topic,variant,choice)
+                    feedback=content.note(lid,topic,variant,choice,language(data))
             elif task.get("fallback") and not seen:
                 # A fallback requested before the first check has now shown its
                 # key. A different question is still available for credit.
@@ -347,8 +547,9 @@ def create_app(storage=None, engine=None, *, clock=time.time, finder=None):
         return jsonify(correct=ok, answer=item["answer"], explanation=item["explanation"],
                        choiceFeedback=feedback, hintUsed=used_hint,
                        evidence=dict(lesson=lid,start=ch["start"],end=ch["end"]),
-                       quote=item["quote"],counts=counts,
-                       canRetry=len(learner.variants_seen(data,lid,topic))<2,
+                       quote=item["quote"],counts=counts,lang=item.get("lang","en"),
+                       # Another question exists only when the follow-up is there to serve.
+                       canRetry=len(learner.variants_seen(data,lid,topic))<2 and not content.single(lid,topic),
                        state=dashboard(data))
     return app
 
@@ -359,6 +560,10 @@ def main():
     p.add_argument("--storage", type=Path)
     p.add_argument("--live", action="store_true", help="Generate new help on demand with a finite call allowance.")
     p.add_argument("--opencode", action="store_true", help="Also look for the local OpenCode API key.")
+    p.add_argument("--teacher-code", type=lambda s: re.fullmatch(r"\d{6}", s)[0],
+                   help="Six digits for the teacher view. Random when omitted.")
+    p.add_argument("--no-lectures", action="store_true",
+                   help="Leave out the local lecture library in .local/lectures.")
     p.add_argument("--limit", type=int, default=40, help="Maximum model requests for this server process.")
     args = p.parse_args()
     engine = None
@@ -368,11 +573,16 @@ def main():
         except provider.ModelError:
             print("No API key available. Using the prepared study set.")
     finder = Library()
-    app = create_app(args.storage, engine, finder=finder)
+    code = args.teacher_code or teacher.new_code()
+    pack = None if args.no_lectures else load_lectures(ROOT / ".local" / "lectures")
+    app = create_app(args.storage, engine, finder=finder, teacher_code=code, lectures=pack)
+    if pack:
+        print(f"Lecture library: {sum(len(c['lessons']) for c in pack.courses)} lectures")
+    print(f"Teacher view: http://127.0.0.1:{args.port}/teacher  (code {code})")
     # Avoid a multi-second model load on the first search. Browsing stays available
     # during startup and no recording or learner data is needed to initialise it.
     if (ROOT / ".local/gemma/onnx/model_q4.onnx_data").is_file():
-        Thread(target=finder.warm, name="local-search", daemon=True).start()
+        Thread(target=warm, args=(finder, pack), name="local-search", daemon=True).start()
     app.run(host="127.0.0.1", port=args.port, debug=False, threaded=True)
 
 
