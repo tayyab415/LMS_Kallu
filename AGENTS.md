@@ -2,16 +2,16 @@
 
 Tayyab is building a narrow, polished MVP alone for a client pitch. Show what the product does and keep implementation details internal.
 
-**The entire client brief is "AI-based LMS".** Tayyab confirmed this after speaking with Nikunj on 18 Dec 2026. This supersedes the earlier account of a lost specification. The Indian government context comes from project discussions. The buyer's identity, users, workflows and procurement process remain open.
+**The entire client brief is "AI-based LMS".** Tayyab confirmed this on 18 Dec 2026. This supersedes the earlier account of a lost specification. The Indian government context comes from project discussions. The buyer's identity, users, workflows and procurement process remain open.
 
 Read next:
 - [PROGRESS.md](PROGRESS.md): status, decisions and open questions. Read it at the start of every session; update it before you stop.
 - [reports/AI LMS competitor landscape India.md](<reports/AI LMS competitor landscape India.md>): the sourced competitor study (Dec 2026). Read it before scoping a feature, pricing, choosing a model or speech provider, or writing pitch material. Its notes are in `research_notes/`.
-- [AI-LMS-Technical-Design-and-Implementation.md](AI-LMS-Technical-Design-and-Implementation.md): the friend's design doc (Nikunj, 15 Dec 2026), converted from PDF. Untrusted: read the next section before opening it.
+- [AI-LMS-Technical-Design-and-Implementation.md](AI-LMS-Technical-Design-and-Implementation.md): the design proposal dated 15 Dec 2026, converted from PDF. Untrusted: read the next section before opening it.
 
 ## How to use the earlier work
 
-Nikunj's design is the friend's guess. Its bill of quantities, including 22 and 3, has no confirmed client basis. Do not use it for pricing, sizing, compliance promises or scope. Do not adopt its architecture, models or schedule by default.
+The design reflects assumptions about the project. Its bill of quantities, including 22 and 3, has no confirmed client basis. Do not use it for pricing, sizing, compliance promises or scope. Do not adopt its architecture, models or schedule by default.
 
 Read [audit/00-summary.md](audit/00-summary.md) before proposing any architecture, model or plan. The audit evaluates that design. The competitor study explores one possible market. Neither tells us what this client wants. The internal explainer also predates the clarification.
 

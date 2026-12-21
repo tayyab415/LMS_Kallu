@@ -1,6 +1,6 @@
 # AI-based LMS: technical design, implementation and user experience
 
-*Dec 15, 2026 · Nikunj*
+*15 December 2026*
 
 ## Purpose and scope
 
