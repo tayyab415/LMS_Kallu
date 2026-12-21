@@ -1,0 +1,151 @@
+/* Orbit design tokens (light theme). Learner and teacher styles reference only these.
+   Direction: "Achromatic ledger" on a no-sidebar shell. The chrome is ink on a blue-grey ground,
+   the course art and the film carry the colour, and one blue marks the learner's place.
+   Names do not collide with the old variables in base.css, so both can load during the move.
+   Contrast ratios are WCAG 2.x, computed from these hex values (fg on bg). */
+
+:root {
+  color-scheme: light;
+
+  /* Surfaces */
+  --c-ground: #f3f5f8;        /* page */
+  --c-surface: #ffffff;       /* cards, panels, inputs, header */
+  --c-raised: #e9edf2;        /* secondary buttons, tracks, neutral chips, the selected row. 1.18:1 on surface */
+  --c-border: #dde2e9;        /* card and panel edge. 1.30:1 on surface, 1.19:1 on ground (decorative) */
+  --c-rule: #ebeef3;          /* row rules inside a card. 1.16:1 on surface (decorative) */
+  --c-control: #6f7887;       /* input, select and checkbox boundary. 4.46:1 surface, 4.08:1 ground, 3.79:1 raised (needs 3:1) */
+
+  /* Text */
+  --c-text: #111723;          /* 17.94:1 surface, 16.42:1 ground, 15.26:1 raised */
+  --c-muted: #566072;         /* 6.34:1 surface, 5.81:1 ground, 5.39:1 raised, 5.41:1 data-tint */
+
+  /* The one filled action per screen, and every selected state, is ink */
+  --c-primary: #111723;       /* white label 17.94:1 */
+  --c-primary-hover: #2b3342; /* white label 12.69:1 */
+  --c-on-primary: #ffffff;
+
+  /* The one hue: the learner's place. Played time, progress fills, the current lesson,
+     the current transcript line, the source quote. Never a button fill, never nav. */
+  --c-data: #1d5fbf;          /* 6.10:1 surface, 5.59:1 ground, 5.19:1 raised (as a fill on a track) */
+  --c-data-tint: #e4eefb;     /* ground of the current cue and the quoted source. text 15.31:1, muted 5.41:1, data 5.21:1 */
+  --c-focus: #1d5fbf;         /* focus ring. 6.10:1 surface, 5.59:1 ground */
+
+  /* Status: always with words and a glyph, never colour alone */
+  --c-positive: #1f7a45;      /* text or glyph. 5.35:1 surface, 4.89:1 ground */
+  --c-positive-bg: #dcf5e4;   /* text 15.57:1 */
+  --c-positive-ink: #0c3d20;  /* 10.70:1 on positive-bg */
+  --c-warning: #8a4b0f;       /* "to revisit", "draft", "simulated". 6.79:1 surface, 6.21:1 ground */
+  --c-warning-bg: #fdf1d7;    /* chips and one-line notices only, never a panel ground. text 16.01:1 */
+  --c-warning-ink: #6b3a0a;   /* 8.39:1 on warning-bg */
+  --c-negative: #b3261e;      /* errors and destructive actions only. 6.54:1 surface, 5.98:1 ground; white label 6.54:1 */
+  --c-negative-bg: #fde8e6;   /* text 15.26:1 */
+  --c-negative-ink: #7a1a16;  /* 8.99:1 on negative-bg */
+  --c-neutral-ink: #2f3745;   /* neutral chip text on raised. 10.19:1 */
+
+  /* People: identity tints for the avatar and a compare column head. Not status, not data. */
+  --c-asha: #d3efec;  --c-asha-ink: #0e4a45;   /* 8.31:1 */
+  --c-ravi: #f5dfec;  --c-ravi-ink: #6a1d4d;   /* 8.78:1 */
+  /* A learner's own fresh record uses raised with text. */
+
+  /* The film stage is the only dark surface */
+  --c-stage: #0b1020;
+  --c-on-stage: #ffffff;            /* 18.93:1 */
+  --c-on-stage-muted: #c3c9d6;      /* 11.40:1 */
+  --c-data-on-stage: #7fb0f5;       /* played rail on the stage. 8.50:1 (plain --c-data is only 3.10:1 there) */
+  --c-stage-scrim: rgb(11 16 32 / .72);   /* flat band under controls in fullscreen. No gradients. */
+  --c-backdrop: rgb(17 23 35 / .5);       /* dialog backdrop, flat, no blur */
+
+  /* Type. Latin glyphs and digits come from Google Sans / Google Sans Flex (both have real tabular
+     figures: "1111" and "0000" measure the same with tabular-nums). Devanagari glyphs fall through to
+     Noto Sans Devanagari. Keep this order: Noto's own Latin digits are not tabular (189 against 200
+     units per four digits at 100px). */
+  --font-title: "Google Sans", "Google Sans Flex", "Noto Sans Devanagari", sans-serif;
+  --font-text: "Google Sans Flex", "Google Sans", "Noto Sans Devanagari", sans-serif;
+  --fw-regular: 400;
+  --fw-medium: 500;   /* labels, nav, buttons, table identity cells */
+  --fw-strong: 600;   /* headings only. No 700. */
+
+  /* Scale: six sizes. Size / line height, Latin. */
+  --fs-meta: 12px;     --lh-meta: 16px;      /* timestamps, table headers, sublines */
+  --fs-ui: 14px;       --lh-ui: 20px;        /* controls, nav, table cells, teacher screens */
+  --fs-read: 16px;     --lh-read: 26px;      /* anything a learner reads: options, transcript, steps */
+  --fs-item: 18px;     --lh-item: 26px;      /* question stem, card title (h3) */
+  --fs-section: 22px;  --lh-section: 28px;   /* section heading (h2) */
+  --fs-title: 28px;    --lh-title: 34px;     /* page title (h1) */
+  --fs-figure: 24px;   --lh-figure: 30px;    /* lead figures ("3 of 4"), weight 500, tabular */
+  --ls-title: -0.01em;                       /* h1 and h2 only */
+
+  /* Space: 4px base */
+  --sp-1: 4px;  --sp-2: 8px;  --sp-3: 12px;  --sp-4: 16px;  --sp-5: 24px;  --sp-6: 32px;  --sp-7: 48px;
+  --grid-gap: 12px;       /* the one gap between cards, across and down */
+  --section-gap: 32px;    /* between titled sections */
+  --card-pad: 20px;
+  --gutter: 32px;         /* page side margin; 24px tablet, 16px phone (below) */
+  --page-max: 1200px;     /* 12 columns: 12 x 89 + 11 x 12 = 1200 */
+  --panel-w: 392px;       /* study panel and source-moment column: 4 columns (4 x 89 + 3 x 12) */
+  --header-h: 56px;
+  --control-h: 44px;      /* every button, input, select, tab and row action, at every width */
+  --row-h: 52px;          /* single-line table and list rows; two-line rows 64px */
+
+  /* Shape */
+  --r-card: 8px;          /* cards, panels, dialogs, the stage */
+  --r-control: 6px;       /* buttons, inputs, options, menus */
+  --r-chip: 4px;          /* status chips, kbd, thumbnails */
+  --r-round: 999px;       /* avatars, progress tracks, the play disc. Nothing else. */
+  --bw: 1px;              /* card: var(--bw) solid var(--c-border); control: var(--bw) solid var(--c-control) */
+  --bw-selected: 2px;     /* selected option, active tab rule, current row marker: ink, or --c-data for "now" */
+  --track-h: 6px;         /* progress tracks and the moment strip */
+
+  /* Focus: outline, never box-shadow, so it survives forced colours */
+  --focus-w: 2px;
+  --focus-offset: 2px;
+  --focus-ring: var(--focus-w) solid var(--c-focus);            /* on the stage: 2px solid var(--c-on-stage) */
+
+  /* Elevation: only for what floats (menu, popover, dialog, toast). Nothing at rest. */
+  --shadow-float: 0 8px 28px rgb(17 23 35 / .14);
+
+  /* Motion: feedback only, no entrances. transform, opacity and colour. */
+  --dur-press: 120ms;     /* hover, press, focus */
+  --dur-swap: 180ms;      /* menus, tab and panel content, toast */
+  --dur-sheet: 240ms;     /* dialogs, the phone nav sheet */
+  --ease: cubic-bezier(.2, 0, 0, 1);
+}
+
+/* Devanagari. Measured on the bundled Noto Sans Devanagari: ink runs 0.90em above and 0.41em below
+   the baseline for stacked marks and conjuncts ("र्कीं", "द्भू", "ङ्क्ष्व"), 1.30em in all, against 1.10em for
+   Latin. So Hindi never goes under a 1.4 line, drops negative tracking, and reads one pixel larger. */
+:root:lang(hi), [lang="hi"] {
+  --fs-meta: 13px;     --lh-meta: 20px;      /* 1.54 */
+  --fs-ui: 15px;       --lh-ui: 24px;        /* 1.60 */
+  --fs-read: 17px;     --lh-read: 28px;      /* 1.65 */
+  --fs-item: 18px;     --lh-item: 30px;      /* 1.67 */
+  --fs-section: 22px;  --lh-section: 34px;   /* 1.55 */
+  --fs-title: 28px;    --lh-title: 40px;     /* 1.43 */
+  --fs-figure: 24px;   --lh-figure: 34px;
+  --ls-title: 0;
+}
+/* An English run inside a Hindi page goes back to the Latin set. */
+:root:lang(hi) [lang="en"] {
+  --fs-meta: 12px;     --lh-meta: 16px;
+  --fs-ui: 14px;       --lh-ui: 20px;
+  --fs-read: 16px;     --lh-read: 26px;
+  --fs-item: 18px;     --lh-item: 26px;
+  --fs-section: 22px;  --lh-section: 28px;
+  --fs-title: 28px;    --lh-title: 34px;
+  --fs-figure: 24px;   --lh-figure: 30px;
+  --ls-title: -0.01em;
+}
+
+/* Breakpoints (media queries cannot read custom properties, so the numbers live here):
+   phone up to 767px, tablet 768 to 1023px, desktop from 1024px. */
+@media (max-width: 1023px) {
+  :root { --gutter: 24px; }
+}
+@media (max-width: 767px) {
+  :root { --gutter: 16px; --card-pad: 16px; --section-gap: 24px; --fs-title: 24px; --lh-title: 30px; --fs-section: 20px; --lh-section: 26px; }
+  :root:lang(hi), [lang="hi"] { --fs-title: 24px; --lh-title: 36px; --fs-section: 20px; --lh-section: 32px; }
+  :root:lang(hi) [lang="en"] { --fs-title: 24px; --lh-title: 30px; --fs-section: 20px; --lh-section: 26px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  :root { --dur-press: 1ms; --dur-swap: 1ms; --dur-sheet: 1ms; }
+}

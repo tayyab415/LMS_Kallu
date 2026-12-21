@@ -1,0 +1,378 @@
+"""Staff view: sign-in, the class in this browser, and which prepared questions learners may see."""
+from __future__ import annotations
+
+from collections import Counter
+from contextlib import closing
+from datetime import datetime, timezone
+import hashlib
+import hmac
+import json
+import secrets
+import sqlite3
+import re
+from types import SimpleNamespace
+
+from flask import g, jsonify, request, send_from_directory
+
+from . import learner, materials, routing
+from .learner import CATALOG, ROOT, SAMPLES, InputError, known_topic, require
+from .materials import BANK, FEEDBACK, LATER, RECHECKS
+
+COOKIE = "orbit_teacher"
+NO_PRACTICE = "There's no practice for this part yet."
+# A teacher-facing item key is "<lesson>.<section>.<kind>". Each kind lives in one prepared bank.
+KINDS = {"quiz": (BANK, "quiz"), "recheck": (RECHECKS, "quiz"), "review": (LATER, "quiz"),
+         "explain": (BANK, "explain")}
+NAMES = {"study": None, "recheck": "recheck", "later": "review"}
+SHIFT = 8 * 60 * 60  # a teacher sign-in lasts one working day
+TRIES, LOCK = 5, 60  # wrong codes before sign-in pauses, and for how many seconds
+
+
+def new_code():
+    return f"{secrets.randbelow(10**6):06d}"
+
+
+def run(records, sql, args=(), *, many=False):
+    with closing(sqlite3.connect(records.database, timeout=5)) as db, db:
+        return (db.executemany if many else db.execute)(sql, args).fetchall()
+
+
+def iso(when):
+    return when and datetime.fromtimestamp(when, timezone.utc).isoformat(timespec="seconds")
+
+
+def fingerprint(item):
+    """The parts of an item a teacher reviews. A rebuilt item with other content is a new draft."""
+    reviewed = [item.get(k) for k in ("question", "choices", "answer", "explanation", "steps")]
+    return hashlib.sha256(json.dumps(reviewed, ensure_ascii=False).encode()).hexdigest()
+
+
+def attempt_key(a):
+    """The item an answer was given to. Entry questions belong to the lesson, not to a bank."""
+    kind = {"practice": "recheck" if a.get("variant") == 1 else "quiz", "later": "review"}.get(a["kind"])
+    return kind and f"{a['lesson']}.{learner.topic_of(a)}.{kind}"
+
+
+class Content:
+    """Prepared items with the teacher's decisions applied. Learners get approved items only."""
+
+    def __init__(self, records, drafts=None):
+        self.records = records
+        self.drafts = drafts or {}
+
+    def source(self, key):
+        stem, _, kind = key.rpartition(".") if type(key) is str else ("", "", "")
+        if kind not in KINDS:
+            return None
+        bank, suffix = KINDS[kind]
+        return bank.get(f"{stem}.{suffix}") or (self.drafts.get(key) if bank is BANK else None)
+
+    def saved(self):
+        """Every stored decision in one read, for a view that looks at many items."""
+        return {key: (status, changes) for key, status, changes in run(
+            self.records, "SELECT key,status,changes FROM reviews")}
+
+    def look(self, key, saved=None):
+        """(item as edited, status, the edits) or None for an unknown key."""
+        src = self.source(key)
+        if src is None:
+            return None
+        row = saved.get(key) if saved is not None else next(iter(run(
+            self.records, "SELECT status,changes FROM reviews WHERE key=?", (key,))), None)
+        status, changes = "draft" if src.get("origin") == "ai-draft" else "approved", {}
+        if row:
+            edits = json.loads(row[1])
+            # A decision holds for the content it was made on. Rows from before fingerprints still hold.
+            if edits.pop("_of", None) in (None, fingerprint(src)):
+                status, changes = row[0], edits
+        return {**src, **changes}, status, changes
+
+    def approved(self, key, saved=None):
+        found = self.look(key, saved)
+        return bool(found and found[1] == "approved")
+
+    def stamp(self, key):
+        """Identifies the approved item as served now. None once it is rejected or unknown."""
+        found = self.look(key)
+        return fingerprint(found[0]) if found and found[1] == "approved" else None
+
+    def single(self, lid, topic):
+        """One question to serve for this section: a lecture, or a follow-up the teacher has withdrawn."""
+        return lid not in learner.LESSONS or not self.approved(f"{lid}.{topic}.recheck")
+
+    def sections(self, lesson, saved):
+        """Per section, whether an approved question and an approved explanation exist. No content."""
+        return [dict(quiz=self.approved(f"{lesson['id']}.{i}.quiz", saved),
+                     explain=self.approved(f"{lesson['id']}.{i}.explain", saved))
+                for i in range(len(lesson["chapters"]))]
+
+    def item(self, name, key, lang):
+        """What a learner is served: approved only, and in one language.
+
+        A teacher's edit is written in English, so an edited item is served whole in English
+        instead of mixing the edit into a translation it no longer matches. "lang" says which.
+        """
+        mine = key if NAMES[name] is None else key.rpartition(".")[0] + "." + NAMES[name]
+        found = self.look(mine)
+        require(found and found[1] == "approved", NO_PRACTICE, "no_practice")
+        if found[2] or lang != "hi" or key not in materials.HI[name]:
+            return {**found[0], "lang": "en"}
+        return {**materials.item(name, key, self.source(mine), lang), "lang": "hi"}
+
+    def note(self, lid, topic, variant, choice, lang):
+        # A wrong-choice note describes the original wording of that choice.
+        found = self.look(f"{lid}.{topic}." + ("recheck" if variant == 1 else "quiz"))
+        if f"{lid}.{topic}.quiz" not in FEEDBACK or found and "choices" in found[2]:
+            return None
+        return materials.note(lid, topic, variant, choice, "en" if found and found[2] else lang)
+
+    def decide(self, key, action, changes, reason, now):
+        found = self.look(key)
+        require(found is not None and action in ("approve", "reject", "edit"))
+        item, status, saved = found
+        require(reason is None or type(reason) is str and len(reason) <= 300)
+        if action == "edit":
+            text = lambda s: type(s) is str and 0 < len(s.strip()) <= 600
+            require("question" in item and type(changes) is dict and changes
+                    and changes.keys() <= {"question", "choices", "explanation"},
+                    "Only the question, its three choices and the explanation can be edited.", "edit_fields")
+            for field, value in changes.items():
+                if field == "choices":
+                    require(type(value) is list and len(value) == 3 and all(map(text, value))
+                            and len({v.strip().casefold() for v in value}) == 3,
+                            "Give three different choices.", "edit_choices")
+                    changes[field] = [v.strip() for v in value]
+                else:
+                    require(text(value), "Write between 1 and 600 characters.", "edit_length")
+                    changes[field] = value.strip()
+            saved = {**saved, **changes}
+        else:
+            require(changes is None)
+            status = "approved" if action == "approve" else "rejected"
+        run(self.records, "INSERT OR REPLACE INTO reviews VALUES (?,?,?,?,?)",
+            (key, status, json.dumps({**saved, "_of": fingerprint(self.source(key))}, ensure_ascii=False),
+             reason or "", now))
+
+
+def next_step(view, course):
+    """The first lesson on the course path and the fact that put it there."""
+    path = course["path"] or course["fullPath"]
+    if not path:
+        return None
+    lesson = next(l for l in course["lessons"] if l["id"] == path[0])
+    missed = [r for r in view["review"]["open"] if r["lesson"] == lesson["id"]]
+    if missed:
+        why, reason = "missed", f"Missed the practice check on “{missed[0]['title']}”."
+    elif lesson["seconds"] and not lesson["watched"]:
+        why = "resume"
+        reason = f"Stopped {int(lesson['seconds'])} s into this {int(lesson['duration'])} s lesson."
+    else:
+        why, reason = "path", "Next lesson on the course path."
+    return dict(lesson=lesson["id"], title=lesson["title"], course=course["id"], why=why, reason=reason)
+
+
+def summary(pid, data, now, single=None):
+    view = learner.dashboard(data, now, single)
+    enrolled = [c for c in view["courses"] if c["enrolled"]]
+    lessons = [l for c in enrolled for l in c["lessons"]]
+    steps = [s for s in (next_step(view, c) for c in enrolled) if s]
+    resume = learner.PARENT.get(view["resume"])
+    return view, dict(
+        id=pid, name=data["name"] or SAMPLES[pid]["name"], lang=view["lang"],
+        # False once "Start fresh" has replaced the sample student in this row.
+        sample=view["persona"] == pid,
+        enrolled=[{k: c[k] for k in ("id", "title", "viewed")} for c in enrolled],
+        lessons=dict(watched=sum(l["watched"] for l in lessons), total=len(lessons)),
+        # The same count the learner sees: latest result per idea, hinted reviews as helped.
+        **view["summary"],
+        revisit=[{k: r[k] for k in ("lesson", "topic", "title")} for r in view["review"]["open"]],
+        next=next((s for s in steps if s["why"] == "missed"),
+                  next((s for s in steps if s["course"] == resume), steps[0] if steps else None)),
+        lastActive=iso(max((a.get("when") or 0 for a in data["attempts"]), default=0)) or None)
+
+
+def register(app, records, code, clock, *, courses=(), drafts=None):
+    """Teacher routes. Extra catalogue-shaped courses and their draft items are optional."""
+    code = code or new_code()
+    content = Content(records, drafts)
+    catalog = list(CATALOG) + list(courses)
+    lessons = {l["id"]: l for c in catalog for l in c["lessons"]}
+    parent = {l["id"]: c for c in catalog for l in c["lessons"]}
+    tokens = {}  # sign-in token -> when it expires
+    fails = [0, 0]  # wrong codes in a row, sign-in paused until
+    staff = SimpleNamespace(content=content, code=code, lessons=lessons,
+                            courses={c["id"]: c for c in catalog}, sessions=lambda: [])
+
+    def roster():
+        """This browser's two students as (id, record). Row keys stay on the server."""
+        base = (g.token or "").split("~")[0]
+        if not base or records.get(base) is None:
+            base = g.token = secrets.token_urlsafe(32)
+            g.issue = True
+        rows = []
+        for pid in SAMPLES:
+            key = base if pid == "asha" else f"{base}~{pid}"
+            data = records.get(key)
+            if data is None:
+                try:
+                    with records.edit(key, create=True, sample=pid) as data:
+                        pass
+                except InputError:
+                    # Another request made the row first.
+                    data = records.get(key)
+            rows.append((pid, data))
+        return rows
+    staff.roster = roster
+    app.extensions["staff"] = staff
+
+    def choice_text(key, index):
+        found = content.look(key) if key else None
+        return found[0]["choices"][index] if found and type(index) is int and 0 <= index < 3 else None
+
+    def here(a):
+        return known_topic(lessons, a["lesson"], learner.topic_of(a) if a["lesson"] in lessons else None)
+
+    @app.before_request
+    def staff_only():
+        if (request.path.startswith("/api/teacher/")
+                and request.path not in ("/api/teacher/enter", "/api/teacher/leave")
+                and tokens.get(request.cookies.get(COOKIE), 0) <= clock()):
+            return jsonify(error="Enter the teacher code first.", code="teacher_code"), 403
+
+    @app.get("/teacher")
+    def teacher_page():
+        if not (ROOT / "web" / "teacher.html").is_file():
+            return "", 404
+        return send_from_directory(ROOT / "web", "teacher.html")
+
+    @app.post("/api/teacher/enter")
+    def enter():
+        given = request.get_json(silent=True)
+        given = given.get("code") if type(given) is dict else None
+        now = clock()
+        if now < fails[1]:
+            return jsonify(error="Too many wrong codes. Wait a minute, then try again.", code="locked",
+                           wait=int(fails[1] - now) + 1), 429
+        if type(given) is not str or not hmac.compare_digest(given.encode(), code.encode()):
+            # Only a six-digit guess could have been the code, so only those count.
+            if type(given) is str and re.fullmatch(r"\d{6}", given):
+                fails[0] += 1
+                if fails[0] >= TRIES:
+                    fails[:] = [0, now + LOCK]
+            return jsonify(error="That code didn't match.", code="wrong_code"), 403
+        fails[0] = 0
+        for old in [t for t, until in tokens.items() if until <= now] + list(tokens)[:-31]:
+            tokens.pop(old, None)
+        token = secrets.token_urlsafe(32)
+        tokens[token] = now + SHIFT
+        response = jsonify(ok=True)
+        response.set_cookie(COOKIE, token, httponly=True, samesite="Strict", max_age=SHIFT)
+        return response
+
+    @app.post("/api/teacher/leave")
+    def leave():
+        tokens.pop(request.cookies.get(COOKIE), None)
+        response = jsonify(ok=True)
+        response.delete_cookie(COOKIE, httponly=True, samesite="Strict")
+        return response
+
+    @app.get("/api/teacher/class")
+    def school_class():
+        students, topics, said = [], {}, {}
+        for pid, data in roster():
+            students.append(summary(pid, data, clock(), content.single)[1])
+            latest = learner.checks(data)
+            for key in {(a["lesson"], learner.topic_of(a)) for a in data["attempts"] if here(a)}:
+                t = topics.setdefault(key, dict(attempted=0, passed=0, missed=0, wrong=Counter()))
+                t["attempted"] += 1
+                if key in latest:
+                    t["passed" if latest[key]["correct"] else "missed"] += 1
+            for a in data["attempts"]:
+                if not a["correct"] and "choice" in a and attempt_key(a) and here(a):
+                    topics[a["lesson"], learner.topic_of(a)]["wrong"][attempt_key(a), a["choice"]] += 1
+                    said[attempt_key(a), a["choice"]] = a.get("choiceText")
+        rows = []
+        for (lid, i), t in topics.items():
+            top = t.pop("wrong").most_common(1)
+            rows.append(dict(lesson=lid, topic=i, title=lessons[lid]["chapters"][i]["title"],
+                             course=parent[lid]["id"], **t,
+                             # The wording the student answered, when the answer recorded it.
+                             commonWrong=dict(choice=top[0][0][1], count=top[0][1],
+                                              text=said[top[0][0]] or choice_text(*top[0][0])) if top else None))
+        rows.sort(key=lambda r: (-r["missed"], r["lesson"], r["topic"]))
+        return jsonify(students=students, topics=rows, sessions=staff.sessions())
+
+    @app.get("/api/teacher/student/<pid>")
+    def student(pid):
+        data = dict(roster()).get(pid)
+        require(data is not None)
+        view, card = summary(pid, data, clock(), content.single)
+        ctx = learner.routing_state(data)
+        status = lambda l: "watched" if l["watched"] else "started" if l["seconds"] else "new"
+        attempts = []
+        for a in data["attempts"]:
+            if not here(a):
+                # Lecture history from a run that had the lecture library, or a section since removed.
+                continue
+            lesson, i, key = lessons[a["lesson"]], learner.topic_of(a), attempt_key(a)
+            if key and not content.source(key):
+                # A lecture section's one question is also its review.
+                key = f"{lesson['id']}.{i}.quiz"
+            item = content.look(key)[0] if key else lesson["diagnostic"]
+            attempts.append(dict(
+                lesson=lesson["id"], lessonTitle=lesson["title"], topic=i,
+                chapterTitle=lesson["chapters"][i]["title"],
+                kind={"diagnostic": "entry", "later": "review"}.get(a["kind"], "practice"),
+                variant=a.get("variant", 0), choice=a.get("choice"),
+                choiceText=a.get("choiceText") or choice_text(key, a.get("choice")), correct=a["correct"],
+                correctText=a.get("correctText") or item["choices"][item["answer"]], hint=a.get("hint", False),
+                when=iso(a.get("when"))))
+        return jsonify(**card, attempts=attempts, courses=[
+            dict(id=c["id"], title=c["title"], viewed=c["viewed"], next=next_step(view, c),
+                 # The sentence the learner is shown for this course, in the learner's voice.
+                 learnerReason="" if c.get("kind") == "lecture" else
+                 routing.reason(staff.courses[c["id"]], ctx, catalog=CATALOG),
+                 lessons=[dict(id=l["id"], title=l["title"], seconds=l["seconds"],
+                               duration=l["duration"], status=status(l)) for l in c["lessons"]])
+            for c in view["courses"] if c["enrolled"]])
+
+    def describe(key, kind, stats):
+        item, status, changes = content.look(key)
+        notes = FEEDBACK.get(key.rpartition(".")[0] + ".quiz") if kind in ("quiz", "recheck") else None
+        return dict(key=key, kind=kind, question=item.get("question"), choices=item.get("choices"),
+                    answer=item.get("answer"), explanation=item.get("explanation"),
+                    feedback=notes[kind == "recheck"] if notes else None, quote=item.get("quote"),
+                    steps=item.get("steps"), status=status, origin=item.get("origin", "reviewed"),
+                    edited=bool(changes),
+                    stats=stats.get(key) or dict(answered=0, correct=0, byChoice=[0, 0, 0]))
+
+    @app.get("/api/teacher/questions")
+    def questions():
+        lesson = lessons.get(request.args.get("lesson"))
+        require(lesson is not None)
+        lid, stats = lesson["id"], {}
+        for _, data in roster():
+            for a in data["attempts"]:
+                if a["lesson"] == lid and attempt_key(a):
+                    s = stats.setdefault(attempt_key(a), dict(answered=0, correct=0, byChoice=[0, 0, 0]))
+                    s["answered"] += 1
+                    s["correct"] += a["correct"]
+                    if a.get("choice") in (0, 1, 2):
+                        s["byChoice"][a["choice"]] += 1
+        return jsonify(
+            lesson=dict(id=lid, title=lesson["title"], duration=lesson["duration"],
+                        course=parent[lid]["id"]),
+            chapters=[dict(index=i, **{k: ch[k] for k in ("title", "start", "end", "text")},
+                           items=[describe(f"{lid}.{i}.{kind}", kind, stats) for kind in KINDS
+                                  if content.source(f"{lid}.{i}.{kind}")])
+                      for i, ch in enumerate(lesson["chapters"])])
+
+    @app.post("/api/teacher/review")
+    def decide_item():
+        params = request.get_json(silent=True)
+        require(type(params) is dict)
+        key = params.get("key")
+        content.decide(key, params.get("action"), params.get("changes"), params.get("reason"), clock())
+        return jsonify(describe(key, key.rpartition(".")[2], {}))
+
+    return staff

@@ -1,0 +1,8 @@
+{
+  "lesson": "mit-geometry",
+  "boundaries": [260.94, 519.679, 927.22, 1319.34, 1668.73, 1942.511, 2133.16],
+  "probes": [
+    {"id":"smoke-positive","lang":"en","query":"Why can three coplanar columns fail to reach a target vector?","evidence":[1866.37,1878.11]},
+    {"id":"smoke-negative","lang":"en","query":"How do we apply Simpson’s rule to integrate a cubic?","evidence":null}
+  ]
+}

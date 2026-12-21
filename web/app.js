@@ -1,20 +1,22 @@
-import { $, $$, api, busy, dismiss, duration, escape as e, findLesson,
-  icon, modal, modalTitle, owner, time, toast } from './shared.js'
-import { courseView, interestChoices, library, navbar, profile, today } from './views.js'
+import { $, $$, api, busy, chip, dismiss, duration, escape as e, findLesson,
+  icon, modal, modalTitle, option, owner, showing, toast } from './shared.js'
+import { courseView, interestChoices, joinDialog, library, navbar, profile, today } from './views.js'
 import { mountPlayer } from './player.js'
 import { openReview } from './review.js'
 import { openSearch } from './discovery.js'
+import { setLang, t, tn } from './i18n.js'
 
 const main = $('#main')
-let state, player, playSoon = false, turn = 0
+let state, player, playSoon = false, startAt = null, turn = 0
 const course = id => state.courses.find(c=>c.id===id)
 const navigate = hash => { if (location.hash===hash) render(); else location.hash=hash }
 
 async function render() {
   const current = ++turn
   dismiss()
-  const autoplay = playSoon
+  const autoplay = playSoon, start = startAt
   playSoon = false
+  startAt = null
   const previous = player
   player = null
   if (previous) await previous.dispose()
@@ -24,14 +26,17 @@ async function render() {
       if (current!==turn) return
       state = snapshot
     } catch {
-      main.innerHTML = `<section class="page-lead"><h1>Can’t open your courses</h1>
-        <p>Check your connection and try again. Your progress stays saved.</p><button class="button primary" data-retry>Try again</button></section>`
+      main.innerHTML = `<section class="page-lead"><h1>${t('app.loadError.title')}</h1>
+        <p>${t('app.loadError.text')}</p><button class="button primary" data-retry>${t('common.tryAgain')}</button></section>`
       return
     }
   }
   if (current!==turn) return
+  setLang(state.lang || 'en')
+  showing(state.persona || '')
+  $('.skip').textContent = t('app.skip')
   let [page,id,section] = location.hash.slice(1).split('/')
-  const titles = {today:'Dashboard',courses:'My courses',explore:'Explore',profile:'Your learning profile'}
+  const titles = {today:t('nav.dashboard'),courses:t('nav.courses'),explore:t('nav.explore'),profile:t('profile.title')}
   if (page==='course' && course(id)) titles.course=course(id).title
   if (page==='watch') {
     const c = owner(state,id)
@@ -39,7 +44,7 @@ async function render() {
     else if (c) { location.replace('#course/'+c.id); return }
   }
   if (!Object.hasOwn(titles,page)) page='today'
-  document.title = titles[page]+' • Orbit'
+  document.title = t('app.pageTitle',{page:titles[page]})
   document.body.dataset.page = page
   $('#top').innerHTML = navbar(state,page)
   main.className = 'shell '+page
@@ -49,7 +54,7 @@ async function render() {
     case 'course': main.innerHTML=courseView(state,course(id)); break
     case 'watch':
       player=mountPlayer(main,state,id,autoplay,updated=>{state=updated},
-        /^\d+$/.test(section)?Number(section):null)
+        /^\d+$/.test(section)?Number(section):null,start)
       break
     default: main.innerHTML=today(state)
   }
@@ -66,14 +71,13 @@ async function setPath(c,budget,answers={}) {
 function usePlan(c) {
   let budget = c.budget
   const choices=[30,60,null]
-  const dlg=modal(`${modalTitle('How much time do you have?')}
-    <p class="dialog-intro">${e(c.title)} takes ${duration(c.duration)}. We’ll suggest whole lessons that fit. You can always open the rest.</p>
+  const dlg=modal(`${modalTitle(t('plan.title'))}
+    <p class="dialog-intro">${t('plan.intro',{title:e(c.title),duration:duration(c.duration)})}</p>
     <div class="time-options">${choices.map(s=>`<button class="choice" aria-pressed="${budget===s}" data-time="${s??''}">
-      ${icon(s?'timer':'layers',24)}<span>${s===null?'No limit':duration(s)}</span></button>`).join('')}</div>
-    <div class="hint">${icon('quiz',22)}<div><b>Already know some of this?</b>
-      <p>Try three quick questions to leave familiar topics out of your path.</p></div></div>
-    <div class="form-actions"><button class="button primary wide" data-entry>Try the quick check ${icon('arrow',17)}</button>
-      <button class="button plain wide" data-skip>Skip the check</button></div>`)
+      ${s===null?t('plan.noLimit'):duration(s)}</button>`).join('')}</div>
+    <div class="hint"><b>${t('plan.know.title')}</b><p>${t('plan.know.text')}</p></div>
+    <div class="form-actions"><button class="button primary wide" data-entry>${t('plan.tryCheck')} ${icon('arrow',16)}</button>
+      <button class="button plain wide" data-skip>${t('plan.skipCheck')}</button></div>`)
   $$('[data-time]',dlg).forEach(b=>b.onclick=()=>{
     budget=b.dataset.time?Number(b.dataset.time):null
     $$('[data-time]',dlg).forEach(node=>node.setAttribute('aria-pressed',String(b===node)))
@@ -83,7 +87,7 @@ function usePlan(c) {
     await setPath(c,budget)
     dismiss()
     navigate('#course/'+c.id)
-    toast('Your path is ready.')
+    toast(t('plan.ready'))
   })
   const start=$('[data-entry]',dlg)
   start.onclick=()=>busy(start,async()=>{
@@ -95,15 +99,14 @@ function usePlan(c) {
 function diagnose(c,budget,qs,i,answers) {
   const q=qs[i]
   const last=i===qs.length-1
-  const dlg=modal(`${modalTitle('Quick check')}
-    <div class="step-row"><span>Question ${i+1} of ${qs.length}</span><span>${budget?duration(budget):'No time limit'}</span></div>
+  const dlg=modal(`${modalTitle(t('entry.title'))}
+    <div class="step-row"><span>${t('entry.questionOf',{n:i+1,total:qs.length})}</span><span>${budget?duration(budget):t('entry.noTimeLimit')}</span></div>
     <div class="track"><i style="width:${100*(i+1)/qs.length}%"></i></div>
     <h3 class="question">${e(q.question)}</h3>
-    <div class="option-list">${q.choices.map((choice,n)=>`<button class="option" aria-pressed="${answers[q.id]===n}" data-choice="${n}">
-      <i>${String.fromCharCode(65+n)}</i>${e(choice)}</button>`).join('')}</div>
-    <div class="row-between quiz-actions"><button class="button plain" data-pass>Skip question</button>
-      <button class="button primary" data-advance ${answers[q.id]===undefined?'disabled':''}>${last?'Build my path':'Next'} ${icon('arrow',16)}</button></div>
-      ${i?'<button class="text-link" data-prev>Previous question</button>':''}`)
+    <div class="option-list">${q.choices.map((choice,n)=>option('data-choice',n,choice,answers[q.id]===n)).join('')}</div>
+    <div class="row-between quiz-actions"><button class="button plain" data-pass>${t('entry.skip')}</button>
+      <button class="button primary" data-advance ${answers[q.id]===undefined?'disabled':''}>${t(last?'common.buildPath':'entry.next')} ${icon('arrow',16)}</button></div>
+      ${i?`<button class="text-link" data-prev>${t('entry.previous')}</button>`:''}`)
   const next=$('[data-advance]',dlg)
   $$('[data-choice]',dlg).forEach(b=>b.onclick=()=>{
     answers[q.id]=Number(b.dataset.choice)
@@ -116,12 +119,11 @@ function diagnose(c,budget,qs,i,answers) {
     const results=await setPath(c,budget,answers)
     if (!dlg.open || !next.isConnected) return
     const path=course(c.id).path
-    const d=modal(`${modalTitle('Your path is ready')}
-      <p class="dialog-intro">${path.length?`We suggest ${path.length===1?'one lesson':path.length+' lessons'} for this session. Every lesson stays available.`:
-         course(c.id).fullPath.length?'No remaining lesson fits this session. You can extend it on the course page.':'You’ve covered the topics in this course. Revisit any lesson you like.'}</p>
-      <div class="results">${results.map(r=>`<div><i class="tone ${r.correct?'green':'gold'}">${icon(r.correct?'check':'replay',17)}</i>
-        <div><b>${r.correct?'Correct':'Review'} · ${e(findLesson(state,r.lesson).title)}</b><p>${e(r.explanation)}</p>${r.counts?'':'<small>You tried this before. Your earlier result stays on your profile.</small>'}</div></div>`).join('')}</div>
-      <button class="button primary wide" data-done>View course map ${icon('arrow',17)}</button>`,'',()=>{
+    const d=modal(`${modalTitle(t('entry.ready'))}
+      <p class="dialog-intro">${path.length?tn('entry.suggest',path.length):t(course(c.id).fullPath.length?'entry.noFit':'entry.covered')}</p>
+      <div class="results">${results.map(r=>`<div>${r.correct?chip('pass','check',t('entry.correct')):chip('warn','replay',t('entry.review'))}
+        <b>${e(findLesson(state,r.lesson).title)}</b><p>${e(r.explanation)}</p>${r.counts?'':`<small>${t('entry.triedBefore')}</small>`}</div>`).join('')}</div>
+      <button class="button primary wide" data-done>${t('entry.viewMap')} ${icon('arrow',16)}</button>`,'',()=>{
         if(location.hash==='#course/'+c.id) render()
       })
     $('[data-done]',d).onclick=()=>{dismiss();if(location.hash!=='#course/'+c.id)navigate('#course/'+c.id)}
@@ -132,11 +134,11 @@ function diagnose(c,budget,qs,i,answers) {
 }
 
 function interests() {
-  const dlg=modal(`${modalTitle('What interests you?')}
-    <p class="dialog-intro">Pick any subjects you like. We’ll save them to your profile and suggest a course to start with.</p>
+  const dlg=modal(`${modalTitle(t('interests.title'))}
+    <p class="dialog-intro">${t('interests.intro')}</p>
     ${interestChoices(state)}
-    <div class="form-actions"><button class="button primary wide" data-save-interests>Save interests</button>
-    <button class="button plain wide" data-close>Cancel</button></div>`,'interests-dialog')
+    <div class="form-actions"><button class="button primary wide" data-save-interests>${t('interests.save')}</button>
+    <button class="button plain wide" data-close>${t('common.cancel')}</button></div>`,'interests-dialog')
   const save=$('[data-save-interests]',dlg)
   save.onclick=()=>busy(save,async()=>{
     const selected=$$('input:checked',dlg).map(input=>input.value)
@@ -145,17 +147,17 @@ function interests() {
     state=updated
     dismiss()
     await render()
-    $('.starter .light',main)?.focus({preventScroll:true})
-    toast(selected.length?'Suggestions updated.':'Interests cleared.')
+    $('.starter .primary',main)?.focus({preventScroll:true})
+    toast(t(selected.length?'interests.updated':'interests.cleared'))
   })
 }
 
 function search(here=false) {
   const place=player?.searchPoint()
-  openSearch(state,(lesson,topic,snapshot)=>{
+  openSearch(state,(lesson,topic,snapshot,start)=>{
     dismiss()
     if(place?.lesson===lesson && player && !snapshot) {
-      player.replayChapter(Number(topic))
+      player.replayChapter(Number(topic),start===undefined?undefined:Number(start))
       return
     }
     if(snapshot)state=snapshot
@@ -164,10 +166,36 @@ function search(here=false) {
   },'',place,here)
 }
 
+function personaMenu(open, refocus=false) {
+  const b=$('[data-personas]'), menu=$('#persona-menu')
+  if(!b || menu.hidden===!open)return
+  menu.hidden=!open
+  b.setAttribute('aria-expanded',String(open))
+  if(open)($('[aria-checked=true]',menu) || menu.firstElementChild).focus()
+  else if(refocus)b.focus()
+}
+
+// The open lesson saves under the learner who watched it before the cookie changes hands.
+async function switchTo(path, body, done) {
+  const pos=scrollY, previous=player
+  player=null
+  // A new language redraws the lesson. It stays where it was, not at the chapter in the address.
+  if(path==='language')startAt=previous?.time() ?? null
+  if(previous)await previous.dispose()
+  let ok=true
+  try {state=await api(path,body)} catch {ok=false}
+  await render()
+  if(path==='language')window.scrollTo(0,pos)
+  if(!ok)toast(t('nav.switchError'))
+  else if(done)toast(done())
+}
+
 // Update the current page in place. An unsaved name or interest stays in the form.
 function redraw(next, focus) {
   const page=document.body.dataset.page
   state=next
+  setLang(state.lang || 'en')
+  showing(state.persona || '')
   if(!['today','explore','profile'].includes(page))return
   const pos=scrollY
   const prefs=$('#preferences')
@@ -187,8 +215,8 @@ async function setHidden(id,hidden) {
   const next=await api('suggestion',{course:id,hidden})
   if(turn!==current)return
   redraw(next,hidden?'[data-hide],.manage-hidden':'[data-restore],[data-hide]')
-  if(hidden)toast('Hidden from suggestions.',()=>setHidden(id,false))
-  else toast(target.title+' can appear in suggestions again.')
+  if(hidden)toast(t('suggest.hidden'),()=>setHidden(id,false))
+  else toast(t('suggest.restored',{title:target.title}))
 }
 
 async function afterReview(next,message) {
@@ -198,7 +226,7 @@ async function afterReview(next,message) {
     if(current!==turn)return
     redraw(snapshot,'[data-later],.answer-summary summary')
     if(message)toast(message)
-    if(!next)toast('Your review list changed. Here’s what’s ready now.')
+    if(!next)toast(t('review.listChanged'))
   } catch(err){toast(err.message)}
 }
 
@@ -209,14 +237,39 @@ document.addEventListener('submit', ev=>{
   busy($('[type="submit"]',ev.target),async()=>{
     state=await api('profile',{name:fields.get('name'),interests:fields.getAll('topics'),signals:fields.has('signals')})
     await render()
-    toast('Your profile is saved.')
+    toast(t('profile.savedToast'))
   })
 })
 document.addEventListener('click', ev=>{
   const b=ev.target.closest('a,button')
+  if(!b?.closest('.persona-wrap'))personaMenu(false)
   if(!b) return
   if (b.classList.contains('skip')) {ev.preventDefault();main.focus();return}
   const d=b.dataset
+  if('personas' in d)personaMenu($('#persona-menu').hidden)
+  if('persona' in d)busy(b,()=>switchTo('persona',{id:d.persona},()=>t('nav.nowViewing',{name:state.name || t('nav.learner')})))
+  if('restoreSamples' in d) {
+    personaMenu(false)
+    const dlg=modal(`${modalTitle(t('samples.title'))}
+      <p class="dialog-intro">${t('samples.text')}</p>
+      <div class="row-between"><button class="button soft" data-close>${t('common.cancel')}</button>
+      <button class="button primary" data-confirm>${t('samples.confirm')}</button></div>`)
+    const confirm=$('[data-confirm]',dlg)
+    confirm.onclick=()=>busy(confirm,async()=>{
+      // One call per student; the tab ends on the last, so the one on screen (or the one started fresh) goes last.
+      const here=state.persona || state.personas.find(p=>!p.sample)?.id
+      const ids=state.personas.map(p=>p.id).sort((a,b)=>(a===here)-(b===here))
+      const previous=player
+      player=null
+      if(previous)await previous.dispose()
+      for(const id of ids)state=await api('persona',{id,restore:true})
+      dismiss()
+      navigate('#today')
+      toast(t('samples.done'))
+    })
+  }
+  if('join' in d)joinDialog(state.sessions.find(s=>s.id===d.join))
+  if('lang' in d && d.lang!==state.lang)busy(b,()=>switchTo('language',{lang:d.lang}))
   if('play' in d && !ev.ctrlKey && !ev.metaKey) playSoon=true
   if('retry' in d) render()
   if('search' in d) search()
@@ -237,10 +290,10 @@ document.addEventListener('click', ev=>{
     navigate('#watch/'+lid)
   })
   if('reset' in d) {
-    const dlg=modal(`${modalTitle('Start fresh?')}
-      <p class="dialog-intro">This clears your name, courses, watch history, answers and interests on this device. We’ll keep your activity setting. You can’t undo this.</p>
-      <div class="row-between"><button class="button soft" data-close>Keep my progress</button>
-      <button class="button danger-fill" data-confirm>Clear and start</button></div>`)
+    const dlg=modal(`${modalTitle(t('reset.title'))}
+      <p class="dialog-intro">${t('reset.text')}${state.name?' '+t('reset.who',{name:e(state.name)}):''}</p>
+      <div class="row-between"><button class="button soft" data-close>${t('reset.keep')}</button>
+      <button class="button danger-fill" data-confirm>${t('reset.confirm')}</button></div>`)
     const confirm=$('[data-confirm]',dlg)
     confirm.onclick=()=>busy(confirm,async()=>{
       state=await api('reset',{confirm:true})
@@ -250,10 +303,26 @@ document.addEventListener('click', ev=>{
   }
 })
 document.addEventListener('keydown',ev=>{
+  const menu=$('#persona-menu')
+  if(menu && !menu.hidden) {
+    const items=$$('button,a',menu), i=items.indexOf(document.activeElement)
+    if(ev.key==='Escape')personaMenu(false,true)
+    else if(ev.key==='ArrowDown' || ev.key==='ArrowUp')items[(i+(ev.key==='ArrowDown'?1:items.length-1))%items.length].focus()
+    else if(ev.key==='Tab'){personaMenu(false);return}
+    else return
+    ev.preventDefault()
+    return
+  }
   if((ev.ctrlKey||ev.metaKey)&&ev.key.toLowerCase()==='k' && !$('#dialog').open) {
     ev.preventDefault()
     if(!document.fullscreenElement)search()
   }
+})
+// Another tab switched student: show the one the server now has, and say why.
+window.addEventListener('orbit:persona',async()=>{
+  state=null
+  await render()
+  toast(t('error.code.persona_changed'))
 })
 window.addEventListener('hashchange',render)
 render()

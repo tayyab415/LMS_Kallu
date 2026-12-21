@@ -1,0 +1,214 @@
+{
+  "version": 1,
+  "licence_url": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+  "use": "Internal evaluation and local non-commercial demo only. Preserve notices. Derived study material and converted captions share the source licence.",
+  "courses": {
+    "mit-linear": {
+      "title": "Linear algebra",
+      "description": "Read systems of equations as intersections and combinations of vectors.",
+      "source": {
+        "name": "MIT OpenCourseWare",
+        "url": "https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/",
+        "licence": "CC BY-NC-SA 4.0"
+      },
+      "terms": "https://ocw.mit.edu/pages/privacy-and-terms-of-use/",
+      "metadata": "https://archive.org/metadata/MIT18.06S05_MP4"
+    },
+    "nptel-c": {
+      "title": "Programming in C",
+      "description": "Trace how a program repeats work with loops and recursive calls.",
+      "source": {
+        "name": "NPTEL",
+        "url": "https://nptel.ac.in/courses/106106127",
+        "licence": "CC BY-NC-SA 4.0"
+      },
+      "terms": "https://archive.nptel.ac.in/footer.html"
+    }
+  },
+  "lectures": [
+    {
+      "id": "mit-geometry",
+      "course": "mit-linear",
+      "title": "The geometry of linear equations",
+      "split": "dev",
+      "url": "https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/resources/lecture-1-the-geometry-of-linear-equations/",
+      "credit": "The geometry of linear equations. Gilbert Strang, 18.06 Linear Algebra, Spring 2010, Massachusetts Institute of Technology, MIT OpenCourseWare. CC BY-NC-SA 4.0.",
+      "licence": "CC BY-NC-SA 4.0",
+      "duration": 2388.842,
+      "captions": {
+        "en": {
+          "url": "https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/d292ec07b3ed5124ae1409dc520e61fe_J7DzL2_Na80.vtt",
+          "file": "mit-geometry.en.vtt",
+          "bytes": 44880,
+          "sha256": "9fa6200af463b9e099735faf930e08ff55d4f9e13e09e107be19fe870d6e3d93"
+        }
+      },
+      "video": {
+        "url": "https://archive.org/download/MIT18.06S05_MP4/01.mp4",
+        "file": "mit-geometry.mp4",
+        "bytes": 92409278,
+        "sha256": "a3fa5bb22fa65d96f95452ae8ef80cd0a743f24ff6d47b7a24332598fa316a31"
+      }
+    },
+    {
+      "id": "mit-elimination",
+      "course": "mit-linear",
+      "title": "Elimination with matrices",
+      "split": "test",
+      "url": "https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/resources/lecture-2-elimination-with-matrices/",
+      "credit": "Elimination with matrices. Gilbert Strang, 18.06 Linear Algebra, Spring 2010, Massachusetts Institute of Technology, MIT OpenCourseWare. CC BY-NC-SA 4.0.",
+      "licence": "CC BY-NC-SA 4.0",
+      "duration": 2861.37,
+      "captions": {
+        "en": {
+          "url": "https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/916308875ad0523dafbd5b656b8d4887_QVKj3LADCnA.vtt",
+          "file": "mit-elimination.en.vtt",
+          "bytes": 52403,
+          "sha256": "24691acb19c79d716f8801ee15f67acb46bee004171fea3b43ea03f8ae32bd48"
+        }
+      },
+      "video_url": "https://archive.org/download/MIT18.06S05_MP4/02.mp4"
+    },
+    {
+      "id": "mit-inverses",
+      "course": "mit-linear",
+      "title": "Multiplication and inverse matrices",
+      "split": "test",
+      "url": "https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/resources/lecture-3-multiplication-and-inverse-matrices/",
+      "credit": "Multiplication and inverse matrices. Gilbert Strang, 18.06 Linear Algebra, Spring 2010, Massachusetts Institute of Technology, MIT OpenCourseWare. CC BY-NC-SA 4.0.",
+      "licence": "CC BY-NC-SA 4.0",
+      "duration": 2808.11,
+      "captions": {
+        "en": {
+          "url": "https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/7460c549d93a598f9daaba421a2ed583_FX4C-JpTFgY.vtt",
+          "file": "mit-inverses.en.vtt",
+          "bytes": 50013,
+          "sha256": "4ba30e88b21da7203eb9af5a43b1f6362b71d31b82bcc63ee6fe9cad52db87fa"
+        }
+      },
+      "video_url": "https://archive.org/download/MIT18.06S05_MP4/03.mp4"
+    },
+    {
+      "id": "nptel-loops",
+      "course": "nptel-c",
+      "title": "Loops",
+      "split": "dev",
+      "url": "https://nptel.ac.in/courses/106106127/lesson/35110",
+      "credit": "Loops. Programming, Data Structures and Algorithms using C, IIT Madras, NPTEL. Course faculty Hema A Murthy, Shankar Balachandran, N. S. Narayanaswamy and Sudarshan Iyengar. CC BY-NC-SA 4.0.",
+      "licence": "CC BY-NC-SA 4.0",
+      "duration": 2016.606621,
+      "captions": {
+        "en": {
+          "url": "https://nptel.ac.in/courses/106106127/lesson/35110/transcript?lang=English",
+          "file": "nptel-loops.en.json",
+          "bytes": 38320,
+          "sha256": "556d8090736e2cde31f453db1e57af6966ec080f3f1b286f19ed6785e3dd8024",
+          "last_start": 2012.4
+        },
+        "hi": {
+          "url": "https://nptel.ac.in/courses/106106127/lesson/35110/transcript?lang=Hindi",
+          "file": "nptel-loops.hi.json",
+          "bytes": 88249,
+          "sha256": "b751d7c5cb27bdc097f71edc16618823171da2d7eaa5a4c2dcc55bfd47b8d933",
+          "last_start": 2199.4,
+          "alignment": "Separate Hindi timeline. Do not synchronize to English media."
+        }
+      },
+      "video": {
+        "url": "https://media.dev.nptel.ac.in/content/mp4/106/106/106106127/MP4/mod01lec07.mp4",
+        "file": "nptel-loops.mp4",
+        "bytes": 61307334,
+        "sha256": "163c77642ab06e0acbd3f0ec2bef016d4c04038f441aedb596e3e24b25f55660"
+      }
+    },
+    {
+      "id": "nptel-recursion",
+      "course": "nptel-c",
+      "title": "Recursive functions",
+      "split": "dev",
+      "url": "https://nptel.ac.in/courses/106106127/lesson/35127",
+      "credit": "Recursive functions. Programming, Data Structures and Algorithms using C, IIT Madras, NPTEL. Course faculty Hema A Murthy, Shankar Balachandran, N. S. Narayanaswamy and Sudarshan Iyengar. CC BY-NC-SA 4.0.",
+      "licence": "CC BY-NC-SA 4.0",
+      "duration": 1973.998005,
+      "captions": {
+        "en": {
+          "url": "https://nptel.ac.in/courses/106106127/lesson/35127/transcript?lang=English",
+          "file": "nptel-recursion.en.json",
+          "bytes": 33031,
+          "sha256": "94c4cde82afe7fa77986833921ea554b81d68041ba255f1f92565a9746a8c2a1",
+          "last_start": 1969.4
+        },
+        "hi": {
+          "url": "https://nptel.ac.in/courses/106106127/lesson/35127/transcript?lang=Hindi",
+          "file": "nptel-recursion.hi.json",
+          "bytes": 79549,
+          "sha256": "a5e5945bcc15969c3e3f3510981f74d583fea31541a2ef40792401f347ae7138",
+          "last_start": 2097.4,
+          "alignment": "Separate Hindi timeline. Do not synchronize to English media."
+        }
+      },
+      "video": {
+        "url": "https://media.dev.nptel.ac.in/content/mp4/106/106/106106127/MP4/mod01lec24.mp4",
+        "file": "nptel-recursion.mp4",
+        "bytes": 61340823,
+        "sha256": "b0821c9a772a98d78feb8e4caa5fc772a8d9c90447e0017882d0c72d32f4670f"
+      }
+    },
+    {
+      "id": "nptel-search",
+      "course": "nptel-c",
+      "title": "Linear and binary search analysis",
+      "split": "test",
+      "url": "https://nptel.ac.in/courses/106106127/lesson/35133",
+      "credit": "Linear and binary search analysis. Programming, Data Structures and Algorithms using C, IIT Madras, NPTEL. Course faculty Hema A Murthy, Shankar Balachandran, N. S. Narayanaswamy and Sudarshan Iyengar. CC BY-NC-SA 4.0.",
+      "licence": "CC BY-NC-SA 4.0",
+      "duration": 1976,
+      "captions": {
+        "en": {
+          "url": "https://nptel.ac.in/courses/106106127/lesson/35133/transcript?lang=English",
+          "file": "nptel-search.en.json",
+          "bytes": 30392,
+          "sha256": "6ff29f2999bf133399a5e60965a2c0db054bddfc0877e8bb929b696b57ff4fcf",
+          "last_start": 1966.1
+        },
+        "hi": {
+          "url": "https://nptel.ac.in/courses/106106127/lesson/35133/transcript?lang=Hindi",
+          "file": "nptel-search.hi.json",
+          "bytes": 73225,
+          "sha256": "3a7142e547705bf3530c067217934810a34ee478bfa3f4247261ee1070fcd6c7",
+          "last_start": 2333.6,
+          "alignment": "Separate Hindi timeline. Do not synchronize to English media."
+        }
+      },
+      "video_url": "https://media.dev.nptel.ac.in/content/mp4/106/106/106106127/MP4/mod01lec30.mp4"
+    },
+    {
+      "id": "nptel-memory",
+      "course": "nptel-c",
+      "title": "Dynamic memory allocation",
+      "split": "test",
+      "url": "https://nptel.ac.in/courses/106106127/lesson/35142",
+      "credit": "Dynamic memory allocation. Programming, Data Structures and Algorithms using C, IIT Madras, NPTEL. Course faculty Hema A Murthy, Shankar Balachandran, N. S. Narayanaswamy and Sudarshan Iyengar. CC BY-NC-SA 4.0.",
+      "licence": "CC BY-NC-SA 4.0",
+      "duration": 2188,
+      "captions": {
+        "en": {
+          "url": "https://nptel.ac.in/courses/106106127/lesson/35142/transcript?lang=English",
+          "file": "nptel-memory.en.json",
+          "bytes": 38918,
+          "sha256": "bd271686bb2a2f5876f52178eb89dd099627969aa7c54db2d963c25cda3d9889",
+          "last_start": 2181.6
+        },
+        "hi": {
+          "url": "https://nptel.ac.in/courses/106106127/lesson/35142/transcript?lang=Hindi",
+          "file": "nptel-memory.hi.json",
+          "bytes": 104330,
+          "sha256": "4cf333c47aab3f7607a543f9816d9d4f00f19f9619bde9dfe8fc9faaf378fc33",
+          "last_start": 2418,
+          "alignment": "Separate Hindi timeline. Do not synchronize to English media."
+        }
+      },
+      "video_url": "https://media.dev.nptel.ac.in/content/mp4/106/106/106106127/MP4/mod01lec39.mp4"
+    }
+  ]
+}

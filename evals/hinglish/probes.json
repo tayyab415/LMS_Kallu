@@ -1,0 +1,551 @@
+{
+ "version": 1,
+ "probes": [
+  {
+   "id": "rotation-en",
+   "lang": "en",
+   "query": "Why do the star streaks in a night photo stretch further the more minutes the picture keeps recording?",
+   "lesson": "rotation",
+   "chapter": 2
+  },
+  {
+   "id": "rotation-hi",
+   "lang": "hi",
+   "query": "क्या सितारे सच में खिसकते हैं, या धरती के घूमने की वजह से ऐसा लगता है?",
+   "lesson": "rotation",
+   "chapter": 1
+  },
+  {
+   "id": "rotation-hg1",
+   "lang": "hinglish",
+   "query": "jab hum khud gol gol ghumte hain to aas paas ki cheezein kyu chalti hui lagti h",
+   "lesson": "rotation",
+   "chapter": 0
+  },
+  {
+   "id": "rotation-hg2",
+   "lang": "hinglish",
+   "query": "earth kis direction me rotate karti hai, east se west ya ulta",
+   "lesson": "rotation",
+   "chapter": 1
+  },
+  {
+   "id": "phases-en",
+   "lang": "en",
+   "query": "What is it called when the Moon looks a bit bigger each evening, and what about when it keeps getting smaller?",
+   "lesson": "phases",
+   "chapter": 2
+  },
+  {
+   "id": "phases-hi",
+   "lang": "hi",
+   "query": "क्या चंद्रमा की अपनी कोई चमक होती है, या वह किसी और के उजाले से चमकता है?",
+   "lesson": "phases",
+   "chapter": 0
+  },
+  {
+   "id": "phases-hg1",
+   "lang": "hinglish",
+   "query": "chanda mama kabhi aadha kabhi pura kyu dikhta h",
+   "lesson": "phases",
+   "chapter": 1
+  },
+  {
+   "id": "phases-hg2",
+   "lang": "hinglish",
+   "query": "jab moon patla sa dikhta hai to baaki ka hissa kaha chala jata hai",
+   "lesson": "phases",
+   "chapter": 0
+  },
+  {
+   "id": "eclipse-en",
+   "lang": "en",
+   "query": "What is going on when the full Moon slips into darkness for an hour or two?",
+   "lesson": "eclipse",
+   "chapter": 1
+  },
+  {
+   "id": "eclipse-hi",
+   "lang": "hi",
+   "query": "किसी गोल चीज़ को बल्ब के सामने रखें, तो उसके पीछे अँधेरा हिस्सा क्यों बन जाता है?",
+   "lesson": "eclipse",
+   "chapter": 0
+  },
+  {
+   "id": "eclipse-hg1",
+   "lang": "hinglish",
+   "query": "har purnima ko chandra grahan kyu nahi lagta",
+   "lesson": "eclipse",
+   "chapter": 2
+  },
+  {
+   "id": "eclipse-hg2",
+   "lang": "hinglish",
+   "query": "kya earth ki bhi parchai banti hai space me",
+   "lesson": "eclipse",
+   "chapter": 0
+  },
+  {
+   "id": "scale-en",
+   "lang": "en",
+   "query": "How do I work out the length of a winding trail on a map when it isn't one straight line?",
+   "lesson": "scale",
+   "chapter": 2
+  },
+  {
+   "id": "scale-hi",
+   "lang": "hi",
+   "query": "मानचित्र में नीचे जो 0 से 2 किमी वाली लकीर बनी होती है, वह किस काम आती है?",
+   "lesson": "scale",
+   "chapter": 0
+  },
+  {
+   "id": "scale-hg1",
+   "lang": "hinglish",
+   "query": "map me sadak scale wali line se teen guna lambi h to asli distance kaise nikale",
+   "lesson": "scale",
+   "chapter": 1
+  },
+  {
+   "id": "scale-hg2",
+   "lang": "hinglish",
+   "query": "map pe ek ungli jitni doori asli me kitne km hoti h ye kaise pata chalega",
+   "lesson": "scale",
+   "chapter": 0
+  },
+  {
+   "id": "contours-en",
+   "lang": "en",
+   "query": "If I follow one of those wiggly brown lines on a hiking map, am I going uphill, downhill or neither?",
+   "lesson": "contours",
+   "chapter": 0
+  },
+  {
+   "id": "contours-hi",
+   "lang": "hi",
+   "query": "नक्शा देखकर कैसे जानें कि पहाड़ी का कौन-सा हिस्सा ज़्यादा ढलान वाला है?",
+   "lesson": "contours",
+   "chapter": 2
+  },
+  {
+   "id": "contours-hg1",
+   "lang": "hinglish",
+   "query": "map me 20 30 40 likhi lines ho to ek line se agli line tak kitna upar chadhte hain",
+   "lesson": "contours",
+   "chapter": 1
+  },
+  {
+   "id": "contours-hg2",
+   "lang": "hinglish",
+   "query": "map pe pahad ke charo taraf jo gol gol lakeerein hoti hain wo kya batati hain",
+   "lesson": "contours",
+   "chapter": 0
+  },
+  {
+   "id": "bearing-en",
+   "lang": "en",
+   "query": "I'm outdoors with a paper map and no compass. How do I turn it so it lines up with what I see around me?",
+   "lesson": "bearing",
+   "chapter": 2
+  },
+  {
+   "id": "bearing-hi",
+   "lang": "hi",
+   "query": "नक्शे को घड़ी की सुई की तरह 90 डिग्री घुमा दें, तो पूरब किधर चला जाएगा?",
+   "lesson": "bearing",
+   "chapter": 1
+  },
+  {
+   "id": "bearing-hg1",
+   "lang": "hinglish",
+   "query": "map me upar north h to purab left me hoga ya right me",
+   "lesson": "bearing",
+   "chapter": 1
+  },
+  {
+   "id": "bearing-hg2",
+   "lang": "hinglish",
+   "query": "map ke kone me N wala arrow kyu bana hota hai",
+   "lesson": "bearing",
+   "chapter": 0
+  },
+  {
+   "id": "mirror-en",
+   "lang": "en",
+   "query": "If a laser hits a mirror at a 30 degree slant, at what slant does it bounce away?",
+   "lesson": "mirror",
+   "chapter": 1
+  },
+  {
+   "id": "mirror-hi",
+   "lang": "hi",
+   "query": "अगर आईने पर पड़ने वाली रोशनी को ज़्यादा सीधा कर दें, तो लौटने वाली रोशनी पर क्या असर पड़ेगा?",
+   "lesson": "mirror",
+   "chapter": 2
+  },
+  {
+   "id": "mirror-hg1",
+   "lang": "hinglish",
+   "query": "mirror wale diagram me beech ki dotted line ko kya bolte hain",
+   "lesson": "mirror",
+   "chapter": 0
+  },
+  {
+   "id": "mirror-hg2",
+   "lang": "hinglish",
+   "query": "angle of incidence aur angle of reflection barabar hote hain kya",
+   "lesson": "mirror",
+   "chapter": 1
+  },
+  {
+   "id": "prism-en",
+   "lang": "en",
+   "query": "If I point a red laser through a prism, do I still get a rainbow on the other side?",
+   "lesson": "prism",
+   "chapter": 2
+  },
+  {
+   "id": "prism-hi",
+   "lang": "hi",
+   "query": "काँच के तिकोने टुकड़े से गुज़रकर धूप सात रंगों में क्यों बिखर जाती है?",
+   "lesson": "prism",
+   "chapter": 1
+  },
+  {
+   "id": "prism-hg1",
+   "lang": "hinglish",
+   "query": "light glass me ghuste hi tedhi kyu ho jati h",
+   "lesson": "prism",
+   "chapter": 0
+  },
+  {
+   "id": "prism-hg2",
+   "lang": "hinglish",
+   "query": "prism me kaunsa colour sabse zyada mudta h red ya violet",
+   "lesson": "prism",
+   "chapter": 1
+  },
+  {
+   "id": "mixing-en",
+   "lang": "en",
+   "query": "Why do two stage spotlights, one red and one green, give a yellow patch where they cross?",
+   "lesson": "mixing",
+   "chapter": 0
+  },
+  {
+   "id": "mixing-hi",
+   "lang": "hi",
+   "query": "तीन रंगों की रोशनी में से लाल वाली बुझा दें, तो बीच में कौन-सा रंग बचेगा?",
+   "lesson": "mixing",
+   "chapter": 2
+  },
+  {
+   "id": "mixing-hg1",
+   "lang": "hinglish",
+   "query": "mobile ki screen itne saare colour kaise bana leti h",
+   "lesson": "mixing",
+   "chapter": 1
+  },
+  {
+   "id": "mixing-hg2",
+   "lang": "hinglish",
+   "query": "laal hara neela teeno light ek sath daalo to kya dikhega",
+   "lesson": "mixing",
+   "chapter": 1
+  },
+  {
+   "id": "shutter-en",
+   "lang": "en",
+   "query": "Why does a two-second photo come out so much brighter than a quick snap of the same room?",
+   "lesson": "shutter",
+   "chapter": 0
+  },
+  {
+   "id": "shutter-hi",
+   "lang": "hi",
+   "query": "रात में खींची फ़ोटो में भागती कार की जगह लंबी धारी क्यों दिखती है?",
+   "lesson": "shutter",
+   "chapter": 1
+  },
+  {
+   "id": "shutter-hg1",
+   "lang": "hinglish",
+   "query": "cricket ball ko photo me bina blur ke freeze kaise kare",
+   "lesson": "shutter",
+   "chapter": 2
+  },
+  {
+   "id": "shutter-hg2",
+   "lang": "hinglish",
+   "query": "fast shutter speed rakhne ka nuksan kya h",
+   "lesson": "shutter",
+   "chapter": 2
+  },
+  {
+   "id": "aperture-en",
+   "lang": "en",
+   "query": "Which opening is bigger, f/2.8 or f/16, and why does the smaller number mean the bigger hole?",
+   "lesson": "aperture",
+   "chapter": 1
+  },
+  {
+   "id": "aperture-hi",
+   "lang": "hi",
+   "query": "कैमरे के लेंस के भीतर जो गोल सुराख़ छोटा-बड़ा होता है, उसे क्या कहते हैं?",
+   "lesson": "aperture",
+   "chapter": 0
+  },
+  {
+   "id": "aperture-hg1",
+   "lang": "hinglish",
+   "query": "aperture chhota kiya to photo dark aa rahi h ab kya karu",
+   "lesson": "aperture",
+   "chapter": 2
+  },
+  {
+   "id": "aperture-hg2",
+   "lang": "hinglish",
+   "query": "lens ka hole bada karne se kya fayda hota h",
+   "lesson": "aperture",
+   "chapter": 0
+  },
+  {
+   "id": "framing-en",
+   "lang": "en",
+   "query": "When I photograph a cyclist riding to the right, where in the frame should I place them?",
+   "lesson": "framing",
+   "chapter": 1
+  },
+  {
+   "id": "framing-hi",
+   "lang": "hi",
+   "query": "फ़ोटो में कोई व्यक्ति जिधर देख रहा हो, क्या देखने वाले की आँखें भी उधर ही जाती हैं?",
+   "lesson": "framing",
+   "chapter": 0
+  },
+  {
+   "id": "framing-hg1",
+   "lang": "hinglish",
+   "query": "subject ko frame ke edge se chipka du to photo kaisi feel degi",
+   "lesson": "framing",
+   "chapter": 2
+  },
+  {
+   "id": "framing-hg2",
+   "lang": "hinglish",
+   "query": "bhaagte hue bande ke aage khali jagah kyu chhodte hain photo me",
+   "lesson": "framing",
+   "chapter": 1
+  },
+  {
+   "id": "winds-en",
+   "lang": "en",
+   "query": "Does a 'southerly' blow toward the south or out of the south?",
+   "lesson": "winds",
+   "chapter": 0
+  },
+  {
+   "id": "winds-hi",
+   "lang": "hi",
+   "query": "पतंग या कपड़ा जिधर उड़ रहा हो, हवा उधर से आ रही है या उसकी उलटी तरफ़ से?",
+   "lesson": "winds",
+   "chapter": 1
+  },
+  {
+   "id": "winds-hg1",
+   "lang": "hinglish",
+   "query": "weather map pe arrow ka matlab hawa aa rahi h ya ja rahi h",
+   "lesson": "winds",
+   "chapter": 2
+  },
+  {
+   "id": "winds-hg2",
+   "lang": "hinglish",
+   "query": "jhanda dekh ke hawa ki disha kaise pata kare",
+   "lesson": "winds",
+   "chapter": 1
+  },
+  {
+   "id": "clouds-en",
+   "lang": "en",
+   "query": "If the moisture in the air can't be seen, how come we can see clouds?",
+   "lesson": "clouds",
+   "chapter": 2
+  },
+  {
+   "id": "clouds-hi",
+   "lang": "hi",
+   "query": "भाप ठंडी होकर पानी की बूँद बन जाए, इस प्रक्रिया को क्या कहते हैं?",
+   "lesson": "clouds",
+   "chapter": 1
+  },
+  {
+   "id": "clouds-hg1",
+   "lang": "hinglish",
+   "query": "garam hawa upar jaake thandi kyu ho jati hai",
+   "lesson": "clouds",
+   "chapter": 0
+  },
+  {
+   "id": "clouds-hg2",
+   "lang": "hinglish",
+   "query": "badal me paani ki chhoti chhoti boonden kaha se aa jati hain",
+   "lesson": "clouds",
+   "chapter": 1
+  },
+  {
+   "id": "rain-en",
+   "lang": "en",
+   "query": "Why is there often a desert just behind a tall mountain range?",
+   "lesson": "rain",
+   "chapter": 2
+  },
+  {
+   "id": "rain-hi",
+   "lang": "hi",
+   "query": "पर्वत से टकराने पर नमी भरी हवा का क्या होता है?",
+   "lesson": "rain",
+   "chapter": 0
+  },
+  {
+   "id": "rain-hg1",
+   "lang": "hinglish",
+   "query": "pahad paar karne ke baad hawa me paani kam kyu reh jata hai",
+   "lesson": "rain",
+   "chapter": 1
+  },
+  {
+   "id": "rain-hg2",
+   "lang": "hinglish",
+   "query": "pahad ke peeche wali side pe badal kyu nahi bante",
+   "lesson": "rain",
+   "chapter": 2
+  },
+  {
+   "id": "baseline-en",
+   "lang": "en",
+   "query": "How can a bar chart make a small gap between two numbers look enormous?",
+   "lesson": "baseline",
+   "chapter": 1
+  },
+  {
+   "id": "baseline-hi",
+   "lang": "hi",
+   "query": "बार ग्राफ़ देखकर नतीजा निकालने से पहले सबसे पहले क्या जाँचना चाहिए?",
+   "lesson": "baseline",
+   "chapter": 2
+  },
+  {
+   "id": "baseline-hg1",
+   "lang": "hinglish",
+   "query": "bar chart me double height ka matlab double value hota hai kya",
+   "lesson": "baseline",
+   "chapter": 0
+  },
+  {
+   "id": "baseline-hg2",
+   "lang": "hinglish",
+   "query": "graph ko wapas zero se shuru karne pe difference kam kyu dikhne lagta h",
+   "lesson": "baseline",
+   "chapter": 2
+  },
+  {
+   "id": "rates-en",
+   "lang": "en",
+   "query": "One class had 6 passes and another had 8. Why can't I say the second class did better yet?",
+   "lesson": "rates",
+   "chapter": 0
+  },
+  {
+   "id": "rates-hi",
+   "lang": "hi",
+   "query": "फ़ीसदी निकालने से अलग-अलग आकार के दलों की तुलना आसान क्यों हो जाती है?",
+   "lesson": "rates",
+   "chapter": 1
+  },
+  {
+   "id": "rates-hg1",
+   "lang": "hinglish",
+   "query": "jis group me zyada log pass hue uska percentage kam kaise ho sakta hai",
+   "lesson": "rates",
+   "chapter": 2
+  },
+  {
+   "id": "rates-hg2",
+   "lang": "hinglish",
+   "query": "total dekhu ya percentage, kaunsa sahi rehta h",
+   "lesson": "rates",
+   "chapter": 2
+  },
+  {
+   "id": "trend-en",
+   "lang": "en",
+   "query": "Why does it matter that the dates along the bottom of a line chart are evenly spaced?",
+   "lesson": "trend",
+   "chapter": 0
+  },
+  {
+   "id": "trend-hi",
+   "lang": "hi",
+   "query": "लाइन ग्राफ़ में कुल कितनी बढ़ोतरी हुई, यह कैसे निकालें?",
+   "lesson": "trend",
+   "chapter": 1
+  },
+  {
+   "id": "trend-hg1",
+   "lang": "hinglish",
+   "query": "graph beech me thoda gira par end me upar h to overall badha ya ghata",
+   "lesson": "trend",
+   "chapter": 2
+  },
+  {
+   "id": "trend-hg2",
+   "lang": "hinglish",
+   "query": "line chart ko left se right kyu padhte hain",
+   "lesson": "trend",
+   "chapter": 0
+  },
+  {
+   "id": "absent-1",
+   "lang": "hinglish",
+   "query": "garmi aur sardi ke mausam kyu badalte hain",
+   "lesson": null,
+   "chapter": null
+  },
+  {
+   "id": "absent-2",
+   "lang": "hinglish",
+   "query": "latitude aur longitude kya hote hain map me",
+   "lesson": null,
+   "chapter": null
+  },
+  {
+   "id": "absent-3",
+   "lang": "hinglish",
+   "query": "aasman neela kyu dikhta hai",
+   "lesson": null,
+   "chapter": null
+  },
+  {
+   "id": "absent-4",
+   "lang": "hinglish",
+   "query": "ISO badhane se photo me noise kyu aata hai",
+   "lesson": null,
+   "chapter": null
+  },
+  {
+   "id": "absent-5",
+   "lang": "hinglish",
+   "query": "bijli kyu kadakti hai aur garajne ki awaaz kaise aati h",
+   "lesson": null,
+   "chapter": null
+  },
+  {
+   "id": "absent-6",
+   "lang": "hinglish",
+   "query": "mean aur median me kya fark hota hai",
+   "lesson": null,
+   "chapter": null
+  }
+ ]
+}

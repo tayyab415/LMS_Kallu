@@ -3,12 +3,16 @@ const {chromium}=require('playwright-core')
 const fs=require('node:fs')
 const assert=require('node:assert/strict')
 const base=process.env.ORBIT_URL
+// A loaded machine needs longer than the default: ORBIT_TIMEOUT=30000 python tests/run_ui.py
+const patience=Number(process.env.ORBIT_TIMEOUT)
 const executablePath=process.env.CHROME || '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome'
 if(!base)throw Error('Run python3 tests/run_ui.py')
 const out='output/playwright'
 fs.mkdirSync(out,{recursive:true})
 const audit=[]
 const errors=[]
+// Refusals a test provokes on purpose, by status.
+const expected=[]
 const browserArgs=fs.existsSync(executablePath)?{executablePath}:{}
 const local=p=>new URL(p,base).toString()
 const path=name=>out+'/'+name+'.png'
@@ -16,10 +20,10 @@ const step=name=>console.log('✓ '+name)
 
 async function pageFor(browser,width,height,touch=false){
   const page=await browser.newPage({viewport:{width,height},hasTouch:touch,isMobile:touch,reducedMotion:'reduce'})
-  page.setDefaultTimeout(6500)
+  page.setDefaultTimeout(patience||6500)
   page.on('pageerror',err=>errors.push(err.message))
   page.on('request',req=>{if(!req.url().startsWith(base))errors.push('External request: '+req.url().split('?')[0])})
-  page.on('response',res=>{if(res.status()>=400)errors.push(res.status()+' '+res.url())})
+  page.on('response',res=>{if(res.status()>=400)(res.status()===409?expected:errors).push(res.status()+' '+res.url())})
   await page.addInitScript({path:require.resolve('axe-core/axe.min.js')})
   return page
 }
@@ -152,6 +156,23 @@ async function desktop(page){
   await screen(page,'quiz')
   await page.click('.pause-tools [data-topics]')
   await page.click('button[data-explain="0"]')
+  await wait(page,'.beats li')
+  assert.equal(await page.locator('.beats li').count(),3)
+  assert.deepEqual(await page.locator('.beats li b').allTextContents(),['Look closely','Why it works','Try it out'])
+  assert.equal(await page.locator('video.explanation').count(),0,'the clip waits to be asked for')
+  // Focus is in the explanation, so the lesson's keys stay with the lesson only when it has focus.
+  assert.ok(await page.evaluate(()=>document.activeElement.closest('.explanation-dialog')!==null))
+  await press(page,'k')
+  await press(page,'Space')
+  await page.waitForTimeout(250)
+  assert.ok(await page.locator('#film').evaluate(v=>v.paused),'a key pressed in the explanation started the lesson')
+  assert.equal(await page.evaluate(()=>document.querySelector('dialog').open),false,'the explanation covered the film')
+  assert.ok(await page.locator('#film').evaluate(v=>v.paused && v.getBoundingClientRect().height>300))
+  const [film,cards]=await Promise.all(['#stage','.explanation-dialog'].map(s=>page.locator(s).boundingBox()))
+  assert.ok(cards.x>=film.x+film.width && cards.y<film.y+film.height,'step cards are not beside the film')
+  assert.ok(await page.locator('.explanation-dialog img.still').evaluate(i=>i.complete && i.naturalWidth>0 && i.alt.length>0))
+  await screen(page,'explanation-cards')
+  await page.click('[data-clip]')
   await wait(page,'video.explanation')
   assert.equal(await page.locator('[data-worked]').count(),0)
   assert.match(await page.locator('.source-note').innerText(),/Guided replay/)
@@ -181,6 +202,7 @@ async function desktop(page){
   await wait(page,'.chosen-note')
   await screen(page,'quiz-feedback')
   await page.click('.feedback [data-explain]')
+  await page.click('[data-clip]')
   await wait(page,'video.explanation')
   await page.waitForFunction(()=>document.querySelector('video.explanation').readyState>=2)
   const clip=await page.locator('video.explanation').evaluate(v=>[v.duration,v.videoWidth,v.videoHeight])
@@ -191,6 +213,7 @@ async function desktop(page){
   const first=(await state(page)).courses.find(c=>c.id==='sky').lessons[1].chapters[0]
   assert.ok([first.text,first.visual].some(s=>s.includes(quote.slice(1,-1))))
   await press(page,'Escape')
+  await wait(page,'.feedback .result')
   await page.click('.pause-tools [data-topics]')
   await wait(page,'[data-explain]')
   assert.equal(await page.locator('[data-explain]').count(),2)
@@ -321,9 +344,180 @@ async function newLearner(browser){
   }finally{await page.close()}
 }
 
+// Ravi is the Hindi sample learner: one switch changes the interface, the course text and the captions.
+async function hindi(browser){
+  for(const width of [1280,320]){
+    const page=await pageFor(browser,width,844,width<800)
+    try{
+      await page.goto(base)
+      await wait(page,'.feature')
+      assert.equal(await page.getAttribute('html','lang'),'en')
+      await page.click('[data-personas]')
+      assert.equal(await page.getAttribute('[data-persona="asha"]','aria-checked'),'true')
+      assert.equal(await page.getAttribute('#persona-menu [href="/teacher"]','role'),'menuitem')
+      await page.click('[data-persona="ravi"]')
+      await page.waitForFunction(()=>document.documentElement.lang==='hi')
+      const s=await state(page)
+      assert.deepEqual([s.persona,s.lang,s.name],['ravi','hi','Ravi'])
+      assert.equal(await page.locator('h1').textContent(),'फिर से स्वागत है, Ravi')
+      assert.equal(await page.textContent('nav a[href="#explore"]'),'सभी कोर्स')
+      assert.equal(await page.getAttribute('[data-lang="hi"]','aria-pressed'),'true')
+      assert.equal(await page.textContent('[data-lang="en"]'),'English')
+      const weather=s.courses.find(c=>c.id==='weather')
+      assert.match(weather.title,/[\u0900-\u097F]/)
+      assert.equal(await page.textContent('.course-card[href="#course/weather"] h3'),weather.title)
+      assert.equal(await page.evaluate(()=>document.fonts.check('500 16px "Noto Sans Devanagari"','क')),true)
+      await screen(page,'hindi-dashboard-'+width)
+      // A link to the second chapter: the lesson opens at its start.
+      const clouds=weather.lessons.find(l=>l.id==='clouds')
+      const from=clouds.chapters[1].start
+      await page.goto(local('#watch/clouds/1'))
+      await movie(page)
+      await position(page,from)
+      assert.equal(await page.locator('h1').textContent(),clouds.title)
+      // One caption language at a time: the page's.
+      assert.deepEqual(await page.locator('#film track').evaluateAll(ts=>ts.map(t=>[t.srclang,new URL(t.src).pathname])),[['hi','/media/clouds.hi.vtt']])
+      assert.ok(await page.getAttribute('#film','poster'))
+      // In Hindi the captions are on before the learner asks.
+      assert.equal(await page.getAttribute('.ctrl-cc','aria-pressed'),'true')
+      await page.locator('#film').evaluate((v,t)=>{v.currentTime=t},from+3)
+      await position(page,from+3)
+      await page.waitForFunction(()=>/[\u0900-\u097F]/.test(document.querySelector('.subtitles').textContent))
+      await page.locator('#stage').focus()
+      await press(page,'c')
+      await page.locator('.subtitles').waitFor({state:'hidden'})
+      await page.reload()
+      await movie(page)
+      assert.equal(await page.getAttribute('.ctrl-cc','aria-pressed'),'false','captions the learner turned off came back')
+      await page.locator('#film').evaluate((v,t)=>{v.currentTime=t},from+3)
+      await position(page,from+3)
+      await page.waitForFunction(()=>!document.querySelector('#film').seeking)
+      await page.click('.pause-tools [data-topics]')
+      await page.click('button[data-explain="0"]')
+      await wait(page,'.beats li')
+      assert.deepEqual(await page.locator('.beats li b').allTextContents(),['ध्यान से देखें','यह क्यों होता है','खुद आज़माएँ'])
+      assert.match(await page.textContent('.beats li span'),/[\u0900-\u097F]/)
+      assert.equal(await page.locator('[data-clip]').count(),0,'the clip cannot draw Hindi')
+      await screen(page,'hindi-explanation-'+width)
+      assert.ok((await page.locator('.lang button').evaluateAll(list=>list.map(b=>b.getBoundingClientRect())
+        .filter(r=>r.width))).every(r=>r.width>=44 && r.height>=44),'a language button is under 44 px')
+      await page.click('[data-lang="en"]')
+      await page.waitForFunction(()=>document.documentElement.lang==='en')
+      await movie(page)
+      // The address still names chapter 2, but the lesson stays where it was.
+      assert.ok(page.url().endsWith('#watch/clouds/1'))
+      await page.waitForFunction(()=>!document.querySelector('#film').seeking)
+      assert.ok(Math.abs(await time(page)-(from+3))<.5,'switching language moved the lesson to '+await time(page))
+      assert.equal((await state(page)).persona,'ravi')
+      assert.deepEqual(await page.locator('#film track').evaluateAll(ts=>ts.map(t=>new URL(t.src).pathname)),['/media/clouds.vtt'])
+      assert.equal(await page.locator('h1').textContent(),'How clouds form')
+      // The menu shows each student's own language, not a fixed one: Ravi now reads English.
+      await page.click('[data-personas]')
+      await page.click('[data-persona="asha"]')
+      await page.waitForFunction(()=>document.querySelector('.avatar')?.classList.contains('asha'))
+      await page.click('[data-personas]')
+      assert.deepEqual(await page.locator('#persona-menu [data-persona] small').allTextContents(),['English','English'])
+      await press(page,'Escape')
+      step('Ravi sees the interface, the course and one caption track in Hindi, and English again on request, at '+width+' px')
+    }catch(err){await page.screenshot({path:path('hindi-failed-'+width),fullPage:true});throw err}
+    finally{await page.close()}
+  }
+}
+
+// A class scheduled by the teacher reaches the learner's dashboard, with its link marked as simulated.
+async function liveClass(browser){
+  const page=await pageFor(browser,1280,900)
+  try{
+    await page.goto(base)
+    await wait(page,'.feature')
+    assert.equal(await page.locator('.live-classes').count(),0)
+    await page.evaluate(async code=>{
+      const post=(path,body)=>fetch('/api/teacher/'+path,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)}).then(async r=>{
+        if(!r.ok)throw Error(await r.text())
+        return r.json()
+      })
+      await post('enter',{code})
+      await post('sessions',{title:'Moon phases, live',course:'sky',start:'2031-03-04T17:30',minutes:45,provider:'zoom'})
+      await post('sessions',{title:'Not for this learner',course:'weather',start:'2031-03-05T17:30',minutes:30,provider:'meet'})
+      // Two classes that are over: one with a recording from a course Asha has not joined, one with none.
+      const old=await post('sessions',{title:'Clouds, last term',course:'sky',start:'2020-03-04T17:30',minutes:30,provider:'meet'})
+      await post('sessions/'+old.id+'/recording',{lesson:'clouds'})
+      await post('sessions',{title:'Over, nothing recorded',course:'sky',start:'2020-03-05T17:30',minutes:30,provider:'teams'})
+      await post('leave',{})
+    },process.env.ORBIT_TEST_CODE)
+    await page.reload()
+    await wait(page,'.live-classes')
+    const row=page.locator('.live-classes li')
+    assert.deepEqual(await page.locator('.live-classes li b').allTextContents(),['Moon phases, live','Clouds, last term'])
+    assert.equal(await page.locator('.live-classes h3').textContent(),'Recordings of past classes')
+    const text=await row.first().innerText()
+    for(const part of ['Moon phases, live','The night sky','Zoom','45 min','Simulated link','4 Mar','17:30'])assert.ok(text.includes(part),'missing '+part+' in '+text)
+    assert.equal(await page.locator('.live-classes a[target]').count(),0,'a simulated link still opens a new tab')
+    assert.equal(await row.nth(1).locator('[data-join]').count(),0,'a finished class offers Join')
+    await screen(page,'live-class')
+    await row.first().locator('[data-join]').click()
+    await wait(page,'#dialog .join-url')
+    const note=await page.locator('#dialog').innerText()
+    for(const part of ['Moon phases, live','Zoom','45 min','17:30','Simulated link','No meeting account is connected'])assert.ok(note.includes(part),'missing '+part+' in '+note)
+    assert.match(await page.textContent('.join-url'),/^https:\/\/zoom\.example\//)
+    assert.equal(page.context().pages().length,1)
+    await screen(page,'live-join')
+    await page.click('#dialog .form-actions [data-close]')
+    // The recording is in a course she has not joined: it joins her and opens that lesson, not the course's first.
+    assert.equal((await state(page)).courses.find(c=>c.id==='weather').enrolled,false)
+    await row.nth(1).locator('[data-start="clouds"]').click()
+    await movie(page)
+    assert.ok(page.url().endsWith('#watch/clouds'),page.url())
+    assert.equal(await page.locator('h1').textContent(),'How clouds form')
+    assert.equal((await state(page)).courses.find(c=>c.id==='weather').enrolled,true)
+    step('Classes to come offer Join, which explains the simulated link in place. Finished classes offer their recording, and it opens the exact lesson')
+  }finally{await page.close()}
+}
+
+// A second tab switches student. The first tab's next change is refused, and it catches up.
+async function otherTab(browser){
+  const page=await pageFor(browser,1280,900)
+  const post=(path,body)=>page.evaluate(([path,body])=>fetch('/api/'+path,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)}).then(r=>r.json()),[path,body])
+  try{
+    await page.goto(base)
+    await wait(page,'[data-hide]')
+    assert.equal(await page.locator('h1').textContent(),'Welcome back, Asha')
+    const ravi=await post('persona',{id:'ravi'})
+    assert.equal(expected.length,0)
+    await page.locator('[data-hide]').first().click()
+    await page.waitForFunction(()=>document.documentElement.lang==='hi')
+    await wait(page,'[data-hide]')
+    assert.match(await page.locator('h1').textContent(),/Ravi/)
+    await page.waitForFunction(()=>/दूसरे टैब/.test(document.querySelector('#toast').textContent))
+    assert.equal(expected.length,1)
+    assert.match(expected[0],/^409 .*\/api\/suggestion$/)
+    assert.deepEqual((await state(page)).hidden,ravi.hidden,'the refused change still landed')
+    await page.locator('[data-hide]').first().click()
+    await page.waitForFunction(async()=>(await (await fetch('/api/state')).json()).hidden.length===1)
+    assert.equal(expected.length,1)
+    step('A change from a tab showing another student is refused, and the tab reloads as the current one')
+    await page.goto(local('#profile'))
+    await page.click('[data-reset]')
+    await page.click('[data-confirm]')
+    await wait(page,'.feature')
+    let s=await state(page)
+    assert.deepEqual([s.persona,s.sample,s.personas.find(p=>p.id==='ravi').sample],['',false,false])
+    await page.click('[data-personas]')
+    await page.click('[data-restore-samples]')
+    await screen(page,'restore-samples')
+    await page.click('#dialog [data-confirm]')
+    await page.waitForFunction(()=>/Ravi/.test(document.querySelector('h1')?.textContent))
+    s=await state(page)
+    assert.deepEqual([s.persona,s.sample,s.name,s.lang],['ravi',true,'Ravi','hi'])
+    assert.ok(s.courses.some(c=>c.enrolled))
+    assert.ok(s.personas.every(p=>p.sample))
+    step('Start fresh on a sample student can be undone from the student menu')
+  }finally{await page.close()}
+}
+
 async function recovery(browser){
   const page=await browser.newPage({viewport:{width:1280,height:900},reducedMotion:'reduce'})
-  page.setDefaultTimeout(6000)
+  page.setDefaultTimeout(patience||6000)
   const requests=[]
   page.on('response',r=>{if(r.url().endsWith('/api/view'))requests.push(r.status())})
   page.on('pageerror',err=>errors.push(err.message))
@@ -394,6 +588,7 @@ async function unavailableExtras(browser){
     await page.click('.feedback [data-explain]')
     await page.click('.explanation-dialog [data-more]')
     await wait(page,'.explanation-dialog [role=status]')
+    await page.click('[data-clip]')
     await page.waitForFunction(()=>document.querySelector('video.explanation')?.readyState>=2)
     await screen(page,'extra-replay-unavailable')
     const after=await state(page)
@@ -436,6 +631,19 @@ async function mobile(browser){
       await screen(page,'plan-'+width,false)
       await page.tap('[data-skip]')
       await page.waitForFunction(()=>!document.querySelector('dialog').open)
+      if(width===320){
+        // The longest name the profile accepts, with no space to break at.
+        await page.evaluate(()=>fetch('/api/profile',{method:'POST',headers:{'Content-Type':'application/json'},
+          body:JSON.stringify({name:'W'.repeat(36),interests:[],signals:true})}))
+        await page.goto(base)
+        await page.reload()
+        await wait(page,'.course-card')
+        await screen(page,'long-name-320',false)
+        assert.ok(await page.locator('.course-card,.card-info,.card-next,.welcome h1').evaluateAll(list=>
+          list.every(node=>node.getBoundingClientRect().right<=innerWidth+1)),'a card or the greeting is cut off at 320')
+        assert.ok(await page.locator('.lang button').evaluateAll(list=>list.map(b=>b.getBoundingClientRect())
+          .filter(r=>r.width).every(r=>r.width>=44 && r.height>=44)),'a language button is under 44 px')
+      }
       step('Touch, two taps, isolated records and responsive layout at '+width+' px')
     }catch(err){await page.screenshot({path:path('mobile-failed-'+width),fullPage:true});throw err}
     finally{await page.close()}
@@ -595,6 +803,7 @@ async function personalised(browser,width){
     await p.click('[data-tab=practice]')
     await p.click('#pane-practice [data-topics]')
     await p.click('#pane-practice [data-explain="0"]')
+    await p.click('[data-clip]')
     await wait(p,'.explanation-dialog video')
     await p.waitForFunction(()=>document.querySelector('video.explanation')?.readyState>=2)
     assert.equal(await p.locator('.beats li').count(),3)
@@ -603,7 +812,7 @@ async function personalised(browser,width){
     assert.equal(await p.locator('.timed [aria-current=step]').getAttribute('data-step'),'2')
     await p.locator('video.explanation').evaluate(v=>{v.currentTime=17;v.pause()})
     await p.waitForFunction(()=>!document.querySelector('video.explanation').seeking)
-    assert.equal(await p.evaluate(()=>document.querySelector('dialog').scrollWidth<=document.querySelector('dialog').clientWidth+1),true)
+    assert.equal(await p.evaluate(()=>document.querySelector('#pane-practice').scrollWidth<=document.querySelector('#pane-practice').clientWidth+1),true)
     await screen(p,'source-replay-'+width)
     await p.click('.explanation-dialog [data-source]')
     await playing(p)
@@ -621,6 +830,9 @@ async function personalised(browser,width){
     if(!process.argv.includes("--profiles")){
     await desktop(page)
     await newLearner(browser)
+    await hindi(browser)
+    await liveClass(browser)
+    await otherTab(browser)
     await recovery(browser)
     await unavailableExtras(browser)
     await mobile(browser)
