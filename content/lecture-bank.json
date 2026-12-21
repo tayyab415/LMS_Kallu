@@ -1,0 +1,2062 @@
+{
+ "study": {
+  "lt-basics.0.quiz": {
+   "answer": 0,
+   "choices": [
+    "2f(t) − g(t)",
+    "2F(s) − G(s)",
+    "f(t) − 2g(t)"
+   ],
+   "explanation": "Take the inverse to return to time. Linearity keeps the weights: 2 stays with f and −1 with g. Stopping at F and G leaves the answer in s.",
+   "question": "A sensor signal has transform 2F(s) − G(s), where F and G come from f(t) and g(t). What should a display of the signal over time show?",
+   "quote": "take the inverse transform to return to t",
+   "topic": 0
+  },
+  "lt-basics.0.explain": {
+   "quote": "L{a·f + b·g} = a·L{f} + b·L{g}",
+   "steps": [
+    "Given L{1} = 1/s and L{t} = 1/s², find L{3 + 5t} without integrating.",
+    "Linearity splits it: 3·L{1} + 5·L{t} = 3/s + 5/s².",
+    "Check at s = 1: ∫₀^∞ e^(−t)(3 + 5t) dt = 3 + 5 = 8, and 3/1 + 5/1 = 8."
+   ],
+   "topic": 0
+  },
+  "lt-basics.1.quiz": {
+   "answer": 1,
+   "choices": [
+    "3 sin 6t",
+    "sin 6t / 2",
+    "3 cos 6t"
+   ],
+   "explanation": "L{sin 6t} = 6/(s²+36). The target numerator is 3, half of 6, so the signal is sin 6t / 2.",
+   "question": "A signal has transform 3/(s² + 36). Using the standard results, which signal is it?",
+   "quote": "L{sin at} = a/(s²+a²)",
+   "topic": 1
+  },
+  "lt-basics.1.explain": {
+   "quote": "L{tⁿ} = n!/s^(n+1)",
+   "steps": [
+    "Invert 1/s⁴. The power rule gives L{t³} = 3!/s⁴ = 6/s⁴.",
+    "That is six times too big, so L⁻¹{1/s⁴} = t³/6.",
+    "Pattern: the power of t is one less than the power of s, divided by its factorial."
+   ],
+   "topic": 1
+  },
+  "lt-basics.2.quiz": {
+   "answer": 2,
+   "choices": [
+    "2/((s²+1)(s²+4))",
+    "½[s/(s²+1) + s/(s²+9)]",
+    "½[s/(s²+1) − s/(s²+9)]"
+   ],
+   "explanation": "sin t sin 2t = ½[cos t − cos 3t]. Linearity gives ½[s/(s²+1) − s/(s²+9)]. Multiplying the two separate transforms is not allowed.",
+   "question": "Which is L{sin t sin 2t}?",
+   "quote": "sin A sin B = ½[cos(A−B) − cos(A+B)]",
+   "topic": 2
+  },
+  "lt-basics.2.explain": {
+   "quote": "The transform of a product is not the product of the transforms.",
+   "steps": [
+    "Test the shortcut on t × t. Each factor has transform 1/s².",
+    "Multiplying gives 1/s⁴, but L{t²} = 2/s³.",
+    "At s = 1 that is 1 against 2. Always turn a product into a sum first."
+   ],
+   "topic": 2
+  },
+  "lt-shift.0.quiz": {
+   "answer": 1,
+   "choices": [
+    "(s−2)/((s−2)² + 1)",
+    "(s+2)/((s+2)² + 1)",
+    "s/((s+2)² + 1)"
+   ],
+   "explanation": "A negative exponent moves the argument to s + 2. The rule applies to the whole function, so the numerator changes too.",
+   "question": "Suppose F(s) = s/(s² + 1). The original signal is multiplied by e^(−2t). Which expression correctly updates both appearances of s?",
+   "quote": "With e^(−at), s becomes s + a.",
+   "topic": 0
+  },
+  "lt-shift.0.explain": {
+   "quote": "Replace s by s − a everywhere it appears",
+   "steps": [
+    "Given L{cos t} = s/(s²+1), e^(2t) replaces every s, numerator included.",
+    "So L{e^(2t) cos t} = (s−2)/((s−2)²+1), not s/((s−2)²+1).",
+    "Check: s/((s−2)²+1) is larger by 2/((s−2)²+1), which is L{2e^(2t) sin t}."
+   ],
+   "topic": 0
+  },
+  "lt-shift.1.quiz": {
+   "answer": 2,
+   "choices": [
+    "1/(s²−6s+13), because its shift gives decay",
+    "Both, because completing either square leaves the same frequency",
+    "1/(s²+6s+13), because its shift gives decay"
+   ],
+   "explanation": "s²+6s+13 = (s+3)²+4, so s became s+3 and the factor is e^(−3t). The −6s case is (s−3)²+4, giving e^(3t), which grows. Reading the minus as decay reverses the shift.",
+   "question": "Given L{sin 2t} = 2/(s²+4), which expression describes an oscillation that dies away as t grows?",
+   "quote": "complete the square first",
+   "topic": 1
+  },
+  "lt-shift.1.explain": {
+   "quote": "Remove the shift from s and put e^(at) in front.",
+   "steps": [
+    "Invert 1/(s²+4s+13). Half of 4 is 2, and (s+2)² uses up 4 of the 13.",
+    "That leaves 1/((s+2)² + 9), a shifted copy of 1/(s² + 9).",
+    "Unshift: e^(−2t) times sin 3t / 3. The 3 below comes from 9 = 3²."
+   ],
+   "topic": 1
+  },
+  "lt-shift.2.quiz": {
+   "answer": 0,
+   "choices": [
+    "½[5/((s−1)²+25) − 1/((s−1)²+1)]",
+    "½[5/((s−1)²+25) + 1/((s−1)²+1)]",
+    "½[5/((s+1)²+25) − 1/((s+1)²+1)]"
+   ],
+   "explanation": "Here A = 2t, B = 3t, so sin(A−B) = sin(−t) = −sin t: the second term subtracts. Copying the plus treats it like sin 3t cos 2t. Then e^t replaces s by s−1.",
+   "question": "Using sin(−x) = −sin x and L{sin bt} = b/(s²+b²), which is L{e^t sin 2t cos 3t}?",
+   "quote": "sin A cos B = ½[sin(A+B) + sin(A−B)]",
+   "topic": 2
+  },
+  "lt-shift.2.explain": {
+   "quote": "split the product first",
+   "steps": [
+    "Can we multiply transforms? At s=1 both sin t and cos t transform to ½.",
+    "Their product in time is ½ sin 2t. Given L{sin 2t}=2/(s²+4), that yields ⅕.",
+    "Multiplying the separate answers gives ¼ instead. Split the trigonometric product before transforming."
+   ],
+   "topic": 2
+  },
+  "lt-step.0.quiz": {
+   "answer": 2,
+   "choices": [
+    "e^(−2)",
+    "e^(2s)",
+    "e^(−2s)"
+   ],
+   "explanation": "The delay is two, so the factor is e^(−2s). A constant e^(−2) would scale the signal instead of delaying its start.",
+   "question": "A timer holds a signal at zero for two seconds, then starts the original signal from its beginning. Which factor multiplies F(s)?",
+   "quote": "has transform e^(−as) F(s)",
+   "topic": 0
+  },
+  "lt-step.0.explain": {
+   "quote": "Multiplying by it switches a signal on at t = a.",
+   "steps": [
+    "Take t² switched on at t = 1. It is not yet in the form f(t−1)H(t−1).",
+    "Rewrite t as (t−1) + 1, so t² = (t−1)² + 2(t−1) + 1.",
+    "Now each piece is delayed by 1: e^(−s)(2/s³ + 2/s² + 1/s)."
+   ],
+   "topic": 0
+  },
+  "lt-step.1.quiz": {
+   "answer": 0,
+   "choices": [
+    "The signal should be 0 there, but t − 2 gives −1",
+    "Nothing: t − 2 is right for every t",
+    "The signal should be t e^(−2t) there, about 0.14"
+   ],
+   "explanation": "L⁻¹{e^(−2s)/s²} = (t−2)H(t−2). The step holds the signal at 0 before t = 2, so at t = 1 it is 0, not −1.",
+   "question": "Given L{t} = 1/s², a student inverts e^(−2s)/s² and writes t − 2 for all t ≥ 0. What goes wrong at t = 1?",
+   "quote": "then delay the result by a and switch it on with the step",
+   "topic": 1
+  },
+  "lt-step.1.explain": {
+   "quote": "Set the exponential aside, invert the rest",
+   "steps": [
+    "Invert e^(−3s)/(s−1). Set e^(−3s) aside and invert 1/(s−1) to get e^t.",
+    "Delay by 3 and switch on: e^(t−3) for t ≥ 3, and 0 before.",
+    "Check the start: at t = 3 the signal is e⁰ = 1, the value e^t had at t = 0."
+   ],
+   "topic": 1
+  },
+  "lt-step.2.quiz": {
+   "answer": 1,
+   "choices": [
+    "e^(−2s)/(s−1)",
+    "e^(2−2s)/(s−1)",
+    "1/(s−1)"
+   ],
+   "explanation": "Write e^t as e²·e^(t−2), a delayed signal times a constant. Its transform is e²·e^(−2s)/(s−1) = e^(2−2s)/(s−1).",
+   "question": "A signal is 0 before t = 2 and equals e^t afterwards (not e^(t−2)). Given L{e^t} = 1/(s−1), which is its transform?",
+   "quote": "e^(t−2) switched on at t = 2 is e^(t−2)H(t−2)",
+   "topic": 2
+  },
+  "lt-step.2.explain": {
+   "quote": "(t−1)H(t−1) has transform e^(−s)/s²",
+   "steps": [
+    "Compare t·H(t−1) with (t−1)H(t−1). Only the second is in delayed form.",
+    "Since t = (t−1) + 1, the first is (t−1)H(t−1) + H(t−1).",
+    "So L{t·H(t−1)} = e^(−s)/s² + e^(−s)/s, with an extra term for the jump."
+   ],
+   "topic": 2
+  },
+  "lt-times.0.quiz": {
+   "answer": 0,
+   "choices": [
+    "Use one minus sign per differentiation, giving 2/(s−3)³",
+    "Differentiate only once, giving 1/(s−3)²",
+    "Just increase the denominator power twice, giving 1/(s−3)³"
+   ],
+   "explanation": "The first derivative is −1/(s−3)² and the second is 2/(s−3)³. The two minus signs cancel. Raising the power alone misses the factor of two from the second derivative.",
+   "question": "Given L{e^(3t)}=1/(s−3), someone gets −2/(s−3)³ for L{t²e^(3t)}. Which change repairs their calculation?",
+   "quote": "Each factor of t means one more derivative and one more minus sign",
+   "topic": 0
+  },
+  "lt-times.0.explain": {
+   "quote": "find the t sin 2t result first and then replace s by s + 1",
+   "steps": [
+    "Shifting 4s/(s²+4)² gives L{e^(−t) t sin 2t} = 4(s+1)/((s+1)²+4)².",
+    "Reverse the order: shift first to 2/((s+1)²+4), then take −d/ds.",
+    "Same result, 4(s+1)/((s+1)²+4)²: the chain-rule factor from s+1 is just 1."
+   ],
+   "topic": 0
+  },
+  "lt-times.1.quiz": {
+   "answer": 1,
+   "choices": [
+    "(e^(−t) − e^t)/t",
+    "(e^t − e^(−t))/t",
+    "e^(−t) − e^t"
+   ],
+   "explanation": "F′ inverts to e^(−t) − e^t, and that equals −t f(t). Dividing by −t gives f(t) = (e^t − e^(−t))/t.",
+   "question": "F(s) = log((s+1)/(s−1)) has derivative F′(s) = 1/(s+1) − 1/(s−1). Using L⁻¹{F′(s)} = −t f(t), which is f(t)?",
+   "quote": "L⁻¹{F′(s)} = −t·L⁻¹{F(s)}",
+   "topic": 1
+  },
+  "lt-times.1.explain": {
+   "quote": "its derivative is a simple fraction that is easy to invert",
+   "steps": [
+    "Take F(s) = log(1 + 1/s) = log(s+1) − log s. No table lists it.",
+    "Its derivative is 1/(s+1) − 1/s, which inverts to e^(−t) − 1.",
+    "That equals −t f(t), so f(t) = (1 − e^(−t))/t."
+   ],
+   "topic": 1
+  },
+  "lt-times.2.quiz": {
+   "answer": 2,
+   "choices": [
+    "None: e^(−t) sets s = 1, so −3/25 stands",
+    "Put s = −1 into s/(s²+4), giving −1/5",
+    "Put s = 1 into s/(s²+4), giving 1/5"
+   ],
+   "explanation": "With no factor t, the integral is L{cos 2t} = s/(s²+4) at s = 1, which is 1/5. The squared formula belongs to t cos 2t, and e^(−t) means s = 1, not −1.",
+   "question": "A student evaluates ∫₀^∞ e^(−t) cos 2t dt by putting s = 1 into (s²−4)/(s²+4)², getting −3/25. Which correction is right?",
+   "quote": "setting s = 1 gives ∫₀^∞ e^(−t) t cos 2t dt",
+   "topic": 2
+  },
+  "lt-times.2.explain": {
+   "quote": "L{t cos 2t} = (s²−4)/(s²+4)²",
+   "steps": [
+    "At s = 2, ∫₀^∞ e^(−2t) t cos 2t dt = (4−4)/8² = 0.",
+    "The integrand is not zero; its positive and negative stretches cancel exactly.",
+    "Check s = 4: 12/400 > 0, as strong decay keeps the early positive values."
+   ],
+   "topic": 2
+  },
+  "lt-divide.0.quiz": {
+   "answer": 1,
+   "choices": [
+    "The result is positive at u = 100.",
+    "The result grows without bound as the stopping point increases.",
+    "The result changes once when the stopping point moves."
+   ],
+   "explanation": "A finite cutoff only checks part of the integral. Even a converging integral can change with the cutoff. Here the logarithm keeps growing without a finite limit.",
+   "question": "For cos t / t, a calculator stops the integral at u = 100 and returns a finite value. What would show that the transform still does not exist?",
+   "quote": "which grows without limit at the upper end",
+   "topic": 0
+  },
+  "lt-divide.0.explain": {
+   "quote": "L{f(t)/t} = ∫ₛ^∞ F(u) du",
+   "steps": [
+    "Test the rule on t²/t = t. L{t²} = 2/s³ and L{t} = 1/s².",
+    "Integrate 2/u³ from s to ∞: the result is 1/s². It matches.",
+    "Integrating from 0 to s instead would blow up at u = 0."
+   ],
+   "topic": 0
+  },
+  "lt-divide.1.quiz": {
+   "answer": 2,
+   "choices": [
+    "−e^(−t)",
+    "e^(−t) − 1",
+    "1 − e^(−t)"
+   ],
+   "explanation": "Dividing by s integrates from 0 to t: ∫₀^t e^(−u) du = 1 − e^(−t). The lower limit supplies the 1.",
+   "question": "Given L⁻¹{1/(s+1)} = e^(−t), which is L⁻¹{1/(s(s+1))}?",
+   "quote": "Each factor 1/s means one integration from 0 to t.",
+   "topic": 1
+  },
+  "lt-divide.1.explain": {
+   "quote": "integrating from 0 to t gives 1 − cos t",
+   "steps": [
+    "Check 1/(s(s²+1)) another way: it equals 1/s − s/(s²+1).",
+    "Those invert to 1 and cos t, so the answer is 1 − cos t again.",
+    "Both routes give 0 at t = 0, as any integral from 0 to 0 must."
+   ],
+   "topic": 1
+  },
+  "lt-divide.2.quiz": {
+   "answer": 0,
+   "choices": [
+    "It exists: the combined ratio tends to 1, giving log((s+3)/(s+1))",
+    "It does not exist, since ∞ − ∞ has no value",
+    "It exists and equals log((s+1)/(s+3))"
+   ],
+   "explanation": "Combine first: log((u+1)/(u+3)) tends to log 1 = 0 at the top. Subtracting the lower limit gives log((s+3)/(s+1)).",
+   "question": "For L{(e^(−t) − e^(−3t))/t}, a student evaluates log(u+1) and log(u+3) separately at ∞ and calls the transform undefined. What is the right conclusion?",
+   "quote": "Combine the logarithms into one ratio",
+   "topic": 2
+  },
+  "lt-divide.2.explain": {
+   "quote": "With a plus sign between the exponentials the logarithms add",
+   "steps": [
+    "Why does a plus sign fail? Near t = 0, e^(−4t) + e^(2t) is close to 2.",
+    "So the signal behaves like 2/t there, and ∫ 2/t dt blows up at 0.",
+    "With a minus sign the top is close to −6t, so the signal stays finite."
+   ],
+   "topic": 2
+  },
+  "lt-convolve.0.quiz": {
+   "answer": 2,
+   "choices": [
+    "∫₀^t e^u e^u du = (e^(2t) − 1)/2",
+    "No integral: e^t × e^t = e^(2t)",
+    "∫₀^t e^u e^(t−u) du = t e^t"
+   ],
+   "explanation": "g takes t−u, so e^u e^(t−u) = e^t is constant in u, giving t e^t. Using g(u) loses t inside. Multiplying inverses gives 1 at t = 0; the integral gives 0.",
+   "question": "Using L⁻¹{1/(s−1)} = e^t, which convolution setup correctly gives L⁻¹{1/(s−1)²}?",
+   "quote": "The inverse of a product is this integral, not the product f(t)·g(t).",
+   "topic": 0
+  },
+  "lt-convolve.0.explain": {
+   "quote": "Either function may take the u.",
+   "steps": [
+    "Swap roles: give e^(−2t) the u, and integrate e^(−2u) e^(t−u) from 0 to t.",
+    "Pull out e^t: e^t ∫₀^t e^(−3u) du = e^t(1 − e^(−3t))/3.",
+    "That is (e^t − e^(−2t))/3 again; both forms give 0 at t = 0."
+   ],
+   "topic": 0
+  },
+  "lt-convolve.1.quiz": {
+   "answer": 0,
+   "choices": [
+    "t sin 2t",
+    "4t sin 2t",
+    "t sin 4t"
+   ],
+   "explanation": "With a = 2 the result is t sin 2t / 4. Multiplying by the 4 on top gives t sin 2t.",
+   "question": "A signal has transform 4s/(s²+4)². Using L⁻¹{s/(s²+a²)²} = t sin at / (2a), which signal is it?",
+   "quote": "the result is t sin at / (2a)",
+   "topic": 1
+  },
+  "lt-convolve.1.explain": {
+   "quote": "Inside the integral, u is the variable and t stays fixed.",
+   "steps": [
+    "With a = 1 the integrand is cos u · sin(t − u) = ½[sin t − sin(2u − t)].",
+    "The sin t part has no u, so its integral from 0 to t is t sin t.",
+    "The other part integrates to zero over 0 to t. Result: t sin t / 2."
+   ],
+   "topic": 1
+  },
+  "lt-convolve.2.quiz": {
+   "answer": 1,
+   "choices": [
+    "Swapping the frequencies throughout the calculation reverses the answer.",
+    "Swapping them only in the numerator reverses the answer.",
+    "Relabelling both frequencies gives two equivalent expressions with the same positive denominator."
+   ],
+   "explanation": "With 3 first, 3²−2² gives 5. With 2 first, 2²−3² gives −5. Swapping both signs preserves the result. Leaving the denominator positive while reversing the numerator flips it.",
+   "question": "Two distinct positive frequencies give the inverse (3 sin 3t − 2 sin 2t)/5. A classmate instead reports (2 sin 2t − 3 sin 3t)/5. What explains the disagreement?",
+   "quote": "(a sin at − b sin bt)/(a² − b²)",
+   "topic": 2
+  },
+  "lt-convolve.2.explain": {
+   "quote": "with a² ≠ b²",
+   "steps": [
+    "Could we use the same shortcut for two factors with frequency 3?",
+    "The numerator becomes 3 sin 3t − 3 sin 3t. The denominator becomes 9−9.",
+    "That gives 0/0, which cannot establish zero. Keep the original convolution integral instead."
+   ],
+   "topic": 2
+  },
+  "la-vectors.0.quiz": {
+   "answer": 0,
+   "choices": [
+    "Swap the entries to get [−3, 2].",
+    "Change both signs to get [−2, 3].",
+    "Change the first sign to get [−2, −3]."
+   ],
+   "explanation": "The horizontal move belongs first. Three left gives −3, then two up gives 2. Flipping both signs gives the right directions but the wrong distances.",
+   "question": "An arrow should end three squares left and two up from the origin. A robot follows [2, −3] instead. Which edit puts it on target?",
+   "quote": "the first number is the sideways distance",
+   "topic": 0
+  },
+  "la-vectors.0.explain": {
+   "quote": "Place a vector's tail at the origin.",
+   "steps": [
+    "An arrow drawn from (1, 1) to (4, 3) is not at the origin yet.",
+    "Subtract the tail from the tip: [4 − 1, 3 − 1] = [3, 2].",
+    "Slide it to the origin. Its tip lands on (3, 2), matching its coordinates."
+   ],
+   "topic": 0
+  },
+  "la-vectors.1.quiz": {
+   "answer": 1,
+   "choices": [
+    "The first at [2, 3], the second at [−2, −3]",
+    "Both at [2, 3]",
+    "Both at [4, 3]"
+   ],
+   "explanation": "Add matching coordinates: [3 + (−1), 1 + 2] = [2, 3]. The order of the steps does not change the end point.",
+   "question": "A boat sails along [3, 1], then along [−1, 2]. A second boat sails the same two legs in the opposite order. Where do they end?",
+   "quote": "add matching coordinates",
+   "topic": 1
+  },
+  "la-vectors.1.explain": {
+   "quote": "The sum runs from the first tail to the second tip.",
+   "steps": [
+    "Does adding vectors add their lengths? Try [3, 0] + [0, 4].",
+    "The lengths are 3 and 4, but the sum [3, 4] has length 5, not 7.",
+    "Tip to tail, the sum is the direct route. A detour is never shorter."
+   ],
+   "topic": 1
+  },
+  "la-vectors.2.quiz": {
+   "answer": 2,
+   "choices": [
+    "[2, −1]",
+    "[−8, 4]",
+    "[−2, 1]"
+   ],
+   "explanation": "Reversed and half as strong means multiplying by −½: [4·(−½), −2·(−½)] = [−2, 1].",
+   "question": "A wind vector is [4, −2]. Tomorrow's forecast is the same wind reversed and half as strong. Which vector is that?",
+   "quote": "A negative number flips its direction first.",
+   "topic": 2
+  },
+  "la-vectors.2.explain": {
+   "quote": "In coordinates, multiply each entry by the scalar.",
+   "steps": [
+    "Scale [3, 4] by −2. Each entry is multiplied: [−6, −8].",
+    "Its length goes from 5 to 10: the size of the scalar sets the stretch.",
+    "The sign sets the direction: [−6, −8] points exactly opposite to [3, 4]."
+   ],
+   "topic": 2
+  },
+  "la-span.0.quiz": {
+   "answer": 1,
+   "choices": [
+    "It reversed both signs.",
+    "It swapped the two scalars, keeping their signs.",
+    "It treated both scalars as positive."
+   ],
+   "explanation": "Subtract the start from the finish to get [4 − 2, −4 − (−1)] = [2, −3], the two scalars swapped. Reversing both signs would give [3, −2].",
+   "question": "A robot starts at (2, −1). Ordered to move by −3·i-hat + 2·j-hat, it lands at (4, −4). Which mistake fits?",
+   "quote": "Read each coordinate as a scalar.",
+   "topic": 0
+  },
+  "la-span.0.explain": {
+   "quote": "i-hat is the unit vector pointing right along x",
+   "steps": [
+    "Each [2, −1] step takes you two units right and one down.",
+    "Two steps give [4, −2]. Undo both components with −4·i-hat + 2·j-hat.",
+    "Reversing only x leaves [4, −2] + [−4, −2] = [0, −4], four units down."
+   ],
+   "topic": 0
+  },
+  "la-span.1.quiz": {
+   "answer": 2,
+   "choices": [
+    "[2, 4] and [4, 2]",
+    "[1, 0] and [0, 3]",
+    "[2, 4] and [−1, −2]"
+   ],
+   "explanation": "[−1, −2] is −½ times [2, 4], so both lie on one line through the origin. Combinations of them never leave that line.",
+   "question": "Which pair of vectors has a span that is only a line?",
+   "quote": "If the two vectors line up, the span is only the line through the origin that they share.",
+   "topic": 1
+  },
+  "la-span.1.explain": {
+   "quote": "The span of the pair is every point you can reach",
+   "steps": [
+    "Can [1, 1] and [1, −1] reach [5, 1]? Try a·[1, 1] + b·[1, −1].",
+    "That needs a + b = 5 and a − b = 1, so a = 3 and b = 2.",
+    "Any target works the same way, so this pair spans the whole plane."
+   ],
+   "topic": 1
+  },
+  "la-span.2.quiz": {
+   "answer": 0,
+   "choices": [
+    "Keep w and v.",
+    "Keep w and u.",
+    "Keep w, u and v."
+   ],
+   "explanation": "Since u = −w/2, w and v still span the plane and neither can replace the other. Keeping u alongside w gives two ways to make u, even if v stays.",
+   "question": "A plotter combines real multiples of arrows u and v, a basis for the plane. Which set including w = −2u still spans the plane without redundancy?",
+   "quote": "A basis is a linearly independent set whose span is the whole space.",
+   "topic": 2
+  },
+  "la-span.2.explain": {
+   "quote": "If each vector adds a new dimension, the set is linearly independent.",
+   "steps": [
+    "Suppose u and v span the plane. Add w=u+v. Does it help?",
+    "Independence means no vector can be built from the others. Yet w already is.",
+    "For instance, 2u+v and u+w now reach the same point with different coordinates."
+   ],
+   "topic": 2
+  },
+  "la-maps.0.quiz": {
+   "answer": 2,
+   "choices": [
+    "Any movement of points rules out linearity.",
+    "The horizontal lines must have curved.",
+    "The origin has moved to [1, 0]."
+   ],
+   "explanation": "A translation can preserve every straight line and still move zero. One failed condition is enough. Linear maps can move other points.",
+   "question": "A grid keeps its straight lines and spacing. Every point slides one square to the right. Why does this fail the test for a linear map?",
+   "quote": "the origin stays fixed",
+   "topic": 0
+  },
+  "la-maps.0.explain": {
+   "quote": "Checking only horizontal and vertical lines is not enough",
+   "steps": [
+    "Try the map (x, y) → (x³, y). The origin stays put.",
+    "Horizontal and vertical lines stay straight; only their positions shift.",
+    "But the diagonal y = x becomes the curve (x³, x). One bent line breaks linearity."
+   ],
+   "topic": 0
+  },
+  "la-maps.1.quiz": {
+   "answer": 0,
+   "choices": [
+    "[4, 9]",
+    "[3, 2]",
+    "[1, 4]"
+   ],
+   "explanation": "Scale each landing spot by its coordinate: 3·[2, 1] + 2·[−1, 3] = [4, 9].",
+   "question": "A linear map sends i-hat to [2, 1] and j-hat to [−1, 3]. Where does [3, 2] land?",
+   "quote": "A linear transformation is fixed by where i-hat and j-hat land.",
+   "topic": 1
+  },
+  "la-maps.1.explain": {
+   "quote": "ends as −1 times the new i-hat plus 2 times the new j-hat",
+   "steps": [
+    "Why do two landing spots settle everything? Grid lines stay evenly spaced.",
+    "So a vector 3 steps along i-hat ends 3 steps along the new i-hat.",
+    "Check with [2, 0] = 2·i-hat: it must land at twice the new i-hat."
+   ],
+   "topic": 1
+  },
+  "la-maps.2.quiz": {
+   "answer": 1,
+   "choices": [
+    "Top row 0, −1 and bottom row 1, 0",
+    "Top row 0, 1 and bottom row −1, 0",
+    "Top row 1, 0 and bottom row 0, −1"
+   ],
+   "explanation": "The first column is [0, −1] and the second is [1, 0]. Reading across, the rows are 0, 1 and −1, 0.",
+   "question": "A 90° clockwise turn sends i-hat to [0, −1] and j-hat to [1, 0]. Reading across, which rows does its matrix have?",
+   "quote": "Its first column is where i-hat lands and its second column is where j-hat lands.",
+   "topic": 2
+  },
+  "la-maps.2.explain": {
+   "quote": "Applying it to [x, y] gives x times the first column plus y times the second.",
+   "steps": [
+    "Take the shear with columns [1, 0] and [1, 1]. Apply it to [2, 3].",
+    "2·[1, 0] + 3·[1, 1] = [5, 3]. The height stays 3; the point slides right.",
+    "Points on the x-axis have y = 0, so they do not move at all."
+   ],
+   "topic": 2
+  },
+  "la-compose.0.quiz": {
+   "answer": 0,
+   "choices": [
+    "Undo S, then undo R to get (3, 2).",
+    "Undo R, then undo S to get (4, −1).",
+    "Undo S, then apply R again to get (−3, −2)."
+   ],
+   "explanation": "S acted last, so undo it first to get (1 − 3, 3) = (−2, 3), which is R(3, 2). Undoing R before S yields (4, −1), and SR sends that to (5, 4).",
+   "question": "A drawing app applies SR to a vector and gets (1, 3). Given R(x, y) = (−y, x) and S(x, y) = (x + y, y), which plan recovers the input?",
+   "quote": "the right matrix acts first",
+   "topic": 0
+  },
+  "la-compose.0.explain": {
+   "quote": "A product is read right to left",
+   "steps": [
+    "Let D(x,y) = (2x,y) and S(x,y) = (x+y,y). In DS, S acts first.",
+    "Both orders send (1,0) to (2,0) because S adds zero there.",
+    "Try (0,1). DS gives (1,1) then (2,1), while SD gives (0,1) then (1,1)."
+   ],
+   "topic": 0
+  },
+  "la-compose.1.quiz": {
+   "answer": 1,
+   "choices": [
+    "[0, 0] and [−1, 0]",
+    "[1, 1] and [−1, 0]",
+    "[0, 1] and [−1, 1]"
+   ],
+   "explanation": "Apply A to each column of B: A·[0, 1] = [1, 1] and A·[−1, 0] = [−1, 0]. Those are the columns of AB.",
+   "question": "A has columns [1, 0] and [1, 1]. B has columns [0, 1] and [−1, 0]. What are the columns of AB?",
+   "quote": "take each column of M1, the matrix on the right, and apply M2 to it",
+   "topic": 1
+  },
+  "la-compose.1.explain": {
+   "quote": "The product has columns [2, 1] and [0, −2].",
+   "steps": [
+    "Test the product on [1, 1]. First M1: 1·[1, 1] + 1·[−2, 0] = [−1, 1].",
+    "Then M2: −1·[0, 1] + 1·[2, 0] = [2, −1].",
+    "The product in one go: 1·[2, 1] + 1·[0, −2] = [2, −1]. They agree."
+   ],
+   "topic": 1
+  },
+  "la-compose.2.quiz": {
+   "answer": 2,
+   "choices": [
+    "Save P = AC and compute P(BD).",
+    "Save P = AD and compute P(BC).",
+    "Save P = CD and compute (AB)P."
+   ],
+   "explanation": "(AB)(CD) keeps D, C, B, A in order, but saving AC swaps B and C. If B doubles only x and C swaps coordinates, BC sends (1,2) to (4,1), while CB gives (2,2).",
+   "question": "A program recalculates ((AB)C)D for 2×2 matrices. Only B changes. Which shortcut works for every choice of matrices?",
+   "quote": "(AB)C = A(BC)",
+   "topic": 2
+  },
+  "la-compose.2.explain": {
+   "quote": "because both mean apply C, then B, then A, in that same order",
+   "steps": [
+    "Let C(x,y) = (x/2,y), B(x,y) = (2x,y), and A(x,y) = (y,x).",
+    "In (AB)C = A(BC), B undoes C, leaving A. So (6,4) becomes (4,6).",
+    "Swapping A and B breaks cancellation. BAC sends (6,4) through (3,4), (4,3), then (8,3)."
+   ],
+   "topic": 2
+  },
+  "la-space.0.quiz": {
+   "answer": 1,
+   "choices": [
+    "All three entries of the first row",
+    "All three entries of the first column",
+    "Just the top left entry"
+   ],
+   "explanation": "One landing spot fills a column. All three of its coordinates changed, so three rows change within that one column. A single entry cannot record the new direction.",
+   "question": "In a 3×3 matrix, only the landing spot of i-hat changes, from [1, 0, 0] to [2, 3, 4]. Which entries must be replaced?",
+   "quote": "Write the landing spots as the columns of a 3×3 matrix",
+   "topic": 0
+  },
+  "la-space.0.explain": {
+   "quote": "leaves j-hat at [0, 1, 0]",
+   "steps": [
+    "Why does j-hat stay put? It lies along the y-axis, the axis of rotation.",
+    "Points on the axis of a rotation never move, so the middle column is [0, 1, 0].",
+    "A quick test for any rotation matrix: its axis vector must come out unchanged."
+   ],
+   "topic": 0
+  },
+  "la-space.1.quiz": {
+   "answer": 2,
+   "choices": [
+    "[4, 5, 7]",
+    "[2, 5, 1]",
+    "[5, 5, 5]"
+   ],
+   "explanation": "2·[1, 0, 2] + 5·[0, 1, 0] + 1·[3, 0, 1] = [5, 5, 5].",
+   "question": "A matrix has columns [1, 0, 2], [0, 1, 0] and [3, 0, 1]. Where does [2, 5, 1] land?",
+   "quote": "x times the first column, plus y times the second, plus z times the third",
+   "topic": 1
+  },
+  "la-space.1.explain": {
+   "quote": "use the coordinates as scalars",
+   "steps": [
+    "Feed in [1, 0, 0]. The sum keeps only 1 times the first column.",
+    "So the output is the first column itself: where i-hat lands.",
+    "The same test with [0, 0, 1] returns the third column, where k-hat lands."
+   ],
+   "topic": 1
+  },
+  "la-space.2.quiz": {
+   "answer": 0,
+   "choices": [
+    "(0, 0, −2)",
+    "(0, 0, −1)",
+    "(0, 0, 2)"
+   ],
+   "explanation": "R acts first: (1, 0, 0) goes to (0, 0, −1). Then S doubles the z-entry: (0, 0, −2).",
+   "question": "R turns space about the y-axis: R(x, y, z) = (z, y, −x). S doubles heights: S(x, y, z) = (x, y, 2z). Where does (1, 0, 0) go under SR?",
+   "quote": "apply the right one first, then the left one",
+   "topic": 2
+  },
+  "la-space.2.explain": {
+   "quote": "The arithmetic follows the same pattern as in 2D.",
+   "steps": [
+    "Each column of a product is the left matrix applied to a column of the right.",
+    "Take S doubling z, and R sending i-hat to [0, 0, −1].",
+    "First column of SR: S·[0, 0, −1] = [0, 0, −2]. Repeat for the other two."
+   ],
+   "topic": 2
+  },
+  "la-det.0.quiz": {
+   "answer": 2,
+   "choices": [
+    "11 cm², by subtracting the triangle’s gain of 9 cm².",
+    "80 cm², by multiplying 20 by the area factor of 4.",
+    "5 cm², by dividing 20 by the area factor of 4."
+   ],
+   "explanation": "All areas scale by 12 ÷ 3 = 4, so the star started at 20 ÷ 4 = 5 cm². Subtracting 9 fails the forward check because 11 × 4 gives 44 cm².",
+   "question": "A linear map enlarges a triangle from 3 cm² to 12 cm². Under the same map, a star ends up covering 20 cm². What did it cover originally?",
+   "quote": "every area scales by that one factor",
+   "topic": 0
+  },
+  "la-det.0.explain": {
+   "quote": "the factor by which it scales areas",
+   "steps": [
+    "A linear map turns a unit square into a 2-by-2 square, so areas quadruple.",
+    "A 10 cm² sheet with a 3 cm² hole leaves 7 cm², becoming 28 cm².",
+    "Check each area separately. The hole quadruples too, leaving 40−12=28 cm²."
+   ],
+   "topic": 0
+  },
+  "la-det.1.quiz": {
+   "answer": 0,
+   "choices": [
+    "It sends every area to 0: both columns lie on one line",
+    "It doubles every area: the second column is twice the first",
+    "It leaves every area unchanged"
+   ],
+   "explanation": "[4, 2] is twice [2, 1], so both basis vectors land on one line. The plane is squashed onto that line and every area becomes 0.",
+   "question": "A matrix has columns [2, 1] and [4, 2]. What does it do to areas, and why?",
+   "quote": "A determinant of 0 means space is squashed onto a line or a single point",
+   "topic": 1
+  },
+  "la-det.1.explain": {
+   "quote": "space flips and areas triple",
+   "steps": [
+    "Before the map, j-hat is a left turn from i-hat.",
+    "After it, i-hat is at [1, 1] and j-hat at [2, −1], a right turn from i-hat.",
+    "The turn direction reversed, so the sign is negative. The area is 3, so the determinant is −3."
+   ],
+   "topic": 1
+  },
+  "la-det.2.quiz": {
+   "answer": 1,
+   "choices": [
+    "Increase d by 2 to match the increase in b.",
+    "Increase d by 4 so ad rises as much as bc.",
+    "Decrease d by 4 to offset the increase in bc."
+   ],
+   "explanation": "The product bc rises by 2×4=8, so ad must rise by 8 too. Since a=2, d must rise by 4. Matching b’s increase would add only 4 to ad.",
+   "question": "In a 2×2 matrix, a = 2 and c = 4 stay fixed. If b rises from 3 to 5, how must d change to preserve the determinant?",
+   "quote": "the determinant is ad − bc",
+   "topic": 2
+  },
+  "la-det.2.explain": {
+   "quote": "The bc term accounts for",
+   "steps": [
+    "A 2×2 matrix has ad = 10, b = 2 and c = 3.",
+    "Changing b to −2 raises its determinant from 4 to 10 − (−6) = 16.",
+    "Then set c = −3. Now (−2)(−3) = 6, restoring the original determinant of 4."
+   ],
+   "topic": 2
+  }
+ },
+ "recheck": {
+  "lt-basics.0.quiz": {
+   "answer": 1,
+   "choices": [
+    "−12/s³",
+    "6/s − 2/s²",
+    "6s − 2s²"
+   ],
+   "explanation": "Linearity transforms each term with its own weight: 6·(1/s) − 2·(1/s²). The pieces are never multiplied together.",
+   "question": "Given L{1} = 1/s and L{t} = 1/s², what is L{6 − 2t}?",
+   "quote": "The transform is linear",
+   "topic": 0
+  },
+  "lt-basics.1.quiz": {
+   "answer": 2,
+   "choices": [
+    "cos 3t",
+    "sinh 3t",
+    "cosh 3t"
+   ],
+   "explanation": "The minus sign in s² − 9 points to a hyperbolic function, and s in the numerator picks cosh: L{cosh 3t} = s/(s²−9).",
+   "question": "Which signal has transform s/(s² − 9)?",
+   "quote": "A minus sign in the denominator gives the hyperbolic pair",
+   "topic": 1
+  },
+  "lt-basics.2.quiz": {
+   "answer": 0,
+   "choices": [
+    "Rewrite it as ½[cos 4t − cos 6t]",
+    "Multiply 5/(s²+25) by 1/(s²+1)",
+    "Rewrite it as ½[cos 4t + cos 6t]"
+   ],
+   "explanation": "sin A sin B = ½[cos(A−B) − cos(A+B)] with A = 5t and B = t gives ½[cos 4t − cos 6t]. Then transform each cosine.",
+   "question": "A student must find L{sin 5t sin t}. Which first step is right?",
+   "quote": "First rewrite the product as a sum",
+   "topic": 2
+  },
+  "lt-shift.0.quiz": {
+   "answer": 2,
+   "choices": [
+    "2/(s−4)³",
+    "2e^(−4s)/s³",
+    "2/(s+4)³"
+   ],
+   "explanation": "e^(−4t) replaces s by s + 4, so 2/s³ becomes 2/(s+4)³.",
+   "question": "Given L{t²} = 2/s³, which is L{e^(−4t) t²}?",
+   "quote": "With e^(−at), s becomes s + a.",
+   "topic": 0
+  },
+  "lt-shift.1.quiz": {
+   "answer": 0,
+   "choices": [
+    "t e^(5t)",
+    "t e^(−5t)",
+    "e^(5t)"
+   ],
+   "explanation": "Remove the shift: 1/s² inverts to t. Then put e^(5t) in front.",
+   "question": "Given L{t} = 1/s², which is L⁻¹{1/(s−5)²}?",
+   "quote": "Remove the shift from s and put e^(at) in front.",
+   "topic": 1
+  },
+  "lt-shift.2.quiz": {
+   "answer": 1,
+   "choices": [
+    "½[5/((s+1)²+25) + 3/(s²+9)]",
+    "½[5/((s+1)²+25) + 3/((s+1)²+9)]",
+    "½[5/((s−1)²+25) + 3/((s−1)²+9)]"
+   ],
+   "explanation": "e^(−t) replaces s by s + 1 in every term: ½[5/((s+1)²+25) + 3/((s+1)²+9)].",
+   "question": "For L{e^(−t) sin 4t cos t}, a student gets ½[5/(s²+25) + 3/(s²+9)] before using the exponential. What is the finished answer?",
+   "quote": "replaces s by s − 2 in both terms",
+   "topic": 2
+  },
+  "lt-step.0.quiz": {
+   "answer": 0,
+   "choices": [
+    "e^(−3s)/s²",
+    "1/(s−3)²",
+    "1/s² − 3/s"
+   ],
+   "explanation": "The ramp is f(t−3)H(t−3) with f(t) = t, so the transform is e^(−3s)·1/s².",
+   "question": "A ramp starts late: it is 0 before t = 3 and equals t − 3 afterwards. Given L{t} = 1/s², what is its transform?",
+   "quote": "A delayed signal f(t−a)H(t−a) has transform e^(−as) F(s)",
+   "topic": 0
+  },
+  "lt-step.1.quiz": {
+   "answer": 1,
+   "choices": [
+    "sin(t − π) for all t ≥ 0",
+    "sin(t − π) for t ≥ π, and 0 before",
+    "e^(−πt) sin t for all t ≥ 0"
+   ],
+   "explanation": "1/(s²+1) inverts to sin t. The factor e^(−πs) delays it by π and switches it on there.",
+   "question": "Which signal has transform e^(−πs)/(s² + 1)?",
+   "quote": "L⁻¹{e^(−as) F(s)} = f(t−a)H(t−a)",
+   "topic": 1
+  },
+  "lt-step.2.quiz": {
+   "answer": 2,
+   "choices": [
+    "e^(2t−3) for t ≥ 3, and 0 before",
+    "e^(2t) for t ≥ 3, and 0 before",
+    "e^(2(t−3)) for t ≥ 3, and 0 before"
+   ],
+   "explanation": "1/(s−2) inverts to e^(2t). Delay by 3 to get e^(2(t−3)), switched on at t = 3.",
+   "question": "Which signal has transform e^(−3s)/(s − 2)?",
+   "quote": "its transform is e^(−2s)/(s−1)",
+   "topic": 2
+  },
+  "lt-times.0.quiz": {
+   "answer": 1,
+   "choices": [
+    "−1/(s−2)²",
+    "1/(s−2)²",
+    "2/(s−2)³"
+   ],
+   "explanation": "d/ds of 1/(s−2) is −1/(s−2)². The rule's minus sign turns it into 1/(s−2)².",
+   "question": "Given L{e^(2t)} = 1/(s−2), which is L{t e^(2t)}?",
+   "quote": "L{t f(t)} = −dF/ds",
+   "topic": 0
+  },
+  "lt-times.1.quiz": {
+   "answer": 2,
+   "choices": [
+    "−e^(2t)",
+    "−t² e^(2t)",
+    "e^(2t)"
+   ],
+   "explanation": "L⁻¹{F′} = −t f(t). Here that is −t e^(2t), so f(t) = e^(2t).",
+   "question": "For some F(s), the derivative F′(s) inverts to −t e^(2t). What is f(t) = L⁻¹{F(s)}?",
+   "quote": "So f(t) = −L⁻¹{F′(s)}/t",
+   "topic": 1
+  },
+  "lt-times.2.quiz": {
+   "answer": 0,
+   "choices": [
+    "(9 − 4) / (9 + 4)²",
+    "(9 − 4) / (9 + 4)",
+    "(4 − 9) / (9 + 4)²"
+   ],
+   "explanation": "Read the decay as s = 3. The squared denominator stays, so the value is 5/169. Reversing the numerator would flip the sign.",
+   "question": "In ∫₀^∞ e^(−3t) t cos 2t dt the decay e^(−t) has become e^(−3t). Which calculation gives its value?",
+   "quote": "L{t cos 2t} = (s²−4)/(s²+4)²",
+   "topic": 2
+  },
+  "lt-divide.0.quiz": {
+   "answer": 2,
+   "choices": [
+    "π/3",
+    "π/4",
+    "π/6"
+   ],
+   "explanation": "The decay sets s = √3. Then π/2 − tan⁻¹ √3 = π/2 − π/3 = π/6.",
+   "question": "Given L{sin t / t} = π/2 − tan⁻¹ s, what is ∫₀^∞ e^(−√3·t) sin t / t dt?",
+   "quote": "∫ₛ^∞ du/(u²+1) = π/2 − tan⁻¹ s",
+   "topic": 0
+  },
+  "lt-divide.1.quiz": {
+   "answer": 0,
+   "choices": [
+    "t³/6",
+    "t³",
+    "t²/2"
+   ],
+   "explanation": "Integrate t from 0 to t to get t²/2, and again to get t³/6. Each 1/s is one integration.",
+   "question": "Given L⁻¹{1/s²} = t, which is L⁻¹{1/s⁴}? Divide by s twice.",
+   "quote": "Dividing by s again integrates once more",
+   "topic": 1
+  },
+  "lt-divide.2.quiz": {
+   "answer": 1,
+   "choices": [
+    "Positive, since the transform of a real signal is always positive",
+    "Negative, which fits: e^(−4t) − e^(2t) is negative for t > 0",
+    "Negative, which shows an error: the log of a ratio cannot be negative"
+   ],
+   "explanation": "At s = 3 the ratio is 1/7 and its logarithm is negative. That fits, since e^(−4t) is smaller than e^(2t) for every t > 0.",
+   "question": "L{(e^(−4t) − e^(2t))/t} = log((s−2)/(s+4)). At s = 3, is this value positive or negative, and does that fit the signal?",
+   "quote": "The result is log((s−2)/(s+4)).",
+   "topic": 2
+  },
+  "lt-convolve.0.quiz": {
+   "answer": 0,
+   "choices": [
+    "∫₀^t e^u du = e^t − 1",
+    "1 × e^t = e^t",
+    "∫₀^t e^u du = e^t"
+   ],
+   "explanation": "With g = 1, the convolution is ∫₀^t e^u du = e^t − 1. It is 0 at t = 0, as it must be.",
+   "question": "Using L⁻¹{1/s} = 1 and L⁻¹{1/(s−1)} = e^t, which is L⁻¹{1/(s(s−1))} by convolution?",
+   "quote": "L⁻¹{F(s)G(s)} = ∫₀^t f(u) g(t−u) du",
+   "topic": 0
+  },
+  "lt-convolve.1.quiz": {
+   "answer": 1,
+   "choices": [
+    "0, from cos(π/2) × sin(π/2)",
+    "π/4",
+    "π/2"
+   ],
+   "explanation": "The integral equals t sin t / 2. At t = π/2 that is (π/2)·1/2 = π/4.",
+   "question": "Convolution gives L⁻¹{s/(s²+1)²} = ∫₀^t cos u · sin(t − u) du. What is its value at t = π/2?",
+   "quote": "the result is t sin at / (2a)",
+   "topic": 1
+  },
+  "lt-convolve.2.quiz": {
+   "answer": 2,
+   "choices": [
+    "3/5",
+    "(3 + √3)/5",
+    "(3 − √3)/5"
+   ],
+   "explanation": "The first angle is π/3, so twice its sine is √3. The second contribution is 3. Divide √3 − 3 by −5. Dropping the first term gives 3/5.",
+   "question": "Put a = 2, b = 3, t = π/6 into (a sin at − b sin bt)/(a² − b²). Dropping the first sine gives 3/5. What is the correct value?",
+   "quote": "(a sin at − b sin bt)/(a² − b²)",
+   "topic": 2
+  },
+  "la-vectors.0.quiz": {
+   "answer": 1,
+   "choices": [
+    "At the same point, since both use the numbers 1 and 4",
+    "The first is 4 left and 1 up; the second is 1 right and 4 down",
+    "The first is 4 down and 1 right; the second is 1 down and 4 left"
+   ],
+   "explanation": "Read the first entry as the horizontal move and the second as the vertical one. [−4, 1] is 4 left, 1 up. [1, −4] is 1 right, 4 down.",
+   "question": "Two drones start at the origin. One flies along [−4, 1], the other along [1, −4]. Where do they end up?",
+   "quote": "with negative meaning left",
+   "topic": 0
+  },
+  "la-vectors.1.quiz": {
+   "answer": 2,
+   "choices": [
+    "[8, 9]",
+    "[4, 1]",
+    "[4, −1]"
+   ],
+   "explanation": "Subtract the first step from the target: [6 − 2, 4 − 5] = [4, −1].",
+   "question": "After walking along [2, 5], which second step brings you to [6, 4]?",
+   "quote": "add matching coordinates",
+   "topic": 1
+  },
+  "la-vectors.2.quiz": {
+   "answer": 0,
+   "choices": [
+    "−⅓",
+    "⅓",
+    "−3"
+   ],
+   "explanation": "6 × (−⅓) = −2 and −9 × (−⅓) = 3. The vector is reversed and shrunk to a third.",
+   "question": "Which scalar turns [6, −9] into [−2, 3]?",
+   "quote": "multiply each entry by the scalar",
+   "topic": 2
+  },
+  "la-span.0.quiz": {
+   "answer": 2,
+   "choices": [
+    "6·i-hat − 4·j-hat",
+    "3·i-hat + 4·j-hat",
+    "3·i-hat − 4·j-hat"
+   ],
+   "explanation": "Keep the horizontal scalar at 3. Doubling the vertical scalar gives −4. Doubling both would move the end point farther right as well.",
+   "question": "A drawing uses the usual unit arrows. You want to keep the rightward move of [3, −2] and double only its downward move. Which combination works?",
+   "quote": "The vector [3, −2] is i-hat stretched by 3 plus j-hat scaled by −2.",
+   "topic": 0
+  },
+  "la-span.1.quiz": {
+   "answer": 0,
+   "choices": [
+    "No: every combination is a multiple of [1, 2], and [4, 7] is not",
+    "Yes: two vectors always span the whole plane",
+    "Yes: take a = 1 and b = 1"
+   ],
+   "explanation": "w is 3 times v, so every combination lies on the line through [1, 2]. On that line the second entry is twice the first, and 7 is not twice 4.",
+   "question": "Take v = [1, 2] and w = [3, 6]. Can some combination a·v + b·w reach the point [4, 7]?",
+   "quote": "If the two vectors line up, the span is only the line through the origin that they share.",
+   "topic": 1
+  },
+  "la-span.2.quiz": {
+   "answer": 1,
+   "choices": [
+    "All of 3D space, since there are three vectors",
+    "A flat sheet: c is 2a + 3b, so it adds nothing new",
+    "A line, since c is a combination of a and b"
+   ],
+   "explanation": "c = 2a + 3b lies on the sheet spanned by a and b. The set is linearly dependent and its span stays that sheet.",
+   "question": "In 3D, take a = [1, 0, 0], b = [0, 1, 0] and c = [2, 3, 0]. What do the three span?",
+   "quote": "A third vector on that sheet adds nothing new",
+   "topic": 2
+  },
+  "la-maps.0.quiz": {
+   "answer": 0,
+   "choices": [
+    "Rotating everything 30° about the origin",
+    "Shifting everything 2 units up",
+    "Rotating everything 30° about the point (1, 0)"
+   ],
+   "explanation": "A rotation about the origin keeps lines straight and leaves the origin where it is. The other two move the origin.",
+   "question": "Which of these is a linear transformation of the plane?",
+   "quote": "It is linear if all lines stay lines and the origin stays fixed.",
+   "topic": 0
+  },
+  "la-maps.1.quiz": {
+   "answer": 1,
+   "choices": [
+    "[3, 5]",
+    "[1, 3]",
+    "[3, 1]"
+   ],
+   "explanation": "x·[0, 2] + y·[1, 1] = [y, 2x + y]. Matching [3, 5] gives y = 3 and then x = 1.",
+   "question": "A linear map sends i-hat to [0, 2] and j-hat to [1, 1]. Which input lands on [3, 5]?",
+   "quote": "In general [x, y] lands on x·[1, −2] + y·[3, 0].",
+   "topic": 1
+  },
+  "la-maps.2.quiz": {
+   "answer": 2,
+   "choices": [
+    "Stretches x by 3 and y by 2",
+    "Moves every point 2 right and 3 up",
+    "Stretches x by 2 and y by 3"
+   ],
+   "explanation": "i-hat lands on [2, 0] and j-hat on [0, 3]. So x is stretched by 2 and y by 3.",
+   "question": "A matrix has columns [2, 0] and [0, 3]. What does it do to the plane?",
+   "quote": "Its first column is where i-hat lands and its second column is where j-hat lands.",
+   "topic": 2
+  },
+  "la-compose.0.quiz": {
+   "answer": 1,
+   "choices": [
+    "Keep SR, since the program names S first.",
+    "Use RS, with the shear on the right.",
+    "Use SS, since the shear acts first."
+   ],
+   "explanation": "Follow an input vector. First it becomes Sv, then R acts on Sv. So RS applies the intended operations. SR would rotate first.",
+   "question": "A program applies shear S first, then rotation R. It stores the product SR. What should change to preserve the intended order?",
+   "quote": "the right matrix acts first",
+   "topic": 0
+  },
+  "la-compose.1.quiz": {
+   "answer": 2,
+   "choices": [
+    "[2, 0]",
+    "[1, 3]",
+    "[2, 6]"
+   ],
+   "explanation": "Apply M to the first column of N: 1·[2, 0] + 3·[0, 2] = [2, 6].",
+   "question": "M has columns [2, 0] and [0, 2]. N has columns [1, 3] and [0, 1]. What is the first column of MN?",
+   "quote": "take each column of M1, the matrix on the right, and apply M2 to it",
+   "topic": 1
+  },
+  "la-compose.2.quiz": {
+   "answer": 0,
+   "choices": [
+    "RF sends it to (0, 1); FR sends it to (0, −1)",
+    "Both send it to (0, 1), since the same two moves are used",
+    "RF sends it to (0, −1); FR sends it to (0, 1)"
+   ],
+   "explanation": "In RF, F acts first and leaves (1, 0) alone, then R turns it to (0, 1). In FR, R gives (0, 1) and F flips it to (0, −1).",
+   "question": "R turns 90° counterclockwise: R(x, y) = (−y, x). F flips across the x-axis: F(x, y) = (x, −y). Where does (1, 0) go under RF and under FR?",
+   "quote": "The results differ, so AB and BA are generally not equal.",
+   "topic": 2
+  },
+  "la-space.0.quiz": {
+   "answer": 2,
+   "choices": [
+    "[2, 0, 0], [0, 2, 0] and [0, 0, 2]",
+    "[0, 0, 2], [0, 1, 0] and [1, 0, 0]",
+    "[1, 0, 0], [0, 1, 0] and [0, 0, 2]"
+   ],
+   "explanation": "i-hat and j-hat stay where they are, and k-hat lands on [0, 0, 2]. Those three landing spots are the columns.",
+   "question": "A transformation doubles everything along z and leaves x and y alone. What are the columns of its matrix?",
+   "quote": "A linear transformation is fixed by where these three land.",
+   "topic": 0
+  },
+  "la-space.1.quiz": {
+   "answer": 0,
+   "choices": [
+    "Its second column is [4, 4, 4]",
+    "Its second row is [4, 4, 4]",
+    "Every entry is 4"
+   ],
+   "explanation": "The input is j-hat, so the output is 0 of the first column, 1 of the second and 0 of the third: the second column itself.",
+   "question": "A 3×3 matrix sends [0, 1, 0] to [4, 4, 4]. What does that tell you about the matrix?",
+   "quote": "x times the first column, plus y times the second, plus z times the third",
+   "topic": 1
+  },
+  "la-space.2.quiz": {
+   "answer": 1,
+   "choices": [
+    "AB",
+    "BA",
+    "A + B"
+   ],
+   "explanation": "The first move goes on the right. A acts first and B second, so the product is BA.",
+   "question": "A robot wrist turns by matrix A, then the elbow turns by matrix B. Which single matrix describes the combined move?",
+   "quote": "apply the right one first, then the left one",
+   "topic": 2
+  },
+  "la-det.0.quiz": {
+   "answer": 0,
+   "choices": [
+    "60 m²",
+    "30 m², because a slanted shape keeps its area",
+    "90 m², because the columns contain 2 + 1 = 3"
+   ],
+   "explanation": "The unit square becomes a parallelogram of area 2 × 1 = 2, so the determinant is 2 and every area doubles: 30 × 2 = 60 m².",
+   "question": "A matrix with columns [2, 0] and [1, 1] turns the unit square into a parallelogram: base 2, height 1. A floor plan covers 30 m². How large is its image?",
+   "quote": "every area scales by that one factor",
+   "topic": 0
+  },
+  "la-det.1.quiz": {
+   "answer": 1,
+   "choices": [
+    "Area −10, which means the triangle vanishes",
+    "Area 10, with the corners now running clockwise",
+    "Area 3, because the determinant takes 2 away"
+   ],
+   "explanation": "The size 2 doubles the area to 10. The minus sign flips orientation, so counterclockwise corners come out clockwise.",
+   "question": "A transformation has determinant −2. A triangle of area 5 with corners A, B, C running counterclockwise goes through it. What comes out?",
+   "quote": "The size of the number is still the area factor.",
+   "topic": 1
+  },
+  "la-det.2.quiz": {
+   "answer": 2,
+   "choices": [
+    "Both are 6.",
+    "The second rises from 6 to 8.",
+    "The second drops from 6 to 4."
+   ],
+   "explanation": "The diagonal product remains six. In the second matrix the other product is two. Subtracting it gives four. Adding it would give eight.",
+   "question": "Two 2×2 matrices have a = 3, d = 2. The first has b = c = 0. The second has b = 1, c = 2. How do their determinants compare?",
+   "quote": "the determinant is ad − bc",
+   "topic": 2
+  }
+ },
+ "later": {
+  "lt-basics.0.quiz": {
+   "answer": 2,
+   "choices": [
+    "A current 5/t that fades as time passes",
+    "A current 5/s, the same expression",
+    "A steady current of 5"
+   ],
+   "explanation": "The answer in s still has to be inverted. Since L{1} = 1/s, linearity gives L⁻¹{5/s} = 5, a constant current.",
+   "question": "An engineer solves a circuit problem in s and gets I(s) = 5/s. Given L{1} = 1/s, what current flows over time?",
+   "quote": "take the inverse transform to return to t",
+   "topic": 0
+  },
+  "lt-basics.1.quiz": {
+   "answer": 0,
+   "choices": [
+    "2 + 2t³",
+    "2 + 12t³",
+    "2 + 4t³"
+   ],
+   "explanation": "L{t³} = 6/s⁴, so 12/s⁴ inverts to 2t³. The constant 2/s inverts to 2. Forgetting the factorial leaves 12t³.",
+   "question": "A tank's level has transform 2/s + 12/s⁴. Using L{1} = 1/s and L{tⁿ} = n!/s^(n+1), what is the level over time?",
+   "quote": "L{tⁿ} = n!/s^(n+1)",
+   "topic": 1
+  },
+  "lt-basics.2.quiz": {
+   "answer": 1,
+   "choices": [
+    "sin 10t and sin 2t, unchanged",
+    "cos 8t and cos 12t, as ½[cos 8t − cos 12t]",
+    "A single tone, cos 20t"
+   ],
+   "explanation": "A product of sines splits into the difference and sum frequencies: ½[cos 8t − cos 12t]. Each cosine then transforms on its own.",
+   "question": "A mixer multiplies two tones: sin 10t · sin 2t. Before transforming, an engineer splits the product into single tones. Which appear?",
+   "quote": "sin A sin B = ½[cos(A−B) − cos(A+B)]",
+   "topic": 2
+  },
+  "lt-shift.0.quiz": {
+   "answer": 0,
+   "choices": [
+    "1/(s+1)², which is 1/4 at s = 1",
+    "1/(s−1)², which is undefined at s = 1",
+    "e^(−1)/s², about 0.37 at s = 1"
+   ],
+   "explanation": "Damping by e^(−t) shifts s to s + 1, giving 1/(s+1)². At s = 1 that is 1/4.",
+   "question": "A damper multiplies a signal by e^(−t). Before damping the transform was 1/s². What is it after damping, and what does it equal at s = 1?",
+   "quote": "With e^(−at), s becomes s + a.",
+   "topic": 0
+  },
+  "lt-shift.1.quiz": {
+   "answer": 1,
+   "choices": [
+    "It oscillates as sin 2t and grows as e^t",
+    "It oscillates as sin 2t and decays as e^(−t)",
+    "It oscillates as sin √5·t with no decay"
+   ],
+   "explanation": "s² + 2s + 5 = (s+1)² + 4. The shift s + 1 gives e^(−t) and the 4 gives sin 2t: the response is e^(−t) sin 2t / 2.",
+   "question": "A sensor's response has transform 1/(s² + 2s + 5). Given L{sin 2t} = 2/(s² + 4), how does the response behave?",
+   "quote": "complete the square first",
+   "topic": 1
+  },
+  "lt-shift.2.quiz": {
+   "answer": 2,
+   "choices": [
+    "Replace s by s + 3 in L{sin 6t} only, then multiply by L{cos 2t}",
+    "Transform sin 6t and cos 2t, multiply the results, then replace s by s − 3",
+    "Split into ½(sin 8t + sin 4t), transform, then replace s by s + 3"
+   ],
+   "explanation": "Split the product into single sines, transform each, then let e^(−3t) shift every s to s + 3. Transforms of factors never multiply.",
+   "question": "A radio multiplies sin 6t by cos 2t, and the result fades as e^(−3t). In which order should you work to transform it?",
+   "quote": "split the product first",
+   "topic": 2
+  },
+  "lt-step.0.quiz": {
+   "answer": 1,
+   "choices": [
+    "2/(s−5)",
+    "2e^(−5s)/s",
+    "2/s − 5"
+   ],
+   "explanation": "The output is 2·H(t−5), a constant 2 delayed by 5. The constant gives 2/s and the delay gives e^(−5s).",
+   "question": "A heater switches on at t = 5 and then holds a steady output of 2. Given L{1} = 1/s, which transform describes it?",
+   "quote": "is 0 before t = a and 1 after it",
+   "topic": 0
+  },
+  "lt-step.1.quiz": {
+   "answer": 2,
+   "choices": [
+    "From t = 0 to t = 3",
+    "From t = 4 onwards",
+    "From t = 1 to t = 4"
+   ],
+   "explanation": "Each term is a unit step: on at t = 1, then cancelled at t = 4. Between them the pulse is 1, and 0 elsewhere.",
+   "question": "A recorded pulse has transform e^(−s)/s − e^(−4s)/s. Given L{1} = 1/s, when is the pulse on?",
+   "quote": "L⁻¹{e^(−as) F(s)} = f(t−a)H(t−a)",
+   "topic": 1
+  },
+  "lt-step.2.quiz": {
+   "answer": 0,
+   "choices": [
+    "e^(−4), about 0.018",
+    "1, the same as an undelayed ramp",
+    "−3, from 1/s² − 4/s"
+   ],
+   "explanation": "The delayed ramp has transform e^(−4s)/s². At s = 1 that is e^(−4), about 0.018. The value is small because the ramp starts late.",
+   "question": "A conveyor's distance is (t − 4)H(t − 4): zero until t = 4, then t − 4. Given L{t} = 1/s², what is its transform at s = 1?",
+   "quote": "(t−1)H(t−1) has transform e^(−s)/s²",
+   "topic": 2
+  },
+  "lt-times.0.quiz": {
+   "answer": 2,
+   "choices": [
+    "−t e^(−4t)",
+    "e^(−8t), the square of e^(−4t)",
+    "t e^(−4t)"
+   ],
+   "explanation": "−d/ds of 1/(s+4) is 1/(s+4)², so the transform belongs to t times e^(−4t). The two minus signs cancel.",
+   "question": "A signal g(t) has transform 1/(s+4)². Knowing L{e^(−4t)} = 1/(s+4), what is g(t)?",
+   "quote": "L{t f(t)} = −dF/ds",
+   "topic": 0
+  },
+  "lt-times.1.quiz": {
+   "answer": 0,
+   "choices": [
+    "sin t / t",
+    "−sin t / t",
+    "t sin t"
+   ],
+   "explanation": "F′ inverts to −sin t, which equals −t f(t). So f(t) = sin t / t.",
+   "question": "A table lacks the inverse of F(s) = tan⁻¹(1/s), but F′(s) = −1/(s² + 1). Given L{sin t} = 1/(s² + 1), what is f(t)?",
+   "quote": "a logarithm or an inverse tangent",
+   "topic": 1
+  },
+  "lt-times.2.quiz": {
+   "answer": 1,
+   "choices": [
+    "1/2",
+    "4/25",
+    "−4/25"
+   ],
+   "explanation": "The integral is L{t sin t} at s = 2: 2·2/(4+1)² = 4/25. The decay e^(−2t) sets s = 2, not s = 1 or −2.",
+   "question": "Given L{t sin t} = 2s/(s² + 1)², what is ∫₀^∞ e^(−2t) t sin t dt?",
+   "quote": "A transform is an integral, so a definite integral can be read from it",
+   "topic": 2
+  },
+  "lt-divide.0.quiz": {
+   "answer": 0,
+   "choices": [
+    "Yes: integrating 1/u − 1/(u+1) gives log((s+1)/s)",
+    "No: 1/u alone has a divergent integral, so the whole transform fails",
+    "Yes: it equals 1/s − 1/(s+1)"
+   ],
+   "explanation": "Integrate the difference as one ratio: log(u/(u+1)) tends to log 1 = 0 at the upper end. The result is log((s+1)/s).",
+   "question": "Does L{(1 − e^(−t))/t} exist? Use L{1} = 1/s and L{e^(−t)} = 1/(s+1).",
+   "quote": "provided the integral converges",
+   "topic": 0
+  },
+  "lt-divide.1.quiz": {
+   "answer": 1,
+   "choices": [
+    "s·F(s)",
+    "F(s)/s",
+    "∫ₛ^∞ F(u) du"
+   ],
+   "explanation": "Integrating a signal from 0 to t divides its transform by s. Integrating the transform from s to ∞ is the other rule, for dividing the signal by t.",
+   "question": "A pump's flow rate has transform F(s). The volume pumped since t = 0 is the integral of the rate. Which transform does the volume have?",
+   "quote": "L⁻¹{F(s)/s} = ∫₀^t f(u) du",
+   "topic": 1
+  },
+  "lt-divide.2.quiz": {
+   "answer": 2,
+   "choices": [
+    "The logarithms cancel at ∞, giving log(1/((s+1)(s+2)))",
+    "It converges, because both exponentials decay",
+    "The logarithms add and grow without limit, so the transform does not exist"
+   ],
+   "explanation": "With a plus sign the two logarithms add to log((u+1)(u+2)), which keeps growing. Nothing cancels, so the transform does not exist.",
+   "question": "A chemist needs L{(e^(−t) + e^(−2t))/t} and plans to integrate 1/(u+1) + 1/(u+2) from s to ∞. What will happen?",
+   "quote": "With a plus sign between the exponentials the logarithms add",
+   "topic": 2
+  },
+  "lt-convolve.0.quiz": {
+   "answer": 1,
+   "choices": [
+    "1/s + 1/(s+1), the sum",
+    "1/(s(s+1)), the product",
+    "1/(2s+1), from adding the denominators"
+   ],
+   "explanation": "A convolution in time is a product in s. The output has transform F(s)G(s) = 1/(s(s+1)).",
+   "question": "A filter's output is the convolution ∫₀^t f(u) g(t−u) du of an input f and a response g. With F(s) = 1/s and G(s) = 1/(s+1), what is the output's transform?",
+   "quote": "L⁻¹{F(s)G(s)} = ∫₀^t f(u) g(t−u) du",
+   "topic": 0
+  },
+  "lt-convolve.1.quiz": {
+   "answer": 2,
+   "choices": [
+    "They stay the same, like sin t",
+    "They die away, because the denominator is squared",
+    "They keep growing, because of the factor t"
+   ],
+   "explanation": "The factor t multiplies sin t, so each swing is larger than the last. A squared quadratic in s marks this growth.",
+   "question": "A swing pushed in time with its own rhythm has transform s/(s²+1)², so its motion is t sin t / 2. What happens to the size of its swings?",
+   "quote": "the result is t sin at / (2a)",
+   "topic": 1
+  },
+  "lt-convolve.2.quiz": {
+   "answer": 0,
+   "choices": [
+    "0: an integral from 0 to 0 is 0, and both sines vanish",
+    "1: the two inverses give cos 0 × cos 0",
+    "1/3: the formula gives (2 − 1)/3"
+   ],
+   "explanation": "An integral over no interval is 0, and the formula agrees because sin 0 = 0 in both terms. Multiplying the inverses cos t and cos 2t would wrongly give 1.",
+   "question": "The convolution result for s²/((s²+1)(s²+4)) is (2 sin 2t − sin t)/3. As a check at t = 0, what must the convolution integral and this formula both give?",
+   "quote": "The convolution ∫₀^t cos au · cos(bt − bu) du",
+   "topic": 2
+  },
+  "la-vectors.0.quiz": {
+   "answer": 2,
+   "choices": [
+    "[5, 2]",
+    "[2, −5]",
+    "[−5, 2]"
+   ],
+   "explanation": "West is the negative x direction, so the first entry is −5. North is positive, so the second is 2.",
+   "question": "A treasure map says: from the oak, walk 5 paces west and 2 paces north. With east and north as the positive directions, which vector records the walk?",
+   "quote": "with negative meaning left",
+   "topic": 0
+  },
+  "la-vectors.1.quiz": {
+   "answer": 0,
+   "choices": [
+    "[6, 0], straight along x",
+    "[0, 0]: the forces cancel",
+    "[3, 0], the average of the two"
+   ],
+   "explanation": "Add matching coordinates: [3 + 3, 2 + (−2)] = [6, 0]. The sideways pulls cancel and the forward pulls add.",
+   "question": "Two tugboats pull a barge with forces [3, 2] and [3, −2]. What combined pull does the barge feel?",
+   "quote": "add matching coordinates",
+   "topic": 1
+  },
+  "la-vectors.2.quiz": {
+   "answer": 1,
+   "choices": [
+    "[3.5, 4.5]: a scalar adds the same amount to every entry",
+    "[3, 4.5]: a scalar multiplies every entry by the same factor",
+    "[3, 3]: a scalar changes only the first entry"
+   ],
+   "explanation": "Scaling multiplies each entry by 1.5, giving [3, 4.5]. It never adds a fixed amount or treats the entries differently.",
+   "question": "A recipe vector [2, 3] means 2 cups of flour and 3 eggs. A cook makes a batch 1.5 times the size. Which vector describes it, and why?",
+   "quote": "multiply each entry by the scalar",
+   "topic": 2
+  },
+  "la-span.0.quiz": {
+   "answer": 0,
+   "choices": [
+    "[3, 1]",
+    "[2, 1]",
+    "[2, −1]"
+   ],
+   "explanation": "Coordinates scale whichever basis is in use: 2·[1, 1] + 1·[1, −1] = [3, 1]. The same numbers mean a different point under a different basis.",
+   "question": "A game uses basis arrows p = [1, 1] and q = [1, −1]. A piece has game coordinates (2, 1), meaning 2p + q. Where is it on the usual grid?",
+   "quote": "the vectors that the coordinates scale",
+   "topic": 0
+  },
+  "la-span.1.quiz": {
+   "answer": 1,
+   "choices": [
+    "Every point of the plane",
+    "Only points on the x-axis",
+    "Only the two points [1, 0] and [2, 0]"
+   ],
+   "explanation": "Both motors push along the same line, so every combination stays on the x-axis. A second direction is needed to reach the rest of the plane.",
+   "question": "A robot arm has two motors. One moves the hand along [1, 0] and the other along [2, 0], each by any amount, forwards or backwards. Which points can the hand reach?",
+   "quote": "If the two vectors line up, the span is only the line through the origin that they share.",
+   "topic": 1
+  },
+  "la-span.2.quiz": {
+   "answer": 2,
+   "choices": [
+    "It is a basis: three tins give three independent directions",
+    "It is independent, because C looks different from A and B",
+    "It is linearly dependent: C adds no colour that A and B cannot make"
+   ],
+   "explanation": "C is a combination of A and B, so anything mixed with C can be mixed without it. A set with such a member is linearly dependent.",
+   "question": "A paint shop mixes colours from three tins. Tin C is an equal mix of tins A and B. Treat each tin as a vector. What does that say about the set?",
+   "quote": "it is already a combination of the other two",
+   "topic": 2
+  },
+  "la-maps.0.quiz": {
+   "answer": 1,
+   "choices": [
+    "Yes: the centre stays fixed",
+    "No: straight lines become curved",
+    "Yes: every point still has exactly one output"
+   ],
+   "explanation": "Both conditions must hold. The centre stays fixed, but lines do not stay lines, so the effect is not linear.",
+   "question": "A photo app's fisheye effect bulges straight edges into curves but leaves the centre pixel in place. Is the effect a linear transformation?",
+   "quote": "A map that curves lines fails.",
+   "topic": 0
+  },
+  "la-maps.1.quiz": {
+   "answer": 2,
+   "choices": [
+    "[2, 3]",
+    "[2, 1]",
+    "[5, 3]"
+   ],
+   "explanation": "Scale each landing spot by the route's coordinates: 2·[1, 0] + 3·[1, 1] = [5, 3].",
+   "question": "A linear map moves the east arrow to [1, 0] and the north arrow to [1, 1]. A hiker's route was 2 east and 3 north. Where does its end appear afterwards?",
+   "quote": "A linear transformation is fixed by where i-hat and j-hat land.",
+   "topic": 1
+  },
+  "la-maps.2.quiz": {
+   "answer": 0,
+   "choices": [
+    "[−1, 0] and [0, 1]",
+    "[1, 0] and [0, −1]",
+    "[0, 1] and [1, 0]"
+   ],
+   "explanation": "i-hat must land on [−1, 0] and j-hat stays at [0, 1]. Those landing spots are the columns.",
+   "question": "A designer wants a mirror flip across the y-axis: left and right swap, up stays up. Which columns should the matrix have?",
+   "quote": "Its first column is where i-hat lands and its second column is where j-hat lands.",
+   "topic": 2
+  },
+  "la-compose.0.quiz": {
+   "answer": 2,
+   "choices": [
+    "T K F v",
+    "K T F v",
+    "F K T v"
+   ],
+   "explanation": "The first move sits nearest the vector. T acts on v, K acts on that result, and F acts last: F K T v.",
+   "question": "A robot arm runs three moves in order: turn T, then stretch K, then flip F. Written as one product acting on a vector v, which is it?",
+   "quote": "the right matrix acts first",
+   "topic": 0
+  },
+  "la-compose.1.quiz": {
+   "answer": 0,
+   "choices": [
+    "[0, 2]",
+    "[2, 0]",
+    "[0, 1]"
+   ],
+   "explanation": "Follow i-hat through both steps: doubling sends it to [2, 0], and the swap turns that into [0, 2]. This is the first column of the product.",
+   "question": "An animation doubles every x-coordinate, then swaps x and y. The doubling has columns [2, 0] and [0, 1]. The swap has columns [0, 1] and [1, 0]. Where does i-hat land?",
+   "quote": "then i-hat goes to [1, 1] and M2 sends that to [2, 1]",
+   "topic": 1
+  },
+  "la-compose.2.quiz": {
+   "answer": 1,
+   "choices": [
+    "Grouping can matter, but order never does",
+    "Order can matter, but grouping never does",
+    "Neither order nor grouping ever matters"
+   ],
+   "explanation": "Swapping two actions can change the result, as with AB and BA. Brackets only say which pair is combined first, and the sequence stays the same.",
+   "question": "Getting dressed, socks then shoes works but shoes then socks does not. Yet (socks, then shoes), then coat equals socks, then (shoes, then coat). Which matrix facts does this mirror?",
+   "quote": "Grouping is different: (AB)C = A(BC)",
+   "topic": 2
+  },
+  "la-space.0.quiz": {
+   "answer": 0,
+   "choices": [
+    "[0, 0, 1]: it lies on the axis of rotation",
+    "[0, 0, −1]: every basis vector must move",
+    "[1, 0, 0]: it takes the old place of i-hat"
+   ],
+   "explanation": "k-hat points along the z-axis, the axis of this turn. Points on the axis stay put, so the third column is [0, 0, 1].",
+   "question": "A 3D printer turns its model 90° about the z-axis, so i-hat lands on [0, 1, 0] and j-hat on [−1, 0, 0]. Where does k-hat land?",
+   "quote": "leaves j-hat at [0, 1, 0]",
+   "topic": 0
+  },
+  "la-space.1.quiz": {
+   "answer": 1,
+   "choices": [
+    "[0, 0, 1], unchanged",
+    "[1, 1, 0], a mix of red and green",
+    "[1, 0, 0], pure red"
+   ],
+   "explanation": "Pure blue is 1 times the third column and none of the others, so it becomes [1, 1, 0].",
+   "question": "A colour filter is a 3×3 matrix acting on [red, green, blue], with columns [1, 0, 0], [0, 1, 0] and [1, 1, 0]. What does pure blue, [0, 0, 1], become?",
+   "quote": "x times the first column, plus y times the second, plus z times the third",
+   "topic": 1
+  },
+  "la-space.2.quiz": {
+   "answer": 2,
+   "choices": [
+    "Reverse A first, then reverse B",
+    "Apply BA a second time",
+    "Reverse B first, then reverse A"
+   ],
+   "explanation": "The last move made is the first to undo. B was applied last, so reverse it first, then reverse A.",
+   "question": "A drone makes turn A and then tilt B, the product BA. To return to its starting attitude, in which order should the moves be reversed?",
+   "quote": "apply the right one first, then the left one",
+   "topic": 2
+  },
+  "la-det.0.quiz": {
+   "answer": 1,
+   "choices": [
+    "26 cm²",
+    "12 cm²",
+    "10.5 cm²"
+   ],
+   "explanation": "Each map multiplies areas by its determinant: 4 × 0.5 = 2, then 2 × 6 = 12 cm². The factors multiply. They do not add.",
+   "question": "A photo editor applies a linear map with determinant 0.5 and then one with determinant 6. A logo covered 4 cm² at the start. What does it cover at the end?",
+   "quote": "the factor by which it scales areas",
+   "topic": 0
+  },
+  "la-det.1.quiz": {
+   "answer": 2,
+   "choices": [
+    "The page is blank, since the area is negative",
+    "The page is rotated 180°, which a determinant of −1 always means",
+    "The page is mirrored, so text reads backwards"
+   ],
+   "explanation": "The size 1 keeps areas the same. The minus sign means orientation is flipped, a mirror image. A 180° turn keeps orientation and has determinant +1.",
+   "question": "A printer driver's matrix has determinant −1. Pages come out at the right size but something is wrong. What?",
+   "quote": "A negative determinant means space is flipped over",
+   "topic": 1
+  },
+  "la-det.2.quiz": {
+   "answer": 0,
+   "choices": [
+    "The determinant is 0, so every tile is flattened onto a line",
+    "The determinant is 8, so tiles grow off screen",
+    "The determinant is 6, so the cause lies elsewhere"
+   ],
+   "explanation": "ad − bc = 4·1 − 2·2 = 0. A zero determinant squashes the plane onto a line, so every tile loses its area.",
+   "question": "A tiling program uses the matrix with top row 4, 2 and bottom row 2, 1. Tiles vanish when it runs. What does ad − bc show?",
+   "quote": "the determinant is ad − bc",
+   "topic": 2
+  }
+ },
+ "feedback": {
+  "lt-basics.0.quiz": [
+   [
+    null,
+    "That is still the answer in s. A display over time needs the inverse, turning F and G into f and g.",
+    "The inverse keeps each weight where it was. The 2 belongs to f and the −1 to g, so they cannot swap."
+   ],
+   [
+    "That multiplies the two transforms and the two weights. Linearity keeps each term separate and added.",
+    null,
+    "The weights multiply the transforms 1/s and 1/s², not s and s². The constant 6 becomes 6/s."
+   ]
+  ],
+  "lt-basics.1.quiz": [
+   [
+    "L{3 sin 6t} = 18/(s²+36). The rule already puts 6 on top, so a numerator of 3 means half of sin 6t.",
+    null,
+    "A cosine puts s on top: L{3 cos 6t} = 3s/(s²+36). A constant numerator means sine."
+   ],
+   [
+    "A cosine has a plus in the denominator: L{cos 3t} = s/(s²+9). The minus sign marks the hyperbolic version.",
+    "L{sinh 3t} = 3/(s²−9), with a constant on top. An s in the numerator means cosh.",
+    null
+   ]
+  ],
+  "lt-basics.2.quiz": [
+   [
+    "That multiplies L{sin t} by L{sin 2t}. A product in time must be split into a sum before transforming.",
+    "The identity subtracts cos(A+B). With a plus you get ½[cos t + cos 3t], which is cos t cos 2t.",
+    null
+   ],
+   [
+    null,
+    "Those are the transforms of the two factors. Multiplying them does not give the transform of the product.",
+    "A plus gives cos 5t cos t. For two sines the cos(A+B) term is subtracted."
+   ]
+  ],
+  "lt-shift.0.quiz": [
+   [
+    "That shift belongs to e^(2t). A negative exponent moves s the other way, to s + 2.",
+    null,
+    "The s on top was left alone. The rule replaces every s, including the one in the numerator."
+   ],
+   [
+    "That is L{e^(4t) t²}. A decaying factor e^(−4t) shifts s to s + 4.",
+    "A factor e^(−4s) in s means a delayed start in time. Multiplying by e^(−4t) in time shifts s instead.",
+    null
+   ]
+  ],
+  "lt-shift.1.quiz": [
+   [
+    "s² − 6s + 13 = (s−3)² + 4. The shift s − 3 puts e^(3t) in front, so this oscillation grows.",
+    "Both do oscillate as sin 2t, but the exponential differs: e^(−3t) decays and e^(3t) grows.",
+    null
+   ],
+   [
+    null,
+    "s − 5 means a = 5, so the factor is e^(5t). e^(−5t) would come from s + 5.",
+    "That inverts 1/(s−5). The square in the denominator comes from t, so the factor t must stay."
+   ]
+  ],
+  "lt-shift.2.quiz": [
+   [
+    null,
+    "With A = 2t and B = 3t, sin(A−B) = sin(−t) = −sin t. The second term is subtracted here.",
+    "e^t has a = 1, so s becomes s − 1. Writing s + 1 would match e^(−t)."
+   ],
+   [
+    "The exponential multiplies the whole signal, so both terms shift. Here only the first one did.",
+    null,
+    "s − 1 belongs to e^t. The factor e^(−t) moves s to s + 1."
+   ]
+  ],
+  "lt-step.0.quiz": [
+   [
+    "A constant e^(−2) would shrink the signal at every moment. A delay needs s in the exponent.",
+    "The sign is reversed. A delay of a always gives e^(−as). A plus sign would mean starting early.",
+    null
+   ],
+   [
+    null,
+    "That is the first shifting rule and belongs to e^(3t)·t. A late start multiplies by e^(−3s) instead.",
+    "That transforms t − 3 from time zero. The step holds the signal at 0 until t = 3, which e^(−3s) records."
+   ]
+  ],
+  "lt-step.1.quiz": [
+   [
+    null,
+    "Without the step, t − 2 is negative before t = 2. The inverse is (t−2)H(t−2), which stays at 0 until then.",
+    "e^(−2s) is a delay, not a factor e^(−2t) in time. That factor would come from shifting s to s + 2."
+   ],
+   [
+    "The step is missing. Before t = π the signal must be 0, but sin(t − π) is not.",
+    null,
+    "A factor e^(−πt) in time would shift s to s + π. The factor e^(−πs) delays the signal instead."
+   ]
+  ],
+  "lt-step.2.quiz": [
+   [
+    "That is the transform of e^(t−2) switched on at t = 2. Here the signal is e^t, which is e² times larger.",
+    null,
+    "That is e^t from time zero. Holding it at 0 until t = 2 must change the transform."
+   ],
+   [
+    "The whole of t is delayed: put t − 3 inside e^(2t). The exponent becomes 2(t − 3) = 2t − 6.",
+    "That switches e^(2t) on without delaying it. The rule delays the signal, so it restarts from its t = 0 value.",
+    null
+   ]
+  ],
+  "lt-times.0.quiz": [
+   [
+    null,
+    "One derivative handles a single factor of t. With t² you differentiate twice.",
+    "Each derivative also brings the power down as a factor. The second one supplies the 2 in 2/(s−3)³."
+   ],
+   [
+    "Differentiating 1/(s−2) gives −1/(s−2)². The rule then adds its own minus sign, making the result positive.",
+    null,
+    "That is the result for t² e^(2t), after two derivatives. One factor of t needs just one."
+   ]
+  ],
+  "lt-times.1.quiz": [
+   [
+    "The rule carries a minus sign: −t f(t) = e^(−t) − e^t. Dividing by −t swaps the order.",
+    null,
+    "That is the inverse of F′(s), which equals −t f(t). Divide by −t to reach f(t)."
+   ],
+   [
+    "The rule's minus sign cancels the one in −t e^(2t). Dividing by −t leaves a positive e^(2t).",
+    "That multiplies by t again. Going from F′ back to F divides by −t.",
+    null
+   ]
+  ],
+  "lt-times.2.quiz": [
+   [
+    "s = 1 is right, but the formula is not. (s²−4)/(s²+4)² is L{t cos 2t}, and this integral has no factor t.",
+    "The right formula with the wrong value of s. The integral holds e^(−st), so e^(−t) means s = 1.",
+    null
+   ],
+   [
+    null,
+    "The denominator must stay squared. Differentiating s/(s²+4) squares it, whatever value s takes later.",
+    "The numerator is s² − 4, which is 9 − 4 at s = 3. Writing 4 − 9 flips the sign."
+   ]
+  ],
+  "lt-divide.0.quiz": [
+   [
+    "A positive value at one cutoff says nothing about the limit. Convergence depends on what happens as the cutoff grows.",
+    null,
+    "A converging integral also changes a little when the cutoff moves. Failure means it never settles."
+   ],
+   [
+    "π/3 is tan⁻¹ √3 itself. The transform subtracts it from π/2.",
+    "π/4 is the value at s = 1. This decay is e^(−√3·t), so s = √3.",
+    null
+   ]
+  ],
+  "lt-divide.1.quiz": [
+   [
+    "That is an integral without limits. Integrating from 0 to t adds the value at the lower end, which is +1.",
+    "The sign is reversed. ∫₀^t e^(−u) du = 1 − e^(−t), which starts at 0 and rises.",
+    null
+   ],
+   [
+    null,
+    "Each integration divides by the new power: t becomes t²/2, then t³/6.",
+    "That is one division by s, giving 1/s³. Two factors of s need two integrations."
+   ]
+  ],
+  "lt-divide.2.quiz": [
+   [
+    null,
+    "∞ − ∞ only shows the pieces must be combined first. As one ratio, (u+1)/(u+3) tends to 1, its log to 0.",
+    "The lower limit is subtracted: 0 − log((s+1)/(s+3)). That flips the ratio to (s+3)/(s+1)."
+   ],
+   [
+    "A transform takes the sign of what it integrates. Here the signal is below zero, so the value is negative.",
+    null,
+    "A logarithm is negative whenever its ratio is below 1. Here (3−2)/(3+4) = 1/7."
+   ]
+  ],
+  "lt-convolve.0.quiz": [
+   [
+    "The second function must be read at t − u, not at u. With e^(t−u) the product is e^t for every u.",
+    "The inverse of a product is not the product of the inverses. e^(2t) has transform 1/(s−2), not 1/(s−1)².",
+    null
+   ],
+   [
+    null,
+    "Multiplying the inverses skips the integral. At t = 0 a convolution from 0 to 0 gives 0, but e⁰ = 1.",
+    "The lower limit was dropped. The integral from 0 to t is e^t − e⁰ = e^t − 1."
+   ]
+  ],
+  "lt-convolve.1.quiz": [
+   [
+    null,
+    "The formula already divides by 2a = 4. The 4 on top cancels it, leaving t sin 2t.",
+    "a² = 4 gives a = 2. The sine runs at frequency 2, not 4."
+   ],
+   [
+    "That multiplies the two inverses at t = π/2. The convolution integrates over u and gives t sin t / 2.",
+    null,
+    "The result is t sin t / 2, so the ½ stays: (π/2)·1/2 = π/4."
+   ]
+  ],
+  "lt-convolve.2.quiz": [
+   [
+    "Swapping a and b everywhere changes the sign of the top and the bottom together, so the answer stays the same.",
+    null,
+    "The two expressions are negatives of each other, not equivalent. A full relabelling would also make the denominator −5."
+   ],
+   [
+    "That is the value with the first term dropped. 2 sin(π/3) = √3 is not zero and must be included.",
+    "The signs went astray. The numerator is √3 − 3 and the denominator is −5, giving (3 − √3)/5.",
+    null
+   ]
+  ],
+  "la-vectors.0.quiz": [
+   [
+    null,
+    "[−2, 3] moves two left and three up. The directions are right but the distances are swapped.",
+    "[−2, −3] moves two left and three down. The target is up, and three squares to the left."
+   ],
+   [
+    "Order matters in a coordinate pair. The first entry is always the horizontal move.",
+    null,
+    "The first entry moves along x, not y. A first entry of −4 means four to the left."
+   ]
+  ],
+  "la-vectors.1.quiz": [
+   [
+    "Reversing the order of the legs does not reverse the legs themselves. Each entry still adds the same two numbers.",
+    null,
+    "The −1 in the second leg moves left. 3 + (−1) = 2, not 4."
+   ],
+   [
+    "That adds the target to the first step. The second step is what remains: target minus first step.",
+    "The second entry must take 5 down to 4, so it is −1.",
+    null
+   ]
+  ],
+  "la-vectors.2.quiz": [
+   [
+    "That halves the wind but keeps its direction. A reversal needs a negative scalar, here −½.",
+    "That reverses the wind but doubles it. Half as strong means multiplying by −½, not −2.",
+    null
+   ],
+   [
+    null,
+    "⅓ gives [2, −3], which still points the original way. The signs flipped, so the scalar is negative.",
+    "−3 would stretch the vector to [−18, 27]. The result is shorter, so the scalar is smaller than 1 in size."
+   ]
+  ],
+  "la-span.0.quiz": [
+   [
+    "Reversing both signs would move it by [3, −2], landing at (5, −3). It moved by [2, −3].",
+    null,
+    "Treating both as positive would move it by [3, 2], landing at (5, 1). It moved by [2, −3]."
+   ],
+   [
+    "Doubling both scalars doubles the rightward move too. Only the scalar on j-hat should change.",
+    "A plus sign sends the vertical move upward. A downward move needs a negative scalar on j-hat.",
+    null
+   ]
+  ],
+  "la-span.1.quiz": [
+   [
+    "Swapping the entries gives a different direction. Neither is a multiple of the other, so they span the plane.",
+    "These point along different axes. Scaling and adding them reaches every point of the plane.",
+    null
+   ],
+   [
+    null,
+    "Two vectors span the plane only when they point in different directions. Here w = 3v.",
+    "1·v + 1·w = [4, 8], not [4, 7]. Every combination keeps the second entry at twice the first."
+   ]
+  ],
+  "la-span.2.quiz": [
+   [
+    null,
+    "w and u lie on the same line, so together they reach only that line and the direction of v is lost.",
+    "All three span the plane, but w = −2u is redundant. A basis has no vector that the others can already make."
+   ],
+   [
+    "Three vectors fill 3D only if each adds a new direction. Here c already lies on the sheet of a and b.",
+    null,
+    "a and b point in different directions, so they already span a sheet. c just stays on it."
+   ]
+  ],
+  "la-maps.0.quiz": [
+   [
+    "Linear maps move points all the time: rotations and shears do. The test is about lines and the origin.",
+    "A slide keeps every line straight. The lines pass the test. The origin does not.",
+    null
+   ],
+   [
+    null,
+    "A shift keeps lines straight but moves the origin to [0, 2]. The origin must stay fixed.",
+    "Turning about another point carries the origin away from [0, 0]. Only a rotation about the origin keeps it fixed."
+   ]
+  ],
+  "la-maps.1.quiz": [
+   [
+    null,
+    "Coordinates do not carry over unchanged. They scale the new i-hat and j-hat instead of the old ones.",
+    "That adds the two landing spots without scaling them. Use 3 of the first and 2 of the second."
+   ],
+   [
+    "That would mean the map changes nothing. Here x·[0, 2] + y·[1, 1] must equal [3, 5].",
+    null,
+    "[3, 1] lands on 3·[0, 2] + 1·[1, 1] = [1, 7]. The first output entry is y, so y = 3."
+   ]
+  ],
+  "la-maps.2.quiz": [
+   [
+    "That writes the landing spots as rows. They belong in the columns: the landing spot of i-hat is the first column.",
+    null,
+    "Those columns say i-hat stays at [1, 0]. In this turn i-hat lands on [0, −1]."
+   ],
+   [
+    "The first column is where i-hat lands. i-hat goes to [2, 0], so x stretches by 2.",
+    "A matrix never slides the whole plane: the origin stays fixed. These columns scale the two axes.",
+    null
+   ]
+  ],
+  "la-compose.0.quiz": [
+   [
+    null,
+    "S was applied last, so it must be undone first. Undoing R first gives (4, −1), which SR sends to (5, 4).",
+    "After undoing S you hold (−2, 3). Applying R again turns it further. R must be undone, giving (3, 2)."
+   ],
+   [
+    "Reading left to right is the trap. In SR the right-hand matrix R acts first, so the rotation would precede the shear.",
+    null,
+    "SS applies the shear twice and never rotates. Both operations must appear, with the first one on the right."
+   ]
+  ],
+  "la-compose.1.quiz": [
+   [
+    "That multiplies matching entries. A product applies A to each column of B instead.",
+    null,
+    "Those are the columns of BA: B applied to each column of A. In AB, the columns of B go through A."
+   ],
+   [
+    "That is the first column of M alone. The first column of MN is M applied to the first column of N.",
+    "That is the first column of N before M acts. M doubles every vector, giving [2, 6].",
+    null
+   ]
+  ],
+  "la-compose.2.quiz": [
+   [
+    "Saving AC moves C ahead of B. Regrouping is free, but reordering changes the result.",
+    "AD(BC) puts D before B and C. Brackets may move. The left-to-right order A, B, C, D may not.",
+    null
+   ],
+   [
+    null,
+    "The same moves in a different order can end elsewhere. Flipping after the turn sends (0, 1) to (0, −1).",
+    "In RF the right-hand map F acts first and leaves (1, 0) alone. Then R turns it to (0, 1)."
+   ]
+  ],
+  "la-space.0.quiz": [
+   [
+    "A row mixes one coordinate from each landing spot. The whole landing spot of i-hat sits in the first column.",
+    null,
+    "The top left entry holds only the x-part of the landing spot. The 3 and 4 need the two entries below it."
+   ],
+   [
+    "That doubles all three directions. Only k-hat should change, to [0, 0, 2].",
+    "The landing spots are in the wrong columns. i-hat stays at [1, 0, 0], so that must be the first column.",
+    null
+   ]
+  ],
+  "la-space.1.quiz": [
+   [
+    "That uses the three lists as rows. They are columns: scale each one by its coordinate and add.",
+    "The vector would stay put only under the do-nothing matrix. These columns move i-hat and k-hat.",
+    null
+   ],
+   [
+    null,
+    "The input [0, 1, 0] picks out a column, not a row: none of the first, one of the second.",
+    "Only the landing spot of j-hat is known. The other two columns could be anything."
+   ]
+  ],
+  "la-space.2.quiz": [
+   [
+    null,
+    "That is where RS sends it: S first leaves (1, 0, 0) alone, then R turns it. In SR, R acts first.",
+    "The turn sends (1, 0, 0) to (0, 0, −1), pointing down the z-axis. Doubling keeps that sign."
+   ],
+   [
+    "In AB the right-hand matrix B would act first. The wrist turn A happens first, so A goes on the right.",
+    null,
+    "Doing one move after another composes them, which is a product. Adding matrices does not chain the moves."
+   ]
+  ],
+  "la-det.0.quiz": [
+   [
+    "Areas are multiplied by one factor, not increased by a fixed amount. Check forwards: 11 × 4 = 44, not 20.",
+    "20 cm² is the area after the map. Going back to the original divides by 4.",
+    null
+   ],
+   [
+    null,
+    "A pure shear keeps area, but this map also doubles the base. Base 2 times height 1 gives a factor of 2.",
+    "Adding entries has no meaning for area. The unit square becomes a parallelogram of base 2 and height 1, area 2."
+   ]
+  ],
+  "la-det.1.quiz": [
+   [
+    null,
+    "The factor 2 relates the columns to each other. Because they line up, the square is flattened and its area is 0.",
+    "Unchanged areas need a determinant of 1. Here the plane collapses onto the line through [2, 1]."
+   ],
+   [
+    "An area is never negative. The minus sign reports a flip, and the size 2 is the area factor.",
+    null,
+    "A determinant multiplies areas. 5 × 2 = 10, and the minus sign only flips orientation."
+   ]
+  ],
+  "la-det.2.quiz": [
+   [
+    "Raising d by 2 adds 2 × 2 = 4 to ad, but bc rose by 8. The determinant falls by 4.",
+    null,
+    "bc is subtracted, so a larger bc lowers the determinant. Lowering d as well would push it down further."
+   ],
+   [
+    "The off-diagonal entries matter: their product bc = 2 is subtracted from ad = 6.",
+    "bc is subtracted, not added. 6 − 2 = 4.",
+    null
+   ]
+  ]
+ }
+}

@@ -1,0 +1,30 @@
+{
+  "protocol": "recs2-v1",
+  "frozen_utc": "2026-12-20T21:12:12Z",
+  "weights": {
+    "TRUST": 0.4,
+    "CALM": 4.0,
+    "SETTLED": 0.25,
+    "NEAR": 3.0,
+    "FADE": 0.85
+  },
+  "files": {
+    "learning/cohort.py": "a6eaae7e18a255027f6723973578700a1ed1f5f5ee40697bb79568dcadc03f84",
+    "learning/routing.py": "aa4a36c1d15cea030f8e2001a78af41f2e469911cc107e6039a59ee7077c8b46",
+    "learning/suggestions.py": "88b4fe5d1d47e570713d159341d1bdf2bcf6be9933cc50a3154169a132f10e3c",
+    "learning/recommend.py": "01108c5473daef3c9fd78323c4189f22b4adc7a7dd42e389bc25edb8f45673d4",
+    "evals/recs2/signals.py": "0f4b914d69db15ee50cf73db1f9d63f7971ba6a6afa2f3b13d8c632d90c1dd21",
+    "evals/recs2/controls.py": "427c42cba4d5272e6020641e25b64fd34a9313b1cd7becc8617bc14e055bd8ad",
+    "evals/recs2/tune.py": "6c74b549994c29995ef95b0fb472a9967175bc637b240e14d743422917aa3ce0",
+    "evals/recs2/oulad.py": "6723abf3d046af678760974392ea15c98daf5edce82b5f6322b9e140a07553ec",
+    "evals/recs2/sim.py": "9571b96f95d35c5bc78c948ead6d27ba853d8203a8360008cbf57d3d81c08af8",
+    "evals/recs2/canvas.py": "4791bdca76fac6d18010b120247caa984284ca0bb631af254790b074f8987072",
+    "evals/recs2/tuning.json": "aa2d130ea005f6f257d3ed82c1fc138ea65c7c746931837cb40e9d8916ad4d5e",
+    "evals/recs2/tuning-stage1.json": "543e529bd7d350a1d24494dfd155dde4fa915635a52c908597426c3197f542d5"
+  },
+  "unseen_runs_planned": [
+    "python3 -m evals.recs2.oulad heldout --out evals/recs2/oulad-heldout.json",
+    "python3 -m evals.recs2.sim assess --out evals/recs2/sim-new.json",
+    "python3 -m evals.recs2.canvas check --out evals/recs2/canvas-check.json"
+  ]
+}

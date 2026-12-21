@@ -1,0 +1,83 @@
+{
+ "note": "exploratory, computed after the single unseen run; nothing was retuned",
+ "overall": {
+  "outside": 0.240869341563786,
+  "reference": 0.3926788858049828,
+  "reference_in_pool": 0.3628352701641906,
+  "cohort": 0.3907537938513065
+ },
+ "paired": {
+  "cohort - reference_in_pool": {
+   "delta": 0.027918523687115875,
+   "interval": [
+    0.01833234322576416,
+    0.03556616031116424
+   ],
+   "wins": 11
+  },
+  "cohort - reference": {
+   "delta": -0.0019250919536762945,
+   "interval": [
+    -0.014755118992634353,
+    0.011370680499051308
+   ],
+   "wins": 5
+  }
+ },
+ "by_cohort": {
+  "cold": {
+   "outside": 0.3246527777777778,
+   "reference": 0.2932384726277613,
+   "reference_in_pool": 0.25671061169356835,
+   "cohort": 0.21861094479828075
+  },
+  "typical": {
+   "outside": 0.20949074074074073,
+   "reference": 0.4376307540473079,
+   "reference_in_pool": 0.4095402753081934,
+   "cohort": 0.4259902659089078
+  },
+  "skip": {
+   "outside": 0.3431712962962963,
+   "reference": 0.29138924923335463,
+   "reference_in_pool": 0.26432334977299565,
+   "cohort": 0.29537341460989136
+  },
+  "diagnostic": {
+   "outside": 0.17650462962962962,
+   "reference": 0.3493751524534278,
+   "reference_in_pool": 0.34805586046241116,
+   "cohort": 0.36998295419029636
+  },
+  "contradictory": {
+   "outside": 0.22569444444444445,
+   "reference": 0.45922854450503375,
+   "reference_in_pool": 0.42430708008983364,
+   "cohort": 0.4782652332509341
+  },
+  "returning": {
+   "outside": 0.2013888888888889,
+   "reference": 0.4938200126799481,
+   "reference_in_pool": 0.4646274723918704,
+   "cohort": 0.512726640348667
+  },
+  "short_time": {
+   "outside": 0.2569444444444444,
+   "reference": 0.26638011651479154,
+   "reference_in_pool": 0.23939239229476678,
+   "cohort": 0.27620666478680955
+  },
+  "support": {
+   "outside": 0.16087962962962962,
+   "reference": 0.5238199018047278,
+   "reference_in_pool": 0.49911516889309016,
+   "cohort": 0.5508685059861377
+  },
+  "seeker": {
+   "outside": 0.2690972222222222,
+   "reference": 0.4192277683784922,
+   "reference_in_pool": 0.359445220570986,
+   "cohort": 0.38875952078183384
+  }
+ }
+}

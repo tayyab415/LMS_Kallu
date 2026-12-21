@@ -4,15 +4,21 @@ from __future__ import annotations
 import hashlib
 import json
 import math
+import os
+import re
 import time
 from pathlib import Path
 
-from . import nextstep, review
+from . import nextstep, review, tutor
 from .recommend import RECENT_TYPES
-from .routing import covered, plan, reason, recommend
+from .cohort import reason, recommend
+from .routing import covered, plan
 
 ROOT = Path(__file__).resolve().parents[1]
 CATALOG_FILE = ROOT / "content/catalog.json"
+# Real lectures live in their own file. The lesson and search indexes are tied to
+# the bytes of catalog.json, so the six original courses stay exactly as indexed.
+LECTURES_FILE = ROOT / "content/lectures.json"
 CATALOG = json.loads(CATALOG_FILE.read_text())
 COURSES = {c["id"]: c for c in CATALOG}
 LESSONS = {l["id"]: l for c in CATALOG for l in c["lessons"]}
@@ -47,6 +53,48 @@ def _load_vectors():
 _load_vectors()
 
 
+def external(lesson):
+    """A lecture played from its creator's own YouTube upload. Orbit stores no media."""
+    return "source" in lesson
+
+
+def length(lesson):
+    """Seconds on the player's clock. A lecture's duration counts its listed sections only."""
+    return lesson.get("length", lesson["duration"])
+
+
+def _load_lectures():
+    # ORBIT_LECTURES=off leaves the six film courses alone. The dated film evidence
+    # sets it, to replay against the catalogue it was recorded for.
+    if os.environ.get("ORBIT_LECTURES") == "off" or not LECTURES_FILE.exists():
+        return
+    for c in json.loads(LECTURES_FILE.read_text()):
+        if c["id"] in COURSES:
+            raise RuntimeError("A lecture course reuses an existing course id")
+        for l in c["lessons"]:
+            source, last = l["source"], 0
+            if (l["id"] in LESSONS or "." in l["id"] or source["kind"] != "youtube"
+                    or not re.fullmatch(r"[\w-]{11}", source["video"])):
+                raise RuntimeError(f"Invalid lecture {l['id']}")
+            for ch in l["chapters"]:
+                # Sections are stretches of the real video. They may leave gaps but never overlap.
+                if not (type(ch["start"]) is int and type(ch["end"]) is int
+                        and last <= ch["start"] < ch["end"] <= source["length"]):
+                    raise RuntimeError(f"Invalid section times in {l['id']}")
+                last = ch["end"]
+            l["length"] = source["length"]
+            l["duration"] = sum(ch["end"]-ch["start"] for ch in l["chapters"])
+            LESSONS[l["id"]] = l
+            PARENT[l["id"]] = c["id"]
+            ENTRY_TOPICS[l["id"]] = l["diagnostic"]["topic"]
+        COURSES[c["id"]] = c
+        CATALOG.append(c)
+    TOPICS[:] = sorted({topic for c in CATALOG for topic in c["skills"]})
+
+
+_load_lectures()
+
+
 class InputError(Exception):
     pass
 
@@ -75,9 +123,56 @@ def new_record(sample=True):
     return data
 
 
+def section_seconds(lesson, ranges, topic=None):
+    """Played seconds that fall inside the listed sections, or inside one of them."""
+    chapters = lesson["chapters"] if topic is None else [lesson["chapters"][topic]]
+    return round(sum(max(0, min(end, ch["end"])-max(start, ch["start"]))
+                     for ch in chapters for start, end in ranges), 3)
+
+
+def sections(data, lesson):
+    """Which sections of a lecture are finished. Films keep the simpler pause rule."""
+    saved = data["progress"].get(lesson["id"], {})
+    marked = saved.get("marked", [])
+    return [i in marked or covered(section_seconds(lesson, saved.get("ranges", []), i), ch["end"]-ch["start"])
+            for i, ch in enumerate(lesson["chapters"])]
+
+
+def finished(data, lesson, at):
+    """Topics open for practice or search at this pause.
+
+    A film opens a chapter once the pause is past its end. A lecture also needs 90% of
+    that section played, or the learner's own mark when the embed could not play. A seek
+    moves the pause point and nothing else.
+    """
+    reached = tutor.available(lesson, at)
+    if not external(lesson):
+        return reached
+    done = sections(data, lesson)
+    return [i for i in reached if done[i]]
+
+
+def choose_topic(lesson, at, events, previous, ready):
+    """Pick the topic for a pause from the finished ones. A film passes straight through."""
+    if external(lesson):
+        # A reached section that is not finished is hidden by moving its end past the pause.
+        lesson = {**lesson, "chapters": [ch if i in ready else {**ch, "end": math.inf}
+                                         for i, ch in enumerate(lesson["chapters"])]}
+    return tutor.select_topic(lesson, at, events, previous)
+
+
+def mark_section(data, lesson, topic):
+    """The learner says they watched a section elsewhere. It opens practice, never watch time."""
+    require(external(lesson) and type(topic) is int and 0 <= topic < len(lesson["chapters"]))
+    saved = data["progress"].setdefault(lesson["id"], {"ranges":[], "seconds":0, "position":0, "reached":0})
+    saved["marked"] = sorted({*saved.get("marked", []), topic})
+    saved["reached"] = max(saved.get("reached", saved.get("position", 0)), lesson["chapters"][topic]["end"])
+    data["resume"] = lesson["id"]
+
+
 def save_view(data, lesson, position, ranges, *, when=None):
     """Merge actual played intervals. Scrubbing, replays and refreshes add no duplicate credit."""
-    duration, key = lesson["duration"], lesson["id"]
+    duration, key = length(lesson), lesson["id"]
     require(numeric(position) and 0 <= position <= duration+.5)
     require(isinstance(ranges, list) and len(ranges)<=100)
     previous = data["progress"].get(key, {})
@@ -94,12 +189,17 @@ def save_view(data, lesson, position, ranges, *, when=None):
             merged[-1][1] = max(end, merged[-1][1])
         else:
             merged.append([start, end])
-    seconds = round(sum(end-start for start,end in merged),3)
+    # A lecture earns time only inside its listed sections. Intros, sponsor reads and
+    # unlisted examples neither help nor hurt.
+    seconds = (section_seconds(lesson, merged) if external(lesson)
+               else round(sum(end-start for start,end in merged),3))
     # A timestamp the learner reached is a ceiling for practice requests.
     # It never earns watch time, even if it came from a seek to the end.
     high = max(previous.get("reached",previous.get("position",0)), min(position,duration))
     data["progress"][key] = {"ranges":merged, "seconds":seconds, "position":round(min(position,duration),2),
                              "reached":high}
+    if previous.get("marked"):
+        data["progress"][key]["marked"] = previous["marked"]
     data["resume"] = key
     if seconds - previous.get("seconds",0) > 0.25:
         record_event(data,key,"watch",seconds,when=when)
@@ -107,7 +207,7 @@ def save_view(data, lesson, position, ranges, *, when=None):
 
 
 def record_event(data, lid, action, value, *, when=None):
-    require(type(action) is str and action in EVENTS and numeric(value) and 0<=value<=LESSONS[lid]["duration"]+.5)
+    require(type(action) is str and action in EVENTS and numeric(value) and 0<=value<=length(LESSONS[lid])+.5)
     if data["signals"]:
         entry = {"lesson":lid,"type":action,"value":round(value,2)}
         if action == "watch" and when is not None:
@@ -262,6 +362,9 @@ def dashboard(data, now=None):
         lid=l["id"]
         prog=data["progress"].get(lid,{})
         answer=latest.get(lid,{})
+        # A lecture adds where it plays from, who made it and which sections are finished.
+        extra = {"length":l["length"], "done":sections(data,l),
+                 "source":{k:l["source"][k] for k in ("video","channel","title","language")}} if external(l) else {}
         return {"id":lid, "title":l["title"], "duration":l["duration"],
                 "chapters":[{k:ch[k] for k in ("start","end","text","title","visual")} for ch in l["chapters"]],
                 "position":prog.get("position",0), "seconds":prog.get("seconds",0),
@@ -269,7 +372,7 @@ def dashboard(data, now=None):
                 "reviewTopic":topic_of(answer) if answer and not answer["correct"] else None,
                 "checks":[{"topic":topic, "correct":a["correct"], "kind":a["kind"],
                            "canFinish":not a["correct"] and variants_seen(data,lid,topic)=={0,1}}
-                          for (key,topic),a in topics.items() if key==lid]}
+                          for (key,topic),a in topics.items() if key==lid], **extra}
     courses=[]
     for c in CATALOG:
         cid=c["id"]
@@ -277,6 +380,7 @@ def dashboard(data, now=None):
         total=sum(l["duration"] for l in lessons)
         seen=sum(l["seconds"] for l in lessons)
         courses.append({"id":cid,"title":c["title"],"description":c["description"],
+                        **({"credit":c["credit"]} if "credit" in c else {}),
                         "enrolled":cid in data["enrolled"],"lessons":lessons,
                         "duration":total,"viewed":min(100,int(100*seen/total)),
                         "reason":reason(c,ctx,catalog=CATALOG) if cid in picks else "",

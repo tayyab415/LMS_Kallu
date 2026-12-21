@@ -54,7 +54,7 @@ def exercise_demo():
     with client.get("/media/phases.vtt") as captions:
         assert captions.data.startswith(b"WEBVTT")
     state = client.get("/api/state").get_json()
-    assert len(state["courses"]) == 6 and state["picks"]
+    assert len(state["courses"]) == 8 and state["picks"]
     by_id = {course["id"]: course for course in state["courses"]}
     assert all(by_id[cid]["reason"] and not by_id[cid]["enrolled"] for cid in state["picks"])
     assert post("find", q="Why do photos blur?", preview=True) == {"available": False, "hits": []}
@@ -78,6 +78,18 @@ def exercise_demo():
     assert again["followUp"] and again["question"] != first["question"]
     result = post("check", id=again["id"], choice=RECHECKS["phases.0.quiz"]["answer"])
     assert result["counts"] and result["correct"]
+    # A real lecture has no local film. Its sections and practice still work offline.
+    lecture = next(l for c in state["courses"] if c["id"] == "linalg" for l in c["lessons"])
+    assert lecture["source"]["video"] and len(lecture["chapters"]) == 3 and lecture["done"] == [False] * 3
+    with client.get("/media/%s.mp4" % lecture["id"]) as missing:
+        assert missing.status_code == 404
+    post("path", course="linalg")
+    end = lecture["chapters"][0]["end"]
+    blocked = client.post("/api/study", json=dict(lesson=lecture["id"], kind="quiz", topic=0, at=end))
+    assert blocked.status_code == 400
+    assert post("section", lesson=lecture["id"], topic=0)["done"] == [True, False, False]
+    item = post("study", lesson=lecture["id"], kind="quiz", topic=0, at=end)
+    assert len(item["choices"]) == 3 and "answer" not in item
     assert not outbound
 
 

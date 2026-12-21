@@ -304,7 +304,9 @@ async function newLearner(browser){
     await page.tap('[data-save-interests]')
     await wait(page,'.starter [href="#course/camera"]')
     assert.equal(await page.locator('.starter h2').textContent(),'Better photographs')
-    assert.equal(await page.locator('.course-card').count(),5)
+    const otherCourses=(await state(page)).courses.filter(c=>c.id!=='camera')
+    assert.deepEqual((await page.locator('.course-card').evaluateAll(cards=>cards.map(c=>c.getAttribute('href')))).sort(),
+      otherCourses.map(c=>'#course/'+c.id).sort())
     assert.equal(await page.locator('.course-card[href="#course/camera"]').count(),0)
     await page.reload()
     await wait(page,'.starter [href="#course/camera"]')

@@ -31,10 +31,12 @@ class ExplanationFlow(unittest.TestCase):
         return self.app.extensions["records"].get(self.token)
 
     def test_all_54_source_replays_stop_at_the_pause(self):
-        keys={k for k in materials.BANK if k.endswith(".explain")}
+        films=[c for c in learner.CATALOG if not learner.external(c["lessons"][0])]
+        keys={k for k in materials.BANK if k.endswith(".explain")
+              and not learner.external(learner.LESSONS[k.split(".")[0]])}
         self.assertEqual(len(keys),54)
         with patch.object(clips,"clip",return_value="abc") as encode:
-            for course in learner.CATALOG:
+            for course in films:
                 self.request("path",course=course["id"])
                 for lesson in course["lessons"]:
                     lid=lesson["id"]
