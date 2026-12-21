@@ -1,0 +1,119 @@
+{
+ "world": "7ae5614a8c9d5cc0",
+ "population": "db6479b167378c30",
+ "learners": 540,
+ "plans": 1218,
+ "failures": {},
+ "reference_flags": {
+  "population_reference.unreachable": 303,
+  "counts_alone.unreachable": 913,
+  "population_reference.known": 7,
+  "counts_alone.known": 5
+ },
+ "by_system": {
+  "cohort": {
+   "ndcg": 0.4221207565857208,
+   "hit": 0.7592592592592593,
+   "next_hit": 0.5203703703703704,
+   "interest_recall": 0.6395719489981785,
+   "coverage": 1.0,
+   "concentration": 0.06790123456790123
+  },
+  "previous": {
+   "ndcg": 0.4045560212314805,
+   "hit": 0.7388888888888889,
+   "next_hit": 0.5,
+   "interest_recall": 0.7063752276867031,
+   "coverage": 1.0,
+   "concentration": 0.08333333333333333
+  },
+  "population_reference": {
+   "ndcg": 0.39997269713774886,
+   "hit": 0.7240740740740741,
+   "next_hit": 0.5037037037037037,
+   "interest_recall": 0.692896174863388,
+   "coverage": 1.0,
+   "concentration": 0.05925925925925926
+  },
+  "no_activity": {
+   "ndcg": 0.413606813183182,
+   "hit": 0.75,
+   "next_hit": 0.512962962962963,
+   "interest_recall": 0.7008196721311475,
+   "coverage": 1.0,
+   "concentration": 0.07037037037037037
+  },
+  "no_interests": {
+   "ndcg": 0.4148428568452008,
+   "hit": 0.7518518518518519,
+   "next_hit": 0.5037037037037037,
+   "interest_recall": 0.34467213114754097,
+   "coverage": 1.0,
+   "concentration": 0.08950617283950617
+  },
+  "signals_shuffled": {
+   "ndcg": 0.3680288994654224,
+   "hit": 0.6925925925925925,
+   "next_hit": 0.4703703703703704,
+   "interest_recall": 0.643624772313297,
+   "coverage": 1.0,
+   "concentration": 0.09567901234567901
+  },
+  "counts_alone": {
+   "ndcg": 0.14237047385390925,
+   "hit": 0.387037037037037,
+   "next_hit": 0.1388888888888889,
+   "interest_recall": 0.23697632058287796,
+   "coverage": 0.17857142857142858,
+   "concentration": 0.29814814814814816
+  }
+ },
+ "by_cohort": {
+  "cold": {
+   "cohort": 0.2729992682235465,
+   "previous": 0.23329016153555207,
+   "population_reference": 0.31320980520188185
+  },
+  "typical": {
+   "cohort": 0.4490834830148806,
+   "previous": 0.41345885721874887,
+   "population_reference": 0.43354253980902596
+  },
+  "skip": {
+   "cohort": 0.35120874079976766,
+   "previous": 0.3533339985846547,
+   "population_reference": 0.3122501164189812
+  },
+  "diagnostic": {
+   "cohort": 0.4086670658174595,
+   "previous": 0.4127083749115409,
+   "population_reference": 0.41104137561921356
+  },
+  "contradictory": {
+   "cohort": 0.4660423734961956,
+   "previous": 0.46025104777083115,
+   "population_reference": 0.4689181135882906
+  },
+  "returning": {
+   "cohort": 0.5505014302903409,
+   "previous": 0.536043038747517,
+   "population_reference": 0.5039582917551257
+  },
+  "short_time": {
+   "cohort": 0.22341768117493174,
+   "previous": 0.19145912331927745,
+   "population_reference": 0.19191738181183712
+  },
+  "support": {
+   "cohort": 0.546499966737434,
+   "previous": 0.5427508814580008,
+   "population_reference": 0.4713754407290004
+  },
+  "seeker": {
+   "cohort": 0.5306667997169309,
+   "previous": 0.4977087075372016,
+   "population_reference": 0.4935412093063832
+  }
+ },
+ "prediction_hash": "cc0a232f6eedd5ac4b2fbbed04e728cd0e9fbe597f0daef7c7e10d23cbea6e1a"
+}

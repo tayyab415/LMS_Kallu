@@ -11,6 +11,8 @@ export const duration = n => {
   const s = Math.round(n)
   return [s>=60 && Math.floor(s/60)+' min', s%60 && (s%60)+' sec'].filter(Boolean).join(' ') || '0 sec'
 }
+// Seconds on the player's clock. A lecture's duration counts its listed sections only.
+export const span = l => l.length || l.duration
 export const courseArt = (course, cls='') => `<img class="art ${cls}" width="800" height="320" src="/assets/art/${course.id}.svg" alt="">`
 export const findLesson = (state, id) => state.courses.flatMap(c => c.lessons).find(l => l.id === id)
 export const owner = (state, id) => state.courses.find(c => c.lessons.some(l => l.id === id))

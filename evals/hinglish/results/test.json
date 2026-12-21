@@ -1,0 +1,1027 @@
+{
+ "split": "test",
+ "questions": 635,
+ "passages": 50953,
+ "config": {
+  "pair": 0.25,
+  "weight": 0.1,
+  "lexicon_weight": 0.2,
+  "ours": "gemma + Orbit layer, typed question",
+  "ours_native": "gemma + Orbit layer, Devanagari question"
+ },
+ "files": {
+  "learning/hinglish.py": "738b3aef4a58a478",
+  "learning/english.txt": "41ec71a55330cd12",
+  "queries": "b128623dc8b0cbe3",
+  "corpus": "ac4113449f8f0702"
+ },
+ "evaluated": "2026-12-21T02:07:54Z",
+ "methods": {
+  "keyword, Devanagari question": {
+   "n": 635,
+   "ndcg10": 0.5768,
+   "recall100": 0.8803,
+   "top3": 0.6094
+  },
+  "sound keys, Devanagari question": {
+   "n": 635,
+   "ndcg10": 0.6381,
+   "recall100": 0.9087,
+   "top3": 0.6724
+  },
+  "keyword, typed question": {
+   "n": 635,
+   "ndcg10": 0.0005,
+   "recall100": 0.0252,
+   "top3": 0.0
+  },
+  "sound keys, typed question": {
+   "n": 635,
+   "ndcg10": 0.5255,
+   "recall100": 0.8354,
+   "top3": 0.5528
+  },
+  "keyword, typed question, mixed with English": {
+   "n": 635,
+   "ndcg10": 0.0004,
+   "recall100": 0.0213,
+   "top3": 0.0
+  },
+  "sound keys, typed question, mixed with English": {
+   "n": 635,
+   "ndcg10": 0.2788,
+   "recall100": 0.5811,
+   "top3": 0.2961
+  },
+  "keyword, typed question, lookalike spellings": {
+   "n": 635,
+   "ndcg10": 0.0012,
+   "recall100": 0.0283,
+   "top3": 0.0016
+  },
+  "sound keys, typed question, lookalike spellings": {
+   "n": 635,
+   "ndcg10": 0.5572,
+   "recall100": 0.848,
+   "top3": 0.5906
+  },
+  "bge-m3, Devanagari question": {
+   "n": 635,
+   "ndcg10": 0.6399,
+   "recall100": 0.9346,
+   "top3": 0.6898
+  },
+  "bge-m3 + Orbit layer, Devanagari question": {
+   "n": 635,
+   "ndcg10": 0.7174,
+   "recall100": 0.9622,
+   "top3": 0.7795
+  },
+  "bge-m3, typed question": {
+   "n": 635,
+   "ndcg10": 0.115,
+   "recall100": 0.3693,
+   "top3": 0.115
+  },
+  "bge-m3, typed question, rewritten": {
+   "n": 635,
+   "ndcg10": 0.5432,
+   "recall100": 0.885,
+   "top3": 0.5858
+  },
+  "bge-m3 + Orbit layer, typed question": {
+   "n": 635,
+   "ndcg10": 0.6406,
+   "recall100": 0.9402,
+   "top3": 0.6961
+  },
+  "bge-m3, typed question, mixed with English": {
+   "n": 635,
+   "ndcg10": 0.4437,
+   "recall100": 0.7874,
+   "top3": 0.4756
+  },
+  "bge-m3, typed question, mixed with English, rewritten": {
+   "n": 635,
+   "ndcg10": 0.5098,
+   "recall100": 0.8409,
+   "top3": 0.5543
+  },
+  "bge-m3 + Orbit layer, typed question, mixed with English": {
+   "n": 635,
+   "ndcg10": 0.5963,
+   "recall100": 0.9079,
+   "top3": 0.6457
+  },
+  "bge-m3, typed question, lookalike spellings": {
+   "n": 635,
+   "ndcg10": 0.097,
+   "recall100": 0.3094,
+   "top3": 0.0992
+  },
+  "bge-m3, typed question, lookalike spellings, rewritten": {
+   "n": 635,
+   "ndcg10": 0.5531,
+   "recall100": 0.8929,
+   "top3": 0.5937
+  },
+  "bge-m3 + Orbit layer, typed question, lookalike spellings": {
+   "n": 635,
+   "ndcg10": 0.6543,
+   "recall100": 0.937,
+   "top3": 0.7118
+  },
+  "gemma, Devanagari question": {
+   "n": 635,
+   "ndcg10": 0.6353,
+   "recall100": 0.9276,
+   "top3": 0.6945
+  },
+  "gemma + Orbit layer, Devanagari question": {
+   "n": 635,
+   "ndcg10": 0.7232,
+   "recall100": 0.9606,
+   "top3": 0.7811
+  },
+  "gemma, typed question": {
+   "n": 635,
+   "ndcg10": 0.5023,
+   "recall100": 0.8394,
+   "top3": 0.5197
+  },
+  "gemma, typed question, rewritten": {
+   "n": 635,
+   "ndcg10": 0.5606,
+   "recall100": 0.8906,
+   "top3": 0.611
+  },
+  "gemma + Orbit layer, typed question": {
+   "n": 635,
+   "ndcg10": 0.6881,
+   "recall100": 0.9449,
+   "top3": 0.7291
+  },
+  "gemma, typed question, mixed with English": {
+   "n": 635,
+   "ndcg10": 0.6161,
+   "recall100": 0.9071,
+   "top3": 0.6614
+  },
+  "gemma, typed question, mixed with English, rewritten": {
+   "n": 635,
+   "ndcg10": 0.5403,
+   "recall100": 0.8638,
+   "top3": 0.5827
+  },
+  "gemma + Orbit layer, typed question, mixed with English": {
+   "n": 635,
+   "ndcg10": 0.6339,
+   "recall100": 0.937,
+   "top3": 0.6646
+  },
+  "gemma, typed question, lookalike spellings": {
+   "n": 635,
+   "ndcg10": 0.4197,
+   "recall100": 0.7898,
+   "top3": 0.4299
+  },
+  "gemma, typed question, lookalike spellings, rewritten": {
+   "n": 635,
+   "ndcg10": 0.5517,
+   "recall100": 0.8937,
+   "top3": 0.6
+  },
+  "gemma + Orbit layer, typed question, lookalike spellings": {
+   "n": 635,
+   "ndcg10": 0.6751,
+   "recall100": 0.9386,
+   "top3": 0.737
+  },
+  "me5-base, Devanagari question": {
+   "n": 635,
+   "ndcg10": 0.6181,
+   "recall100": 0.9362,
+   "top3": 0.6583
+  },
+  "me5-base + Orbit layer, Devanagari question": {
+   "n": 635,
+   "ndcg10": 0.7266,
+   "recall100": 0.974,
+   "top3": 0.7717
+  },
+  "me5-base, typed question": {
+   "n": 635,
+   "ndcg10": 0.0125,
+   "recall100": 0.0937,
+   "top3": 0.0079
+  },
+  "me5-base, typed question, rewritten": {
+   "n": 635,
+   "ndcg10": 0.4856,
+   "recall100": 0.8488,
+   "top3": 0.5307
+  },
+  "me5-base + Orbit layer, typed question": {
+   "n": 635,
+   "ndcg10": 0.6465,
+   "recall100": 0.937,
+   "top3": 0.6709
+  },
+  "me5-base, typed question, mixed with English": {
+   "n": 635,
+   "ndcg10": 0.2391,
+   "recall100": 0.5669,
+   "top3": 0.2315
+  },
+  "me5-base, typed question, mixed with English, rewritten": {
+   "n": 635,
+   "ndcg10": 0.414,
+   "recall100": 0.7685,
+   "top3": 0.4394
+  },
+  "me5-base + Orbit layer, typed question, mixed with English": {
+   "n": 635,
+   "ndcg10": 0.4854,
+   "recall100": 0.8669,
+   "top3": 0.4992
+  },
+  "me5-base, typed question, lookalike spellings": {
+   "n": 635,
+   "ndcg10": 0.0069,
+   "recall100": 0.0598,
+   "top3": 0.0063
+  },
+  "me5-base, typed question, lookalike spellings, rewritten": {
+   "n": 635,
+   "ndcg10": 0.4718,
+   "recall100": 0.8409,
+   "top3": 0.4913
+  },
+  "me5-base + Orbit layer, typed question, lookalike spellings": {
+   "n": 635,
+   "ndcg10": 0.6577,
+   "recall100": 0.9346,
+   "top3": 0.685
+  },
+  "me5-instruct, Devanagari question": {
+   "n": 635,
+   "ndcg10": 0.5398,
+   "recall100": 0.8906,
+   "top3": 0.5748
+  },
+  "me5-instruct + Orbit layer, Devanagari question": {
+   "n": 635,
+   "ndcg10": 0.7041,
+   "recall100": 0.9622,
+   "top3": 0.7417
+  },
+  "me5-instruct, typed question": {
+   "n": 635,
+   "ndcg10": 0.1638,
+   "recall100": 0.4591,
+   "top3": 0.1732
+  },
+  "me5-instruct, typed question, rewritten": {
+   "n": 635,
+   "ndcg10": 0.4614,
+   "recall100": 0.8362,
+   "top3": 0.4976
+  },
+  "me5-instruct + Orbit layer, typed question": {
+   "n": 635,
+   "ndcg10": 0.625,
+   "recall100": 0.9354,
+   "top3": 0.6677
+  },
+  "me5-instruct, typed question, mixed with English": {
+   "n": 635,
+   "ndcg10": 0.4118,
+   "recall100": 0.7913,
+   "top3": 0.4378
+  },
+  "me5-instruct, typed question, mixed with English, rewritten": {
+   "n": 635,
+   "ndcg10": 0.4111,
+   "recall100": 0.7953,
+   "top3": 0.4362
+  },
+  "me5-instruct + Orbit layer, typed question, mixed with English": {
+   "n": 635,
+   "ndcg10": 0.474,
+   "recall100": 0.8417,
+   "top3": 0.5008
+  },
+  "me5-instruct, typed question, lookalike spellings": {
+   "n": 635,
+   "ndcg10": 0.0919,
+   "recall100": 0.3228,
+   "top3": 0.0913
+  },
+  "me5-instruct, typed question, lookalike spellings, rewritten": {
+   "n": 635,
+   "ndcg10": 0.4641,
+   "recall100": 0.8378,
+   "top3": 0.5102
+  },
+  "me5-instruct + Orbit layer, typed question, lookalike spellings": {
+   "n": 635,
+   "ndcg10": 0.6437,
+   "recall100": 0.9315,
+   "top3": 0.6835
+  },
+  "me5-large, Devanagari question": {
+   "n": 635,
+   "ndcg10": 0.6596,
+   "recall100": 0.9504,
+   "top3": 0.7197
+  },
+  "me5-large + Orbit layer, Devanagari question": {
+   "n": 635,
+   "ndcg10": 0.7478,
+   "recall100": 0.9693,
+   "top3": 0.7906
+  },
+  "me5-large, typed question": {
+   "n": 635,
+   "ndcg10": 0.0714,
+   "recall100": 0.2378,
+   "top3": 0.0803
+  },
+  "me5-large, typed question, rewritten": {
+   "n": 635,
+   "ndcg10": 0.5433,
+   "recall100": 0.8874,
+   "top3": 0.5953
+  },
+  "me5-large + Orbit layer, typed question": {
+   "n": 635,
+   "ndcg10": 0.6731,
+   "recall100": 0.9457,
+   "top3": 0.726
+  },
+  "me5-large, typed question, mixed with English": {
+   "n": 635,
+   "ndcg10": 0.4817,
+   "recall100": 0.7937,
+   "top3": 0.5228
+  },
+  "me5-large, typed question, mixed with English, rewritten": {
+   "n": 635,
+   "ndcg10": 0.493,
+   "recall100": 0.8362,
+   "top3": 0.5307
+  },
+  "me5-large + Orbit layer, typed question, mixed with English": {
+   "n": 635,
+   "ndcg10": 0.555,
+   "recall100": 0.9024,
+   "top3": 0.5827
+  },
+  "me5-large, typed question, lookalike spellings": {
+   "n": 635,
+   "ndcg10": 0.0174,
+   "recall100": 0.063,
+   "top3": 0.0173
+  },
+  "me5-large, typed question, lookalike spellings, rewritten": {
+   "n": 635,
+   "ndcg10": 0.5321,
+   "recall100": 0.8661,
+   "top3": 0.5843
+  },
+  "me5-large + Orbit layer, typed question, lookalike spellings": {
+   "n": 635,
+   "ndcg10": 0.6798,
+   "recall100": 0.9433,
+   "top3": 0.7291
+  },
+  "qwen3-0.6b, Devanagari question": {
+   "n": 635,
+   "ndcg10": 0.4215,
+   "recall100": 0.7465,
+   "top3": 0.4346
+  },
+  "qwen3-0.6b + Orbit layer, Devanagari question": {
+   "n": 635,
+   "ndcg10": 0.517,
+   "recall100": 0.8276,
+   "top3": 0.5559
+  },
+  "qwen3-0.6b, typed question": {
+   "n": 635,
+   "ndcg10": 0.1771,
+   "recall100": 0.5134,
+   "top3": 0.1827
+  },
+  "qwen3-0.6b, typed question, rewritten": {
+   "n": 635,
+   "ndcg10": 0.3506,
+   "recall100": 0.6858,
+   "top3": 0.3717
+  },
+  "qwen3-0.6b + Orbit layer, typed question": {
+   "n": 635,
+   "ndcg10": 0.4638,
+   "recall100": 0.7929,
+   "top3": 0.485
+  },
+  "qwen3-0.6b, typed question, mixed with English": {
+   "n": 635,
+   "ndcg10": 0.357,
+   "recall100": 0.7252,
+   "top3": 0.3858
+  },
+  "qwen3-0.6b, typed question, mixed with English, rewritten": {
+   "n": 635,
+   "ndcg10": 0.3243,
+   "recall100": 0.6472,
+   "top3": 0.3433
+  },
+  "qwen3-0.6b + Orbit layer, typed question, mixed with English": {
+   "n": 635,
+   "ndcg10": 0.441,
+   "recall100": 0.8055,
+   "top3": 0.4772
+  },
+  "qwen3-0.6b, typed question, lookalike spellings": {
+   "n": 635,
+   "ndcg10": 0.1411,
+   "recall100": 0.4559,
+   "top3": 0.1496
+  },
+  "qwen3-0.6b, typed question, lookalike spellings, rewritten": {
+   "n": 635,
+   "ndcg10": 0.3611,
+   "recall100": 0.7016,
+   "top3": 0.3701
+  },
+  "qwen3-0.6b + Orbit layer, typed question, lookalike spellings": {
+   "n": 635,
+   "ndcg10": 0.4708,
+   "recall100": 0.8094,
+   "top3": 0.4945
+  }
+ },
+ "paired": {
+  "keyword, typed question": {
+   "against": "gemma + Orbit layer, typed question",
+   "ours_minus": 0.6876,
+   "interval95": [
+    0.6585,
+    0.7158
+   ]
+  },
+  "sound keys, typed question": {
+   "against": "gemma + Orbit layer, typed question",
+   "ours_minus": 0.1625,
+   "interval95": [
+    0.1344,
+    0.1907
+   ]
+  },
+  "bge-m3, typed question": {
+   "against": "gemma + Orbit layer, typed question",
+   "ours_minus": 0.5731,
+   "interval95": [
+    0.5406,
+    0.6033
+   ]
+  },
+  "bge-m3, typed question, rewritten": {
+   "against": "gemma + Orbit layer, typed question",
+   "ours_minus": 0.1449,
+   "interval95": [
+    0.1184,
+    0.1723
+   ]
+  },
+  "bge-m3 + Orbit layer, typed question": {
+   "against": "gemma + Orbit layer, typed question",
+   "ours_minus": 0.0475,
+   "interval95": [
+    0.0281,
+    0.0665
+   ]
+  },
+  "gemma, typed question": {
+   "against": "gemma + Orbit layer, typed question",
+   "ours_minus": 0.1858,
+   "interval95": [
+    0.1596,
+    0.2127
+   ]
+  },
+  "gemma, typed question, rewritten": {
+   "against": "gemma + Orbit layer, typed question",
+   "ours_minus": 0.1274,
+   "interval95": [
+    0.1052,
+    0.1505
+   ]
+  },
+  "me5-base, typed question": {
+   "against": "gemma + Orbit layer, typed question",
+   "ours_minus": 0.6755,
+   "interval95": [
+    0.6464,
+    0.7044
+   ]
+  },
+  "me5-base, typed question, rewritten": {
+   "against": "gemma + Orbit layer, typed question",
+   "ours_minus": 0.2024,
+   "interval95": [
+    0.1742,
+    0.2307
+   ]
+  },
+  "me5-base + Orbit layer, typed question": {
+   "against": "gemma + Orbit layer, typed question",
+   "ours_minus": 0.0416,
+   "interval95": [
+    0.022,
+    0.0607
+   ]
+  },
+  "me5-instruct, typed question": {
+   "against": "gemma + Orbit layer, typed question",
+   "ours_minus": 0.5243,
+   "interval95": [
+    0.4924,
+    0.5556
+   ]
+  },
+  "me5-instruct, typed question, rewritten": {
+   "against": "gemma + Orbit layer, typed question",
+   "ours_minus": 0.2266,
+   "interval95": [
+    0.199,
+    0.2541
+   ]
+  },
+  "me5-instruct + Orbit layer, typed question": {
+   "against": "gemma + Orbit layer, typed question",
+   "ours_minus": 0.0631,
+   "interval95": [
+    0.0427,
+    0.084
+   ]
+  },
+  "me5-large, typed question": {
+   "against": "gemma + Orbit layer, typed question",
+   "ours_minus": 0.6167,
+   "interval95": [
+    0.5858,
+    0.6466
+   ]
+  },
+  "me5-large, typed question, rewritten": {
+   "against": "gemma + Orbit layer, typed question",
+   "ours_minus": 0.1448,
+   "interval95": [
+    0.1174,
+    0.1721
+   ]
+  },
+  "me5-large + Orbit layer, typed question": {
+   "against": "gemma + Orbit layer, typed question",
+   "ours_minus": 0.0149,
+   "interval95": [
+    -0.0046,
+    0.0343
+   ]
+  },
+  "qwen3-0.6b, typed question": {
+   "against": "gemma + Orbit layer, typed question",
+   "ours_minus": 0.511,
+   "interval95": [
+    0.4798,
+    0.5423
+   ]
+  },
+  "qwen3-0.6b, typed question, rewritten": {
+   "against": "gemma + Orbit layer, typed question",
+   "ours_minus": 0.3375,
+   "interval95": [
+    0.3074,
+    0.3685
+   ]
+  },
+  "qwen3-0.6b + Orbit layer, typed question": {
+   "against": "gemma + Orbit layer, typed question",
+   "ours_minus": 0.2243,
+   "interval95": [
+    0.1975,
+    0.2515
+   ]
+  },
+  "keyword, typed question, mixed with English": {
+   "against": "gemma + Orbit layer, typed question, mixed with English",
+   "ours_minus": 0.6335,
+   "interval95": [
+    0.6037,
+    0.6629
+   ]
+  },
+  "sound keys, typed question, mixed with English": {
+   "against": "gemma + Orbit layer, typed question, mixed with English",
+   "ours_minus": 0.3551,
+   "interval95": [
+    0.3227,
+    0.3865
+   ]
+  },
+  "bge-m3, typed question, mixed with English": {
+   "against": "gemma + Orbit layer, typed question, mixed with English",
+   "ours_minus": 0.1902,
+   "interval95": [
+    0.1606,
+    0.2206
+   ]
+  },
+  "bge-m3, typed question, mixed with English, rewritten": {
+   "against": "gemma + Orbit layer, typed question, mixed with English",
+   "ours_minus": 0.1241,
+   "interval95": [
+    0.0968,
+    0.1518
+   ]
+  },
+  "bge-m3 + Orbit layer, typed question, mixed with English": {
+   "against": "gemma + Orbit layer, typed question, mixed with English",
+   "ours_minus": 0.0377,
+   "interval95": [
+    0.0168,
+    0.0589
+   ]
+  },
+  "gemma, typed question, mixed with English": {
+   "against": "gemma + Orbit layer, typed question, mixed with English",
+   "ours_minus": 0.0178,
+   "interval95": [
+    -0.0005,
+    0.0367
+   ]
+  },
+  "gemma, typed question, mixed with English, rewritten": {
+   "against": "gemma + Orbit layer, typed question, mixed with English",
+   "ours_minus": 0.0937,
+   "interval95": [
+    0.0728,
+    0.1154
+   ]
+  },
+  "me5-base, typed question, mixed with English": {
+   "against": "gemma + Orbit layer, typed question, mixed with English",
+   "ours_minus": 0.3948,
+   "interval95": [
+    0.3624,
+    0.4273
+   ]
+  },
+  "me5-base, typed question, mixed with English, rewritten": {
+   "against": "gemma + Orbit layer, typed question, mixed with English",
+   "ours_minus": 0.2199,
+   "interval95": [
+    0.1897,
+    0.2501
+   ]
+  },
+  "me5-base + Orbit layer, typed question, mixed with English": {
+   "against": "gemma + Orbit layer, typed question, mixed with English",
+   "ours_minus": 0.1486,
+   "interval95": [
+    0.1238,
+    0.1729
+   ]
+  },
+  "me5-instruct, typed question, mixed with English": {
+   "against": "gemma + Orbit layer, typed question, mixed with English",
+   "ours_minus": 0.2222,
+   "interval95": [
+    0.1927,
+    0.2509
+   ]
+  },
+  "me5-instruct, typed question, mixed with English, rewritten": {
+   "against": "gemma + Orbit layer, typed question, mixed with English",
+   "ours_minus": 0.2228,
+   "interval95": [
+    0.194,
+    0.2518
+   ]
+  },
+  "me5-instruct + Orbit layer, typed question, mixed with English": {
+   "against": "gemma + Orbit layer, typed question, mixed with English",
+   "ours_minus": 0.1599,
+   "interval95": [
+    0.1353,
+    0.1852
+   ]
+  },
+  "me5-large, typed question, mixed with English": {
+   "against": "gemma + Orbit layer, typed question, mixed with English",
+   "ours_minus": 0.1522,
+   "interval95": [
+    0.1221,
+    0.1817
+   ]
+  },
+  "me5-large, typed question, mixed with English, rewritten": {
+   "against": "gemma + Orbit layer, typed question, mixed with English",
+   "ours_minus": 0.1409,
+   "interval95": [
+    0.1109,
+    0.17
+   ]
+  },
+  "me5-large + Orbit layer, typed question, mixed with English": {
+   "against": "gemma + Orbit layer, typed question, mixed with English",
+   "ours_minus": 0.0789,
+   "interval95": [
+    0.0562,
+    0.1018
+   ]
+  },
+  "qwen3-0.6b, typed question, mixed with English": {
+   "against": "gemma + Orbit layer, typed question, mixed with English",
+   "ours_minus": 0.2769,
+   "interval95": [
+    0.2473,
+    0.3067
+   ]
+  },
+  "qwen3-0.6b, typed question, mixed with English, rewritten": {
+   "against": "gemma + Orbit layer, typed question, mixed with English",
+   "ours_minus": 0.3096,
+   "interval95": [
+    0.2794,
+    0.3399
+   ]
+  },
+  "qwen3-0.6b + Orbit layer, typed question, mixed with English": {
+   "against": "gemma + Orbit layer, typed question, mixed with English",
+   "ours_minus": 0.193,
+   "interval95": [
+    0.1672,
+    0.2189
+   ]
+  },
+  "keyword, typed question, lookalike spellings": {
+   "against": "gemma + Orbit layer, typed question, lookalike spellings",
+   "ours_minus": 0.6739,
+   "interval95": [
+    0.6451,
+    0.7024
+   ]
+  },
+  "sound keys, typed question, lookalike spellings": {
+   "against": "gemma + Orbit layer, typed question, lookalike spellings",
+   "ours_minus": 0.1179,
+   "interval95": [
+    0.0914,
+    0.1438
+   ]
+  },
+  "bge-m3, typed question, lookalike spellings": {
+   "against": "gemma + Orbit layer, typed question, lookalike spellings",
+   "ours_minus": 0.5781,
+   "interval95": [
+    0.546,
+    0.6087
+   ]
+  },
+  "bge-m3, typed question, lookalike spellings, rewritten": {
+   "against": "gemma + Orbit layer, typed question, lookalike spellings",
+   "ours_minus": 0.1219,
+   "interval95": [
+    0.0958,
+    0.1482
+   ]
+  },
+  "bge-m3 + Orbit layer, typed question, lookalike spellings": {
+   "against": "gemma + Orbit layer, typed question, lookalike spellings",
+   "ours_minus": 0.0207,
+   "interval95": [
+    0.0007,
+    0.0404
+   ]
+  },
+  "gemma, typed question, lookalike spellings": {
+   "against": "gemma + Orbit layer, typed question, lookalike spellings",
+   "ours_minus": 0.2554,
+   "interval95": [
+    0.2258,
+    0.2854
+   ]
+  },
+  "gemma, typed question, lookalike spellings, rewritten": {
+   "against": "gemma + Orbit layer, typed question, lookalike spellings",
+   "ours_minus": 0.1234,
+   "interval95": [
+    0.102,
+    0.1453
+   ]
+  },
+  "me5-base, typed question, lookalike spellings": {
+   "against": "gemma + Orbit layer, typed question, lookalike spellings",
+   "ours_minus": 0.6682,
+   "interval95": [
+    0.6388,
+    0.6969
+   ]
+  },
+  "me5-base, typed question, lookalike spellings, rewritten": {
+   "against": "gemma + Orbit layer, typed question, lookalike spellings",
+   "ours_minus": 0.2033,
+   "interval95": [
+    0.1743,
+    0.2316
+   ]
+  },
+  "me5-base + Orbit layer, typed question, lookalike spellings": {
+   "against": "gemma + Orbit layer, typed question, lookalike spellings",
+   "ours_minus": 0.0174,
+   "interval95": [
+    -0.0017,
+    0.0359
+   ]
+  },
+  "me5-instruct, typed question, lookalike spellings": {
+   "against": "gemma + Orbit layer, typed question, lookalike spellings",
+   "ours_minus": 0.5831,
+   "interval95": [
+    0.5524,
+    0.6135
+   ]
+  },
+  "me5-instruct, typed question, lookalike spellings, rewritten": {
+   "against": "gemma + Orbit layer, typed question, lookalike spellings",
+   "ours_minus": 0.2109,
+   "interval95": [
+    0.1837,
+    0.2388
+   ]
+  },
+  "me5-instruct + Orbit layer, typed question, lookalike spellings": {
+   "against": "gemma + Orbit layer, typed question, lookalike spellings",
+   "ours_minus": 0.0314,
+   "interval95": [
+    0.0117,
+    0.0511
+   ]
+  },
+  "me5-large, typed question, lookalike spellings": {
+   "against": "gemma + Orbit layer, typed question, lookalike spellings",
+   "ours_minus": 0.6577,
+   "interval95": [
+    0.6278,
+    0.6866
+   ]
+  },
+  "me5-large, typed question, lookalike spellings, rewritten": {
+   "against": "gemma + Orbit layer, typed question, lookalike spellings",
+   "ours_minus": 0.1429,
+   "interval95": [
+    0.1151,
+    0.1704
+   ]
+  },
+  "me5-large + Orbit layer, typed question, lookalike spellings": {
+   "against": "gemma + Orbit layer, typed question, lookalike spellings",
+   "ours_minus": -0.0047,
+   "interval95": [
+    -0.0236,
+    0.0135
+   ]
+  },
+  "qwen3-0.6b, typed question, lookalike spellings": {
+   "against": "gemma + Orbit layer, typed question, lookalike spellings",
+   "ours_minus": 0.534,
+   "interval95": [
+    0.5036,
+    0.5646
+   ]
+  },
+  "qwen3-0.6b, typed question, lookalike spellings, rewritten": {
+   "against": "gemma + Orbit layer, typed question, lookalike spellings",
+   "ours_minus": 0.314,
+   "interval95": [
+    0.2843,
+    0.3445
+   ]
+  },
+  "qwen3-0.6b + Orbit layer, typed question, lookalike spellings": {
+   "against": "gemma + Orbit layer, typed question, lookalike spellings",
+   "ours_minus": 0.2043,
+   "interval95": [
+    0.1782,
+    0.2309
+   ]
+  },
+  "keyword, Devanagari question": {
+   "against": "gemma + Orbit layer, Devanagari question",
+   "ours_minus": 0.1464,
+   "interval95": [
+    0.119,
+    0.1734
+   ]
+  },
+  "sound keys, Devanagari question": {
+   "against": "gemma + Orbit layer, Devanagari question",
+   "ours_minus": 0.0851,
+   "interval95": [
+    0.0602,
+    0.1096
+   ]
+  },
+  "bge-m3, Devanagari question": {
+   "against": "gemma + Orbit layer, Devanagari question",
+   "ours_minus": 0.0833,
+   "interval95": [
+    0.0612,
+    0.1054
+   ]
+  },
+  "bge-m3 + Orbit layer, Devanagari question": {
+   "against": "gemma + Orbit layer, Devanagari question",
+   "ours_minus": 0.0058,
+   "interval95": [
+    -0.0108,
+    0.0219
+   ]
+  },
+  "gemma, Devanagari question": {
+   "against": "gemma + Orbit layer, Devanagari question",
+   "ours_minus": 0.0879,
+   "interval95": [
+    0.0705,
+    0.1062
+   ]
+  },
+  "me5-base, Devanagari question": {
+   "against": "gemma + Orbit layer, Devanagari question",
+   "ours_minus": 0.1051,
+   "interval95": [
+    0.0835,
+    0.127
+   ]
+  },
+  "me5-base + Orbit layer, Devanagari question": {
+   "against": "gemma + Orbit layer, Devanagari question",
+   "ours_minus": -0.0034,
+   "interval95": [
+    -0.0201,
+    0.013
+   ]
+  },
+  "me5-instruct, Devanagari question": {
+   "against": "gemma + Orbit layer, Devanagari question",
+   "ours_minus": 0.1833,
+   "interval95": [
+    0.16,
+    0.207
+   ]
+  },
+  "me5-instruct + Orbit layer, Devanagari question": {
+   "against": "gemma + Orbit layer, Devanagari question",
+   "ours_minus": 0.0191,
+   "interval95": [
+    0.0009,
+    0.0367
+   ]
+  },
+  "me5-large, Devanagari question": {
+   "against": "gemma + Orbit layer, Devanagari question",
+   "ours_minus": 0.0636,
+   "interval95": [
+    0.0424,
+    0.0847
+   ]
+  },
+  "me5-large + Orbit layer, Devanagari question": {
+   "against": "gemma + Orbit layer, Devanagari question",
+   "ours_minus": -0.0246,
+   "interval95": [
+    -0.0421,
+    -0.0078
+   ]
+  },
+  "qwen3-0.6b, Devanagari question": {
+   "against": "gemma + Orbit layer, Devanagari question",
+   "ours_minus": 0.3017,
+   "interval95": [
+    0.2735,
+    0.3302
+   ]
+  },
+  "qwen3-0.6b + Orbit layer, Devanagari question": {
+   "against": "gemma + Orbit layer, Devanagari question",
+   "ours_minus": 0.2061,
+   "interval95": [
+    0.1813,
+    0.2314
+   ]
+  }
+ }
+}

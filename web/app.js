@@ -65,13 +65,14 @@ async function setPath(c,budget,answers={}) {
 
 function usePlan(c) {
   let budget = c.budget
-  const choices=[30,60,null]
+  // The short films fit in a minute. A lecture course needs a longer sitting.
+  const choices=c.duration>600?[900,1800,null]:[30,60,null]
   const dlg=modal(`${modalTitle('How much time do you have?')}
     <p class="dialog-intro">${e(c.title)} takes ${duration(c.duration)}. We’ll suggest whole lessons that fit. You can always open the rest.</p>
     <div class="time-options">${choices.map(s=>`<button class="choice" aria-pressed="${budget===s}" data-time="${s??''}">
       ${icon(s?'timer':'layers',24)}<span>${s===null?'No limit':duration(s)}</span></button>`).join('')}</div>
     <div class="hint">${icon('quiz',22)}<div><b>Already know some of this?</b>
-      <p>Try three quick questions to leave familiar topics out of your path.</p></div></div>
+      <p>Try ${({3:'three',6:'six'})[c.lessons.length] ?? c.lessons.length} quick questions to leave familiar topics out of your path.</p></div></div>
     <div class="form-actions"><button class="button primary wide" data-entry>Try the quick check ${icon('arrow',17)}</button>
       <button class="button plain wide" data-skip>Skip the check</button></div>`)
   $$('[data-time]',dlg).forEach(b=>b.onclick=()=>{

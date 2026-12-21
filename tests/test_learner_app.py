@@ -91,8 +91,10 @@ class LearnerTests(unittest.TestCase):
                     if kind=="explain":
                         for j,s in enumerate(out["steps"]):
                             self.assertEqual(len(clips.card(j,s)),448*648*3)
-                self.assertEqual(ch["start"],l["chapters"][i-1]["end"] if i else 0)
-            self.assertEqual(l["duration"],l["chapters"][-1]["end"])
+                if not learner.external(l):
+                    self.assertEqual(ch["start"],l["chapters"][i-1]["end"] if i else 0)
+            if not learner.external(l):
+                self.assertEqual(l["duration"],l["chapters"][-1]["end"])
 
     def test_answer_condition_and_budget(self):
         d=learner.new_record(False)
