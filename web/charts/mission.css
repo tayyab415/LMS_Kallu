@@ -1,0 +1,15 @@
+.mission-report{background:var(--page);border:1px solid var(--line);border-radius:16px;padding:clamp(12px,2vw,20px);display:grid;gap:12px;min-width:0}
+.mission-report figcaption{display:flex;align-items:baseline;justify-content:space-between;gap:4px 16px;flex-wrap:wrap;font-weight:650}
+.mission-report figcaption span{color:var(--sub);font-size:.88rem;font-weight:450}
+.mission-controls{display:flex;max-width:100%;width:fit-content;border:1px solid var(--line);border-radius:12px;background:var(--paper);padding:3px}
+.mission-controls button{border-radius:9px;min-height:40px;padding:5px 10px;font-size:.88rem;font-weight:550;line-height:1.2}
+.mission-controls button[aria-pressed=true]{background:var(--primary);color:white}
+.mission-report table{width:100%;border-collapse:collapse;font-size:.92rem;font-variant-numeric:tabular-nums;text-align:left;table-layout:fixed}
+.mission-report th:first-child{width:3.6rem;color:var(--sub);font-weight:500}
+.mission-report th,.mission-report td{padding:6px 4px;overflow-wrap:anywhere}
+.mission-report td div{height:9px;border-radius:3px;background:#e3e6f1;margin-top:4px}
+.mission-report td i{display:block;height:100%;border-radius:3px;background:var(--primary)}
+.mission-report td:last-child i{background:var(--green)}
+.mission-choice{border:0;padding:0;min-width:0}
+.mission-choice legend{font-weight:600;padding:0 0 8px}
+.mission-form>.button{justify-self:start}

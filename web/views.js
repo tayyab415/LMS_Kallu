@@ -8,7 +8,7 @@ const mainLink = (to, label) => `<a class="text-link" href="#${to}">${label} ${i
 const head = (title, extra='') => `<div class="section-title"><h2>${title}</h2>${extra}</div>`
 
 export function navbar(state, page) {
-  const current = page === 'course' || page === 'watch' ? 'courses' : page
+  const current = page === 'course' || page === 'charts' || page === 'watch' ? 'courses' : page
   const name = e(state.name || 'Learner')
   return `<div class="shell nav-inner">
     <a class="wordmark" href="#today" aria-label="Orbit home"><img src="/assets/art/mark.svg" alt="" width="39" height="39">Orbit</a>
@@ -190,6 +190,10 @@ export function courseView(state,c) {
           <ol class="mini-map">${order.map((l,i)=>`<li><a href="#watch/${l.id}"><i>${i+1}</i>${e(l.title)}</a></li>`).join('')}</ol>
           ${startLink(chosen, chosen.result===false?'Revisit lesson':chosen.position && !chosen.watched?'Resume lesson':'Start next lesson')}` : `<p>${tip}</p>`}
         </section>`:`<section class="plan-panel"><h2>Make this course yours</h2><p>Choose how much time you have. A short, optional check helps you decide what to skip. You can come back to any lesson.</p></section>`}
+        ${c.id==='data'?`<section class="chart-entry panel">
+          <div><h2>Chart practice</h2><p class="chart-note">Move the axis, explain a trend or decide which training centre gets a grant.</p></div>
+          ${c.enrolled?'<a href="#charts" class="button primary">Open practice</a>':'<button class="button primary" data-join-charts>Join and practise</button>'}
+        </section>`:''}
         <section class="all-lessons">${head('All lessons')}<ol class="lesson-list">
           ${c.lessons.map((l,i)=>{
             const status=lessonStatus(l)

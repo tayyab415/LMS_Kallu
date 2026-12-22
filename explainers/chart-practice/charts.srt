@@ -1,0 +1,35 @@
+1
+00:00:00,000 --> 00:00:05,000
+The brief is an AI-based LMS. Can a course change what you practise after you answer?
+
+2
+00:00:05,000 --> 00:00:10,000
+Sales rose from 90 items to 100. Can you make May’s bar look twice as long?
+
+3
+00:00:10,000 --> 00:00:14,000
+Move the starting line. The sales figures stay the same.
+
+4
+00:00:14,000 --> 00:00:18,800
+At 80, one bar is twice as long. Sales only rose by ten items.
+
+5
+00:00:18,800 --> 00:00:23,400
+I used a hint. The record keeps that detail with my answer.
+
+6
+00:00:23,400 --> 00:00:28,000
+With 30 seconds available, Orbit offers another chart to try.
+
+7
+00:00:28,000 --> 00:00:33,000
+Now try a different decision. Which centre improved its completion rate more?
+
+8
+00:00:33,000 --> 00:00:38,000
+Pune gained 20 points. Surat gained ten. Both the decision and the reason count.
+
+9
+00:00:38,000 --> 00:00:43,000
+These checks verify how Orbit scores the task. We still need learners to test what they remember.

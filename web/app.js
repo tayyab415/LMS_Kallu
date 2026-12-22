@@ -1,3 +1,4 @@
+import { openCharts, showRecord } from './charts/index.js'
 import { $, $$, api, busy, dismiss, duration, escape as e, findLesson,
   icon, modal, modalTitle, owner, time, toast } from './shared.js'
 import { courseView, interestChoices, library, navbar, profile, today } from './views.js'
@@ -30,9 +31,13 @@ async function render() {
     }
   }
   if (current!==turn) return
-  let [page,id,section] = location.hash.slice(1).split('/')
+  let [page,id,section,start,end] = location.hash.slice(1).split('/')
   const titles = {today:'Dashboard',courses:'My courses',explore:'Explore',profile:'Your learning profile'}
   if (page==='course' && course(id)) titles.course=course(id).title
+  if (page==='charts') {
+    if(!course('data').enrolled) {location.replace('#course/data'); return}
+    titles.charts='Chart practice'
+  }
   if (page==='watch') {
     const c = owner(state,id)
     if (c?.enrolled) titles.watch=findLesson(state,id).title
@@ -45,11 +50,26 @@ async function render() {
   main.className = 'shell '+page
   switch (page) {
     case 'courses': case 'explore': main.innerHTML=library(state,page==='explore'); break
-    case 'profile': main.innerHTML=profile(state); break
+    case 'charts': {
+      const container = document.createElement('div')
+      main.replaceChildren(container)
+      openCharts(container,id)
+      break
+    }
+    case 'profile': {
+      main.innerHTML=profile(state)
+      if (course('data').enrolled) {
+        const block=document.createElement('section')
+        block.className='panel chart-block chart-profile'
+        $('.profile-layout>div',main).append(block)
+        showRecord(block).catch(()=>{block.textContent='Could not load your chart practice record.'})
+      }
+      break
+    }
     case 'course': main.innerHTML=courseView(state,course(id)); break
     case 'watch':
       player=mountPlayer(main,state,id,autoplay,updated=>{state=updated},
-        /^\d+$/.test(section)?Number(section):null)
+        /^\d+$/.test(section)?Number(section):null, Number(start), Number(end))
       break
     default: main.innerHTML=today(state)
   }
@@ -229,6 +249,10 @@ document.addEventListener('click', ev=>{
   if('restore' in d)busy(b,()=>setHidden(d.restore,false))
   if('interests' in d) interests()
   if('plan' in d) usePlan(course(d.plan))
+  if('joinCharts' in d) busy(b,async()=>{
+    await setPath(course('data'),null)
+    navigate('#charts')
+  })
   if('enrol' in d || 'start' in d) busy(b,async()=>{
     const c=d.start?owner(state,d.start):course(d.enrol)
     await setPath(c,null)

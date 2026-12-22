@@ -1,0 +1,33 @@
+.axis-demo {
+  min-width:0;padding:clamp(12px,3vw,22px);background:var(--page);border:1px solid var(--line);
+  border-radius:16px;font-variant-numeric:tabular-nums
+}
+.axis-demo figcaption {font-weight:600;margin-bottom:14px}
+.axis-plot {
+  display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;
+  gap:10px 12px;font-size:.94rem
+}
+.axis-rail {height:30px;position:relative;background:#e3e7f1}
+.axis-rail::after {
+  position:absolute;inset:-4px 0;content:"";border-left:1px solid var(--sub);
+  background:linear-gradient(to right,transparent calc(50% - .5px),#19213745 50%,transparent calc(50% + .5px))
+}
+.axis-rail i {display:block;height:100%;background:var(--primary);border-radius:0 4px 4px 0}
+.axis-rail ~ .axis-rail i {background:#008265}
+.axis-plot strong {text-align:right}
+.axis-ticks {
+  grid-column:2;display:grid;grid-template-columns:1fr 1fr 1fr;
+  color:var(--sub);font-size:.82rem;line-height:1.2
+}
+.axis-ticks span:nth-child(2) {text-align:center}
+.axis-ticks span:last-child {text-align:right}
+.axis-controls,.axis-adjust {display:flex;align-items:center;gap:10px}
+.axis-controls {margin-top:16px;justify-content:space-between;flex-wrap:wrap;font-size:.94rem}
+.axis-controls strong {color:var(--active)}
+.axis-adjust input {accent-color:var(--primary);margin:0;min-width:0;flex:1;height:44px;cursor:pointer}
+.axis-adjust button {
+  width:42px;height:42px;color:var(--active);border:1px solid var(--line);
+  font-size:1.3rem;background:white;border-radius:50%
+}
+.axis-adjust button:hover:enabled {background:var(--soft)}
+.axis-readout {margin-top:8px;color:var(--sub);font-size:.88rem}

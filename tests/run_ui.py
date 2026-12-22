@@ -34,7 +34,7 @@ if __name__ == "__main__":
             env["ORBIT_URL"]=f"http://127.0.0.1:{server.server_port}/"
             env["ORBIT_TEST_CLOCK"]=str(marker)
             script = ("explainers/learner-explainer/capture.cjs" if "--walkthrough" in sys.argv
-                      else "tests/ui.cjs")
+                      else "tests/charts.cjs" if "--charts" in sys.argv else "tests/ui.cjs")
             sys.exit(subprocess.run(["node",script,*sys.argv[1:]],cwd=ROOT,env=env).returncode)
         finally:
             server.shutdown()

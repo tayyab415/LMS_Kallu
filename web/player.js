@@ -60,7 +60,7 @@ function mapBody(course,id) {
     <a href="#course/${course.id}" class="map-footer">${icon('map',18)} ${mins===null?'Plan my time':time(mins)+' left in this session'} ${icon('chevron',17)}</a>`
 }
 
-export function mountPlayer(root,state,id,autoplay,updateState,section=null) {
+export function mountPlayer(root,state,id,autoplay,updateState,section=null,start,end) {
   const lifetime = new AbortController()
   const {signal}=lifetime
   const lesson=findLesson(state,id)
@@ -69,6 +69,15 @@ export function mountPlayer(root,state,id,autoplay,updateState,section=null) {
   let control, pending=[], sending=Promise.resolve(), liveTab='map', saveBlocked=false, reviewKey=''
   let practice='', ticket=0, at=0, lastRank='', drawKey='', lastStatus='', draft=null
   root.innerHTML=layout(course,lesson)
+  const chapter=lesson.chapters[section]
+  const segment=course.id==='data' && chapter && start>=chapter.start && end<=chapter.end && end>start
+  let stopAt=segment?end:null
+  if(course.id==='data') {
+    const choice={baseline:['experiment','Try the chart',19],rates:['diagnosis','Compare two groups',25],trend:['teach','Teach it back',25]}[id]
+    $('.pause-tools',root).insertAdjacentHTML('afterend',`<div class="chart-player">
+      ${segment?'<a class="text-link" href="#charts">Back to my plan</a>':''}
+      <a class="button soft" data-practice-link hidden href="#charts/${choice[0]}" data-from="${choice[2]}">${icon('sliders',18)} ${choice[1]}</a></div>`)
+  }
   const video=$('#film',root)
   const practicePanel=$('#pane-practice',root)
   const stage=$('#stage',root)
@@ -163,6 +172,8 @@ export function mountPlayer(root,state,id,autoplay,updateState,section=null) {
     if (drawKey===key)return
     drawKey=key
     const paused=video.paused
+    const link=$('[data-practice-link]',root)
+    if(link)link.hidden=!paused || at<Number(link.dataset.from)
     const enabled=count>0
     $('[data-find-here]',root).hidden=!enabled
     $('.pause-note',root).textContent=!enabled?`Practice opens at ${time(lesson.chapters[0].end)}`:
@@ -439,8 +450,22 @@ export function mountPlayer(root,state,id,autoplay,updateState,section=null) {
   refresh()
   updateTime(0)
   control=bindControls({root,video,lesson,autoplay,signal,save,event,next,changeTime:updateTime,
-    startAt:lesson.chapters[section]?.start,
+    startAt:segment?start:chapter?.start,
     onPlay:()=>updateTime(video.currentTime),onPause:()=>updateTime(video.currentTime)})
+  if (segment) {
+    const stopSegment=()=>{
+      if(stopAt==null || video.paused || signal.aborted)return
+      if(video.currentTime>=stopAt){
+        const boundary=stopAt
+        stopAt=null
+        video.pause()
+        video.currentTime=boundary
+        toast('Section complete. Return to your plan or keep watching.')
+      }else requestAnimationFrame(stopSegment)
+    }
+    video.addEventListener('playing',stopSegment,{signal})
+    video.addEventListener('ended',()=>{stopAt=null},{signal})
+  }
   const timer=setInterval(()=>{if(!video.paused)save()},5000)
   window.addEventListener('pagehide',()=>{if(video.readyState) save()},{signal})
   document.addEventListener('visibilitychange',()=>{if(document.hidden)save()},{signal})

@@ -11,7 +11,7 @@ from pathlib import Path
 
 from flask import Flask, g, jsonify, request, send_from_directory
 
-from . import clips, learner, materials, practice, provider, review as reviews, tutor
+from . import charts, clips, learner, materials, practice, provider, review as reviews, tutor
 from .lookup import Library
 from .materials import BANK, LATER, RECHECKS
 from .storage import Records
@@ -160,6 +160,18 @@ def create_app(storage=None, engine=None, *, clock=time.time, finder=None):
         with records.edit(g.token) as data:
             learner.suggestion(data,c["id"],params.get("hidden"))
         return jsonify(dashboard(data))
+
+    @app.get("/api/charts")
+    def chart_home():
+        data = records.get(g.token)
+        require(data is not None and "data" in data["enrolled"])
+        return jsonify(charts.overview(data, clock()))
+
+    @app.post("/api/charts")
+    def chart_action():
+        params = body()
+        with records.edit(g.token) as data:
+            return jsonify(charts.update(data, params, clock()))
 
     @app.post("/api/profile")
     def preferences():
