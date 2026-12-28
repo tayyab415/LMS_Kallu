@@ -1,14 +1,17 @@
 """The independent audit of the combined branch: one test per finding fixed on the server."""
 from contextlib import contextmanager
+import hashlib
 import json
 import os
 from pathlib import Path
 import subprocess
 import sys
 import tempfile
+import sqlite3
 import threading
 import time
 import unittest
+from unittest import mock
 
 from learning import learner, live, nextstep, teacher
 from learning.materials import BANK
@@ -61,6 +64,14 @@ class Audit(unittest.TestCase):
 
     def staff(self):
         self.post("teacher/enter", code="246810")
+
+    def version(self, student):
+        return next(p["version"] for p in self.get("state")["personas"] if p["id"] == student)
+
+    def restore(self, student, status=200, shown=None, was=None):
+        """As the page does it: say which student is on screen and what is saved for the one restored."""
+        return self.post("persona", status, shown or self.get("state")["shown"], id=student, restore=True,
+                         was=was or self.version(student))
 
     # Finding 2: the question and its stamp come from one read.
     def refused(self, key, action, before, task):
@@ -132,54 +143,97 @@ class Audit(unittest.TestCase):
         self.assertTrue(task["followUp"])
         self.refused(key, "reject", before, task)
 
-    # Finding 3: decisions saved before the evidence quote was covered still hold.
-    def test_an_earlier_decision_survives_the_upgrade(self):
-        key, legacy = "talk.0.quiz", teacher.fingerprint(DRAFT, teacher.REVIEWED[:-1])
+    # Finding 3, and both later audits: a decision saved before the evidence quote was part of
+    # its mark. Only a shipped item's approval is carried over, tied to what shipped then.
+    def earlier(self, key, status, **changes):
+        """Leave the row as the first teacher release wrote it: a mark with no quote in it."""
+        src = self.content.source(key) or DRAFT
+        teacher.run(self.records, "INSERT OR REPLACE INTO reviews VALUES (?,?,?,?,?)",
+                    (key, status, json.dumps(changes), "", 1))
+        return teacher.before_quotes(src)
+
+    def stored(self, key):
+        return json.loads(teacher.run(self.records, "SELECT changes FROM reviews WHERE key=?", (key,))[0][0])
+
+    def test_an_earlier_approval_of_a_lecture_draft_needs_a_second_look(self):
+        key, legacy = "talk.0.quiz", teacher.before_quotes(DRAFT)
         self.assertNotEqual(legacy, teacher.fingerprint(DRAFT))
+        # A lecture pack can be rebuilt on disk, so nothing shows which quote the teacher saw.
+        for quote in ("q", "another moment"):
+            for mark in (dict(_of=legacy), {}):
+                with self.subTest(quote=quote, mark=mark):
+                    item = dict(DRAFT, quote=quote)
+                    content = teacher.Content(self.records, {key: item})
+                    self.earlier(key, "approved", question="Better?", **mark)
+                    content.upgrade()
+                    self.assertEqual(mark, {k: v for k, v in self.stored(key).items() if k == "_of"})
+                    # The teacher's wording is kept on the draft, and no learner is served it.
+                    self.assertEqual((dict(item, question="Better?"), "draft", dict(question="Better?")),
+                                     content.look(key))
+                    self.assertIsNone(content.stamp(key))
+                    with self.assertRaises(teacher.InputError):
+                        content.item("study", key, "en")
+                    # Approved again, it holds for this quote and no other.
+                    content.decide(key, "approve", None, None, 2)
+                    self.assertEqual("Better?", content.item("study", key, "en")["question"])
+                    other = teacher.Content(self.records, {key: dict(item, quote="a third moment")})
+                    self.assertEqual("draft", other.look(key)[1])
+        # A rejection still holds, quote or no quote: nothing is served either way.
+        for quote in ("q", "another moment"):
+            for mark in (dict(_of=legacy), {}):
+                content = teacher.Content(self.records, {key: dict(DRAFT, quote=quote)})
+                self.earlier(key, "rejected", **mark)
+                content.upgrade()
+                self.assertEqual("rejected", content.look(key)[1], (quote, mark))
+        # A decision made on other content altogether is never taken for this one.
         content = teacher.Content(self.records, {key: DRAFT})
-        content.decide(key, "edit", dict(question="Better?"), None, 1)
-        content.decide(key, "reject", None, "Wrong", 2)
-        stored = lambda: json.loads(teacher.run(self.records, "SELECT changes FROM reviews WHERE key=?", (key,))[0][0])
-        old = lambda of: teacher.run(self.records, "UPDATE reviews SET changes=? WHERE key=?", (json.dumps(
-            dict(question="Better?", _of=of)), key))
-        decided = (dict(DRAFT, question="Better?"), "rejected", dict(question="Better?"))
-        # An earlier row is carried over when the app starts, and holds from then on.
-        old(legacy)
-        content.upgrade()
-        self.assertEqual(teacher.fingerprint(DRAFT), stored()["_of"])
-        self.assertEqual(decided, content.look(key))
-        with self.assertRaises(teacher.InputError):
-            content.item("study", key, "en")
-        # From then on a rebuilt quote needs a new decision, like any other reviewed part.
-        for change in (dict(quote="another moment"), dict(answer=0)):
-            rebuilt = teacher.Content(self.records, {key: dict(DRAFT, **change)})
-            rebuilt.upgrade()
-            self.assertEqual((dict(DRAFT, **change), "draft", {}), rebuilt.look(key), change)
-        self.assertEqual(decided, content.look(key))
-        # An earlier row is not carried over to an item whose reviewed parts were rebuilt,
-        old(legacy)
-        rebuilt.upgrade()
-        self.assertEqual(legacy, stored()["_of"])
-        self.assertEqual("draft", rebuilt.look(key)[1])
-        # and it waits, unchanged, for a run that has its item: a lecture pack may be switched off.
-        teacher.Content(self.records, {}).upgrade()
-        self.assertEqual(legacy, stored()["_of"])
-        content.upgrade()
-        self.assertEqual(decided, content.look(key))
-        # A decision made on some other content is never taken for this one.
-        old("0" * 64)
-        content.upgrade()
+        self.earlier(key, "rejected", _of="0" * 64)
+        self.assertEqual((DRAFT, "draft", {}), content.look(key))
+        self.earlier(key, "approved", _of=teacher.before_quotes(dict(DRAFT, answer=0)))
         self.assertEqual((DRAFT, "draft", {}), content.look(key))
 
-    def test_the_app_carries_earlier_decisions_over_when_it_starts(self):
-        key = "winds.0.quiz"
-        self.content.decide(key, "reject", None, "Wrong", 1)
-        legacy = teacher.fingerprint(BANK[key], teacher.REVIEWED[:-1])
-        teacher.run(self.records, "UPDATE reviews SET changes=? WHERE key=?", (json.dumps(dict(_of=legacy)), key))
-        self.assertEqual("approved", self.content.look(key)[1])  # not read as a decision until carried over
-        again = create_app(Path(self.records.database).parent, finder=None, teacher_code="246810")
-        self.assertEqual("rejected", again.extensions["staff"].content.look(key)[1])
-        self.assertEqual("rejected", self.content.look(key)[1])
+    def test_the_app_carries_an_earlier_decision_on_a_shipped_question_over_when_it_starts(self):
+        key, home = "winds.0.quiz", Path(self.records.database).parent
+        start = lambda: create_app(home, finder=None, teacher_code="246810").extensions["staff"].content
+        legacy = self.earlier(key, "approved", question="Better?")
+        teacher.run(self.records, "UPDATE reviews SET changes=? WHERE key=?",
+                    (json.dumps(dict(question="Better?", _of=legacy)), key))
+        # Until it is carried over the question is withheld, not served unseen.
+        self.assertEqual("draft", self.content.look(key)[1])
+        # A start that finds the database busy leaves it for the next one.
+        connect, busy = sqlite3.connect, sqlite3.connect(self.records.database)
+        self.addCleanup(busy.close)
+        busy.execute("BEGIN IMMEDIATE")
+        with mock.patch.object(sqlite3, "connect", lambda path, timeout=5: connect(path, timeout=.05)):
+            with self.assertLogs("learning.teacher", "WARNING"):
+                self.content.upgrade()
+        busy.rollback()
+        self.assertEqual((legacy, "draft"), (self.stored(key)["_of"], self.content.look(key)[1]))
+        again = start()
+        self.assertEqual(teacher.SHIPPED[key], self.stored(key)["_of"])
+        self.assertEqual(("approved", dict(question="Better?")), again.look(key)[1:])
+        self.assertEqual("Better?", again.item("study", key, "en")["question"])
+        start()
+        self.assertEqual(("approved", dict(question="Better?")), self.content.look(key)[1:])
+        # It is tied to the question as it shipped then. Should a later release change the quote,
+        # the earlier decision is not stretched to cover it, before or after the carry-over.
+        changed = dict(BANK[key], quote="A later release quotes another moment.")
+        for carried in (False, True):
+            teacher.run(self.records, "UPDATE reviews SET changes=? WHERE key=?", (json.dumps(
+                dict(question="Better?", _of=teacher.SHIPPED[key] if carried else legacy)), key))
+            with mock.patch.dict(BANK, {key: changed}):
+                later = start()
+                self.assertEqual(teacher.SHIPPED[key], self.stored(key)["_of"])
+                self.assertEqual((changed, "approved", {}), later.look(key), carried)
+
+    def test_the_list_of_shipped_questions_is_frozen(self):
+        # One entry per shipped item, as it stood in the first teacher release. If a question
+        # changes later, this file must not follow it: that is what makes old approvals lapse.
+        keys = {f"{k.rsplit('.', 1)[0]}.{kind}" for kind, (bank, suffix) in teacher.KINDS.items()
+                for k in bank if k.endswith("." + suffix)}
+        self.assertEqual(keys, set(teacher.SHIPPED))
+        frozen = (learner.ROOT / "content" / "reviewed.json").read_bytes()
+        self.assertEqual("5875a24ee89d2b93f8e2ea6c0ed9495d5b6a9b0efef6aee834c64e752edd906f", hashlib.sha256(frozen).hexdigest())
 
     # Finding 4: a question issued before stamps existed cannot earn credit unchecked.
     def issued_earlier(self, **change):
@@ -238,43 +292,62 @@ class Audit(unittest.TestCase):
         self.records.edit = real
 
     def test_a_tab_left_behind_cannot_restore_the_sample(self):
-        old = self.get("state")["shown"]
+        old, was = self.get("state")["shown"], self.version("asha")
         self.post("reset", confirm=True)
         cleared = self.record()
-        refused = self.post("persona", 409, old, id="asha", restore=True)
-        self.assertEqual("persona_changed", refused["code"])
-        self.assertEqual(cleared, self.record())
+        for stale in (dict(shown=old), dict(was=was), dict(shown=old, was=was)):
+            refused = self.restore("asha", 409, **stale)
+            self.assertEqual("persona_changed", refused["code"])
+            self.assertEqual(cleared, self.record())
+        # Nor does a restore that leaves out what it replaces, or which student is on screen.
         now = self.get("state")["shown"]
         self.assertNotEqual(old, now)
-        self.assertTrue(self.post("persona", 200, now, id="asha", restore=True)["sample"])
+        self.post("persona", 409, now, id="asha", restore=True)
+        self.post("persona", 409, id="asha", restore=True, was=self.version("asha"))
+        self.assertEqual(cleared, self.record())
+        self.assertTrue(self.restore("asha")["sample"])
         # A tab still showing Asha cannot restore Ravi over the top of his own work either.
         asha = self.get("state")["shown"]
         self.ravi("hi")
         ravi = self.record()
-        self.assertEqual("persona_changed", self.post("persona", 409, asha, id="ravi", restore=True)["code"])
+        self.assertEqual("persona_changed", self.restore("ravi", 409, shown=asha)["code"])
         self.assertEqual(ravi, self.record())
 
-    def test_a_tab_left_behind_cannot_restore_the_other_student_mid_request(self):
+    def test_a_restore_is_refused_when_either_student_changed_mid_request(self):
         self.ravi()
         self.post("reset", confirm=True)
         self.post("profile", name="Keep this", signals=True, interests=[])
         ravi = self.token()
         self.post("persona", id="asha")
-        shown, real = self.get("state")["shown"], self.records.edit
+        asha, real = self.token(), self.records.edit
 
-        def racing(token, **more):
-            # Asha is started afresh in another tab after this request's first check.
-            self.records.edit = real
-            with real(self.token()) as data:
+        def other_tab(change):
+            def racing(token, **more):
+                # Lands after this request's first reads and before its write.
+                self.records.edit = real
+                change()
+                return real(token, **more)
+            return racing
+
+        def fresh_start():
+            with real(asha) as data:
                 data["epoch"] = "started-afresh"
-            return real(token, **more)
-        self.records.edit = racing
-        refused = self.post("persona", 409, shown, id="ravi", restore=True)
-        self.records.edit = real
-        self.assertEqual("persona_changed", refused["code"])
-        self.assertEqual("Keep this", self.records.get(ravi)["name"])
-        # The tab's current view can still restore him.
-        self.assertTrue(self.post("persona", 200, self.get("state")["shown"], id="ravi", restore=True)["sample"])
+
+        def a_save():
+            with real(ravi) as data:
+                data["name"] = "Just saved"
+        # The student on screen is started afresh, or the student being restored saves something.
+        for change, kept in ((fresh_start, "Keep this"), (a_save, "Just saved")):
+            with self.subTest(change=change.__name__):
+                shown, was = self.get("state")["shown"], self.version("ravi")
+                self.records.edit = other_tab(change)
+                refused = self.restore("ravi", 409, shown, was)
+                self.records.edit = real
+                self.assertEqual("persona_changed", refused["code"])
+                self.assertEqual(kept, self.records.get(ravi)["name"])
+        # Any save changes the mark, so the page reads it again just before it asks.
+        self.assertNotEqual(was, self.version("ravi"))
+        self.assertTrue(self.restore("ravi")["sample"])
 
     # Finding 7: two decisions made at once land one after the other.
     def test_an_edit_made_at_once_cannot_bring_back_a_rejected_item(self):
@@ -356,6 +429,23 @@ class Audit(unittest.TestCase):
         self.post("teacher/review", key="winds.0.quiz", action="edit", changes=dict(explanation="Because."))
         self.assertEqual(dict(answered=1, correct=0, byChoice=counted, earlierWording=0), item()["stats"])
 
+    def test_sample_answers_record_the_wording_they_were_given_to(self):
+        from learning import mockclass
+        records = [learner.new_record(s) for s in learner.SAMPLES]
+        records += [mockclass.build(i, self.now) for i in range(6)]
+        chosen = [a for data in records for a in data["attempts"] if "choice" in a]
+        self.assertGreater(len(chosen), 20)
+        self.assertEqual([], [a for a in chosen if not a.get("asked")])
+        # So rewording a question moves the class's earlier answers out of its bars.
+        self.staff()
+        item = lambda: next(i for i in self.get("teacher/questions?lesson=prism")["chapters"][1]["items"]
+                            if i["kind"] == "quiz")["stats"]
+        before = item()
+        self.assertGreater(before["answered"], 0)
+        self.assertEqual(0, before["earlierWording"])
+        self.post("teacher/review", key="prism.1.quiz", action="edit", changes=dict(question="Reworded?"))
+        self.assertEqual(dict(before, byChoice=[0, 0, 0], earlierWording=before["answered"]), item())
+
     def test_teacher_counts_come_from_one_read_of_the_decisions(self):
         self.ravi()
         self.staff()
@@ -429,14 +519,46 @@ class Audit(unittest.TestCase):
                 self.post("view", **dict(first, n=3, events=[]))
                 self.assertEqual(count + 2, len(self.visits(lid)))
         # The numbers of the last few openings are kept, not every one ever seen.
-        for i in range(8):
+        for i in range(12):
             self.post("view", lesson="phases", position=3, ranges=[], play=f"p{i}", n=1)
-        self.assertEqual({f"p{i}": 1 for i in range(4, 8)}, self.record()["progress"]["phases"]["saves"])
+        self.assertEqual({f"p{i}": 1 for i in range(4, 12)}, self.record()["progress"]["phases"]["saves"])
+        self.assertEqual(8, learner.SAVES)
         for bad in (dict(play="one"), dict(n=1), dict(play="", n=1), dict(play="x" * 41, n=1), dict(play="one", n=0),
-                    dict(play="one", n=True), dict(play=1, n=1), dict(play="one", n=1.5)):
+                    dict(play="one", n=True), dict(play=1, n=1), dict(play="one", n=1.5), dict(play="a b", n=1),
+                    dict(play="\ud800", n=1), dict(play="é", n=1)):
             self.post("view", 400, lesson="phases", position=3, ranges=[], **bad)
-        # A player that sends no numbers is taken at its word, as before.
-        self.assertEqual(3, self.post("view", lesson="phases", position=3, ranges=[[0, 3]])["position"])
+
+    def test_a_late_save_keeps_its_watch_time_and_nothing_else(self):
+        self.post("reset", confirm=True)
+        self.post("path", course="sky", budget=None, answers={})
+        # The second half arrives first.
+        self.post("view", lesson="rotation", position=10, ranges=[[5, 10]], play="one", n=2,
+                  events=[dict(type="pause", value=10)])
+        before = self.record()
+        late = self.post("view", lesson="rotation", position=5, ranges=[[0, 5]], play="one", n=1,
+                         events=[dict(type="pause", value=5)])
+        self.assertEqual((10, 10), (late["position"], late["seconds"]))
+        after = self.record()
+        self.assertEqual([[0, 10]], after["progress"]["rotation"]["ranges"])
+        self.assertEqual(before["activity"], after["activity"])
+        self.assertEqual(before["progress"]["rotation"]["saves"], after["progress"]["rotation"]["saves"])
+        # Twice more changes nothing at all.
+        self.post("view", lesson="rotation", position=5, ranges=[[0, 5]], play="one", n=1)
+        self.assertEqual(after, self.record())
+
+    def test_a_save_with_no_number_is_a_visit_only_with_new_time(self):
+        self.post("reset", confirm=True)
+        self.post("path", course="sky", budget=None, answers={})
+        first = dict(lesson="rotation", position=5, ranges=[[0, 5]])
+        self.assertEqual((5, 5), tuple(self.post("view", **first)[k] for k in ("position", "seconds")))
+        self.post("view", lesson="eclipse", position=5, ranges=[[0, 5]])
+        self.assertEqual(["rotation", "eclipse"], [e["lesson"] for e in self.record()["activity"]])
+        # The same unnumbered save again cannot be told from a copy that arrived late.
+        self.post("view", **first)
+        self.assertEqual(["rotation", "eclipse"], [e["lesson"] for e in self.record()["activity"]])
+        # With a number it is the learner back at the lesson.
+        self.post("view", **first, play="back", n=1)
+        self.assertEqual(["rotation", "eclipse", "rotation"], [e["lesson"] for e in self.record()["activity"]])
 
     # Finding 17: only an item the teacher edited is called edited.
     def test_only_an_edited_item_is_called_edited(self):
@@ -504,6 +626,19 @@ class Audit(unittest.TestCase):
         self.assertEqual([("Ravi", 33)], [(p["name"], p["minutes"]) for p in one])
         self.assertTrue(all("email" not in str(sorted(p)) for p in two + one))
 
+    def test_people_are_told_apart_by_the_first_identity_the_report_fills_in(self):
+        head = ("1. Summary\nMeeting title,Class\n\n2. Participants\n"
+                "Name,First Join,Last Leave,In-Meeting Duration,Email,Participant ID (UPN)\n")
+        rows = "Ravi,10:00,10:05,5m,,r1@example.org\nRavi,10:00,10:02,2m,,r2@example.org\n1. Ajay\n"
+        people = live.parse("teams", head + rows)
+        # Two people, not one with seven minutes. The last line is a person with no duration.
+        self.assertEqual([("Ravi", 5), ("Ravi", 2), ("1. Ajay", 0)], [(p["name"], p["minutes"]) for p in people])
+        live.match(people, dict(ravi="Ravi", asha="Asha"))
+        self.assertEqual([None, None, None], [p["student"] for p in people])
+        self.assertNotIn("example.org", json.dumps(people))
+        # The next section's heading still ends the table, with or without anything under it.
+        self.assertEqual(3, len(live.parse("teams", head + rows + "3. In-Meeting Activities\n")))
+
     def test_a_numbered_name_does_not_end_the_teams_table(self):
         head = "1. Summary\nMeeting title,Class\n\n2. Participants\nName,First Join,Last Leave,In-Meeting Duration\n"
         rows = "Asha,10:00,10:40,40m\n1. Ravi\nMeera,10:00,10:30,30m\n"
@@ -536,9 +671,10 @@ class Audit(unittest.TestCase):
         self.addCleanup(setattr, nextstep.session, "rank_visits", real)
         nextstep.session.rank_visits = rank_visits
         start = self.now
-        for at, lid, position in ((10, "prism", 5), (20, "contours", 5), (30, "phases", 10), (700, "phases", 25)):
+        for n, (at, lid, position) in enumerate(((10, "prism", 5), (20, "contours", 5), (30, "phases", 10),
+                                                 (700, "phases", 25)), 1):
             self.now = start + at
-            self.post("view", lesson=lid, position=position, ranges=[[position - 5, position]])
+            self.post("view", lesson=lid, position=position, ranges=[[position - 5, position]], play=lid, n=n)
         self.now = start + 701
         state = self.get("state")
         self.assertEqual("session", state["nextCoursesBy"])
@@ -547,6 +683,25 @@ class Audit(unittest.TestCase):
                          (history, [float(t) for t in times]))
         # One second after the last save, not 671 seconds after the visit began.
         self.assertEqual(1, clock - times[-1])
+        # Much later the learner plays a watched part of that lesson again. No time is added and
+        # it is no new visit, but they were here: time away starts again from this moment.
+        visits = len(self.record()["activity"])
+        self.now = start + 1350
+        self.post("view", lesson="phases", position=25, ranges=[[20, 25]], play="later", n=1)
+        self.assertEqual(visits, len(self.record()["activity"]))
+        self.now = start + 1352
+        self.get("state")
+        history, times, clock = seen[-1]
+        self.assertEqual((["prism", "contours", "phases"], [start + 10, start + 20, start + 30]),
+                         (history, [float(t) for t in times]))
+        self.assertEqual(2, clock - times[-1])
+        # A save with no number, or one with nothing played, does not move it.
+        self.now = start + 2000
+        self.post("view", lesson="phases", position=25, ranges=[[20, 25]])
+        self.post("view", lesson="phases", position=12, ranges=[], play="later", n=2)
+        self.now = start + 2001
+        self.get("state")
+        self.assertEqual(651, seen[-1][2] - seen[-1][1][-1])
 
 
 if __name__ == "__main__":

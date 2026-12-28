@@ -62,7 +62,7 @@ Without a request time it ranks as before. The dashboard ranks one next lesson p
 so the wider shortlist changes nothing a learner sees; the time away does.
 
 Not measured: accuracy in the app. The demo has one local profile and no cohort counts. The log
-has 7,047 learners; the second look was fitted on rows from 6,830 of them. In the log the band comes from the click time; a
+has 7,047 learners. The rows up to the middle of validation come from 6,830 of them and feed the visit counts. The second look's trees were fitted on a sample of those rows: 59,140 actions by 6,072 learners. In the log the band comes from the click time; a
 dashboard knows the time it was drawn, which differs when a page sits open past a band edge.
 
 ## Check it

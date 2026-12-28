@@ -9,7 +9,7 @@ Can the product ranker, given the cohort `signals` a catalogue may carry, beat e
 | Dataset | Reference it lost to | Unseen data available here |
 |---|---|---|
 | Simulated learners ([recs](../recs/PROTOCOL.md), [ranking](../profiles/RANKING.md)) | population reference, nDCG@3 .3834 against .3702 | yes: new seeds |
-| OULAD next item ([nextcourse](../nextcourse/PROTOCOL.md)) | six controls and `peer_next` | partly: dev runs held out by rule below. The 2014J final split stays sealed for Tayyab |
+| OULAD next item ([nextcourse](../nextcourse/PROTOCOL.md)) | six controls and `peer_next` | partly: dev runs held out by rule below. The 2014J final split stays sealed for the owner |
 | Canvas Network registrations ([replay](../replay/PROTOCOL.md)) | prior subject + new opening rule | no: the holdout is spent. Development quarter only |
 
 A hit is agreement with a past or simulated choice. Nothing here measures learning.

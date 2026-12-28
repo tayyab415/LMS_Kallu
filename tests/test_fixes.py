@@ -44,6 +44,13 @@ class Fixes(unittest.TestCase):
     def post(self, route, status=200, **payload):
         return self.send(self.c, "POST", route, status, payload)
 
+    def restore(self, student, status=200):
+        """As the page does it: say which student is on screen and what is saved for the one restored."""
+        state = self.get("state")
+        was = next(p["version"] for p in state["personas"] if p["id"] == student)
+        return self.send(self.c, "POST", "persona", status, dict(id=student, restore=True, was=was),
+                         {"X-Orbit-Shown": state["shown"]})
+
     def enter(self, client=None):
         self.send(client or self.c, "POST", "teacher/enter", 200, dict(code="246810"))
 
@@ -74,10 +81,13 @@ class Fixes(unittest.TestCase):
         self.assertEqual((dict(draft, question="New?", answer=0), "draft", {}), rebuilt.look("talk.0.quiz"))
         with self.assertRaises(teacher.InputError):
             rebuilt.item("study", "talk.0.quiz", "en")
-        # The same content again: the decision still holds. A row from before fingerprints holds too.
-        self.assertEqual("approved", teacher.Content(self.records, {"talk.0.quiz": dict(draft)}).look("talk.0.quiz")[1])
+        # The same content again: the decision still holds.
+        same = teacher.Content(self.records, {"talk.0.quiz": dict(draft)})
+        self.assertEqual("approved", same.look("talk.0.quiz")[1])
+        # A row with no mark of what it was decided on approves nothing. It is a draft to look at again.
         teacher.run(self.records, "UPDATE reviews SET changes='{}' WHERE key='talk.0.quiz'")
-        self.assertEqual("approved", rebuilt.look("talk.0.quiz")[1])
+        self.assertEqual("draft", same.look("talk.0.quiz")[1])
+        self.assertEqual("draft", rebuilt.look("talk.0.quiz")[1])
 
     def test_b19_an_item_changed_after_it_was_shown_earns_nothing(self):
         self.enter()
@@ -350,16 +360,20 @@ class Fixes(unittest.TestCase):
         self.assertEqual("", self.post("persona", id="ravi")["persona"])  # switching alone never reseeds
         for bad in ("yes", 1, None):
             self.post("persona", 400, id="ravi", restore=bad)
-        back = self.post("persona", id="ravi", restore=True)
+        back = self.restore("ravi")
         self.assertEqual(("ravi", "Ravi", "hi", True), tuple(back[k] for k in ("persona", "name", "lang", "sample")))
         self.assertEqual(seeded["courses"], back["courses"])
         self.assertEqual([dict(id="asha", name="Asha", lang="en", sample=True),
-                          dict(id="ravi", name="Ravi", lang="hi", sample=True)], back["personas"])
+                          dict(id="ravi", name="Ravi", lang="hi", sample=True)],
+                         [{k: v for k, v in p.items() if k != "version"} for p in back["personas"]])
+        # A restore that does not say what it replaces is refused.
+        self.post("persona", 409, id="ravi", restore=True)
+        self.post("persona", 409, id="ravi", restore=True, was=self.get("state")["personas"][1]["version"])
         # Restoring the other student from here works too, and moves this tab to her.
         self.post("persona", id="asha")
         self.post("reset", confirm=True)
         self.post("persona", id="ravi")
-        self.assertEqual("asha", self.post("persona", id="asha", restore=True)["persona"])
+        self.assertEqual("asha", self.restore("asha")["persona"])
         self.assertEqual(4, len(self.records.get(self.c.get_cookie(COOKIE).value)["attempts"]))
 
     def test_b17_a_stale_tab_cannot_change_the_other_student(self):

@@ -115,7 +115,7 @@ def ranked(data, courses, now=None):
         item = event.get("lesson")
         if event.get("type") != "watch" or item not in allowed:
             continue
-        latest = event.get("when")
+        latest = event.get("seen") or event.get("when")
         if history[-1:] == [item]:
             continue
         history.append(item)

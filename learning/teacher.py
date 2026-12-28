@@ -7,6 +7,7 @@ from datetime import datetime, timezone
 import hashlib
 import hmac
 import json
+import logging
 import secrets
 import sqlite3
 import re
@@ -52,12 +53,17 @@ def fingerprint(item, fields=REVIEWED):
 
 def asked(item):
     """Names the wording a learner answered: the question and its choices."""
-    return fingerprint(item, ("question", "choices"))[:16]
+    return learner.wording(item)
 
 
-def decided_on(src):
-    """Fingerprints a stored decision may carry for this content. Rows from before fingerprints hold."""
-    return None, fingerprint(src)
+def before_quotes(item):
+    """The mark a decision carried when the evidence quote was not yet part of it."""
+    return fingerprint(item, REVIEWED[:-1])
+
+
+# Each shipped item as it stood while decisions were saved without the quote. Those items came
+# out in one version only, so this is the quote a teacher saw then.
+SHIPPED = json.loads((ROOT / "content" / "reviewed.json").read_text())
 
 
 def attempt_key(a):
@@ -74,21 +80,27 @@ class Content:
         self.drafts = drafts or {}
 
     def upgrade(self):
-        """Carry over decisions saved before the evidence quote was part of the fingerprint.
+        """Carry over decisions saved before the evidence quote was part of the mark.
 
-        Run once when the app starts. Such a row is tied to the item's quote as it is now,
-        which is the nearest record of what the teacher saw. From then on a rebuilt quote
-        needs a new decision, like any other reviewed part. A row whose item is not loaded
-        in this run, such as a lecture pack that is switched off, waits for the run that has it.
+        Run when the app starts. Only a shipped item is carried over, and it is tied to the
+        content it shipped with then, never to what is loaded now. If that content has since
+        changed, the decision no longer holds. For anything else, such as a lecture pack that
+        can be rebuilt on disk, the quote the teacher saw cannot be shown: look() keeps a
+        rejection and turns an approval back into a draft.
         """
-        with closing(sqlite3.connect(self.records.database, timeout=5)) as db, db:
-            db.execute("BEGIN IMMEDIATE")
-            for key, changes in db.execute("SELECT key,changes FROM reviews").fetchall():
-                src, edits = self.source(key), json.loads(changes)
-                if src and edits.get("_of") == fingerprint(src, REVIEWED[:-1]):
-                    edits["_of"] = fingerprint(src)
-                    db.execute("UPDATE reviews SET changes=? WHERE key=?",
-                               (json.dumps(edits, ensure_ascii=False), key))
+        try:
+            with closing(sqlite3.connect(self.records.database, timeout=5)) as db, db:
+                db.execute("BEGIN IMMEDIATE")
+                for key, changes in db.execute("SELECT key,changes FROM reviews").fetchall():
+                    src, edits = self.source(key), json.loads(changes)
+                    if src and key in SHIPPED and edits.get("_of") == before_quotes(src):
+                        edits["_of"] = SHIPPED[key]
+                        db.execute("UPDATE reviews SET changes=? WHERE key=?",
+                                   (json.dumps(edits, ensure_ascii=False), key))
+        except sqlite3.OperationalError as exc:
+            # Another process is writing. Until a later start gets through, earlier approvals
+            # show as drafts, which withholds a question and never serves an unseen one.
+            logging.getLogger(__name__).warning("Earlier decisions not carried over yet (%s)", exc)
 
     def source(self, key):
         stem, _, kind = key.rpartition(".") if type(key) is str else ("", "", "")
@@ -112,9 +124,15 @@ class Content:
         status, changes = "draft" if src.get("origin") == "ai-draft" else "approved", {}
         if row:
             edits = json.loads(row[1])
-            # A decision holds for the content it was made on. Rows from before fingerprints still hold.
-            if edits.pop("_of", None) in decided_on(src):
+            mark = edits.pop("_of", None)
+            if mark == fingerprint(src):
+                # A decision holds for the content it was made on.
                 status, changes = row[0], edits
+            elif mark in (None, before_quotes(src)):
+                # Saved before the quote was part of the mark and not carried over by upgrade():
+                # the quote the teacher saw cannot be shown to be this one. A rejection holds. An
+                # approval is a draft again, with the teacher's wording kept for a second look.
+                status, changes = "rejected" if row[0] == "rejected" else "draft", edits
         return {**src, **changes}, status, changes
 
     def approved(self, key, saved=None):
@@ -126,9 +144,9 @@ class Content:
         found = self.look(key)
         return fingerprint(found[0]) if found and found[1] == "approved" else None
 
-    def single(self, lid, topic):
+    def single(self, lid, topic, saved=None):
         """One question to serve for this section: a lecture, or a follow-up the teacher has withdrawn."""
-        return lid not in learner.LESSONS or not self.approved(f"{lid}.{topic}.recheck")
+        return lid not in learner.LESSONS or not self.approved(f"{lid}.{topic}.recheck", saved)
 
     def sections(self, lesson, saved):
         """Per section, whether an approved question and an approved explanation exist. No content."""
@@ -346,8 +364,9 @@ def register(app, records, code, clock, *, courses=(), drafts=None, classmates=0
     @app.get("/api/teacher/class")
     def school_class():
         students, topics, saved = [], {}, content.saved()
+        single = lambda lid, topic: content.single(lid, topic, saved)
         for pid, data in roster():
-            students.append(summary(pid, data, clock(), content.single)[1])
+            students.append(summary(pid, data, clock(), single)[1])
             latest = learner.checks(data)
             for key in {(a["lesson"], learner.topic_of(a)) for a in data["attempts"] if here(a)}:
                 t = topics.setdefault(key, dict(attempted=0, passed=0, missed=0, wrong=Counter()))
@@ -356,10 +375,10 @@ def register(app, records, code, clock, *, courses=(), drafts=None, classmates=0
                     t["passed" if latest[key]["correct"] else "missed"] += 1
             for a in data["attempts"]:
                 if not a["correct"] and "choice" in a and here(a) and answered(a):
-                    # Counted by the words chosen: the same position under an older wording is
-                    # another answer.
+                    # Counted by the words chosen and the wording they answered: the same position,
+                    # or the same words, under another wording is another answer.
                     words = a.get("choiceText") or choice_text(answered(a), a["choice"], saved)
-                    topics[a["lesson"], learner.topic_of(a)]["wrong"][a["choice"], words] += 1
+                    topics[a["lesson"], learner.topic_of(a)]["wrong"][a["choice"], words, a.get("asked")] += 1
         rows = []
         for (lid, i), t in topics.items():
             top = t.pop("wrong").most_common(1)
@@ -375,10 +394,10 @@ def register(app, records, code, clock, *, courses=(), drafts=None, classmates=0
     def student(pid):
         data = dict(roster()).get(pid)
         require(data is not None)
-        view, card = summary(pid, data, clock(), content.single)
+        attempts, saved = [], content.saved()
+        view, card = summary(pid, data, clock(), lambda lid, topic: content.single(lid, topic, saved))
         ctx = learner.routing_state(data)
         status = lambda l: "watched" if l["watched"] else "started" if l["seconds"] else "new"
-        attempts, saved = [], content.saved()
         for a in data["attempts"]:
             if not here(a):
                 # Lecture history from a run that had the lecture library, or a section since removed.

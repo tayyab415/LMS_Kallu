@@ -102,7 +102,7 @@ Wording I would stand behind: "above the best published result we found on this 
 - **Shipped on 28 Dec: session-aware reranker.** The owner asked for the measured gain to go into the product, which settles the condition below: time since the last visit, in five bands, is allowed input. The agent's note at the time: The gain is large and survives the frozen test. A standard-library scorer reproduces LightGBM on 9,600 scores with a maximum difference of 0.0 and the same order on 400 of 400 lists (`out/mooc_session_portable_check.json`, 300 trees, 1.3 MB). The condition: decide that "time since last visit at render" is allowed product input. The earlier protocol said no.
 - **Drop: strict reranker.** +.0045 for a second model and 35 features is a poor trade.
 - **Drop for the app, optional for the benchmark: wider shortlist.** The dashboard ranks one next lesson per enrolled course, so its list never reaches 16 items and the width changes nothing a learner sees. With no history the app keeps its ordinary order anyway.
-- **Not measured, as before:** app accuracy. The demo has a single local profile and no cohort counts. The log has 7,047 learners. The first ranker was fitted on the training period (6,708 learners) and the second look on rows up to the middle of validation (6,830).
+- **Not measured, as before:** app accuracy. The demo has a single local profile and no cohort counts. The log has 7,047 learners. The training period has 6,708 learners and the rows up to the middle of validation have 6,830; all of them feed the visit counts. The trees were fitted on samples of those rows: 79,350 actions by 6,379 learners for the first ranker, and 59,140 actions by 6,072 learners for the second look.
 
 ## 2. Course suggestions
 

@@ -3,6 +3,7 @@ from __future__ import annotations
 
 import argparse
 import hashlib
+import json
 import logging
 import re
 import secrets
@@ -128,6 +129,11 @@ def create_app(storage=None, engine=None, *, clock=time.time, finder=None, teach
         """
         return hashlib.sha256(f"{token}:{data.get('epoch', '')}".encode()).hexdigest()[:16]
 
+    def version(token, data):
+        """Names everything saved for one student as it is now. Any saved change gives another."""
+        saved = json.dumps([token, data], sort_keys=True, ensure_ascii=False)
+        return hashlib.sha256(saved.encode()).hexdigest()[:16]
+
     def same_student(data):
         # Runs inside the write transaction, so a reset or a switch that lands between this
         # request's first check and its write is still caught.
@@ -139,7 +145,8 @@ def create_app(storage=None, engine=None, *, clock=time.time, finder=None, teach
         return records.edit(g.token, guard=same_student)
 
     def dashboard(data):
-        view = learner.dashboard(data,clock(),content.single)
+        decided = content.saved()
+        view = learner.dashboard(data,clock(),lambda lid,topic:content.single(lid,topic,decided))
         view["shown"] = marker(g.token, data)
         view["sessions"] = sessions([c["id"] for c in view["courses"] if c["enrolled"]])
         base = g.token.split("~")[0]
@@ -148,8 +155,7 @@ def create_app(storage=None, engine=None, *, clock=time.time, finder=None, teach
             if saved:
                 # The language that student uses, and whether "Start fresh" has replaced them.
                 p.update(name=saved["name"] or p["name"], lang=language(saved),
-                         sample=persona_of(saved) == p["id"])
-        decided = content.saved()
+                         sample=persona_of(saved) == p["id"], version=version(row(base, p["id"]), saved))
         for c in view["courses"]:
             for l in c["lessons"]:
                 # What the learner can open per section. Nothing about the items themselves.
@@ -348,14 +354,17 @@ def create_app(storage=None, engine=None, *, clock=time.time, finder=None, teach
                 pass
         elif restore:
             # Bring the sample student back after "Start fresh". The row's own history is replaced,
-            # so the tab asking must be showing this browser's student as it is now.
-            shown = request.headers.get("X-Orbit-Shown")
-            require(shown is None or shown == marker(g.token, current), STALE, "persona_changed", 409)
-            # Checked again once the write lock is held. No other write can land after that, so
-            # the asking tab's own record is read as it will stay, whichever student is restored.
-            fresh = lambda data: require(
-                shown is None or shown == marker(g.token, data if target == g.token else records.get(g.token)),
-                STALE, "persona_changed", 409)
+            # so the tab asking must say what it means to replace: the student it is showing, and
+            # everything saved for the student being restored, both as the tab last read them.
+            shown, was = request.headers.get("X-Orbit-Shown"), params.get("was")
+
+            def fresh(data):
+                # Runs once the write lock is held. No other write can land after that, so a
+                # switch, a fresh start or any save made in another tab since then is caught
+                # before either record changes.
+                own = data if target == g.token else records.get(g.token)
+                require(own is not None and shown == marker(g.token, own) and was == version(target, data),
+                        STALE, "persona_changed", 409)
             with records.edit(target, guard=fresh) as data:
                 data.clear()
                 data.update(learner.new_record(chosen), epoch=secrets.token_urlsafe(12))
@@ -412,7 +421,8 @@ def create_app(storage=None, engine=None, *, clock=time.time, finder=None, teach
         # twice or late is told apart from the learner playing the same stretch again.
         play, count = params.get("play"), params.get("n")
         require(play is None and count is None
-                or type(play) is str and 0 < len(play) <= 40 and type(count) is int and 0 < count < 10**9)
+                or type(play) is str and re.fullmatch(r"[A-Za-z0-9_-]{1,40}", play)
+                and type(count) is int and 0 < count < 10**9)
         with edit() as data:
             require(PARENT[lid] in data["enrolled"])
             saved = learner.save_view(data, lesson, params.get("position"), params.get("ranges"), when=clock(),

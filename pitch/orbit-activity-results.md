@@ -4,7 +4,7 @@ In an offline replay of [Stanford’s public MOOC data](https://snap.stanford.ed
 
 ## What changed
 
-Orbit now takes a second look at its first suggestions before it orders a learner's courses, and that look notes how long the learner has been away. It reads the time away as one of five bands, from under ten minutes to more than three days. The top-three figure rose from 76.8% to 79.4%, 1,063 more matches on the same actions. The time away accounts for 829 of them.
+Orbit now takes a second look at its first suggestions before it orders a learner's courses, and that look notes how long the learner has been away. It reads the time away as one of five bands, from under ten minutes to three days or more. The top-three figure rose from 76.8% to 79.4%, 1,063 more matches on the same actions. We also built the second look without the time away, as a comparison. That version found 31,874 matches, 829 fewer than the one with it.
 
 ## Show the dashboard
 
@@ -14,7 +14,7 @@ As Asha, first play a few seconds of **Reading contour lines**, then **Why the M
 
 Orbit scored 0.6692 on mean reciprocal rank and 93.82% on top-ten matches. The [published comparison](https://arxiv.org/pdf/2401.01243#page=19) reports 0.630 and 91.2%, the best published result we found on this public log. Rank gives more credit for earlier matches. A match in first place earns one point, second place earns half a point and third place earns a third.
 
-The test covered 1,760 learners and 97 possible activities, including repeats. When we resample learners, Orbit’s rank score stays between 0.663 and 0.675 and its top-ten figure between 93.4% and 94.2%. Both ranges sit above the published figures.
+The test covered 1,760 learners and 97 possible activities, including repeats. When we resample learners, the 95% interval for Orbit’s rank score is 0.663 to 0.675, and for its top-ten figure 93.4% to 94.2%. Both intervals sit above the published figures.
 
 ## What not to claim
 

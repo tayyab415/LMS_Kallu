@@ -229,31 +229,32 @@ def mark_section(data, lesson, topic):
     data["resume"] = lesson["id"]
 
 
-SAVES = 4  # openings of one lesson whose save numbers are remembered
+SAVES = 8  # openings of one lesson whose save numbers are remembered
 
 
 def save_view(data, lesson, position, ranges, *, when=None, save=None):
     """Merge actual played intervals. Scrubbing, replays and refreshes add no duplicate credit.
 
-    save is (opening id, number) from the player. A number already taken for that opening is a
-    save arriving twice or late: it changes nothing, so the resume point cannot move back and
-    no visit is added. "repeat" in the answer says so.
+    save is (opening id, number) from the player. A number not above the last one taken for
+    that opening is a save arriving twice or late. Its played stretches still count, since
+    merging a stretch twice adds nothing. The resume point stays, no visit is added, and
+    "repeat" in the answer tells the caller to drop the player events that came with it.
+    The last SAVES openings of a lesson are remembered. A copy that turns up after that many
+    newer openings is taken for a new one.
     """
     duration, key = length(lesson), lesson["id"]
     require(numeric(position) and 0 <= position <= duration+.5)
     require(isinstance(ranges, list) and len(ranges)<=100)
     previous = data["progress"].get(key, {})
-    saves = dict(previous.get("saves", {}))
+    saves, late = dict(previous.get("saves", {})), False
     if save:
         opening, number = save
-        if saves.get(opening, 0) >= number:
-            for pair in ranges:
-                require(isinstance(pair, list) and len(pair)==2 and all(numeric(x) for x in pair))
-            return {"position":previous["position"],"seconds":previous["seconds"],"repeat":True}
-        saves.pop(opening, None)
-        saves[opening] = number
-        for old in list(saves)[:-SAVES]:
-            del saves[old]
+        late = saves.get(opening, 0) >= number
+        if not late:
+            saves.pop(opening, None)
+            saves[opening] = number
+            for old in list(saves)[:-SAVES]:
+                del saves[old]
     intervals = list(previous.get("ranges", []))
     for pair in ranges:
         require(isinstance(pair, list) and len(pair)==2 and all(numeric(x) for x in pair))
@@ -271,6 +272,9 @@ def save_view(data, lesson, position, ranges, *, when=None, save=None):
     # unlisted examples neither help nor hurt.
     seconds = (section_seconds(lesson, merged) if external(lesson)
                else round(sum(end-start for start,end in merged),3))
+    if late:
+        data["progress"][key] = {**previous, "ranges":merged, "seconds":seconds}
+        return {"position":previous["position"],"seconds":seconds,"repeat":True}
     # A timestamp the learner reached is a ceiling for practice requests.
     # It never earns watch time, even if it came from a seek to the end.
     high = max(previous.get("reached",previous.get("position",0)), min(position,duration))
@@ -282,14 +286,18 @@ def save_view(data, lesson, position, ranges, *, when=None, save=None):
         data["progress"][key]["saves"] = saves
     data["resume"] = key
     # New watch time is always a visit. So is playing a lesson again after watching another one:
-    # it adds no time, but the course order follows visits. A seek or a repeated save has no
-    # played stretch of its own, so neither counts.
+    # it adds no time, but the course order follows visits. A seek has no played stretch of its
+    # own, so it does not count. Nor does a save with no number: it cannot be told from a copy.
     # For a lecture the stretch must lie in a listed section, like the time it could earn.
     stretches = [[a, b] for a, b in ranges if b-a > .25]
-    played = bool(section_seconds(lesson, stretches) > .25 if external(lesson) else stretches)
-    last = next((e["lesson"] for e in reversed(data["activity"]) if e["type"] == "watch"), None)
-    if seconds - previous.get("seconds",0) > 0.25 or played and last != key:
+    played = bool(save) and bool(section_seconds(lesson, stretches) > .25 if external(lesson) else stretches)
+    last = next((e for e in reversed(data["activity"]) if e["type"] == "watch"), None)
+    if seconds - previous.get("seconds",0) > 0.25 or played and (last or {}).get("lesson") != key:
         record_event(data,key,"watch",seconds,when=when)
+    elif played and last and when is not None and data["signals"]:
+        # Watched parts of the same lesson played again: no new visit and no new time, but the
+        # learner was here now, and the course order counts time away from this moment.
+        last["seen"] = int(when)
     return {"position":data["progress"][key]["position"],"seconds":seconds}
 
 
@@ -316,6 +324,12 @@ def record_event(data, lid, action, value, *, when=None):
                 del events[next(i for i in range(len(events)) if i not in protected)]
 
 
+def wording(item):
+    """Names the wording a learner answered: the question and its choices."""
+    asked = [item.get("question"), item.get("choices")]
+    return hashlib.sha256(json.dumps(asked, ensure_ascii=False).encode()).hexdigest()[:16]
+
+
 def record_answer(data, lesson, correct, kind, *, topic=None, variant=0, when=None, choice=None, hint=False,
                   item=None, asked=None):
     if topic is None:
@@ -329,9 +343,9 @@ def record_answer(data, lesson, correct, kind, *, topic=None, variant=0, when=No
         if item:
             # The wording as answered. A later edit to the question must not rewrite this history.
             entry.update(choiceText=item["choices"][choice], correctText=item["choices"][item["answer"]])
-    if asked:
+    if asked or item and choice is not None:
         # Which wording of the question this was, for the teacher's counts.
-        entry["asked"]=asked
+        entry["asked"]=asked or wording(item)
     if hint:
         entry["hint"]=True
     data["attempts"].append(entry)

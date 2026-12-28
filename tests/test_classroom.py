@@ -408,13 +408,13 @@ class TeacherAndStudentEdges(unittest.TestCase):
         self.assertEqual("clouds", before[-1][0])
         # Ravi has watched all of "winds". Playing it again adds no time, and is still a visit.
         self.clock.now += 60
-        saved = self.post("view", lesson="winds", position=6, ranges=[[0, 6]])
+        saved = self.post("view", lesson="winds", position=6, ranges=[[0, 6]], play="again", n=1)
         self.assertEqual(learner.LESSONS["winds"]["duration"], saved["seconds"])
         self.assertEqual(before + [("winds", int(self.clock.now))], visits())
         # The same save again, more of the same lesson, and a seek with nothing played add none.
-        self.post("view", lesson="winds", position=6, ranges=[[0, 6]])
-        self.post("view", lesson="winds", position=9, ranges=[[0, 9]])
-        self.post("view", lesson="baseline", position=12, ranges=[])
+        self.post("view", lesson="winds", position=6, ranges=[[0, 6]], play="again", n=1)
+        self.post("view", lesson="winds", position=9, ranges=[[0, 9]], play="again", n=2)
+        self.post("view", lesson="baseline", position=12, ranges=[], play="seek", n=1)
         self.assertEqual(len(before) + 1, len(visits()))
 
 

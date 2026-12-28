@@ -146,7 +146,7 @@ python3 -m evals.recs2.canvas check --out NEW.json
 python3 -m evals.recs2.posthoc                         # exploratory
 ```
 
-Never run `python3 -m evals.nextcourse.run --split final` or pass `--confirm-holdout`. That run is Tayyab's. To score this ranker there: `python3 -m evals.nextcourse.run --split final --confirm-holdout --candidate learning.cohort`.
+Never run `python3 -m evals.nextcourse.run --split final` or pass `--confirm-holdout`. That run is the owner's. To score this ranker there: `python3 -m evals.nextcourse.run --split final --confirm-holdout --candidate learning.cohort`.
 
 ## Not verified
 

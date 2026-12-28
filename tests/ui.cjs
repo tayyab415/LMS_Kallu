@@ -889,6 +889,14 @@ const send=(page,path,body)=>page.evaluate(async([path,body])=>{
   if(!r.ok)throw Error(path+' '+r.status)
   return r.json()
 },[path,body])
+// As the page does it: a restore says which student is on screen and what is saved for the one restored.
+const restore=(page,id)=>page.evaluate(async id=>{
+  const s=await (await fetch('/api/state')).json()
+  const r=await fetch('/api/persona',{method:'POST',headers:{'Content-Type':'application/json','X-Orbit-Shown':s.shown},
+    body:JSON.stringify({id,restore:true,was:s.personas.find(p=>p.id===id).version})})
+  if(!r.ok)throw Error('restore '+r.status)
+  return r.json()
+},id)
 
 // Saved ids can name a course or a lesson that has left the catalogue, for example a hidden
 // lecture course after lectures are switched off. Every page skips them.
@@ -897,7 +905,7 @@ async function shrunkCatalogue(browser){
   try{
     await page.goto(base)
     await wait(page,'.feature')
-    await send(page,'persona',{id:'asha',restore:true})
+    await restore(page,'asha')
     const real=(await state(page)).picks[0]
     await send(page,'suggestion',{course:real,hidden:true})
     await page.route('**/api/state',async route=>{
@@ -937,7 +945,7 @@ async function changedQuestion(browser){
   try{
     await page.goto(base)
     await wait(page,'.feature')
-    await send(page,'persona',{id:'asha',restore:true})
+    await restore(page,'asha')
     const lesson=(await state(page)).courses.flatMap(c=>c.lessons).find(l=>l.id==='rotation')
     // Paused inside the second chapter, only the first is open, so every question is about it.
     const at=lesson.chapters[0].end+1

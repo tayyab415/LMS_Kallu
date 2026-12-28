@@ -264,8 +264,11 @@ document.addEventListener('click', ev=>{
       const previous=player
       player=null
       if(previous)await previous.dispose()
+      // Each call names what it replaces, as read just now. A change saved in another tab after
+      // this point is refused instead of being wiped.
+      state=await api('state')
       for(const id of ids){
-        state=await api('persona',{id,restore:true})
+        state=await api('persona',{id,restore:true,was:state.personas.find(p=>p.id===id).version})
         // The answer is the student this tab now shows. The next restore has to say so, or it is refused.
         showing(state.shown)
       }

@@ -78,18 +78,22 @@ def columns(provider, row):
 def table_end(rows, start):
     """Teams puts an activities table after the participants, under its own heading and header row.
 
-    A numbered line ends the participants only when a header row or nothing follows it. A
-    participant can be named "1. Ravi", and a row with no duration is one cell wide too.
+    A numbered line ends the participants when a header row follows it, or when it is the last
+    line and carries the number after the participants' own heading ("3." after "2. Participants").
+    Any other numbered line is a person: a participant can be named "1. Ravi", and a row with no
+    duration is one cell wide too, even as the last row.
     """
     last = start
     alone = lambda i: sum(bool(c.strip()) for c in rows[i]) == 1
+    number = lambda i: alone(i) and re.match(r"\s*(\d+)\.\s", rows[i][0])
+    heading = next((int(number(i).group(1)) for i in range(start - 1, -1, -1) if number(i)), None)
     filled = [i for i in range(start + 1, len(rows)) if any(c.strip() for c in rows[i])]
     for at, i in enumerate(filled):
         if columns("teams", rows[i]):
             return last if last > start and alone(last) else i
         follows = filled[at + 1] if at + 1 < len(filled) else None
-        if (alone(i) and re.match(r"\s*\d+\.\s", rows[i][0])
-                and (follows is None or columns("teams", rows[follows]))):
+        if number(i) and (columns("teams", rows[follows]) if follows is not None
+                          else heading is not None and int(number(i).group(1)) == heading + 1):
             return i
         last = i
     return len(rows)
@@ -121,8 +125,8 @@ def parse(provider, text):
         if not name or "in waiting room" in head and cell(row, head.index("in waiting room")).lower() == "yes":
             continue
         # Someone who left and came back has several rows in a Zoom report. Two people can share a
-        # display name, so an email column, where the report has one, keeps them apart. It is not kept.
-        email = next((cell(row, head.index(c)) for c in EMAILS if c in head), "")
+        # display name, so the first identity column this row fills in keeps them apart. It is not kept.
+        email = next((cell(row, head.index(c)) for c in EMAILS if c in head and cell(row, head.index(c))), "")
         p = people.setdefault((name.casefold(), email.casefold()),
                               dict(name=name[:120], minutes=0, joined=cell(row, where["joined"])[:40], left=""))
         p["minutes"] += whole_minutes(cell(row, where["minutes"]))
