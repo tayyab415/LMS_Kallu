@@ -50,15 +50,30 @@ async function screen(page,name,check=true){
 // Waits until the page has neither sent the app a request nor had an answer from it for a third
 // of a second. waitForLoadState('networkidle') does not: on a page that was idle once it answers
 // at once.
-const lastTraffic=new WeakMap()
+const lastTraffic=new WeakMap(), openRequests=new WeakMap()
 function watch(page){
-  const note=request=>{if(request.url().includes('/api/'))lastTraffic.set(page,Date.now())}
-  for(const event of ['request','requestfinished','requestfailed'])page.on(event,note)
+  const open=new Set()
+  openRequests.set(page,open)
+  const note=(request,ended)=>{
+    if(!request.url().includes('/api/'))return
+    lastTraffic.set(page,Date.now())
+    if(ended)open.delete(request); else open.add(request)
+  }
+  page.on('request',r=>note(r,false))
+  for(const event of ['requestfinished','requestfailed'])page.on(event,r=>note(r,true))
   lastTraffic.set(page,Date.now())
   return page
 }
+// Quiet for 350 ms with no request to the app still on its way. A request the browser never
+// reports as ended, which happens, stops counting after 3 s of quiet. This is for "the page has
+// finished what it was doing". A step that needs one answer in particular waits for that answer.
 async function settled(page){
-  while(Date.now()-lastTraffic.get(page)<350)await new Promise(next=>setTimeout(next,50))
+  assert.ok(lastTraffic.has(page),'settled() needs a page passed through watch()')
+  for(;;){
+    const quiet=Date.now()-lastTraffic.get(page)
+    if(quiet>=350 && (!openRequests.get(page).size || quiet>=3000))return
+    await new Promise(next=>setTimeout(next,50))
+  }
 }
 const state=page=>page.evaluate(async()=>await (await fetch('/api/state')).json())
 // Waits for an async test in the page. waitForFunction cannot: it takes the promise an async
@@ -682,7 +697,9 @@ const otherSave=(page,name)=>page.evaluate(async name=>{
 },name)
 
 async function restoreOverFilm(browser){
-  const page=watch(await browser.newPage({viewport:{width:1280,height:900},reducedMotion:'reduce'}))
+  // Its own browser profile, so that a second tab can share the cookie.
+  const tabs=await browser.newContext({viewport:{width:1280,height:900},reducedMotion:'reduce'})
+  const page=watch(await tabs.newPage())
   page.setDefaultTimeout(patience||6000)
   page.on('pageerror',err=>errors.push(err.message))
   const saves=[]
@@ -916,7 +933,197 @@ async function restoreOverFilm(browser){
     assert.equal((await state(page)).name,'Kept through a lost request')
     await playOn()
     step('A restore lost before it arrived cannot land later, and the film plays and saves on')
-  }finally{await page.close()}
+    // The ninth audit. Eclipse opens at 0:00, so nothing is saved by a seek before play: what
+    // is watched next is saved only if the page is on the record the server now has.
+    const lesson=async(id,from=page)=>(await state(from)).courses.flatMap(c=>c.lessons).find(l=>l.id===id)
+    const view=async(id,from=page)=>{
+      // Plays 1.6 s with the keyboard, as a learner does. Says how much more the server then holds.
+      await movie(from)
+      const before=(await lesson(id,from)).seconds, at=await time(from)
+      await press(from,'k')
+      await from.waitForFunction(t=>document.querySelector('#film')?.currentTime>t+1.6,at)
+      await press(from,'k')
+      await paused(from)
+      await eventually(from,async([id,before])=>(await (await fetch('/api/state')).json()).courses
+        .flatMap(c=>c.lessons).find(l=>l.id===id).seconds>before+1.5,[id,before])
+    }
+    const eclipse=async()=>{
+      await page.evaluate(()=>{location.hash='#watch/eclipse'})
+      await page.waitForFunction(()=>/shadows/.test(document.querySelector('h1')?.textContent))
+      await movie(page)
+      await settled(page)
+    }
+    const ask=async()=>{
+      await page.click('[data-personas]')
+      await page.click('[data-restore-samples]')
+      await confirm.click()
+    }
+    const down=route=>route.fulfill({status:503,contentType:'text/html',body:'<h1>503</h1>'})
+    // Restores with nothing in the way, so that no film has a saved place: a page left
+    // holding the record from before then opens a film at 0:00, with no seek to save.
+    const afresh=async()=>{
+      await ask()
+      await page.waitForFunction(()=>location.hash==='#today' && /Welcome back, Asha/.test(document.querySelector('h1')?.textContent))
+      await settled(page)
+    }
+    // The restore request a step kept back, sent as it was.
+    const replay=()=>page.evaluate(async lost=>(await fetch('/api/persona',{method:'POST',
+      headers:{'Content-Type':'application/json','X-Orbit-Shown':lost.shown},body:lost.body})).status,lost)
+    for(const nth of [1,2]){
+      // The restore happens and its answer is lost. Then one read of what is saved fails: the
+      // first, or the one after it. "Try again" must read again before any film opens.
+      await eclipse()
+      await otherSave(page,'Before a failed read')
+      let reads=0, armed=false
+      await page.route('**/api/state',route=>armed && ++reads===nth?down(route):route.continue())
+      await page.route('**/api/persona',async route=>{await route.fetch();armed=true;await down(route)},{times:1})
+      await ask()
+      if(nth===1){
+        await wait(page,'[data-retry]')
+        assert.equal(await page.locator('#film').count(),0)
+        await page.click('[data-retry]')
+      }
+      await unknown()
+      await page.unroute('**/api/state')
+      assert.deepEqual([(await state(page)).name,(await lesson('eclipse')).seconds],['Asha',0])
+      await view('eclipse')
+    }
+    step('After a lost answer and a failed read, Try again reads what is saved before the film opens, and what is watched next is kept')
+    for(const nth of [1,2]){
+      // The answer is lost and a read of what is saved is slow: the first, or the one after it.
+      // The learner goes Back to another film meanwhile. That film must open on what is read.
+      await afresh()
+      await eclipse()
+      await page.evaluate(()=>{location.hash='#watch/phases'})
+      await page.waitForFunction(()=>/Moon/.test(document.querySelector('h1')?.textContent))
+      await movie(page)
+      await settled(page)
+      let reads=0, armed=false, letRead, slow
+      const held=new Promise(done=>{letRead=done}), holding=new Promise(done=>{slow=done})
+      await page.route('**/api/state',async route=>{
+        if(armed && ++reads===nth){slow();await held}
+        await route.continue().catch(()=>{})
+      })
+      await page.route('**/api/persona',async route=>{await route.fetch();armed=true;await down(route)},{times:1})
+      await ask()
+      await Promise.race([holding,page.waitForTimeout(1000)])
+      await page.goBack()
+      await page.waitForTimeout(300)
+      letRead()
+      await page.waitForFunction(()=>/shadows/.test(document.querySelector('h1')?.textContent))
+      await page.unroute('**/api/state')
+      await movie(page)
+      await settled(page)
+      assert.deepEqual([(await state(page)).name,(await lesson('eclipse')).seconds],['Asha',0])
+      await view('eclipse')
+    }
+    step('A move to another film while a lost answer is being settled waits for it, and that film opens on what is saved')
+    // A reply that says it worked but is cut short is no answer. Taken for one, the page would
+    // skip the mark, and the restore still on its way would land under the film.
+    await eclipse()
+    await otherSave(page,'Kept through a cut reply')
+    let cut=false
+    await page.route('**/api/state',route=>cut?(cut=false,route.fulfill({status:200,contentType:'application/json',body:'{"shown":"0123456789abcdef","cour'})):route.continue())
+    await page.route('**/api/persona',async route=>{
+      lost={body:route.request().postData(),shown:route.request().headers()['x-orbit-shown']}
+      cut=true
+      await route.abort()
+    },{times:1})
+    await ask()
+    await wait(page,'[data-retry]')
+    const marked=page.waitForResponse(r=>r.url().endsWith('/api/mark'))
+    await page.click('[data-retry]')
+    assert.equal((await marked).status(),200)
+    await unknown()
+    await page.unroute('**/api/state')
+    await movie(page)
+    await press(page,'k')
+    await playing(page)
+    assert.equal(await replay(),409)
+    await press(page,'k')
+    await paused(page)
+    assert.equal((await state(page)).name,'Kept through a cut reply')
+    await view('eclipse')
+    step('A reply cut short is not taken for what is saved: the page asks again, marks the record, and the late restore is refused')
+    // An error worded by something in between is not Orbit's refusal. The restore happened.
+    await eclipse()
+    await page.route('**/api/persona',async route=>{
+      await route.fetch()
+      await route.fulfill({status:503,json:{error:'Service unavailable',code:'unavailable'}})
+    },{times:1})
+    await ask()
+    await unknown()
+    assert.deepEqual([(await state(page)).name,(await lesson('eclipse')).seconds],['Asha',0])
+    await view('eclipse')
+    step('An error with a code Orbit does not use is not taken for a refusal: the page reads what is saved')
+    // The page is loaded again while its restore is still on its way, so the new page knows
+    // nothing of it. The film saves the moment it starts. The restore then names an older
+    // record and is refused when it arrives, and what is watched is kept.
+    await afresh()
+    await eclipse()
+    let drop
+    const dropped=new Promise(done=>{drop=done})
+    const asked=new Promise(done=>page.route('**/api/persona',async route=>{
+      lost={body:route.request().postData(),shown:route.request().headers()['x-orbit-shown']}
+      done()
+      await dropped
+      await route.abort().catch(()=>{})
+    },{times:1}))
+    await ask()
+    await asked
+    await page.reload()
+    drop()
+    await movie(page)
+    assert.deepEqual([(await lesson('eclipse')).seconds,await time(page)],[0,0])
+    const first=page.waitForResponse(r=>r.url().endsWith('/api/view'),{timeout:3000})
+    await press(page,'k')
+    assert.equal((await first).status(),200)
+    assert.equal(await replay(),409)
+    await page.waitForFunction(()=>document.querySelector('#film').currentTime>1.6)
+    await press(page,'k')
+    await paused(page)
+    await eventually(page,async()=>(await (await fetch('/api/state')).json()).courses
+      .flatMap(c=>c.lessons).find(l=>l.id==='eclipse').seconds>1.5)
+    step('A film started on a page loaded again saves at once, so a restore still on its way is refused and what is watched is kept')
+    // The mark that settles a lost restore is answered late. Meanwhile another tab moves the
+    // browser to Ravi and plays. The late answer must leave the browser on Ravi.
+    await eclipse()
+    let letMark, sawMark
+    const markHeld=new Promise(done=>{letMark=done}), markSent=new Promise(done=>{sawMark=done})
+    let restoreSent=false
+    await page.route(/\/api\/(mark|persona)$/,async route=>{
+      if(!restoreSent){restoreSent=true;return route.abort()}
+      const response=await route.fetch()
+      sawMark()
+      await markHeld
+      await route.fulfill({response}).catch(()=>{})
+    })
+    await ask()
+    await markSent
+    const second=watch(await tabs.newPage())
+    second.setDefaultTimeout(patience||6000)
+    try{
+      await second.goto(base)
+      await second.click('[data-personas]')
+      await second.click('[data-persona="ravi"]')
+      await second.waitForFunction(()=>/Ravi/.test(document.querySelector('h1')?.textContent))
+      await second.evaluate(()=>{location.hash='#watch/rain'})
+      await movie(second)
+      const before=(await lesson('rain',second)).seconds, at=await time(second)
+      await press(second,'k')
+      await second.waitForFunction(t=>document.querySelector('#film')?.currentTime>t+.8,at)
+      letMark()
+      await second.waitForFunction(t=>document.querySelector('#film')?.currentTime>t+1.6,at)
+      await press(second,'k')
+      await paused(second)
+      await eventually(second,async before=>{
+        const s=await (await fetch('/api/state')).json()
+        return s.persona==='ravi' && s.courses.flatMap(c=>c.lessons).find(l=>l.id==='rain').seconds>before+1.5
+      },before)
+    }finally{await second.close()}
+    await page.unroute(/\/api\/(mark|persona)$/)
+    step('A late answer to the mark leaves the browser on the student another tab chose, and that tab keeps what it watched')
+  }finally{await tabs.close()}
 }
 
 async function recovery(browser){
@@ -951,7 +1158,7 @@ async function recovery(browser){
 }
 
 async function unavailableExtras(browser){
-  const page=await pageFor(browser,1280,900)
+  const page=watch(await pageFor(browser,1280,900))
   try{
     // Expose the optional controls on the real offline server. All fresh
     // requests must return its ungraded, prepared fallback with no API calls.
@@ -979,7 +1186,10 @@ async function unavailableExtras(browser){
     await page.click('[data-another]')
     await sent
     await page.click('[data-cancel-extra]')
+    // The cancelled request's own answer, then whatever the page does with it.
+    const late=page.waitForResponse(r=>r.url().endsWith('/api/study')&&r.request().postDataJSON().fresh)
     release()
+    await late
     await settled(page)
     assert.equal(await page.textContent('.feedback .result'),original)
     assert.ok(await page.locator('[data-another]').evaluate(b=>b===document.activeElement))

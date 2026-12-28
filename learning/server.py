@@ -348,9 +348,8 @@ def create_app(storage=None, engine=None, *, clock=time.time, finder=None, teach
     @app.post("/api/persona")
     def persona():
         params = body()
-        chosen, restore, touch = params.get("id"), params.get("restore", False), params.get("touch", False)
-        require(type(chosen) is str and chosen in learner.SAMPLES and type(restore) is bool
-                and type(touch) is bool)
+        chosen, restore = params.get("id"), params.get("restore", False)
+        require(type(chosen) is str and chosen in learner.SAMPLES and type(restore) is bool)
         current = records.get(g.token)
         require(current is not None, "Refresh this page to start a new session.", "session_missing")
         base = g.token.split("~")[0]
@@ -374,16 +373,28 @@ def create_app(storage=None, engine=None, *, clock=time.time, finder=None, teach
                         CHANGED, "samples_changed", 409)
             records.replace({token: dict(learner.new_record(student), epoch=secrets.token_urlsafe(12))
                              for token, student in rows.items()}, fresh)
-        elif target != g.token or touch:
+        elif target != g.token:
             # A switch is saved on the student it goes to. A restore that read what is saved before
             # the switch then names an older record, and is refused even if it was already on its way.
-            # A page whose restore got no answer asks for the same mark on the student it shows
-            # (touch), so that restore cannot still land after the page has moved on.
             with records.edit(target, start=True, sample=chosen) as data:
                 data["switches"] = data.get("switches", 0) + 1
         g.token = target
         g.issue = True
         return jsonify(dashboard(records.get(target)))
+
+    @app.post("/api/mark")
+    def mark():
+        """Saves a change on the record the page is showing, and nothing else.
+
+        For a page whose restore got no answer: once this is saved, that restore names an older
+        record and is refused even if it is still on its way. The page must name the record it
+        means, checked again inside the write, and the browser stays on the student it is on.
+        """
+        body()
+        require(g.shown is not None)
+        with edit() as data:
+            data["switches"] = data.get("switches", 0) + 1
+        return jsonify(dashboard(data))
 
     @app.post("/api/language")
     def set_language():

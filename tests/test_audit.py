@@ -1025,20 +1025,48 @@ class Audit(unittest.TestCase):
         self.ravi()
         self.post("profile", name="Worked as Ravi", signals=True, interests=[])
         shown, was = self.get("state")["shown"], dict(asha=self.version("asha"), ravi=self.version("ravi"))
-        before = self.record()
-        marked = self.post("persona", id="ravi", touch=True)
+        before, cookie = self.record(), self.token()
+        marked = self.post("mark", shown=shown)
         # The same student, the same name for the record, and nothing changed but the mark.
         self.assertEqual((shown, "ravi", "Worked as Ravi"), (marked["shown"], marked["persona"], marked["name"]))
         self.assertEqual(dict(before, switches=before.get("switches", 0) + 1), self.record())
         self.assertEqual("samples_changed", self.restore("ravi", 409, shown, was)["code"])
         self.assertEqual("Worked as Ravi", self.record()["name"])
-        # Without the mark the same request restores, and the mark is only ever true or false.
+        # Without the mark the same request restores.
         self.assertEqual("Ravi", self.restore("ravi", 200, shown, dict(was, ravi=self.version("ravi")))["name"])
-        self.post("persona", 400, id="ravi", touch="yes")
+        self.assertEqual(cookie, self.token())
         # A plain repeat of the student on screen still saves nothing.
         again = self.record()
         self.post("persona", id="ravi")
         self.assertEqual(again, self.record())
+
+    def test_a_mark_is_saved_only_on_the_record_the_page_names_and_never_moves_the_browser(self):
+        self.ravi()
+        ravi, old = self.token(), self.get("state")["shown"]
+        # The page must say which record it means.
+        self.assertEqual(400, self.c.post("/api/mark", json={}).status_code)
+        # Another tab moved the browser to Asha. A mark sent for Ravi's record is refused, saves
+        # nothing on either student and leaves the browser on Asha, whenever its answer arrives.
+        self.post("persona", id="asha")
+        asha, saved = self.token(), (self.records.get(ravi), self.record())
+        r = self.c.post("/api/mark", json={}, headers={SHOWN: old})
+        self.assertEqual((409, "persona_changed"), (r.status_code, r.json["code"]))
+        self.assertNotIn("Set-Cookie", r.headers)
+        self.assertEqual((asha, saved), (self.token(), (self.records.get(ravi), self.record())))
+        # An accepted mark sets no cookie either: only a deliberate choice of student does.
+        r = self.c.post("/api/mark", json={}, headers={SHOWN: self.get("state")["shown"]})
+        self.assertEqual(200, r.status_code)
+        self.assertNotIn("Set-Cookie", r.headers)
+        # After a restore the record has another name. A mark for the old one is refused and
+        # the restored record is left exactly as restored.
+        shown = self.get("state")["shown"]
+        self.restore("asha")
+        fresh = self.record()
+        self.assertEqual("persona_changed", self.post("mark", 409, shown)["code"])
+        self.assertEqual(fresh, self.record())
+        # The old flag on a switch is gone: it is an ordinary repeat of the student on screen.
+        self.post("persona", id="asha", touch=True)
+        self.assertEqual(fresh, self.record())
 
 
 if __name__ == "__main__":

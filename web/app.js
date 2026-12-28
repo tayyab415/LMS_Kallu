@@ -11,9 +11,47 @@ let state, player, playSoon = false, startAt = null, turn = 0
 // A restore of the sample students that has been confirmed and not yet answered. Its answer
 // decides what there is to draw, so a move to another page waits for it.
 let restoring = null
-// A restore whose answer was lost, as {before, here}: the record that was to be replaced and the
-// student on screen. It may have happened, or may still happen. Settled before the next redraw.
-let unsettled = null
+// A restore whose answer was lost, as {before}: the record that was to be replaced. It may have
+// happened, or may still happen. It stays here until what is saved has been read and, if the
+// record is still that one, marked. Until then nothing is drawn or played.
+let unsettled = null, settling = null
+// A read of what is saved failed. What the page holds may be old, so the next draw reads again.
+let dirty = false
+const within = ms => ({signal:AbortSignal.timeout(ms)})
+// Only a whole reply counts as what is saved.
+const whole = found => {
+  if (typeof found.shown!=='string' || !Array.isArray(found.personas) || !Array.isArray(found.courses)) throw new Error(t('error.save'))
+  return found
+}
+// With a time limit: if Orbit cannot be reached, the page says so and offers to try again.
+const read = async () => whole(await api('state',undefined,within(8000)))
+// Settles a restore whose answer was lost. One at a time: every redraw that comes meanwhile
+// waits for the same one. It reads which record is current. If that is still the one that was
+// to be replaced, a mark is saved on it, so a restore still on its way names an older record and
+// is refused. The mark names that record too, and the server refuses it if another tab has moved
+// on, without touching the student that tab chose. Only a whole answer ends it.
+const settleRestore = () => settling ??= (async()=>{
+  try {
+    const {before} = unsettled
+    let found = await read()
+    if (found.shown===before) {
+      try {
+        found = whole(await api('mark',{},{...within(8000),
+          headers:{'Content-Type':'application/json','X-Orbit-Shown':before}}))
+      } catch(err) {
+        if (err.code!=='persona_changed') throw err
+        // The record changed between the read and the mark. What is saved now is read again.
+        found = await read()
+      }
+    }
+    state = found
+    showing(state.shown)
+    dirty = false
+    unsettled = null
+  } finally {
+    settling = null
+  }
+})()
 const course = id => state.courses.find(c=>c.id===id)
 const navigate = hash => { if (location.hash===hash) render(); else location.hash=hash }
 
@@ -27,22 +65,22 @@ async function render() {
   const previous = player
   player = null
   if (previous) await previous.dispose()
-  if (unsettled || !state || previous || ['','#today','#profile'].includes(location.hash)) {
+  if (unsettled || dirty || !state || previous || ['','#today','#profile'].includes(location.hash)) {
     try {
       if (unsettled) {
-        // Read which record is current. If it is still the one that was to be replaced, a mark
-        // is saved on it: a restore still on its way then names an older record and is refused.
-        // Only then is the page drawn again, from what is saved.
-        const {before,here} = unsettled
-        // Each with a time limit: if Orbit cannot be reached, the page says so and offers to try again.
-        const limit = () => ({signal:AbortSignal.timeout(8000)})
-        if ((await api('state',undefined,limit())).shown===before) await api('persona',{id:here,touch:true},limit())
-        unsettled = null
+        await settleRestore()
+        // Said once it is known, by the redraw that shows it.
+        if (current===turn) toast(t('samples.unknown'))
+      } else {
+        const snapshot = await read()
+        if (current!==turn) return
+        state = snapshot
+        dirty = false
       }
-      const snapshot = await api('state')
-      if (current!==turn) return
-      state = snapshot
     } catch {
+      // A later redraw has taken over, and reads for itself.
+      if (current!==turn) return
+      dirty = true
       main.innerHTML = `<section class="page-lead"><h1>${t('app.loadError.title')}</h1>
         <p>${t('app.loadError.text')}</p><button class="button primary" data-retry>${t('common.tryAgain')}</button></section>`
       return
@@ -420,15 +458,14 @@ function restoreSamples() {
         answered()
         return caughtUp('error.code.samples_changed')
       }
-      // Orbit's own refusals carry a code in words. A time limit that ran out, a lost connection
-      // or an error from something in between does not.
-      if(typeof err.code!=='string'){
+      // Only a refusal Orbit itself words is an answer. A time limit that ran out, a lost
+      // connection, a reply cut short or an error from something in between is not.
+      if(!(err.known && err.status<500)){
         // No answer from Orbit itself: the restore may have happened, or may still happen. That
         // is settled from what is saved, before this page draws or plays anything again.
-        unsettled={before,here}
+        unsettled={before}
         answered()
         await render()
-        if(!unsettled)toast(t('samples.unknown'))
         return
       }
       // Refused for a reason Orbit gave. Said inside the dialog if it is still there.

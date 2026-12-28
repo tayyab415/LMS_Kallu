@@ -361,7 +361,7 @@ async function batches(browser){
   // la-span: sections 0:32–1:41, 3:02–4:25 and 6:54–9:31 of a 9:59 lecture.
   await open(page,'la-span',32)
   const pause=async(count)=>{
-    await page.evaluate(()=>window.__video.dispatchEvent(new Event('pause')))
+    await page.evaluate(()=>{window.__video.paused=true;window.__video.dispatchEvent(new Event('pause'))})
     for(let i=0;i<50&&sent.length<count;i++)await sleep(100)
     await sleep(400)
   }
@@ -395,70 +395,80 @@ async function batches(browser){
   assert.deepEqual(sent.slice(6).map(r=>r.length),[100,50,0])
   assert.ok(numbers.every((n,i)=>Number.isInteger(n) && (!i || n>numbers[i-1])),numbers.join())
   assert.equal((await lesson(page,'la-span')).position,420)
-  // A watched part played again leaves no new stretch to send. The save still says the lesson
-  // played, so the time away is counted from now. A pause with nothing played says it did not.
+  // The stub says "play" the way a real player does: it is not paused while it says so. It is
+  // set back to paused straight after, so the save made every five seconds of play stays out
+  // of the counts below. The lesson still takes it as having played until the next save.
+  await page.evaluate(()=>{
+    const v=window.__video
+    window.__play=()=>{v.paused=false;v.dispatchEvent(new Event('play'));v.paused=true}
+    window.__pause=()=>{v.paused=true;v.dispatchEvent(new Event('pause'))}
+  })
+  const play=()=>page.evaluate(()=>window.__play())
+  const count=async n=>{for(let i=0;i<50&&sent.length<n;i++)await sleep(100);await sleep(400)}
+  // A lesson saves the moment it starts, so a page that is behind on its record hears of it
+  // before a stretch is watched. A watched part played again leaves no new stretch to send.
+  // That save and the pause after it both say the lesson played, so the time away is counted
+  // from the pause. A pause with nothing played since says it did not.
   assert.equal(playing[4],false)
-  await page.evaluate(()=>window.__video.dispatchEvent(new Event('play')))
-  await pause(10)
+  await play()
+  await count(10)
   assert.deepEqual([sent.length,sent.at(-1),playing.at(-1)],[10,[],true])
   await pause(11)
-  assert.deepEqual([sent.length,sent.at(-1),playing.at(-1)],[11,[],false])
+  assert.deepEqual([sent.length,sent.at(-1),playing.at(-1)],[11,[],true])
+  await pause(12)
+  assert.deepEqual([sent.length,sent.at(-1),playing.at(-1)],[12,[],false])
   // A long replay is saved while it is still playing. That save does not end the playing: the
   // pause after it has no new stretch either, and still says the lesson played since.
   await page.evaluate(()=>{window.__video.paused=false;window.__video.dispatchEvent(new Event('play'))})
-  for(let i=0;i<80&&sent.length<12;i++)await sleep(100)   // the save made every five seconds of play
-  assert.deepEqual([sent.length,sent.at(-1),playing.at(-1)],[12,[],true])
-  await page.evaluate(()=>{window.__video.paused=true})
-  await pause(13)
-  assert.deepEqual([sent.length,sent.at(-1),playing.at(-1)],[13,[],true])
-  await pause(14)
-  assert.deepEqual([sent.length,sent.at(-1),playing.at(-1)],[14,[],false])
-  // Every part of a long save says the same, and what a failed save said is said again.
-  await page.evaluate(()=>{
-    for(let i=0;i<150;i++)window.__stretches.push([553+i/4,553.1+i/4])
-    window.__video.dispatchEvent(new Event('play'))
-  })
-  failNext=true
+  await count(13)                                        // the save as it starts
+  for(let i=0;i<80&&sent.length<14;i++)await sleep(100)   // the save made every five seconds of play
+  assert.deepEqual([sent.length,sent.at(-1),playing.slice(12)],[14,[],[true,true]])
   await pause(15)
-  await pause(17)
-  assert.deepEqual([sent.slice(14).map(r=>r.length),playing.slice(14)],[[100,100,50],[true,true,true]])
+  assert.deepEqual([sent.length,sent.at(-1),playing.at(-1)],[15,[],true])
+  await pause(16)
+  assert.deepEqual([sent.length,sent.at(-1),playing.at(-1)],[16,[],false])
+  // Every part of a long save says the same, and what a failed save said is said again: the
+  // save after the failed one was made with nothing played since, and still says it played.
+  await play()
+  await count(17)
+  await page.evaluate(()=>{for(let i=0;i<150;i++)window.__stretches.push([553+i/4,553.1+i/4])})
+  failNext=true
+  await pause(18)
+  await pause(20)
+  assert.deepEqual([sent.slice(16).map(r=>r.length),playing.slice(16)],[[0,100,100,50],[true,true,true,true]])
   // A save that waits behind one that fails was made before the failure, when nothing had played
   // since. It is the next to leave, so it says what the failed one said.
-  await pause(18)
-  assert.deepEqual([sent.length,playing.at(-1)],[18,false])
-  await page.evaluate(()=>window.__video.dispatchEvent(new Event('play')))
-  failNext=true
-  await page.evaluate(()=>{for(let i=0;i<2;i++)window.__video.dispatchEvent(new Event('pause'))})
-  for(let i=0;i<50&&sent.length<20;i++)await sleep(100)
-  await sleep(400)
-  assert.deepEqual([sent.length,playing.slice(18)],[20,[true,true]])
-  // That word is said once. With three saves waiting, the first fails after a play, the second
-  // was made after another play and says so itself, and the third was made with nothing played:
-  // the second carries the failed one's word, and the third says nothing played.
   await pause(21)
   assert.deepEqual([sent.length,playing.at(-1)],[21,false])
+  await play()
+  await count(22)
+  failNext=true
+  await page.evaluate(()=>{for(let i=0;i<2;i++)window.__pause()})
+  await count(24)
+  assert.deepEqual([sent.length,playing.slice(21)],[24,[true,true,true]])
+  // That word is said once. With five saves waiting, the first is the start of a play and fails.
+  // The next three follow a play and say so themselves. The last was made with nothing played:
+  // the failed one's word has been said by then, and it says nothing played.
+  await pause(25)
+  assert.deepEqual([sent.length,playing.at(-1)],[25,false])
   failNext=true
   await page.evaluate(()=>{
-    const v=window.__video
-    v.dispatchEvent(new Event('play'));v.dispatchEvent(new Event('pause'))
-    v.dispatchEvent(new Event('play'));v.dispatchEvent(new Event('pause'))
-    v.dispatchEvent(new Event('pause'))
+    window.__play();window.__pause()
+    window.__play();window.__pause()
+    window.__pause()
   })
-  for(let i=0;i<50&&sent.length<24;i++)await sleep(100)
-  await sleep(400)
-  assert.deepEqual([sent.length,playing.slice(21)],[24,[true,true,false]])
-  // A newly watched stretch is listed by the save made after it and by the idle save made while
-  // that one is on its way. Sent twice, the second would read as watched at the later time. Only
-  // the first sends it.
+  await count(30)
+  assert.deepEqual([sent.length,playing.slice(25)],[30,[true,true,true,true,false]])
+  // A newly watched stretch is listed by the save made as the lesson starts and by the two
+  // made while that one is on its way. Sent again, it would read as watched at the later time.
+  // Only the first sends it.
   await page.evaluate(()=>{
-    const v=window.__video
     window.__stretches.push([595,596])
-    v.dispatchEvent(new Event('play'));v.dispatchEvent(new Event('pause'))
-    v.dispatchEvent(new Event('pause'))
+    window.__play();window.__pause()
+    window.__pause()
   })
-  for(let i=0;i<50&&sent.length<26;i++)await sleep(100)
-  await sleep(400)
-  assert.deepEqual([sent.length,sent.slice(24),playing.slice(24)],[26,[[[595,596]],[]],[true,false]])
+  await count(33)
+  assert.deepEqual([sent.length,sent.slice(30),playing.slice(30)],[33,[[[595,596]],[],[]],[true,true,false]])
   step(`230 played stretches reach the server in saves of 100, 100 and 30 after a failed save (${saved.seconds}s counted)`)
   await page.context().close()
 }

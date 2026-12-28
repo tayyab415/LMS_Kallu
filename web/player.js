@@ -750,7 +750,10 @@ export function mountPlayer(root,state,id,autoplay,updateState,section=null,star
     startAt:start ?? lesson.chapters[section]?.start ?? (external && !lesson.position && !lesson.seconds?lesson.chapters[0].start:undefined),
     locked:()=>held,
     // A play that gets past the controls of a held film, by a media key say, is stopped at once.
-    onPlay:()=>{if(held){video.pause();return} playing=true;updateTime(video.currentTime)},
+    // Each time the film starts, one save goes at once. If another tab has replaced this record,
+    // the page hears of it now and not after a watched stretch. And a restore read before this
+    // moment and still on its way is refused, so it cannot land under the stretch about to play.
+    onPlay:()=>{if(held){video.pause();return} playing=true;updateTime(video.currentTime);save()},
     onPause:()=>updateTime(video.currentTime)})
   const captions=lecture && $('track',video)
   if(captions){

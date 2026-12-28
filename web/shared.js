@@ -100,7 +100,8 @@ export async function api(path, payload, options={}) {
     ...(payload === undefined ? {} : {method:'POST', body:JSON.stringify(payload)}),
     headers, ...options,
   })
-  const data = await response.json().catch(() => ({}))
+  let data = {}, unread = false
+  try { data = await response.json() } catch { unread = true }
   if (!response.ok) {
     // The server names each refusal with a code; the words come from the page's language.
     const key = ['staff.error.','error.code.'].map(k => k+data.code).find(k => t(k) !== k)
@@ -108,6 +109,9 @@ export async function api(path, payload, options={}) {
     throw Object.assign(new Error(key ? t(key, data) : data.error || t('error.save')),
       {status:response.status, code:data.code, wait:data.wait, known:Boolean(key)})
   }
+  // A reply that says it worked but was cut short, or ran out of time on the way, is not an
+  // answer: what it held is unknown, and an empty one must not be taken for what is saved.
+  if (unread || data === null || typeof data !== 'object') throw Object.assign(new Error(t('error.save')), {status:response.status})
   return data
 }
 
