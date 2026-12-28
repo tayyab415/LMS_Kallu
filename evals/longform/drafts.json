@@ -1,0 +1,641 @@
+{
+  "mit-geometry": {
+    "summary": "Follow a system of equations from two intersecting lines to a question about which targets its columns can reach.",
+    "sections": [
+      {
+        "start": 0,
+        "title": "Read a system as Ax = b",
+        "text": "The coefficients form a matrix A. The unknowns go into a vector x and the numbers on the right form b.",
+        "quote": [
+          221.05,
+          229.44
+        ],
+        "quiz": {
+          "question": "If you change only the numbers to the right of the equals signs, what changes in the written problem?",
+          "choices": [
+            "The coefficients in A",
+            "The target vector b",
+            "The number of unknowns"
+          ],
+          "answer": 1,
+          "explanation": "The right sides form b. Changing them leaves the coefficients and the number of variables alone, even if the solution changes."
+        },
+        "steps": [
+          "Circle the coefficients on the left of each equation.",
+          "One row of A collects the coefficients from one equation. The target for that row goes in b.",
+          "Change the second target from 3 to 5. Which entry of b did you edit?"
+        ]
+      },
+      {
+        "start": 260.94,
+        "title": "Where the two lines meet",
+        "text": "Each line contains every point that satisfies one equation. Their crossing gives a pair that passes both tests.",
+        "quote": [
+          516.27,
+          517.69
+        ],
+        "quiz": {
+          "question": "One line contains (0, 0) and (1, 2). The other contains (1, 2) and (−1, 1). Which given point solves the system?",
+          "choices": [
+            "(0, 0)",
+            "(−1, 1)",
+            "(1, 2)"
+          ],
+          "answer": 2,
+          "explanation": "Only (1, 2) appears on both lines. The origin passes just the first test and (−1, 1) passes just the second."
+        },
+        "steps": [
+          "Trace each equation as a line in the same plane.",
+          "A point on one line solves one equation. At the crossing the same coordinates solve both.",
+          "Substitute x = 1 and y = 2 into 2x − y and −x + 2y. Check for 0 and 3."
+        ]
+      },
+      {
+        "start": 519.679,
+        "title": "Build the target from columns",
+        "text": "The two entries of the unknown vector become weights. Scale each column by its weight and add the results.",
+        "quote": [
+          615.01,
+          617.47
+        ],
+        "quiz": {
+          "question": "With columns u and v, what does the input (3, 2) produce?",
+          "choices": [
+            "3u + 2v",
+            "2u + 3v",
+            "3u + 3v"
+          ],
+          "answer": 0,
+          "explanation": "The first input scales u and the second scales v. Swapping the weights reverses their roles, while using 3 twice ignores the second input."
+        },
+        "steps": [
+          "Read down each column to find one vector.",
+          "Each unknown multiplies its whole column, so changing one weight affects every row.",
+          "Write the result for weights (0, 1). Which vector remains?"
+        ]
+      },
+      {
+        "start": 699.471,
+        "title": "Add arrows to reach a point",
+        "text": "One copy of the first column and two copies of the second reach the target (0, 3). Varying the two weights lets these columns reach the entire plane.",
+        "quote": [
+          814.81,
+          814.81
+        ],
+        "quiz": {
+          "question": "Start at (0, 0). Move by (2, −1) once and by (−1, 2) twice. Where do you finish?",
+          "choices": [
+            "(1, 1)",
+            "(0, 3)",
+            "(3, 0)"
+          ],
+          "answer": 1,
+          "explanation": "The horizontal moves cancel and the vertical moves sum to 3. One copy of each stops at (1, 1), and (3, 0) swaps the final coordinates."
+        },
+        "steps": [
+          "Place the tail of each new arrow at the previous tip.",
+          "Two steps left cancel the first two steps right. The two upward moves outweigh the initial drop.",
+          "Remove the last arrow and calculate the new endpoint."
+        ]
+      },
+      {
+        "start": 927.22,
+        "title": "Set up three unknowns",
+        "text": "Three equations in x, y and z give three rows with three coefficient slots each. A missing variable keeps its place with a zero.",
+        "quote": [
+          1028.53,
+          1031.05
+        ],
+        "quiz": {
+          "question": "The last equation is −3y + 4z = 4. With columns ordered x, y, z, which row belongs in A?",
+          "choices": [
+            "(−3, 4, 4)",
+            "(0, −3, 4)",
+            "(−3, 4, 0)"
+          ],
+          "answer": 1,
+          "explanation": "The x coefficient is zero. The first option includes the target in A, and the last puts the zero in the z slot."
+        },
+        "steps": [
+          "Label the columns x, y and z before entering any numbers.",
+          "Each slot has a fixed meaning even when a term is missing.",
+          "Read (0, −3, 4) back as an expression in x, y and z."
+        ]
+      },
+      {
+        "start": 1051.429,
+        "title": "Three planes, one solution",
+        "text": "In three dimensions each nontrivial equation describes a plane. In this example two planes meet along a line and the third cuts that line at one point.",
+        "quote": [
+          1268.1,
+          1268.1
+        ],
+        "quiz": {
+          "question": "The first two planes meet along a line. A third crosses it at just one point. What satisfies all three equations?",
+          "choices": [
+            "The entire line",
+            "Every point of the third plane",
+            "Only the crossing point"
+          ],
+          "answer": 2,
+          "explanation": "The line passes two tests. The third plane passes one by definition. Only the crossing point belongs to all three."
+        },
+        "steps": [
+          "Picture two sheets meeting along a crease.",
+          "A third sheet cuts the crease. Any point away from that cut fails at least one equation.",
+          "Trace the crease and stop exactly where it passes through the third sheet."
+        ]
+      },
+      {
+        "start": 1319.34,
+        "title": "Spot a column that already fits",
+        "text": "When the target equals one column, its weight can be one while the others are zero. Changing the target changes the weights needed.",
+        "quote": [
+          1507.6,
+          1509.87
+        ],
+        "quiz": {
+          "question": "Suppose b equals the third column. Which weights always reproduce it?",
+          "choices": [
+            "(0, 0, 1)",
+            "(1, 1, 0)",
+            "(0, 1, 0)"
+          ],
+          "answer": 0,
+          "explanation": "The last weight selects column three. The other choices give the sum of the first two columns or just column two, neither of which is guaranteed to match."
+        },
+        "steps": [
+          "Compare the target with the columns one by one.",
+          "A zero weight removes a column. A weight of one keeps it unchanged.",
+          "Now make the target the first two columns added together. Write the three weights."
+        ]
+      },
+      {
+        "start": 1668.73,
+        "title": "Can every target be reached?",
+        "text": "Three columns in a single plane through the origin cannot reach a target off the plane. A square matrix with that restriction is singular.",
+        "quote": [
+          1866.37,
+          1872.31
+        ],
+        "quiz": {
+          "question": "All three columns lie in the same plane through the origin. Which target is impossible to make?",
+          "choices": [
+            "The zero vector",
+            "Twice column one",
+            "A vector outside that plane"
+          ],
+          "answer": 2,
+          "explanation": "Scaling and adding stay in the plane. All zero weights give zero and a weight of two doubles a column, but no weights reach outside."
+        },
+        "steps": [
+          "Imagine each arrow lying flat on a tabletop through the origin.",
+          "Lengthening an arrow or joining two arrows never lifts the tip off the table.",
+          "Point to a target above the table. What direction is missing?"
+        ]
+      },
+      {
+        "start": 1942.511,
+        "title": "A repeated direction in nine dimensions",
+        "text": "A duplicate column gives another weight for a direction already available. Nine columns with a duplicate cannot cover nine independent directions.",
+        "quote": [
+          2040.75,
+          2049.02
+        ],
+        "quiz": {
+          "question": "In a nine-by-nine matrix, column nine repeats column eight. What happens to the set of reachable targets when you drop column nine?",
+          "choices": [
+            "It stays the same",
+            "It loses exactly one direction",
+            "It gains a direction"
+          ],
+          "answer": 0,
+          "explanation": "The two weights can be added on column eight. Dropping the duplicate loses no direction and cannot create a new one."
+        },
+        "steps": [
+          "Call the repeated vector v and its two weights a and b.",
+          "The contributions av and bv add to (a + b)v. One copy can do the same work.",
+          "Replace weights 2 and 5 by a single weight on the retained column."
+        ]
+      },
+      {
+        "start": 2133.16,
+        "title": "Multiply by columns or by rows",
+        "text": "Column combinations and row dot products compute the same matrix–vector product. One builds the whole result from scaled vectors and the other computes each entry in turn.",
+        "quote": [
+          2214.72,
+          2217.98
+        ],
+        "quiz": {
+          "question": "For columns (2, 1) and (5, 3), what is the product with the vector (1, 2)?",
+          "choices": [
+            "(7, 4)",
+            "(12, 7)",
+            "(9, 5)"
+          ],
+          "answer": 1,
+          "explanation": "Add (2, 1) and twice (5, 3). Adding without scaling yields (7, 4), and doubling the first column instead gives (9, 5)."
+        },
+        "steps": [
+          "Multiply both entries of the second column by two.",
+          "Add matching coordinates to get (12, 7). The first row gives the same 2 × 1 + 5 × 2.",
+          "Check the second row separately using 1 × 1 + 3 × 2."
+        ]
+      }
+    ]
+  },
+  "nptel-loops": {
+    "summary": "Choose a loop by tracing when a condition is tested, what changes on each pass and how the repetition ends.",
+    "sections": [
+      {
+        "start": 0,
+        "title": "Count repetitions with for",
+        "text": "A counter can track a known number of repetitions. A for loop groups the starting value, continuation test and update.",
+        "quote": [
+          122.7,
+          122.7
+        ],
+        "quiz": {
+          "question": "A counter starts at 1 and increases by 1 after each pass. Which test gives exactly 20 passes?",
+          "choices": [
+            "i < 20",
+            "i <= 20",
+            "i == 20"
+          ],
+          "answer": 1,
+          "explanation": "The values 1 through 20 give 20 passes. A strict less-than stops at 19 and equality fails immediately at 1."
+        },
+        "steps": [
+          "Write 1 above the first pass and 20 above the last.",
+          "The loop checks before each pass. Its test must include both endpoints.",
+          "Test 20 and 21 separately to confirm where the loop stops."
+        ]
+      },
+      {
+        "start": 259.1,
+        "title": "Keep the count and the value separate",
+        "text": "One counter counts twenty passes. A second variable supplies the odd numbers, increasing by two each time. Comparisons can also be joined into a single test.",
+        "quote": [
+          334.4,
+          341.1
+        ],
+        "quiz": {
+          "question": "The loop has added 1, 3 and 5. Which update gives the next odd number without skipping one?",
+          "choices": [
+            "Add 1 to the last value",
+            "Double the last value",
+            "Add 2 to the last value"
+          ],
+          "answer": 2,
+          "explanation": "Adding 2 gives 7. Adding 1 gives 6 and doubling gives 10, both even. The pass counter advances separately."
+        },
+        "steps": [
+          "Write a row for pass numbers 1, 2, 3 and a second row for values 1, 3, 5.",
+          "The first row counts passes. The other moves between consecutive odd numbers.",
+          "Extend both rows by one cell and calculate the new sum."
+        ]
+      },
+      {
+        "start": 566.9,
+        "title": "Nest loops for triangular numbers",
+        "text": "The inner loop adds all integers from 1 through the requested number. The outer loop handles repeated requests, starting a fresh sum each time.",
+        "quote": [
+          698.7,
+          702.6
+        ],
+        "quiz": {
+          "question": "Five people each request a triangular number. The first enters 4. How many additions should the inner loop make for that request?",
+          "choices": [
+            "4",
+            "5",
+            "10"
+          ],
+          "answer": 0,
+          "explanation": "Four terms give 1 + 2 + 3 + 4 = 10. Five counts requests and ten is the first sum, not a count of additions to the accumulator."
+        },
+        "steps": [
+          "Separate the five requests from the number each person enters.",
+          "The outer counter tracks people. The inner counter runs up to the current input.",
+          "For the next request, reset the sum to zero and trace an input of 2."
+        ]
+      },
+      {
+        "start": 813.4,
+        "title": "Make a while condition change",
+        "text": "A while loop tests before it runs the body. A counter that stays at one keeps passing a test against five.",
+        "quote": [
+          909.9,
+          909.9
+        ],
+        "quiz": {
+          "question": "The code starts count at 1 and prints it while count <= 5. The increment is missing. What happens?",
+          "choices": [
+            "It prints 1 through 5",
+            "It prints 1 just once",
+            "It keeps printing 1"
+          ],
+          "answer": 2,
+          "explanation": "Printing leaves count unchanged. The test stays true after the first pass, so there is neither a new number nor a reason to stop."
+        },
+        "steps": [
+          "Check whether 1 is at most 5 before entering the loop.",
+          "After printing, check the value again. It is still 1 unless the program changes it.",
+          "Add count++ after the print and find the first value that fails the test."
+        ]
+      },
+      {
+        "start": 946,
+        "title": "Stop Euclid’s algorithm at zero",
+        "text": "Each pass replaces the pair with the divisor and the remainder. A zero remainder leaves the greatest common divisor in the other variable.",
+        "quote": [
+          1170.7,
+          1170.7
+        ],
+        "quiz": {
+          "question": "Starting with (28, 12), the next pair is (12, 4), then (4, 0). What should the program report?",
+          "choices": [
+            "0",
+            "4",
+            "12"
+          ],
+          "answer": 1,
+          "explanation": "Zero signals the end. The last nonzero divisor is 4. The earlier divisor 12 left a remainder, so it cannot divide both inputs."
+        },
+        "steps": [
+          "Compute 28 modulo 12 and keep the remainder 4.",
+          "The next division is exact. Its divisor is the common factor the loop has isolated.",
+          "Trace (18, 12) until the second entry is zero and report the first."
+        ]
+      },
+      {
+        "start": 1236.1,
+        "title": "Reverse digits one at a time",
+        "text": "Modulo ten extracts the last digit. Append it to the result, then use integer division by ten to remove it from the input.",
+        "quote": [
+          1285.3,
+          1290.7
+        ],
+        "quiz": {
+          "question": "The reversed part is 24 and the next extracted digit is 3. What should the new result be?",
+          "choices": [
+            "243",
+            "27",
+            "324"
+          ],
+          "answer": 0,
+          "explanation": "Multiplying 24 by ten makes a place for 3. Simple addition gives 27, while 324 puts the digit at the wrong end."
+        },
+        "steps": [
+          "Set aside the rightmost digit with a remainder operation.",
+          "Shift the partial result one decimal place left and fill the open place with that digit.",
+          "Start with 342 and an empty result. Track the input and result after each division."
+        ],
+        "excerpt": [
+          77,
+          175
+        ]
+      },
+      {
+        "start": 1504.1,
+        "title": "Read first with do-while",
+        "text": "A do-while loop runs its body before its first test. This order lets the program collect an input before deciding whether to ask again.",
+        "quote": [
+          1543,
+          1549.6
+        ],
+        "quiz": {
+          "question": "An input prompt is inside a do-while body. The first continuation test is false. How many times has the prompt appeared?",
+          "choices": [
+            "Zero times",
+            "Once",
+            "Twice"
+          ],
+          "answer": 1,
+          "explanation": "The first prompt precedes the test, ruling out zero. A false test ends the loop before a second prompt."
+        },
+        "steps": [
+          "Locate the code that reads the first value.",
+          "The condition depends on that value and comes after the read. It controls another pass.",
+          "Trace one accepted input and count the prompts before the loop ends."
+        ]
+      },
+      {
+        "start": 1732.6,
+        "title": "Choose a loop by its first test",
+        "text": "Use a counter for a known number of passes. When the count is unknown, decide whether a first pass must happen before the condition is tested.",
+        "quote": [
+          1811.1,
+          1817.7
+        ],
+        "quiz": {
+          "question": "A task may need zero passes and its count is unknown. Which structure matches that requirement most directly?",
+          "choices": [
+            "A do-while that starts with the task",
+            "A for loop fixed at five passes",
+            "A while that checks before the task"
+          ],
+          "answer": 2,
+          "explanation": "A while test can reject the first pass. The do-while runs once even on failure and the fixed loop assumes five passes."
+        },
+        "steps": [
+          "Imagine the task is already complete when the program starts.",
+          "A test before the body can skip it entirely. A test after the body comes too late.",
+          "Change the requirement to at least one pass. Which loop would you choose now?"
+        ]
+      }
+    ]
+  },
+  "nptel-recursion": {
+    "summary": "Trace the calls that compute a factorial, see how the stack preserves unfinished work and reuse smaller powers to reduce multiplication.",
+    "sections": [
+      {
+        "start": 0,
+        "title": "Give factorial a stopping point",
+        "text": "For positive integers, factorial can be expressed using the previous factorial. The function returns one directly at n = 1. Large results can still exceed a C integer’s range.",
+        "quote": [
+          278.8,
+          285
+        ],
+        "quiz": {
+          "question": "Which branch stops the lecture’s positive-input factorial routine at n = 1?",
+          "choices": [
+            "Return 1 immediately",
+            "Call fact(1) again",
+            "Return 1 × fact(0)"
+          ],
+          "answer": 0,
+          "explanation": "Returning 1 needs no further call. Calling fact(1) repeats the same input, while calling fact(0) passes the specified stopping point."
+        },
+        "steps": [
+          "Expand 3! as 3 times 2!, then 2! as 2 times 1!.",
+          "The last value is already known. The code must return it directly to stop descending.",
+          "Point to the first return in a trace starting at n = 2."
+        ],
+        "excerpt": [
+          10,
+          71
+        ]
+      },
+      {
+        "start": 324.6,
+        "title": "Resume unfinished multiplications",
+        "text": "Each factorial call waits for a smaller factorial to return. The products finish in reverse order as control returns to each caller.",
+        "quote": [
+          423,
+          423
+        ],
+        "quiz": {
+          "question": "The call for 4! has just received 6 from the call for 3!. What does it return?",
+          "choices": [
+            "6",
+            "10",
+            "24"
+          ],
+          "answer": 2,
+          "explanation": "The waiting call still owes a multiplication by 4. Returning 6 skips it and adding 4 gives 10 instead of the required product."
+        },
+        "steps": [
+          "Mark the factor 4 as waiting while the smaller call runs.",
+          "The returned 6 replaces the expression for 3!, leaving 4 × 6.",
+          "Trace the next larger case. Which multiplication waits for 24?"
+        ]
+      },
+      {
+        "start": 663.6,
+        "title": "Keep each call’s state on the stack",
+        "text": "Every call gets its own activation record with its parameters and local variables. Returning removes that record and lets the caller continue with its own values.",
+        "quote": [
+          722,
+          722
+        ],
+        "quiz": {
+          "question": "When fact(3) calls fact(2), where does the caller’s value 3 remain?",
+          "choices": [
+            "In one shared variable overwritten by 2",
+            "In the waiting caller’s stack record",
+            "Only in the final return value"
+          ],
+          "answer": 1,
+          "explanation": "The caller retains its record while a new record holds 2. A shared overwritten value would lose 3, and no final result exists yet."
+        },
+        "steps": [
+          "Draw one box for the call with n = 3 and another above it for n = 2.",
+          "Each box owns its own n. Removing the upper box exposes the saved 3 again.",
+          "Draw the next call and cross out only the record that finishes first."
+        ]
+      },
+      {
+        "start": 962.1,
+        "title": "Split an odd exponent",
+        "text": "To build the thirteenth power, find the sixth power once and square it. One extra factor of the base accounts for the odd exponent.",
+        "quote": [
+          1130.1,
+          1130.1
+        ],
+        "quiz": {
+          "question": "If p is 3 to the sixth power, which expression gives 3 to the thirteenth?",
+          "choices": [
+            "p × p",
+            "p × p × 3",
+            "p × 3"
+          ],
+          "answer": 1,
+          "explanation": "The two copies contribute six factors each. Squaring alone gives twelve factors and p × 3 gives seven. One more factor after squaring makes thirteen."
+        },
+        "steps": [
+          "Split 13 into 6 + 6 + 1.",
+          "The two equal parts need the same value. Compute it once and use it twice.",
+          "Split 11 the same way. Which smaller power do you need?"
+        ],
+        "excerpt": [
+          7,
+          57
+        ]
+      },
+      {
+        "start": 1303.8,
+        "title": "Count the work you save",
+        "text": "Reuse each computed power in both positions of a square. Building powers 3, 6 and 13 from exponent 1 takes two, one and two multiplications respectively.",
+        "quote": [
+          1487.8,
+          1487.8
+        ],
+        "quiz": {
+          "question": "You already have 3 cubed stored as 27. How many new multiplications produce the sixth power?",
+          "choices": [
+            "One",
+            "Two",
+            "Six"
+          ],
+          "answer": 0,
+          "explanation": "Multiplying 27 by itself takes one operation. Reading the same value twice costs no second multiplication, and six counts factors in the expanded power."
+        },
+        "steps": [
+          "Write 27 once and draw two arrows from it to the inputs of a multiplication.",
+          "Both inputs are ready. Their product is 729, so no extra recursive call is needed.",
+          "Count the two further products needed to turn 729 into the thirteenth power of 3."
+        ],
+        "excerpt": [
+          14,
+          89
+        ]
+      },
+      {
+        "start": 1568.7,
+        "title": "Translate the split into C",
+        "text": "Integer division supplies the smaller exponent. The function squares the returned value and uses one extra base factor for an odd exponent.",
+        "quote": [
+          1655.1,
+          1655.1
+        ],
+        "quiz": {
+          "question": "For positive integer n = 13, what exponent goes into the next call to power(base, n / 2)?",
+          "choices": [
+            "6.5",
+            "7",
+            "6"
+          ],
+          "answer": 2,
+          "explanation": "Integer division discards the fractional part. It neither preserves 6.5 nor rounds to 7. The odd branch handles the leftover factor later."
+        },
+        "steps": [
+          "Identify the integer parameters before evaluating 13 / 2.",
+          "The quotient is 6 and the remainder is 1. They determine the smaller call and the extra factor separately.",
+          "Trace n = 12 and compare the smaller call and the final multiplication."
+        ],
+        "excerpt": [
+          47,
+          75
+        ]
+      },
+      {
+        "start": 1775.1,
+        "title": "Check that recursion ends",
+        "text": "A recursive rule needs a reachable case that returns without another call. Trace a small input to check that every step moves toward that case.",
+        "quote": [
+          1860.3,
+          1860.3
+        ],
+        "quiz": {
+          "question": "A function calls itself on n − 1 until n reaches 1. What must the branch for 1 do?",
+          "choices": [
+            "Call itself again with 1",
+            "Return a known result without another call",
+            "Continue to n − 1 before returning"
+          ],
+          "answer": 1,
+          "explanation": "The stopping branch must finish immediately. Repeating 1 never changes the input and descending again steps past the intended base case."
+        },
+        "steps": [
+          "Circle the branch that handles the smallest intended input.",
+          "If that branch also makes a recursive call, the chain has no stopping point at that input.",
+          "Trace 3, 2, 1 and mark where the first result should travel back."
+        ],
+        "excerpt": [
+          21,
+          83
+        ]
+      }
+    ]
+  }
+}

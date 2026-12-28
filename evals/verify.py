@@ -73,7 +73,10 @@ def main():
     checks = SAVED + (CACHED if args.cached else ())
     failed = []
     env = dict(os.environ, OMP_NUM_THREADS="1", OPENBLAS_NUM_THREADS="1",
-               VECLIB_MAXIMUM_THREADS="1", TOKENIZERS_PARALLELISM="false")
+               VECLIB_MAXIMUM_THREADS="1", TOKENIZERS_PARALLELISM="false",
+               # These receipts were recorded for the six film courses. The two lecture
+               # courses have their own checks: tests/test_lectures.py and evals/lectures.
+               ORBIT_LECTURES="off")
     for key in ("OPENAI_API_KEY","SARVAM_API_KEY","PYTHONOPTIMIZE"):
         env.pop(key, None)
     for name in checks:

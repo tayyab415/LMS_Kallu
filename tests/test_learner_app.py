@@ -91,8 +91,10 @@ class LearnerTests(unittest.TestCase):
                     if kind=="explain":
                         for j,s in enumerate(out["steps"]):
                             self.assertEqual(len(clips.card(j,s)),448*648*3)
-                self.assertEqual(ch["start"],l["chapters"][i-1]["end"] if i else 0)
-            self.assertEqual(l["duration"],l["chapters"][-1]["end"])
+                if not learner.external(l):
+                    self.assertEqual(ch["start"],l["chapters"][i-1]["end"] if i else 0)
+            if not learner.external(l):
+                self.assertEqual(l["duration"],l["chapters"][-1]["end"])
 
     def test_answer_condition_and_budget(self):
         d=learner.new_record(False)
@@ -229,11 +231,12 @@ class AppTests(unittest.TestCase):
     def test_entry_does_not_give_away_answers(self):
         questions=self.client.get('/api/entry/weather').json
         self.assertEqual(len(questions),3)
-        self.assertEqual(set(questions[0]),{"id","title","question","choices"})
+        self.assertEqual(set(questions[0]),{"id","title","question","choices","stamp"})
         self.assertEqual(self.client.post("/api/path",json=dict(course="weather",answers={"phases":1})).status_code,400)
         first=questions[0]["id"]
         answer=LESSONS[first]["diagnostic"]["answer"]
-        r=self.client.post("/api/path",json=dict(course="weather",budget=30,answers={first:answer})).json
+        r=self.client.post("/api/path",json=dict(course="weather",budget=30,answers={first:answer},
+                                                 seen={first:questions[0]["stamp"]})).json
         self.assertTrue(r["results"][0]["correct"])
         c=next(c for c in r["state"]["courses"] if c["id"]=="weather")
         self.assertTrue(c["enrolled"])
@@ -355,8 +358,9 @@ class AppTests(unittest.TestCase):
 
     def test_repeated_entry_results_do_not_erase_a_miss(self):
         answer=LESSONS["phases"]["diagnostic"]["answer"]
+        seen={q["id"]:q["stamp"] for q in self.client.get("/api/entry/sky").json}
         def enter(option):
-            return self.client.post("/api/path",json=dict(course="sky",answers={"phases":option})).json
+            return self.client.post("/api/path",json=dict(course="sky",answers={"phases":option},seen=seen)).json
         self.assertTrue(enter((answer+1)%3)["results"][0]["counts"])
         repeated=enter(answer)
         self.assertFalse(repeated["results"][0]["counts"])

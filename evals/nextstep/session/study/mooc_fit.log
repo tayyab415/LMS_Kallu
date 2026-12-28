@@ -1,0 +1,59 @@
+shipped on selection half {'n': 20587, 'mrr': 0.6415281463687004, 'hit1': 9714, 'hit3': 15984, 'hit10': 19361, 'recall10': 0.9404478554427551}
+strict|W16|train|300 0.63892 0.94259 d_mrr -0.0026
+strict|W16|train|600 0.63398 0.94225 d_mrr -0.00755
+strict|W16|train|900 0.63018 0.94239 d_mrr -0.01135
+  fit+score 208 s
+strict|W16|train+early-validation|300 0.64305 0.9421 d_mrr 0.00152
+strict|W16|train+early-validation|600 0.63999 0.94297 d_mrr -0.00154
+strict|W16|train+early-validation|900 0.63994 0.9422 d_mrr -0.00159
+  fit+score 205 s
+strict|W24|train|300 0.64018 0.94866 d_mrr -0.00134
+strict|W24|train|600 0.63547 0.94973 d_mrr -0.00605
+strict|W24|train|900 0.63357 0.94973 d_mrr -0.00796
+  fit+score 133 s
+strict|W24|train+early-validation|300 0.64639 0.94924 d_mrr 0.00486
+strict|W24|train+early-validation|600 0.64491 0.95016 d_mrr 0.00338
+strict|W24|train+early-validation|900 0.64211 0.94982 d_mrr 0.00058
+  fit+score 93 s
+session|W16|train|300 0.66756 0.94312 d_mrr 0.02603
+session|W16|train|600 0.6654 0.94297 d_mrr 0.02387
+session|W16|train|900 0.66439 0.94263 d_mrr 0.02286
+  fit+score 60 s
+session|W16|train+early-validation|300 0.67263 0.94288 d_mrr 0.0311
+session|W16|train+early-validation|600 0.67271 0.94395 d_mrr 0.03118
+session|W16|train+early-validation|900 0.67219 0.94317 d_mrr 0.03067
+  fit+score 68 s
+session|W24|train|300 0.67288 0.95055 d_mrr 0.03135
+session|W24|train|600 0.66893 0.95099 d_mrr 0.0274
+session|W24|train|900 0.66636 0.95016 d_mrr 0.02484
+  fit+score 72 s
+session|W24|train+early-validation|300 0.67563 0.95007 d_mrr 0.0341
+session|W24|train+early-validation|600 0.67486 0.95026 d_mrr 0.03333
+session|W24|train+early-validation|900 0.67526 0.95104 d_mrr 0.03374
+  fit+score 87 s
+{
+  "strict": {
+    "width": 24,
+    "fitted_on": "train+early-validation",
+    "rounds": 300,
+    "columns": 56,
+    "selection": {
+      "mrr": 0.6463856370530625,
+      "recall10": 0.949239811531549
+    },
+    "model": "mooc_strict.txt",
+    "model_sha256": "e1539f68c77123b9ccca8266d7f29dbbb9d320b56174ba86c50083dcd5900ad1"
+  },
+  "session": {
+    "width": 24,
+    "fitted_on": "train+early-validation",
+    "rounds": 300,
+    "columns": 66,
+    "selection": {
+      "mrr": 0.6756300953659043,
+      "recall10": 0.9500655753630932
+    },
+    "model": "mooc_session.txt",
+    "model_sha256": "910b1fbad6b68091eda83865ec0cb1982d42808488618ea8db396c7f8048672c"
+  }
+}

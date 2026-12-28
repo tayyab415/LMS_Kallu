@@ -1,0 +1,189 @@
+"""A second look at the first choices, knowing roughly how long the learner has been away.
+
+The first ranker (pace.py) never reads the time of the visit it is predicting. This one reads
+one coarse fact a dashboard has when it draws: the time since the learner's last visit, in five
+bands (under 10 minutes, under 1 hour, under 8 hours, under 3 days, longer). It reorders only
+the first WIDTH items of the first ranker's order. Everything else it reads is past visits.
+
+Standard library only. The study behind it is described in the next-step session README.
+"""
+from array import array
+from collections import Counter, defaultdict, deque
+
+from .pace import GroupPace
+from .sequence import tree_score
+
+WIDTH = 24
+
+RETURN_EDGES = (600, 3600, 8 * 3600, 3 * 86400)
+SITTING = 1800
+# The 20 shipped columns the exported trees split on most often (counted from content/pace.json).
+KEEP = [0, 111, 42, 46, 47, 41, 29, 95, 26, 101, 17, 44, 87, 43, 23, 48, 62, 103, 110, 35]
+PER_ITEM, SHARED, SESSION = 26, 9, 10
+STRICT_COLUMNS = 1 + len(KEEP) + PER_ITEM + SHARED
+ALL_COLUMNS = STRICT_COLUMNS + SESSION
+
+
+def return_bucket(gap):
+    return sum(gap >= edge for edge in RETURN_EDGES)
+
+
+class Session(GroupPace):
+    """GroupPace plus the counts the second look reads. Updated only with completed visits."""
+
+    def __init__(self):
+        super().__init__()
+        self.windows = [(deque(), Counter(), Counter(), 500), (deque(), Counter(), Counter(), 10000)]
+        self.first_rank = {}
+        self.disc = defaultdict(Counter)
+        self.disc2 = defaultdict(Counter)
+        self.disc_n = Counter()
+        self.disc_pos = Counter()
+        self.disc_recent = Counter()
+        self.disc_window = deque()
+        self.sitting_start = defaultdict(Counter)
+        self.sitting_next = defaultdict(Counter)
+        self.ret = defaultdict(Counter)
+        self.disc_ret = defaultdict(Counter)
+        self.ret_total = Counter()
+        self.ret_resume = Counter()
+        self.ret_new = Counter()
+
+    def update(self, h, times, item, timestamp):
+        super().update(h, times, item, timestamp)
+        last = h[-1] if h else None
+        for window, count, pairs, size in self.windows:
+            window.append((last, item))
+            count[item] += 1
+            pairs[last, item] += 1
+            if len(window) > size:
+                old = window.popleft()
+                count[old[1]] -= 1
+                pairs[old] -= 1
+        self.first_rank.setdefault(item, len(self.first_rank))
+        new = item not in h
+        found = list(dict.fromkeys(h)) if new else None
+        if new:
+            self.disc[found[-1] if found else None][item] += 1
+            if len(found) > 1:
+                self.disc2[found[-2], found[-1]][item] += 1
+            self.disc_n[item] += 1
+            self.disc_pos[item] += len(found)
+            self.disc_window.append(item)
+            self.disc_recent[item] += 1
+            if len(self.disc_window) > 1000:
+                self.disc_recent[self.disc_window.popleft()] -= 1
+        if h:
+            gap = timestamp - times[-1]
+            (self.sitting_start if gap > SITTING else self.sitting_next)[last][item] += 1
+            rb = return_bucket(gap)
+            self.ret[last, rb][item] += 1
+            self.ret_total[rb] += 1
+            self.ret_resume[rb] += item == last
+            self.ret_new[rb] += new
+            if new:
+                self.disc_ret[found[-1], rb][item] += 1
+
+    def _place(self, item):
+        return self.disc_pos[item] / self.disc_n[item] if self.disc_n[item] else -1.
+
+    def extra(self, h, t, order, width, clock):
+        """New columns for order[:width]: PER_ITEM + SHARED past-only, then SESSION."""
+        items = order[:width]
+        n = len(h)
+        last = h[-1] if h else None
+        visits = Counter(h)
+        found = list(visits)
+        newest = found[-1] if found else None
+        before = found[-2] if len(found) > 1 else None
+        first = {}
+        for j, x in enumerate(h):
+            first.setdefault(x, j)
+        start = max(0, n - 1)
+        while start > 0 and t[start] - t[start - 1] <= SITTING:
+            start -= 1
+        sitting = h[start:]
+        here = Counter(sitting)
+        returns = [j for j in range(1, n) if t[j] - t[j - 1] > SITTING]
+        prev_end = h[start - 1] if start > 0 else None
+        burst = sum(1 for x in reversed(t) if x == t[-1]) if n else 0
+        succ = [h[j + 1] for j in range(n - 1) if h[j] == last]
+        decay, follow = defaultdict(float), defaultdict(float)
+        for age, x in enumerate(reversed(h[-40:])):
+            decay[x] += .85 ** age
+        for age, x in enumerate(reversed(succ[-10:])):
+            follow[x] += .7 ** age
+        frontier = max((self.first_rank.get(x, -1) for x in found), default=-1)
+        rank_last = self.first_rank.get(last, -1)
+        d1 = self.disc.get(newest, {})
+        d2 = self.disc2.get((before, newest), {}) if before is not None else {}
+        d1_total, d2_total = sum(d1.values()), sum(d2.values())
+        unvisited = sorted((i for i in items if i not in visits), key=lambda i: -d1.get(i, 0))
+        disc_rank = {i: r for r, i in enumerate(unvisited)}
+        opens = self.sitting_start.get(last, {})
+        stays = self.sitting_next.get(last, {})
+        opens_total, stays_total = sum(opens.values()), sum(stays.values())
+        place_newest = self._place(newest) if newest is not None else -1.
+        (_, small, small_pairs, _), (_, big, big_pairs, _) = self.windows
+        shared = [n - start, (t[-1] - t[start]) if n else -1, len(returns) + bool(n), burst, len(found),
+                  frontier, sum(h[j] == h[j - 1] for j in returns) / max(1, len(returns)), len(returns),
+                  sum(first[h[j]] == j for j in range(max(0, n - 10), n))]
+        rb = return_bucket(clock - t[-1]) if n else -1
+        back = self.ret.get((last, rb), {})
+        back_new = self.disc_ret.get((newest, rb), {})
+        back_total, back_new_total = sum(back.values()), sum(back_new.values())
+        mine = [j for j in range(1, n) if return_bucket(t[j] - t[j - 1]) == rb]
+        session = [rb, self.ret_resume[rb] / max(1, self.ret_total[rb]),
+                   self.ret_new[rb] / max(1, self.ret_total[rb]),
+                   sum(h[j] == h[j - 1] for j in mine) / max(1, len(mine)),
+                   sum(first[h[j]] == j for j in mine) / max(1, len(mine)), len(mine)]
+        rows = []
+        for p, i in enumerate(items):
+            r = self.first_rank.get(i, -1)
+            place = self._place(i)
+            rows.append([
+                p, small[i], big[i], small_pairs[last, i], big_pairs[last, i],
+                d1.get(i, 0), d1.get(i, 0) / max(1, d1_total), d2.get(i, 0), d2.get(i, 0) / max(1, d2_total),
+                self.disc_recent[i], self.disc_n[i],
+                place - len(found) if place >= 0 else -99.,
+                place - place_newest if place >= 0 and place_newest >= 0 else -99.,
+                decay.get(i, 0.), follow.get(i, 0.),
+                int(bool(succ) and i == succ[-1]), int(len(succ) > 1 and i == succ[-2]),
+                here[i], int(bool(sitting) and i == sitting[0]), int(i == prev_end),
+                opens.get(i, 0) / max(1, opens_total), stays.get(i, 0) / max(1, stays_total), opens_total,
+                r - rank_last if r >= 0 and rank_last >= 0 else -99, r - frontier if r >= 0 else -99,
+                disc_rank.get(i, -1),
+                *shared, *session,
+                back.get(i, 0), back.get(i, 0) / max(1, back_total), back_total,
+                back_new.get(i, 0) / max(1, back_new_total)])
+        return rows
+
+
+def walk(row, trees):
+    """Score one row with the exported second-stage trees: [[feature, threshold, left, right, value], ...].
+
+    A leaf points at itself. Features are compared at float32, as they were stored for fitting.
+    """
+    features = array("f", row)
+    total = 0.
+    for tree in trees:
+        node = tree[0]
+        while node[2] != node[3]:
+            node = tree[node[2] if features[node[0]] <= node[1] else node[3]]
+        total += node[4]
+    return total
+
+
+def columns(stream, h, times, candidates, first, now, width=WIDTH):
+    """The first ranker's order and one second-stage row for each of its first `width` items."""
+    order, rows = stream.timed_features(h, times, candidates, width)
+    extra = stream.extra(h, times, order, width, now)
+    return order, [[tree_score(row, first)] + [row[k] for k in KEEP] + new for row, new in zip(rows, extra)]
+
+
+def rank_visits(stream, h, times, candidates, first, second, now, width=WIDTH):
+    """Every candidate, best first. Ties keep the first ranker's order."""
+    order, rows = columns(stream, h, times, candidates, first, now, width)
+    scores = [walk(row, second) for row in rows]
+    best = sorted(range(len(rows)), key=lambda j: -scores[j])
+    return [order[j] for j in best] + order[len(rows):]

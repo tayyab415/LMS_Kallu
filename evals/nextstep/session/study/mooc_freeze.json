@@ -1,0 +1,42 @@
+{
+  "frozen_utc": "2026-12-28T08:44:26Z",
+  "amendment": "A1",
+  "picks": {
+    "strict": {
+      "width": 24,
+      "fitted_on": "train+early-validation",
+      "rounds": 300,
+      "columns": 56,
+      "selection": {
+        "mrr": 0.6463856370530625,
+        "recall10": 0.949239811531549
+      },
+      "model": "mooc_strict.txt",
+      "model_sha256": "e1539f68c77123b9ccca8266d7f29dbbb9d320b56174ba86c50083dcd5900ad1"
+    },
+    "session": {
+      "width": 24,
+      "fitted_on": "train+early-validation",
+      "rounds": 300,
+      "columns": 66,
+      "selection": {
+        "mrr": 0.6756300953659043,
+        "recall10": 0.9500655753630932
+      },
+      "model": "mooc_session.txt",
+      "model_sha256": "910b1fbad6b68091eda83865ec0cb1982d42808488618ea8db396c7f8048672c"
+    }
+  },
+  "files": {
+    "common.py": "6ba37bf3b21667140ee7c10598b9330e83fcf40d0585c89bdebcbb8f54ba7c7f",
+    "wide.py": "2f23e4615aa2d2be1decd4cd68b07523f336dddbedf37fe0344b790069bd87cc",
+    "mooc_gen.py": "2ebafcb921255f4eb9dadda42567ef3a1950f09c1d3d3e86242212caabfa9f35",
+    "mooc_fit.py": "21128bc3f2fc1d91214dfcbeaf9dda318c870f1814d7569c05c102c47552fa05",
+    "mooc_amend.py": "6bc5b2265f5c9dfb8a322fdf5d8cad130d4e6b163392760832bbe011c466c8d7",
+    "mooc_test.py": "670aecab2f6491ccf47eda11076846d79e32b983346f37a521017f3dc5d4e83a",
+    "PROTOCOL-mooc.md": "fcc1fb10829dcb0b63f9f3553595933ae74b61411be3389b78593a114ee25092",
+    "pace.json": "b41a37949b4e820cda5484a436be6842e7103a2620d881e314281602437c0b99",
+    "pace.py": "5bfe2b74e52ed87d6633c6e4510e2c8d761c3edee8d56e22c0448ec3a1d6d8c0",
+    "sequence.py": "49ae21e27284e16441ecc244aa2bb6c59ce928df723d9f2494511e55faae73f4"
+  }
+}

@@ -301,6 +301,23 @@ class Profiles(unittest.TestCase):
                       events=[dict(type="replay",value=j) for j in range(30)])
         self.assertEqual(240,len(self.record()["activity"]))
         self.assertEqual(old,self.record()["attempts"])
-        self.assertEqual(self.state(),learner.dashboard(Records(self.home).get(self.token),self.now))
+        # The app adds live classes and, per section, whether approved practice exists.
+        state=self.state()
+        for course in state["courses"]:
+            for lesson in course["lessons"]:
+                self.assertEqual([dict(quiz=True,explain=True)]*3,lesson.pop("sections"))
+        # "Start fresh" replaced the sample student in this row, and the student list says so.
+        self.assertEqual([False,True],[p.pop("sample") for p in state["personas"]])
+        # Each student with a saved row carries a mark of everything saved for them.
+        for p in state["personas"]:
+            self.assertRegex(p.pop("version",""),r"^([0-9a-f]{16})?$")
+        # And the list says which of the two this page is.
+        self.assertEqual([True,False],[p.pop("here") for p in state["personas"]])
+        # It also carries the mark a tab sends back to prove which student it is showing.
+        self.assertRegex(state.pop("shown"),r"^[0-9a-f]{16}$")
+        expected=dict(learner.dashboard(Records(self.home).get(self.token),self.now),sessions=[])
+        for p in expected["personas"]:
+            del p["sample"]
+        self.assertEqual(state,expected)
         self.post("profile",signals=False,name="",interests=[])
         self.assertEqual([],self.record()["activity"])

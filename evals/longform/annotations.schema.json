@@ -1,0 +1,32 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "One independently annotated lecture, in seconds",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["lesson", "boundaries", "probes"],
+  "properties": {
+    "lesson": {"type":"string", "pattern":"^[a-z0-9-]+$"},
+    "boundaries": {
+      "description": "Strictly increasing interior section starts. Exclude zero and duration.",
+      "type":"array", "minItems":1, "uniqueItems":true,
+      "items":{"type":"number", "exclusiveMinimum":0}
+    },
+    "probes": {
+      "type":"array", "minItems":1,
+      "items":{
+        "type":"object", "additionalProperties":false,
+        "required":["id","lang","query","evidence"],
+        "properties":{
+          "id":{"type":"string","minLength":1},
+          "lang":{"enum":["en","hi","hinglish"]},
+          "query":{"type":"string","minLength":2,"maxLength":500},
+          "evidence":{
+            "description":"First minimal complete supporting interval [start,end], or null for absent.",
+            "oneOf":[{"type":"null"},{"type":"array","minItems":2,"maxItems":2,"items":{"type":"number","minimum":0}}]
+          },
+          "reason":{"type":"string","minLength":1}
+        }
+      }
+    }
+  }
+}

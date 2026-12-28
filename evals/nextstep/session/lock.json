@@ -1,0 +1,26 @@
+{
+  "note": "Hashes of the files behind test.json. A change to any of them needs a new run of score.py and a new lock.",
+  "files": {
+    "learning/session.py": "ec52dd00fe7f045f28e28105ad896664709d0351cf98bbd410506fb6afdd0f2b",
+    "content/pace-session.json": "e4a658e3ee36a414d7afc812ba514c1062efdcc839aa0f1c4f065c7cedfef944",
+    "content/pace.json": "b41a37949b4e820cda5484a436be6842e7103a2620d881e314281602437c0b99",
+    "learning/pace.py": "5bfe2b74e52ed87d6633c6e4510e2c8d761c3edee8d56e22c0448ec3a1d6d8c0",
+    "learning/sequence.py": "49ae21e27284e16441ecc244aa2bb6c59ce928df723d9f2494511e55faae73f4",
+    "evals/nextstep/stream.py": "7896a05ecbda1f606b7cbc3b82f5acd708fa605a4eed5f3058c128ee809e3503",
+    "evals/nextstep/session/PROTOCOL.md": "fcc1fb10829dcb0b63f9f3553595933ae74b61411be3389b78593a114ee25092",
+    "evals/nextstep/session/common.py": "6939add68ed16f836609971997c551d583d3285a8e0ad17d506cf051854fcea8",
+    "evals/nextstep/session/score.py": "409d6eb9b5dcd94ba355c0c3adeb3d964eb610c26fbb0368896202750e4bd7f0",
+    "evals/nextstep/session/recount.py": "e2db36eb1ab77b5eb2a010cc6fac2b6dd31c8936a8b376c3bce3582e4ab654c6",
+    "evals/nextstep/session/parity.py": "053005a23e95774a97bcd5e1c3c69003bf5107ff17ab7e0d2a847295e749ada2",
+    "evals/nextstep/session/ranks.npz": "5fee52d7042aca8fdea7f5287b5885265538edc252f970dba4f2ad30c981ef2b",
+    "evals/nextstep/session/test.json": "38bcd444c8059bd3d5cb8cedfd76bea7566f7a7f581e1de80267d11035a831c5",
+    "evals/nextstep/session/study/wide.py": "2f23e4615aa2d2be1decd4cd68b07523f336dddbedf37fe0344b790069bd87cc",
+    "evals/nextstep/session/study/mooc_fit.py": "21128bc3f2fc1d91214dfcbeaf9dda318c870f1814d7569c05c102c47552fa05",
+    "evals/nextstep/session/study/mooc_amend.py": "6bc5b2265f5c9dfb8a322fdf5d8cad130d4e6b163392760832bbe011c466c8d7",
+    "evals/nextstep/session/study/mooc_gen.py": "2ebafcb921255f4eb9dadda42567ef3a1950f09c1d3d3e86242212caabfa9f35",
+    "evals/nextstep/session/study/mooc_test.py": "670aecab2f6491ccf47eda11076846d79e32b983346f37a521017f3dc5d4e83a",
+    "evals/nextstep/session/study/mooc_freeze.json": "ce7ed285b0baf7ec15d79a9e31310e769682d5b3b2497dce49ece0de52078983",
+    "evals/nextstep/session/study/mooc_validation.json": "a2aff10a10752d7345a30daf09fddd631a0b5fbd9c43676b468bd3011d2f063e",
+    "evals/nextstep/session/study/mooc_session.txt": "910b1fbad6b68091eda83865ec0cb1982d42808488618ea8db396c7f8048672c"
+  }
+}
