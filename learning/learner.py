@@ -232,7 +232,7 @@ def mark_section(data, lesson, topic):
 SAVES = 8  # openings of one lesson whose save numbers are remembered
 
 
-def save_view(data, lesson, position, ranges, *, when=None, save=None):
+def save_view(data, lesson, position, ranges, *, when=None, save=None, playing=False):
     """Merge actual played intervals. Scrubbing, replays and refreshes add no duplicate credit.
 
     save is (opening id, number) from the player. A number not above the last one taken for
@@ -241,6 +241,9 @@ def save_view(data, lesson, position, ranges, *, when=None, save=None):
     "repeat" in the answer tells the caller to drop the player events that came with it.
     The last SAVES openings of a lesson are remembered. A copy that turns up after that many
     newer openings is taken for a new one.
+
+    playing says the lesson has played since the player's last save. The player sends a stretch
+    once, so a watched part played again in the same opening arrives with no stretch at all.
     """
     duration, key = length(lesson), lesson["id"]
     require(numeric(position) and 0 <= position <= duration+.5)
@@ -294,7 +297,8 @@ def save_view(data, lesson, position, ranges, *, when=None, save=None):
     last = next((e for e in reversed(data["activity"]) if e["type"] == "watch"), None)
     if seconds - previous.get("seconds",0) > 0.25 or played and (last or {}).get("lesson") != key:
         record_event(data,key,"watch",seconds,when=when)
-    elif played and last and when is not None and data["signals"]:
+    elif ((played or playing and save) and last and last["lesson"] == key
+          and when is not None and data["signals"]):
         # Watched parts of the same lesson played again: no new visit and no new time, but the
         # learner was here now, and the course order counts time away from this moment.
         last["seen"] = int(when)

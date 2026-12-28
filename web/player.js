@@ -99,6 +99,9 @@ export function mountPlayer(root,state,id,autoplay,updateState,section=null,star
   // Saves are numbered within this opening of the lesson, so the server can tell one that
   // arrives twice or late from the same stretch being played again.
   const opening=crypto.randomUUID?.() ?? Date.now().toString(36)+Math.random().toString(36).slice(2); let saves=0
+  // Whether the lesson has played since the last save was made. A watched part played again leaves
+  // no new stretch to send, and the server still needs to know the learner was here.
+  let playing=false
   const origin=lecture?`<p class="origin">${chip('','check',t('lecture.origin'))}</p>`:''
   // A lecture's transcript lines, one per caption cue, once the caption file has loaded.
   let lines=null, starts=[], liveLine=-1, hold=0
@@ -206,7 +209,9 @@ export function mountPlayer(root,state,id,autoplay,updateState,section=null,star
     },[])
   }
   function packet() {
-    return {lesson:id,position:Math.min(video.currentTime || 0,length),ranges:unsaved().slice(0,BATCH),events:pending.splice(0)}
+    const active=playing || !video.paused
+    playing=false
+    return {lesson:id,position:Math.min(video.currentTime || 0,length),ranges:unsaved().slice(0,BATCH),events:pending.splice(0),playing:active}
   }
   function save() {
     if(!video.readyState || saveBlocked || video.error)return sending
@@ -728,7 +733,7 @@ export function mountPlayer(root,state,id,autoplay,updateState,section=null,star
   control=bindControls({root,video,lesson,autoplay,signal,save,event,next,changeTime:updateTime,
     // A first visit to a YouTube lecture starts at the first section used in the course.
     startAt:start ?? lesson.chapters[section]?.start ?? (external && !lesson.position && !lesson.seconds?lesson.chapters[0].start:undefined),
-    onPlay:()=>updateTime(video.currentTime),onPause:()=>updateTime(video.currentTime)})
+    onPlay:()=>{playing=true;updateTime(video.currentTime)},onPause:()=>updateTime(video.currentTime)})
   const captions=lecture && $('track',video)
   if(captions){
     if(captions.readyState===2)buildCues(captions.track)

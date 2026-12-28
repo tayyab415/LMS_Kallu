@@ -350,10 +350,11 @@ async function batches(browser){
   await page.addInitScript(all=>{window.__stretches=all},STRETCHES)
   await fresh(page)
   let failNext=true
-  const sent=[], numbers=[]
+  const sent=[], numbers=[], playing=[]
   await page.context().route('**/api/view',route=>{
     sent.push(route.request().postDataJSON().ranges)
     numbers.push(route.request().postDataJSON().n)
+    playing.push(route.request().postDataJSON().playing)
     if(failNext){failNext=false;return route.abort()}
     return route.continue()
   })
@@ -393,6 +394,14 @@ async function batches(browser){
   assert.deepEqual(sent.slice(6).map(r=>r.length),[100,50,100])
   assert.ok(numbers.every((n,i)=>Number.isInteger(n) && (!i || n>numbers[i-1])),numbers.join())
   assert.equal((await lesson(page,'la-span')).position,420)
+  // A watched part played again leaves no new stretch to send. The save still says the lesson
+  // played, so the time away is counted from now. A pause with nothing played says it did not.
+  assert.equal(playing[4],false)
+  await page.evaluate(()=>window.__video.dispatchEvent(new Event('play')))
+  await pause(10)
+  assert.deepEqual([sent.length,sent.at(-1),playing.at(-1)],[10,[],true])
+  await pause(11)
+  assert.deepEqual([sent.length,sent.at(-1),playing.at(-1)],[11,[],false])
   step(`230 played stretches reach the server in saves of 100, 100 and 30 after a failed save (${saved.seconds}s counted)`)
   await page.context().close()
 }

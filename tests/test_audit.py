@@ -702,6 +702,25 @@ class Audit(unittest.TestCase):
         self.now = start + 2001
         self.get("state")
         self.assertEqual(651, seen[-1][2] - seen[-1][1][-1])
+        # The player sends a stretch once. A watched part played again in the same opening comes
+        # with no stretch at all, only the word that the lesson has played.
+        self.post("view", 400, lesson="phases", position=12, ranges=[], play="later", n=3, playing="yes")
+        self.post("view", lesson="phases", position=12, ranges=[], playing=True)                     # no number
+        self.post("view", lesson="phases", position=12, ranges=[], play="later", n=1, playing=True)  # a late copy
+        self.get("state")
+        self.assertEqual(651, seen[-1][2] - seen[-1][1][-1])
+        self.now = start + 2500
+        self.post("view", lesson="phases", position=14, ranges=[], play="later", n=3, playing=True)
+        self.assertEqual(visits, len(self.record()["activity"]))
+        self.now = start + 2503
+        self.get("state")
+        self.assertEqual(3, seen[-1][2] - seen[-1][1][-1])
+        # It says nothing about a lesson other than the one last watched.
+        self.now = start + 3000
+        self.post("view", lesson="prism", position=3, ranges=[], play="elsewhere", n=1, playing=True)
+        self.assertEqual(visits, len(self.record()["activity"]))
+        self.get("state")
+        self.assertEqual(500, seen[-1][2] - seen[-1][1][-1])
 
 
 if __name__ == "__main__":

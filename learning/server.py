@@ -423,10 +423,12 @@ def create_app(storage=None, engine=None, *, clock=time.time, finder=None, teach
         require(play is None and count is None
                 or type(play) is str and re.fullmatch(r"[A-Za-z0-9_-]{1,40}", play)
                 and type(count) is int and 0 < count < 10**9)
+        playing = params.get("playing", False)
+        require(type(playing) is bool)
         with edit() as data:
             require(PARENT[lid] in data["enrolled"])
             saved = learner.save_view(data, lesson, params.get("position"), params.get("ranges"), when=clock(),
-                                      save=play and (play, count))
+                                      save=play and (play, count), playing=playing)
             for event in () if saved.pop("repeat", False) else events:
                 require(type(event) is dict and event.get("type") != "watch")
                 learner.record_event(data, lid, event.get("type"), event.get("value"))
