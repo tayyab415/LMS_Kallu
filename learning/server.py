@@ -83,9 +83,13 @@ def create_app(storage=None, engine=None, *, clock=time.time, finder=None):
             response.set_cookie(COOKIE, g.token, httponly=True, samesite="Strict", max_age=60*60*24*90)
         response.headers["X-Content-Type-Options"] = "nosniff"
         response.headers["Referrer-Policy"] = "no-referrer"
+        # Lectures play in YouTube's own embed. Allow its player script and that one
+        # frame host. Images, media, styles and requests still come from this app only.
         response.headers["Content-Security-Policy"] = (
             "default-src 'self'; object-src 'none'; base-uri 'none'; frame-ancestors 'none'; "
-            "style-src 'self' 'unsafe-inline'; img-src 'self' data:; media-src 'self'")
+            "style-src 'self' 'unsafe-inline'; img-src 'self' data:; media-src 'self'; "
+            "script-src 'self' https://www.youtube.com/iframe_api https://www.youtube.com/s/player/; "
+            "frame-src https://www.youtube-nocookie.com")
         if request.path.startswith(("/api/", "/clips/")):
             response.headers["Cache-Control"] = "private, no-store"
         return response
@@ -104,7 +108,7 @@ def create_app(storage=None, engine=None, *, clock=time.time, finder=None):
 
     @app.get("/media/<lesson>.<extension>")
     def video(lesson, extension):
-        if lesson not in LESSONS or extension not in ("mp4", "vtt"):
+        if lesson not in LESSONS or extension not in ("mp4", "vtt") or learner.external(LESSONS[lesson]):
             return "", 404
         return send_from_directory(ROOT / "media", f"{lesson}.{extension}", conditional=True,
                                    mimetype="text/vtt" if extension == "vtt" else "video/mp4")
@@ -140,14 +144,17 @@ def create_app(storage=None, engine=None, *, clock=time.time, finder=None):
             lesson=find(LESSONS,params.get("lesson"))
             lid=lesson["id"]
             at=params.get("at")
-            require(learner.numeric(at) and 0<=at<=lesson["duration"]+.05)
+            require(learner.numeric(at) and 0<=at<=learner.length(lesson)+.05)
             data=records.get(g.token)
             require(data and PARENT[lid] in data["enrolled"])
             saved=data["progress"].get(lid,{})
             reached=saved.get("reached",saved.get("position",0))
             require(at<=reached+.001,
                     "Pause again after your progress saves.")
-            eligible=tutor.available(lesson,min(at,reached))
+            if learner.external(lesson):
+                # Lecture sections are outside the on-device index. The section list still works.
+                return jsonify(available=False, hits=[])
+            eligible=learner.finished(data,lesson,min(at,reached))
             hits=search.within(phrase.strip(),lid,eligible,**options) if eligible else []
         else:
             hits=search.search(phrase.strip(),**options)
@@ -205,8 +212,21 @@ def create_app(storage=None, engine=None, *, clock=time.time, finder=None):
             for event in events:
                 require(type(event) is dict and event.get("type") != "watch")
                 learner.record_event(data, lid, event.get("type"), event.get("value"))
+            if learner.external(lesson):
+                saved["done"] = learner.sections(data, lesson)
             return jsonify(**saved, watched=learner.watched(data, lid),
                            **learner.path(data, COURSES[PARENT[lid]]))
+
+    @app.post("/api/section")
+    def section():
+        # Only for a lecture whose embed could not play. The mark opens that section's
+        # practice. Watch time still comes from played seconds alone.
+        params = body()
+        lesson = find(LESSONS, params.get("lesson"))
+        with records.edit(g.token) as data:
+            require(PARENT[lesson["id"]] in data["enrolled"])
+            learner.mark_section(data, lesson, params.get("topic"))
+            return jsonify(done=learner.sections(data, lesson))
 
     @app.post("/api/study")
     def study():
@@ -214,7 +234,7 @@ def create_app(storage=None, engine=None, *, clock=time.time, finder=None):
         lesson = find(LESSONS, params.get("lesson"))
         lid = lesson["id"]
         at, kind = params.get("at"), params.get("kind")
-        require(kind in ("quiz", "explain") and learner.numeric(at) and 0 <= at <= lesson["duration"]+.5)
+        require(kind in ("quiz", "explain") and learner.numeric(at) and 0 <= at <= learner.length(lesson)+.5)
         topic = params.get("topic")
         fresh = params.get("fresh", False)
         require(type(fresh) is bool and "example" not in params)
@@ -230,12 +250,13 @@ def create_app(storage=None, engine=None, *, clock=time.time, finder=None):
             at = min(at,reached)
             previous = {learner.topic_of(a) for a in data["attempts"]
                         if a["lesson"] == lid and a["kind"]=="practice"}
+            ready = learner.finished(data, lesson, at)
             if kind == "quiz" and "topic" not in params:
                 gaps = [i for (lesson_id,i),a in learner.checks(data).items()
-                        if lesson_id==lid and not a["correct"] and i in tutor.available(lesson,at)
+                        if lesson_id==lid and not a["correct"] and i in ready
                         and len(learner.variants_seen(data,lid,i))<2]
-                topic = gaps[-1] if gaps else tutor.select_topic(lesson, at, data["activity"], previous)
-            ch = tutor.source(lesson, at, topic)
+                topic = gaps[-1] if gaps else learner.choose_topic(lesson, at, data["activity"], previous, ready)
+            ch = tutor.source(lesson, at, topic) if topic in ready else None
             require(ch is not None, "Finish this part of the lesson first.")
             chapter = lesson["chapters"][topic]
             if kind == "explain":
@@ -252,8 +273,9 @@ def create_app(storage=None, engine=None, *, clock=time.time, finder=None):
                       canCreate=engine is not None and (not fresh or live))
         if kind == "explain":
             try:
-                key = clips.clip(lesson, topic, item["steps"], cache, live=live)
-                video = f"/clips/{key}.mp4"
+                # Orbit never copies frames from a creator's lecture. Its steps are read as text.
+                key = None if learner.external(lesson) else clips.clip(lesson, topic, item["steps"], cache, live=live)
+                video = key and f"/clips/{key}.mp4"
             except (OSError, subprocess.SubprocessError, ValueError):
                 # The same three steps are readable when the encoder is unavailable.
                 video = None

@@ -1,6 +1,7 @@
 import { $, $$, api, busy, dismiss, escape as e, findLesson, icon, lessonStatus,
-  modal, modalTitle, owner, time, toast } from './shared.js'
+  modal, modalTitle, owner, span, time, toast } from './shared.js'
 import { bindControls, shortcuts, stageHTML } from './controls.js'
+import { LectureVideo, watchUrl } from './youtube.js'
 
 function layout(course,lesson) {
   return `<div class="watch-top">
@@ -16,6 +17,8 @@ function layout(course,lesson) {
       </div>
       <div class="lesson-foot"><p>Lesson ${course.lessons.indexOf(lesson)+1} of ${course.lessons.length}</p>
       <h1>${e(lesson.title)}</h1>
+      ${lesson.source?`<p class="lecture-credit">Lecture by <b>${e(lesson.source.channel)}</b> <span>·</span>
+        <a class="text-link" target="_blank" rel="noopener" href="${watchUrl(lesson.source.video)}">Watch the original on YouTube ${icon('arrowUp',14)}</a></p>`:''}
       <div class="foot-meta"><span class="watch-stats"></span>
       <button class="text-link" data-credits>Lesson credits</button></div>
       <p role="alert" class="save-error" hidden></p>
@@ -23,17 +26,17 @@ function layout(course,lesson) {
     </article>
     <aside class="side panel" aria-label="Lesson tools">
       <div class="tabs" role="tablist" aria-label="Tools">
-        ${[['map','Course map'],['transcript','Transcript'],['practice','Practice']].map(([tab,label])=>
+        ${[['map','Course map'],['transcript',lesson.source?'Sections':'Transcript'],['practice','Practice']].map(([tab,label])=>
           `<button role="tab" id="tab-${tab}" aria-selected="${tab==='map'}" tabindex="${tab==='map'?0:-1}"
             aria-controls="pane-${tab}" data-tab="${tab}">${label}</button>`).join('')}
       </div>
       <section class="tab-panel" role="tabpanel" id="pane-map" aria-labelledby="tab-map"></section>
       <section class="tab-panel" role="tabpanel" id="pane-transcript" aria-labelledby="tab-transcript" hidden>
-        <div class="row-between"><h2>Transcript</h2>
+        <div class="row-between"><h2>${lesson.source?'Sections in this course':'Transcript'}</h2>
           <button class="text-link" data-find-here hidden>${icon('search',16)} Search so far</button></div>
-        <p class="helper">Choose a section to jump to it.</p>
+        <p class="helper section-help">Choose a section to jump to it.</p>
         <ol class="transcript-lines">
-          ${lesson.chapters.map((ch,i)=>`<li><button data-jump="${ch.start}" data-cue="${i}">
+          ${lesson.source?'':lesson.chapters.map((ch,i)=>`<li><button data-jump="${ch.start}" data-cue="${i}">
             <time>${time(ch.start)}</time><b>${e(ch.title)}</b><span>${e(ch.text)}</span></button></li>`).join('')}</ol>
       </section>
       <section class="tab-panel" role="tabpanel" id="pane-practice" aria-labelledby="tab-practice" hidden></section>
@@ -68,15 +71,41 @@ export function mountPlayer(root,state,id,autoplay,updateState,section=null) {
   const index=course.lessons.indexOf(lesson)
   let control, pending=[], sending=Promise.resolve(), liveTab='map', saveBlocked=false, reviewKey=''
   let practice='', ticket=0, at=0, lastRank='', drawKey='', lastStatus='', draft=null
+  // A lecture plays from YouTube. If the embed cannot load, the section list takes over.
+  const lecture=lesson.source
+  const length=span(lesson)
+  let unavailable=false, listKey=''
   root.innerHTML=layout(course,lesson)
-  const video=$('#film',root)
+  const video=lecture?new LectureVideo($('#film',root),{video:lecture.video,length,title:lesson.title}):$('#film',root)
   const practicePanel=$('#pane-practice',root)
   const stage=$('#stage',root)
   const map=$('#pane-map',root)
   const button=$('.peek-button',root)
   const details=$('#peek-details',root)
 
-  const finished=t=>lesson.chapters.filter(ch=>ch.end<=t)
+  // A film opens a chapter once the pause is past its end. A lecture section must also
+  // have been played, or marked by the learner when the embed could not play.
+  const finished=t=>lesson.chapters.filter((ch,i)=>ch.end<=t && (!lecture || lesson.done[i]))
+  const reachedEnd=()=>Math.max(0,...lesson.chapters.filter((ch,i)=>lesson.done[i]).map(ch=>ch.end))
+  function sectionList() {
+    if(!lecture)return
+    const key=[unavailable,...lesson.done].join()
+    if(key===listKey)return
+    listKey=key
+    $('.section-help',root).textContent=unavailable?
+      'The lecture can’t play here. Watch a section on YouTube, then come back to practise.':
+      'These parts of the lecture are used in this course. Choose one to jump to it.'
+    $('.transcript-lines',root).innerHTML=lesson.chapters.map((ch,i)=>{
+      const done=lesson.done[i]
+      const note=`<time>${time(ch.start)} – ${time(ch.end)}</time>
+        <b>${e(ch.title)}${done?`<i class="done-mark">${icon('check',13)}Finished</i>`:''}</b><span>${e(ch.text)}</span>`
+      return unavailable?`<li class="offline-section"><div class="section-note">${note}</div>
+        <div class="section-tools"><a class="text-link" target="_blank" rel="noopener" href="${watchUrl(lecture.video,ch.start)}">Watch on YouTube at ${time(ch.start)} ${icon('arrowUp',14)}</a>
+        ${done?`<button class="text-link" data-prepared="${i}" data-at="${ch.end}">${icon('quiz',15)}Test yourself</button>`:
+          `<button class="text-link" data-mark="${i}">I’ve watched this section</button>`}</div></li>`:
+        `<li><button data-jump="${ch.start}" data-cue="${i}">${note}</button></li>`
+    }).join('')
+  }
   const tabNode=name=>$('[data-tab="'+name+'"]',root)
   function upcoming() {
     const idx=course.path.indexOf(id)
@@ -98,7 +127,8 @@ export function mountPlayer(root,state,id,autoplay,updateState,section=null) {
         ${after?`<a href="#watch/${after.id}"><small>Up next · ${time(after.duration)}</small>${e(after.title)} ${icon('chevron',15)}</a>`:
         `<a href="#course/${course.id}">See your course map ${icon('chevron',15)}</a>`}`
     }
-    const meta=`${Math.floor(100*lesson.seconds/lesson.duration)}% of lesson watched · ${time(lesson.duration)}`
+    const meta=lecture?`${Math.floor(100*lesson.seconds/lesson.duration)}% of this course’s sections watched · ${time(lesson.duration)} of a ${time(length)} lecture`:
+      `${Math.floor(100*lesson.seconds/lesson.duration)}% of lesson watched · ${time(lesson.duration)}`
     if(meta!==lastStatus){$('.watch-stats',root).textContent=meta;lastStatus=meta}
     const reviews=lesson.checks.filter(c=>!c.correct)
     const reviewState=JSON.stringify([lesson.watched,reviews])
@@ -132,7 +162,7 @@ export function mountPlayer(root,state,id,autoplay,updateState,section=null) {
   function packet() {
     const ranges=[]
     for(let i=0;i<video.played.length && i<100;i++)ranges.push([video.played.start(i),video.played.end(i)])
-    return {lesson:id,position:Math.min(video.currentTime || 0,lesson.duration),ranges,events:pending.splice(0)}
+    return {lesson:id,position:Math.min(video.currentTime || 0,length),ranges,events:pending.splice(0)}
   }
   function save() {
     if(!video.readyState || saveBlocked || video.error)return sending
@@ -144,7 +174,10 @@ export function mountPlayer(root,state,id,autoplay,updateState,section=null) {
       lesson.seconds=changed.seconds
       lesson.watched=changed.watched
       Object.assign(course,{path:changed.path,fullPath:changed.fullPath,remaining:changed.remaining})
-      if(!signal.aborted)refresh()
+      if(changed.done)lesson.done=changed.done
+      if(signal.aborted)return
+      refresh()
+      if(lecture)updateTime(at)   // a section may have just been finished
     }).catch(err=>{
       if(signal.aborted)return
       if(err.status>=400 && err.status<500 && err.status!==429){
@@ -157,20 +190,25 @@ export function mountPlayer(root,state,id,autoplay,updateState,section=null) {
     return sending
   }
   function updateTime(t) {
-    at=t
+    at=unavailable?reachedEnd():t
     const count=finished(at).length
-    const key=[count,video.paused,video.ended,video.paused?Math.floor(t):''].join()
+    const key=[count,video.paused,video.ended,video.paused?Math.floor(t):'',unavailable,lesson.done].join()
     if (drawKey===key)return
     drawKey=key
+    sectionList()
     const paused=video.paused
     const enabled=count>0
-    $('[data-find-here]',root).hidden=!enabled
-    $('.pause-note',root).textContent=!enabled?`Practice opens at ${time(lesson.chapters[0].end)}`:
+    // Lecture sections are not in the search index, so the in-lesson search stays closed.
+    $('[data-find-here]',root).hidden=!enabled || Boolean(lecture)
+    $('.pause-note',root).textContent=unavailable?(enabled?'Practise on the sections you’ve finished':'Watch a section on YouTube to practise'):
+      !enabled?(lecture?'Practice opens when you finish a section':`Practice opens at ${time(lesson.chapters[0].end)}`):
       !paused?'Pause to practise':video.ended?'Lesson finished':`Paused at ${time(at)}`
     $('.pause-tools',root).classList.toggle('playing',!paused)
     for(const b of $$('.pause-options button',root))b.disabled=!enabled
-    $$('.transcript-lines button',root).forEach((b,i)=>b.setAttribute('aria-current',
-      i===Math.min(count,lesson.chapters.length-1)?'true':'false'))
+    // In a lecture the current section is the one playing, or the next one coming.
+    const upto=lecture?lesson.chapters.findIndex(ch=>t<ch.end):count
+    const current=upto<0?lesson.chapters.length-1:Math.min(upto,lesson.chapters.length-1)
+    $$('.transcript-lines [data-cue]',root).forEach((b,i)=>b.setAttribute('aria-current',String(i===current)))
     if(!practice)practiceHome()
   }
   function tab(name,focus=false) {
@@ -181,7 +219,7 @@ export function mountPlayer(root,state,id,autoplay,updateState,section=null) {
       $('#pane-'+b.dataset.tab,root).hidden=!active
     })
     if(focus)tabNode(name).focus()
-    if(name==='transcript')event('transcript',Math.min(at,lesson.duration-.01))
+    if(name==='transcript')event('transcript',Math.min(at,length-.01))
     if(name==='practice'&&!practice)practiceHome()
   }
   function reveal() {
@@ -196,13 +234,15 @@ export function mountPlayer(root,state,id,autoplay,updateState,section=null) {
     if(existing && existing.disabled===!enabled)return
     practicePanel.innerHTML=`<h2>Practise as you go</h2>
       <p class="helper">${enabled?'Try a question or take a closer look at a topic you’ve reached. You can use the video while you answer.':
+      unavailable?'Open the Sections tab, watch a section on YouTube and mark it as watched. Its questions open here.':
+      lecture?'Watch a section to its end. Then pause to try a question or get an explanation.':
       'Watch to '+time(lesson.chapters[0].end)+' to finish the first topic. Then pause to try a question or get an explanation.'}</p>
       <div class="practice-menu"><button class="button soft" data-quiz ${enabled?'':'disabled'}>${icon('quiz',18)}Test yourself</button>
         <button class="button soft" data-topics ${enabled?'':'disabled'}>${icon('bulb',18)}Explain a topic</button></div>`
   }
   function pausedAt() {
     video.pause()
-    return Math.min(video.currentTime,lesson.duration)
+    return unavailable?reachedEnd():Math.min(video.currentTime,length)
   }
   function returnToQuestion() {
     if(!draft || signal.aborted)return false
@@ -226,7 +266,7 @@ export function mountPlayer(root,state,id,autoplay,updateState,section=null) {
     practice='topics'
     practicePanel.innerHTML=`<h2>Which topic?</h2>
       <p class="helper">Choose a section you’ve reached by ${time(t)}.</p>
-      <div class="practice-menu">${list.map((ch,i)=>`<button class="topic" data-explain="${i}" data-at="${t}"><span>
+      <div class="practice-menu">${list.map(ch=>`<button class="topic" data-explain="${lesson.chapters.indexOf(ch)}" data-at="${t}"><span>
         <small>${time(ch.start)} – ${time(ch.end)}</small>${e(ch.title)}</span>${icon('chevron',17)}</button>`).join('')}</div>
       <button class="text-link" data-quiz>${draft?'Back to question':'Test yourself instead'} ${icon('arrow',16)}</button>`
     reveal()
@@ -272,7 +312,7 @@ export function mountPlayer(root,state,id,autoplay,updateState,section=null) {
         ${result.correct?'':`<p><b>Why ${String.fromCharCode(65+result.answer)} works</b></p>`}
         <p>${e(result.explanation)}</p>
         <button class="text-link" data-jump="${result.evidence?.start??item.start}">${icon('replay',16)} Replay from ${time(result.evidence?.start??item.start)}</button>
-        <details><summary>Lesson evidence</summary><p>“${e(result.quote)}”</p></details>
+        <details><summary>${lecture?'From the section notes':'Lesson evidence'}</summary><p>“${e(result.quote)}”</p></details>
       </div>
       <div class="practice-menu">
         ${result.counts&&!result.correct&&result.canRetry?`<button class="button primary" data-prepared="${item.topic}" data-at="${t}">Try a different question</button>`:''}
@@ -289,11 +329,12 @@ export function mountPlayer(root,state,id,autoplay,updateState,section=null) {
     const dlg=modal(`${modalTitle(item.title)}
       ${item.fallback?'<p class="helper" role="status">A new example isn’t available. You can still use this guided replay.</p>':''}
       ${item.video?`<video class="explanation" src="${e(item.video)}" aria-label="Silent, captioned explanation of ${e(item.title)}" controls playsinline autoplay muted></video>`:
+        lecture?'<p class="helper">Read the three steps. Then replay the section to see it worked out.</p>':
         '<p class="helper">The clip couldn’t be created. You can still read each step below.</p>'}
       <ol class="beats${item.video?' timed':''}">${item.steps.map((s,i)=>item.video?
          `<li><button data-step="${i}"><time>${time(i*6)}</time><span>${e(s)}</span></button></li>`:
          `<li>${e(s)}</li>`).join('')}</ol>
-      <details class="source-note"><summary>${item.live?'New AI example':'Guided replay'} · Lesson evidence at ${time(item.start)}</summary>
+      <details class="source-note"><summary>${item.live?'New AI example':lecture?'Worked steps':'Guided replay'} · ${lecture?'Section notes for':'Lesson evidence at'} ${time(item.start)}</summary>
         <p>“${e(item.quote)}”</p></details>
       ${item.live?'<p class="quiz-footer">AI examples can contain mistakes. Replay the source to check this one.</p>':''}
       <div class="example-tools">
@@ -328,14 +369,14 @@ export function mountPlayer(root,state,id,autoplay,updateState,section=null) {
     }
     const more=$('[data-more]',dlg)
     if(more)more.onclick=()=>{another=true;dismiss()}
-    $('[data-source]',dlg).onclick=()=>{dismiss();control.jump(item.start);if(video.paused)control.toggle()}
+    $('[data-source]',dlg).onclick=()=>{dismiss();replay(item.start)}
   }
   async function requestItem(kind,topic,cutoff,fresh=false) {
     if(practice==='loading')return
     const now=pausedAt()
     if(kind==='quiz' && returnToQuestion())return
     const t=cutoff??now
-    if(!finished(t).length){toast('Finish the first topic to practise.');return}
+    if(!finished(t).length){toast(lecture?'Finish a section to practise.':'Finish the first topic to practise.');return}
     if(kind==='quiz' && practice==='quiz' && topic===undefined){
       reveal()
       $('.question',practicePanel).focus({preventScroll:true})
@@ -399,8 +440,23 @@ export function mountPlayer(root,state,id,autoplay,updateState,section=null) {
     if(l)location.hash='#watch/'+l.id
     else toast(dir<0?'This is the first lesson.':'You’re at the end of this path.')
   }
+  // With no working embed, a replay opens the same moment on YouTube.
+  function replay(t) {
+    if(unavailable){window.open(watchUrl(lecture.video,t),'_blank','noopener');return}
+    control.jump(t)
+    if(video.paused)control.toggle()
+  }
   function credits() {
     video.pause()
+    if(lecture) {
+      modal(`${modalTitle('Lesson credits')}
+        <p>This lesson plays “${e(lecture.title)}” by <b>${e(lecture.channel)}</b>, from YouTube. The lecture belongs to its creator.
+        Language: ${e(lecture.language)}.</p>
+        <p class="credit"><a class="text-link" target="_blank" rel="noopener" href="${watchUrl(lecture.video)}">Watch the original on YouTube ${icon('arrowUp',16)}</a>
+        ${course.credit?.playlist?` <span>·</span> <a class="text-link" target="_blank" rel="noopener" href="${e(course.credit.playlist)}">See the full series ${icon('arrowUp',16)}</a>`:''}</p>
+        <p class="credit">Orbit wrote the section notes, questions and explanations. They cover the listed sections only. Check an answer against the lecture if something looks off.</p>`)
+      return
+    }
     modal(`${modalTitle('Lesson credits')}<p>Original lesson and diagrams for Orbit, with an AI-generated voice.</p>
       ${id==='phases'?`<p class="credit">Moon imagery from NASA’s Scientific Visualization Studio. <a class="text-link" target="_blank" rel="noopener" href="https://svs.gsfc.nasa.gov/5587/">View the original sequence ${icon('arrowUp',16)}</a></p>`:''}
       <p class="credit">Practice questions and short explanations use AI. Check an answer against the lesson if something looks off.</p>`)
@@ -414,10 +470,16 @@ export function mountPlayer(root,state,id,autoplay,updateState,section=null) {
     if('credits'in d)credits()
     if('jump'in d) {
       if('cue'in d)event('transcript',Number(d.jump))
-      control.jump(Number(d.jump))
-      if(video.paused)control.toggle()
-      if(matchMedia('(max-width: 980px)').matches)stage.scrollIntoView({block:'nearest'})
+      replay(Number(d.jump))
+      if(!unavailable && matchMedia('(max-width: 980px)').matches)stage.scrollIntoView({block:'nearest'})
     }
+    if('mark'in d)busy(b,async()=>{
+      const marked=await api('section',{lesson:id,topic:Number(d.mark)})
+      if(signal.aborted)return
+      lesson.done=marked.done
+      updateTime(at)
+      if(!practice)practiceHome()
+    })
     if('quiz'in d)requestItem('quiz')
     if('finish'in d)busy(b,async()=>{
       const snapshot=await api('review',{lesson:id,topic:Number(d.finish)})
@@ -438,8 +500,20 @@ export function mountPlayer(root,state,id,autoplay,updateState,section=null) {
   },{signal})
   refresh()
   updateTime(0)
+  if(lecture) {
+    const available=on=>()=>{
+      if(signal.aborted)return
+      unavailable=!on
+      drawKey=''
+      updateTime(on?video.currentTime:0)
+      if(!on){ticket++;practice='';practiceHome();tab('transcript')}
+    }
+    video.addEventListener('error',available(false),{signal})
+    video.addEventListener('loadedmetadata',available(true),{signal})
+  }
   control=bindControls({root,video,lesson,autoplay,signal,save,event,next,changeTime:updateTime,
-    startAt:lesson.chapters[section]?.start,
+    // A first visit to a lecture starts at the first section used in the course.
+    startAt:lesson.chapters[section]?.start ?? (lecture && !lesson.position && !lesson.seconds?lesson.chapters[0].start:undefined),
     onPlay:()=>updateTime(video.currentTime),onPause:()=>updateTime(video.currentTime)})
   const timer=setInterval(()=>{if(!video.paused)save()},5000)
   window.addEventListener('pagehide',()=>{if(video.readyState) save()},{signal})
@@ -447,20 +521,20 @@ export function mountPlayer(root,state,id,autoplay,updateState,section=null) {
   return {
     searchPoint() {
       const t=pausedAt()
-      return finished(t).length?{lesson:id,at:t,saved:save()}:null
+      return !lecture && finished(t).length?{lesson:id,at:t,saved:save()}:null
     },
     replayChapter(i) {
       const ch=lesson.chapters[i]
       if(!ch || signal.aborted)return
-      control.jump(ch.start)
-      if(video.paused)control.toggle()
-      stage.scrollIntoView({block:'nearest'})
+      replay(ch.start)
+      if(!unavailable)stage.scrollIntoView({block:'nearest'})
     },
     async dispose() {
       lifetime.abort()
       clearInterval(timer)
       video.pause()
       await save()
+      if(lecture){video.destroy();return}
       video.removeAttribute('src')
       video.load()
     }

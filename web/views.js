@@ -1,5 +1,5 @@
 import { capital, courseArt, duration, escape as e, findLesson, icon,
-  lessonStatus, owner, targetLesson, time } from './shared.js'
+  lessonStatus, owner, span, targetLesson, time } from './shared.js'
 import { answers, dueNow } from './review.js'
 
 const startLink = (l, label, cls='primary') =>
@@ -92,14 +92,14 @@ function feature(state, m) {
   }
   const number = course.lessons.indexOf(lesson)+1
   const at = lesson.reviewTopic!=null ? lesson.chapters[lesson.reviewTopic].start :
-    lesson.position >= lesson.duration - .2 ? 0 : lesson.position
+    lesson.position >= span(lesson) - .2 ? 0 : lesson.position
   return `<section class="feature theme-${course.id}">${cover(course)}
     <div class="feature-copy">
       <div class="eyebrow"><i class="pulse"></i>Continue learning</div>
       <h2>${e(lesson.title)}</h2>
       <a class="lesson-byline" href="#course/${course.id}">${e(course.title)} <span>·</span> Lesson ${number} of ${course.lessons.length}</a>
       <div class="feature-controls">${startLink(lesson, lesson.result===false ? 'Review lesson' : at ? 'Resume lesson' : 'Start lesson','light')}
-        <div class="play-position"><div class="track"><i style="width:${at/lesson.duration*100}%"></i></div><span>${time(at)} <i>/</i> ${time(lesson.duration)}</span></div>
+        <div class="play-position"><div class="track"><i style="width:${at/span(lesson)*100}%"></i></div><span>${time(at)} <i>/</i> ${time(span(lesson))}</span></div>
       </div></div></section>`
 }
 
@@ -178,7 +178,10 @@ export function courseView(state,c) {
   return `<a class="back" href="#${back}">${icon('back',17)}${c.enrolled?'My courses':'Explore'}</a>
     <div class="map-layout"><section class="map-intro panel">${courseArt(c)}
       <div class="inset"><h1>${e(c.title)}</h1><p>${e(c.description)}</p>
-        <div class="facts">${icon('layers',17)} ${c.lessons.length} lessons <i>·</i> ${icon('clock',17)} ${duration(c.duration)}</div>
+        <div class="facts">${icon('layers',17)} ${c.lessons.length} lessons <i>·</i> ${icon('clock',17)} ${duration(c.duration)}${c.credit?' of selected sections':''}</div>
+        ${c.credit?`<p class="course-credit">Lectures by <b>${e(c.credit.channel)}</b>, played from YouTube.
+          Each lesson uses selected sections, and only those count towards your progress.
+          <a class="text-link" target="_blank" rel="noopener" href="${e(c.credit.playlist)}">See the original series ${icon('arrowUp',14)}</a></p>`:''}
         ${c.enrolled?`<div class="row-between"><span>Video watched</span><strong>${c.viewed}%</strong></div>
           <div class="track"><i style="width:${c.viewed}%"></i></div>`:''}
         <button class="button ${c.enrolled?'soft':'primary'} wide" data-plan="${c.id}">${icon(c.enrolled?'timer':'map',18)} ${c.enrolled?'Plan my time':'Build my path'}</button>

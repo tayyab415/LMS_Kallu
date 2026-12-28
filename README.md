@@ -11,7 +11,7 @@ python3 -m pip install -r requirements.txt
 ./start.sh
 ```
 
-Open [127.0.0.1:8765](http://127.0.0.1:8765/). **The default works offline.** It uses reviewed material and makes no remote model requests. Use `./start.sh --port 8766 --storage .local/rehearsal` and a separate browser profile for an isolated rehearsal. Cookies are shared across ports on the same host.
+Open [127.0.0.1:8765](http://127.0.0.1:8765/). **The six film courses work offline.** The two lecture courses stream from YouTube. Run `ORBIT_LECTURES=off ./start.sh` for the film catalogue alone. The default setup uses reviewed material and makes no remote model requests. Use `./start.sh --port 8766 --storage .local/rehearsal` and a separate browser profile for an isolated rehearsal. Cookies are shared across ports on the same host.
 
 - A new browser starts with Asha’s sample record. Resume the Moon lesson at 0:13. Pause with **K**, try **Test yourself**, and keep the question open while replaying the lesson. After a miss, read the feedback for that choice and jump to its source. A different question on the same topic can clear the review. Repeating a revealed answer earns no credit.
 - Choose **Explain a topic** and select a completed section. The app turns just that section into a silent 18-second clip with three captions. The steps remain readable if encoding fails. **Lesson evidence** links the explanation back to the selected section.
@@ -22,6 +22,19 @@ Open [127.0.0.1:8765](http://127.0.0.1:8765/). **The default works offline.** It
 ## Dashboard suggestions
 
 When **Why this order?** appears under **My courses**, open it to see how viewing order and the time between visits guide the first three cards. Orbit uses each course’s next eligible lesson and keeps your lesson plans intact. In your profile, switch off activity to clear the local viewing events and their timestamps. The [offline study](evals/nextstep/challenge/README.md) measures next activity prediction on a public dataset. It does not establish learning gains.
+
+## Real lectures
+
+Two more courses use real lectures: **Laplace transforms** (six lectures from Dr.Gajendra Purohit’s [Laplace Transform 2.O](https://www.youtube.com/playlist?list=PLU6SqdYcYsfIWugLkTq1nMoU3rDDx7xpG) series, in Hindi) and **Essence of linear algebra** (six lectures from [3Blue1Brown](https://www.youtube.com/playlist?list=PLZHQObOWTQDPD3MizzM2xVFitgF8hE_ab)).
+
+**The lectures are embedded from YouTube and belong to their creators.** Orbit plays them in YouTube’s own player and stores no video, audio, frames or captions. Each lesson page names the channel and links to the original video. The section notes, questions and explanations in [content/lectures.json](content/lectures.json) and [content/lecture-bank.json](content/lecture-bank.json) are Orbit’s own words.
+
+- **Orbit’s controls sit in a strip under the picture.** They drive YouTube’s player and cover none of it.
+- **These lessons need a connection.** The rest of the app still starts and works offline. If the embed is blocked, the lesson shows its section list with a **Watch on YouTube** link at each start time. Mark a section as watched and its questions open.
+- **Each lesson uses three sections of its lecture.** Only seconds played inside those sections count. A lesson is watched at 90% of them. Intros, sponsor messages and other examples neither help nor hurt.
+- **A section opens for practice once it has been played.** The pause must be past its end and 90% of it must have played. A seek moves the pause point and earns nothing. A mark made without the embed opens practice and adds no watch time.
+- **Search inside these lectures is off.** Title search finds them. Their sections are not in the on-device index.
+- `python3 -m evals.lectures.check` checks all 120 answer keys. It recalculates 106 and compares the other 14 with separately recorded judgments. [The checker](evals/lectures/check.py) explains how.
 
 ## Search ideas and pictures
 
@@ -60,6 +73,12 @@ A scrub can unlock practice up to a reached timestamp. Only played intervals cou
 - The [practice checker](learning/practice.py) sends the completed section and, for review, the proposed question and options or three captions. It excludes the proposed answer key and learner record. Live results never affect the learner’s checks. If generation or review fails, the learner keeps the prepared material.
 - The application serves only its web assets, approved lesson files, generated clips and learner routes. The developer checks, source annotations, registration data and reports are outside this surface.
 
+## Recommendation and search experiments
+
+[Course suggestions](evals/recs2/README.md) can use aggregate counts from a catalogue that supplies them. The demo catalogue has no such counts. Your own viewing history still guides the order of courses you joined.
+
+[Typed Hindi search](evals/hinglish/README.md) tests whether a Hindi question in Latin letters finds a passage in Devanagari. It runs separately from the app. The evaluation uses a rebuilt question set.
+
 ## Developer checks
 
 Run from the repository root. The following checks are local after installing dependencies. The last command recounts saved evidence for the dated build. Its checksums should change if you edit frozen files.
@@ -78,6 +97,7 @@ python3 -m evals.verify
 - [Real registration replay](evals/replay/PROTOCOL.md). The optional one-time `python3 evals/replay/fetch.py` retrieves the public dataset with checksums. Then `python3 -m evals.develop --with-registrations` also exercises the development quarter. Keep the raw material in the ignored cache.
 - [Research model](evals/challenger/config.json). For the additional compiled-model tests, `python3 evals/challenger/setup_lightfm.py` downloads the pinned LightFM source and builds it locally with a C compiler and Python headers. Tests that require this build skip when absent. The app does not import it.
 - [Browser checks](tests/ui.cjs). Install `npm install --prefix .local/tools playwright-core@1.56.1 @axe-core/playwright@4.11.0` once. Run `python3 tests/run_ui.py` with Chrome installed. Set `CHROME` to the browser executable outside the default Mac location. This launches an isolated, temporary offline instance. It writes screenshots and the accessibility report under `output/playwright`. The separate `tests/live_ui.cjs` requires an explicit live flag and can incur charges.
+- [Lecture checks](tests/test_lectures.py). `python3 -m evals.lectures.check` recomputes the lecture answer keys. `node tests/lecture_player.mjs` runs the player wrapper against a stand-in player with no network. `python3 tests/run_lectures_ui.py` drives the real embed in headless Chrome at desktop and phone widths, with YouTube reachable and then blocked, and plays the start of all twelve lectures. It needs a connection and writes screenshots to `.local/lectures-ui`. YouTube gives a headless browser only about the first minute of a video, so that run finishes a whole section against a stand-in player. `HEADED=1 python3 tests/run_lectures_ui.py real-section` runs the same section flow against YouTube itself in a normal Chrome window. The dated film evidence replays with `ORBIT_LECTURES=off`, which `evals.verify` and `evals.develop` set themselves.
 - [Tutoring protocol](evals/TUTOR_PROTOCOL.md) and [teacher methods](evals/teachers/PROTOCOL.md). The dated final comparisons are finished. Use new withheld cases for a later claim. The [three-module guide](evals/teachers/README.md) explains how to recreate and verify the local video reel without teacher streams.
 - [Optional embedding builds](scripts/semantic.py) use NumPy, ONNX Runtime, Tokenizers and the Hugging Face CLI. The image and text weights are pinned in the script. The [video source](scripts/films.py) uses Pillow, NumPy, fontTools, FFmpeg and a private narration cache. Regenerating speech or AI content costs money. None of those generation steps run on startup.
 

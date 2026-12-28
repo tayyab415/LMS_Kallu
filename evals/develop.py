@@ -3,6 +3,7 @@ from __future__ import annotations
 import argparse
 from datetime import datetime, timezone
 import json
+import os
 from pathlib import Path
 import subprocess
 import sys
@@ -41,7 +42,9 @@ def main():
     (ROOT/root).mkdir(parents=True,exist_ok=False)
     print(f"Development results in {root}",flush=True)
     def run(*cmd):
-        subprocess.run([sys.executable,*cmd],check=True,cwd=ROOT)
+        # The journeys and rankers follow the film rules. Lecture courses are covered by
+        # tests/test_lectures.py and evals/lectures.
+        subprocess.run([sys.executable,*cmd],check=True,cwd=ROOT,env=dict(os.environ,ORBIT_LECTURES="off"))
 
     check_tutor()
     run("-I","evals/editorial/validate.py")

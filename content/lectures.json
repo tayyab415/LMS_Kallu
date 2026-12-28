@@ -1,0 +1,648 @@
+[
+ {
+  "id": "laplace",
+  "title": "Laplace transforms",
+  "description": "Six Hindi lectures by Dr.Gajendra Purohit on solving in s and coming back to t: standard results, the two shifting rules, multiplying and dividing by t, and convolution.",
+  "skills": [
+   "maths",
+   "calculus"
+  ],
+  "credit": {
+   "channel": "Dr.Gajendra Purohit",
+   "series": "Laplace Transform 2.O",
+   "playlist": "https://www.youtube.com/playlist?list=PLU6SqdYcYsfIWugLkTq1nMoU3rDDx7xpG",
+   "language": "Hindi with English maths terms"
+  },
+  "lessons": [
+   {
+    "id": "lt-basics",
+    "title": "The transform and its standard results",
+    "skill": "laplace-basics",
+    "requires": [],
+    "summary": "The Laplace transform turns a function of time into a function of s, and the answer must be inverted to return to time. The lecture builds the table of standard results for constants, powers, exponentials, sines and cosines, and uses linearity to transform sums. A product of sines is first rewritten as a sum.",
+    "diagnostic": {
+     "question": "A solved problem ends with Y(s) = 4/(s − 3). Given L{e^(at)} = 1/(s − a), what is y(t)?",
+     "choices": [
+      "4e^(3t)",
+      "4e^(−3t)",
+      "4/(t − 3)"
+     ],
+     "answer": 0,
+     "explanation": "Invert term by term: 1/(s − 3) is e^(3t), and the weight 4 stays in front.",
+     "topic": 1
+    },
+    "source": {
+     "kind": "youtube",
+     "video": "OA1OJrfpP20",
+     "channel": "Dr.Gajendra Purohit",
+     "title": "Laplace Transform | Overview & Laplace Transform of Elementary Function by GP Sir",
+     "language": "Hindi with English maths terms",
+     "length": 1078
+    },
+    "chapters": [
+     {
+      "title": "Why we transform, and linearity",
+      "text": "The Laplace transform of f(t) is F(s) = ∫₀^∞ e^(−st) f(t) dt, for values of s where the integral converges. It turns a problem in time t into an easier one in s. An answer found in s is not the final answer: take the inverse transform to return to t. The transform is linear, so L{a·f + b·g} = a·L{f} + b·L{g}.",
+      "visual": "The definition slide shows the integral with a convergence condition underneath. A separate line shows linearity.",
+      "start": 57,
+      "end": 176
+     },
+     {
+      "title": "Standard results for powers, exponentials, sine and cosine",
+      "text": "L{1} = 1/s, and L{tⁿ} = n!/s^(n+1) for a whole number n. For other powers n! becomes Γ(n+1). L{e^(at)} = 1/(s−a). L{sin at} = a/(s²+a²) and L{cos at} = s/(s²+a²). A minus sign in the denominator gives the hyperbolic pair: L{sinh at} = a/(s²−a²) and L{cosh at} = s/(s²−a²). Reading the table backwards gives inverses, such as L⁻¹{1/(s²+49)} = sin 7t / 7.",
+      "visual": "The slide lists the result for a constant and the power rule, with handwritten working on both sides.",
+      "start": 176,
+      "end": 625
+     },
+     {
+      "title": "A product of sines becomes a sum",
+      "text": "The transform of a product is not the product of the transforms. First rewrite the product as a sum: sin A sin B = ½[cos(A−B) − cos(A+B)]. So sin 3t sin 4t = ½[cos t − cos 7t], because cos(−t) = cos t. Linearity then gives L{sin 3t sin 4t} = ½[s/(s²+1) − s/(s²+49)].",
+      "visual": "The question at the top shows a product of two sines. Handwritten lines expand it into two cosines before transforming.",
+      "start": 773,
+      "end": 885
+     }
+    ]
+   },
+   {
+    "id": "lt-shift",
+    "title": "The first shifting rule",
+    "skill": "first-shift",
+    "requires": [
+     "laplace-basics"
+    ],
+    "summary": "Multiplying a signal by e^(at) replaces s by s − a throughout its transform. Read backwards, a shifted s puts an exponential in front of the inverse, and completing the square exposes the shift in a quadratic. With a product of sine and cosine, split the product first and shift last.",
+    "diagnostic": {
+     "question": "Given L{cos 2t} = s/(s² + 4), which is L{e^(3t) cos 2t}?",
+     "choices": [
+      "s/((s−3)² + 4)",
+      "(s−3)/((s−3)² + 4)",
+      "(s+3)/((s+3)² + 4)"
+     ],
+     "answer": 1,
+     "explanation": "e^(3t) replaces every s by s − 3, including the one on top.",
+     "topic": 0
+    },
+    "source": {
+     "kind": "youtube",
+     "video": "s2IuoytNhL4",
+     "channel": "Dr.Gajendra Purohit",
+     "title": "Laplace Transform | First Shifting Theorem | Concept & Example by GP Sir",
+     "language": "Hindi with English maths terms",
+     "length": 734
+    },
+    "chapters": [
+     {
+      "title": "Multiplying by e^(at) shifts s",
+      "text": "First shifting rule: if L{f(t)} = F(s), then L{e^(at) f(t)} = F(s−a). Replace s by s − a everywhere it appears, in the numerator as well as the denominator. With e^(−at), s becomes s + a. Examples: L{e^(2t) sin t} = 1/((s−2)² + 1) and L{e^(3t) t⁴} = 4!/(s−3)⁵.",
+      "visual": "A handwritten substitution beside the shifting statement replaces each s.",
+      "start": 35,
+      "end": 142
+     },
+     {
+      "title": "The inverse shift and completing the square",
+      "text": "Read backwards, L⁻¹{F(s−a)} = e^(at) L⁻¹{F(s)}. Remove the shift from s and put e^(at) in front. So L⁻¹{1/(s−2)³} = e^(2t) t²/2. When the denominator is a quadratic, complete the square first: 1/(s²+4s+13) = 1/((s+2)² + 9), which inverts to e^(−2t) sin 3t / 3.",
+      "visual": "The inverse statement sits beside the forward one. A later line completes the square in a denominator.",
+      "start": 142,
+      "end": 288
+     },
+     {
+      "title": "A product of sine and cosine with an exponential",
+      "text": "For L{e^(2t) sin 3t cos 2t}, split the product first: sin A cos B = ½[sin(A+B) + sin(A−B)], so sin 3t cos 2t = ½(sin 5t + sin t). Its transform is ½[5/(s²+25) + 1/(s²+1)]. Then the factor e^(2t) replaces s by s − 2 in both terms: ½[5/((s−2)²+25) + 1/((s−2)²+1)].",
+      "visual": "A product with an exponential is written across the top. The trigonometric part is split before the substitution.",
+      "start": 481,
+      "end": 595
+     }
+    ]
+   },
+   {
+    "id": "lt-step",
+    "title": "Delayed signals and the second shifting rule",
+    "skill": "second-shift",
+    "requires": [
+     "laplace-basics"
+    ],
+    "summary": "The unit step switches a signal on at a chosen time. A signal that starts late, unchanged apart from the delay, has its transform multiplied by e^(−as). Read backwards, a factor e^(−as) means invert the rest, delay it by a and switch it on with the step.",
+    "diagnostic": {
+     "question": "A signal f(t) starts 5 seconds late, unchanged apart from the delay. How does its transform F(s) change?",
+     "choices": [
+      "Every s is replaced by s − 5",
+      "It is multiplied by e^(5s)",
+      "It is multiplied by e^(−5s)"
+     ],
+     "answer": 2,
+     "explanation": "A delay of a multiplies the transform by e^(−as). Replacing s by s − 5 belongs to a factor e^(5t) in time.",
+     "topic": 0
+    },
+    "source": {
+     "kind": "youtube",
+     "video": "xAlWXV0nfvI",
+     "channel": "Dr.Gajendra Purohit",
+     "title": "Laplace Transform | Second Shifting Theorem | Concept & Example by GP Sir",
+     "language": "Hindi with English maths terms",
+     "length": 751
+    },
+    "chapters": [
+     {
+      "title": "The unit step and a delayed start",
+      "text": "The unit step H(t−a), written u(t−a) in some books, is 0 before t = a and 1 after it. Multiplying by it switches a signal on at t = a. A delayed signal f(t−a)H(t−a) has transform e^(−as) F(s), where F is the transform of the undelayed f(t). For sin(t − π/3) starting at t = π/3, f is sin t, so the transform is e^(−πs/3)/(s²+1). For (t−1)² starting at t = 1 it is 2e^(−s)/s³.",
+      "visual": "A piecewise step with values zero and one appears above the second shifting formula.",
+      "start": 35,
+      "end": 330
+     },
+     {
+      "title": "Inverting a factor e^(−as)",
+      "text": "The inverse form is L⁻¹{e^(−as) F(s)} = f(t−a)H(t−a). Set the exponential aside, invert the rest, then delay the result by a and switch it on with the step. For e^(−πs/3)/(s²+1): 1/(s²+1) inverts to sin t, so the answer is sin(t − π/3) for t ≥ π/3 and 0 before.",
+      "visual": "The inverse is written on the left while the forward shifting formula stays in view.",
+      "start": 330,
+      "end": 496
+     },
+     {
+      "title": "Practice in both directions",
+      "text": "e^(t−2) switched on at t = 2 is e^(t−2)H(t−2). Since L{e^t} = 1/(s−1), its transform is e^(−2s)/(s−1). (t−1)H(t−1) has transform e^(−s)/s². Going back, s/(s²−1) is the transform of cosh t, so e^(−2s)·s/(s²−1) inverts to cosh(t−2) for t ≥ 2 and 0 before.",
+      "visual": "The first question shows one expression from t = 2 onwards and zero before. A later question has an inverse with a minus sign in the denominator.",
+      "start": 516,
+      "end": 653
+     }
+    ]
+   },
+   {
+    "id": "lt-times",
+    "title": "Multiplying by t",
+    "skill": "times-t",
+    "requires": [
+     "laplace-basics",
+     "first-shift"
+    ],
+    "summary": "Multiplying a signal by t differentiates its transform and changes the sign, once for each factor of t. Read backwards, a derivative in s can be traded for a factor of t, which opens up logarithms. Because a transform is an integral, some definite integrals can be read straight from it.",
+    "diagnostic": {
+     "question": "Given L{sin t} = 1/(s² + 1), which is L{t sin t}?",
+     "choices": [
+      "2s/(s² + 1)²",
+      "−2s/(s² + 1)²",
+      "1/(s² + 1)²"
+     ],
+     "answer": 0,
+     "explanation": "−d/ds of 1/(s²+1) is 2s/(s²+1)². The rule's minus sign cancels the one from differentiating.",
+     "topic": 0
+    },
+    "source": {
+     "kind": "youtube",
+     "video": "Idzba9dV6Hc",
+     "channel": "Dr.Gajendra Purohit",
+     "title": "Laplace Transform | Multiplication Property | Concept & Example by GP Sir",
+     "language": "Hindi with English maths terms",
+     "length": 830
+    },
+    "chapters": [
+     {
+      "title": "Multiplying by t differentiates the transform",
+      "text": "If L{f(t)} = F(s), then L{t f(t)} = −dF/ds. Each factor of t means one more derivative and one more minus sign: L{tⁿ f(t)} = (−1)ⁿ dⁿF/dsⁿ. From L{sin 2t} = 2/(s²+4) we get L{t sin 2t} = 4s/(s²+4)². If an exponential is also present, as in e^(−t) t sin 2t, find the t sin 2t result first and then replace s by s + 1.",
+      "visual": "The slide pairs a factor of t with a derivative in s. A sine example sits below the rule.",
+      "start": 30,
+      "end": 182
+     },
+     {
+      "title": "Taking a derivative back out",
+      "text": "Reversing the rule gives L⁻¹{F′(s)} = −t·L⁻¹{F(s)}. Putting t in brought a derivative. Taking the derivative out brings back t, with a minus sign. So f(t) = −L⁻¹{F′(s)}/t. This helps when F(s) is a logarithm or an inverse tangent, because its derivative is a simple fraction that is easy to invert.",
+      "visual": "The inverse property slide shows a logarithm of a quotient and its derivative written as a difference of two fractions.",
+      "start": 182,
+      "end": 300
+     },
+     {
+      "title": "t cos 2t and an integral read from the transform",
+      "text": "L{cos 2t} = s/(s²+4). Applying −d/ds with the quotient rule gives L{t cos 2t} = (s²−4)/(s²+4)². A transform is an integral, so a definite integral can be read from it: setting s = 1 gives ∫₀^∞ e^(−t) t cos 2t dt = (1−4)/(1+4)² = −3/25. Differentiate first and put the number in for s afterwards.",
+      "visual": "The exercise line reads t cos 2t. The handwritten transform has a squared denominator.",
+      "start": 456,
+      "end": 577
+     }
+    ]
+   },
+   {
+    "id": "lt-divide",
+    "title": "Dividing by t",
+    "skill": "divide-by-t",
+    "requires": [
+     "laplace-basics"
+    ],
+    "summary": "Dividing a signal by t integrates its transform from s to infinity, and the result exists only if that integral converges. Its inverse counterpart turns each factor 1/s into one integration of the signal from 0 to t. A difference of exponentials over t gives a logarithm of a ratio.",
+    "diagnostic": {
+     "question": "Given L{sin t} = 1/(s² + 1), which integral gives L{sin t / t}?",
+     "choices": [
+      "∫₀^s du/(u² + 1)",
+      "∫ₛ^∞ du/(u² + 1)",
+      "d/ds of 1/(s² + 1)"
+     ],
+     "answer": 1,
+     "explanation": "Dividing by t integrates the transform from s to ∞. Differentiating belongs to multiplying by t.",
+     "topic": 0
+    },
+    "source": {
+     "kind": "youtube",
+     "video": "lWBQWk4NjLU",
+     "channel": "Dr.Gajendra Purohit",
+     "title": "Laplace Transform | Division Property | Concept & Example by GP Sir",
+     "language": "Hindi with English maths terms",
+     "length": 872
+    },
+    "chapters": [
+     {
+      "title": "Dividing by t integrates the transform",
+      "text": "If L{f(t)} = F(s), then L{f(t)/t} = ∫ₛ^∞ F(u) du, provided the integral converges. For sin t / t: ∫ₛ^∞ du/(u²+1) = π/2 − tan⁻¹ s. Setting s = 1 gives ∫₀^∞ e^(−t) sin t / t dt = π/4. For cos t / t the integral gives ½ log(u²+1), which grows without limit at the upper end. So L{cos t / t} does not exist.",
+      "visual": "The slide integrates from s to infinity. Handwritten work tests a logarithm at the upper limit.",
+      "start": 38,
+      "end": 365
+     },
+     {
+      "title": "Dividing F(s) by s integrates the signal",
+      "text": "The inverse counterpart: L⁻¹{F(s)/s} = ∫₀^t f(u) du. Each factor 1/s means one integration from 0 to t. For 1/(s(s²+1)): 1/(s²+1) inverts to sin t, and integrating from 0 to t gives 1 − cos t. Dividing by s again integrates once more: L⁻¹{1/(s²(s²+1))} = t − sin t.",
+      "visual": "The inverse slide integrates from zero to t. The working on the left applies the rule a second time.",
+      "start": 365,
+      "end": 450
+     },
+     {
+      "title": "A difference of exponentials over t",
+      "text": "For L{(e^(−4t) − e^(2t))/t}, integrate 1/(u+4) − 1/(u−2) from s to ∞. Combine the logarithms into one ratio, log((u+4)/(u−2)). For s > 2 the ratio tends to 1 at the upper limit, and log 1 = 0. The result is log((s−2)/(s+4)). With a plus sign between the exponentials the logarithms add, nothing cancels, and the transform does not exist.",
+      "visual": "A difference of exponentials is divided by t. The lower working combines two logarithms into one ratio.",
+      "start": 574,
+      "end": 647
+     }
+    ]
+   },
+   {
+    "id": "lt-convolve",
+    "title": "Convolution for inverse transforms",
+    "skill": "convolution",
+    "requires": [
+     "laplace-basics"
+    ],
+    "summary": "The inverse of a product F(s)G(s) is the convolution integral of the two separate inverses, never their plain product. The lecture uses it on a product of linear factors, on a squared quadratic, and on two quadratics with different frequencies.",
+    "diagnostic": {
+     "question": "F(s) inverts to f(t) and G(s) inverts to g(t). What is the inverse of the product F(s)G(s)?",
+     "choices": [
+      "f(t) × g(t)",
+      "f(t) + g(t)",
+      "∫₀^t f(u) g(t−u) du"
+     ],
+     "answer": 2,
+     "explanation": "A product in s is a convolution in time. Multiplying or adding the two inverses does not give it.",
+     "topic": 0
+    },
+    "source": {
+     "kind": "youtube",
+     "video": "I1svK4H6vrk",
+     "channel": "Dr.Gajendra Purohit",
+     "title": "Laplace Transform | Convolution Theorem | Concept & Example by GP Sir",
+     "language": "Hindi with English maths terms",
+     "length": 1014
+    },
+    "chapters": [
+     {
+      "title": "The convolution theorem",
+      "text": "If F(s) inverts to f(t) and G(s) inverts to g(t), then L⁻¹{F(s)G(s)} = ∫₀^t f(u) g(t−u) du. The inverse of a product is this integral, not the product f(t)·g(t). Either function may take the u. For 1/((s−1)(s+2)), f = e^t and g = e^(−2t), and the integral gives (e^t − e^(−2t))/3. Partial fractions would also work.",
+      "visual": "The slide separates the definition of convolution from the theorem. The next slide splits a denominator into two linear factors.",
+      "start": 51,
+      "end": 213
+     },
+     {
+      "title": "A squared quadratic: s/(s²+a²)²",
+      "text": "Write s/(s²+a²)² as s/(s²+a²) times 1/(s²+a²). These invert to cos at and sin at / a. The convolution is (1/a)∫₀^t cos au · sin(at − au) du. Inside the integral, u is the variable and t stays fixed. A product-to-sum identity splits the integrand, the terms in u cancel, and the result is t sin at / (2a).",
+      "visual": "Two fractions with the same quadratic denominator sit beside the integral. The working below expands a product of sine and cosine.",
+      "start": 213,
+      "end": 420
+     },
+     {
+      "title": "Two different frequencies",
+      "text": "For s²/((s²+a²)(s²+b²)) with a² ≠ b², split it into s/(s²+a²) and s/(s²+b²), which invert to cos at and cos bt. The convolution ∫₀^t cos au · cos(bt − bu) du is expanded with a product-to-sum identity and evaluated at u = t and u = 0. It simplifies to (a sin at − b sin bt)/(a² − b²).",
+      "visual": "The exercise has two quadratic factors. Long working on the left evaluates the limits of a trigonometric integral.",
+      "start": 608,
+      "end": 858
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "linalg",
+  "title": "Essence of linear algebra",
+  "description": "Six animated lectures by 3Blue1Brown: vectors, span and basis, matrices as transformations, matrix products, three dimensions and the determinant.",
+  "skills": [
+   "maths",
+   "algebra"
+  ],
+  "credit": {
+   "channel": "3Blue1Brown",
+   "series": "Essence of linear algebra",
+   "playlist": "https://www.youtube.com/playlist?list=PLZHQObOWTQDPD3MizzM2xVFitgF8hE_ab",
+   "language": "English"
+  },
+  "lessons": [
+   {
+    "id": "la-vectors",
+    "title": "Vectors: coordinates, adding and scaling",
+    "skill": "vectors",
+    "requires": [],
+    "summary": "A vector is an arrow from the origin, and its coordinates say how to reach its tip. Adding two vectors chains their movements tip to tail. Multiplying by a number stretches, squashes or reverses the arrow.",
+    "diagnostic": {
+     "question": "What is [2, −1] + [−3, 4]?",
+     "choices": [
+      "[−1, 3]",
+      "[5, 5]",
+      "[−6, −4]"
+     ],
+     "answer": 0,
+     "explanation": "Add matching coordinates: 2 + (−3) = −1 and −1 + 4 = 3.",
+     "topic": 1
+    },
+    "source": {
+     "kind": "youtube",
+     "video": "fNk_zzaMoSs",
+     "channel": "3Blue1Brown",
+     "title": "Vectors | Chapter 1, Essence of linear algebra",
+     "language": "English",
+     "length": 591
+    },
+    "chapters": [
+     {
+      "title": "Coordinates locate a vector",
+      "text": "Place a vector's tail at the origin. Its coordinates are instructions for reaching its tip: the first number is the sideways distance, with negative meaning left, and the second is the up-and-down distance, with negative meaning down. Each pair of numbers gives exactly one vector, and each vector exactly one pair. In three dimensions a third number moves along the z-axis.",
+      "visual": "An arrow points up and left from the origin. Its column of coordinates has a negative first entry and a positive second one.",
+      "start": 172,
+      "end": 275
+     },
+     {
+      "title": "Adding vectors tip to tail",
+      "text": "To add two vectors, slide the second until it starts where the first one ends. The sum runs from the first tail to the second tip. It is like taking one step and then another. In numbers, add matching coordinates: [1, 2] + [3, −1] = [4, 1].",
+      "visual": "Two arrows sit tip to tail on the grid with their sum drawn. Beside them the sum is worked out coordinate by coordinate.",
+      "start": 285,
+      "end": 412
+     },
+     {
+      "title": "Scaling a vector",
+      "text": "A number times a vector stretches or squashes it. 2 doubles its length and ⅓ shrinks it to a third. A negative number flips its direction first. These numbers are called scalars. In coordinates, multiply each entry by the scalar.",
+      "visual": "A long arrow is labelled 2v. Another arrow, labelled −1.8v, points the opposite way.",
+      "start": 414,
+      "end": 488
+     }
+    ]
+   },
+   {
+    "id": "la-span",
+    "title": "Linear combinations, span and basis",
+    "skill": "span-basis",
+    "requires": [
+     "vectors"
+    ],
+    "summary": "Coordinates are scalars that stretch two basis vectors. Scaling and adding vectors gives linear combinations, and the set of all of them is the span. A vector that the others can already build adds nothing, which leads to linear dependence and the definition of a basis.",
+    "diagnostic": {
+     "question": "Which pair of vectors spans the whole 2D plane?",
+     "choices": [
+      "[1, 2] and [2, 4]",
+      "[1, 2] and [2, 1]",
+      "[1, 2] and [−1, −2]"
+     ],
+     "answer": 1,
+     "explanation": "[1, 2] and [2, 1] point in different directions. In the other pairs one vector is a multiple of the other, so they span only a line.",
+     "topic": 1
+    },
+    "source": {
+     "kind": "youtube",
+     "video": "k7RM-ot2NWY",
+     "channel": "3Blue1Brown",
+     "title": "Linear combinations, span, and basis vectors | Chapter 2, Essence of linear algebra",
+     "language": "English",
+     "length": 599
+    },
+    "chapters": [
+     {
+      "title": "Coordinates scale the basis vectors",
+      "text": "Read each coordinate as a scalar. i-hat is the unit vector pointing right along x and j-hat is the unit vector pointing up along y. The vector [3, −2] is i-hat stretched by 3 plus j-hat scaled by −2. Together i-hat and j-hat are the basis of the usual coordinate system: the vectors that the coordinates scale.",
+      "visual": "The grid shows i-hat and j-hat with an arrow to [3, −2]. The same arrow is then built from 3 times i-hat and −2 times j-hat.",
+      "start": 32,
+      "end": 101
+     },
+     {
+      "title": "Linear combinations and span",
+      "text": "Scale two vectors, add the results, and you have a linear combination. The span of the pair is every point you can reach as both scalars range over all real numbers. For most pairs of 2D vectors the span is the whole plane. If the two vectors line up, the span is only the line through the origin that they share. If both are zero, it is just the origin.",
+      "visual": "Two arrows point along the same line. On-screen text defines span as all combinations av + bw.",
+      "start": 182,
+      "end": 265
+     },
+     {
+      "title": "Linear dependence and the definition of a basis",
+      "text": "In 3D, two vectors that point in different directions span a flat sheet through the origin. A third vector on that sheet adds nothing new, because it is already a combination of the other two. Such a set is linearly dependent. If each vector adds a new dimension, the set is linearly independent. A basis is a linearly independent set whose span is the whole space.",
+      "visual": "A grey plane passes through the 3D axes with arrows lying on it, labelled linearly dependent. Later the definition of a basis appears with its two conditions in different colours.",
+      "start": 414,
+      "end": 571
+     }
+    ]
+   },
+   {
+    "id": "la-maps",
+    "title": "Linear transformations and matrices",
+    "skill": "linear-maps",
+    "requires": [
+     "vectors",
+     "span-basis"
+    ],
+    "summary": "A linear transformation moves the whole plane while keeping lines straight and the origin fixed. It is fully described by where the two basis vectors land. A matrix simply records those two landing spots as its columns.",
+    "diagnostic": {
+     "question": "A matrix has columns [1, 2] and [3, 1]. Where does it send [1, 1]?",
+     "choices": [
+      "[1, 1]",
+      "[3, 4]",
+      "[4, 3]"
+     ],
+     "answer": 2,
+     "explanation": "Scale each column by its coordinate and add: 1·[1, 2] + 1·[3, 1] = [4, 3]. Reading the columns as rows gives [3, 4].",
+     "topic": 2
+    },
+    "source": {
+     "kind": "youtube",
+     "video": "kYB8IZa5AuE",
+     "channel": "3Blue1Brown",
+     "title": "Linear transformations and matrices | Chapter 3, Essence of linear algebra",
+     "language": "English",
+     "length": 658
+    },
+    "chapters": [
+     {
+      "title": "What makes a transformation linear",
+      "text": "A transformation moves every vector to a new one. It is linear if all lines stay lines and the origin stays fixed. A map that curves lines fails. So does one that keeps lines straight but moves the origin. Checking only horizontal and vertical lines is not enough, because a diagonal line may still bend. In short, the grid keeps its lines parallel and its spacing even.",
+      "visual": "A skewed grid is labelled with the two conditions. A shifted grid is labelled as not linear because the origin moves.",
+      "start": 150,
+      "end": 202
+     },
+     {
+      "title": "Follow the basis vectors",
+      "text": "A linear transformation is fixed by where i-hat and j-hat land. A vector that starts as −1 times i-hat plus 2 times j-hat ends as −1 times the new i-hat plus 2 times the new j-hat. If i-hat lands on [1, −2] and j-hat on [3, 0], that vector lands on −1·[1, −2] + 2·[3, 0] = [5, 2]. In general [x, y] lands on x·[1, −2] + y·[3, 0].",
+      "visual": "A transformed grid marks where i-hat and j-hat land. An equation rebuilds the transformed vector from them.",
+      "start": 228,
+      "end": 358
+     },
+     {
+      "title": "Matrix columns are the landing spots",
+      "text": "A 2×2 matrix records a linear transformation. Its first column is where i-hat lands and its second column is where j-hat lands. Applying it to [x, y] gives x times the first column plus y times the second. A 90° counterclockwise rotation sends i-hat to [0, 1] and j-hat to [−1, 0], so those are its columns. A shear keeps i-hat at [1, 0] and moves j-hat to [1, 1].",
+      "visual": "A matrix with columns [0, 1] and [−1, 0] is labelled as a 90° counterclockwise rotation. Another, with columns [1, 0] and [1, 1], sits on a slanted grid labelled shear.",
+      "start": 378,
+      "end": 534
+     }
+    ]
+   },
+   {
+    "id": "la-compose",
+    "title": "Matrix multiplication as composition",
+    "skill": "composition",
+    "requires": [
+     "linear-maps"
+    ],
+    "summary": "Doing one linear transformation after another is a single new transformation, and its matrix is the product of the two. The product is read right to left and built column by column. Changing the order usually changes the result, while regrouping never does.",
+    "diagnostic": {
+     "question": "The matrix product AB is applied to a vector. Which transformation acts on the vector first?",
+     "choices": [
+      "B, the one on the right",
+      "A, the one on the left",
+      "Neither: they act at the same time"
+     ],
+     "answer": 0,
+     "explanation": "A product is read right to left, like f(g(x)). The matrix next to the vector acts first.",
+     "topic": 0
+    },
+    "source": {
+     "kind": "youtube",
+     "video": "XkY2DOUCWMU",
+     "channel": "3Blue1Brown",
+     "title": "Matrix multiplication as composition | Chapter 4, Essence of linear algebra",
+     "language": "English",
+     "length": 603
+    },
+    "chapters": [
+     {
+      "title": "Two transformations in a row",
+      "text": "Applying one linear transformation and then another gives a new linear transformation, their composition. Its matrix comes from following i-hat and j-hat through both steps. Rotate 90° counterclockwise, then shear: i-hat ends at [1, 1] and j-hat at [−1, 0], so those are the columns. That matrix is the product of the two. A product is read right to left: the right matrix acts first, as in f(g(x)).",
+      "visual": "Under a heading for a rotation and a shear, the screen records where i-hat and j-hat land and fills in the composition matrix.",
+      "start": 121,
+      "end": 268
+     },
+     {
+      "title": "Computing a product column by column",
+      "text": "To multiply M2·M1, take each column of M1, the matrix on the right, and apply M2 to it. If M1 has columns [1, 1] and [−2, 0] and M2 has columns [0, 1] and [2, 0], then i-hat goes to [1, 1] and M2 sends that to [2, 1]. j-hat goes to [−2, 0] and M2 sends that to [0, −2]. The product has columns [2, 1] and [0, −2].",
+      "visual": "M2 and M1 are written side by side. One column of M1 is circled and carried through M2 while the result fills in column by column.",
+      "start": 269,
+      "end": 446
+     },
+     {
+      "title": "Order matters, grouping does not",
+      "text": "Shear then rotate leaves i-hat at [0, 1] and j-hat at [−1, 1]. Rotate then shear leaves i-hat at [1, 1] and j-hat at [−1, 0]. The results differ, so AB and BA are generally not equal. Grouping is different: (AB)C = A(BC), because both mean apply C, then B, then A, in that same order.",
+      "visual": "Two grids compare shear then rotation with rotation then shear. Later the expression A(BC) appears above two coloured basis arrows.",
+      "start": 447,
+      "end": 570
+     }
+    ]
+   },
+   {
+    "id": "la-space",
+    "title": "Transformations in three dimensions",
+    "skill": "maps-3d",
+    "requires": [
+     "linear-maps",
+     "composition"
+    ],
+    "summary": "Everything from two dimensions carries over to three. A transformation of space is fixed by where three basis vectors land, recorded as the columns of a 3×3 matrix. Applying it and multiplying two of them follow the same rules as before.",
+    "diagnostic": {
+     "question": "How many numbers describe a linear transformation of 3D space, and what do they record?",
+     "choices": [
+      "Three: one scale factor for each axis",
+      "Nine: where each of the three basis vectors lands",
+      "Six: two numbers for each basis vector"
+     ],
+     "answer": 1,
+     "explanation": "Each of the three basis vectors lands on a point with three coordinates. Three columns of three numbers make nine.",
+     "topic": 0
+    },
+    "source": {
+     "kind": "youtube",
+     "video": "rHLEWRxRGiM",
+     "channel": "3Blue1Brown",
+     "title": "Three-dimensional linear transformations | Chapter 5, Essence of linear algebra",
+     "language": "English",
+     "length": 286
+    },
+    "chapters": [
+     {
+      "title": "Three basis vectors, nine numbers",
+      "text": "In 3D there are three basis vectors: i-hat, j-hat and k-hat, along x, y and z. A linear transformation is fixed by where these three land. Write the landing spots as the columns of a 3×3 matrix, nine numbers in all. A 90° rotation about the y-axis sends i-hat to [0, 0, −1], leaves j-hat at [0, 1, 0] and sends k-hat to [1, 0, 0].",
+      "visual": "3D axes in a box show the basis vectors moving. Their landing spots are written as the columns of a matrix.",
+      "start": 87,
+      "end": 166
+     },
+     {
+      "title": "Applying a 3×3 matrix",
+      "text": "To find where [x, y, z] lands, use the coordinates as scalars: x times the first column, plus y times the second, plus z times the third. The scaling and adding work the same before and after the transformation.",
+      "visual": "A matrix labelled as the transformation multiplies an input vector [x, y, z]. The first term is x times the first column.",
+      "start": 169,
+      "end": 204
+     },
+     {
+      "title": "Multiplying two 3×3 matrices",
+      "text": "A product of two 3×3 matrices means apply the right one first, then the left one. Chains like this are common in computer graphics and robotics, where each rotation is a matrix. The arithmetic follows the same pattern as in 2D.",
+      "visual": "The left matrix is labelled as the second transformation and the right one as the first. The words computer graphics and robotics appear.",
+      "start": 209,
+      "end": 263
+     }
+    ]
+   },
+   {
+    "id": "la-det",
+    "title": "The determinant",
+    "skill": "determinant",
+    "requires": [
+     "linear-maps",
+     "span-basis"
+    ],
+    "summary": "The determinant of a transformation is the single factor by which it scales every area. Zero means space is flattened, and a negative sign means it has been flipped over. For a 2×2 matrix the number comes from ad − bc.",
+    "diagnostic": {
+     "question": "A matrix has top row 3, 1 and bottom row 2, 4. What is its determinant?",
+     "choices": [
+      "14",
+      "2",
+      "10"
+     ],
+     "answer": 2,
+     "explanation": "ad − bc = 3·4 − 1·2 = 10. Adding the products gives 14, and pairing the wrong entries gives 2.",
+     "topic": 2
+    },
+    "source": {
+     "kind": "youtube",
+     "video": "Ip3X9LOh2dk",
+     "channel": "3Blue1Brown",
+     "title": "The determinant | Chapter 6, Essence of linear algebra",
+     "language": "English",
+     "length": 603
+    },
+    "chapters": [
+     {
+      "title": "The determinant scales areas",
+      "text": "The determinant of a transformation is the factor by which it scales areas. The matrix with columns [3, 0] and [0, 2] turns the unit square into a 3 by 2 rectangle, so its determinant is 6. A shear with columns [1, 0] and [1, 1] slants the square into a parallelogram with the same base and height, so its determinant is 1. Every grid square changes by the same factor, and any shape can be filled with small squares, so every area scales by that one factor.",
+      "visual": "A unit square at the origin stretches into a rectangle under one matrix and slants under a shear.",
+      "start": 39,
+      "end": 157
+     },
+     {
+      "title": "Zero and negative determinants",
+      "text": "A determinant of 0 means space is squashed onto a line or a single point, so every area becomes 0. A negative determinant means space is flipped over, like turning a sheet of paper: j-hat starts on the left of i-hat and ends on its right. The size of the number is still the area factor. The matrix with columns [1, 1] and [2, −1] has determinant −3: space flips and areas triple.",
+      "visual": "A grid collapses onto a line beside a determinant of zero. Later a small plot of the determinant falls through zero as i-hat swings past j-hat.",
+      "start": 169,
+      "end": 329
+     },
+     {
+      "title": "The formula ad − bc",
+      "text": "For a 2×2 matrix with top row a, b and bottom row c, d, the determinant is ad − bc. If b and c are both 0, the unit square becomes an a by d rectangle with area ad. If only one of them is 0, it becomes a parallelogram with base a and height d, and the area is still ad. The bc term accounts for how much the square is stretched or squashed diagonally.",
+      "visual": "The formula appears on screen. A matrix with 3 and 2 on its diagonal is shown with a rectangle of area 6.",
+      "start": 451,
+      "end": 556
+     }
+    ]
+   }
+  ]
+ }
+]

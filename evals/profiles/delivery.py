@@ -45,14 +45,13 @@ def check_feedback():
 
 
 def archived_file(name):
-    if name in ("learning/server.py", "learning/learner.py"):
+    if name in ("learning/server.py", "learning/learner.py", "learning/materials.py"):
         return HERE / "after" / (Path(name).name + ".txt")
     return ROOT / name
 
 
 def previous(receipt, *, after=False):
-    # Execute the original HTTP paths, not the current implementation. Only the
-    # display renderer and unused coach have since changed outside the saved pair.
+    # Replay the original HTTP paths with the source files pinned by each receipt.
     sources = practice.read("journeys.json")["sha256"]
     inputs = {k:v for k,v in sources.items() if k.startswith("content/")}
     if after:

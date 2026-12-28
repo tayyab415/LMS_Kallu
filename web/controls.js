@@ -1,14 +1,17 @@
-import { $, $$, escape as e, icon, modal, modalTitle, time, toast } from './shared.js'
+import { $, $$, escape as e, icon, modal, modalTitle, span, time, toast } from './shared.js'
+import { watchUrl } from './youtube.js'
 
 const rates=[.25,.5,.75,1,1.25,1.5,1.75,2]
 const button=(action,glyph,label,key='',size=21)=>
   `<button type="button" class="control ctrl-${action}" data-action="${action}" aria-label="${label}" title="${label}${key?' ('+key+')':''}">${icon(glyph,size)}</button>`
 
 export function stageHTML(lesson) {
-  return `<div class="stage paused" id="stage" role="region" tabindex="0" aria-label="Video player for ${e(lesson.title)}">
-    <video id="film" aria-label="${e(lesson.title)}" preload="auto" playsinline src="/media/${lesson.id}.mp4">
+  const lecture=lesson.source, length=span(lesson)
+  return `<div class="stage paused${lecture?' lecture':''}" id="stage" role="region" tabindex="0" aria-label="Video player for ${e(lesson.title)}">
+    ${lecture?'<div id="film" class="lecture-frame"></div>':
+    `<video id="film" aria-label="${e(lesson.title)}" preload="auto" playsinline src="/media/${lesson.id}.mp4">
       <track label="English" kind="captions" srclang="en" src="/media/${lesson.id}.vtt">
-    </video>
+    </video>`}
     <div class="hud">
       <div class="peek"><button class="peek-button" aria-expanded="false" aria-controls="peek-details"></button>
         <div id="peek-details" hidden></div></div>
@@ -17,15 +20,16 @@ export function stageHTML(lesson) {
       <div class="subtitles" hidden></div>
       <div class="controls">
         <div class="scrub"><div class="rail"><div class="played"></div>
-          ${lesson.chapters.slice(1).map(ch=>`<i style="left:${ch.start/lesson.duration*100}%"></i>`).join('')}</div>
-          <input class="seek" type="range" min="0" max="${lesson.duration}" step=".01" value="0" aria-label="Seek">
+          ${lecture?lesson.chapters.map(ch=>`<i class="part" style="left:${ch.start/length*100}%;width:${(ch.end-ch.start)/length*100}%"></i>`).join(''):
+            lesson.chapters.slice(1).map(ch=>`<i style="left:${ch.start/length*100}%"></i>`).join('')}</div>
+          <input class="seek" type="range" min="0" max="${length}" step=".01" value="0" aria-label="Seek">
           <output class="preview-time" hidden></output>
         </div>
         <div class="control-row">
           ${button('toggle','play','Play','K',24)}${button('next','next','Next lesson','Shift+N',20)}
           <div class="volume">${button('mute','volume','Mute','M',22)}
             <input aria-label="Volume" class="level" type="range" min="0" max="1" step=".05" value="1"></div>
-          <span class="timestamp"><b>0:00</b> <i>/</i> ${time(lesson.duration)}</span>
+          <span class="timestamp"><b>0:00</b> <i>/</i> ${time(length)}</span>
           <div class="control-end">
             ${button('cc','cc','Captions','C',23)}
             <div class="rate-wrap"><button class="rate control" data-action="speed" aria-label="Playback speed" aria-expanded="false" title="Playback speed">1×</button>
@@ -36,7 +40,11 @@ export function stageHTML(lesson) {
         </div>
       </div>
     </div>
-    <div class="film-error" role="alert" hidden><span>We couldn’t load this lesson.</span><button class="button light" data-action="reload">Try again</button></div>
+    <div class="film-error" role="alert" hidden>${lecture?`<span>This lecture can’t play here right now.</span>
+      <small>Use the section list to watch on YouTube and keep practising.</small>
+      <div class="error-tools"><button class="button light" data-action="reload">Try again</button>
+      <a class="button light" target="_blank" rel="noopener" href="${watchUrl(lecture.video)}">Watch on YouTube</a></div>`:
+      `<span>We couldn’t load this lesson.</span><button class="button light" data-action="reload">Try again</button>`}</div>
   </div>`
 }
 
@@ -69,7 +77,7 @@ export function bindControls(ctx) {
   const label=$('.timestamp b',stage)
   const speedMenu=$('.rates',stage)
   const speedButton=$('.rate',stage)
-  const end=lesson.duration
+  const end=span(lesson)
   const track=video.textTracks[0]
   let captioned=getSetting('captions','false')==='true'
   let dragStart=null, loaded=false, moving=false, pointerType='mouse', peekOpen=false
@@ -78,7 +86,8 @@ export function bindControls(ctx) {
   const on=(node,name,fn,opts={})=>node.addEventListener(name,fn,{...opts,signal})
   const bounded=s=>Math.max(0,Math.min(end,s))
   const elapsed=()=>bounded(video.currentTime)
-  const chapter=t=>lesson.chapters.find(ch=>t>=ch.start && t<ch.end) || lesson.chapters.at(-1)
+  // A lecture lists only some of its sections, so a moment can fall between them.
+  const chapter=t=>lesson.chapters.find(ch=>t>=ch.start && t<ch.end) || (lesson.source?null:lesson.chapters.at(-1))
   function wake() {
     stage.classList.remove('idle')
     clearTimeout(hideTimer)
@@ -96,6 +105,7 @@ export function bindControls(ctx) {
     const active=captioned && track?.activeCues?.[0]
     captions.hidden=!active
     captions.textContent=active?.text || ''
+    video.setCaptions?.(captioned)   // a lecture shows its creator's own captions
     ce.setAttribute('aria-pressed',String(captioned))
     ce.title=(captioned?'Hide':'Show')+' captions (C)'
   }
@@ -291,7 +301,7 @@ export function bindControls(ctx) {
   on(seek,'pointermove',ev=>{
     const box=seek.getBoundingClientRect()
     const when=bounded((ev.clientX-box.left)/box.width*end)
-    output.textContent=time(when)+' · '+chapter(when).title
+    output.textContent=time(when)+' · '+(chapter(when)?.title ?? 'Not in this course')
     output.hidden=false
     output.style.left=`clamp(${output.offsetWidth/2}px,${when/end*100}%,100% - ${output.offsetWidth/2}px)`
     wake()
@@ -315,7 +325,8 @@ export function bindControls(ctx) {
   function ready() {
     if (loaded) return
     loaded=true
-    const start=initialPosition??(lesson.position>=end-.2?0:Math.max(0,lesson.position))
+    // A lesson left at its end starts again: a film from 0:00, a lecture from its first section.
+    const start=initialPosition??(lesson.position>=end-.2?(lesson.source?lesson.chapters[0].start:0):Math.max(0,lesson.position))
     if(start>0)video.currentTime=start
     rate(Number(getSetting('speed','1')),false)
     draw();playState()

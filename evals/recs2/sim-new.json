@@ -1,0 +1,1681 @@
+{
+ "protocol": "recs2-v1",
+ "world_seeds": [
+  21122100,
+  21122111
+ ],
+ "learner_seeds": [
+  22122100,
+  22122111
+ ],
+ "learners": 2592,
+ "plans": 5970,
+ "overlap_with_earlier_samples": {
+  "ids": 0,
+  "states": 145,
+  "nonempty_states": 0,
+  "course_ids": 0
+ },
+ "metrics": {
+  "cohort": {
+   "ndcg": 0.3907537938513065,
+   "hit": 0.7229938271604939,
+   "next_hit": 0.46257716049382713,
+   "interest_recall": 0.6391936624969945,
+   "coverage": 0.9972222222222222,
+   "concentration": 0.09066358024691358
+  },
+  "previous": {
+   "ndcg": 0.3751993977960177,
+   "hit": 0.7044753086419753,
+   "next_hit": 0.4425154320987654,
+   "interest_recall": 0.717604246338211,
+   "coverage": 0.9924242424242424,
+   "concentration": 0.09696502057613168
+  },
+  "population_reference": {
+   "ndcg": 0.3926788858049828,
+   "hit": 0.7256944444444444,
+   "next_hit": 0.4799382716049383,
+   "interest_recall": 0.679010606841214,
+   "coverage": 1.0,
+   "concentration": 0.0842335390946502
+  },
+  "no_activity": {
+   "ndcg": 0.3824541595240535,
+   "hit": 0.714891975308642,
+   "next_hit": 0.4537037037037037,
+   "interest_recall": 0.688454289595515,
+   "coverage": 0.9972222222222222,
+   "concentration": 0.09323559670781893
+  },
+  "no_interests": {
+   "ndcg": 0.38385070440491414,
+   "hit": 0.714891975308642,
+   "next_hit": 0.45100308641975306,
+   "interest_recall": 0.3341605162056853,
+   "coverage": 0.9978070175438597,
+   "concentration": 0.10429526748971193
+  },
+  "signals_shuffled": {
+   "ndcg": 0.34783732429614245,
+   "hit": 0.6863425925925926,
+   "next_hit": 0.41242283950617287,
+   "interest_recall": 0.6069947130292466,
+   "coverage": 0.9874534821903242,
+   "concentration": 0.10532407407407407
+  },
+  "counts_alone": {
+   "ndcg": 0.1417505454026393,
+   "hit": 0.39776234567901236,
+   "next_hit": 0.14814814814814814,
+   "interest_recall": 0.1934197057828517,
+   "coverage": 0.20801435406698565,
+   "concentration": 0.2986111111111111
+  }
+ },
+ "paired": {
+  "previous": {
+   "ndcg": {
+    "delta": 0.015554396055288794,
+    "interval": [
+     0.009297693212479469,
+     0.02156027724531739
+    ],
+    "wins": 11,
+    "catalogues": 12
+   },
+   "hit": {
+    "delta": 0.018518518518518528,
+    "interval": [
+     0.007330246913580252,
+     0.030092592592592626
+    ],
+    "wins": 9,
+    "catalogues": 12
+   }
+  },
+  "population_reference": {
+   "ndcg": {
+    "delta": -0.0019250919536762945,
+    "interval": [
+     -0.014755118992634353,
+     0.011370680499051308
+    ],
+    "wins": 5,
+    "catalogues": 12
+   },
+   "hit": {
+    "delta": -0.00270061728395062,
+    "interval": [
+     -0.022762345679012346,
+     0.0169753086419753
+    ],
+    "wins": 6,
+    "catalogues": 12
+   }
+  },
+  "no_activity": {
+   "ndcg": {
+    "delta": 0.008299634327252984,
+    "interval": [
+     0.005417684493040892,
+     0.011419876281108876
+    ],
+    "wins": 12,
+    "catalogues": 12
+   },
+   "hit": {
+    "delta": 0.008101851851851841,
+    "interval": [
+     0.0007716049382715991,
+     0.01697530864197529
+    ],
+    "wins": 7,
+    "catalogues": 12
+   }
+  },
+  "no_interests": {
+   "ndcg": {
+    "delta": 0.0069030894463923366,
+    "interval": [
+     0.0030363786172194116,
+     0.010715761751014815
+    ],
+    "wins": 10,
+    "catalogues": 12
+   },
+   "hit": {
+    "delta": 0.008101851851851851,
+    "interval": [
+     -0.0015432098765432167,
+     0.017746913580246926
+    ],
+    "wins": 7,
+    "catalogues": 12
+   }
+  },
+  "signals_shuffled": {
+   "ndcg": {
+    "delta": 0.04291646955516403,
+    "interval": [
+     0.03207333678175747,
+     0.052995761177623744
+    ],
+    "wins": 12,
+    "catalogues": 12
+   },
+   "hit": {
+    "delta": 0.03665123456790123,
+    "interval": [
+     0.01890432098765431,
+     0.05401234567901236
+    ],
+    "wins": 10,
+    "catalogues": 12
+   }
+  },
+  "counts_alone": {
+   "ndcg": {
+    "delta": 0.24900324844866722,
+    "interval": [
+     0.22743213237783177,
+     0.2702841865630115
+    ],
+    "wins": 12,
+    "catalogues": 12
+   },
+   "hit": {
+    "delta": 0.32523148148148145,
+    "interval": [
+     0.2781635802469136,
+     0.37384259259259256
+    ],
+    "wins": 12,
+    "catalogues": 12
+   }
+  }
+ },
+ "hard_failures": {},
+ "hard_failure_total": 0,
+ "reference_flags": {
+  "population_reference.unreachable": 1722,
+  "counts_alone.unreachable": 3161,
+  "population_reference.known": 25,
+  "counts_alone.known": 29
+ },
+ "cohorts": {
+  "cold": {
+   "cohort": 0.21861094479828075,
+   "previous": 0.18336847826733266,
+   "population_reference": 0.2932384726277613
+  },
+  "typical": {
+   "cohort": 0.4259902659089078,
+   "previous": 0.4103912088273315,
+   "population_reference": 0.4376307540473079
+  },
+  "skip": {
+   "cohort": 0.29537341460989136,
+   "previous": 0.28894091331976146,
+   "population_reference": 0.29138924923335463
+  },
+  "diagnostic": {
+   "cohort": 0.36998295419029636,
+   "previous": 0.3598616932060173,
+   "population_reference": 0.34937515245342776
+  },
+  "contradictory": {
+   "cohort": 0.4782652332509341,
+   "previous": 0.46042676954340667,
+   "population_reference": 0.45922854450503375
+  },
+  "returning": {
+   "cohort": 0.512726640348667,
+   "previous": 0.49751845946876144,
+   "population_reference": 0.4938200126799481
+  },
+  "short_time": {
+   "cohort": 0.27620666478680955,
+   "previous": 0.2585072562810013,
+   "population_reference": 0.26638011651479154
+  },
+  "support": {
+   "cohort": 0.5508685059861377,
+   "previous": 0.5433602325505315,
+   "population_reference": 0.5238199018047278
+  },
+  "seeker": {
+   "cohort": 0.38875952078183384,
+   "previous": 0.37441956870001547,
+   "population_reference": 0.4192277683784922
+  }
+ },
+ "catalogues": [
+  {
+   "world": "687e9b505572082a",
+   "population": "e20d1f57426aa674",
+   "learners": 216,
+   "plans": 490,
+   "failures": {},
+   "reference_flags": {
+    "population_reference.unreachable": 102,
+    "counts_alone.unreachable": 175,
+    "population_reference.known": 6,
+    "counts_alone.known": 1
+   },
+   "by_system": {
+    "cohort": {
+     "ndcg": 0.418900770179719,
+     "hit": 0.7685185185185185,
+     "next_hit": 0.49074074074074076,
+     "interest_recall": 0.6644144144144144,
+     "coverage": 1.0,
+     "concentration": 0.09567901234567901
+    },
+    "previous": {
+     "ndcg": 0.3916211002989035,
+     "hit": 0.7129629629629629,
+     "next_hit": 0.4675925925925926,
+     "interest_recall": 0.7537537537537538,
+     "coverage": 0.9090909090909091,
+     "concentration": 0.10030864197530864
+    },
+    "population_reference": {
+     "ndcg": 0.38338019324533246,
+     "hit": 0.7361111111111112,
+     "next_hit": 0.4861111111111111,
+     "interest_recall": 0.8055555555555556,
+     "coverage": 1.0,
+     "concentration": 0.1095679012345679
+    },
+    "no_activity": {
+     "ndcg": 0.413970431754803,
+     "hit": 0.7453703703703703,
+     "next_hit": 0.49074074074074076,
+     "interest_recall": 0.7117117117117117,
+     "coverage": 1.0,
+     "concentration": 0.0941358024691358
+    },
+    "no_interests": {
+     "ndcg": 0.4017824859440217,
+     "hit": 0.7314814814814815,
+     "next_hit": 0.4537037037037037,
+     "interest_recall": 0.3521021021021021,
+     "coverage": 1.0,
+     "concentration": 0.11728395061728394
+    },
+    "signals_shuffled": {
+     "ndcg": 0.36736143449717007,
+     "hit": 0.7314814814814815,
+     "next_hit": 0.4027777777777778,
+     "interest_recall": 0.6463963963963963,
+     "coverage": 0.9090909090909091,
+     "concentration": 0.1095679012345679
+    },
+    "counts_alone": {
+     "ndcg": 0.16609937765390795,
+     "hit": 0.46296296296296297,
+     "next_hit": 0.18981481481481483,
+     "interest_recall": 0.26876876876876876,
+     "coverage": 0.2727272727272727,
+     "concentration": 0.28703703703703703
+    }
+   },
+   "by_cohort": {
+    "cold": {
+     "cohort": 0.2889602875090898,
+     "previous": 0.28114830723668466,
+     "population_reference": 0.46000199575396405
+    },
+    "typical": {
+     "cohort": 0.41854287243468663,
+     "previous": 0.3747924566526108,
+     "population_reference": 0.42812312898065863
+    },
+    "skip": {
+     "cohort": 0.2739589570064471,
+     "previous": 0.22010526848916767,
+     "population_reference": 0.28135585058407386
+    },
+    "diagnostic": {
+     "cohort": 0.4627083749115409,
+     "previous": 0.3913545200814311,
+     "population_reference": 0.25781198027240515
+    },
+    "contradictory": {
+     "cohort": 0.48593677238136723,
+     "previous": 0.486667331917988,
+     "population_reference": 0.430314807590521
+    },
+    "returning": {
+     "cohort": 0.5366689950462914,
+     "previous": 0.5032293953468083,
+     "population_reference": 0.47260410429935523
+    },
+    "short_time": {
+     "cohort": 0.2589576265038044,
+     "previous": 0.25552068780960674,
+     "population_reference": 0.23572922903397803
+    },
+    "support": {
+     "cohort": 0.6378096518927804,
+     "previous": 0.6185412093063832,
+     "population_reference": 0.5490635602442934
+    },
+    "seeker": {
+     "cohort": 0.40656339393146307,
+     "previous": 0.3932307258494511,
+     "population_reference": 0.3354170824487425
+    }
+   },
+   "prediction_hash": "62c57622ffae38edb9fa992d746e076f42343d5b7e67467f508be053da64657d"
+  },
+  {
+   "world": "19b66ba500728972",
+   "population": "3290ba794cd38a99",
+   "learners": 216,
+   "plans": 503,
+   "failures": {},
+   "reference_flags": {
+    "population_reference.unreachable": 136,
+    "counts_alone.unreachable": 59,
+    "counts_alone.known": 5,
+    "population_reference.known": 2
+   },
+   "by_system": {
+    "cohort": {
+     "ndcg": 0.3507062056204526,
+     "hit": 0.6898148148148148,
+     "next_hit": 0.4351851851851852,
+     "interest_recall": 0.6589834515366431,
+     "coverage": 1.0,
+     "concentration": 0.07253086419753087
+    },
+    "previous": {
+     "ndcg": 0.34670197791349633,
+     "hit": 0.7037037037037037,
+     "next_hit": 0.4074074074074074,
+     "interest_recall": 0.7488179669030732,
+     "coverage": 1.0,
+     "concentration": 0.08487654320987655
+    },
+    "population_reference": {
+     "ndcg": 0.3943865163265635,
+     "hit": 0.75,
+     "next_hit": 0.4861111111111111,
+     "interest_recall": 0.7139479905437353,
+     "coverage": 1.0,
+     "concentration": 0.07253086419753087
+    },
+    "no_activity": {
+     "ndcg": 0.34081047623263827,
+     "hit": 0.6898148148148148,
+     "next_hit": 0.4212962962962963,
+     "interest_recall": 0.7269503546099291,
+     "coverage": 1.0,
+     "concentration": 0.0787037037037037
+    },
+    "no_interests": {
+     "ndcg": 0.33796296296296297,
+     "hit": 0.6759259259259259,
+     "next_hit": 0.41203703703703703,
+     "interest_recall": 0.3900709219858156,
+     "coverage": 1.0,
+     "concentration": 0.07407407407407407
+    },
+    "signals_shuffled": {
+     "ndcg": 0.33851918376983986,
+     "hit": 0.6944444444444444,
+     "next_hit": 0.39814814814814814,
+     "interest_recall": 0.6081560283687943,
+     "coverage": 1.0,
+     "concentration": 0.08641975308641975
+    },
+    "counts_alone": {
+     "ndcg": 0.1222105996402393,
+     "hit": 0.3611111111111111,
+     "next_hit": 0.10648148148148148,
+     "interest_recall": 0.3191489361702128,
+     "coverage": 0.16666666666666666,
+     "concentration": 0.30401234567901236
+    }
+   },
+   "by_cohort": {
+    "cold": {
+     "cohort": 0.21406156449032931,
+     "previous": 0.17864614516989022,
+     "population_reference": 0.27229029458581633
+    },
+    "typical": {
+     "cohort": 0.44937570682952893,
+     "previous": 0.4546888512917465,
+     "population_reference": 0.47145845806795605
+    },
+    "skip": {
+     "cohort": 0.28593843550967063,
+     "previous": 0.2817709372788523,
+     "population_reference": 0.2861459788570599
+    },
+    "diagnostic": {
+     "cohort": 0.32458325017691814,
+     "previous": 0.31791691613591216,
+     "population_reference": 0.3114581254422954
+    },
+    "contradictory": {
+     "cohort": 0.33750083156415167,
+     "previous": 0.34625091472056685,
+     "population_reference": 0.38812512473462274
+    },
+    "returning": {
+     "cohort": 0.4376037716736946,
+     "previous": 0.44312445948330137,
+     "population_reference": 0.5154164171974212
+    },
+    "short_time": {
+     "cohort": 0.29739489782366263,
+     "previous": 0.2718752078910379,
+     "population_reference": 0.3310420408705349
+    },
+    "support": {
+     "cohort": 0.5140632276186328,
+     "previous": 0.5161469767340419,
+     "population_reference": 0.5481254573602834
+    },
+    "seeker": {
+     "cohort": 0.29583416489748504,
+     "previous": 0.30989739251611775,
+     "population_reference": 0.4254167498230818
+    }
+   },
+   "prediction_hash": "5284547a1f764405f204e9fda8b19338aefba54333673756df4951cc60528b93"
+  },
+  {
+   "world": "e5418e0661f22ead",
+   "population": "50f2be82e1dcbb6b",
+   "learners": 216,
+   "plans": 498,
+   "failures": {},
+   "reference_flags": {
+    "population_reference.unreachable": 107,
+    "counts_alone.unreachable": 65,
+    "counts_alone.known": 3,
+    "population_reference.known": 1
+   },
+   "by_system": {
+    "cohort": {
+     "ndcg": 0.3865053549383619,
+     "hit": 0.6944444444444444,
+     "next_hit": 0.46296296296296297,
+     "interest_recall": 0.607421875,
+     "coverage": 1.0,
+     "concentration": 0.06635802469135803
+    },
+    "previous": {
+     "ndcg": 0.3552435937623537,
+     "hit": 0.6481481481481481,
+     "next_hit": 0.4398148148148148,
+     "interest_recall": 0.6842447916666666,
+     "coverage": 1.0,
+     "concentration": 0.10185185185185185
+    },
+    "population_reference": {
+     "ndcg": 0.37194494338293543,
+     "hit": 0.6620370370370371,
+     "next_hit": 0.4722222222222222,
+     "interest_recall": 0.6171875,
+     "coverage": 1.0,
+     "concentration": 0.0787037037037037
+    },
+    "no_activity": {
+     "ndcg": 0.36790566313799666,
+     "hit": 0.6481481481481481,
+     "next_hit": 0.44907407407407407,
+     "interest_recall": 0.6595052083333334,
+     "coverage": 1.0,
+     "concentration": 0.07407407407407407
+    },
+    "no_interests": {
+     "ndcg": 0.3912622785937026,
+     "hit": 0.7083333333333334,
+     "next_hit": 0.46296296296296297,
+     "interest_recall": 0.2747395833333333,
+     "coverage": 1.0,
+     "concentration": 0.0941358024691358
+    },
+    "signals_shuffled": {
+     "ndcg": 0.3264705241508199,
+     "hit": 0.6296296296296297,
+     "next_hit": 0.4305555555555556,
+     "interest_recall": 0.544921875,
+     "coverage": 1.0,
+     "concentration": 0.08796296296296297
+    },
+    "counts_alone": {
+     "ndcg": 0.13859924829948436,
+     "hit": 0.39814814814814814,
+     "next_hit": 0.14814814814814814,
+     "interest_recall": 0.14518229166666666,
+     "coverage": 0.15789473684210525,
+     "concentration": 0.30092592592592593
+    }
+   },
+   "by_cohort": {
+    "cold": {
+     "cohort": 0.23041608457176047,
+     "previous": 0.11968685553778242,
+     "population_reference": 0.22145845806795608
+    },
+    "typical": {
+     "cohort": 0.4617702720275309,
+     "previous": 0.43041442144345704,
+     "population_reference": 0.49333366595899397
+    },
+    "skip": {
+     "cohort": 0.3144799774417146,
+     "previous": 0.3356246257961317,
+     "population_reference": 0.28520787597304986
+    },
+    "diagnostic": {
+     "cohort": 0.2387510810333972,
+     "previous": 0.2396891839174072,
+     "population_reference": 0.2914591233192774
+    },
+    "contradictory": {
+     "cohort": 0.4830228498764012,
+     "previous": 0.41093843550967063,
+     "population_reference": 0.37364681042121156
+    },
+    "returning": {
+     "cohort": 0.37708374911540915,
+     "previous": 0.36791857926421556,
+     "population_reference": 0.3727087075372016
+    },
+    "short_time": {
+     "cohort": 0.3441671656051577,
+     "previous": 0.35062595629877447,
+     "population_reference": 0.3278126455237265
+    },
+    "support": {
+     "cohort": 0.666044036624499,
+     "previous": 0.6280218519994192,
+     "population_reference": 0.613543537686008
+    },
+    "seeker": {
+     "cohort": 0.36281297814938723,
+     "previous": 0.31427243409432537,
+     "population_reference": 0.368333665958994
+    }
+   },
+   "prediction_hash": "e045bb2d95f64eb50b744892bf573b7c9243be2743884a4a74ea83a8583d8ee9"
+  },
+  {
+   "world": "c91362a7d3773a7f",
+   "population": "b05497bf87a224fc",
+   "learners": 216,
+   "plans": 505,
+   "failures": {},
+   "reference_flags": {
+    "population_reference.unreachable": 142,
+    "counts_alone.unreachable": 323,
+    "population_reference.known": 4,
+    "counts_alone.known": 6
+   },
+   "by_system": {
+    "cohort": {
+     "ndcg": 0.38013972969264226,
+     "hit": 0.7175925925925926,
+     "next_hit": 0.4583333333333333,
+     "interest_recall": 0.6846153846153846,
+     "coverage": 1.0,
+     "concentration": 0.09876543209876543
+    },
+    "previous": {
+     "ndcg": 0.3829983111681994,
+     "hit": 0.7175925925925926,
+     "next_hit": 0.4675925925925926,
+     "interest_recall": 0.7666666666666667,
+     "coverage": 1.0,
+     "concentration": 0.11882716049382716
+    },
+    "population_reference": {
+     "ndcg": 0.4011460158154666,
+     "hit": 0.7731481481481481,
+     "next_hit": 0.49537037037037035,
+     "interest_recall": 0.6794871794871795,
+     "coverage": 1.0,
+     "concentration": 0.09104938271604938
+    },
+    "no_activity": {
+     "ndcg": 0.36726919300944155,
+     "hit": 0.7037037037037037,
+     "next_hit": 0.4398148148148148,
+     "interest_recall": 0.7474358974358974,
+     "coverage": 1.0,
+     "concentration": 0.09876543209876543
+    },
+    "no_interests": {
+     "ndcg": 0.37240799874191527,
+     "hit": 0.7222222222222222,
+     "next_hit": 0.4351851851851852,
+     "interest_recall": 0.42628205128205127,
+     "coverage": 1.0,
+     "concentration": 0.1111111111111111
+    },
+    "signals_shuffled": {
+     "ndcg": 0.3599894492118126,
+     "hit": 0.7129629629629629,
+     "next_hit": 0.42592592592592593,
+     "interest_recall": 0.7339743589743589,
+     "coverage": 1.0,
+     "concentration": 0.14660493827160495
+    },
+    "counts_alone": {
+     "ndcg": 0.17826333913258857,
+     "hit": 0.5416666666666666,
+     "next_hit": 0.19444444444444445,
+     "interest_recall": 0.18269230769230768,
+     "coverage": 0.2727272727272727,
+     "concentration": 0.28858024691358025
+    }
+   },
+   "by_cohort": {
+    "cold": {
+     "cohort": 0.2477087075372016,
+     "previous": 0.2421880197275948,
+     "population_reference": 0.3671880197275948
+    },
+    "typical": {
+     "cohort": 0.5193763720808503,
+     "previous": 0.5237514136590579,
+     "population_reference": 0.5172926229654411
+    },
+    "skip": {
+     "cohort": 0.3333333333333333,
+     "previous": 0.3643737110755648,
+     "population_reference": 0.3660423734961956
+    },
+    "diagnostic": {
+     "cohort": 0.37364681042121156,
+     "previous": 0.3978133107750479,
+     "population_reference": 0.38739456519800197
+    },
+    "contradictory": {
+     "cohort": 0.42916916135912175,
+     "previous": 0.4192734319713074,
+     "population_reference": 0.41229162508845907
+    },
+    "returning": {
+     "cohort": 0.5877083749115409,
+     "previous": 0.5446885186660858,
+     "population_reference": 0.5842714362173433
+    },
+    "short_time": {
+     "cohort": 0.26520887385003195,
+     "previous": 0.2720827512384271,
+     "population_reference": 0.23114664410838123
+    },
+    "support": {
+     "cohort": 0.46020953910135326,
+     "previous": 0.46041708244874247,
+     "population_reference": 0.4311449809800778
+    },
+    "seeker": {
+     "cohort": 0.20489639463913573,
+     "previous": 0.22239656095196605,
+     "population_reference": 0.3135418745577046
+    }
+   },
+   "prediction_hash": "44beadd2c63f48cbb64aa2a3be5b3e6856bc48d0a45470bce8c3a67a640f5b45"
+  },
+  {
+   "world": "72dea24fee1e03ae",
+   "population": "5d117199eeff4894",
+   "learners": 216,
+   "plans": 496,
+   "failures": {},
+   "reference_flags": {
+    "population_reference.unreachable": 207,
+    "counts_alone.unreachable": 220,
+    "counts_alone.known": 2,
+    "population_reference.known": 1
+   },
+   "by_system": {
+    "cohort": {
+     "ndcg": 0.40818316372772384,
+     "hit": 0.7592592592592593,
+     "next_hit": 0.4861111111111111,
+     "interest_recall": 0.6604308390022676,
+     "coverage": 0.9666666666666667,
+     "concentration": 0.09567901234567901
+    },
+    "previous": {
+     "ndcg": 0.39413285223531,
+     "hit": 0.7453703703703703,
+     "next_hit": 0.44907407407407407,
+     "interest_recall": 0.7647392290249433,
+     "coverage": 1.0,
+     "concentration": 0.1111111111111111
+    },
+    "population_reference": {
+     "ndcg": 0.4198730016415429,
+     "hit": 0.7731481481481481,
+     "next_hit": 0.4861111111111111,
+     "interest_recall": 0.7630385487528345,
+     "coverage": 1.0,
+     "concentration": 0.08487654320987655
+    },
+    "no_activity": {
+     "ndcg": 0.40452576555991815,
+     "hit": 0.7592592592592593,
+     "next_hit": 0.48148148148148145,
+     "interest_recall": 0.7064625850340136,
+     "coverage": 0.9666666666666667,
+     "concentration": 0.09567901234567901
+    },
+    "no_interests": {
+     "ndcg": 0.39086840435051917,
+     "hit": 0.7222222222222222,
+     "next_hit": 0.4722222222222222,
+     "interest_recall": 0.3112244897959184,
+     "coverage": 1.0,
+     "concentration": 0.10648148148148148
+    },
+    "signals_shuffled": {
+     "ndcg": 0.37346140348558593,
+     "hit": 0.7314814814814815,
+     "next_hit": 0.42592592592592593,
+     "interest_recall": 0.6394557823129252,
+     "coverage": 0.9666666666666667,
+     "concentration": 0.12037037037037036
+    },
+    "counts_alone": {
+     "ndcg": 0.12357670534524662,
+     "hit": 0.3055555555555556,
+     "next_hit": 0.10648148148148148,
+     "interest_recall": 0.1445578231292517,
+     "coverage": 0.23333333333333334,
+     "concentration": 0.30401234567901236
+    }
+   },
+   "by_cohort": {
+    "cold": {
+     "cohort": 0.19312445948330137,
+     "previous": 0.23916616772817562,
+     "population_reference": 0.244271768843004
+    },
+    "typical": {
+     "cohort": 0.42104170824487425,
+     "previous": 0.41093843550967063,
+     "population_reference": 0.44500066525132137
+    },
+    "skip": {
+     "cohort": 0.3057298942852994,
+     "previous": 0.31906256236731134,
+     "population_reference": 0.29031347708787825
+    },
+    "diagnostic": {
+     "cohort": 0.4539582917551257,
+     "previous": 0.4282310584751118,
+     "population_reference": 0.41854287243468663
+    },
+    "contradictory": {
+     "cohort": 0.4910423734961956,
+     "previous": 0.45145945594493814,
+     "population_reference": 0.5161469767340419
+    },
+    "returning": {
+     "cohort": 0.5068738773883952,
+     "previous": 0.5045825849255967,
+     "population_reference": 0.47718668922495205
+    },
+    "short_time": {
+     "cohort": 0.26010327273520356,
+     "previous": 0.19500066525132134,
+     "population_reference": 0.2874991684358483
+    },
+    "support": {
+     "cohort": 0.6340655559982575,
+     "previous": 0.6186491388008364,
+     "population_reference": 0.6238543537686008
+    },
+    "seeker": {
+     "cohort": 0.40770904016286225,
+     "previous": 0.38010560111482833,
+     "population_reference": 0.4760410429935528
+    }
+   },
+   "prediction_hash": "83c535d23d45cee28c7a9cbda3f8e37bb47edbea42cc0c5507498096d1d7a358"
+  },
+  {
+   "world": "aa05dc4ccafcfccd",
+   "population": "a4469556b930e0a6",
+   "learners": 216,
+   "plans": 506,
+   "failures": {},
+   "reference_flags": {
+    "population_reference.unreachable": 168,
+    "counts_alone.unreachable": 421,
+    "population_reference.known": 1
+   },
+   "by_system": {
+    "cohort": {
+     "ndcg": 0.384665125668493,
+     "hit": 0.6805555555555556,
+     "next_hit": 0.47685185185185186,
+     "interest_recall": 0.5856807511737089,
+     "coverage": 1.0,
+     "concentration": 0.08641975308641975
+    },
+    "previous": {
+     "ndcg": 0.3692948292149361,
+     "hit": 0.6712962962962963,
+     "next_hit": 0.4537037037037037,
+     "interest_recall": 0.6936619718309859,
+     "coverage": 1.0,
+     "concentration": 0.06172839506172839
+    },
+    "population_reference": {
+     "ndcg": 0.3792947922565294,
+     "hit": 0.7037037037037037,
+     "next_hit": 0.44907407407407407,
+     "interest_recall": 0.635093896713615,
+     "coverage": 1.0,
+     "concentration": 0.06790123456790123
+    },
+    "no_activity": {
+     "ndcg": 0.38350748727104345,
+     "hit": 0.6851851851851852,
+     "next_hit": 0.47685185185185186,
+     "interest_recall": 0.6261737089201878,
+     "coverage": 1.0,
+     "concentration": 0.08950617283950617
+    },
+    "no_interests": {
+     "ndcg": 0.36982706568971235,
+     "hit": 0.6620370370370371,
+     "next_hit": 0.44907407407407407,
+     "interest_recall": 0.22183098591549297,
+     "coverage": 0.9736842105263158,
+     "concentration": 0.09876543209876543
+    },
+    "signals_shuffled": {
+     "ndcg": 0.3273385219588649,
+     "hit": 0.6342592592592593,
+     "next_hit": 0.39351851851851855,
+     "interest_recall": 0.578169014084507,
+     "coverage": 0.9736842105263158,
+     "concentration": 0.08333333333333333
+    },
+    "counts_alone": {
+     "ndcg": 0.10313678427501241,
+     "hit": 0.32407407407407407,
+     "next_hit": 0.09259259259259259,
+     "interest_recall": 0.17417840375586854,
+     "coverage": 0.13157894736842105,
+     "concentration": 0.30864197530864196
+    }
+   },
+   "by_cohort": {
+    "cold": {
+     "cohort": 0.2412499168435848,
+     "previous": 0.1807298942852994,
+     "population_reference": 0.2751046032378463
+    },
+    "typical": {
+     "cohort": 0.4558344975231457,
+     "previous": 0.4270854122437126,
+     "population_reference": 0.4086471430468723
+    },
+    "skip": {
+     "cohort": 0.23114664410838123,
+     "previous": 0.2104170824487425,
+     "population_reference": 0.19593876813533134
+    },
+    "diagnostic": {
+     "cohort": 0.2969798111288842,
+     "previous": 0.316771269904513,
+     "population_reference": 0.34645845806795605
+    },
+    "contradictory": {
+     "cohort": 0.5345852459308822,
+     "previous": 0.5104187455770459,
+     "population_reference": 0.546772267781495
+    },
+    "returning": {
+     "cohort": 0.509480642693036,
+     "previous": 0.5244819731956787,
+     "population_reference": 0.508542539809026
+    },
+    "short_time": {
+     "cohort": 0.20604204087053493,
+     "previous": 0.17885368851727942,
+     "population_reference": 0.18854187455770458
+    },
+    "support": {
+     "cohort": 0.5327090401628622,
+     "previous": 0.552500498938491,
+     "population_reference": 0.546772267781495
+    },
+    "seeker": {
+     "cohort": 0.4539582917551257,
+     "previous": 0.42239489782366263,
+     "population_reference": 0.3968752078910379
+    }
+   },
+   "prediction_hash": "3790ccb53f6e30872f92c6d7532e468ad5588de70e0c4ee4e69a859a9f43b494"
+  },
+  {
+   "world": "6fd7fe432b969708",
+   "population": "94bfdc7bd09bd8fe",
+   "learners": 216,
+   "plans": 500,
+   "failures": {},
+   "reference_flags": {
+    "population_reference.unreachable": 126,
+    "counts_alone.unreachable": 383,
+    "counts_alone.known": 2,
+    "population_reference.known": 1
+   },
+   "by_system": {
+    "cohort": {
+     "ndcg": 0.3943985084926139,
+     "hit": 0.7175925925925926,
+     "next_hit": 0.44907407407407407,
+     "interest_recall": 0.6726190476190476,
+     "coverage": 1.0,
+     "concentration": 0.10030864197530864
+    },
+    "previous": {
+     "ndcg": 0.37174846824142804,
+     "hit": 0.6851851851851852,
+     "next_hit": 0.4166666666666667,
+     "interest_recall": 0.680952380952381,
+     "coverage": 1.0,
+     "concentration": 0.1095679012345679
+    },
+    "population_reference": {
+     "ndcg": 0.39471120945395055,
+     "hit": 0.7083333333333334,
+     "next_hit": 0.4537037037037037,
+     "interest_recall": 0.675,
+     "coverage": 1.0,
+     "concentration": 0.0787037037037037
+    },
+    "no_activity": {
+     "ndcg": 0.38892394142687137,
+     "hit": 0.7268518518518519,
+     "next_hit": 0.4398148148148148,
+     "interest_recall": 0.7053571428571429,
+     "coverage": 1.0,
+     "concentration": 0.10648148148148148
+    },
+    "no_interests": {
+     "ndcg": 0.3885070068117558,
+     "hit": 0.7222222222222222,
+     "next_hit": 0.4398148148148148,
+     "interest_recall": 0.4232142857142857,
+     "coverage": 1.0,
+     "concentration": 0.10185185185185185
+    },
+    "signals_shuffled": {
+     "ndcg": 0.345405977284454,
+     "hit": 0.6944444444444444,
+     "next_hit": 0.37962962962962965,
+     "interest_recall": 0.6577380952380952,
+     "coverage": 1.0,
+     "concentration": 0.125
+    },
+    "counts_alone": {
+     "ndcg": 0.17227959596400197,
+     "hit": 0.4675925925925926,
+     "next_hit": 0.19444444444444445,
+     "interest_recall": 0.21011904761904762,
+     "coverage": 0.2727272727272727,
+     "concentration": 0.2978395061728395
+    }
+   },
+   "by_cohort": {
+    "cold": {
+     "cohort": 0.17562429317047104,
+     "previous": 0.10197914587756286,
+     "population_reference": 0.32000066525132137
+    },
+    "typical": {
+     "cohort": 0.5271883523532555,
+     "previous": 0.4820847469923912,
+     "population_reference": 0.46822906272114767
+    },
+    "skip": {
+     "cohort": 0.2808328343948423,
+     "previous": 0.2861459788570599,
+     "population_reference": 0.26333266808201194
+    },
+    "diagnostic": {
+     "cohort": 0.32499833687169655,
+     "previous": 0.2831241268576407,
+     "population_reference": 0.35635418745577047
+    },
+    "contradictory": {
+     "cohort": 0.47010526848916767,
+     "previous": 0.4558344975231457,
+     "population_reference": 0.46416949398478247
+    },
+    "returning": {
+     "cohort": 0.5760443692501597,
+     "previous": 0.5576061000533193,
+     "population_reference": 0.5433353290872974
+    },
+    "short_time": {
+     "cohort": 0.25645879069361677,
+     "previous": 0.25645879069361677,
+     "population_reference": 0.22052035518394608
+    },
+    "support": {
+     "cohort": 0.48802052149677644,
+     "previous": 0.49312612261160477,
+     "population_reference": 0.44406256236731134
+    },
+    "seeker": {
+     "cohort": 0.4503138097135389,
+     "previous": 0.42937670470651096,
+     "population_reference": 0.4723965609519661
+    }
+   },
+   "prediction_hash": "008f36af9192bbfa27b67b6db9cee2f7366a06b609a13fae0e9b9376d7d83cbc"
+  },
+  {
+   "world": "0124275836e2ac29",
+   "population": "f7fc6fc674337530",
+   "learners": 216,
+   "plans": 480,
+   "failures": {},
+   "reference_flags": {
+    "population_reference.unreachable": 103,
+    "counts_alone.unreachable": 185,
+    "population_reference.known": 1
+   },
+   "by_system": {
+    "cohort": {
+     "ndcg": 0.3660073209582131,
+     "hit": 0.6898148148148148,
+     "next_hit": 0.4212962962962963,
+     "interest_recall": 0.6508838383838383,
+     "coverage": 1.0,
+     "concentration": 0.07561728395061729
+    },
+    "previous": {
+     "ndcg": 0.3503593760813021,
+     "hit": 0.6851851851851852,
+     "next_hit": 0.4074074074074074,
+     "interest_recall": 0.7171717171717171,
+     "coverage": 1.0,
+     "concentration": 0.08796296296296297
+    },
+    "population_reference": {
+     "ndcg": 0.3773042085890173,
+     "hit": 0.7175925925925926,
+     "next_hit": 0.4537037037037037,
+     "interest_recall": 0.6685606060606061,
+     "coverage": 1.0,
+     "concentration": 0.08641975308641975
+    },
+    "no_activity": {
+     "ndcg": 0.3504516175690306,
+     "hit": 0.6851851851851852,
+     "next_hit": 0.4074074074074074,
+     "interest_recall": 0.6963383838383839,
+     "coverage": 1.0,
+     "concentration": 0.07561728395061729
+    },
+    "no_interests": {
+     "ndcg": 0.3660073209582131,
+     "hit": 0.7037037037037037,
+     "next_hit": 0.42592592592592593,
+     "interest_recall": 0.31565656565656564,
+     "coverage": 1.0,
+     "concentration": 0.0787037037037037
+    },
+    "signals_shuffled": {
+     "ndcg": 0.3499313732603047,
+     "hit": 0.7037037037037037,
+     "next_hit": 0.4166666666666667,
+     "interest_recall": 0.6136363636363636,
+     "coverage": 1.0,
+     "concentration": 0.0941358024691358
+    },
+    "counts_alone": {
+     "ndcg": 0.1607751649858086,
+     "hit": 0.4351851851851852,
+     "next_hit": 0.1527777777777778,
+     "interest_recall": 0.23106060606060605,
+     "coverage": 0.2,
+     "concentration": 0.2993827160493827
+    }
+   },
+   "by_cohort": {
+    "cold": {
+     "cohort": 0.25249883581018756,
+     "previous": 0.1229162508845908,
+     "population_reference": 0.31541808032572455
+    },
+    "typical": {
+     "cohort": 0.3922926229654411,
+     "previous": 0.3980208541224371,
+     "population_reference": 0.4531281183655689
+    },
+    "skip": {
+     "cohort": 0.1567709372788523,
+     "previous": 0.13510327273520356,
+     "population_reference": 0.23437603945518962
+    },
+    "diagnostic": {
+     "cohort": 0.3637510810333972,
+     "previous": 0.3922926229654411,
+     "population_reference": 0.32666699929232734
+    },
+    "contradictory": {
+     "cohort": 0.4206266215500958,
+     "previous": 0.40427210146866466,
+     "population_reference": 0.39343826919684033
+    },
+    "returning": {
+     "cohort": 0.48249983368716964,
+     "previous": 0.4604170824487425,
+     "population_reference": 0.43281364340070855
+    },
+    "short_time": {
+     "cohort": 0.3169788132519022,
+     "previous": 0.3363551853327525,
+     "population_reference": 0.3422909598371377
+    },
+    "support": {
+     "cohort": 0.5121870218506127,
+     "previous": 0.5030218519994192,
+     "population_reference": 0.480000997876982
+    },
+    "seeker": {
+     "cohort": 0.3964601211962595,
+     "previous": 0.40083516277446707,
+     "population_reference": 0.4176047695506766
+    }
+   },
+   "prediction_hash": "5df7cb1d99ecea947ac5078e48449b6127e2053fb5bfc2eb610559a73aef83a6"
+  },
+  {
+   "world": "4a9e7d4531b3d9bf",
+   "population": "65c37afeada02064",
+   "learners": 216,
+   "plans": 500,
+   "failures": {},
+   "reference_flags": {
+    "population_reference.unreachable": 160,
+    "counts_alone.unreachable": 385,
+    "population_reference.known": 1,
+    "counts_alone.known": 1
+   },
+   "by_system": {
+    "cohort": {
+     "ndcg": 0.41768594283252336,
+     "hit": 0.7361111111111112,
+     "next_hit": 0.48148148148148145,
+     "interest_recall": 0.5631578947368421,
+     "coverage": 1.0,
+     "concentration": 0.11728395061728394
+    },
+    "previous": {
+     "ndcg": 0.39111192419605945,
+     "hit": 0.6944444444444444,
+     "next_hit": 0.4583333333333333,
+     "interest_recall": 0.7139254385964913,
+     "coverage": 1.0,
+     "concentration": 0.10802469135802469
+    },
+    "population_reference": {
+     "ndcg": 0.413715843703381,
+     "hit": 0.7314814814814815,
+     "next_hit": 0.5092592592592593,
+     "interest_recall": 0.6569078947368421,
+     "coverage": 1.0,
+     "concentration": 0.07253086419753087
+    },
+    "no_activity": {
+     "ndcg": 0.4094680961508844,
+     "hit": 0.7314814814814815,
+     "next_hit": 0.4861111111111111,
+     "interest_recall": 0.6070175438596491,
+     "coverage": 1.0,
+     "concentration": 0.12191358024691358
+    },
+    "no_interests": {
+     "ndcg": 0.41386619810102415,
+     "hit": 0.7129629629629629,
+     "next_hit": 0.4722222222222222,
+     "interest_recall": 0.2951754385964912,
+     "coverage": 1.0,
+     "concentration": 0.13425925925925927
+    },
+    "signals_shuffled": {
+     "ndcg": 0.3508113632344001,
+     "hit": 0.6481481481481481,
+     "next_hit": 0.4166666666666667,
+     "interest_recall": 0.5335526315789474,
+     "coverage": 1.0,
+     "concentration": 0.09259259259259259
+    },
+    "counts_alone": {
+     "ndcg": 0.14642414469810844,
+     "hit": 0.39351851851851855,
+     "next_hit": 0.19907407407407407,
+     "interest_recall": 0.10964912280701754,
+     "coverage": 0.15789473684210525,
+     "concentration": 0.2993827160493827
+    }
+   },
+   "by_cohort": {
+    "cold": {
+     "cohort": 0.21635285695312773,
+     "previous": 0.15677093727885227,
+     "population_reference": 0.3045842480539002
+    },
+    "typical": {
+     "cohort": 0.3527097054141836,
+     "previous": 0.3648967272647964,
+     "population_reference": 0.4088546863942615
+    },
+    "skip": {
+     "cohort": 0.3356246257961317,
+     "previous": 0.34322906272114767,
+     "population_reference": 0.32687454263971655
+    },
+    "diagnostic": {
+     "cohort": 0.3342714362173433,
+     "previous": 0.3255213530609281,
+     "population_reference": 0.3365627286801417
+    },
+    "contradictory": {
+     "cohort": 0.5863551853327524,
+     "previous": 0.5416666666666666,
+     "population_reference": 0.5661486398623453
+    },
+    "returning": {
+     "cohort": 0.6278143086520299,
+     "previous": 0.5960433713731776,
+     "population_reference": 0.5150013305026427
+    },
+    "short_time": {
+     "cohort": 0.34645845806795605,
+     "previous": 0.2783339985846547,
+     "population_reference": 0.307290627211477
+    },
+    "support": {
+     "cohort": 0.5783356617129581,
+     "previous": 0.5718768710193414,
+     "population_reference": 0.5177077096602195
+    },
+    "seeker": {
+     "cohort": 0.3812512473462275,
+     "previous": 0.3416683297949701,
+     "population_reference": 0.44041808032572455
+    }
+   },
+   "prediction_hash": "ffcdf38b7800efef203479b0c9e2cf8b4ef5432c0c4349ba345f0aab405d0c51"
+  },
+  {
+   "world": "5ad9b9e92e45acea",
+   "population": "334fccfcc20ba18a",
+   "learners": 216,
+   "plans": 503,
+   "failures": {},
+   "reference_flags": {
+    "population_reference.unreachable": 92,
+    "counts_alone.unreachable": 157,
+    "population_reference.known": 4,
+    "counts_alone.known": 3
+   },
+   "by_system": {
+    "cohort": {
+     "ndcg": 0.3832990199634857,
+     "hit": 0.7592592592592593,
+     "next_hit": 0.42592592592592593,
+     "interest_recall": 0.63189448441247,
+     "coverage": 1.0,
+     "concentration": 0.09722222222222222
+    },
+    "previous": {
+     "ndcg": 0.3590974670716669,
+     "hit": 0.7407407407407407,
+     "next_hit": 0.41203703703703703,
+     "interest_recall": 0.6666666666666666,
+     "coverage": 1.0,
+     "concentration": 0.10648148148148148
+    },
+    "population_reference": {
+     "ndcg": 0.3419791828359696,
+     "hit": 0.6944444444444444,
+     "next_hit": 0.4027777777777778,
+     "interest_recall": 0.6534772182254197,
+     "coverage": 1.0,
+     "concentration": 0.1111111111111111
+    },
+    "no_activity": {
+     "ndcg": 0.3709496515491794,
+     "hit": 0.7453703703703703,
+     "next_hit": 0.39814814814814814,
+     "interest_recall": 0.6714628297362111,
+     "coverage": 1.0,
+     "concentration": 0.09567901234567901
+    },
+    "no_interests": {
+     "ndcg": 0.3814006777837021,
+     "hit": 0.75,
+     "next_hit": 0.4305555555555556,
+     "interest_recall": 0.3962829736211031,
+     "coverage": 1.0,
+     "concentration": 0.11882716049382716
+    },
+    "signals_shuffled": {
+     "ndcg": 0.3146414000452395,
+     "hit": 0.6759259259259259,
+     "next_hit": 0.35648148148148145,
+     "interest_recall": 0.6258992805755396,
+     "coverage": 1.0,
+     "concentration": 0.12962962962962962
+    },
+    "counts_alone": {
+     "ndcg": 0.19268538845642225,
+     "hit": 0.5,
+     "next_hit": 0.19907407407407407,
+     "interest_recall": 0.2182254196642686,
+     "coverage": 0.2727272727272727,
+     "concentration": 0.29012345679012347
+    }
+   },
+   "by_cohort": {
+    "cold": {
+     "cohort": 0.15906222974165068,
+     "previous": 0.2168758731423593,
+     "population_reference": 0.30666799716930937
+    },
+    "typical": {
+     "cohort": 0.3222919577141197,
+     "previous": 0.3047917914012894,
+     "population_reference": 0.294896062013475
+    },
+    "skip": {
+     "cohort": 0.3169788132519022,
+     "previous": 0.2806252910474531,
+     "population_reference": 0.23343793657117964
+    },
+    "diagnostic": {
+     "cohort": 0.4606246257961317,
+     "previous": 0.4433320028306906,
+     "population_reference": 0.40812412685764066
+    },
+    "contradictory": {
+     "cohort": 0.5672942860937445,
+     "previous": 0.5313558505840739,
+     "population_reference": 0.4636464777955509
+    },
+    "returning": {
+     "cohort": 0.4422942860937445,
+     "previous": 0.3998970598904571,
+     "population_reference": 0.3869794785032235
+    },
+    "short_time": {
+     "cohort": 0.19843760394551896,
+     "previous": 0.16645912331927745,
+     "population_reference": 0.13031314446221756
+    },
+    "support": {
+     "cohort": 0.4958325017691816,
+     "previous": 0.4564571275653133,
+     "population_reference": 0.4048947315108323
+    },
+    "seeker": {
+     "cohort": 0.4868748752653772,
+     "previous": 0.4320830838640878,
+     "population_reference": 0.4488526906402973
+    }
+   },
+   "prediction_hash": "e4ec611b7c6b1413d147875a212c711847757e41d292fcdda04b047fe4a91249"
+  },
+  {
+   "world": "c2b8a39e59eef57d",
+   "population": "fef24b0ee64e9b3d",
+   "learners": 216,
+   "plans": 492,
+   "failures": {},
+   "reference_flags": {
+    "counts_alone.unreachable": 172,
+    "population_reference.unreachable": 123,
+    "population_reference.known": 2,
+    "counts_alone.known": 6
+   },
+   "by_system": {
+    "cohort": {
+     "ndcg": 0.42033605700052273,
+     "hit": 0.7592592592592593,
+     "next_hit": 0.5277777777777778,
+     "interest_recall": 0.6158088235294118,
+     "coverage": 1.0,
+     "concentration": 0.09104938271604938
+    },
+    "previous": {
+     "ndcg": 0.41244290344627077,
+     "hit": 0.7453703703703703,
+     "next_hit": 0.49074074074074076,
+     "interest_recall": 0.6887254901960784,
+     "coverage": 1.0,
+     "concentration": 0.08487654320987655
+    },
+    "population_reference": {
+     "ndcg": 0.43963033183935774,
+     "hit": 0.7638888888888888,
+     "next_hit": 0.5601851851851852,
+     "interest_recall": 0.6125,
+     "coverage": 1.0,
+     "concentration": 0.0787037037037037
+    },
+    "no_activity": {
+     "ndcg": 0.4161694827298729,
+     "hit": 0.7546296296296297,
+     "next_hit": 0.5185185185185185,
+     "interest_recall": 0.6746323529411765,
+     "coverage": 1.0,
+     "concentration": 0.0941358024691358
+    },
+    "no_interests": {
+     "ndcg": 0.4162737163836518,
+     "hit": 0.7685185185185185,
+     "next_hit": 0.5231481481481481,
+     "interest_recall": 0.3069852941176471,
+     "coverage": 1.0,
+     "concentration": 0.10030864197530864
+    },
+    "signals_shuffled": {
+     "ndcg": 0.37502398433210066,
+     "hit": 0.7037037037037037,
+     "next_hit": 0.46296296296296297,
+     "interest_recall": 0.5343137254901961,
+     "coverage": 1.0,
+     "concentration": 0.10185185185185185
+    },
+    "counts_alone": {
+     "ndcg": 0.1259030503460275,
+     "hit": 0.35185185185185186,
+     "next_hit": 0.125,
+     "interest_recall": 0.15196078431372548,
+     "coverage": 0.2,
+     "concentration": 0.2978395061728395
+    }
+   },
+   "by_cohort": {
+    "cold": {
+     "cohort": 0.22031281183655688,
+     "previous": 0.1807298942852994,
+     "population_reference": 0.26312512473462274
+    },
+    "typical": {
+     "cohort": 0.37177060465319156,
+     "previous": 0.3455203551839461,
+     "population_reference": 0.4569801437545449
+    },
+    "skip": {
+     "cohort": 0.40791658351025145,
+     "previous": 0.39041641719742115,
+     "population_reference": 0.34666600141534526
+    },
+    "diagnostic": {
+     "cohort": 0.4995849133052216,
+     "previous": 0.47677160253017364,
+     "population_reference": 0.4841684961078004
+    },
+    "contradictory": {
+     "cohort": 0.42958424805390016,
+     "previous": 0.4523975588289481,
+     "population_reference": 0.4320830838640878
+    },
+    "returning": {
+     "cohort": 0.5570830838640878,
+     "previous": 0.5502092064756926,
+     "population_reference": 0.5665637265571237
+    },
+    "short_time": {
+     "cohort": 0.2697914587756287,
+     "previous": 0.2642707709660219,
+     "population_reference": 0.26864581254422953
+    },
+    "support": {
+     "cohort": 0.6270837491154092,
+     "previous": 0.6409394333866527,
+     "population_reference": 0.6605233488148922
+    },
+    "seeker": {
+     "cohort": 0.3998970598904571,
+     "previous": 0.4107308921622814,
+     "population_reference": 0.4779172487615728
+    }
+   },
+   "prediction_hash": "ca94ea0dd2fde8fabe1c8e7bf6eecd3b95e8fea7fc2d19077b09253d30f96a75"
+  },
+  {
+   "world": "8e3dfcb8f72f76a7",
+   "population": "c3f0f9dcba47e0c2",
+   "learners": 216,
+   "plans": 497,
+   "failures": {},
+   "reference_flags": {
+    "population_reference.unreachable": 256,
+    "counts_alone.unreachable": 616,
+    "population_reference.known": 1
+   },
+   "by_system": {
+    "cohort": {
+     "ndcg": 0.37821832714092657,
+     "hit": 0.7037037037037037,
+     "next_hit": 0.4351851851851852,
+     "interest_recall": 0.6744131455399061,
+     "coverage": 1.0,
+     "concentration": 0.09104938271604938
+    },
+    "previous": {
+     "ndcg": 0.3776399699222861,
+     "hit": 0.7037037037037037,
+     "next_hit": 0.4398148148148148,
+     "interest_recall": 0.7319248826291079,
+     "coverage": 1.0,
+     "concentration": 0.08796296296296297
+    },
+    "population_reference": {
+     "ndcg": 0.39478039056974695,
+     "hit": 0.6944444444444444,
+     "next_hit": 0.5046296296296297,
+     "interest_recall": 0.6673708920187793,
+     "coverage": 1.0,
+     "concentration": 0.0787037037037037
+    },
+    "no_activity": {
+     "ndcg": 0.3754981078969623,
+     "hit": 0.7037037037037037,
+     "next_hit": 0.4351851851851852,
+     "interest_recall": 0.7284037558685446,
+     "coverage": 1.0,
+     "concentration": 0.0941358024691358
+    },
+    "no_interests": {
+     "ndcg": 0.37604233653778885,
+     "hit": 0.6990740740740741,
+     "next_hit": 0.4351851851851852,
+     "interest_recall": 0.2963615023474178,
+     "coverage": 1.0,
+     "concentration": 0.11574074074074074
+    },
+    "signals_shuffled": {
+     "ndcg": 0.3450932763231173,
+     "hit": 0.6759259259259259,
+     "next_hit": 0.4398148148148148,
+     "interest_recall": 0.5677230046948357,
+     "coverage": 1.0,
+     "concentration": 0.08641975308641975
+    },
+    "counts_alone": {
+     "ndcg": 0.07105314603482346,
+     "hit": 0.23148148148148148,
+     "next_hit": 0.06944444444444445,
+     "interest_recall": 0.16549295774647887,
+     "coverage": 0.15789473684210525,
+     "concentration": 0.3055555555555556
+    }
+   },
+   "by_cohort": {
+    "cold": {
+     "cohort": 0.18395928963210778,
+     "previous": 0.1795842480539002,
+     "population_reference": 0.16875041578207584
+    },
+    "typical": {
+     "cohort": 0.4196885186660858,
+     "previous": 0.40770904016286225,
+     "population_reference": 0.4056252910474531
+    },
+    "skip": {
+     "cohort": 0.30176993940187025,
+     "previous": 0.3004167498230818,
+     "population_reference": 0.38697947850322356
+    },
+    "diagnostic": {
+     "cohort": 0.3059374376326886,
+     "previous": 0.3055223509379102,
+     "population_reference": 0.2675001663128303
+    },
+    "contradictory": {
+     "cohort": 0.5039599548834292,
+     "previous": 0.5145862438078643,
+     "population_reference": 0.5239589570064471
+    },
+    "returning": {
+     "cohort": 0.5115643918084452,
+     "previous": 0.5180231825020619,
+     "population_reference": 0.5504167498230819
+    },
+    "short_time": {
+     "cohort": 0.2944809753186966,
+     "previous": 0.2762502494692455,
+     "population_reference": 0.32572889640831737
+    },
+    "support": {
+     "cohort": 0.46406156449032926,
+     "previous": 0.4606246257961317,
+     "population_reference": 0.46614531360573846
+    },
+    "seeker": {
+     "cohort": 0.41854287243468663,
+     "previous": 0.436043038747517,
+     "population_reference": 0.4579182466385549
+    }
+   },
+   "prediction_hash": "77fe06c3ef4e1a12ea481d2620d59ee019bc241ca99df5438eee02d79aff6239"
+  }
+ ]
+}
