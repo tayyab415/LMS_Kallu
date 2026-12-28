@@ -54,10 +54,21 @@ class Classmates(unittest.TestCase):
         self.base = self.c.get_cookie(COOKIE).value
 
     def as_student(self, pid):
-        """A second browser tab holding that student's own row."""
+        """A second browser tab holding that student's own row. Only the two real students have one."""
         tab = self.app.test_client()
         tab.set_cookie(COOKIE, self.base if pid == "asha" else f"{self.base}~{pid}")
         return tab
+
+    def shown_to(self, pid):
+        """What that student's own dashboard holds.
+
+        The two real students are asked through their own sessions. A simulated classmate has no
+        session to ask, so the learner view is worked out from the stored record.
+        """
+        if pid in learner.SAMPLES:
+            return self.as_student(pid).get("/api/state").json
+        record = self.app.extensions["records"].get(f"{self.base}~{pid}")
+        return learner.dashboard(record, self.clock(), self.app.extensions["staff"].content.single)
 
     def test_the_class_is_two_students_and_their_simulated_classmates(self):
         students = self.view["students"]
@@ -78,7 +89,7 @@ class Classmates(unittest.TestCase):
     def test_the_teacher_reads_the_numbers_each_student_is_shown(self):
         for card in self.view["students"]:
             with self.subTest(student=card["id"]):
-                own = self.as_student(card["id"]).get("/api/state").json
+                own = self.shown_to(card["id"])
                 self.assertFalse(keys(own) & BANNED)
                 self.assertEqual(own["summary"], dict(helped=card["helped"], own=card["own"]))
                 self.assertEqual([(r["lesson"], r["topic"]) for r in own["review"]["open"]],
@@ -97,8 +108,8 @@ class Classmates(unittest.TestCase):
             for a in detail["attempts"]:
                 answers[a["lesson"]] += a["kind"] != "entry"
                 if not a["correct"] and a["choice"] is not None and a["kind"] != "entry":
-                    kind = "review" if a["kind"] == "review" else "recheck" if a["variant"] == 1 else "quiz"
-                    wrong[a["lesson"], a["topic"], kind, a["choice"]] += 1
+                    # Counted by the words chosen, so an older wording is never added to a newer one.
+                    wrong[a["lesson"], a["topic"], a["choice"], a["choiceText"]] += 1
         rows = {(r["lesson"], r["topic"]): r for r in self.view["topics"]}
         self.assertEqual(dict(attempted), {key: r["attempted"] for key, r in rows.items()})
         for (lid, topic), row in rows.items():
@@ -110,7 +121,8 @@ class Classmates(unittest.TestCase):
             page = self.c.get(f"/api/teacher/questions?lesson={lid}").json
             stats = [item["stats"] for ch in page["chapters"] for item in ch["items"]]
             self.assertEqual(answers[lid], sum(s["answered"] for s in stats))
-            self.assertTrue(all(sum(s["byChoice"]) == s["answered"] >= s["correct"] for s in stats))
+            self.assertTrue(all(sum(s["byChoice"]) + s["earlierWording"] == s["answered"] >= s["correct"]
+                                for s in stats))
 
     def test_a_student_cannot_open_or_see_a_classmate(self):
         tab = self.as_student("asha")
@@ -120,6 +132,28 @@ class Classmates(unittest.TestCase):
         names = [s["name"] for s in self.view["students"][2:]]
         self.assertFalse([name for name in names if name in str(state)])
         self.assertEqual(403, tab.get("/api/teacher/class").status_code)
+
+    def test_a_classmates_row_is_not_a_learner_session(self):
+        records = self.app.extensions["records"]
+        meera = f"{self.base}~m01"
+        before = records.get(meera)
+        self.assertEqual("Meera", before["name"].split()[0])
+        for suffix in ("m01", "m10", "asha", "ravi~m01", "m01~ravi", ""):
+            with self.subTest(suffix=suffix):
+                tab = self.app.test_client()
+                tab.set_cookie(COOKIE, f"{self.base}~{suffix}")
+                # Not a session: nothing can be written with it,
+                for route, payload in (("profile", dict(name="Changed", signals=True, interests=[])),
+                                       ("language", dict(lang="hi")), ("reset", dict(confirm=True)),
+                                       ("view", dict(lesson="phases", position=1, ranges=[[0, 1]]))):
+                    reply = tab.post("/api/" + route, json=payload)
+                    self.assertEqual((400, "session_missing"), (reply.status_code, reply.json["code"]), route)
+                # and reading starts a brand-new student in a brand-new browser session.
+                state = tab.get("/api/state").json
+                self.assertNotIn("Meera", str(state))
+                self.assertNotIn(self.base, tab.get_cookie(COOKIE).value)
+        self.assertEqual(before, records.get(meera))
+        self.assertEqual(self.view, self.c.get("/api/teacher/class").json)
 
     def test_attendance_is_matched_across_the_whole_class(self):
         made = self.c.post("/api/teacher/sessions", json=dict(

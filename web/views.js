@@ -18,6 +18,9 @@ const shelf = (courses, pitch) => courses.length ? `<section class="collection l
   <p class="shelf-note">${t('library.lecturesLead')}</p><div class="grid">${courses.map(c=>card(c,pitch)).join('')}</div></section>` : ''
 const lectures = state => state.courses.filter(c=>c.kind==='lecture')
 const providers = {zoom:'Zoom', meet:'Google Meet', teams:'Microsoft Teams'}
+// Saved ids can outlive the catalogue: a hidden course or a class recording may name something
+// that is no longer offered. Those are left out wherever ids become courses or lessons.
+const coursesFor = (state, ids) => ids.map(id=>state.courses.find(c=>c.id===id)).filter(Boolean)
 const outside = (href, label) => `<a class="text-link" target="_blank" rel="noopener" href="${e(href)}">${label} ${icon('arrowUp',14)}</a>`
 
 export function navbar(state, page) {
@@ -124,10 +127,11 @@ function liveClasses(state, alone) {
   const row=s=>{
     const c=state.courses.find(c=>c.id===s.course)
     // A recording can sit in a course this learner hasn't joined: joining comes with opening it.
-    const joined=s.recordingLesson && owner(state,s.recordingLesson)?.enrolled
+    const home=s.recordingLesson && owner(state,s.recordingLesson)
+    const joined=home?.enrolled
     return `<li><div><time datetime="${e(s.start)}">${e(classTime(s))} · ${t('unit.min',{n:s.minutes})}</time>
       <b>${e(s.title)}</b><small>${c?e(c.title)+' · ':''}${provider(s)}</small></div>
-      <div class="live-actions">${s.recordingLesson
+      <div class="live-actions">${home
         ?joined?`<a class="text-link" href="#watch/${e(s.recordingLesson)}" data-play>${icon('play',14)}${t('live.recording')}</a>`
           :`<button class="text-link" data-start="${e(s.recordingLesson)}">${icon('play',14)}${t('live.recording')}</button>`
         :`${s.simulated?chip('warn','info',t('live.simulated')):''}
@@ -136,7 +140,10 @@ function liveClasses(state, alone) {
       </div></li>`
   }
   const list=(rows,title)=>rows.length?`${title?`<h3>${title}</h3>`:''}<ul>${rows.map(row).join('')}</ul>`:''
-  const coming=state.sessions.filter(s=>!s.ended), past=state.sessions.filter(s=>s.ended)
+  // A finished class is listed for its recording, so one whose lesson is gone has nothing to offer.
+  const coming=state.sessions.filter(s=>!s.ended)
+  const past=state.sessions.filter(s=>s.ended && (!s.recordingLesson || owner(state,s.recordingLesson)))
+  if(!coming.length && !past.length)return ''
   return `<section class="live-classes panel ${alone?'alone':''}"><h2>${t('live.title')}</h2>
     ${list(coming)}${list(past,coming.length?t('live.past'):'')}</section>`
 }
@@ -175,7 +182,8 @@ export function today(state) {
   const welcome = m.courses.length ? 'today.welcomeBack' : 'today.welcome'
   const greeting = state.name ? t(welcome+'Name',{name:e(state.name.split(/\s+/)[0])}) : t(welcome)
   const featured=!m.courses.length && state.interests.length && state.picks.length
-  const picks = state.picks.slice(featured?1:0).map(id=>state.courses.find(c=>c.id===id))
+  const picks = coursesFor(state,state.picks.slice(featured?1:0))
+  const hidden = coursesFor(state,state.hidden).length
   if(featured)picks.push(...state.courses.filter(c=>!state.picks.includes(c.id) && !state.hidden.includes(c.id) && c.kind!=='lecture'))
   const due=state.review.due.length, live=state.sessions.length
   const short=m.courses.filter(c=>c.kind!=='lecture')
@@ -192,13 +200,13 @@ export function today(state) {
       <div class="grid">${shown.map(c=>card(c)).join('')}</div></section>`:''}
     ${picks.length?`<section class="collection">${head(t(featured?'library.more':m.courses.length?'today.recommended':'common.exploreCourses'),mainLink('explore',t('today.browseAll')))}
       <div class="grid">${picks.map(suggestion).join('')}</div></section>`:''}
-    ${state.hidden.length?`<a class="text-link manage-hidden" href="#profile">${t('today.manageHidden',{n:state.hidden.length})}</a>`:''}
+    ${hidden?`<a class="text-link manage-hidden" href="#profile">${t('today.manageHidden',{n:hidden})}</a>`:''}
     ${shelf(lectures(state))}`
 }
 
 export function library(state, explore) {
   const m = metrics(state)
-  const picks = state.picks.map(id=>state.courses.find(c=>c.id===id))
+  const picks = coursesFor(state,state.picks)
   const rest = state.courses.filter(c=>!state.picks.includes(c.id) && c.kind!=='lecture')
   const grid = cs => `<div class="grid">${cs.map(c=>card(c,explore)).join('')}</div>`
   if (explore) return `<div class="page-lead"><h1>${t('nav.explore')}</h1>
@@ -212,7 +220,7 @@ export function library(state, explore) {
 
 export function courseView(state,c) {
   const chosen = targetLesson(c)
-  const order = c.path.map(id=>findLesson(state,id))
+  const order = c.path.map(id=>findLesson(state,id)).filter(Boolean)
   const recommendation = t(c.budget===null ? 'course.suggestedPath' : 'course.thisSession')
   const length = order.reduce((n,l)=>n+l.duration,0)
   const remaining = c.remaining === null ? '' : `<span>${t('course.remaining',{time:duration(c.remaining)})}</span>`
@@ -256,6 +264,7 @@ export function courseView(state,c) {
 
 export function profile(state) {
   const m = metrics(state)
+  const hidden = coursesFor(state,state.hidden)
   function list(rows) {
     return rows.map(({lesson:l,topic,kind,correct,helped})=>{
       const ch=l.chapters[topic]
@@ -293,9 +302,9 @@ export function profile(state) {
         <p class="small-note" id="signals-note">${t('profile.signalsNote')}</p>
         <button type="submit" class="button ${state.review.due.length?'soft':'primary'}">${t('profile.save')}</button>
       </form>`)}
-      ${setting(t('suggest.hiddenTitle'),t('suggest.hiddenNote'),`<div class="panel hidden-list">${state.hidden.map(id=>`<div class="queued"><b>${e(state.courses.find(c=>c.id===id).title)}</b>
-        <button type="button" class="text-link" data-restore="${id}">${t('suggest.restore')}</button></div>`).join('')}</div>`,
-        `class="setting hidden-courses" ${state.hidden.length?'':'hidden'}`)}
+      ${setting(t('suggest.hiddenTitle'),t('suggest.hiddenNote'),`<div class="panel hidden-list">${hidden.map(c=>`<div class="queued"><b>${e(c.title)}</b>
+        <button type="button" class="text-link" data-restore="${c.id}">${t('suggest.restore')}</button></div>`).join('')}</div>`,
+        `class="setting hidden-courses" ${hidden.length?'':'hidden'}`)}
       ${setting(t('profile.startFresh'),t('profile.startFresh.text'),
         `<div><button class="button danger" data-reset>${t(state.sample?'profile.startFresh':'profile.clear')}</button></div>`)}
     </div>`

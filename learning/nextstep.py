@@ -96,7 +96,9 @@ def ranked(data, courses, now=None):
     """
     if not data.get("signals"):
         return [], None
-    joined = [c for c in courses if c["enrolled"] and c["id"] not in data.get("hidden", ())]
+    # Library lectures have their own shelf, so they take no place in this order.
+    joined = [c for c in courses
+              if c["enrolled"] and c["id"] not in data.get("hidden", ()) and c.get("kind") != "lecture"]
     ready = {c["path"][0]: c["id"] for c in joined if c["path"]}
     if len(ready) < 2:
         return [], None

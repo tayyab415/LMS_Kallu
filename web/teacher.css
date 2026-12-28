@@ -80,6 +80,7 @@ button:disabled { cursor:progress; color:var(--c-muted); background:var(--c-rais
 .errors:empty,.attached:empty,.report:empty { display:none }
 .actions .errors { width:100% }
 .error { font-weight:var(--fw-regular) }
+#leave-error { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:var(--sp-3); margin-bottom:var(--sp-4) }
 .error .icon { color:var(--c-negative) }
 label { display:flex; flex-direction:column; gap:var(--sp-2) }
 input:not([type=radio]),textarea,select { font-weight:var(--fw-regular); display:block; width:100%; max-width:100%;
@@ -223,6 +224,8 @@ thead .num { white-space:normal }
   margin-block:var(--sp-2); padding:var(--sp-2) var(--sp-3) }
 .range,.time { white-space:nowrap }
 .playback .button { width:100%; flex-wrap:wrap }
+.source h4 { margin:0; font:inherit; font-weight:var(--fw-medium) }
+.lecture-by small { margin-top:0 }
 .item input,.item textarea { scroll-margin-block:var(--sp-7) }
 
 /* Live classes */

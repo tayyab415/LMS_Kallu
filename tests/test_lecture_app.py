@@ -287,6 +287,25 @@ class LectureApp(unittest.TestCase):
         self.post("review", 400, lesson="loops", topic=1)  # nothing left to close
         self.post("review", 400, lesson="loops", topic=0)  # never answered
 
+    def test_a_lecture_review_is_counted_with_its_question(self):
+        # A lecture section has one question. Answered again as a review, it is the same item.
+        self.enrol(3600)
+        self.review("loops.1.quiz")
+        first = self.post("study", lesson="loops", kind="quiz", topic=1, at=3600)
+        self.assertTrue(self.post("check", id=first["id"], choice=1)["correct"])
+        self.now += 24 * 60 * 60
+        again = self.post("later", lesson="loops", topic=1)
+        self.assertFalse(self.post("check", id=again["id"], choice=0)["correct"])
+        self.post("teacher/enter", code="246810")
+        items = {i["key"]: i["stats"] for ch in self.get("teacher/questions?lesson=loops")["chapters"]
+                 for i in ch["items"]}
+        self.assertEqual(dict(answered=2, correct=1, byChoice=[1, 1, 0], earlierWording=0), items["loops.1.quiz"])
+        topic = next(t for t in self.get("teacher/class")["topics"] if t["lesson"] == "loops")
+        self.assertEqual(dict(choice=0, count=1, text="Never"), topic["commonWrong"])
+        shown = [(a["kind"], a["choiceText"], a["correctText"])
+                 for a in self.get("teacher/student/asha")["attempts"] if a["lesson"] == "loops"]
+        self.assertEqual([("practice", "Each pass", "Each pass"), ("review", "Never", "Each pass")], shown)
+
     def test_b12_state_says_what_each_section_offers(self):
         lesson = lambda: self.get("state")["courses"][-1]["lessons"][0]
         self.assertEqual([dict(quiz=False, explain=False)] * 3, lesson()["sections"])

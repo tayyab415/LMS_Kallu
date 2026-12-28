@@ -176,6 +176,66 @@ async function reviewWorkflow(p) {
   await ready(p,'[data-item="winds.0.quiz"]')
   console.log('✓ Source boundaries, filters, reject/approve, learner edit and fixed answer, recorded choices')
 }
+// A YouTube lecture has no clip or transcript on this server. The source panel credits the creator,
+// links to the section's start on YouTube and shows the section notes under that name.
+async function youtubeSource(p) {
+  const lesson = (await call(p,'state')).courses.flatMap(c=>c.lessons).find(l=>l.source)
+  assert.ok(lesson,'the catalogue has no YouTube lecture')
+  const refusals = []
+  const note = r=>{ if (r.status()>=400) refusals.push(r.status()+' '+r.url()) }
+  p.on('response',note)
+  await p.click('nav a[href="#questions"]')
+  await ready(p,'#lesson')
+  await p.selectOption('#lesson',lesson.id)
+  await ready(p,'[data-key="'+lesson.id+'.0.quiz"]')
+  await p.click('[data-key="'+lesson.id+'.0.quiz"]')
+  await ready(p,'[data-item="'+lesson.id+'.0.quiz"]')
+  const link = p.locator('.source .playback a')
+  assert.equal(await link.getAttribute('href'),'https://www.youtube.com/watch?v='+lesson.source.video+'&t='+lesson.chapters[0].start+'s')
+  assert.deepEqual([await link.getAttribute('target'),await link.getAttribute('rel')],['_blank','noopener'])
+  assert.equal(await p.locator('.source video,.source [data-replay],.source .errors').count(),0)
+  const hindi = await p.locator('html').getAttribute('lang')==='hi'
+  const panel = await p.locator('.source').innerText()
+  assert.ok(panel.includes(lesson.source.channel),'no creator credit in '+panel)
+  assert.ok(panel.includes(hindi?'हिस्से के नोट्स':'Section notes'))
+  assert.ok(!/transcript|ट्रांसक्रिप्ट/i.test(panel),'section notes are called a transcript: '+panel)
+  assert.ok((await p.locator('.source .transcript').innerText()).includes(lesson.chapters[0].text.slice(0,40)))
+  await screen(p,'youtube-source','.source .playback a')
+  p.off('response',note)
+  assert.deepEqual(refusals,[])
+  console.log('✓',hindi?'hi':'en','YouTube lecture source: creator credit, link to the section, notes, no local media request')
+}
+
+// A report row can name a student who is no longer on the class list, for example after a restart
+// with fewer simulated classmates. The page still draws, and shows that row as not on the list.
+async function offTheList(p) {
+  let name
+  await p.route('**/api/teacher/class',async route=>{
+    const response = await route.fetch()
+    const data = await response.json()
+    const row = data.sessions[0].attendance.rows[0]
+    name = row.name
+    row.student = 'm99'
+    await route.fulfill({response,json:data})
+  })
+  await p.click('nav a[href="#overview"]')
+  await ready(p,'.students')
+  await p.click('nav a[href="#live"]')
+  await ready(p,'article[data-session]')
+  await p.click('.attendance summary')
+  await ready(p,'.report table')
+  const rows = p.locator('.report tbody tr')
+  const total = await rows.count()
+  assert.ok(total>=2)
+  assert.equal((await rows.first().locator('th').innerText()).trim(),name)
+  assert.match(await rows.first().locator('td').first().innerText(),/Not on the class list/)
+  assert.equal(await p.locator('.report tbody b').count(),total-1)
+  assert.match(await p.locator('.attendance summary small').innerText(),new RegExp('^'+(total-1)+' of '))
+  await screen(p,'off-list','.report table')
+  await p.unroute('**/api/teacher/class')
+  console.log('✓ An attendance row for a student no longer on the class list is shown as not on the list')
+}
+
 async function liveWorkflow(p) {
   await call(p,'teacher/sessions',{title:'Booked by mistake',course:'sky',start:'2031-01-06T10:00',minutes:30,provider:'meet'})
   await p.click('nav a[href="#live"]')
@@ -256,23 +316,73 @@ async function signOut(p) {
   }
   await p.setViewportSize(sizes[0])
   assert.equal(await closed(),200)
+  const enter = async()=>{
+    await p.fill('input[name=code]',code)
+    await p.press('input[name=code]','Enter')
+    await ready(p,'#top .learner')
+    assert.equal(await closed(),200)
+  }
+  // A sign-out that never reaches the server leaves the session open. The page stays and says so.
+  await p.route('**/api/teacher/leave',route=>route.abort())
+  await p.click('#top .learner')
+  await ready(p,'#leave-error [role=alert]')
+  assert.ok(p.url().startsWith(base+'teacher'),'a failed sign-out still left for the learner view')
+  assert.equal(await p.locator('#leave-error [data-to="/"]').count(),1)
   await p.click('#top .leave')
+  await ready(p,'#leave-error [data-leave]:not([data-to])')
+  assert.equal((await p.locator('#leave-error [role=alert]').innerText()).trim(),'Couldn’t sign out. Your staff session is still open.')
+  assert.deepEqual([await p.locator('#signin').count(),await p.locator('#top nav').count(),await p.locator('#leave-error').count()],[0,1,1])
+  assert.equal(await closed(),200)
+  await screen(p,'signout-failed','#leave-error')
+  await language(p,'hi')
+  await p.click('#top .leave')
+  await ready(p,'#leave-error [role=alert]')
+  assert.equal((await p.locator('#leave-error [role=alert]').innerText()).trim(),'साइन आउट नहीं हो पाया। आपका सत्र अभी खुला है।')
+  await language(p,'en')
+  await p.click('#top .leave')
+  await ready(p,'#leave-error')
+  await p.unroute('**/api/teacher/leave')
+  // A second staff tab shows an answer key. Signing out here, from the retry, closes it there too.
+  const other = await p.context().newPage()
+  other.setDefaultTimeout(timeout)
+  other.on('pageerror',err=>errors.push(err.message))
+  const answers = async()=>{
+    // The address is the same the second time, so the tab is reloaded to sign in again.
+    await other.goto(base+'teacher#questions/phases/phases.0.quiz')
+    await other.reload()
+    await other.locator('.option.correct').waitFor()
+  }
+  const shut = async()=>{
+    await other.locator('#signin').waitFor()
+    assert.equal(await other.locator('.option,.queue,nav').count(),0,'the other staff tab kept its answers')
+  }
+  await answers()
+  await p.click('#leave-error [data-leave]')
   await ready(p,'#signin')
   assert.equal(await p.locator('nav').count(),0)
   assert.equal(await closed(),403)
-  await p.fill('input[name=code]',code)
-  await p.press('input[name=code]','Enter')
-  await ready(p,'#top .learner')
-  assert.equal(await closed(),200)
+  await shut()
+  // A session that ended without this tab hearing of it: the next staff request is refused, and the tab closes.
+  await enter()
+  await call(p,'teacher/leave',{})
+  await p.click('nav a[href="#live"]')
+  await ready(p,'#signin [role=alert]')
+  assert.match(await p.locator('#signin [role=alert]').innerText(),/staff session ended/)
+  assert.equal(await p.locator('nav').count(),0)
+  await enter()
+  await answers()
   await p.click('#top .learner')
   await p.waitForURL(base)
   assert.equal(await closed(),403)
-  console.log('✓ Sign out and Learner view both end the staff session')
+  await shut()
+  await other.close()
+  console.log('✓ Sign out and Learner view end the staff session in every tab. A failed sign-out stays put and says so')
 }
 
 ;(async()=>{
   const browser = await chromium.launch({headless:true,timeout,executablePath:process.env.CHROME || undefined})
-  const p = await browser.newPage({viewport:sizes[0],reducedMotion:'reduce'})
+  // One context, so the sign-out step can open a second staff tab in the same browser.
+  const p = await (await browser.newContext({viewport:sizes[0],reducedMotion:'reduce'})).newPage()
   p.setDefaultTimeout(timeout)
   p.on('pageerror',err=>errors.push(err.message))
   p.on('request',r=>{ if (!r.url().startsWith(base)) errors.push('External request '+r.url()) })
@@ -283,13 +393,16 @@ async function signOut(p) {
     await classScreens(p)
     await questions(p)
     await reviewWorkflow(p)
+    await youtubeSource(p)
     await liveWorkflow(p)
+    await offTheList(p)
     await language(p,'hi')
     await screen(p,'live','.scheduled article')
     await p.click('.attendance summary')
     await p.click('.recording summary')
     await screen(p,'attendance','.report table')
     await classScreens(p)
+    await youtubeSource(p)
     await questions(p)
     await p.click('[data-review=edit]')
     await screen(p,'edit','#edit')

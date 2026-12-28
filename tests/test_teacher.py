@@ -191,7 +191,7 @@ class Staff(unittest.TestCase):
         with self.assertRaises(teacher.InputError):
             content.item("study", "talk.0.quiz", "en")
         content.decide("talk.0.quiz", "approve", None, None, 2)
-        self.assertEqual(dict(draft, question="Better?", lang="en"), content.item("study", "talk.0.quiz", "en"))
+        self.assertEqual(dict(draft, question="Better?", lang="en", edited=True), content.item("study", "talk.0.quiz", "en"))
 
 
 if __name__ == "__main__":

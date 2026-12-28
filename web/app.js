@@ -264,7 +264,11 @@ document.addEventListener('click', ev=>{
       const previous=player
       player=null
       if(previous)await previous.dispose()
-      for(const id of ids)state=await api('persona',{id,restore:true})
+      for(const id of ids){
+        state=await api('persona',{id,restore:true})
+        // The answer is the student this tab now shows. The next restore has to say so, or it is refused.
+        showing(state.shown)
+      }
       dismiss()
       navigate('#today')
       toast(t('samples.done'))

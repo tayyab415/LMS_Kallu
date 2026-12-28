@@ -407,6 +407,7 @@ export default {
   "error.code.original_tab": "यह पाठ उसी टैब में खोलें जिसमें आपने इसे शुरू किया था।",
   "error.code.unreadable": "अनुरोध पढ़ा नहीं जा सका।",
   "content.inEnglish": "आपके शिक्षक ने इसे बदला है, इसलिए यह अंग्रेज़ी में है।",
+  "content.englishOnly": "यह हिस्सा अभी अंग्रेज़ी में है।",
   "search.summary": "सार",
   "samples.restore": "नमूना विद्यार्थी वापस लाएँ",
   "samples.title": "नमूना विद्यार्थी वापस लाएँ?",

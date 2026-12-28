@@ -73,7 +73,8 @@ class Records:
             return _load(db,token)[1]
 
     @contextmanager
-    def edit(self, token, *, create=False, sample=True):
+    def edit(self, token, *, create=False, sample=True, guard=None):
+        """guard(record) runs on an existing record once the write lock is held. It may refuse."""
         with closing(sqlite3.connect(self.database, timeout=5)) as db, db:
             db.execute("PRAGMA foreign_keys=ON")
             db.execute("BEGIN IMMEDIATE")
@@ -82,6 +83,8 @@ class Records:
                 require(old is None)
                 data = new_record(sample)
             require(data is not None,"Refresh this page to start a new session.","session_missing")
+            if guard and old is not None:
+                guard(data)
             # Every answer is flat. Dismissing a review changes just its own row.
             migrated = old is not None and "attempts" not in json.loads(old)
             before = [a.copy() for a in data["attempts"]] if migrated else []

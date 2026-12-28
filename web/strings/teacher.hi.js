@@ -269,4 +269,8 @@ export default {
   "staff.error.attendance_input": "रिपोर्ट की फ़ाइल और उसका प्लैटफ़ॉर्म चुनें।",
   "staff.error.attendance_empty": "इस फ़ाइल में कोई प्रतिभागी नहीं मिला।",
   "staff.error.attendance_duration": "इस फ़ाइल की एक अवधि पढ़ी नहीं जा सकी। हाज़िरी की पिछली सूची जस की तस है।",
+  // Audit fixes: a failed sign-out, and the source panel of a YouTube lecture.
+  "staff.leaveError": "साइन आउट नहीं हो पाया। आपका सत्र अभी खुला है।",
+  "staff.notes": "हिस्से के नोट्स",
+  "staff.notesHelp": "यह लेक्चर YouTube से चलता है। इस हिस्से के ये नोट्स Orbit ने लिखे हैं।",
 }

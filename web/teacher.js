@@ -1,5 +1,6 @@
 import { $, $$, api, escape as esc, icon, time, toast } from './shared.js'
 import { lang, setLang, t, tn, locale } from './i18n.js'
+import { watchUrl } from './youtube.js'
 import en from './strings/en.js'
 import hi from './strings/hi.js'
 import teacherEn from './strings/teacher.en.js'
@@ -40,7 +41,15 @@ const lessonTitle = l => label('lesson.'+l.id, l.title)
 const topicTitle = r => label('topic.'+r.lesson+'.'+r.topic, r.title || r.chapterTitle)
 const lessonPath = id => '#questions/' + encodeURIComponent(id)
 const reviewPath = (r, kind='quiz') => lessonPath(r.lesson) + '/' + encodeURIComponent(r.lesson+'.'+r.topic+'.'+kind)
-const teacher = (path, body) => api('teacher/'+path, body)
+// A refused staff request means the session has ended, here or in another tab.
+// The page drops what it shows and asks for the code again.
+async function teacher(path, body, options) {
+  try { return await api('teacher/'+path, body, options) }
+  catch (error) {
+    if (error.status===403 && path!=='enter') closeStaffView(true)
+    throw error
+  }
+}
 const motion = ch => `<span class="range">${range(ch)}</span>`
 const strip = (chapters,index) => `<span aria-hidden="true" class="strip">${chapters.map((ch,i) =>
   `<i style="flex:${ch.end-ch.start}" class="${i===index?'cited':''}"></i>`).join('')}</span>`
@@ -50,6 +59,9 @@ const skeleton = '<span class="skeleton" aria-hidden="true"></span>'
 const panelBars = n => `<div class="panel stack">${skeleton.repeat(n)}</div>`
 let roster, courses, lessons, generation = 0
 const reports = new Map()
+const student = id => roster.students.find(s=>s.id===id)
+// Answers can outlive a lesson that has left the catalogue. Those rows are left out.
+const inCatalogue = r => lessons.get(r.lesson)?.chapters[r.topic]
 
 function chip(key) {
   const [style,glyph] = ({
@@ -107,7 +119,6 @@ async function submit(form, pending, save, errorText) {
     await save(Object.fromEntries(new FormData(form)))
   } catch (error) {
     if (!form.isConnected) return
-    if (error.status===403 && form.id!=='signin') return signIn(true)
     const message = errorText?.(error) ?? (error.known ? error.message : T(error.status ? 'saveError' : 'offline'))
     if (message) $('.errors',form).innerHTML = problem(esc(message))
   } finally {
@@ -146,6 +157,43 @@ function signIn(expired=false) {
       return ''
     })
   }
+}
+
+// Only a tab that still shows staff content, or has not drawn anything yet, needs closing.
+function closeStaffView(expired=false) {
+  if (roster || !$('#signin')) signIn(expired && Boolean(roster))
+}
+
+// Signing out in one tab closes the staff view in every tab of this browser.
+const leftKey = 'orbit.staff.left'
+const tabs = 'BroadcastChannel' in window ? new BroadcastChannel('orbit.staff') : null
+if (tabs) tabs.onmessage = event=>{ if (event.data==='left') closeStaffView() }
+window.addEventListener('storage',event=>{ if (event.key===leftKey && event.newValue) closeStaffView() })
+
+// Leaving ends the staff session, so the learner pages in this browser cannot reach the answer keys.
+// The page changes only after the server has ended the session.
+let leaving = false
+async function leave(control) {
+  if (leaving) return
+  leaving = true
+  const to = control.getAttribute('href') || control.dataset.to
+  control.setAttribute('aria-busy','true')
+  try {
+    await api('teacher/leave',{})
+  } catch {
+    $('#leave-error')?.remove()
+    main.insertAdjacentHTML('afterbegin',`<div id="leave-error" class="panel">${problem(T('leaveError'))}
+      <button class="button soft" data-leave ${to?`data-to="${esc(to)}"`:''}>${T('retry')}</button></div>`)
+    $('#leave-error button').focus()
+    return
+  } finally {
+    leaving = false
+    control.removeAttribute('aria-busy')
+  }
+  tabs?.postMessage('left')
+  try { localStorage.setItem(leftKey,String(Date.now())) } catch {}
+  if (to) location.href = to
+  else signIn()
 }
 
 function nextStep(s, next=s.next) {
@@ -249,9 +297,8 @@ function overview() {
       ${headings(['topic','lessonMoment','tried','passed','missed','wrongChoice'],['tried','passed','missed'])}
       <tbody>${topics.map(topicRow).join('')}</tbody></table>` : T('noTopics')}</section>`
   const version = generation
-  reviewTotals(version).catch(error=>{
+  reviewTotals(version).catch(()=>{
     if (version!==generation) return
-    if (error.status===403) return signIn(true)
     $('#totals').innerHTML = retry()
     $('#totals').removeAttribute('aria-busy')
   })
@@ -287,6 +334,7 @@ function watching(c) {
 function detail(s) {
   // Two students are compared side by side. A larger class is read from the overview.
   const other = roster.students.length===2 && roster.students.find(p=>p.id!==s.id)
+  const attempts = s.attempts.filter(inCatalogue)
   main.innerHTML = `${back()}<div class="title between"><div>
     <h1>${avatar(s)}${nameOf(s)}</h1><p>${language(s.lang)} · ${N('courseCount',s.courses.length)} · ${T('last')} ${when(s.lastActive)}</p>
     ${s.simulated?chip('simulatedStudent'):''}</div>
@@ -298,8 +346,8 @@ function detail(s) {
       ${s.courses.length?`<table aria-label="${T('watching')}">${headings(['lesson','watched','status'],['watched'])}
         ${s.courses.map(watching).join('')}</table>`:T('noCourses')}</section>
     <section class="panel checks"><h2>${T('checks')}</h2>
-      ${s.attempts.length?`<table class="list" aria-label="${T('checks')}">${headings(['when','topic','kind','answer','result','correct'])}
-        <tbody>${s.attempts.slice().reverse().map(checkRow).join('')}</tbody></table>`:T('noAnswers',{name:esc(s.name)})}</section>
+      ${attempts.length?`<table class="list" aria-label="${T('checks')}">${headings(['when','topic','kind','answer','result','correct'])}
+        <tbody>${attempts.reverse().map(checkRow).join('')}</tbody></table>`:T('noAnswers',{name:esc(s.name)})}</section>
     </div>`
 }
 
@@ -340,10 +388,21 @@ function lessonOptions(selected) {
 }
 
 function sourcePanel(l, chapters, ch) {
+  const head = `<div class="between"><h3>${T('source')}</h3>${motion(ch)}</div>`
+  // A YouTube lecture plays from its creator's channel. Orbit holds no clip or transcript of it,
+  // only its own notes on each section, so the panel links to the section's start instead.
+  if (l.source) return `<aside class="panel stack source">${head}
+    <p class="lecture-by">${t('youtube.lectureBy',{channel:`<b lang="en">${esc(l.source.channel)}</b>`})}
+      ${l.source.title?`<small lang="en">${esc(l.source.title)}</small>`:''}</p>
+    ${strip(chapters,ch.index)}
+    <h4 id="notes-title">${T('notes')}</h4><p class="muted">${T('notesHelp')}</p>
+    <div class="transcript read" role="region" aria-labelledby="notes-title" tabindex="0" lang="en"></div>
+    <div class="playback"><a class="button soft" target="_blank" rel="noopener" href="${esc(watchUrl(l.source.video,ch.start))}">
+      ${t('youtube.watchAt',{time:time(ch.start)})}${icon('arrowUp',16)}</a></div>
+  </aside>`
   const movie = l.media || '/media/'+encodeURIComponent(l.id)+'.mp4'
   const captions = l.captions?.en || '/media/'+encodeURIComponent(l.id)+'.vtt'
-  return `<aside class="panel stack source">
-    <div class="between"><h3>${T('source')}</h3>${motion(ch)}</div>
+  return `<aside class="panel stack source">${head}
     <video playsinline preload="auto" aria-label="${T('source')}" src="${esc(movie)}#t=${ch.start},${ch.end}">
       <track kind="captions" srclang="en" label="English" src="${esc(captions)}" default>
     </video>${strip(chapters,ch.index)}
@@ -367,10 +426,11 @@ function transcript(box, text, quote) {
 }
 
 function bindPlayer(ch, item, lesson) {
+  const box = $('.transcript')
+  if (lesson.source) return transcript(box,ch.text,item.quote)
   const video = $('.source video'), button = $('[data-replay]')
   const replay = button.innerHTML
   const failed = () => { $('.errors',button.parentNode).innerHTML = problem(T('videoError')) }
-  const box = $('.transcript')
   const track = $('track',video)
   // A long lecture's chapter text is a summary. Its verbatim evidence lives in the VTT cues.
   function showTranscript() {
@@ -465,7 +525,7 @@ function review(data, requested, filter='all') {
       ${selected===item?'aria-current="true"':''}>${T(item.kind)}${chip(item.status)}</a>`).join('')}</section>`).join('')
   main.innerHTML = `<div class="review-page ${requested && selected?'show-item':''}">
     <div class="between title"><div><h1>${T('questionReview')}</h1>
-      <p>${lessonTitle(lesson)} · ${courseTitle(course)} · ${N('itemCount',all.length)} · ${N('drafts',all.filter(i=>i.status==='draft').length)}</p></div>
+      <p>${lessonTitle(lesson)}${course?' · '+courseTitle(course):''} · ${N('itemCount',all.length)} · ${N('drafts',all.filter(i=>i.status==='draft').length)}</p></div>
       <label class="pick">${T('lesson')}<select id="lesson">${lessonOptions(lesson.id)}</select></label></div>
     <div class="tabs" role="group" aria-label="${T('status')}">${filters.map(k=>
       `<a href="${route('',k)}" ${filter===k?'aria-current="true"':''}>${T(k)} ${k==='all'?all.length:all.filter(i=>i.status===k).length}</a>`).join('')}</div>
@@ -560,6 +620,8 @@ function scheduleForm() {
     ${submitButton('create')}</form>`
 }
 
+// A report row can name a student who has since left the class list. The row keeps the name
+// the report gave and counts as not on the list.
 function attendanceResult(session) {
   const {rows,unmatched} = session.attendance
   const report = reports.get(session.id)
@@ -569,7 +631,7 @@ function attendanceResult(session) {
     ${rows.length?`<table class="list" aria-label="${T('attendance')}">
       ${headings(['reportName','student','minutes','joined','left'],['minutes'])}
       <tbody>${rows.map(r=>`<tr><th scope="row">${esc(r.name)}</th>
-        <td>${small('student')}${nameOf(roster.students.find(s=>s.id===r.student))}</td>
+        <td>${small('student')}${student(r.student)?nameOf(student(r.student)):`<span class="muted">${T('unmatched')}</span>`}</td>
         <td class="num">${small('minutes')}${r.minutes}</td>
         <td>${small('joined')}${esc(r.joined)||dash}</td><td>${small('left')}${esc(r.left)||dash}</td>
         </tr>`).join('')}</tbody></table>`:`<p class="notice">${T('noMatch')}</p>`}
@@ -578,7 +640,7 @@ function attendanceResult(session) {
 
 function matched({rows,unmatched}) {
   const total = rows.length+unmatched
-  return total ? T('matched',{n:rows.length,total}) : T('noReport')
+  return total ? T('matched',{n:rows.filter(r=>student(r.student)).length,total}) : T('noReport')
 }
 
 function sessionRow(s) {
@@ -658,7 +720,7 @@ function bindSession(article,s) {
     remove.onblur = null
     remove.disabled = true
     try {
-      const {sessions} = await api('teacher/sessions/'+s.id,undefined,{method:'DELETE'})
+      const {sessions} = await teacher('sessions/'+s.id,undefined,{method:'DELETE'})
       reports.delete(s.id)
       roster.sessions = sessions
       if (!article.isConnected) return
@@ -666,7 +728,7 @@ function bindSession(article,s) {
       toast(T('removed'))
       ;($('article h3') || $('#schedule [name=title]')).focus({preventScroll:true})
     } catch (error) {
-      if (error.status===403) return signIn(true)
+      if (error.status===403) return
       remove.disabled = false
       toast(error.known ? error.message : T(error.status ? 'saveError' : 'offline'))
     }
@@ -722,7 +784,7 @@ function live(target) {
 }
 
 function loading(page,id) {
-  const title = page==='questions'?T('questionReview'):page==='student'?esc(roster.students.find(s=>s.id===id)?.name):
+  const title = page==='questions'?T('questionReview'):page==='student'?esc(student(id)?.name):
     page==='compare' && roster.students.length===2?compareTitle(roster.students):page==='live'?T('live'):T('overview')
   main.setAttribute('aria-busy','true')
   main.innerHTML = `<h1 class="title">${title}</h1>`+(page==='questions'?
@@ -753,13 +815,14 @@ async function load() {
       courses = state.courses
       lessons = new Map(courses.flatMap(c=>c.lessons.map(l=>[l.id,l])))
     }
+    roster.topics = roster.topics.filter(inCatalogue)
     window.scrollTo(0,0)
     if (route==='student') {
-      if (!roster.students.some(s=>s.id===id)) main.innerHTML = back()+'<h1>'+T('unknown')+'</h1>'
+      if (!student(id)) main.innerHTML = back()+'<h1>'+T('unknown')+'</h1>'
       else {
-        const student = await teacher('student/'+encodeURIComponent(id))
+        const record = await teacher('student/'+encodeURIComponent(id))
         if (version!==generation) return
-        detail(student)
+        detail(record)
       }
     } else if (route==='compare') {
       const students = await Promise.all(roster.students.slice(0,2).map(s=>teacher('student/'+s.id)))
@@ -789,14 +852,10 @@ document.addEventListener('click',async event=>{
   const row = event.target.closest('[data-student]')
   if (row && !event.target.closest('a') && !getSelection().toString()) $('.student-link',row).click()
   if (event.target.closest('[data-retry]')) load()
-  // Leaving ends the staff session, so the learner pages in this browser cannot reach the answer keys.
-  const leave = event.target.closest('[data-leave]')
-  if (leave) {
+  const exit = event.target.closest('[data-leave]')
+  if (exit) {
     event.preventDefault()
-    await teacher('leave',{}).catch(()=>{})
-    if (leave.href) location.href = leave.href
-    else signIn()
-    return
+    return leave(exit)
   }
   const button = event.target.closest('[data-language]')
   if (!button || button.dataset.language===lang()) return

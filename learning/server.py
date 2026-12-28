@@ -36,6 +36,7 @@ def find(index, key):
 
 
 NO_PRACTICE = "There's no practice for this part yet."
+STALE = "The student was changed in another tab. Reload to continue."
 
 
 def language(data):
@@ -80,7 +81,7 @@ def issue(data, lid, item, variant, counts, **details):
     while len(pending)>8:
         del pending[next(iter(pending))]
     return dict(id=nonce,question=item["question"],choices=item["choices"],counts=counts,
-                lang=item.get("lang","en"))
+                lang=item.get("lang","en"),edited=item.get("edited",False))
 
 
 def warm(finder, pack=None):
@@ -127,6 +128,16 @@ def create_app(storage=None, engine=None, *, clock=time.time, finder=None, teach
         """
         return hashlib.sha256(f"{token}:{data.get('epoch', '')}".encode()).hexdigest()[:16]
 
+    def same_student(data):
+        # Runs inside the write transaction, so a reset or a switch that lands between this
+        # request's first check and its write is still caught.
+        shown = g.get("shown")
+        require(shown is None or shown == marker(g.token, data), STALE, "persona_changed", 409)
+
+    def edit():
+        """This request's own record, open for writing."""
+        return records.edit(g.token, guard=same_student)
+
     def dashboard(data):
         view = learner.dashboard(data,clock(),content.single)
         view["shown"] = marker(g.token, data)
@@ -163,16 +174,22 @@ def create_app(storage=None, engine=None, *, clock=time.time, finder=None, teach
         if request.method == "POST" and not request.is_json:
             return jsonify(error="The request could not be read.", code="unreadable"), 415
         g.token = request.cookies.get(COOKIE)
+        # A learner's cookie names this browser's first student or its second. Any other row
+        # of the browser, such as a simulated classmate, is the teacher's to read.
+        if g.token and "~" in g.token and g.token.partition("~")[2] not in learner.SAMPLES:
+            g.token = None
         g.issue = False
+        g.shown = None
         # A tab says which student record it is showing. If another tab switched student
         # or started that record afresh since, a change from this one would land on the wrong one.
         shown = request.headers.get("X-Orbit-Shown")
         if (shown is not None and request.method != "GET" and request.path.startswith("/api/")
                 and not request.path.startswith(("/api/teacher/", "/api/persona"))):
+            # Checked here to refuse early, and again inside each write (see edit below).
+            g.shown = shown
             current = records.get(g.token)
             if current is not None and shown != marker(g.token, current):
-                return jsonify(error="The student was changed in another tab. Reload to continue.",
-                               code="persona_changed"), 409
+                return jsonify(error=STALE, code="persona_changed"), 409
 
     @app.after_request
     def headers(response):
@@ -307,14 +324,14 @@ def create_app(storage=None, engine=None, *, clock=time.time, finder=None, teach
     def suggestions():
         params=body()
         c=find(COURSES,params.get("course"))
-        with records.edit(g.token) as data:
+        with edit() as data:
             learner.suggestion(data,c["id"],params.get("hidden"))
         return jsonify(dashboard(data))
 
     @app.post("/api/profile")
     def preferences():
         params = body()
-        with records.edit(g.token) as data:
+        with edit() as data:
             learner.set_preferences(data, params)
         return jsonify(dashboard(data))
 
@@ -323,14 +340,20 @@ def create_app(storage=None, engine=None, *, clock=time.time, finder=None, teach
         params = body()
         chosen, restore = params.get("id"), params.get("restore", False)
         require(type(chosen) is str and chosen in learner.SAMPLES and type(restore) is bool)
-        require(records.get(g.token) is not None, "Refresh this page to start a new session.", "session_missing")
+        current = records.get(g.token)
+        require(current is not None, "Refresh this page to start a new session.", "session_missing")
         target = row(g.token.split("~")[0], chosen)
         if records.get(target) is None:
             with records.edit(target, create=True, sample=chosen):
                 pass
         elif restore:
-            # Bring the sample student back after "Start fresh". The row's own history is replaced.
-            with records.edit(target) as data:
+            # Bring the sample student back after "Start fresh". The row's own history is replaced,
+            # so the tab asking must be showing this browser's student as it is now.
+            shown = request.headers.get("X-Orbit-Shown")
+            require(shown is None or shown == marker(g.token, current), STALE, "persona_changed", 409)
+            fresh = lambda data: require(shown is None or target != g.token or shown == marker(target, data),
+                                         STALE, "persona_changed", 409)
+            with records.edit(target, guard=fresh) as data:
                 data.clear()
                 data.update(learner.new_record(chosen), epoch=secrets.token_urlsafe(12))
         g.token = target
@@ -341,7 +364,7 @@ def create_app(storage=None, engine=None, *, clock=time.time, finder=None, teach
     def set_language():
         lang = body().get("lang")
         require(lang in ("en", "hi"))
-        with records.edit(g.token) as data:
+        with edit() as data:
             data["lang"] = lang
         return jsonify(dashboard(data))
 
@@ -349,7 +372,7 @@ def create_app(storage=None, engine=None, *, clock=time.time, finder=None, teach
     def reset():
         require(body().get("confirm") is True)
         # Only this row. The other seeded student keeps their history.
-        with records.edit(g.token) as data:
+        with edit() as data:
             kept = dict(signals=data["signals"], lang=language(data))
             data.clear()
             data.update(learner.new_record(sample=False), **kept, epoch=secrets.token_urlsafe(12))
@@ -368,7 +391,7 @@ def create_app(storage=None, engine=None, *, clock=time.time, finder=None, teach
     def tailor():
         params = body()
         c = find(COURSES, params.get("course"))
-        with records.edit(g.token) as data:
+        with edit() as data:
             results = learner.set_path(data, c, params.get("budget"), params.get("answers", {}), clock())
             for r in results:
                 r["explanation"] = materials.lesson_text(
@@ -382,7 +405,7 @@ def create_app(storage=None, engine=None, *, clock=time.time, finder=None, teach
         lid = lesson["id"]
         events = params.get("events", [])
         require(isinstance(events, list) and len(events) <= 32)
-        with records.edit(g.token) as data:
+        with edit() as data:
             require(PARENT[lid] in data["enrolled"])
             saved = learner.save_view(data, lesson, params.get("position"), params.get("ranges"), when=clock())
             for event in events:
@@ -399,7 +422,7 @@ def create_app(storage=None, engine=None, *, clock=time.time, finder=None, teach
         # practice. Watch time still comes from played seconds alone.
         params = body()
         lesson = find(LESSONS, params.get("lesson"))
-        with records.edit(g.token) as data:
+        with edit() as data:
             require(PARENT[lesson["id"]] in data["enrolled"])
             learner.mark_section(data, lesson, params.get("topic"))
             return jsonify(done=learner.sections(data, lesson))
@@ -415,7 +438,7 @@ def create_app(storage=None, engine=None, *, clock=time.time, finder=None, teach
         fresh = params.get("fresh", False)
         wants_video = params.get("video", True)
         require(type(fresh) is bool and type(wants_video) is bool and "example" not in params)
-        with records.edit(g.token) as data:
+        with edit() as data:
             require(PARENT[lid] in data["enrolled"])
             epoch = data["epoch"]
             saved = data["progress"].get(lid,{})
@@ -449,7 +472,7 @@ def create_app(storage=None, engine=None, *, clock=time.time, finder=None, teach
             lang = language(data)
             # Approved items only, with the teacher's edits. The follow-up is fetched further down.
             second = kind == "quiz" and lid in learner.LESSONS and follow_up(topic)
-            prepared = None if second else content.item("study", f"{lid}.{topic}.{kind}", lang)
+            prepared, stamp = (None, None) if second else content.served("study", f"{lid}.{topic}.{kind}", lang)
             chapter = materials.lesson_text(lesson, lang)["chapters"][topic]
             if kind == "explain":
                 learner.record_event(data, lid, "explain", chapter["start"])
@@ -489,16 +512,19 @@ def create_app(storage=None, engine=None, *, clock=time.time, finder=None, teach
                 pass
             return jsonify(**common, end=chapter["end"], visual=chapter["visual"], image=image,
                            steps=item["steps"], quote=item["quote"], video=video,
-                           lang=item.get("lang","en"), fallback=fresh and not live)
+                           lang=item.get("lang","en"), edited=item.get("edited",False),
+                           fallback=fresh and not live)
         variant = 0
         # With one question, a second request repeats it without credit.
         if seen == {0} and not fresh and needs_check and not single:
             variant = 1
-            item = content.item("recheck", f"{lid}.{topic}.quiz", lang)
-        # The prepared item as approved now. The answer is refused if the teacher changes it meanwhile.
+            item, stamp = content.served("recheck", f"{lid}.{topic}.quiz", lang)
+        # The stamp names the wording read above, in the same read. If the teacher rejects or
+        # rewords the item at any time after that read, the answer is refused.
         key = f"{lid}.{topic}." + ("recheck" if variant else "quiz")
-        served = {} if live else dict(key=key, stamp=content.stamp(key))
-        with records.edit(g.token) as data:
+        require(item is not None, NO_PRACTICE, "no_practice")
+        served = {} if live else dict(key=key, stamp=stamp)
+        with edit() as data:
             require(PARENT[lid] in data["enrolled"])
             require(data["epoch"] == epoch, "Your profile changed. Start a new check.", "profile_changed")
             counts = not fresh and variant not in learner.variants_seen(data,lid,topic)
@@ -514,7 +540,7 @@ def create_app(storage=None, engine=None, *, clock=time.time, finder=None, teach
         action=params.get("action","start")
         require(type(i) is int and 0<=i<len(lesson["chapters"]) and action in ("start","hint","snooze"))
         ref=reviews.topic_id(lid,i)
-        with records.edit(g.token) as data:
+        with edit() as data:
             now=clock()
             lang=language(data)
             chapter=materials.lesson_text(lesson,lang)["chapters"][i]
@@ -526,9 +552,9 @@ def create_app(storage=None, engine=None, *, clock=time.time, finder=None, teach
                 return jsonify(text=chapter["text"],start=chapter["start"],end=chapter["end"])
             if action=="start":
                 # A lecture section's one approved question also serves as its review.
-                item=content.item("later" if lid in learner.LESSONS else "study",ref+".quiz",lang)
+                item,stamp=content.served("later" if lid in learner.LESSONS else "study",ref+".quiz",lang)
                 key=ref+(".review" if lid in learner.LESSONS else ".quiz")
-                q=issue(data,lid,item,2,True,due=list(due),key=key,stamp=content.stamp(key))
+                q=issue(data,lid,item,2,True,due=list(due),key=key,stamp=stamp)
                 return jsonify(**q,topic=i,title=chapter["title"],start=chapter["start"],
                                hint=chapter["text"] if data.get("hints",{}).get(ref) else None)
             data.setdefault("snooze",{})[ref]=now+reviews.DELAY
@@ -538,7 +564,7 @@ def create_app(storage=None, engine=None, *, clock=time.time, finder=None, teach
     def review():
         params = body()
         lesson = find(LESSONS, params.get("lesson"))
-        with records.edit(g.token) as data:
+        with edit() as data:
             topic = params.get("topic")
             learner.close_review(data,lesson["id"],topic,content.single(lesson["id"],topic))
         return jsonify(dashboard(data))
@@ -548,14 +574,18 @@ def create_app(storage=None, engine=None, *, clock=time.time, finder=None, teach
         params = body()
         choice = params.get("choice")
         require(type(choice) is int and choice in range(3))
-        with records.edit(g.token) as data:
+        with edit() as data:
             pending = data["pending"]
             key = params.get("id")
             require(type(key) is str and key in pending, "This check has closed. Start a new one.", "check_closed")
             task = pending.pop(key)
             lesson, item = find(LESSONS, task["lesson"]), task["item"]
-            # A question the teacher rejected or reworded after it was shown earns nothing.
-            require("key" not in task or content.stamp(task["key"]) == task["stamp"],
+            # A question the teacher rejected or reworded after it was read for this learner earns
+            # nothing. Only an extra question made on demand carries no stamp, and it never counts;
+            # a stampless question that would count was issued before stamps existed.
+            credit = task.get("counts") is True or task.get("variant") == 2
+            require(task.get("stamp") is not None and content.stamp(task["key"]) == task["stamp"]
+                    if "key" in task else not credit,
                     "Your teacher has changed this question. Start a new check.", "item_withdrawn")
             # The answer is kept with its wording in the teacher's language.
             wording = content.look(task["key"])[0] if "key" in task else item
@@ -593,6 +623,7 @@ def create_app(storage=None, engine=None, *, clock=time.time, finder=None, teach
                        choiceFeedback=feedback, hintUsed=used_hint,
                        evidence=dict(lesson=lid,start=ch["start"],end=ch["end"]),
                        quote=item["quote"],counts=counts,lang=item.get("lang","en"),
+                       edited=item.get("edited",False),
                        # Another question exists only when the follow-up is there to serve.
                        canRetry=len(learner.variants_seen(data,lid,topic))<2 and not content.single(lid,topic),
                        state=dashboard(data))

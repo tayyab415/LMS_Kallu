@@ -198,9 +198,20 @@ async function screen(page,name){
     assert.equal(await page.locator('.transcript-lines').getAttribute('lang'),'en')
     assert.ok((await text('.caption-note')).includes('हिंदी कैप्शन उपलब्ध नहीं हैं'))
     await screen(page,'lecture-hindi-390')
+    // The library question exists in English only and nobody edited it. The page says it is in
+    // English and does not say a teacher changed it.
+    await page.waitForFunction(()=>document.querySelector('#film').readyState>=1)
+    await pauseAt(3609,'1:00:09')
+    await page.click('.pause-options [data-quiz]')
+    await wait('.topic[data-prepared="1"]:enabled')
+    await page.click('.topic[data-prepared="1"]')
+    await wait('#pane-practice .question')
+    assert.equal(await page.locator('#pane-practice .question').getAttribute('lang'),'en')
+    assert.equal((await text('#pane-practice .helper')).trim(),'यह हिस्सा अभी अंग्रेज़ी में है।')
+    await screen(page,'lecture-hindi-question-390')
     await page.click('[data-lang="en"]')
     await page.waitForFunction(()=>document.documentElement.lang==='en')
-    step('A Hindi page keeps the English captions and says so')
+    step('A Hindi page keeps the English captions and says so. An unedited English question is not blamed on the teacher')
 
     await page.setViewportSize({width:320,height:640})
     for(const route of ['#watch/loops','#today','#explore','#course/coding']){

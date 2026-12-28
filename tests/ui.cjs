@@ -13,6 +13,8 @@ const audit=[]
 const errors=[]
 // Refusals a test provokes on purpose, by status.
 const expected=[]
+// A refusal a step is about to provoke, as "status path". Each entry excuses one response.
+const provoked=new Set()
 const browserArgs=fs.existsSync(executablePath)?{executablePath}:{}
 const local=p=>new URL(p,base).toString()
 const path=name=>out+'/'+name+'.png'
@@ -23,7 +25,11 @@ async function pageFor(browser,width,height,touch=false){
   page.setDefaultTimeout(patience||6500)
   page.on('pageerror',err=>errors.push(err.message))
   page.on('request',req=>{if(!req.url().startsWith(base))errors.push('External request: '+req.url().split('?')[0])})
-  page.on('response',res=>{if(res.status()>=400)(res.status()===409?expected:errors).push(res.status()+' '+res.url())})
+  page.on('response',res=>{
+    if(res.status()<400)return
+    const planned=res.status()===409 || provoked.delete(res.status()+' '+new URL(res.url()).pathname)
+    ;(planned?expected:errors).push(res.status()+' '+res.url())
+  })
   await page.addInitScript({path:require.resolve('axe-core/axe.min.js')})
   return page
 }
@@ -877,6 +883,130 @@ async function nextLessons(browser,width){
     step('Next lessons reorder after a visit and respect the activity switch at '+width+' px')
   } finally { await p.close() }
 }
+// A change made outside the page's own controls, with the browser's cookies.
+const send=(page,path,body)=>page.evaluate(async([path,body])=>{
+  const r=await fetch('/api/'+path,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)})
+  if(!r.ok)throw Error(path+' '+r.status)
+  return r.json()
+},[path,body])
+
+// Saved ids can name a course or a lesson that has left the catalogue, for example a hidden
+// lecture course after lectures are switched off. Every page skips them.
+async function shrunkCatalogue(browser){
+  const page=await pageFor(browser,1280,900)
+  try{
+    await page.goto(base)
+    await wait(page,'.feature')
+    await send(page,'persona',{id:'asha',restore:true})
+    const real=(await state(page)).picks[0]
+    await send(page,'suggestion',{course:real,hidden:true})
+    await page.route('**/api/state',async route=>{
+      const response=await route.fetch()
+      const s=await response.json()
+      s.hidden=['left-the-catalogue',...s.hidden]
+      s.picks=['left-the-catalogue',...s.picks]
+      s.sessions=[...s.sessions,{id:'gone',title:'Recording of a withdrawn lesson',course:'sky',start:'2020-01-01T10:00',minutes:30,
+        provider:'zoom',ended:true,recordingLesson:'left-the-catalogue',simulated:true,joinUrl:'https://zoom.example/j/1'}]
+      await route.fulfill({response,json:s})
+    })
+    await page.goto(local('#profile'))
+    await page.reload()
+    await wait(page,'#preferences')
+    assert.deepEqual(await page.locator('[data-restore]').evaluateAll(list=>list.map(b=>b.dataset.restore)),[real])
+    assert.equal(await page.locator('[data-reset]').count(),1)
+    await screen(page,'profile-shrunk')
+    await page.click('.wordmark')
+    await wait(page,'.manage-hidden')
+    assert.equal((await page.textContent('.manage-hidden')).trim(),'Manage hidden suggestions (1)')
+    assert.ok(await page.locator('.suggestion').count()>0)
+    assert.equal(await page.getByText('Recording of a withdrawn lesson').count(),0)
+    await page.click('nav a[href="#explore"]')
+    await wait(page,'.suggestion')
+    await page.unroute('**/api/state')
+    await send(page,'suggestion',{course:real,hidden:false})
+    step('A hidden course, a suggestion and a class recording that left the catalogue are skipped on the profile, dashboard and explore pages')
+  }catch(err){await page.screenshot({path:path('shrunk-failed'),fullPage:true});throw err}
+  finally{await page.close()}
+}
+
+// A teacher rewords a question while the learner has it open. The answer is refused, the dead question
+// goes, and Test yourself asks for the new wording. On a Hindi page the edit is in English and says why.
+async function changedQuestion(browser){
+  const page=await pageFor(browser,1280,900)
+  const helper=async()=>(await page.textContent('#pane-practice .helper')).trim()
+  try{
+    await page.goto(base)
+    await wait(page,'.feature')
+    await send(page,'persona',{id:'asha',restore:true})
+    const lesson=(await state(page)).courses.flatMap(c=>c.lessons).find(l=>l.id==='rotation')
+    // Paused inside the second chapter, only the first is open, so every question is about it.
+    const at=lesson.chapters[0].end+1
+    assert.ok(at<lesson.chapters[1].end)
+    const pause=async()=>{
+      await movie(page)
+      await page.locator('#film').evaluate((v,t)=>{v.pause();v.currentTime=t},at)
+      await page.waitForFunction(()=>!document.querySelector('#film').seeking && !document.querySelector('.pause-tools [data-quiz]').disabled)
+    }
+    const studies=[]
+    page.on('request',r=>{if(r.url().endsWith('/api/study'))studies.push(r.postDataJSON())})
+    const ask=async()=>{
+      const [reply]=await Promise.all([page.waitForResponse(r=>r.url().endsWith('/api/study')),page.click('.pause-tools [data-quiz]')])
+      await wait(page,'#pane-practice .question')
+      return reply.json()
+    }
+    await page.goto(local('#watch/rotation'))
+    await page.reload()
+    await pause()
+    const first=await ask()
+    assert.equal(first.topic,0)
+    const old=await page.textContent('#pane-practice .question')
+    const wording='Which view explains a tree sweeping past a slow merry-go-round?'
+    await send(page,'teacher/enter',{code:process.env.ORBIT_TEST_CODE})
+    await send(page,'teacher/review',{key:'rotation.0.'+(first.followUp?'recheck':'quiz'),action:'edit',changes:{question:wording}})
+    await send(page,'teacher/leave',{})
+    await page.click('[data-option="0"]')
+    provoked.add('400 /api/check')
+    await page.click('[data-submit]')
+    await wait(page,'#pane-practice .changed')
+    assert.equal(provoked.size,0,'the answer to a reworded question was accepted')
+    assert.equal((await page.textContent('.changed')).trim(),'Your teacher has changed this question. Start a new check.')
+    assert.equal(await page.locator('#pane-practice :is([data-option],[data-submit],.question)').count(),0,'the withdrawn question is still on screen')
+    assert.ok(await page.locator('.changed').evaluate(node=>node===document.activeElement))
+    assert.equal(await page.locator('#pane-practice [data-prepared="0"]').count(),1)
+    await page.locator('#toast.visible').waitFor({state:'detached'})
+    await screen(page,'question-changed')
+    assert.equal(studies.length,1)
+    await ask()
+    assert.equal(studies.length,2,'Test yourself did not ask for a new question')
+    assert.notEqual(old,wording)
+    assert.equal(await page.textContent('#pane-practice .question'),wording)
+    step('A question reworded while open is dropped with one line, and Test yourself fetches the new wording')
+
+    await page.click('[data-lang="hi"]')
+    await page.waitForFunction(()=>document.documentElement.lang==='hi')
+    await pause()
+    const edited=await ask()
+    assert.deepEqual([edited.lang,edited.edited],['en',true])
+    assert.equal(await helper(),'आपके शिक्षक ने इसे बदला है, इसलिए यह अंग्रेज़ी में है।')
+    // Text that is in English for any other reason says only that, and blames no one.
+    await page.route('**/api/study',async route=>{
+      const response=await route.fetch()
+      await route.fulfill({response,json:{...await response.json(),edited:false}})
+    })
+    await page.reload()
+    await pause()
+    await ask()
+    assert.equal(await helper(),'यह हिस्सा अभी अंग्रेज़ी में है।')
+    await screen(page,'hindi-english-only')
+    await page.unroute('**/api/study')
+    await page.click('[data-option="1"]')
+    await page.click('[data-submit]')
+    await wait(page,'.result')
+    await send(page,'language',{lang:'en'})
+    step('On a Hindi page an edited question says the teacher changed it. Other English text only says it is in English')
+  }catch(err){await page.screenshot({path:path('changed-failed'),fullPage:true});throw err}
+  finally{await page.close()}
+}
 
 ;(async()=>{
   const browser=await chromium.launch({...browserArgs,headless:true})
@@ -894,6 +1024,10 @@ async function nextLessons(browser,width){
     await mobile(browser)
     }
     for(const width of [1320,390])await personalised(browser,width)
+    if(!process.argv.includes("--profiles")){
+    await shrunkCatalogue(browser)
+    await changedQuestion(browser)
+    }
     const violations=audit.flatMap(a=>a.violations)
     assert.deepEqual(errors,[])
     assert.equal(violations.length,0,'Accessibility issues found, see output/playwright/audit.json')

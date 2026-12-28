@@ -41,10 +41,22 @@ def iso(when):
     return when and datetime.fromtimestamp(when, timezone.utc).isoformat(timespec="seconds")
 
 
-def fingerprint(item):
+REVIEWED = ("question", "choices", "answer", "explanation", "steps", "quote")
+
+
+def fingerprint(item, fields=REVIEWED):
     """The parts of an item a teacher reviews. A rebuilt item with other content is a new draft."""
-    reviewed = [item.get(k) for k in ("question", "choices", "answer", "explanation", "steps", "quote")]
+    reviewed = [item.get(k) for k in fields]
     return hashlib.sha256(json.dumps(reviewed, ensure_ascii=False).encode()).hexdigest()
+
+
+def decided_on(src):
+    """Fingerprints a stored decision may carry for this content.
+
+    Decisions saved before the evidence quote was covered used the shorter list. They still
+    hold, so an upgrade does not undo a teacher's rejections and edits.
+    """
+    return None, fingerprint(src), fingerprint(src, REVIEWED[:-1])
 
 
 def attempt_key(a):
@@ -83,7 +95,7 @@ class Content:
         if row:
             edits = json.loads(row[1])
             # A decision holds for the content it was made on. Rows from before fingerprints still hold.
-            if edits.pop("_of", None) in (None, fingerprint(src)):
+            if edits.pop("_of", None) in decided_on(src):
                 status, changes = row[0], edits
         return {**src, **changes}, status, changes
 
@@ -106,18 +118,24 @@ class Content:
                      explain=self.approved(f"{lesson['id']}.{i}.explain", saved))
                 for i in range(len(lesson["chapters"]))]
 
-    def item(self, name, key, lang):
-        """What a learner is served: approved only, and in one language.
+    def served(self, name, key, lang):
+        """(what a learner is served, its stamp): approved only, in one language, from one read.
 
         A teacher's edit is written in English, so an edited item is served whole in English
-        instead of mixing the edit into a translation it no longer matches. "lang" says which.
+        instead of mixing the edit into a translation it no longer matches. "lang" says which,
+        and "edited" says whether an edit is the reason. The stamp names the approved wording
+        that was read, so a later rejection or edit can be told apart from it.
         """
         mine = key if NAMES[name] is None else key.rpartition(".")[0] + "." + NAMES[name]
         found = self.look(mine)
         require(found and found[1] == "approved", NO_PRACTICE, "no_practice")
+        stamp = fingerprint(found[0])
         if found[2] or lang != "hi" or key not in materials.HI[name]:
-            return {**found[0], "lang": "en"}
-        return {**materials.item(name, key, self.source(mine), lang), "lang": "hi"}
+            return {**found[0], "lang": "en", "edited": bool(found[2])}, stamp
+        return {**materials.item(name, key, self.source(mine), lang), "lang": "hi", "edited": False}, stamp
+
+    def item(self, name, key, lang):
+        return self.served(name, key, lang)[0]
 
     def note(self, lid, topic, variant, choice, lang):
         # A wrong-choice note describes the original wording of that choice.
@@ -127,31 +145,36 @@ class Content:
         return materials.note(lid, topic, variant, choice, "en" if found and found[2] else lang)
 
     def decide(self, key, action, changes, reason, now):
-        found = self.look(key)
-        require(found is not None and action in ("approve", "reject", "edit"))
-        item, status, saved = found
-        require(reason is None or type(reason) is str and len(reason) <= 300)
-        if action == "edit":
-            text = lambda s: type(s) is str and 0 < len(s.strip()) <= 600
-            require("question" in item and type(changes) is dict and changes
-                    and changes.keys() <= {"question", "choices", "explanation"},
-                    "Only the question, its three choices and the explanation can be edited.", "edit_fields")
-            for field, value in changes.items():
-                if field == "choices":
-                    require(type(value) is list and len(value) == 3 and all(map(text, value))
-                            and len({v.strip().casefold() for v in value}) == 3,
-                            "Give three different choices.", "edit_choices")
-                    changes[field] = [v.strip() for v in value]
-                else:
-                    require(text(value), "Write between 1 and 600 characters.", "edit_length")
-                    changes[field] = value.strip()
-            saved = {**saved, **changes}
-        else:
-            require(changes is None)
-            status = "approved" if action == "approve" else "rejected"
-        run(self.records, "INSERT OR REPLACE INTO reviews VALUES (?,?,?,?,?)",
-            (key, status, json.dumps({**saved, "_of": fingerprint(self.source(key))}, ensure_ascii=False),
-             reason or "", now))
+        """Apply one decision. The read and the write share a transaction, so two decisions made
+        at once land one after the other and an edit cannot bring back what a rejection removed."""
+        with closing(sqlite3.connect(self.records.database, timeout=5)) as db, db:
+            db.execute("BEGIN IMMEDIATE")
+            row = db.execute("SELECT status,changes FROM reviews WHERE key=?", (key,)).fetchone()
+            found = self.look(key, {key: row} if row else {})
+            require(found is not None and action in ("approve", "reject", "edit"))
+            item, status, saved = found
+            require(reason is None or type(reason) is str and len(reason) <= 300)
+            if action == "edit":
+                text = lambda s: type(s) is str and 0 < len(s.strip()) <= 600
+                require("question" in item and type(changes) is dict and changes
+                        and changes.keys() <= {"question", "choices", "explanation"},
+                        "Only the question, its three choices and the explanation can be edited.", "edit_fields")
+                for field, value in changes.items():
+                    if field == "choices":
+                        require(type(value) is list and len(value) == 3 and all(map(text, value))
+                                and len({v.strip().casefold() for v in value}) == 3,
+                                "Give three different choices.", "edit_choices")
+                        changes[field] = [v.strip() for v in value]
+                    else:
+                        require(text(value), "Write between 1 and 600 characters.", "edit_length")
+                        changes[field] = value.strip()
+                saved = {**saved, **changes}
+            else:
+                require(changes is None)
+                status = "approved" if action == "approve" else "rejected"
+            db.execute("INSERT OR REPLACE INTO reviews VALUES (?,?,?,?,?)",
+                       (key, status, json.dumps({**saved, "_of": fingerprint(self.source(key))}, ensure_ascii=False),
+                        reason or "", now))
 
 
 def next_step(view, course):
@@ -242,6 +265,13 @@ def register(app, records, code, clock, *, courses=(), drafts=None, classmates=0
     def here(a):
         return known_topic(lessons, a["lesson"], learner.topic_of(a) if a["lesson"] in lessons else None)
 
+    def answered(a):
+        """The item an answer belongs to. A lecture section's one question is also its review."""
+        key = attempt_key(a)
+        if key and not content.source(key):
+            key = f"{a['lesson']}.{learner.topic_of(a)}.quiz"
+        return key if key and content.source(key) else None
+
     @app.before_request
     def staff_only():
         if (request.path.startswith("/api/teacher/")
@@ -288,7 +318,7 @@ def register(app, records, code, clock, *, courses=(), drafts=None, classmates=0
 
     @app.get("/api/teacher/class")
     def school_class():
-        students, topics, said = [], {}, {}
+        students, topics = [], {}
         for pid, data in roster():
             students.append(summary(pid, data, clock(), content.single)[1])
             latest = learner.checks(data)
@@ -298,17 +328,19 @@ def register(app, records, code, clock, *, courses=(), drafts=None, classmates=0
                 if key in latest:
                     t["passed" if latest[key]["correct"] else "missed"] += 1
             for a in data["attempts"]:
-                if not a["correct"] and "choice" in a and attempt_key(a) and here(a):
-                    topics[a["lesson"], learner.topic_of(a)]["wrong"][attempt_key(a), a["choice"]] += 1
-                    said[attempt_key(a), a["choice"]] = a.get("choiceText")
+                if not a["correct"] and "choice" in a and here(a) and answered(a):
+                    # Counted by the words chosen: the same position under an older wording is
+                    # another answer.
+                    words = a.get("choiceText") or choice_text(answered(a), a["choice"])
+                    topics[a["lesson"], learner.topic_of(a)]["wrong"][a["choice"], words] += 1
         rows = []
         for (lid, i), t in topics.items():
             top = t.pop("wrong").most_common(1)
             rows.append(dict(lesson=lid, topic=i, title=lessons[lid]["chapters"][i]["title"],
                              course=parent[lid]["id"], **t,
                              # The wording the student answered, when the answer recorded it.
-                             commonWrong=dict(choice=top[0][0][1], count=top[0][1],
-                                              text=said[top[0][0]] or choice_text(*top[0][0])) if top else None))
+                             commonWrong=dict(choice=top[0][0][0], count=top[0][1],
+                                              text=top[0][0][1]) if top else None))
         rows.sort(key=lambda r: (-r["missed"], r["lesson"], r["topic"]))
         return jsonify(students=students, topics=rows, sessions=staff.sessions())
 
@@ -324,10 +356,7 @@ def register(app, records, code, clock, *, courses=(), drafts=None, classmates=0
             if not here(a):
                 # Lecture history from a run that had the lecture library, or a section since removed.
                 continue
-            lesson, i, key = lessons[a["lesson"]], learner.topic_of(a), attempt_key(a)
-            if key and not content.source(key):
-                # A lecture section's one question is also its review.
-                key = f"{lesson['id']}.{i}.quiz"
+            lesson, i, key = lessons[a["lesson"]], learner.topic_of(a), answered(a)
             item = content.look(key)[0] if key else lesson["diagnostic"]
             attempts.append(dict(
                 lesson=lesson["id"], lessonTitle=lesson["title"], topic=i,
@@ -354,7 +383,7 @@ def register(app, records, code, clock, *, courses=(), drafts=None, classmates=0
                     feedback=notes[kind == "recheck"] if notes else None, quote=item.get("quote"),
                     steps=item.get("steps"), status=status, origin=item.get("origin", "reviewed"),
                     edited=bool(changes),
-                    stats=stats.get(key) or dict(answered=0, correct=0, byChoice=[0, 0, 0]))
+                    stats=stats.get(key) or dict(answered=0, correct=0, byChoice=[0, 0, 0], earlierWording=0))
 
     @app.get("/api/teacher/questions")
     def questions():
@@ -363,15 +392,23 @@ def register(app, records, code, clock, *, courses=(), drafts=None, classmates=0
         lid, stats = lesson["id"], {}
         for _, data in roster():
             for a in data["attempts"]:
-                if a["lesson"] == lid and attempt_key(a):
-                    s = stats.setdefault(attempt_key(a), dict(answered=0, correct=0, byChoice=[0, 0, 0]))
+                key = answered(a) if a["lesson"] == lid and here(a) else None
+                if key:
+                    s = stats.setdefault(key, dict(answered=0, correct=0, byChoice=[0, 0, 0], earlierWording=0))
                     s["answered"] += 1
                     s["correct"] += a["correct"]
                     if a.get("choice") in (0, 1, 2):
-                        s["byChoice"][a["choice"]] += 1
+                        # A choice counts under today's wording only if those were the words chosen.
+                        now = choice_text(key, a["choice"])
+                        if a.get("choiceText") in (None, now):
+                            s["byChoice"][a["choice"]] += 1
+                        else:
+                            s["earlierWording"] += 1
         return jsonify(
             lesson=dict(id=lid, title=lesson["title"], duration=lesson["duration"],
-                        course=parent[lid]["id"]),
+                        course=parent[lid]["id"],
+                        # A YouTube lecture has no local film to replay: the creator's video and channel.
+                        source=lesson.get("source")),
             chapters=[dict(index=i, **{k: ch[k] for k in ("title", "start", "end", "text")},
                            items=[describe(f"{lid}.{i}.{kind}", kind, stats) for kind in KINDS
                                   if content.source(f"{lid}.{i}.{kind}")])

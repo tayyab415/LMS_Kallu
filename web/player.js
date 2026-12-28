@@ -8,8 +8,9 @@ const narrow = () => matchMedia('(max-width: 1023px)').matches
 const range = ch => t('common.range',{from:time(ch.start),to:time(ch.end)})
 // Text the server sent in a language other than the page's is marked, and says so once.
 const said = item => item.lang ? `lang="${item.lang}"` : ''
-// A YouTube lecture's material exists in English only. Anything else in English was edited by the teacher.
-const foreign = (item, external) => item.lang==='en' && lang()!=='en' ? `<p class="helper">${t(external?'youtube.inEnglish':'content.inEnglish')}</p>` : ''
+// A YouTube lecture's material exists in English only. Other English text on a Hindi page is there
+// because a teacher edited it, which the server says, or because it has no translation yet.
+const foreign = (item, external) => item.lang==='en' && lang()!=='en' ? `<p class="helper">${t(external?'youtube.inEnglish':item.edited===true?'content.inEnglish':'content.englishOnly')}</p>` : ''
 const outside = (href, label, size=14) => `<a class="text-link" target="_blank" rel="noopener" href="${e(href)}">${label} ${icon('arrowUp',size)}</a>`
 // The server accepts this many played stretches in one save.
 const BATCH = 100
@@ -399,6 +400,25 @@ export function mountPlayer(root,state,id,autoplay,updateState,section=null,star
       if(mark===ticket && practice==='topics' && JSON.stringify(lesson.sections)!==before)topics(kind,true)
     }).catch(()=>{})
   }
+  // A question the teacher changed or withdrew while it was open can no longer be answered.
+  // It is dropped, with one line saying why and whatever its section offers now.
+  async function questionGone(message,topic,sec) {
+    draft=null
+    const mark=++ticket
+    practice='error'
+    try{sync(await api('state',undefined,{signal}))}catch{}
+    if(signal.aborted || mark!==ticket)return
+    // The section list says per section what is open, so it is drawn again.
+    drawKey=''
+    updateTime(at)
+    const ready=lesson.sections?.[topic]?.quiz!==false
+    practicePanel.innerHTML=`<div class="empty" role="status"><h2 class="changed" tabindex="-1">${e(message)}</h2>
+      ${ready?'':`<p class="helper">${t('lecture.noPractice')}</p>`}</div>
+      <div class="practice-menu">${ready?`<button class="button primary" data-prepared="${topic}" data-at="${sec}">${t('practice.test')}</button>`
+        :`<button class="button soft" data-sections="quiz">${t('lecture.otherSection')}</button>`}
+        <button class="text-link" data-home>${t('practice.back')}</button></div>`
+    $('.changed',practicePanel).focus({preventScroll:true})
+  }
   function renderQuiz(item,sec) {
     practice='quiz'
     resume=shown=null
@@ -423,7 +443,13 @@ export function mountPlayer(root,state,id,autoplay,updateState,section=null,star
       let result
       try {
         result=await api('check',{id:item.id,choice})
-      }catch(err){choices.forEach(b=>b.disabled=false);throw err}
+      }catch(err){
+        if(['item_withdrawn','check_closed'].includes(err.code)){
+          if(submit.isConnected)await questionGone(err.message,item.topic,sec)
+          return
+        }
+        choices.forEach(b=>b.disabled=false);throw err
+      }
       if(signal.aborted)return
       sync(result.state)
       if(!submit.isConnected)return

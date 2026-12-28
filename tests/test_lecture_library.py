@@ -8,6 +8,7 @@ import unittest
 from unittest.mock import patch
 
 from learning import lectures
+from learning.learner import COURSES, LESSONS
 
 
 class PackTests(unittest.TestCase):
@@ -100,6 +101,21 @@ assert not set(sys.modules).intersection({"numpy","onnxruntime","tokenizers"})
             with self.subTest(name=name), self.assertRaises(ValueError):
                 self.load()
             obj[name] = old
+
+    def test_ids_must_be_new(self):
+        course = self.data["courses"][0]
+        for target, built_in in ((course, COURSES), (self.lesson, LESSONS)):
+            own = target["id"]
+            for taken in built_in:
+                target["id"] = taken
+                with self.subTest(taken=taken), self.assertRaisesRegex(ValueError, f"^{taken}: .*already in use"):
+                    self.load()
+            target["id"] = own
+        self.assertEqual("garden", self.load().courses[0]["id"])
+        for again, name in ((dict(course, lessons=[]), "garden"), (dict(course, id="orchard"), "tree")):
+            self.data["courses"] = [course, again]
+            with self.subTest(name=name), self.assertRaisesRegex(ValueError, f"^{name}: .*already in use"):
+                self.load()
 
     @patch.object(lectures, "local_encoder", return_value=None)
     def test_bm25_boundaries_and_rewind(self, encoder):

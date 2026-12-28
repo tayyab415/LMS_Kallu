@@ -254,10 +254,18 @@ def save_view(data, lesson, position, ranges, *, when=None):
     # New watch time is always a visit. So is playing a lesson again after watching another one:
     # it adds no time, but the course order follows visits. A seek or a repeated save has no
     # played stretch of its own, so neither counts.
-    played = any(b-a > .25 for a, b in ranges)
+    # For a lecture the stretch must lie in a listed section, like the time it could earn. A
+    # save that repeats the last one for this lesson word for word is a retry, not a viewing.
+    stretches = [[a, b] for a, b in ranges if b-a > .25]
+    played = bool(section_seconds(lesson, stretches) > .25 if external(lesson) else stretches)
+    packet = [round(position, 2), ranges]
     last = next((e["lesson"] for e in reversed(data["activity"]) if e["type"] == "watch"), None)
-    if seconds - previous.get("seconds",0) > 0.25 or played and last != key:
+    if seconds - previous.get("seconds",0) > 0.25 or played and last != key and packet != previous.get("packet"):
         record_event(data,key,"watch",seconds,when=when)
+    if played:
+        data["progress"][key]["packet"] = packet
+    elif "packet" in previous:
+        data["progress"][key]["packet"] = previous["packet"]
     return {"position":data["progress"][key]["position"],"seconds":seconds}
 
 
@@ -508,7 +516,8 @@ def dashboard(data, now=None, single=None):
             "personas":[{"id":k,"name":v["name"],"lang":v["lang"],"sample":True} for k,v in SAMPLES.items()],
             "summary":tally(data,topics,{l["id"] for c in courses if c["enrolled"] for l in c["lessons"]}),
             "lang":data.get("lang","en"),
-            "hidden":data.get("hidden",[]),
+            # A hidden course can outlive its catalogue, for example when lectures are switched off.
+            "hidden":[cid for cid in data.get("hidden",[]) if any(c["id"]==cid for c in courses)],
             "review":review.summary(answered,time.time() if now is None else now,known,topics),
             "interests":data["interests"],"topics":TOPICS, "courses":courses,
             "resume":data.get("resume") if data.get("resume") in known else "","picks":picks,

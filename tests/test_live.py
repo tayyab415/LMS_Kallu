@@ -4,7 +4,8 @@ import tempfile
 import unittest
 
 from learning import live
-from learning.server import create_app
+from learning.learner import InputError
+from learning.server import COOKIE, create_app
 from tests.test_teacher import BANNED, keys
 
 FIXTURES = Path(__file__).parent / "fixtures" / "attendance"
@@ -125,8 +126,97 @@ class Live(unittest.TestCase):
         # Two people share Asha's first name, so neither is assumed. The exact Ravi wins.
         self.assertEqual([None, None, "ravi", None, None], [p["student"] for p in people])
         for text, minutes in (("47", 47), ("12.6", 13), ("1h 2m 3s", 62), ("25m 40s", 26), ("0:30:20", 30),
-                              ("1 hr 5 min", 65), ("", 0), ("n/a", 0)):
+                              ("1 hr 5 min", 65), ("", 0), ("90 min", 90), ("1h2m3s", 62)):
             self.assertEqual(minutes, live.whole_minutes(text), text)
+        for text in ("1:78:60", "1:78", "0:10:60", "0:60:00", "-5", "-1:10:00", "1h 78m", "1h 5m 60s", "5m 60s",
+                     "-5 min", "n/a", "bad", "GGGGGGGG", "nan", "inf", "10081", "9" * 5000, "9" * 5000 + "h"):
+            with self.subTest(text=text[:20]), self.assertRaises(InputError) as caught:
+                live.whole_minutes(text)
+            self.assertEqual(("attendance_duration", 400), (caught.exception.code, caught.exception.status))
+
+    def test_a_name_must_identify_one_student(self):
+        roster = dict(asha="Ravi", ravi="Ravi")
+        for name in ("Ravi", "RAVI", "R.K. (Ravi)", "Ravi K"):
+            people = [dict(name=name)]
+            live.match(people, roster)
+            self.assertIsNone(people[0]["student"], name)
+        people = [dict(name="Asha (Ravi)"), dict(name="Ravi K")]
+        live.match(people, dict(asha="Asha", ravi="Ravi"))
+        self.assertEqual([None, None], [p["student"] for p in people])
+        # The same thing through the app: the student shown as Asha renames to Ravi.
+        self.c.get("/api/state")
+        self.post("profile", name="Ravi", signals=True, interests=[])
+        s = self.session()
+        got = self.post(f"teacher/sessions/{s['id']}/attendance", provider="zoom", csv="Name,Duration\nRavi,37\n")
+        self.assertEqual(([], ["Ravi"]), (got["matched"], got["unmatched"]))
+        summary = self.c.get("/api/teacher/sessions").json["sessions"][0]["attendance"]
+        self.assertEqual(dict(present=0, roster=2, unmatched=1, rows=[]), summary)
+
+    def test_blank_rows_inside_the_participants_table(self):
+        names = lambda provider, text: [(p["name"], p["minutes"]) for p in live.parse(provider, text)]
+        both = [("Asha", 10), ("Ravi", 15)]
+        for gap in ("\n", "\n\n", ",\n", " , \n"):
+            self.assertEqual(both, names("zoom", f"Name,Duration\nAsha,10\n{gap}Ravi,15\n"), repr(gap))
+            self.assertEqual(both, names("meet", f"First name,Duration\nAsha,10\n{gap}Ravi,15\n"), repr(gap))
+        teams = "1. Summary\nMeeting duration\t20m\n\n2. Participants\nName\tDuration\nAsha\t10m\n\t\n\nRavi\t15m\n\n"
+        activities = "Name\tJoin Time\tDuration\nAsha\tx\t10m\nRavi\tx\t15m\n"
+        # The activities table repeats everyone. It must not be added to the participants.
+        for tail in ("", "3. In-Meeting Activities\n", "3. In-Meeting Activities\t\n" + activities,
+                     "In-Meeting Activities\n" + activities, activities):
+            self.assertEqual(both, names("teams", teams + tail), tail)
+        self.assertEqual([("1. Asha", 10), ("Ravi", 15)], names("zoom", "Name,Duration\n1. Asha,10\nRavi,15\n"))
+        # Each shipped export, with a blank line after its first participant, reads as it did without one.
+        for provider, name in dict(zoom="zoom_participants", teams="teams_attendance", meet="meet_attendance").items():
+            lines = (FIXTURES / f"{name}.csv").read_text(encoding="utf-8").splitlines()
+            at = next(i for i, line in enumerate(lines) if line.startswith(("Priya Iyer", "Priya,Iyer")))
+            self.assertEqual(live.parse(provider, "\n".join(lines)),
+                             live.parse(provider, "\n".join(lines[:at + 1] + [""] + lines[at + 1:])), provider)
+
+    def test_a_rejected_import_keeps_the_earlier_report(self):
+        s = self.session()
+        route = f"teacher/sessions/{s['id']}/attendance"
+        self.post(route, provider="zoom", csv="Name,Duration\nAsha,9\nGuest,3\n")
+        before = self.c.get("/api/teacher/sessions").json
+        self.assertEqual((1, 1), tuple(before["sessions"][0]["attendance"][k] for k in ("present", "unmatched")))
+        for rows, code in (("Asha,9\nRavi,1:78", "attendance_duration"), ("Asha,9\nRavi,1:78:60", "attendance_duration"),
+                           ("Asha,GGGGGGGG", "attendance_duration"), ("Asha,-5", "attendance_duration"),
+                           ("Asha," + "9" * 5000 + "h", "attendance_duration"),
+                           ("Asha,10\n" + "G" * 140000 + ",30", "attendance_format"),
+                           ('Asha,10\n"Ravi,15\nMeera,5', "attendance_format"),
+                           ("Asha,10\rRavi,15", "attendance_format"),
+                           ("\ud800,10", "attendance_format"), ("", "attendance_empty")):
+            with self.subTest(rows=rows[:20]):
+                got = self.post(route, 400, provider="zoom", csv="Name,Duration\n" + rows)
+                self.assertEqual(code, got["code"])
+                self.assertLess(len(got["error"]), 100)
+                self.assertEqual(before, self.c.get("/api/teacher/sessions").json)
+
+    def test_attendance_of_a_student_no_longer_on_the_class_list(self):
+        with tempfile.TemporaryDirectory() as folder:
+            def staff(classmates, cookie=None):
+                app = create_app(Path(folder), finder=None, teacher_code="246810", clock=lambda: 1797700000,
+                                 classmates=classmates)
+                self.c = app.test_client()
+                if cookie:
+                    self.c.set_cookie(COOKIE, cookie)
+                self.post("teacher/enter", code="246810")
+                return lambda: self.c.get("/api/teacher/sessions").json["sessions"][0]["attendance"]
+
+            summary = staff(1)
+            s = self.session()
+            got = self.post(f"teacher/sessions/{s['id']}/attendance", provider="zoom",
+                            csv="Name,Duration\nMeera,10\nAsha,20\n")
+            self.assertEqual(["m01", "asha"], [m["student"] for m in got["matched"]])
+            full = summary()
+            self.assertEqual((2, 3, 0), (full["present"], full["roster"], full["unmatched"]))
+            cookie = self.c.get_cookie(COOKIE).value
+            reduced = staff(0, cookie)()
+            self.assertEqual(set(full), set(reduced))
+            self.assertEqual((1, 2, 1, ["asha"]), (reduced["present"], reduced["roster"], reduced["unmatched"],
+                                                    [r["student"] for r in reduced["rows"]]))
+            self.assertEqual(200, self.c.get("/api/teacher/class").status_code)
+            # Nothing stored was changed: the student's row is matched again when they are back.
+            self.assertEqual(full, staff(1, cookie)())
 
 
 if __name__ == "__main__":

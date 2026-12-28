@@ -269,4 +269,8 @@ export default {
   "staff.error.attendance_input": "Choose the export file and where it came from.",
   "staff.error.attendance_empty": "No participants were found in that file.",
   "staff.error.attendance_duration": "A duration in that file could not be read. The earlier attendance list is unchanged.",
+  // Audit fixes: a failed sign-out, and the source panel of a YouTube lecture.
+  "staff.leaveError": "Couldn’t sign out. Your staff session is still open.",
+  "staff.notes": "Section notes",
+  "staff.notesHelp": "This lecture plays from YouTube. Orbit wrote these notes for the section.",
 }

@@ -440,6 +440,7 @@ export default {
   "error.code.original_tab": "Open this lesson in the original tab.",
   "error.code.unreadable": "The request could not be read.",
   "content.inEnglish": "Your teacher edited this, so it is shown in English.",
+  "content.englishOnly": "This part is in English for now.",
   "search.summary": "Summary",
   "samples.restore": "Restore the sample students",
   "samples.title": "Restore the sample students?",

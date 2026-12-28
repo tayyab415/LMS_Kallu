@@ -11,6 +11,7 @@ import re
 from threading import Lock
 
 from . import segments
+from .learner import COURSES, LESSONS
 
 
 def seconds(stamp):
@@ -217,11 +218,18 @@ class Pack:
         self._cues = {}
         self._indexes = {}
         self._lock = Lock()
+        seen = set()
         for course in self.courses:
+            cid = course["id"]
+            if cid in COURSES or cid in seen:
+                raise ValueError(f"{cid}: course ID already in use")
+            seen.add(cid)
             for lesson in course["lessons"]:
                 lid = lesson["id"]
-                if not re.fullmatch(r"[A-Za-z0-9_-]+", lid) or lid in self._lessons:
-                    raise ValueError("Invalid or duplicate lecture ID")
+                if not re.fullmatch(r"[A-Za-z0-9_-]+", lid):
+                    raise ValueError(f"{lid}: invalid lecture ID")
+                if lid in LESSONS or lid in self._lessons:
+                    raise ValueError(f"{lid}: lecture ID already in use")
                 self._lessons[lid] = lesson
                 self._files[lid] = {lesson["media"], *lesson["captions"].values()}
                 self.file(lid, lesson["media"])
