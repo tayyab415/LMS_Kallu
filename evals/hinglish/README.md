@@ -71,7 +71,7 @@ Settings are in `config.json`. They were chosen on the 417 tuning questions and 
 - **Split:** by source article, so tuning and sealed questions share no passage. 417 tuning, 635 sealed.
 - **Right answer:** any chunk that contains the answer span.
 - **Spelling sources:** Dakshina (https://github.com/google-research-datasets/dakshina, CC BY-SA 4.0), Aksharantar (`ai4bharat/Aksharantar`, CC BY and CC0).
-- **Encoders:** `BAAI/bge-m3`, `intfloat/multilingual-e5-large`, `-base`, `-large-instruct`, `Qwen/Qwen3-Embedding-0.6B`, each with its documented query prefix, half precision, 512 tokens. The app's encoder is `onnx-community/embeddinggemma-2-ONNX` at revision `daa72c5`. Passage vectors were computed on Kaggle GPUs. The app encoder's Kaggle vectors match this Mac's (cosine 0.9998 or higher on 23,000 passages).
+- **Encoders:** `BAAI/bge-m3`, `intfloat/multilingual-e5-large`, `-base`, `-large-instruct`, `Qwen/Qwen3-Embedding-0.6B`, each with its documented query prefix, half precision, 512 tokens. The app's encoder is `onnx-community/embeddinggemma-2-ONNX` at revision `daa72c5`. Passage vectors were computed on Kaggle GPUs. `embed.py` here builds the first three and the app's encoder; the `-large-instruct` and Qwen rows came from the Kaggle notebook, which was deleted after the run, so those two rows cannot be rebuilt from this folder. The app encoder's Kaggle vectors match this Mac's (cosine 0.9998 or higher on 23,000 passages).
 
 The data stays in `.local/hinglish/` and is not committed.
 

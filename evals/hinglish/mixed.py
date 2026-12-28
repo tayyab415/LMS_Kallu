@@ -21,8 +21,15 @@ OUT = ROOT / ".local/hinglish"
 DEVANAGARI = re.compile("[%s-%s]" % (chr(0x900), chr(0x97f)))
 
 
-def english_share(texts):
-    known = {w.strip().lower() for w in open("/usr/share/dict/words")}
+def word_list():
+    """The system dictionary the saved figures used, or the smaller list this repo carries."""
+    for path in (Path("/usr/share/dict/words"), ROOT / "learning/english.txt"):
+        if path.exists():
+            return path
+    raise SystemExit("No English word list found.")
+
+
+def english_share(texts, known):
     tokens = [w for t in texts for w in re.findall("[a-z]+", t.lower())]
     return sum(len(w) >= 3 and w in known for w in tokens) / len(tokens)
 
@@ -39,10 +46,14 @@ def main():
     assert not missing and not bad and len(written) == len(queries), (len(missing), len(bad), len(written))
     for q in queries:
         q["mixed"] = written[q["id"]]
-    path.write_text("".join(json.dumps(q, ensure_ascii=False) + "\n" for q in queries))
+    # Read everything that can fail before the question file is rewritten.
+    words = word_list()
+    known = {w.strip().lower() for w in words.read_text().splitlines()}
     info = json.loads((OUT / "build.json").read_text())
-    info["english_word_share"] = {f: round(english_share([q[f] for q in queries]), 3)
+    info["english_word_share"] = {f: round(english_share([q[f] for q in queries], known), 3)
                                   for f in ("mixed", "human", "roman")}
+    info["english_word_list"] = str(words.relative_to(ROOT)) if words.is_relative_to(ROOT) else str(words)
+    path.write_text("".join(json.dumps(q, ensure_ascii=False) + "\n" for q in queries))
     (OUT / "build.json").write_text(json.dumps(info, indent=1))
     print(info["english_word_share"])
     for q in [q for q in queries if q["split"] == "dev"][:8]:

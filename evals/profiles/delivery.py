@@ -45,9 +45,9 @@ def check_feedback():
 
 
 def archived_file(name):
-    if name in ("learning/server.py", "learning/learner.py", "learning/materials.py"):
-        return HERE / "after" / (Path(name).name + ".txt")
-    return ROOT / name
+    # A learner module that has changed since the receipt has its dated copy here.
+    kept = HERE / "after" / (Path(name).name + ".txt")
+    return kept if name.startswith("learning/") and kept.exists() else ROOT / name
 
 
 def previous(receipt, *, after=False):
@@ -96,7 +96,10 @@ def verify_paths():
                                    (after,simulate.simulate(),False)]:
         assert receipt["coverage"] == replay["coverage"]
         assert receipt["cases"] == json.loads(json.dumps(replay["cases"]))
-        assert receipt["storage"]["rows"] == replay["storage"]["rows"]
+        # The live app has since gained tables for teacher reviews and live classes. They hold
+        # no learner answers, so the receipt's own tables are the ones compared.
+        rows = replay["storage"]["rows"]
+        assert receipt["storage"]["rows"] == {table: rows[table] for table in receipt["storage"]["rows"]}
         if frozen:
             assert receipt["sha256"] == replay["sha256"]
     for key in ("has_choice_feedback","explicit_feedback_link","action_after_miss","different_feedback"):

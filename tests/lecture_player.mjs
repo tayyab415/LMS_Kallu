@@ -256,4 +256,31 @@ assert.equal(watchUrl('fNk_zzaMoSs',172.9),'https://www.youtube.com/watch?v=fNk_
   video.destroy()
 }
 
-console.log('lecture player: 14 checks passed')
+// 15. A player that answers after its wait ran out can play after all: the timeout is cleared
+//     in full, so saving and playback work. A refused video stays failed if a late answer follows.
+{
+  net.mode='silent'
+  const {video,seen}=make({patience:60})
+  await sleep(120)
+  assert.deepEqual(video.error,{code:'timeout'})
+  const player=players.at(-1)
+  player.events.onReady({target:player})
+  assert.equal(video.error,null)
+  assert.equal(video.readyState,4)
+  assert.deepEqual(seen,['error','loadedmetadata'])
+  video.currentTime=50
+  await video.play()
+  await sleep(900)
+  video.pause()
+  await sleep(30)
+  assert.equal(video.played.length,1)
+  assert.ok(video.played.start(0)>=50 && video.played.end(0)<51.3)
+  player.fail(150)
+  player.events.onReady({target:player})
+  assert.deepEqual(video.error,{code:'youtube-150'})
+  assert.equal(video.readyState,0)
+  video.destroy()
+  net.mode='ok'
+}
+
+console.log('lecture player: 15 checks passed')

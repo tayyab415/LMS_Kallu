@@ -36,10 +36,13 @@ def main():
     roman = pd.read_parquet(RAW / "rom_hi.parquet")
     corpus, queries, row = [], [], 0
     for c, article in enumerate(data):
-        for para in article["paragraphs"]:
+        for p, para in enumerate(article["paragraphs"]):
             parts = chunks(para["context"])
+            # Every article in this release has one paragraph. A later paragraph would get its
+            # own number, so two passages can never share an id.
+            name = f"iq{c}" if p == 0 else f"iq{c}.{p}"
             for k, (start, text) in enumerate(parts):
-                corpus.append({"id": f"iq{c}#{k}", "title": "", "text": text})
+                corpus.append({"id": f"{name}#{k}", "title": "", "text": text})
             for qa in para["qas"]:
                 r = roman.iloc[row]
                 row += 1
@@ -49,7 +52,7 @@ def main():
                 # The romanized release keeps question order and answer offsets.
                 assert int(r["answers"]["answer_start"][0]) == ans["answer_start"], (row, qa["id"])
                 a, b = ans["answer_start"], ans["answer_start"] + len(ans["text"].strip())
-                gold = [f"iq{c}#{k}" for k, (s, t) in enumerate(parts) if s <= a and b <= s + len(t)]
+                gold = [f"{name}#{k}" for k, (s, t) in enumerate(parts) if s <= a and b <= s + len(t)]
                 if not gold:
                     continue
                 queries.append({"id": f"q{row - 1}", "context": c, "native": qa["question"].strip(),

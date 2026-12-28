@@ -1,62 +1,72 @@
 import { $, $$, escape as e, icon, modal, modalTitle, span, time, toast } from './shared.js'
+import { lang, t } from './i18n.js'
 import { watchUrl } from './youtube.js'
 
 const rates=[.25,.5,.75,1,1.25,1.5,1.75,2]
 const button=(action,glyph,label,key='',size=21)=>
   `<button type="button" class="control ctrl-${action}" data-action="${action}" aria-label="${label}" title="${label}${key?' ('+key+')':''}">${icon(glyph,size)}</button>`
 
-export function stageHTML(lesson) {
-  const lecture=lesson.source, length=span(lesson)
-  return `<div class="stage paused${lecture?' lecture':''}" id="stage" role="region" tabindex="0" aria-label="Video player for ${e(lesson.title)}">
-    ${lecture?'<div id="film" class="lecture-frame"></div>':
-    `<video id="film" aria-label="${e(lesson.title)}" preload="auto" playsinline src="/media/${lesson.id}.mp4">
-      <track label="English" kind="captions" srclang="en" src="/media/${lesson.id}.vtt">
-    </video>`}
-    <div class="hud">
-      <div class="peek"><button class="peek-button" aria-expanded="false" aria-controls="peek-details"></button>
-        <div id="peek-details" hidden></div></div>
-      <button class="centre-play" aria-label="Play lesson" data-action="toggle">${icon('play',33)}</button>
-      <div class="flash" aria-hidden="true"></div>
-      <div class="subtitles" hidden></div>
+// The picture, then a flat control bar under it. Captions come in one language: the page's.
+export function stageHTML(lesson, poster) {
+  // A YouTube lecture plays in its creator's embed, with the creator's own captions.
+  const external=lesson.source, length=span(lesson)
+  // A library lecture brings its own files; a course lesson has one caption file per language.
+  const captions=lesson.captions ? lesson.captions[lang()] || lesson.captions.en :
+    `/media/${lesson.id}${lang()==='en'?'':'.'+lang()}.vtt`
+  // A library lecture's captions stay in the recording's language when the page's is missing.
+  const spoken=lesson.captions && !lesson.captions[lang()] ? 'en' : lang()
+  return `<div class="stage paused ${external?'lecture':''} ${length>=3600?'long':''}" id="stage" role="region" tabindex="0" aria-label="${t('controls.player',{title:e(lesson.title)})}">
+    <div class="picture">
+      ${external?'<div id="film" class="lecture-frame"></div>':
+      `<video id="film" aria-label="${e(lesson.title)}" preload="${lesson.media?'metadata':'auto'}" playsinline poster="${e(poster)}" src="${e(lesson.media || '/media/'+lesson.id+'.mp4')}">
+        ${captions?`<track label="${spoken===lang()?t('controls.captionLanguage'):'English'}" kind="captions" srclang="${spoken}" src="${e(captions)}">`:''}
+      </video>`}
+      <div class="hud">
+        <div class="peek"><button class="peek-button" aria-expanded="false" aria-controls="peek-details"></button>
+          <div id="peek-details" hidden></div></div>
+        <button class="centre-play" aria-label="${t('controls.playLesson')}" data-action="toggle">${icon('play',28)}</button>
+        <div class="flash" aria-hidden="true"></div>
+        <div class="subtitles" hidden></div>
+      </div>
+    </div>
       <div class="controls">
         <div class="scrub"><div class="rail"><div class="played"></div>
-          ${lecture?lesson.chapters.map(ch=>`<i class="part" style="left:${ch.start/length*100}%;width:${(ch.end-ch.start)/length*100}%"></i>`).join(''):
+          ${external?lesson.chapters.map(ch=>`<i class="part" style="left:${ch.start/length*100}%;width:${(ch.end-ch.start)/length*100}%"></i>`).join(''):
             lesson.chapters.slice(1).map(ch=>`<i style="left:${ch.start/length*100}%"></i>`).join('')}</div>
-          <input class="seek" type="range" min="0" max="${length}" step=".01" value="0" aria-label="Seek">
+          <input class="seek" type="range" min="0" max="${length}" step=".01" value="0" aria-label="${t('controls.seek')}">
           <output class="preview-time" hidden></output>
         </div>
         <div class="control-row">
-          ${button('toggle','play','Play','K',24)}${button('next','next','Next lesson','Shift+N',20)}
-          <div class="volume">${button('mute','volume','Mute','M',22)}
-            <input aria-label="Volume" class="level" type="range" min="0" max="1" step=".05" value="1"></div>
+          ${button('toggle','play',t('controls.play'),'K',24)}${button('next','next',t('controls.next'),'Shift+N',20)}
+          <div class="volume">${button('mute','volume',t('controls.mute'),'M',22)}
+            <input aria-label="${t('controls.volume')}" class="level" type="range" min="0" max="1" step=".05" value="1"></div>
           <span class="timestamp"><b>0:00</b> <i>/</i> ${time(length)}</span>
           <div class="control-end">
-            ${button('cc','cc','Captions','C',23)}
-            <div class="rate-wrap"><button class="rate control" data-action="speed" aria-label="Playback speed" aria-expanded="false" title="Playback speed">1×</button>
-            <div class="rates" hidden>${rates.map(r=>`<button data-rate="${r}">${r===1?'Normal':r+'×'}</button>`).join('')}</div></div>
-            ${button('theatre','theater','Theatre mode','T',23)}
-            ${button('full','expand','Full screen','F',21)}
+            ${button('cc','cc',t('controls.captions'),'C',23)}
+            <div class="rate-wrap"><button class="rate control" lang="en" data-action="speed" aria-label="${t('controls.speed')}" aria-expanded="false" title="${t('controls.speed')}">1×</button>
+            <div class="rates" hidden>${rates.map(r=>`<button data-rate="${r}">${r===1?t('controls.normal'):r+'×'}</button>`).join('')}</div></div>
+            ${button('theatre','theater',t('controls.theatre'),'T',23)}
+            ${button('full','expand',t('controls.full'),'F',21)}
           </div>
         </div>
       </div>
-    </div>
-    <div class="film-error" role="alert" hidden>${lecture?`<span>This lecture can’t play here right now.</span>
-      <small>Use the section list to watch on YouTube and keep practising.</small>
-      <div class="error-tools"><button class="button light" data-action="reload">Try again</button>
-      <a class="button light" target="_blank" rel="noopener" href="${watchUrl(lecture.video)}">Watch on YouTube</a></div>`:
-      `<span>We couldn’t load this lesson.</span><button class="button light" data-action="reload">Try again</button>`}</div>
+    <div class="film-error" role="alert" hidden>${external?`<span>${t('youtube.cantPlay')}</span>
+      <small>${t('youtube.cantPlayHelp')}</small>
+      <div class="error-tools"><button class="button light" data-action="reload">${t('common.tryAgain')}</button>
+      <a class="button light" target="_blank" rel="noopener" href="${watchUrl(external.video)}">${t('youtube.watch')} ${icon('arrowUp',14)}</a></div>`:
+      `<span>${t('controls.loadError')}</span><button class="button light" data-action="reload">${t('common.tryAgain')}</button>`}</div>
   </div>`
 }
 
 export function shortcuts() {
   const keys=[
-    ['Play or pause','Space / K'],['Skip 10 seconds','J / L'],['Step 5 seconds','← / →'],
-    ['Volume','↑ / ↓'],['Mute or unmute','M'],['Captions','C'],['Jump to a tenth','0 – 9'],
-    ['Start or end','Home / End'],['Speed','< / >'],['Previous or next frame while paused',', / .'],
-    ['Previous or next lesson','Shift P / N'],['Theatre mode','T'],['Full screen','F'],['Keyboard shortcuts','?'],
+    ['keys.playPause','Space / K'],['keys.skip10','J / L'],['keys.step5','← / →'],
+    ['controls.volume','↑ / ↓'],['keys.mute','M'],['controls.captions','C'],['keys.tenth','0 – 9'],
+    ['keys.startEnd','Home / End'],['keys.speed','< / >'],['keys.frame',', / .'],
+    ['keys.lesson','Shift P / N'],['controls.theatre','T'],['controls.full','F'],['keys.title','?'],
   ]
-  modal(`${modalTitle('Keyboard shortcuts')}<dl class="key-guide">${keys.map(([label,key])=>
-    `<div><dt>${e(label)}</dt><dd><kbd>${e(key)}</kbd></dd></div>`).join('')}</dl>`)
+  modal(`${modalTitle(t('keys.title'))}<dl class="key-guide">${keys.map(([label,key])=>
+    `<div><dt>${e(t(label))}</dt><dd><kbd lang="en">${e(key)}</kbd></dd></div>`).join('')}</dl>`)
 }
 
 function getSetting(key,fallback) {
@@ -79,15 +89,16 @@ export function bindControls(ctx) {
   const speedButton=$('.rate',stage)
   const end=span(lesson)
   const track=video.textTracks[0]
-  let captioned=getSetting('captions','false')==='true'
-  let dragStart=null, loaded=false, moving=false, pointerType='mouse', peekOpen=false
+  // Captions start on in Hindi, where the narration is English, until the learner turns them off.
+  let captioned=getSetting('captions',String(lang()==='hi'))==='true'
+  let dragStart=null, loaded=false, failed=false, moving=false, pointerType='mouse', peekOpen=false
   let initialPosition=ctx.startAt
   let feedbackTimer,hideTimer,singleTap,peekTimer,savedVolume=.7
   const on=(node,name,fn,opts={})=>node.addEventListener(name,fn,{...opts,signal})
   const bounded=s=>Math.max(0,Math.min(end,s))
   const elapsed=()=>bounded(video.currentTime)
-  // A lecture lists only some of its sections, so a moment can fall between them.
-  const chapter=t=>lesson.chapters.find(ch=>t>=ch.start && t<ch.end) || (lesson.source?null:lesson.chapters.at(-1))
+  // A YouTube lecture lists only some of its sections, so a moment can fall between them.
+  const chapter=sec=>lesson.chapters.find(ch=>sec>=ch.start && sec<ch.end) || (lesson.source?null:lesson.chapters.at(-1))
   function wake() {
     stage.classList.remove('idle')
     clearTimeout(hideTimer)
@@ -105,20 +116,20 @@ export function bindControls(ctx) {
     const active=captioned && track?.activeCues?.[0]
     captions.hidden=!active
     captions.textContent=active?.text || ''
-    video.setCaptions?.(captioned)   // a lecture shows its creator's own captions
+    video.setCaptions?.(captioned)   // a YouTube lecture shows its creator's own captions
     ce.setAttribute('aria-pressed',String(captioned))
-    ce.title=(captioned?'Hide':'Show')+' captions (C)'
+    ce.title=t(captioned?'controls.hideCaptions':'controls.showCaptions')+' (C)'
   }
   function draw() {
     const at=elapsed()
     if (!moving) seek.value=at
     $('.played',stage).style.width=`${Number(seek.value)/end*100}%`
     label.textContent=time(Number(seek.value))
-    seek.setAttribute('aria-valuetext',time(at)+' of '+time(end))
+    seek.setAttribute('aria-valuetext',t('controls.timeOf',{at:time(at),end:time(end)}))
     changeTime(at)
   }
-  function jump(t,description) {
-    const origin=elapsed(), to=bounded(t)
+  function jump(sec,description) {
+    const origin=elapsed(), to=bounded(sec)
     if (!loaded) return
     if(to<origin-.15)event('replay',to)
     else if(to>origin+.15)event('seek',to)
@@ -127,7 +138,7 @@ export function bindControls(ctx) {
     wake()
     draw()
   }
-  function skip(delta) {jump(elapsed()+delta,`${delta>0?'+':'−'}${Math.abs(delta)} s`)}
+  function skip(delta) {jump(elapsed()+delta,t('controls.skip',{sign:delta>0?'+':'−',n:Math.abs(delta)}))}
   function rate(speed, tell=true) {
     const r=rates.includes(speed)?speed:1
     video.playbackRate=r
@@ -145,7 +156,7 @@ export function bindControls(ctx) {
   function updateVolume() {
     const value=video.muted?0:video.volume
     $('.ctrl-mute',stage).innerHTML=icon(value?'volume':'mute',22)
-    const action=value?'Mute':'Unmute'
+    const action=t(value?'controls.mute':'controls.unmute')
     $('.ctrl-mute',stage).setAttribute('aria-label',action)
     $('.ctrl-mute',stage).title=action+' (M)'
     level.value=value
@@ -164,7 +175,7 @@ export function bindControls(ctx) {
     if (!video.paused) {video.pause();return}
     if (video.ended || elapsed()>=end)jump(0)
     try { await video.play() } catch (err) {
-      if (err.name!=='AbortError' && err.name!=='NotAllowedError')toast('Press play to try again.')
+      if (err.name!=='AbortError' && err.name!=='NotAllowedError')toast(t('controls.pressPlay'))
     }
   }
   const isFull=()=>Boolean(document.fullscreenElement || stage.classList.contains('expanded'))
@@ -172,8 +183,8 @@ export function bindControls(ctx) {
     const full=isFull()
     const b=$('.ctrl-full',stage)
     b.innerHTML=icon(full?'collapse':'expand',21)
-    b.title=(full?'Exit full screen':'Full screen')+' (F)'
-    b.setAttribute('aria-label',full?'Exit full screen':'Full screen')
+    b.title=t(full?'controls.exitFull':'controls.full')+' (F)'
+    b.setAttribute('aria-label',t(full?'controls.exitFull':'controls.full'))
     document.body.classList.toggle('expanded-player',full)
     wake()
   }
@@ -189,14 +200,14 @@ export function bindControls(ctx) {
   function playState() {
     const paused=video.paused
     stage.classList.toggle('paused',paused)
-    const op=video.ended?'Replay':paused?'Play':'Pause'
+    const op='controls.'+(video.ended?'replay':paused?'play':'pause')
     const center=$('.centre-play',stage)
-    center.innerHTML=icon(video.ended?'replay':'play',32)
-    center.setAttribute('aria-label',op+' lesson')
+    center.innerHTML=icon(video.ended?'replay':'play',28)
+    center.setAttribute('aria-label',t(op+'Lesson'))
     const b=$('.ctrl-toggle',stage)
     b.innerHTML=icon(video.ended?'replay':paused?'play':'pause',24)
-    b.setAttribute('aria-label',op)
-    b.title=op+' (K)'
+    b.setAttribute('aria-label',t(op))
+    b.title=t(op)+' (K)'
     wake()
   }
   function showPeek(open) {
@@ -212,9 +223,9 @@ export function bindControls(ctx) {
       case 'next': next(1);break
       case 'mute':
         if (!video.volume)volume(savedVolume)
-        else {video.muted=!video.muted;updateVolume();hint(video.muted?'Muted':'Sound on')}
+        else {video.muted=!video.muted;updateVolume();hint(t(video.muted?'controls.muted':'controls.soundOn'))}
         break
-      case 'cc':captioned=!captioned;storeSetting('captions',captioned);refreshCaptions();hint(captioned?'Captions on':'Captions off');break
+      case 'cc':captioned=!captioned;storeSetting('captions',captioned);refreshCaptions();hint(t(captioned?'controls.captionsOn':'controls.captionsOff'));break
       case 'speed':menu(speedMenu.hidden);break
       case 'theatre':
         root.classList.toggle('theatre')
@@ -223,6 +234,7 @@ export function bindControls(ctx) {
       case 'full':fullscreen();break
       case 'reload':
         $('.film-error',stage).hidden=true
+        failed=false
         if(loaded)initialPosition=elapsed() || lesson.position
         loaded=false
         video.load()
@@ -271,6 +283,8 @@ export function bindControls(ctx) {
     if (ev.key==='Tab') {pointerType='keyboard';return}
     if (ev.altKey||ev.ctrlKey||ev.metaKey||ev.defaultPrevented||$('#dialog').open) return
     if(ev.target.closest('textarea,select,[contenteditable=true],input:not([type=range])'))return
+    // The explanation has its own clip and steps. Keys pressed there are not for the lesson behind it.
+    if(ev.target.closest('.explanation-dialog,video:not(#film)'))return
     if (ev.key===' ' && ev.target.closest('a,button'))return
     const key=ev.key.toLowerCase()
     if (ev.target===level && key.startsWith('arrow'))return
@@ -301,7 +315,7 @@ export function bindControls(ctx) {
   on(seek,'pointermove',ev=>{
     const box=seek.getBoundingClientRect()
     const when=bounded((ev.clientX-box.left)/box.width*end)
-    output.textContent=time(when)+' · '+(chapter(when)?.title ?? 'Not in this course')
+    output.textContent=time(when)+' · '+(chapter(when)?.title ?? t('youtube.notInCourse'))
     output.hidden=false
     output.style.left=`clamp(${output.offsetWidth/2}px,${when/end*100}%,100% - ${output.offsetWidth/2}px)`
     wake()
@@ -330,7 +344,9 @@ export function bindControls(ctx) {
     if(start>0)video.currentTime=start
     rate(Number(getSetting('speed','1')),false)
     draw();playState()
-    if(ctx.autoplay)toggle()
+    // A player that answered only after its error was shown waits for the learner to press play.
+    if(ctx.autoplay && !failed)toggle()
+    $('.film-error',stage).hidden=true
   }
   if(track){track.mode='hidden';on(track,'cuechange',refreshCaptions)}
   refreshCaptions()
@@ -345,8 +361,9 @@ export function bindControls(ctx) {
   on(video,'ended',()=>{playState();draw();onPause()})
   on(video,'timeupdate',draw)
   on(video,'seeked',()=>{draw();if(video.paused&&!moving)save()})
-  on(video,'error',()=>{$('.film-error',stage).hidden=false})
-  if(video.error)$('.film-error',stage).hidden=false
+  const broken=()=>{failed=true;$('.film-error',stage).hidden=false}
+  on(video,'error',broken)
+  if(video.error)broken()
   const vol=Number(getSetting('volume','1'))
   if(vol>=0 && vol<=1)video.volume=vol
   if(vol>0)savedVolume=vol

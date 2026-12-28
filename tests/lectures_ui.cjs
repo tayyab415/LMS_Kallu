@@ -1,5 +1,5 @@
 /** Real lectures in YouTube's embed, driven through Orbit's own controls. One browser at a time.
- *  Scenarios: desktop, phone, standin, blocked, embeds (all by default), and real-section on request. */
+ *  Scenarios: desktop, phone, standin, batches, blocked, embeds (all by default), and real-section on request. */
 const {chromium}=require('playwright-core')
 const fs=require('node:fs')
 const assert=require('node:assert/strict')
@@ -186,12 +186,12 @@ async function desktop(browser){
   await page.locator('#stage').focus()
   await page.keyboard.press('k')
   await paused(page)
-  // A film keeps its controls over the picture, as before.
-  const [film,bar]=[await page.locator('video#film').boundingBox(),await page.locator('.controls').boundingBox()]
-  assert.ok(bar.y>=film.y&&bar.y+bar.height<=film.y+film.height+1,JSON.stringify([film,bar]))
+  // A film and a lecture share one stage: the control bar sits directly under the picture.
+  const [film,bar,stage]=[await page.locator('video#film').boundingBox(),await page.locator('.controls').boundingBox(),await page.locator('#stage').boundingBox()]
+  assert.ok(Math.abs(bar.y-(film.y+film.height))<=1&&bar.y+bar.height<=stage.y+stage.height+1,JSON.stringify([film,bar,stage]))
   await shot(page,'08-film-still-plays-desktop')
   assert.equal(report.pageRequests.size,outside)
-  step('an original film still plays locally, with its controls where they were')
+  step('an original film still plays locally, with its control bar under the picture')
   report.policy.push(...await page.evaluate(()=>window.__csp))
   await page.context().close()
 }
@@ -273,7 +273,8 @@ async function section(browser,real){
   await page.locator('.chosen-note').waitFor()
   assert.equal(await page.locator('.chosen-note').textContent(),bank.feedback['la-space.1.quiz'][0][wrong])
   assert.match(await page.locator('.result [data-jump]').textContent(),/Replay from 2:49/)
-  assert.equal(await page.locator('.result summary').textContent(),'From the section notes')
+  assert.equal(await page.locator('.result .quote-source').textContent(),'From the section notes')
+  assert.equal(await page.locator('.result blockquote').textContent(),`“${first.quote}”`)
   await shot(page,`42-wrong-choice-feedback-${tag}`,true)
   await page.locator('.result [data-jump]').click()
   await playing(page)
@@ -299,10 +300,15 @@ async function section(browser,real){
   await page.locator('.pause-options [data-topics]').click()
   assert.equal(await page.locator('.topic').count(),1)                 // only the finished section
   await page.locator('.topic').click()
-  await page.locator('#dialog .beats li').nth(2).waitFor()
-  assert.equal(await page.locator('#dialog video').count(),0)
+  // The steps open in the study panel. A lecture has no rendered clip or still, so none is offered.
+  await page.locator('.explanation-dialog .beats li').nth(2).waitFor()
+  assert.equal(await page.locator('.explanation-dialog :is(video,img,[data-clip])').count(),0)
+  assert.deepEqual(await page.locator('.explanation-dialog .beats b').allTextContents(),['Step 1','Step 2','Step 3'])
+  assert.deepEqual(await page.locator('.explanation-dialog .beats span').allTextContents(),bank.study['la-space.1.explain'].steps)
+  assert.equal(await page.locator('.explanation-dialog .source-note summary').textContent(),'Worked steps · Section notes for 2:49')
   await shot(page,`43-explain-steps-${tag}`,true)
-  await page.locator('#dialog [data-close]').last().click()
+  await page.locator('.explanation-dialog [data-close]').click()
+  await page.locator('.practice-menu [data-quiz]').waitFor()
   step(`[${tag}] Explain a topic lists only the finished section and shows three steps`)
 
   // Progress survives a reload.
@@ -312,12 +318,69 @@ async function section(browser,real){
   await clockAt(page,Math.floor(kept.position)-1,Math.floor(kept.position)+1,20000)
   const again=await lesson(page,'la-space')
   assert.deepEqual([again.seconds,again.done,again.position],[kept.seconds,kept.done,kept.position])
-  assert.match(await page.locator('.watch-stats').textContent(),new RegExp('^'+Math.floor(100*kept.seconds/168)+'% of this course’s sections watched'))
+  // 2:48 of the 4:46 lecture is used in the course. Only seconds played inside those sections count.
+  assert.equal(await page.locator('.watch-stats').textContent(),`${mmss(Math.floor(kept.seconds))} of 2:48 watched · selected sections of a 4:46 lecture`)
   await page.locator('#tab-transcript').click()
   assert.equal(await page.locator('.done-mark').count(),1)
   await shot(page,`44-after-reload-${tag}`)
   step(`[${tag}] after reload: ${again.seconds}s, resumes at ${mmss(Math.floor(again.position))}`)
   report.policy.push(...await page.evaluate(()=>window.__csp))
+  await page.context().close()
+}
+
+// A long visit with many pauses and seeks leaves more played stretches than one save takes.
+// A stub player reports 230 of them. Every one must reach the server, in saves of at most 100,
+// and a save that fails must lose none.
+const STRETCHES=Array.from({length:230},(_,i)=>[100+i,100.5+i])
+const STUB=`export const watchUrl=video=>'https://www.youtube.com/watch?v='+video
+export class LectureVideo extends EventTarget{
+  constructor(holder){
+    super()
+    Object.assign(this,{paused:true,ended:false,error:null,readyState:4,currentTime:0,playbackRate:1,volume:1,muted:false,textTracks:[]})
+    holder.replaceChildren(document.createElement('iframe'))
+    window.__video=this
+    setTimeout(()=>this.dispatchEvent(new Event('loadedmetadata')),20)
+  }
+  get played(){const all=window.__stretches;return {length:all.length,start:i=>all[i][0],end:i=>all[i][1]}}
+  async play(){} pause(){} load(){} setCaptions(){} destroy(){}
+}`
+async function batches(browser){
+  const page=await pageFor(browser,1280,800)
+  await page.context().route('**/assets/youtube.js',route=>route.fulfill({contentType:'text/javascript',body:STUB}))
+  await page.addInitScript(all=>{window.__stretches=all},STRETCHES)
+  await fresh(page)
+  let failNext=true
+  const sent=[]
+  await page.context().route('**/api/view',route=>{
+    sent.push(route.request().postDataJSON().ranges)
+    if(failNext){failNext=false;return route.abort()}
+    return route.continue()
+  })
+  // la-span: sections 0:32–1:41, 3:02–4:25 and 6:54–9:31 of a 9:59 lecture.
+  await open(page,'la-span',32)
+  const pause=async(count)=>{
+    await page.evaluate(()=>window.__video.dispatchEvent(new Event('pause')))
+    for(let i=0;i<50&&sent.length<count;i++)await sleep(100)
+    await sleep(400)
+  }
+  await pause(1)                                   // the first save fails
+  assert.deepEqual(sent.map(r=>r.length),[100])
+  assert.equal((await lesson(page,'la-span')).seconds,0)
+  await pause(4)                                   // the next one sends everything, 100 at a time
+  assert.deepEqual(sent.map(r=>r.length),[100,100,100,30])
+  assert.deepEqual(sent.slice(1).flat(),STRETCHES)
+  const chapters=lectures.flatMap(c=>c.lessons).find(l=>l.id==='la-span').chapters
+  const inside=STRETCHES.reduce((n,[a,b])=>n+chapters.reduce((m,ch)=>m+Math.max(0,Math.min(b,ch.end)-Math.max(a,ch.start)),0),0)
+  const saved=await lesson(page,'la-span')
+  assert.equal(saved.seconds,inside)               // 42 s: far more than the first 100 stretches hold
+  assert.ok(inside>STRETCHES.slice(0,100).reduce((n,[a,b])=>n+chapters.reduce((m,ch)=>m+Math.max(0,Math.min(b,ch.end)-Math.max(a,ch.start)),0),0)+20)
+  await pause(5)                                   // nothing new to send
+  assert.deepEqual(sent.map(r=>r.length),[100,100,100,30,0])
+  // One more stretch, and one that has grown: only those two go.
+  await page.evaluate(()=>{window.__stretches.push([400,401]);window.__stretches[0]=[100,100.9]})
+  await pause(6)
+  assert.deepEqual(sent.at(-1),[[100,100.9],[400,401]])
+  step(`230 played stretches reach the server in saves of 100, 100 and 30 after a failed save (${saved.seconds}s counted)`)
   await page.context().close()
 }
 
@@ -433,6 +496,7 @@ async function embeds(browser){
     if(wants('desktop'))await desktop(browser)
     if(wants('phone'))await phone(browser)
     if(wants('standin'))await section(browser,false)
+    if(wants('batches'))await batches(browser)
     if(only.includes('real-section'))await section(browser,true)
     if(wants('blocked'))await blocked(browser)
     if(wants('embeds'))await embeds(browser)

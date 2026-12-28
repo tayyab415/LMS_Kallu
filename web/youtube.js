@@ -173,7 +173,11 @@ export class LectureVideo extends EventTarget {
     this.#emit('error')
   }
   #onReady() {
+    // A player that answers after its wait ran out can play after all, so the timeout is
+    // cleared in full. A video YouTube refused stays failed until the learner tries again.
+    if(this.#error && this.#error.code!=='timeout')return
     clearTimeout(this.#wait)
+    this.#error=null
     this.#ready=true
     this.#player.setVolume(Math.round(this.#volume*100))
     if(this.#muted)this.#player.mute()

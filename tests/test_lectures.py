@@ -363,19 +363,28 @@ class Page(unittest.TestCase):
     def test_the_page_falls_back_to_a_section_list_with_youtube_links(self):
         player = (ROOT / "web/player.js").read_text()
         controls = (ROOT / "web/controls.js").read_text()
-        self.assertIn("watchUrl(lecture.video,ch.start)", player)
-        self.assertIn("Watch on YouTube at", player)
+        self.assertIn("watchUrl(external.video,ch.start)", player)
+        self.assertIn("t('youtube.watchAt',{time:time(ch.start)})", player)
         self.assertIn("data-mark", player)
         self.assertIn("api('section'", player)
-        self.assertIn("Watch on YouTube</a>", controls)
-        self.assertIn("Lecture by <b>${e(lesson.source.channel)}</b>", player)
-        self.assertIn("Watch the original on YouTube", player)
+        self.assertIn('href="${watchUrl(external.video)}">${t(\'youtube.watch\')}', controls)
+        self.assertIn("t('youtube.lectureBy',{channel:`<b>${e(external.channel)}</b>`})", player)
+        self.assertIn("t('youtube.watchOriginal')", player)
+        # The words behind those keys, in both languages.
+        for language, words in (("en", ("Watch on YouTube at {time}", "Watch on YouTube",
+                                        "Lecture by {channel}", "Watch the original on YouTube")),
+                                ("hi", ("YouTube पर {time}", "YouTube", "{channel}", "YouTube"))):
+            text = (ROOT / f"web/strings/{language}.js").read_text()
+            for key, word in zip(("watchAt", "watch", "lectureBy", "watchOriginal"), words):
+                line = re.search(rf'"youtube\.{key}"\s*:\s*"(.*?)"', text)
+                self.assertIsNotNone(line, f"{language} youtube.{key}")
+                self.assertIn(word, line.group(1))
 
     @unittest.skipUnless(shutil.which("node"), "Node required for the player wrapper")
     def test_the_wrapper_counts_only_real_playback_and_reports_failures(self):
         # A stand-in player with a real-time clock: seeks earn nothing, a refused or
         # silent embed and a cut connection all end in the error the fallback listens for.
-        for script, last in (("lecture_player.mjs", "lecture player: 14 checks passed"),
+        for script, last in (("lecture_player.mjs", "lecture player: 15 checks passed"),
                              ("lecture_offline.mjs", "lecture offline: recovers after two failed loads")):
             run = subprocess.run(["node", str(ROOT / "tests" / script)], capture_output=True, text=True, timeout=60)
             self.assertEqual(run.returncode, 0, run.stderr)
@@ -383,14 +392,15 @@ class Page(unittest.TestCase):
 
     def test_orbit_controls_sit_under_the_lecture_and_cover_nothing_of_youtubes(self):
         css = (ROOT / "web/player.css").read_text()
-        # The control strip is extra room under the picture, not a layer over it.
-        self.assertIn(".stage.lecture{--strip:76px;aspect-ratio:auto;display:flex;flex-direction:column;"
-                      "padding-bottom:var(--strip)}", css)
-        self.assertIn(".stage.lecture.idle .controls{opacity:1;pointer-events:auto}", css)
+        # The control bar is a row under the picture, not a layer over it. A film's bar
+        # floats over the picture in full screen; a lecture's stays under it and stays visible.
+        self.assertIn(".stage{position:relative;display:flex;flex-direction:column;", css)
+        self.assertIn(".controls{position:relative;", css)
+        self.assertIn(".stage.lecture:is(:fullscreen,.expanded) .controls{position:relative;background:none}", css)
+        self.assertIn(".stage.lecture:is(:fullscreen,.expanded).idle .controls{opacity:1;pointer-events:auto}", css)
         # Orbit drives the player, so the frame takes no clicks. The played bar must not
         # swallow them either: it once hid the start of the seek bar.
-        self.assertIn(".lecture-frame iframe{position:absolute;inset:0;width:100%;height:100%;border:0;"
-                      "display:block;pointer-events:none}", css)
+        self.assertIn(".lecture-frame iframe{pointer-events:none}", css)
         self.assertIn(".stage.lecture .played{z-index:1;pointer-events:none}", css)
 
     def test_a_lecture_left_at_its_end_reopens_at_its_first_section(self):

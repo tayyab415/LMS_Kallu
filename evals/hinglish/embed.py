@@ -94,6 +94,10 @@ class Gemma:
 
 
 def load(name):
+    if name != "gemma" and name not in MODELS:
+        # The saved table also has multilingual-e5-large-instruct and Qwen3-Embedding-0.6B.
+        # Their vectors came from a Kaggle notebook that was deleted after the run.
+        sys.exit(f"Unknown encoder {name!r}. This script can build: gemma, {', '.join(MODELS)}.")
     return Gemma() if name == "gemma" else Torch(name)
 
 

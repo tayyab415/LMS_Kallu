@@ -50,17 +50,23 @@ def _timed_order(history, times, ready):
 
 
 def shortlist(data, courses):
-    """Keep the original order until there are two choices and some history.
+    """Up to three enrolled course ids, in the order ranked() gives."""
+    return ranked(data, courses)[0]
 
+
+def ranked(data, courses):
+    """The order and what decided it: "timing" (gaps between visits) or "sequence" (their order alone).
+
+    Keep the original order, ([], None), until there are two choices and some history.
     A single local profile supplies all transition counts. Repeated saves from a
     playing video are one visit. Player controls and answers never add visits.
     """
     if not data.get("signals"):
-        return []
+        return [], None
     joined = [c for c in courses if c["enrolled"] and c["id"] not in data.get("hidden", ())]
     ready = {c["path"][0]: c["id"] for c in joined if c["path"]}
     if len(ready) < 2:
-        return []
+        return [], None
     allowed = {lesson["id"] for course in joined for lesson in course["lessons"]}
     history, times = [], []
     for event in data.get("activity", ()):
@@ -70,15 +76,15 @@ def shortlist(data, courses):
         history.append(item)
         times.append(event.get("when"))
     if len(set(history)) < 2 or not any(item in ready for item in history):
-        return []
+        return [], None
     order = _timed_order(history, times, ready)
     if order:
-        return [ready[item] for item in order[:3]]
+        return [ready[item] for item in order[:3]], "timing"
     trees = _trees()
     if not trees:
-        return []
+        return [], None
     stream = Sequence()
     for index, item in enumerate(history):
         stream.observe(history[:index], item)
     order = stream.rank(history, ready, trees)
-    return [ready[item] for item in order[:3]]
+    return [ready[item] for item in order[:3]], "sequence" if order else None

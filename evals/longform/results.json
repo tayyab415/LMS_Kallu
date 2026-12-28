@@ -1,0 +1,2710 @@
+{
+  "freeze": {
+    "configuration": {
+      "evals/longform/sources.json": "78128c7b836c91d34ad291c31d11d72d3e8dee6545e4db1b8d5231517734220b",
+      "evals/longform/PROTOCOL.md": "383e6a39e1a9aef989fb2359f3944687b24000f689850da259973bc8391fbd33",
+      "evals/longform/ANNOTATE.md": "0a32cd30a621abaa4c8cf79dcb96c72902747c6d4d5a234f6c04fddfec7e643b",
+      "evals/longform/annotations.schema.json": "850acf4bdd9d07cea8fa55fdb31ffef476337627219abfb46870deea55958539",
+      "evals/longform/metrics.py": "674cc0b5a02becf1d92b9ddf293ed635608fb133cf76dc939ed20afc834f1494",
+      "evals/longform/run.py": "910263e10b36e40e62374f971b70b0b08b8403b27403cafecfbd20c6b89d3a7e",
+      "evals/longform/selection.py": "ca5fe27b449524f30505fd0b93b30b3826d575cbf015f99ffe9eb0ec2d2c86d9",
+      "evals/longform/prepare.py": "caf74f8ac350decf82e99d7c5911aa06249b29cd1a54d123f15bc47478b0e4ac",
+      "evals/longform/drafts.json": "70f319d452e25c760947705ed0350656e1aee2b3e29e95839ad7715d3561fd4f",
+      "learning/lectures.py": "f251730f5a2921c51c708cec44e251f4189512e62d2537fee6e79f3d1fdde9da",
+      "learning/segments.py": "244c0d909ff9498f8e574d5997119327f8116277f6257733684dbabc3dcf052d",
+      "learning/recordings.py": "fd44317cd04479bae12cf69b03e0b81586d60889fea37502578ce19a0a234fb3",
+      "learning/encoding.py": "c16dc76aa2d7924e5b30e4a8be68c7cb6d55f1e696299ef9e73d023325c7c0b4",
+      "learning/retrieval.py": "9aba797f4254e59aafa30838e0c48266ea40ae084725230e5610e672128a2da8",
+      "scripts/lectures.py": "42f443da53473ec7e4ca4c1799ee5fe1d5ed078c87289e4d8cffe92f84124ca8",
+      ".local/lectures/mit-geometry.en.vtt": "9fa6200af463b9e099735faf930e08ff55d4f9e13e09e107be19fe870d6e3d93",
+      ".local/lectures/mit-elimination.en.vtt": "24691acb19c79d716f8801ee15f67acb46bee004171fea3b43ea03f8ae32bd48",
+      ".local/lectures/mit-inverses.en.vtt": "4ba30e88b21da7203eb9af5a43b1f6362b71d31b82bcc63ee6fe9cad52db87fa",
+      ".local/lectures/nptel-loops.en.vtt": "9c1d51b5b7cb3f727c4192d5a8fb9ef270a41e455dea3ee7a82f7f606600f196",
+      ".local/lectures/nptel-recursion.en.vtt": "7a0f618490488d1aa496f93cc340c69833d8c316e3244fb452236b004b394abf",
+      ".local/lectures/nptel-search.en.vtt": "4dc47a8a9175697a384c121400297e496d63d7c451bf4764043c1bf364e91c76",
+      ".local/lectures/nptel-memory.en.vtt": "ff66b834cf11193b635316867713554716c89419a6d8a67840040550af2017b6"
+    },
+    "selected": {
+      "reuse": true,
+      "hybrid": false,
+      "rule": null
+    },
+    "annotations": {
+      "mit-geometry": "bbe9912249cc119aa3a95e47f1917450f4851c4ac76b16e093a778d17469c6de",
+      "nptel-loops": "4b2c01026cfc9a0d39ed527509a358fb25de1ba5dad33a8f987e58204eadcf51",
+      "nptel-recursion": "0ca7cd0d4ffb6a61c2c0e0338ce78ff5a7c014add367c33dde6a4484c06832cf"
+    },
+    "development_sha256": "4c34274cc0cde5779b59f3173cf370c2a8aafb26c1b8d16c72d3faa620b6b144"
+  },
+  "test_annotations": {
+    "mit-elimination": "12baf8d057f176f364e584b97a1298df019aa811d59d7a7153bd1870358e71cd",
+    "mit-inverses": "fe51b65f9f36b91604890292504ce9bd8ca071ddd6b2abb388a12b6078af8d97",
+    "nptel-search": "0a0b5c28dd9ca609903bee42ab6ce89b35921d9e54caf89db1d656a19b2b69f3",
+    "nptel-memory": "3cd62cdc463c8957a153c3e2c028e218079237719f7f3e6cc58701532dd14ed0"
+  },
+  "reports_sha256": {
+    "build-mit-elimination.json": "8d3fd33ec5331e88ffecf8235ae1ef4bd9b7bad1c08de3d696d65adc212a7570",
+    "build-mit-inverses.json": "f81bd1a8004d378125adb55b5e8ec7a471aced91c11be78d6b77c4f56997d15a",
+    "build-nptel-memory.json": "4b804a54473bdb2633368a7f1b046180a0d5204df58338c3bd6108711d024a78",
+    "build-nptel-search.json": "95900e033cd23827a6c77a412504c5ca00b714ea5a71d7cf018f6ad194133476",
+    "dev-1.json": "e45928815ab4a5c3655899dc805cbb3bbc819e771f27cb55beecd7df45bf918d",
+    "dev-2.json": "e8efd53f4892350f86a7531552733841b7ba9250c0c8bd2f39f0d83ec909055d",
+    "dev-9eada3b5b11284777b2064c0ed864b3157ec8d0c22643a7c450b7c8df9124390.json": "9eada3b5b11284777b2064c0ed864b3157ec8d0c22643a7c450b7c8df9124390",
+    "dev-grid.json": "8896d0897a5ea23e3413400c0ff141e00d8dd78fa1cc42702deb0c548cd2e2da",
+    "dev.json": "4c34274cc0cde5779b59f3173cf370c2a8aafb26c1b8d16c72d3faa620b6b144",
+    "freeze.json": "a4c67fcbde19c948e82a2452a0fa8b0947de30e2dfd1177072bd83dea8397674",
+    "test.json": "aea2d2c408d0f7ce94935532fbf961fa9d7ca3f5aad6ab2e70a7b9e940f7ead2",
+    "test.reserved.json": "2835b3f7c5ea716cc04afcfd69901d1a053358384a561bee5c9d22f1a37f04cd"
+  },
+  "bootstrap": {
+    "seed": 18122026,
+    "draws": 10000,
+    "unit": "lecture",
+    "interval": "paired percentile 95%, method minus control"
+  },
+  "cold_build": [
+    {
+      "lesson": "mit-elimination",
+      "sha256": "7c916298f9480ed4cba1f49ad65e9e773a4acbf974a47e761d71ef8f96b48a5e",
+      "windows": 238,
+      "seconds": 451.8229074170231,
+      "seconds_per_hour": 568.4558329406135
+    },
+    {
+      "lesson": "mit-inverses",
+      "sha256": "ad2512c7423251db827247fdc1527f9aef56757d4f619341856f8e02e1c826d6",
+      "windows": 235,
+      "seconds": 318.1596299170051,
+      "seconds_per_hour": 407.88098318841435
+    },
+    {
+      "lesson": "nptel-memory",
+      "sha256": "edbbbc6e2b2b4d15e209e2c0d842f50ea4b5f34e9feb7c1282bf7b4e0060595f",
+      "windows": 183,
+      "seconds": 272.52569695800776,
+      "seconds_per_hour": 448.39694197844057
+    },
+    {
+      "lesson": "nptel-search",
+      "sha256": "2b25e16a5b2b8b03779ca356684b26120279761e8c186e5edcf7dca593ab5124",
+      "windows": 165,
+      "seconds": 228.43770645800396,
+      "seconds_per_hour": 416.1820563000072
+    }
+  ],
+  "original_development": {
+    "bm25": {
+      "overall": {
+        "counts": {
+          "known": 36,
+          "early": 36,
+          "absent": 18
+        },
+        "hit1": 0.3888888888888889,
+        "hit3": 0.5277777777777778,
+        "early": 0.8333333333333334,
+        "absent": 0.6666666666666666
+      },
+      "languages": {
+        "en": {
+          "counts": {
+            "known": 12,
+            "early": 12,
+            "absent": 6
+          },
+          "hit1": 0.5,
+          "hit3": 0.5833333333333334,
+          "early": 1,
+          "absent": 1
+        },
+        "hi": {
+          "counts": {
+            "known": 12,
+            "early": 12,
+            "absent": 6
+          },
+          "hit1": 0.08333333333333333,
+          "hit3": 0.25,
+          "early": 0.5,
+          "absent": 0
+        },
+        "hinglish": {
+          "counts": {
+            "known": 12,
+            "early": 12,
+            "absent": 6
+          },
+          "hit1": 0.5833333333333334,
+          "hit3": 0.75,
+          "early": 1,
+          "absent": 1
+        }
+      },
+      "median_ms": 0.9211669967044145,
+      "p95_ms": 4.371166985947639
+    },
+    "archive": {
+      "overall": {
+        "counts": {
+          "known": 36,
+          "early": 36,
+          "absent": 18
+        },
+        "hit1": 0.5555555555555556,
+        "hit3": 0.6388888888888888,
+        "early": 0.8333333333333334,
+        "absent": 0.6111111111111112
+      },
+      "languages": {
+        "en": {
+          "counts": {
+            "known": 12,
+            "early": 12,
+            "absent": 6
+          },
+          "hit1": 0.5833333333333334,
+          "hit3": 0.6666666666666666,
+          "early": 1,
+          "absent": 0.8333333333333334
+        },
+        "hi": {
+          "counts": {
+            "known": 12,
+            "early": 12,
+            "absent": 6
+          },
+          "hit1": 0.5,
+          "hit3": 0.5833333333333334,
+          "early": 0.6666666666666666,
+          "absent": 0.5
+        },
+        "hinglish": {
+          "counts": {
+            "known": 12,
+            "early": 12,
+            "absent": 6
+          },
+          "hit1": 0.5833333333333334,
+          "hit3": 0.6666666666666666,
+          "early": 0.8333333333333334,
+          "absent": 0.5
+        }
+      },
+      "median_ms": 705.1733334956225,
+      "p95_ms": 3391.7516250221524
+    }
+  },
+  "development": {
+    "split": "dev",
+    "lessons": {
+      "mit-geometry": {
+        "sectioning": {
+          "fixed": {
+            "f1_15": 0.10526315789473684,
+            "f1_30": 0.42105263157894735,
+            "window_diff": 0.44956140350877194,
+            "seconds_per_hour": 2.216504760715976e-05,
+            "boundaries": 9
+          },
+          "lexical": {
+            "f1_15": 0.3157894736842105,
+            "f1_30": 0.5263157894736842,
+            "window_diff": 0.42894736842105263,
+            "seconds_per_hour": 0.2914810805973642,
+            "boundaries": 9
+          }
+        },
+        "search": {
+          "bm25": {
+            "overall": {
+              "counts": {
+                "known": 12,
+                "early": 12,
+                "absent": 6
+              },
+              "hit1": 0.4166666666666667,
+              "hit3": 0.5833333333333334,
+              "early": 0.8333333333333334,
+              "absent": 0.6666666666666666
+            },
+            "languages": {
+              "en": {
+                "counts": {
+                  "known": 4,
+                  "early": 4,
+                  "absent": 2
+                },
+                "hit1": 0.25,
+                "hit3": 0.5,
+                "early": 1,
+                "absent": 1
+              },
+              "hi": {
+                "counts": {
+                  "known": 4,
+                  "early": 4,
+                  "absent": 2
+                },
+                "hit1": 0.25,
+                "hit3": 0.25,
+                "early": 0.5,
+                "absent": 0
+              },
+              "hinglish": {
+                "counts": {
+                  "known": 4,
+                  "early": 4,
+                  "absent": 2
+                },
+                "hit1": 0.75,
+                "hit3": 1,
+                "early": 1,
+                "absent": 1
+              }
+            },
+            "first_use_median_ms": 0.924416512134485,
+            "first_use_p95_ms": 19.50429202406667,
+            "median_ms": 0.9648960112826899,
+            "p95_ms": 4.561042005661875,
+            "windows": 198,
+            "cache_present": false,
+            "preparation_seconds_per_hour": 0.014626311639580752,
+            "query_seconds_per_hour": 0.0922584270019159,
+            "scope_checks": 126,
+            "leaks": 0
+          },
+          "archive": {
+            "overall": {
+              "counts": {
+                "known": 12,
+                "early": 12,
+                "absent": 6
+              },
+              "hit1": 0.5833333333333334,
+              "hit3": 0.6666666666666666,
+              "early": 0.9166666666666666,
+              "absent": 0.6666666666666666
+            },
+            "languages": {
+              "en": {
+                "counts": {
+                  "known": 4,
+                  "early": 4,
+                  "absent": 2
+                },
+                "hit1": 0.75,
+                "hit3": 0.75,
+                "early": 1,
+                "absent": 1
+              },
+              "hi": {
+                "counts": {
+                  "known": 4,
+                  "early": 4,
+                  "absent": 2
+                },
+                "hit1": 0.25,
+                "hit3": 0.5,
+                "early": 1,
+                "absent": 0.5
+              },
+              "hinglish": {
+                "counts": {
+                  "known": 4,
+                  "early": 4,
+                  "absent": 2
+                },
+                "hit1": 0.75,
+                "hit3": 0.75,
+                "early": 0.75,
+                "absent": 0.5
+              }
+            },
+            "first_use_median_ms": 534.8698335001245,
+            "first_use_p95_ms": 1195.4566249914933,
+            "median_ms": 525.9389790007845,
+            "p95_ms": 1193.657958006952,
+            "windows": 198,
+            "cache_present": true,
+            "preparation_seconds_per_hour": 0.10377666298442609,
+            "query_seconds_per_hour": 26.61491115679215,
+            "scope_checks": 126,
+            "leaks": 0
+          },
+          "reuse": {
+            "overall": {
+              "counts": {
+                "known": 12,
+                "early": 12,
+                "absent": 6
+              },
+              "hit1": 0.5833333333333334,
+              "hit3": 0.6666666666666666,
+              "early": 0.9166666666666666,
+              "absent": 0.6666666666666666
+            },
+            "languages": {
+              "en": {
+                "counts": {
+                  "known": 4,
+                  "early": 4,
+                  "absent": 2
+                },
+                "hit1": 0.75,
+                "hit3": 0.75,
+                "early": 1,
+                "absent": 1
+              },
+              "hi": {
+                "counts": {
+                  "known": 4,
+                  "early": 4,
+                  "absent": 2
+                },
+                "hit1": 0.25,
+                "hit3": 0.5,
+                "early": 1,
+                "absent": 0.5
+              },
+              "hinglish": {
+                "counts": {
+                  "known": 4,
+                  "early": 4,
+                  "absent": 2
+                },
+                "hit1": 0.75,
+                "hit3": 0.75,
+                "early": 0.75,
+                "absent": 0.5
+              }
+            },
+            "first_use_median_ms": 1333.7565419933526,
+            "first_use_p95_ms": 2460.5039579910226,
+            "median_ms": 1128.6965835024603,
+            "p95_ms": 2223.4754170058295,
+            "windows": 198,
+            "cache_present": true,
+            "preparation_seconds_per_hour": 0.048689615600519424,
+            "query_seconds_per_hour": 39.613890392287594,
+            "scope_checks": 126,
+            "leaks": 0
+          },
+          "hybrid": {
+            "overall": {
+              "counts": {
+                "known": 12,
+                "early": 12,
+                "absent": 6
+              },
+              "hit1": 0.5833333333333334,
+              "hit3": 0.5833333333333334,
+              "early": 0.9166666666666666,
+              "absent": 0.6666666666666666
+            },
+            "languages": {
+              "en": {
+                "counts": {
+                  "known": 4,
+                  "early": 4,
+                  "absent": 2
+                },
+                "hit1": 0.75,
+                "hit3": 0.75,
+                "early": 1,
+                "absent": 1
+              },
+              "hi": {
+                "counts": {
+                  "known": 4,
+                  "early": 4,
+                  "absent": 2
+                },
+                "hit1": 0.25,
+                "hit3": 0.25,
+                "early": 1,
+                "absent": 0.5
+              },
+              "hinglish": {
+                "counts": {
+                  "known": 4,
+                  "early": 4,
+                  "absent": 2
+                },
+                "hit1": 0.75,
+                "hit3": 0.75,
+                "early": 0.75,
+                "absent": 0.5
+              }
+            },
+            "first_use_median_ms": 525.5358330032323,
+            "first_use_p95_ms": 762.1627080079634,
+            "median_ms": 363.76172897871584,
+            "p95_ms": 716.6584169899579,
+            "windows": 198,
+            "cache_present": true,
+            "preparation_seconds_per_hour": 0.1531075082986233,
+            "query_seconds_per_hour": 13.94835372214937,
+            "scope_checks": 126,
+            "leaks": 0
+          },
+          "calibrated": {
+            "overall": {
+              "counts": {
+                "known": 12,
+                "early": 12,
+                "absent": 6
+              },
+              "hit1": 0.5833333333333334,
+              "hit3": 0.6666666666666666,
+              "early": 0.9166666666666666,
+              "absent": 0.6666666666666666
+            },
+            "languages": {
+              "en": {
+                "counts": {
+                  "known": 4,
+                  "early": 4,
+                  "absent": 2
+                },
+                "hit1": 0.75,
+                "hit3": 0.75,
+                "early": 1,
+                "absent": 1
+              },
+              "hi": {
+                "counts": {
+                  "known": 4,
+                  "early": 4,
+                  "absent": 2
+                },
+                "hit1": 0.25,
+                "hit3": 0.5,
+                "early": 1,
+                "absent": 0.5
+              },
+              "hinglish": {
+                "counts": {
+                  "known": 4,
+                  "early": 4,
+                  "absent": 2
+                },
+                "hit1": 0.75,
+                "hit3": 0.75,
+                "early": 0.75,
+                "absent": 0.5
+              }
+            },
+            "first_use_median_ms": 404.31247900414746,
+            "first_use_p95_ms": 1197.1722090092953,
+            "median_ms": 347.03781199641526,
+            "p95_ms": 935.2272500109393,
+            "windows": 198,
+            "cache_present": true,
+            "preparation_seconds_per_hour": 0.040142880909883494,
+            "query_seconds_per_hour": 14.087714255448313,
+            "scope_checks": 126,
+            "leaks": 0
+          }
+        }
+      },
+      "nptel-loops": {
+        "sectioning": {
+          "fixed": {
+            "f1_15": 0.2222222222222222,
+            "f1_30": 0.3333333333333333,
+            "window_diff": 0.42421107087428866,
+            "seconds_per_hour": 2.2016555479743424e-05,
+            "boundaries": 7
+          },
+          "lexical": {
+            "f1_15": 0.3333333333333333,
+            "f1_30": 0.6666666666666666,
+            "window_diff": 0.2783238489394723,
+            "seconds_per_hour": 0.08601980028959502,
+            "boundaries": 7
+          }
+        },
+        "search": {
+          "bm25": {
+            "overall": {
+              "counts": {
+                "known": 12,
+                "early": 12,
+                "absent": 6
+              },
+              "hit1": 0.5,
+              "hit3": 0.6666666666666666,
+              "early": 0.8333333333333334,
+              "absent": 0.6666666666666666
+            },
+            "languages": {
+              "en": {
+                "counts": {
+                  "known": 4,
+                  "early": 4,
+                  "absent": 2
+                },
+                "hit1": 0.75,
+                "hit3": 0.75,
+                "early": 1,
+                "absent": 1
+              },
+              "hi": {
+                "counts": {
+                  "known": 4,
+                  "early": 4,
+                  "absent": 2
+                },
+                "hit1": 0,
+                "hit3": 0.5,
+                "early": 0.5,
+                "absent": 0
+              },
+              "hinglish": {
+                "counts": {
+                  "known": 4,
+                  "early": 4,
+                  "absent": 2
+                },
+                "hit1": 0.75,
+                "hit3": 0.75,
+                "early": 1,
+                "absent": 1
+              }
+            },
+            "first_use_median_ms": 0.9357704984722659,
+            "first_use_p95_ms": 23.87433301191777,
+            "median_ms": 0.5255625146673992,
+            "p95_ms": 6.781499978387728,
+            "windows": 169,
+            "cache_present": false,
+            "preparation_seconds_per_hour": 0.016017649860597342,
+            "query_seconds_per_hour": 0.09698487953153456,
+            "scope_checks": 105,
+            "leaks": 0
+          },
+          "archive": {
+            "overall": {
+              "counts": {
+                "known": 12,
+                "early": 12,
+                "absent": 6
+              },
+              "hit1": 0.75,
+              "hit3": 0.75,
+              "early": 0.75,
+              "absent": 1
+            },
+            "languages": {
+              "en": {
+                "counts": {
+                  "known": 4,
+                  "early": 4,
+                  "absent": 2
+                },
+                "hit1": 0.75,
+                "hit3": 0.75,
+                "early": 1,
+                "absent": 1
+              },
+              "hi": {
+                "counts": {
+                  "known": 4,
+                  "early": 4,
+                  "absent": 2
+                },
+                "hit1": 0.5,
+                "hit3": 0.5,
+                "early": 0.5,
+                "absent": 1
+              },
+              "hinglish": {
+                "counts": {
+                  "known": 4,
+                  "early": 4,
+                  "absent": 2
+                },
+                "hit1": 1,
+                "hit3": 1,
+                "early": 0.75,
+                "absent": 1
+              }
+            },
+            "first_use_median_ms": 2069.6876455040183,
+            "first_use_p95_ms": 4640.107374987565,
+            "median_ms": 2015.9135205030907,
+            "p95_ms": 3404.369208001299,
+            "windows": 169,
+            "cache_present": true,
+            "preparation_seconds_per_hour": 0.07074545354909677,
+            "query_seconds_per_hour": 107.80768917777283,
+            "scope_checks": 105,
+            "leaks": 0
+          },
+          "reuse": {
+            "overall": {
+              "counts": {
+                "known": 12,
+                "early": 12,
+                "absent": 6
+              },
+              "hit1": 0.75,
+              "hit3": 0.75,
+              "early": 0.75,
+              "absent": 1
+            },
+            "languages": {
+              "en": {
+                "counts": {
+                  "known": 4,
+                  "early": 4,
+                  "absent": 2
+                },
+                "hit1": 0.75,
+                "hit3": 0.75,
+                "early": 1,
+                "absent": 1
+              },
+              "hi": {
+                "counts": {
+                  "known": 4,
+                  "early": 4,
+                  "absent": 2
+                },
+                "hit1": 0.5,
+                "hit3": 0.5,
+                "early": 0.5,
+                "absent": 1
+              },
+              "hinglish": {
+                "counts": {
+                  "known": 4,
+                  "early": 4,
+                  "absent": 2
+                },
+                "hit1": 1,
+                "hit3": 1,
+                "early": 0.75,
+                "absent": 1
+              }
+            },
+            "first_use_median_ms": 1213.6047919921111,
+            "first_use_p95_ms": 1955.063583998708,
+            "median_ms": 984.7920625034021,
+            "p95_ms": 1715.680416993564,
+            "windows": 169,
+            "cache_present": true,
+            "preparation_seconds_per_hour": 0.04585904189659766,
+            "query_seconds_per_hour": 42.14624105467191,
+            "scope_checks": 105,
+            "leaks": 0
+          },
+          "hybrid": {
+            "overall": {
+              "counts": {
+                "known": 12,
+                "early": 12,
+                "absent": 6
+              },
+              "hit1": 0.75,
+              "hit3": 0.75,
+              "early": 0.75,
+              "absent": 1
+            },
+            "languages": {
+              "en": {
+                "counts": {
+                  "known": 4,
+                  "early": 4,
+                  "absent": 2
+                },
+                "hit1": 0.75,
+                "hit3": 0.75,
+                "early": 1,
+                "absent": 1
+              },
+              "hi": {
+                "counts": {
+                  "known": 4,
+                  "early": 4,
+                  "absent": 2
+                },
+                "hit1": 0.5,
+                "hit3": 0.5,
+                "early": 0.5,
+                "absent": 1
+              },
+              "hinglish": {
+                "counts": {
+                  "known": 4,
+                  "early": 4,
+                  "absent": 2
+                },
+                "hit1": 1,
+                "hit3": 1,
+                "early": 0.75,
+                "absent": 1
+              }
+            },
+            "first_use_median_ms": 597.8334165120032,
+            "first_use_p95_ms": 1163.0400830181316,
+            "median_ms": 421.7332289990736,
+            "p95_ms": 951.0509999818169,
+            "windows": 169,
+            "cache_present": true,
+            "preparation_seconds_per_hour": 0.040645805256764235,
+            "query_seconds_per_hour": 20.013940982625282,
+            "scope_checks": 105,
+            "leaks": 0
+          },
+          "calibrated": {
+            "overall": {
+              "counts": {
+                "known": 12,
+                "early": 12,
+                "absent": 6
+              },
+              "hit1": 0.75,
+              "hit3": 0.75,
+              "early": 0.75,
+              "absent": 1
+            },
+            "languages": {
+              "en": {
+                "counts": {
+                  "known": 4,
+                  "early": 4,
+                  "absent": 2
+                },
+                "hit1": 0.75,
+                "hit3": 0.75,
+                "early": 1,
+                "absent": 1
+              },
+              "hi": {
+                "counts": {
+                  "known": 4,
+                  "early": 4,
+                  "absent": 2
+                },
+                "hit1": 0.5,
+                "hit3": 0.5,
+                "early": 0.5,
+                "absent": 1
+              },
+              "hinglish": {
+                "counts": {
+                  "known": 4,
+                  "early": 4,
+                  "absent": 2
+                },
+                "hit1": 1,
+                "hit3": 1,
+                "early": 0.75,
+                "absent": 1
+              }
+            },
+            "first_use_median_ms": 365.5134999862639,
+            "first_use_p95_ms": 610.1084580004681,
+            "median_ms": 299.0654165041633,
+            "p95_ms": 581.225000001723,
+            "windows": 169,
+            "cache_present": true,
+            "preparation_seconds_per_hour": 0.0615170553723249,
+            "query_seconds_per_hour": 12.528643550819316,
+            "scope_checks": 105,
+            "leaks": 0
+          }
+        }
+      },
+      "nptel-recursion": {
+        "sectioning": {
+          "fixed": {
+            "f1_15": 0.13333333333333333,
+            "f1_30": 0.26666666666666666,
+            "window_diff": 0.5,
+            "seconds_per_hour": 1.74784513143453e-05,
+            "boundaries": 7
+          },
+          "lexical": {
+            "f1_15": 0.4,
+            "f1_30": 0.4,
+            "window_diff": 0.44420600858369097,
+            "seconds_per_hour": 0.05274253173780577,
+            "boundaries": 7
+          }
+        },
+        "search": {
+          "bm25": {
+            "overall": {
+              "counts": {
+                "known": 12,
+                "early": 12,
+                "absent": 6
+              },
+              "hit1": 0.25,
+              "hit3": 0.3333333333333333,
+              "early": 0.8333333333333334,
+              "absent": 0.6666666666666666
+            },
+            "languages": {
+              "en": {
+                "counts": {
+                  "known": 4,
+                  "early": 4,
+                  "absent": 2
+                },
+                "hit1": 0.5,
+                "hit3": 0.5,
+                "early": 1,
+                "absent": 1
+              },
+              "hi": {
+                "counts": {
+                  "known": 4,
+                  "early": 4,
+                  "absent": 2
+                },
+                "hit1": 0,
+                "hit3": 0,
+                "early": 0.5,
+                "absent": 0
+              },
+              "hinglish": {
+                "counts": {
+                  "known": 4,
+                  "early": 4,
+                  "absent": 2
+                },
+                "hit1": 0.25,
+                "hit3": 0.5,
+                "early": 1,
+                "absent": 1
+              }
+            },
+            "first_use_median_ms": 1.8272919987794012,
+            "first_use_p95_ms": 10.80716698197648,
+            "median_ms": 1.4974994992371649,
+            "p95_ms": 10.80716698197648,
+            "windows": 165,
+            "cache_present": false,
+            "preparation_seconds_per_hour": 0.02973582026958429,
+            "query_seconds_per_hour": 0.1499705218265552,
+            "scope_checks": 105,
+            "leaks": 0
+          },
+          "archive": {
+            "overall": {
+              "counts": {
+                "known": 12,
+                "early": 12,
+                "absent": 6
+              },
+              "hit1": 0.3333333333333333,
+              "hit3": 0.5,
+              "early": 0.8333333333333334,
+              "absent": 0.16666666666666666
+            },
+            "languages": {
+              "en": {
+                "counts": {
+                  "known": 4,
+                  "early": 4,
+                  "absent": 2
+                },
+                "hit1": 0.25,
+                "hit3": 0.5,
+                "early": 1,
+                "absent": 0.5
+              },
+              "hi": {
+                "counts": {
+                  "known": 4,
+                  "early": 4,
+                  "absent": 2
+                },
+                "hit1": 0.75,
+                "hit3": 0.75,
+                "early": 0.5,
+                "absent": 0
+              },
+              "hinglish": {
+                "counts": {
+                  "known": 4,
+                  "early": 4,
+                  "absent": 2
+                },
+                "hit1": 0,
+                "hit3": 0.25,
+                "early": 1,
+                "absent": 0
+              }
+            },
+            "first_use_median_ms": 579.0672290168004,
+            "first_use_p95_ms": 1291.3723750098143,
+            "median_ms": 651.9176670117304,
+            "p95_ms": 1066.1894170043524,
+            "windows": 165,
+            "cache_present": true,
+            "preparation_seconds_per_hour": 0.035575872409635736,
+            "query_seconds_per_hour": 37.90505951092794,
+            "scope_checks": 105,
+            "leaks": 0
+          },
+          "reuse": {
+            "overall": {
+              "counts": {
+                "known": 12,
+                "early": 12,
+                "absent": 6
+              },
+              "hit1": 0.3333333333333333,
+              "hit3": 0.5,
+              "early": 0.8333333333333334,
+              "absent": 0.16666666666666666
+            },
+            "languages": {
+              "en": {
+                "counts": {
+                  "known": 4,
+                  "early": 4,
+                  "absent": 2
+                },
+                "hit1": 0.25,
+                "hit3": 0.5,
+                "early": 1,
+                "absent": 0.5
+              },
+              "hi": {
+                "counts": {
+                  "known": 4,
+                  "early": 4,
+                  "absent": 2
+                },
+                "hit1": 0.75,
+                "hit3": 0.75,
+                "early": 0.5,
+                "absent": 0
+              },
+              "hinglish": {
+                "counts": {
+                  "known": 4,
+                  "early": 4,
+                  "absent": 2
+                },
+                "hit1": 0,
+                "hit3": 0.25,
+                "early": 1,
+                "absent": 0
+              }
+            },
+            "first_use_median_ms": 786.2289795011748,
+            "first_use_p95_ms": 1377.9325830109883,
+            "median_ms": 572.5067710009171,
+            "p95_ms": 1156.6121670184657,
+            "windows": 165,
+            "cache_present": true,
+            "preparation_seconds_per_hour": 0.033051020618928686,
+            "query_seconds_per_hour": 27.067924244272664,
+            "scope_checks": 105,
+            "leaks": 0
+          },
+          "hybrid": {
+            "overall": {
+              "counts": {
+                "known": 12,
+                "early": 12,
+                "absent": 6
+              },
+              "hit1": 0.3333333333333333,
+              "hit3": 0.5,
+              "early": 0.9166666666666666,
+              "absent": 0.3333333333333333
+            },
+            "languages": {
+              "en": {
+                "counts": {
+                  "known": 4,
+                  "early": 4,
+                  "absent": 2
+                },
+                "hit1": 0.25,
+                "hit3": 0.5,
+                "early": 1,
+                "absent": 1
+              },
+              "hi": {
+                "counts": {
+                  "known": 4,
+                  "early": 4,
+                  "absent": 2
+                },
+                "hit1": 0.75,
+                "hit3": 0.75,
+                "early": 0.75,
+                "absent": 0
+              },
+              "hinglish": {
+                "counts": {
+                  "known": 4,
+                  "early": 4,
+                  "absent": 2
+                },
+                "hit1": 0,
+                "hit3": 0.25,
+                "early": 1,
+                "absent": 0
+              }
+            },
+            "first_use_median_ms": 595.5068330076756,
+            "first_use_p95_ms": 1672.696084016934,
+            "median_ms": 397.75464599370025,
+            "p95_ms": 951.540957990801,
+            "windows": 165,
+            "cache_present": true,
+            "preparation_seconds_per_hour": 0.04451387532433631,
+            "query_seconds_per_hour": 21.602213172299862,
+            "scope_checks": 105,
+            "leaks": 0
+          },
+          "calibrated": {
+            "overall": {
+              "counts": {
+                "known": 12,
+                "early": 12,
+                "absent": 6
+              },
+              "hit1": 0.3333333333333333,
+              "hit3": 0.5,
+              "early": 0.8333333333333334,
+              "absent": 0.16666666666666666
+            },
+            "languages": {
+              "en": {
+                "counts": {
+                  "known": 4,
+                  "early": 4,
+                  "absent": 2
+                },
+                "hit1": 0.25,
+                "hit3": 0.5,
+                "early": 1,
+                "absent": 0.5
+              },
+              "hi": {
+                "counts": {
+                  "known": 4,
+                  "early": 4,
+                  "absent": 2
+                },
+                "hit1": 0.75,
+                "hit3": 0.75,
+                "early": 0.5,
+                "absent": 0
+              },
+              "hinglish": {
+                "counts": {
+                  "known": 4,
+                  "early": 4,
+                  "absent": 2
+                },
+                "hit1": 0,
+                "hit3": 0.25,
+                "early": 1,
+                "absent": 0
+              }
+            },
+            "first_use_median_ms": 564.1477284952998,
+            "first_use_p95_ms": 997.7266670030076,
+            "median_ms": 452.09393749246374,
+            "p95_ms": 819.8711670120247,
+            "windows": 165,
+            "cache_present": true,
+            "preparation_seconds_per_hour": 0.030036655846749753,
+            "query_seconds_per_hour": 19.456223155480487,
+            "scope_checks": 105,
+            "leaks": 0
+          }
+        }
+      }
+    },
+    "search": {
+      "bm25": {
+        "overall": {
+          "counts": {
+            "known": 36,
+            "early": 36,
+            "absent": 18
+          },
+          "hit1": 0.3888888888888889,
+          "hit3": 0.5277777777777778,
+          "early": 0.8333333333333334,
+          "absent": 0.6666666666666666
+        },
+        "languages": {
+          "en": {
+            "counts": {
+              "known": 12,
+              "early": 12,
+              "absent": 6
+            },
+            "hit1": 0.5,
+            "hit3": 0.5833333333333334,
+            "early": 1,
+            "absent": 1
+          },
+          "hi": {
+            "counts": {
+              "known": 12,
+              "early": 12,
+              "absent": 6
+            },
+            "hit1": 0.08333333333333333,
+            "hit3": 0.25,
+            "early": 0.5,
+            "absent": 0
+          },
+          "hinglish": {
+            "counts": {
+              "known": 12,
+              "early": 12,
+              "absent": 6
+            },
+            "hit1": 0.5833333333333334,
+            "hit3": 0.75,
+            "early": 1,
+            "absent": 1
+          }
+        },
+        "first_use_median_ms": 1.1739795154426247,
+        "first_use_p95_ms": 10.80716698197648,
+        "median_ms": 0.9758335072547197,
+        "p95_ms": 9.827000001678243
+      },
+      "archive": {
+        "overall": {
+          "counts": {
+            "known": 36,
+            "early": 36,
+            "absent": 18
+          },
+          "hit1": 0.5555555555555556,
+          "hit3": 0.6388888888888888,
+          "early": 0.8333333333333334,
+          "absent": 0.6111111111111112
+        },
+        "languages": {
+          "en": {
+            "counts": {
+              "known": 12,
+              "early": 12,
+              "absent": 6
+            },
+            "hit1": 0.5833333333333334,
+            "hit3": 0.6666666666666666,
+            "early": 1,
+            "absent": 0.8333333333333334
+          },
+          "hi": {
+            "counts": {
+              "known": 12,
+              "early": 12,
+              "absent": 6
+            },
+            "hit1": 0.5,
+            "hit3": 0.5833333333333334,
+            "early": 0.6666666666666666,
+            "absent": 0.5
+          },
+          "hinglish": {
+            "counts": {
+              "known": 12,
+              "early": 12,
+              "absent": 6
+            },
+            "hit1": 0.5833333333333334,
+            "hit3": 0.6666666666666666,
+            "early": 0.8333333333333334,
+            "absent": 0.5
+          }
+        },
+        "first_use_median_ms": 738.6746874981327,
+        "first_use_p95_ms": 3041.8805000081193,
+        "median_ms": 770.1496459922055,
+        "p95_ms": 2937.844125000993
+      },
+      "reuse": {
+        "overall": {
+          "counts": {
+            "known": 36,
+            "early": 36,
+            "absent": 18
+          },
+          "hit1": 0.5555555555555556,
+          "hit3": 0.6388888888888888,
+          "early": 0.8333333333333334,
+          "absent": 0.6111111111111112
+        },
+        "languages": {
+          "en": {
+            "counts": {
+              "known": 12,
+              "early": 12,
+              "absent": 6
+            },
+            "hit1": 0.5833333333333334,
+            "hit3": 0.6666666666666666,
+            "early": 1,
+            "absent": 0.8333333333333334
+          },
+          "hi": {
+            "counts": {
+              "known": 12,
+              "early": 12,
+              "absent": 6
+            },
+            "hit1": 0.5,
+            "hit3": 0.5833333333333334,
+            "early": 0.6666666666666666,
+            "absent": 0.5
+          },
+          "hinglish": {
+            "counts": {
+              "known": 12,
+              "early": 12,
+              "absent": 6
+            },
+            "hit1": 0.5833333333333334,
+            "hit3": 0.6666666666666666,
+            "early": 0.8333333333333334,
+            "absent": 0.5
+          }
+        },
+        "first_use_median_ms": 1154.609896009788,
+        "first_use_p95_ms": 2034.0885830228217,
+        "median_ms": 742.8006875124993,
+        "p95_ms": 1812.2831669752486
+      },
+      "hybrid": {
+        "overall": {
+          "counts": {
+            "known": 36,
+            "early": 36,
+            "absent": 18
+          },
+          "hit1": 0.5555555555555556,
+          "hit3": 0.6111111111111112,
+          "early": 0.8611111111111112,
+          "absent": 0.6666666666666666
+        },
+        "languages": {
+          "en": {
+            "counts": {
+              "known": 12,
+              "early": 12,
+              "absent": 6
+            },
+            "hit1": 0.5833333333333334,
+            "hit3": 0.6666666666666666,
+            "early": 1,
+            "absent": 1
+          },
+          "hi": {
+            "counts": {
+              "known": 12,
+              "early": 12,
+              "absent": 6
+            },
+            "hit1": 0.5,
+            "hit3": 0.5,
+            "early": 0.75,
+            "absent": 0.5
+          },
+          "hinglish": {
+            "counts": {
+              "known": 12,
+              "early": 12,
+              "absent": 6
+            },
+            "hit1": 0.5833333333333334,
+            "hit3": 0.6666666666666666,
+            "early": 0.8333333333333334,
+            "absent": 0.5
+          }
+        },
+        "first_use_median_ms": 545.8792294957675,
+        "first_use_p95_ms": 951.540957990801,
+        "median_ms": 397.75464599370025,
+        "p95_ms": 907.6263750030193
+      },
+      "calibrated": {
+        "overall": {
+          "counts": {
+            "known": 36,
+            "early": 36,
+            "absent": 18
+          },
+          "hit1": 0.5555555555555556,
+          "hit3": 0.6388888888888888,
+          "early": 0.8333333333333334,
+          "absent": 0.6111111111111112
+        },
+        "languages": {
+          "en": {
+            "counts": {
+              "known": 12,
+              "early": 12,
+              "absent": 6
+            },
+            "hit1": 0.5833333333333334,
+            "hit3": 0.6666666666666666,
+            "early": 1,
+            "absent": 0.8333333333333334
+          },
+          "hi": {
+            "counts": {
+              "known": 12,
+              "early": 12,
+              "absent": 6
+            },
+            "hit1": 0.5,
+            "hit3": 0.5833333333333334,
+            "early": 0.6666666666666666,
+            "absent": 0.5
+          },
+          "hinglish": {
+            "counts": {
+              "known": 12,
+              "early": 12,
+              "absent": 6
+            },
+            "hit1": 0.5833333333333334,
+            "hit3": 0.6666666666666666,
+            "early": 0.8333333333333334,
+            "absent": 0.5
+          }
+        },
+        "first_use_median_ms": 473.08756249549333,
+        "first_use_p95_ms": 935.2272500109393,
+        "median_ms": 330.521479001618,
+        "p95_ms": 787.2884999960661
+      }
+    },
+    "paired": {
+      "reuse": {
+        "bm25": {
+          "hit1": {
+            "delta": 0.16666666666666666,
+            "ci95": [
+              0.08333333333333331,
+              0.25
+            ]
+          },
+          "hit3": {
+            "delta": 0.1111111111111111,
+            "ci95": [
+              0.08333333333333326,
+              0.16666666666666666
+            ]
+          },
+          "early": {
+            "delta": -3.700743415417188e-17,
+            "ci95": [
+              -0.08333333333333337,
+              0.08333333333333326
+            ]
+          },
+          "absent": {
+            "delta": -0.055555555555555546,
+            "ci95": [
+              -0.5,
+              0.3333333333333333
+            ]
+          }
+        },
+        "archive": {
+          "hit1": {
+            "delta": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ]
+          },
+          "hit3": {
+            "delta": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ]
+          },
+          "early": {
+            "delta": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ]
+          },
+          "absent": {
+            "delta": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ]
+          }
+        }
+      },
+      "hybrid": {
+        "bm25": {
+          "hit1": {
+            "delta": 0.16666666666666666,
+            "ci95": [
+              0.08333333333333331,
+              0.25
+            ]
+          },
+          "hit3": {
+            "delta": 0.08333333333333336,
+            "ci95": [
+              0.0,
+              0.16666666666666666
+            ]
+          },
+          "early": {
+            "delta": 0.027777777777777717,
+            "ci95": [
+              -0.08333333333333337,
+              0.08333333333333326
+            ]
+          },
+          "absent": {
+            "delta": 1.850371707708594e-17,
+            "ci95": [
+              -0.3333333333333333,
+              0.3333333333333333
+            ]
+          }
+        },
+        "archive": {
+          "hit1": {
+            "delta": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ]
+          },
+          "hit3": {
+            "delta": -0.027777777777777752,
+            "ci95": [
+              -0.08333333333333326,
+              0.0
+            ]
+          },
+          "early": {
+            "delta": 0.027777777777777752,
+            "ci95": [
+              0.0,
+              0.08333333333333326
+            ]
+          },
+          "absent": {
+            "delta": 0.05555555555555555,
+            "ci95": [
+              0.0,
+              0.16666666666666666
+            ]
+          }
+        }
+      },
+      "calibrated": {
+        "bm25": {
+          "hit1": {
+            "delta": 0.16666666666666666,
+            "ci95": [
+              0.08333333333333331,
+              0.25
+            ]
+          },
+          "hit3": {
+            "delta": 0.1111111111111111,
+            "ci95": [
+              0.08333333333333326,
+              0.16666666666666666
+            ]
+          },
+          "early": {
+            "delta": -3.700743415417188e-17,
+            "ci95": [
+              -0.08333333333333337,
+              0.08333333333333326
+            ]
+          },
+          "absent": {
+            "delta": -0.055555555555555546,
+            "ci95": [
+              -0.5,
+              0.3333333333333333
+            ]
+          }
+        },
+        "archive": {
+          "hit1": {
+            "delta": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ]
+          },
+          "hit3": {
+            "delta": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ]
+          },
+          "early": {
+            "delta": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ]
+          },
+          "absent": {
+            "delta": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ]
+          }
+        }
+      }
+    },
+    "original_sha256": "9eada3b5b11284777b2064c0ed864b3157ec8d0c22643a7c450b7c8df9124390",
+    "encoder_load_seconds": 5.175931916019181,
+    "sectioning": {
+      "fixed": {
+        "f1_15": 0.15360623781676414,
+        "f1_30": 0.34035087719298246,
+        "window_diff": 0.4579241581276869
+      },
+      "lexical": {
+        "f1_15": 0.3497076023391813,
+        "f1_30": 0.5309941520467836,
+        "window_diff": 0.3838257419814053
+      }
+    },
+    "reuse_kept": true,
+    "hybrid_kept": false,
+    "grid_sha256": "8896d0897a5ea23e3413400c0ff141e00d8dd78fa1cc42702deb0c548cd2e2da",
+    "selected": {
+      "reuse": true,
+      "hybrid": false,
+      "rule": null
+    },
+    "decisions": {
+      "search_gates": {
+        "bm25": false,
+        "archive": false,
+        "reuse": false,
+        "hybrid": false,
+        "calibrated": false
+      },
+      "prefer_archive": false,
+      "prefer_lexical": true,
+      "prefer_selected": false
+    },
+    "choice": "calibrated"
+  },
+  "calibration": {
+    "pairs": 525,
+    "quiet_pairs": 247,
+    "best_quiet_hit3": 0.3888888888888889,
+    "winner": {
+      "rule": [
+        0.74,
+        0.0
+      ],
+      "overall": {
+        "counts": {
+          "known": 36,
+          "early": 36,
+          "absent": 18
+        },
+        "hit1": 0.5555555555555556,
+        "hit3": 0.6388888888888888,
+        "early": 0.8333333333333334,
+        "absent": 0.6111111111111112
+      },
+      "languages": {
+        "en": {
+          "counts": {
+            "known": 12,
+            "early": 12,
+            "absent": 6
+          },
+          "hit1": 0.5833333333333334,
+          "hit3": 0.6666666666666666,
+          "early": 1,
+          "absent": 0.8333333333333334
+        },
+        "hi": {
+          "counts": {
+            "known": 12,
+            "early": 12,
+            "absent": 6
+          },
+          "hit1": 0.5,
+          "hit3": 0.5833333333333334,
+          "early": 0.6666666666666666,
+          "absent": 0.5
+        },
+        "hinglish": {
+          "counts": {
+            "known": 12,
+            "early": 12,
+            "absent": 6
+          },
+          "hit1": 0.5833333333333334,
+          "hit3": 0.6666666666666666,
+          "early": 0.8333333333333334,
+          "absent": 0.5
+        }
+      },
+      "priority": 1
+    },
+    "selected": null
+  },
+  "test": {
+    "split": "test",
+    "lessons": {
+      "mit-elimination": {
+        "sectioning": {
+          "fixed": {
+            "f1_15": 0.09090909090909091,
+            "f1_30": 0.09090909090909091,
+            "window_diff": 0.5329930732774335,
+            "seconds_per_hour": 1.6776028981529162e-05,
+            "boundaries": 11
+          },
+          "lexical": {
+            "f1_15": 0.09090909090909091,
+            "f1_30": 0.36363636363636365,
+            "window_diff": 0.38789646372584763,
+            "seconds_per_hour": 1.157035982783524,
+            "boundaries": 11
+          }
+        },
+        "search": {
+          "bm25": {
+            "overall": {
+              "counts": {
+                "known": 12,
+                "early": 12,
+                "absent": 6
+              },
+              "hit1": 0.3333333333333333,
+              "hit3": 0.5,
+              "early": 0.6666666666666666,
+              "absent": 0.6666666666666666
+            },
+            "languages": {
+              "en": {
+                "counts": {
+                  "known": 4,
+                  "early": 4,
+                  "absent": 2
+                },
+                "hit1": 0.5,
+                "hit3": 0.75,
+                "early": 1,
+                "absent": 1
+              },
+              "hi": {
+                "counts": {
+                  "known": 4,
+                  "early": 4,
+                  "absent": 2
+                },
+                "hit1": 0,
+                "hit3": 0,
+                "early": 0,
+                "absent": 0
+              },
+              "hinglish": {
+                "counts": {
+                  "known": 4,
+                  "early": 4,
+                  "absent": 2
+                },
+                "hit1": 0.5,
+                "hit3": 0.75,
+                "early": 1,
+                "absent": 1
+              }
+            },
+            "first_use_median_ms": 1.5252909943228588,
+            "first_use_p95_ms": 28.384207980707288,
+            "median_ms": 1.2912495149066672,
+            "p95_ms": 21.49216699763201,
+            "windows": 238,
+            "cache_present": false,
+            "preparation_seconds_per_hour": 0.27640727961149014,
+            "query_seconds_per_hour": 0.136349927233854,
+            "scope_checks": 135,
+            "leaks": 0
+          },
+          "archive": {
+            "overall": {
+              "counts": {
+                "known": 12,
+                "early": 12,
+                "absent": 6
+              },
+              "hit1": 0.5833333333333334,
+              "hit3": 0.75,
+              "early": 1,
+              "absent": 0.8333333333333334
+            },
+            "languages": {
+              "en": {
+                "counts": {
+                  "known": 4,
+                  "early": 4,
+                  "absent": 2
+                },
+                "hit1": 0.25,
+                "hit3": 0.5,
+                "early": 1,
+                "absent": 1
+              },
+              "hi": {
+                "counts": {
+                  "known": 4,
+                  "early": 4,
+                  "absent": 2
+                },
+                "hit1": 0.5,
+                "hit3": 0.75,
+                "early": 1,
+                "absent": 0.5
+              },
+              "hinglish": {
+                "counts": {
+                  "known": 4,
+                  "early": 4,
+                  "absent": 2
+                },
+                "hit1": 1,
+                "hit3": 1,
+                "early": 1,
+                "absent": 1
+              }
+            },
+            "first_use_median_ms": 394.0786454913905,
+            "first_use_p95_ms": 945.2091670245863,
+            "median_ms": 411.4434999937657,
+            "p95_ms": 797.3385420045815,
+            "windows": 238,
+            "cache_present": true,
+            "preparation_seconds_per_hour": 0.3495425093553224,
+            "query_seconds_per_hour": 16.85944494830699,
+            "scope_checks": 135,
+            "leaks": 0
+          },
+          "selected": {
+            "overall": {
+              "counts": {
+                "known": 12,
+                "early": 12,
+                "absent": 6
+              },
+              "hit1": 0.5833333333333334,
+              "hit3": 0.75,
+              "early": 1,
+              "absent": 0.8333333333333334
+            },
+            "languages": {
+              "en": {
+                "counts": {
+                  "known": 4,
+                  "early": 4,
+                  "absent": 2
+                },
+                "hit1": 0.25,
+                "hit3": 0.5,
+                "early": 1,
+                "absent": 1
+              },
+              "hi": {
+                "counts": {
+                  "known": 4,
+                  "early": 4,
+                  "absent": 2
+                },
+                "hit1": 0.5,
+                "hit3": 0.75,
+                "early": 1,
+                "absent": 0.5
+              },
+              "hinglish": {
+                "counts": {
+                  "known": 4,
+                  "early": 4,
+                  "absent": 2
+                },
+                "hit1": 1,
+                "hit3": 1,
+                "early": 1,
+                "absent": 1
+              }
+            },
+            "first_use_median_ms": 1034.786312506185,
+            "first_use_p95_ms": 2747.7982499985956,
+            "median_ms": 653.2032709947089,
+            "p95_ms": 2218.5698749963194,
+            "windows": 238,
+            "cache_present": true,
+            "preparation_seconds_per_hour": 0.2873019218400064,
+            "query_seconds_per_hour": 24.90243276825943,
+            "scope_checks": 135,
+            "leaks": 0
+          }
+        }
+      },
+      "mit-inverses": {
+        "sectioning": {
+          "fixed": {
+            "f1_15": 0.2727272727272727,
+            "f1_30": 0.45454545454545453,
+            "window_diff": 0.42310549777117384,
+            "seconds_per_hour": 3.8245934870780755e-05,
+            "boundaries": 11
+          },
+          "lexical": {
+            "f1_15": 0.09090909090909091,
+            "f1_30": 0.36363636363636365,
+            "window_diff": 0.437221396731055,
+            "seconds_per_hour": 0.6623885825229519,
+            "boundaries": 11
+          }
+        },
+        "search": {
+          "bm25": {
+            "overall": {
+              "counts": {
+                "known": 12,
+                "early": 12,
+                "absent": 6
+              },
+              "hit1": 0.3333333333333333,
+              "hit3": 0.4166666666666667,
+              "early": 0.8333333333333334,
+              "absent": 0.8333333333333334
+            },
+            "languages": {
+              "en": {
+                "counts": {
+                  "known": 4,
+                  "early": 4,
+                  "absent": 2
+                },
+                "hit1": 0.5,
+                "hit3": 0.75,
+                "early": 1,
+                "absent": 1
+              },
+              "hi": {
+                "counts": {
+                  "known": 4,
+                  "early": 4,
+                  "absent": 2
+                },
+                "hit1": 0,
+                "hit3": 0,
+                "early": 0.5,
+                "absent": 0.5
+              },
+              "hinglish": {
+                "counts": {
+                  "known": 4,
+                  "early": 4,
+                  "absent": 2
+                },
+                "hit1": 0.5,
+                "hit3": 0.5,
+                "early": 1,
+                "absent": 1
+              }
+            },
+            "first_use_median_ms": 2.86285400216002,
+            "first_use_p95_ms": 33.10995901119895,
+            "median_ms": 2.86285400216002,
+            "p95_ms": 10.069832991575822,
+            "windows": 235,
+            "cache_present": false,
+            "preparation_seconds_per_hour": 0.02100120679280689,
+            "query_seconds_per_hour": 0.15457668953200998,
+            "scope_checks": 135,
+            "leaks": 0
+          },
+          "archive": {
+            "overall": {
+              "counts": {
+                "known": 12,
+                "early": 12,
+                "absent": 6
+              },
+              "hit1": 0.5833333333333334,
+              "hit3": 0.6666666666666666,
+              "early": 1,
+              "absent": 0.8333333333333334
+            },
+            "languages": {
+              "en": {
+                "counts": {
+                  "known": 4,
+                  "early": 4,
+                  "absent": 2
+                },
+                "hit1": 0.75,
+                "hit3": 1,
+                "early": 1,
+                "absent": 1
+              },
+              "hi": {
+                "counts": {
+                  "known": 4,
+                  "early": 4,
+                  "absent": 2
+                },
+                "hit1": 0.75,
+                "hit3": 0.75,
+                "early": 1,
+                "absent": 1
+              },
+              "hinglish": {
+                "counts": {
+                  "known": 4,
+                  "early": 4,
+                  "absent": 2
+                },
+                "hit1": 0.25,
+                "hit3": 0.25,
+                "early": 1,
+                "absent": 0.5
+              }
+            },
+            "first_use_median_ms": 2057.5906875019427,
+            "first_use_p95_ms": 5444.745999993756,
+            "median_ms": 1953.5377920110477,
+            "p95_ms": 3945.221500005573,
+            "windows": 235,
+            "cache_present": true,
+            "preparation_seconds_per_hour": 0.1812213726651848,
+            "query_seconds_per_hour": 85.46286219724941,
+            "scope_checks": 135,
+            "leaks": 0
+          },
+          "selected": {
+            "overall": {
+              "counts": {
+                "known": 12,
+                "early": 12,
+                "absent": 6
+              },
+              "hit1": 0.5833333333333334,
+              "hit3": 0.6666666666666666,
+              "early": 1,
+              "absent": 0.8333333333333334
+            },
+            "languages": {
+              "en": {
+                "counts": {
+                  "known": 4,
+                  "early": 4,
+                  "absent": 2
+                },
+                "hit1": 0.75,
+                "hit3": 1,
+                "early": 1,
+                "absent": 1
+              },
+              "hi": {
+                "counts": {
+                  "known": 4,
+                  "early": 4,
+                  "absent": 2
+                },
+                "hit1": 0.75,
+                "hit3": 0.75,
+                "early": 1,
+                "absent": 1
+              },
+              "hinglish": {
+                "counts": {
+                  "known": 4,
+                  "early": 4,
+                  "absent": 2
+                },
+                "hit1": 0.25,
+                "hit3": 0.25,
+                "early": 1,
+                "absent": 0.5
+              }
+            },
+            "first_use_median_ms": 1278.6881460051518,
+            "first_use_p95_ms": 2556.074249994708,
+            "median_ms": 732.7191664953716,
+            "p95_ms": 2256.342249980662,
+            "windows": 235,
+            "cache_present": true,
+            "preparation_seconds_per_hour": 0.19454125725579124,
+            "query_seconds_per_hour": 30.69750771355348,
+            "scope_checks": 135,
+            "leaks": 0
+          }
+        }
+      },
+      "nptel-search": {
+        "sectioning": {
+          "fixed": {
+            "f1_15": 0.21052631578947367,
+            "f1_30": 0.21052631578947367,
+            "window_diff": 0.5055234087322462,
+            "seconds_per_hour": 2.6112746141911277e-05,
+            "boundaries": 7
+          },
+          "lexical": {
+            "f1_15": 0.21052631578947367,
+            "f1_30": 0.3157894736842105,
+            "window_diff": 0.33719095213045763,
+            "seconds_per_hour": 0.1190354010155745,
+            "boundaries": 7
+          }
+        },
+        "search": {
+          "bm25": {
+            "overall": {
+              "counts": {
+                "known": 12,
+                "early": 12,
+                "absent": 6
+              },
+              "hit1": 0.25,
+              "hit3": 0.3333333333333333,
+              "early": 0.75,
+              "absent": 0.6666666666666666
+            },
+            "languages": {
+              "en": {
+                "counts": {
+                  "known": 4,
+                  "early": 4,
+                  "absent": 2
+                },
+                "hit1": 0.25,
+                "hit3": 0.25,
+                "early": 1,
+                "absent": 1
+              },
+              "hi": {
+                "counts": {
+                  "known": 4,
+                  "early": 4,
+                  "absent": 2
+                },
+                "hit1": 0,
+                "hit3": 0,
+                "early": 0.25,
+                "absent": 0
+              },
+              "hinglish": {
+                "counts": {
+                  "known": 4,
+                  "early": 4,
+                  "absent": 2
+                },
+                "hit1": 0.5,
+                "hit3": 0.75,
+                "early": 1,
+                "absent": 1
+              }
+            },
+            "first_use_median_ms": 2.0556045055855066,
+            "first_use_p95_ms": 17.774292005924508,
+            "median_ms": 1.9742709991987795,
+            "p95_ms": 17.065124993678182,
+            "windows": 165,
+            "cache_present": false,
+            "preparation_seconds_per_hour": 0.05442183766408488,
+            "query_seconds_per_hour": 0.2130398599547334,
+            "scope_checks": 111,
+            "leaks": 0
+          },
+          "archive": {
+            "overall": {
+              "counts": {
+                "known": 12,
+                "early": 12,
+                "absent": 6
+              },
+              "hit1": 0.25,
+              "hit3": 0.5,
+              "early": 1,
+              "absent": 1
+            },
+            "languages": {
+              "en": {
+                "counts": {
+                  "known": 4,
+                  "early": 4,
+                  "absent": 2
+                },
+                "hit1": 0.5,
+                "hit3": 0.75,
+                "early": 1,
+                "absent": 1
+              },
+              "hi": {
+                "counts": {
+                  "known": 4,
+                  "early": 4,
+                  "absent": 2
+                },
+                "hit1": 0,
+                "hit3": 0.25,
+                "early": 1,
+                "absent": 1
+              },
+              "hinglish": {
+                "counts": {
+                  "known": 4,
+                  "early": 4,
+                  "absent": 2
+                },
+                "hit1": 0.25,
+                "hit3": 0.5,
+                "early": 1,
+                "absent": 1
+              }
+            },
+            "first_use_median_ms": 1370.7496455026558,
+            "first_use_p95_ms": 3238.9366250135936,
+            "median_ms": 1340.1864579936955,
+            "p95_ms": 3277.577625005506,
+            "windows": 165,
+            "cache_present": true,
+            "preparation_seconds_per_hour": 0.12597175929973445,
+            "query_seconds_per_hour": 86.72824030457963,
+            "scope_checks": 111,
+            "leaks": 0
+          },
+          "selected": {
+            "overall": {
+              "counts": {
+                "known": 12,
+                "early": 12,
+                "absent": 6
+              },
+              "hit1": 0.25,
+              "hit3": 0.5,
+              "early": 1,
+              "absent": 1
+            },
+            "languages": {
+              "en": {
+                "counts": {
+                  "known": 4,
+                  "early": 4,
+                  "absent": 2
+                },
+                "hit1": 0.5,
+                "hit3": 0.75,
+                "early": 1,
+                "absent": 1
+              },
+              "hi": {
+                "counts": {
+                  "known": 4,
+                  "early": 4,
+                  "absent": 2
+                },
+                "hit1": 0,
+                "hit3": 0.25,
+                "early": 1,
+                "absent": 1
+              },
+              "hinglish": {
+                "counts": {
+                  "known": 4,
+                  "early": 4,
+                  "absent": 2
+                },
+                "hit1": 0.25,
+                "hit3": 0.5,
+                "early": 1,
+                "absent": 1
+              }
+            },
+            "first_use_median_ms": 782.5696874933783,
+            "first_use_p95_ms": 1295.6668340193573,
+            "median_ms": 605.568791506812,
+            "p95_ms": 1049.4058750045951,
+            "windows": 165,
+            "cache_present": true,
+            "preparation_seconds_per_hour": 0.25497502471185535,
+            "query_seconds_per_hour": 25.869919589327353,
+            "scope_checks": 111,
+            "leaks": 0
+          }
+        }
+      },
+      "nptel-memory": {
+        "sectioning": {
+          "fixed": {
+            "f1_15": 0.0,
+            "f1_30": 0.21052631578947367,
+            "window_diff": 0.5195424213536701,
+            "seconds_per_hour": 1.672813153810377e-05,
+            "boundaries": 8
+          },
+          "lexical": {
+            "f1_15": 0.3157894736842105,
+            "f1_30": 0.3157894736842105,
+            "window_diff": 0.45376549094375596,
+            "seconds_per_hour": 0.2328480575929636,
+            "boundaries": 8
+          }
+        },
+        "search": {
+          "bm25": {
+            "overall": {
+              "counts": {
+                "known": 12,
+                "early": 12,
+                "absent": 6
+              },
+              "hit1": 0.4166666666666667,
+              "hit3": 0.5833333333333334,
+              "early": 1,
+              "absent": 0.8333333333333334
+            },
+            "languages": {
+              "en": {
+                "counts": {
+                  "known": 4,
+                  "early": 4,
+                  "absent": 2
+                },
+                "hit1": 0.5,
+                "hit3": 0.75,
+                "early": 1,
+                "absent": 1
+              },
+              "hi": {
+                "counts": {
+                  "known": 4,
+                  "early": 4,
+                  "absent": 2
+                },
+                "hit1": 0.25,
+                "hit3": 0.25,
+                "early": 1,
+                "absent": 0.5
+              },
+              "hinglish": {
+                "counts": {
+                  "known": 4,
+                  "early": 4,
+                  "absent": 2
+                },
+                "hit1": 0.5,
+                "hit3": 0.75,
+                "early": 1,
+                "absent": 1
+              }
+            },
+            "first_use_median_ms": 0.9775625076144934,
+            "first_use_p95_ms": 2.686833991901949,
+            "median_ms": 0.9250419971067458,
+            "p95_ms": 2.089874993544072,
+            "windows": 183,
+            "cache_present": false,
+            "preparation_seconds_per_hour": 0.05027838154007226,
+            "query_seconds_per_hour": 0.04724657447251851,
+            "scope_checks": 117,
+            "leaks": 0
+          },
+          "archive": {
+            "overall": {
+              "counts": {
+                "known": 12,
+                "early": 12,
+                "absent": 6
+              },
+              "hit1": 0.4166666666666667,
+              "hit3": 0.6666666666666666,
+              "early": 0.9166666666666666,
+              "absent": 0.8333333333333334
+            },
+            "languages": {
+              "en": {
+                "counts": {
+                  "known": 4,
+                  "early": 4,
+                  "absent": 2
+                },
+                "hit1": 0.25,
+                "hit3": 0.75,
+                "early": 1,
+                "absent": 1
+              },
+              "hi": {
+                "counts": {
+                  "known": 4,
+                  "early": 4,
+                  "absent": 2
+                },
+                "hit1": 0.25,
+                "hit3": 0.5,
+                "early": 1,
+                "absent": 0.5
+              },
+              "hinglish": {
+                "counts": {
+                  "known": 4,
+                  "early": 4,
+                  "absent": 2
+                },
+                "hit1": 0.75,
+                "hit3": 0.75,
+                "early": 0.75,
+                "absent": 1
+              }
+            },
+            "first_use_median_ms": 1568.9879165001912,
+            "first_use_p95_ms": 2417.8347080014646,
+            "median_ms": 1578.9393960003508,
+            "p95_ms": 2421.3636250060517,
+            "windows": 183,
+            "cache_present": true,
+            "preparation_seconds_per_hour": 0.11939239085709823,
+            "query_seconds_per_hour": 83.10513961818657,
+            "scope_checks": 117,
+            "leaks": 0
+          },
+          "selected": {
+            "overall": {
+              "counts": {
+                "known": 12,
+                "early": 12,
+                "absent": 6
+              },
+              "hit1": 0.4166666666666667,
+              "hit3": 0.6666666666666666,
+              "early": 0.9166666666666666,
+              "absent": 0.8333333333333334
+            },
+            "languages": {
+              "en": {
+                "counts": {
+                  "known": 4,
+                  "early": 4,
+                  "absent": 2
+                },
+                "hit1": 0.25,
+                "hit3": 0.75,
+                "early": 1,
+                "absent": 1
+              },
+              "hi": {
+                "counts": {
+                  "known": 4,
+                  "early": 4,
+                  "absent": 2
+                },
+                "hit1": 0.25,
+                "hit3": 0.5,
+                "early": 1,
+                "absent": 0.5
+              },
+              "hinglish": {
+                "counts": {
+                  "known": 4,
+                  "early": 4,
+                  "absent": 2
+                },
+                "hit1": 0.75,
+                "hit3": 0.75,
+                "early": 0.75,
+                "absent": 1
+              }
+            },
+            "first_use_median_ms": 1149.5964164932957,
+            "first_use_p95_ms": 1773.6543329956476,
+            "median_ms": 936.8155830161413,
+            "p95_ms": 1604.1734999744222,
+            "windows": 183,
+            "cache_present": true,
+            "preparation_seconds_per_hour": 0.09295564443656198,
+            "query_seconds_per_hour": 35.792870352359046,
+            "scope_checks": 117,
+            "leaks": 0
+          }
+        }
+      }
+    },
+    "search": {
+      "bm25": {
+        "overall": {
+          "counts": {
+            "known": 48,
+            "early": 48,
+            "absent": 24
+          },
+          "hit1": 0.3333333333333333,
+          "hit3": 0.4583333333333333,
+          "early": 0.8125,
+          "absent": 0.75
+        },
+        "languages": {
+          "en": {
+            "counts": {
+              "known": 16,
+              "early": 16,
+              "absent": 8
+            },
+            "hit1": 0.4375,
+            "hit3": 0.625,
+            "early": 1,
+            "absent": 1
+          },
+          "hi": {
+            "counts": {
+              "known": 16,
+              "early": 16,
+              "absent": 8
+            },
+            "hit1": 0.0625,
+            "hit3": 0.0625,
+            "early": 0.4375,
+            "absent": 0.25
+          },
+          "hinglish": {
+            "counts": {
+              "known": 16,
+              "early": 16,
+              "absent": 8
+            },
+            "hit1": 0.5,
+            "hit3": 0.6875,
+            "early": 1,
+            "absent": 1
+          }
+        },
+        "first_use_median_ms": 1.824957987992093,
+        "first_use_p95_ms": 17.774292005924508,
+        "median_ms": 1.4720419858349487,
+        "p95_ms": 13.805416994728148
+      },
+      "archive": {
+        "overall": {
+          "counts": {
+            "known": 48,
+            "early": 48,
+            "absent": 24
+          },
+          "hit1": 0.4583333333333333,
+          "hit3": 0.6458333333333334,
+          "early": 0.9791666666666666,
+          "absent": 0.875
+        },
+        "languages": {
+          "en": {
+            "counts": {
+              "known": 16,
+              "early": 16,
+              "absent": 8
+            },
+            "hit1": 0.4375,
+            "hit3": 0.75,
+            "early": 1,
+            "absent": 1
+          },
+          "hi": {
+            "counts": {
+              "known": 16,
+              "early": 16,
+              "absent": 8
+            },
+            "hit1": 0.375,
+            "hit3": 0.5625,
+            "early": 1,
+            "absent": 0.75
+          },
+          "hinglish": {
+            "counts": {
+              "known": 16,
+              "early": 16,
+              "absent": 8
+            },
+            "hit1": 0.5625,
+            "hit3": 0.625,
+            "early": 0.9375,
+            "absent": 0.875
+          }
+        },
+        "first_use_median_ms": 1418.3553329930874,
+        "first_use_p95_ms": 3122.9322500003036,
+        "median_ms": 1395.5548539961455,
+        "p95_ms": 3238.9366250135936
+      },
+      "selected": {
+        "overall": {
+          "counts": {
+            "known": 48,
+            "early": 48,
+            "absent": 24
+          },
+          "hit1": 0.4583333333333333,
+          "hit3": 0.6458333333333334,
+          "early": 0.9791666666666666,
+          "absent": 0.875
+        },
+        "languages": {
+          "en": {
+            "counts": {
+              "known": 16,
+              "early": 16,
+              "absent": 8
+            },
+            "hit1": 0.4375,
+            "hit3": 0.75,
+            "early": 1,
+            "absent": 1
+          },
+          "hi": {
+            "counts": {
+              "known": 16,
+              "early": 16,
+              "absent": 8
+            },
+            "hit1": 0.375,
+            "hit3": 0.5625,
+            "early": 1,
+            "absent": 0.75
+          },
+          "hinglish": {
+            "counts": {
+              "known": 16,
+              "early": 16,
+              "absent": 8
+            },
+            "hit1": 0.5625,
+            "hit3": 0.625,
+            "early": 0.9375,
+            "absent": 0.875
+          }
+        },
+        "first_use_median_ms": 1014.2355624993797,
+        "first_use_p95_ms": 2218.5698749963194,
+        "median_ms": 654.948562500067,
+        "p95_ms": 1773.6543329956476
+      }
+    },
+    "paired": {
+      "selected": {
+        "bm25": {
+          "hit1": {
+            "delta": 0.12500000000000003,
+            "ci95": [
+              0.0,
+              0.25000000000000006
+            ]
+          },
+          "hit3": {
+            "delta": 0.18749999999999997,
+            "ci95": [
+              0.12499999999999993,
+              0.25
+            ]
+          },
+          "early": {
+            "delta": 0.16666666666666666,
+            "ci95": [
+              -2.7755575615628914e-17,
+              0.2916666666666667
+            ]
+          },
+          "absent": {
+            "delta": 0.12500000000000003,
+            "ci95": [
+              0.0,
+              0.25000000000000006
+            ]
+          }
+        },
+        "archive": {
+          "hit1": {
+            "delta": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ]
+          },
+          "hit3": {
+            "delta": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ]
+          },
+          "early": {
+            "delta": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ]
+          },
+          "absent": {
+            "delta": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ]
+          }
+        }
+      }
+    },
+    "selected": {
+      "reuse": true,
+      "hybrid": false,
+      "rule": null
+    },
+    "development_sha256": "4c34274cc0cde5779b59f3173cf370c2a8aafb26c1b8d16c72d3faa620b6b144",
+    "freeze_sha256": "a4c67fcbde19c948e82a2452a0fa8b0947de30e2dfd1177072bd83dea8397674",
+    "encoder_load_seconds": 5.669523082993692,
+    "sectioning": {
+      "fixed": {
+        "f1_15": 0.14354066985645933,
+        "f1_30": 0.2416267942583732,
+        "window_diff": 0.49529110028363094
+      },
+      "lexical": {
+        "f1_15": 0.1770334928229665,
+        "f1_30": 0.3397129186602871,
+        "window_diff": 0.40401857588277906
+      }
+    },
+    "decisions": {
+      "search_gates": {
+        "bm25": false,
+        "archive": false,
+        "selected": false
+      },
+      "prefer_archive": false,
+      "prefer_lexical": true,
+      "prefer_selected": false
+    },
+    "choice": "selected"
+  }
+}
