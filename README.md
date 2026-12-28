@@ -24,7 +24,7 @@ Open [127.0.0.1:8765](http://127.0.0.1:8765/). **The six film courses work offli
 
 ## Dashboard suggestions
 
-When **Why this order?** appears under **My courses**, open it to see how viewing order and the time between visits guide the first three cards. Orbit uses each course’s next eligible lesson and keeps your lesson plans intact. In your profile, switch off activity to clear the local viewing events and their timestamps. The [offline study](evals/nextstep/challenge/README.md) measures next activity prediction on a public dataset. It does not establish learning gains.
+When **Why this order?** appears under **My courses**, open it to see how viewing order, the time between visits and the time since your last visit guide the first three cards. Orbit uses each course’s next eligible lesson and keeps your lesson plans intact. In your profile, switch off activity to clear the local viewing events and their timestamps. Two offline studies measure next activity prediction on a public dataset: the [first ranker](evals/nextstep/challenge/README.md) and the [second look that reads the time away](evals/nextstep/session/README.md). They do not establish learning gains.
 
 ## Real lectures
 

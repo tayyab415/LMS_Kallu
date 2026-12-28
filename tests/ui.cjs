@@ -839,12 +839,13 @@ async function nextLessons(browser,width){
     const cards=()=>p.locator('.course-order + .grid .course-card').evaluateAll(links=>links.map(l=>l.hash))
     assert.deepEqual(await cards(),['#course/sky','#course/optics','#course/maps'])
     await p.click('.course-order summary')
-    // The explanation names time between visits only when gaps between visits decided the order.
+    // The explanation names only what decided the order: the time away, gaps between visits, or order alone.
     const by=(await state(p)).nextCoursesBy
-    assert.ok(['timing','sequence'].includes(by),'nextCoursesBy: '+by)
-    assert.equal((await p.locator('.course-order p').textContent()).trim(),by==='timing'
-      ?'Orbit uses the order you watched lessons and the time between visits. Each course keeps its own plan.'
-      :'Orbit uses the order you watched lessons. Each course keeps its own plan.')
+    assert.ok(['session','timing','sequence'].includes(by),'nextCoursesBy: '+by)
+    assert.equal((await p.locator('.course-order p').textContent()).trim(),{
+      session:'Orbit uses the order you watched lessons, the time between visits and how long it has been since your last one. Each course keeps its own plan.',
+      timing:'Orbit uses the order you watched lessons and the time between visits. Each course keeps its own plan.',
+      sequence:'Orbit uses the order you watched lessons. Each course keeps its own plan.'}[by])
     await screen(p,'next-lessons-'+width)
     const saved=await p.evaluate(async()=> (await fetch('/api/view',{method:'POST',
       headers:{'Content-Type':'application/json'},

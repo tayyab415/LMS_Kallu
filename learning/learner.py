@@ -501,7 +501,7 @@ def dashboard(data, now=None, single=None):
                         "reason":reason(c,ctx,catalog=CATALOG) if cid in picks else "",
                         **({} if cid in COURSES else {"kind":"lecture","source":c["source"]}),
                         **path(data,c,ctx)})
-    order, scorer = nextstep.ranked(data, courses)
+    order, scorer = nextstep.ranked(data, courses, now)
     return {"name":data["name"],"sample":data["sample"],"signals":data["signals"],
             # Rows saved before personas existed: a sample row was always Asha.
             "persona":data.get("persona","asha" if data["sample"] else ""),

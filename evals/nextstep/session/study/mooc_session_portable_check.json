@@ -1,0 +1,10 @@
+{
+  "arm": "session",
+  "trees": 300,
+  "nodes": 37500,
+  "bytes": 1312884,
+  "lists": 400,
+  "scores": 9600,
+  "max_abs_difference": 0.0,
+  "lists_with_identical_order": 400
+}

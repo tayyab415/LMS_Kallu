@@ -456,6 +456,7 @@ export default {
 
   // Dashboard: why My courses is in this order
   "today.whyOrder": "Why this order?",
+  "today.order.session": "Orbit uses the order you watched lessons, the time between visits and how long it has been since your last one. Each course keeps its own plan.",
   "today.order.timing": "Orbit uses the order you watched lessons and the time between visits. Each course keeps its own plan.",
   "today.order.sequence": "Orbit uses the order you watched lessons. Each course keeps its own plan.",
   "today.order.manage": "Manage activity in your profile",

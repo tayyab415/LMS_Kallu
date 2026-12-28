@@ -3,8 +3,9 @@
 import json
 from functools import lru_cache
 from pathlib import Path
+from . import session
 from .sequence import Sequence
-from .pace import RANKERS
+from .pace import RANKERS, GroupPace
 
 
 @lru_cache(maxsize=1)
@@ -26,7 +27,27 @@ def _paced_model():
         return None
 
 
-def _timed_order(history, times, ready):
+@lru_cache(maxsize=1)
+def _session_model():
+    path = Path(__file__).resolve().parents[1] / "content" / "pace-session.json"
+    try:
+        model = json.loads(path.read_bytes())
+        if model["columns"] != session.ALL_COLUMNS or model["width"] < 1:
+            return None
+        return model["width"], model["trees"]
+    except (OSError, ValueError, KeyError, TypeError):
+        return None
+
+
+def _second(factory, now, last):
+    """The second-stage model, if it fits the first ranker and the clock can be trusted."""
+    if factory is not GroupPace or type(now) not in (int, float) or not last <= now < float("inf"):
+        return None
+    return _session_model()
+
+
+def _timed(history, times, ready, now=None):
+    """(order, "session" or "timing"), or None when the visits carry no usable clock."""
     # Historic records and the starter example have no clock. Never fabricate gaps.
     start = len(times)
     while start and type(times[start - 1]) is int:
@@ -40,22 +61,34 @@ def _timed_order(history, times, ready):
     if not model:
         return None
     factory, trees = model
-    stream = factory()
+    second = _second(factory, now, times[-1])
+    stream = session.Session() if second else factory()
     seen, past = [], []
     for item, timestamp in zip(visits, times[start:]):
         stream.update(seen, past, item, timestamp)
         seen.append(item)
         past.append(timestamp)
-    return stream.rank_visits(seen, past, ready, trees)
+    if second:
+        width, later = second
+        return session.rank_visits(stream, seen, past, ready, trees, later, int(now), width), "session"
+    return stream.rank_visits(seen, past, ready, trees), "timing"
 
 
-def shortlist(data, courses):
+def _timed_order(history, times, ready, now=None):
+    found = _timed(history, times, ready, now)
+    return found and found[0]
+
+
+def shortlist(data, courses, now=None):
     """Up to three enrolled course ids, in the order ranked() gives."""
-    return ranked(data, courses)[0]
+    return ranked(data, courses, now)[0]
 
 
-def ranked(data, courses):
-    """The order and what decided it: "timing" (gaps between visits) or "sequence" (their order alone).
+def ranked(data, courses, now=None):
+    """The order and what decided it.
+
+    "session": gaps between visits plus how long since the last one, which needs `now`.
+    "timing": gaps between visits. "sequence": their order alone.
 
     Keep the original order, ([], None), until there are two choices and some history.
     A single local profile supplies all transition counts. Repeated saves from a
@@ -77,9 +110,9 @@ def ranked(data, courses):
         times.append(event.get("when"))
     if len(set(history)) < 2 or not any(item in ready for item in history):
         return [], None
-    order = _timed_order(history, times, ready)
-    if order:
-        return [ready[item] for item in order[:3]], "timing"
+    timed = _timed(history, times, ready, now)
+    if timed and timed[0]:
+        return [ready[item] for item in timed[0][:3]], timed[1]
     trees = _trees()
     if not trees:
         return [], None

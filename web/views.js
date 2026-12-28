@@ -187,7 +187,7 @@ export function today(state) {
     <div class="overview">${feature(state,m)}${summary(m)}${dueNow(state,false,!live)}${liveClasses(state,!due)}</div>
     ${short.length?`<section class="collection">${head(t('nav.courses'),mainLink('courses',t('today.viewAll')))}
       ${ranked.length?`<details class="course-order"><summary>${t('today.whyOrder')}</summary>
-        <p>${t(state.nextCoursesBy==='timing'?'today.order.timing':'today.order.sequence')}</p>
+        <p>${t(['session','timing'].includes(state.nextCoursesBy)?'today.order.'+state.nextCoursesBy:'today.order.sequence')}</p>
         <a class="text-link" href="#profile">${t('today.order.manage')}</a></details>`:''}
       <div class="grid">${shown.map(c=>card(c)).join('')}</div></section>`:''}
     ${picks.length?`<section class="collection">${head(t(featured?'library.more':m.courses.length?'today.recommended':'common.exploreCourses'),mainLink('explore',t('today.browseAll')))}
