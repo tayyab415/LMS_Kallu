@@ -93,6 +93,13 @@ async function screenshots(browser) {
   await open(page,'#course/linalg')
   await page.locator('.course-credit').waitFor()
   await shot(page,'02-course-with-lecture-credit')
+  // The starter history has no clock. After three visits made here the order also uses the time away.
+  for (const [lesson,position] of [['prism',6],['contours',5],['phases',24]])
+    await post(page,'view',{lesson,position,ranges:[[position-4,position]]})
+  await page.reload({waitUntil:'networkidle'})
+  await open(page,'#today')
+  await page.locator('.course-order summary').click()
+  await shot(page,'15-why-this-order')
   if (real) {
     await playLecture(page,6)
     await shot(page,'03-lecture-playing')
@@ -114,6 +121,11 @@ async function screenshots(browser) {
   await page.locator('[data-item="phases.0.quiz"]').waitFor()
   await page.waitForFunction(()=>document.querySelector('video')?.readyState>=2)
   await shot(page,'07-teacher-question-review')
+  // A YouTube lecture has no local film: the panel credits the creator and links to the section.
+  await page.selectOption('#lesson','la-vectors')
+  await page.locator('[data-item="la-vectors.0.quiz"]').waitFor()
+  await page.locator('.source .lecture-by').waitFor()
+  await shot(page,'14-teacher-lecture-source')
   await schedule(page)
   await shot(page,'08-teacher-live-class',true)
   await attendance(page)

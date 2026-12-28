@@ -6,7 +6,7 @@ server started with ten simulated classmates (`--classmates 10`) and a staff cod
 | File | What it shows |
 | --- | --- |
 | `walkthrough.mp4` (1 min 57 s), `walkthrough.gif` (same, faster) | Learner dashboard and course order, a YouTube lecture playing inside Orbit, an explanation on pause, the Hindi page, then the teacher signing in, the class of 12, one student, rejecting a question, booking a live class, importing a Zoom attendance report, and the learner seeing that class. |
-| `01-learner-dashboard.png` | Dashboard with the course order and its reason open. |
+| `01-learner-dashboard.png` | Dashboard with the course order and its reason open. Retaken after the ranking change. |
 | `02-course-with-lecture-credit.png` | A lecture course with the creator's credit. |
 | `03-lecture-playing.png` | A lecture playing in the creator's own YouTube player, Orbit's controls under it. |
 | `04-lecture-explanation.png` | The explanation for a finished section. |
@@ -18,6 +18,8 @@ server started with ten simulated classmates (`--classmates 10`) and a staff cod
 | `10-teacher-class-hindi.png` | The teacher overview in Hindi. |
 | `11-learner-sees-live-class.png` | The booked class on the learner's dashboard. |
 | `12-learner-dashboard-hindi-phone.png`, `13-course-hindi-phone.png` | Hindi at 390 px. |
+| `15-why-this-order.png` | The dashboard after three visits in this session: the order now also uses how long the learner has been away, and says so. The starter history has no clock, so `01` shows the earlier sentence. |
+| `14-teacher-lecture-source.png` | Question review for a YouTube lecture: creator credit, section notes and a link to the section on YouTube. Added after the audit. |
 
 ## How it was made
 

@@ -8,7 +8,7 @@ Orbit now notes how long a learner has been away before it orders their courses.
 
 ## Show the dashboard
 
-Under **My courses**, open **Why this order?**. It says the order uses the lessons watched, the time between visits and how long it has been since the last one. Show how a learner can turn off personalisation and still follow the course plan.
+Watch a few seconds of three lessons across two courses first. The sample student's starter history has no clock, and Orbit does not invent one. Then, under **My courses**, open **Why this order?**. It says the order uses the lessons watched, the time between visits and how long it has been since the last one. Show how a learner can turn off personalisation and still follow the course plan.
 
 ## How to read the numbers
 
