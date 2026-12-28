@@ -403,6 +403,7 @@ export default {
   "error.code.session_missing": "नया सत्र शुरू करने के लिए यह पेज रीफ़्रेश करें।",
   "error.code.item_withdrawn": "आपके शिक्षक ने यह सवाल बदल दिया है। नई जाँच शुरू करें।",
   "error.code.persona_changed": "किसी दूसरे टैब में विद्यार्थी बदल दिया गया। अब यह पेज मौजूदा विद्यार्थी दिखा रहा है।",
+  "error.code.samples_changed": "किसी दूसरे टैब में कुछ सेव हुआ, इसलिए कुछ भी वापस नहीं लाया गया। उसे देखकर दोबारा वापस लाएँ।",
   "error.code.local_address": "Orbit को उसके लोकल पते पर खोलें।",
   "error.code.original_tab": "यह पाठ उसी टैब में खोलें जिसमें आपने इसे शुरू किया था।",
   "error.code.unreadable": "अनुरोध पढ़ा नहीं जा सका।",

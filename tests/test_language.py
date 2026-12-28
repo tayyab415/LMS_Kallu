@@ -5,7 +5,7 @@ import tempfile
 import unittest
 from unittest.mock import patch
 
-from learning import clips, learner, materials
+from learning import clips, learner, materials, teacher
 from learning.materials import BANK, FEEDBACK, LATER, RECHECKS
 from learning.server import create_app
 
@@ -38,6 +38,10 @@ class Language(unittest.TestCase):
             (self.sidecars/(name+".hi.json")).write_text(json.dumps(value),encoding="utf-8")
         materials.load_hindi(self.sidecars)
         self.addCleanup(materials.load_hindi)
+        # These translations count as checked against the English they stand for.
+        checked=patch.object(teacher,"TRANSLATED",teacher.translations())
+        checked.start()
+        self.addCleanup(checked.stop)
         self.now=1_800_000_000
         self.app=create_app(self.home/"store",clock=lambda:self.now,finder=None)
         self.c=self.app.test_client()

@@ -402,6 +402,25 @@ async function batches(browser){
   assert.deepEqual([sent.length,sent.at(-1),playing.at(-1)],[10,[],true])
   await pause(11)
   assert.deepEqual([sent.length,sent.at(-1),playing.at(-1)],[11,[],false])
+  // A long replay is saved while it is still playing. That save does not end the playing: the
+  // pause after it has no new stretch either, and still says the lesson played since.
+  await page.evaluate(()=>{window.__video.paused=false;window.__video.dispatchEvent(new Event('play'))})
+  for(let i=0;i<80&&sent.length<12;i++)await sleep(100)   // the save made every five seconds of play
+  assert.deepEqual([sent.length,sent.at(-1),playing.at(-1)],[12,[],true])
+  await page.evaluate(()=>{window.__video.paused=true})
+  await pause(13)
+  assert.deepEqual([sent.length,sent.at(-1),playing.at(-1)],[13,[],true])
+  await pause(14)
+  assert.deepEqual([sent.length,sent.at(-1),playing.at(-1)],[14,[],false])
+  // Every part of a long save says the same, and what a failed save said is said again.
+  await page.evaluate(()=>{
+    for(let i=0;i<150;i++)window.__stretches.push([553+i/4,553.1+i/4])
+    window.__video.dispatchEvent(new Event('play'))
+  })
+  failNext=true
+  await pause(15)
+  await pause(17)
+  assert.deepEqual([sent.slice(14).map(r=>r.length),playing.slice(14)],[[100,100,50],[true,true,true]])
   step(`230 played stretches reach the server in saves of 100, 100 and 30 after a failed save (${saved.seconds}s counted)`)
   await page.context().close()
 }

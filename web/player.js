@@ -209,13 +209,16 @@ export function mountPlayer(root,state,id,autoplay,updateState,section=null,star
     },[])
   }
   function packet() {
+    // Played since the last save, or playing now. A film that plays on past this save has
+    // played since it too, so the next save says so even if it finds the film paused.
     const active=playing || !video.paused
-    playing=false
+    playing=!video.paused
     return {lesson:id,position:Math.min(video.currentTime || 0,length),ranges:unsaved().slice(0,BATCH),events:pending.splice(0),playing:active}
   }
   function save() {
     if(!video.readyState || saveBlocked || video.error)return sending
     let batch=packet()
+    const active=batch.playing
     sending=sending.then(async()=>{
       // After many pauses or seeks there are more stretches than one save takes. The rest follow
       // in further saves, and a stretch stays unsaved until the server has answered for it.
@@ -233,12 +236,14 @@ export function mountPlayer(root,state,id,autoplay,updateState,section=null,star
         if(batch.ranges.length<BATCH)break
         const rest=unsaved().slice(0,BATCH)
         if(!rest.length)break
-        batch={lesson:id,position:batch.position,ranges:rest,events:[]}
+        batch={lesson:id,position:batch.position,ranges:rest,events:[],playing:batch.playing}
       }
       if(signal.aborted)return
       refresh()
       if(external)updateTime(at)   // a section may have just been finished
     }).catch(err=>{
+      // The server has not heard that the lesson played. The next save says so.
+      if(active)playing=true
       if(signal.aborted)return
       if(err.status>=400 && err.status<500 && err.status!==429){
         saveBlocked=true

@@ -38,6 +38,7 @@ def find(index, key):
 
 NO_PRACTICE = "There's no practice for this part yet."
 STALE = "The student was changed in another tab. Reload to continue."
+CHANGED = "Something was saved in another tab. Nothing was restored."
 
 
 def language(data):
@@ -151,6 +152,8 @@ def create_app(storage=None, engine=None, *, clock=time.time, finder=None, teach
         view["sessions"] = sessions([c["id"] for c in view["courses"] if c["enrolled"]])
         base = g.token.split("~")[0]
         for p in view["personas"]:
+            # Which of the two this page is, also after "Start fresh" has taken the sample away.
+            p["here"] = row(base, p["id"]) == g.token
             saved = records.get(row(base, p["id"]))
             if saved:
                 # The language that student uses, and whether "Start fresh" has replaced them.
@@ -364,15 +367,16 @@ def create_app(storage=None, engine=None, *, clock=time.time, finder=None, teach
             def fresh(found):
                 # Runs once the write lock is held. No other write can land after that.
                 own = found[g.token] if g.token in found else records.get(g.token)
-                require(own is not None and shown == marker(g.token, own)
-                        and all((data and version(token, data)) == was[rows[token]]
-                                for token, data in found.items()),
-                        STALE, "persona_changed", 409)
+                require(own is not None and shown == marker(g.token, own), STALE, "persona_changed", 409)
+                require(all((data and version(token, data)) == was[rows[token]] for token, data in found.items()),
+                        CHANGED, "samples_changed", 409)
             records.replace({token: dict(learner.new_record(student), epoch=secrets.token_urlsafe(12))
                              for token, student in rows.items()}, fresh)
-        elif records.get(target) is None:
-            with records.edit(target, create=True, sample=chosen):
-                pass
+        elif target != g.token:
+            # A switch is saved on the student it goes to. A restore that read what is saved before
+            # the switch then names an older record, and is refused even if it was already on its way.
+            with records.edit(target, create=records.get(target) is None, sample=chosen) as data:
+                data["switches"] = data.get("switches", 0) + 1
         g.token = target
         g.issue = True
         return jsonify(dashboard(records.get(target)))

@@ -436,6 +436,7 @@ export default {
   "error.code.session_missing": "Refresh this page to start a new session.",
   "error.code.item_withdrawn": "Your teacher has changed this question. Start a new check.",
   "error.code.persona_changed": "The student was changed in another tab. This page now shows the current one.",
+  "error.code.samples_changed": "Something was saved in another tab, so nothing was restored. Check it and restore again.",
   "error.code.local_address": "Open Orbit at its local address.",
   "error.code.original_tab": "Open this lesson in the original tab.",
   "error.code.unreadable": "The request could not be read.",

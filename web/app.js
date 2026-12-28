@@ -250,31 +250,7 @@ document.addEventListener('click', ev=>{
   const d=b.dataset
   if('personas' in d)personaMenu($('#persona-menu').hidden)
   if('persona' in d)busy(b,()=>switchTo('persona',{id:d.persona},()=>t('nav.nowViewing',{name:state.name || t('nav.learner')})))
-  if('restoreSamples' in d) {
-    personaMenu(false)
-    const dlg=modal(`${modalTitle(t('samples.title'))}
-      <p class="dialog-intro">${t('samples.text')}</p>
-      <div class="row-between"><button class="button soft" data-close>${t('common.cancel')}</button>
-      <button class="button primary" data-confirm>${t('samples.confirm')}</button></div>`)
-    const confirm=$('[data-confirm]',dlg)
-    confirm.onclick=()=>busy(confirm,async()=>{
-      // The tab ends on the student on screen, or the one started fresh.
-      const here=state.persona || state.personas.find(p=>!p.sample)?.id
-      const ids=state.personas.map(p=>p.id).sort((a,b)=>(a===here)-(b===here))
-      const previous=player
-      player=null
-      if(previous)await previous.dispose()
-      // One call restores every student or none. It names what is saved for each, as read just
-      // now, so a change saved in another tab after this point is refused instead of being wiped.
-      state=await api('state')
-      state=await api('persona',{id:ids.at(-1),restore:true,
-        was:Object.fromEntries(state.personas.map(p=>[p.id,p.version ?? null]))})
-      showing(state.shown)
-      dismiss()
-      navigate('#today')
-      toast(t('samples.done'))
-    })
-  }
+  if('restoreSamples' in d){personaMenu(false);restoreSamples()}
   if('join' in d)joinDialog(state.sessions.find(s=>s.id===d.join))
   if('lang' in d && d.lang!==state.lang)busy(b,()=>switchTo('language',{lang:d.lang}))
   if('play' in d && !ev.ctrlKey && !ev.metaKey) playSoon=true
@@ -325,11 +301,60 @@ document.addEventListener('keydown',ev=>{
     if(!document.fullscreenElement)search()
   }
 })
-// Another tab switched student: show the one the server now has, and say why.
-window.addEventListener('orbit:persona',async()=>{
+// Something changed in another tab: show what the server now has, and say why.
+async function caughtUp(why) {
   state=null
   await render()
-  toast(t('error.code.persona_changed'))
-})
+  // In the language of the student now on screen.
+  toast(t(why))
+}
+window.addEventListener('orbit:persona',()=>caughtUp('error.code.persona_changed'))
+
+// Restoring replaces what is saved for every student, so the dialog settles what that is before
+// it can be confirmed: the film's last save is finished, then the page reads what is saved for
+// each student. Confirm sends exactly what was read. Anything saved in any tab after the read,
+// before or after the click, makes the server refuse, and the learner is asked again.
+function restoreSamples() {
+  const film=player, before=state.shown, opened=turn
+  let seen, restored=false
+  player=null
+  const dlg=modal(`${modalTitle(t('samples.title'))}
+    <p class="dialog-intro">${t('samples.text')}</p>
+    <div class="row-between"><button class="button soft" data-close>${t('common.cancel')}</button>
+    <button class="button primary" data-confirm disabled aria-busy="true">${t('samples.confirm')}</button></div>`,'',async()=>{
+    // Closed without restoring, and no other page has been drawn since: the film comes back.
+    if(restored || !film || turn!==opened)return
+    await reading
+    if(turn===opened)render()
+  })
+  const confirm=$('[data-confirm]',dlg)
+  const reading=(async()=>{
+    try {
+      if(film)await film.dispose()
+      const read=await api('state')
+      if(turn!==opened)return
+      // Another tab moved this browser to its other student: this page is behind.
+      if(read.shown!==before)return caughtUp('error.code.persona_changed')
+      state=seen=read
+      confirm.disabled=false
+      confirm.removeAttribute('aria-busy')
+    } catch(err){if(turn===opened)toast(err.message)}
+  })()
+  confirm.onclick=()=>busy(confirm,async()=>{
+    try {
+      // The tab ends on the student it is showing, also when that one was started fresh.
+      state=await api('persona',{id:seen.personas.find(p=>p.here).id,restore:true,
+        was:Object.fromEntries(seen.personas.map(p=>[p.id,p.version ?? null]))})
+    } catch(err){
+      if(err.code!=='samples_changed')throw err
+      return caughtUp('error.code.samples_changed')
+    }
+    restored=true
+    showing(state.shown)
+    dismiss()
+    navigate('#today')
+    toast(t('samples.done'))
+  })
+}
 window.addEventListener('hashchange',render)
 render()

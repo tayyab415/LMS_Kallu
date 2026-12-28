@@ -75,26 +75,28 @@ def columns(provider, row):
     return where if where["name"] is not None and where["minutes"] is not None else None
 
 
+# The headings of a Teams attendance report, as its English export writes them.
+SECTIONS = {"summary", "participants", "in-meeting activities"}
+
+
 def table_end(rows, start):
     """Teams puts an activities table after the participants, under its own heading and header row.
 
-    A numbered line ends the participants when a header row follows it, or when it is the last
-    line and carries the number after the participants' own heading ("3." after "2. Participants").
-    Any other numbered line is a person: a participant can be named "1. Ravi", and a row with no
-    duration is one cell wide too, even as the last row.
+    A line with one cell ends the participants when a header row follows it, or when it is the
+    last line and is one of the report's own headings, numbered or not ("3. In-Meeting Activities").
+    Any other such line is a person: a participant can be named "3. Ajay", and a row with no
+    duration is one cell wide too. A number cannot tell the two apart. So a heading this app does
+    not know, left last with nothing under it, is listed as a person no student matches, where the
+    teacher sees it, instead of a person being dropped unseen.
     """
     last = start
     alone = lambda i: sum(bool(c.strip()) for c in rows[i]) == 1
-    number = lambda i: alone(i) and re.match(r"\s*(\d+)\.\s", rows[i][0])
-    above = next((i for i in range(start - 1, -1, -1) if any(c.strip() for c in rows[i])), None)
-    heading = int(number(above).group(1)) if above is not None and number(above) else None
+    heading = lambda i: alone(i) and re.sub(r"^\d+\.\s+", "", next(c for c in rows[i] if c.strip()).strip()).casefold() in SECTIONS
     filled = [i for i in range(start + 1, len(rows)) if any(c.strip() for c in rows[i])]
-    for at, i in enumerate(filled):
+    for i in filled:
         if columns("teams", rows[i]):
             return last if last > start and alone(last) else i
-        follows = filled[at + 1] if at + 1 < len(filled) else None
-        if number(i) and (columns("teams", rows[follows]) if follows is not None
-                          else heading is not None and int(number(i).group(1)) == heading + 1):
+        if i == filled[-1] and heading(i):
             return i
         last = i
     return len(rows)

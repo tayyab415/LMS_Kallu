@@ -66,6 +66,47 @@ def before_quotes(item):
 SHIPPED = json.loads((ROOT / "content" / "reviewed.json").read_text())
 
 
+def pairing(*parts):
+    return hashlib.sha256(json.dumps(parts, ensure_ascii=False, sort_keys=True).encode()).hexdigest()[:16]
+
+
+def translation(name, key, source):
+    """Names one translated item together with the English it stands for. None without both."""
+    hindi = materials.HI[name].get(key)
+    return None if hindi is None or source is None else pairing(fingerprint(source), hindi)
+
+
+def translated_notes(key, variant, source):
+    """The same for the notes on one question's wrong choices."""
+    try:
+        return source and pairing(fingerprint(source), FEEDBACK[key][variant], materials.HI["feedback"][key][variant])
+    except (LookupError, TypeError):
+        return None
+
+
+def translations():
+    """Every translation loaded now, each named together with its English."""
+    made, found = Content(None), {}
+    for name, kind in NAMES.items():
+        for key in materials.HI[name]:
+            mark = translation(name, key, made.source(key if kind is None else key.rpartition(".")[0] + "." + kind))
+            if mark:
+                found[f"{name}/{key}"] = mark
+    for key in materials.HI["feedback"]:
+        for variant, kind in enumerate(("quiz", "recheck")):
+            mark = translated_notes(key, variant, made.source(key.rpartition(".")[0] + "." + kind))
+            if mark:
+                found[f"feedback/{key}/{variant}"] = mark
+    return found
+
+
+# A translation is read by position: the English answer number picks the Hindi choice, and a note
+# belongs to the choice with its number. So each one counts only as the pair that was checked:
+# this English item with this translation. Rebuild either side and the item is served in English
+# until the translation has been checked against it and this list written again.
+TRANSLATED = json.loads((ROOT / "content" / "translated.json").read_text())
+
+
 def attempt_key(a):
     """The item an answer was given to. Entry questions belong to the lesson, not to a bank."""
     kind = {"practice": "recheck" if a.get("variant") == 1 else "quiz", "later": "review"}.get(a["kind"])
@@ -162,7 +203,8 @@ class Content:
         """(what a learner is served, its stamp): approved only, in one language, from one read.
 
         A teacher's edit is written in English, so an edited item is served whole in English
-        instead of mixing the edit into a translation it no longer matches. "lang" says which,
+        instead of mixing the edit into a translation it no longer matches. So is an item whose
+        translation is not the one checked against this English (see TRANSLATED). "lang" says which,
         and "edited" says whether an edit is the reason. The stamp names the approved wording
         that was read, so a later rejection or edit can be told apart from it.
         """
@@ -170,7 +212,8 @@ class Content:
         found = self.look(mine)
         require(found and found[1] == "approved", NO_PRACTICE, "no_practice")
         stamp = fingerprint(found[0])
-        if found[2] or lang != "hi" or key not in materials.HI[name]:
+        if (found[2] or lang != "hi"
+                or TRANSLATED.get(f"{name}/{key}", "") != translation(name, key, self.source(mine))):
             return {**found[0], "lang": "en", "edited": bool(found[2])}, stamp
         return {**materials.item(name, key, self.source(mine), lang), "lang": "hi", "edited": False}, stamp
 
@@ -182,7 +225,10 @@ class Content:
         found = self.look(f"{lid}.{topic}." + ("recheck" if variant == 1 else "quiz"))
         if f"{lid}.{topic}.quiz" not in FEEDBACK or found and "choices" in found[2]:
             return None
-        return materials.note(lid, topic, variant, choice, "en" if found and found[2] else lang)
+        key = f"{lid}.{topic}.quiz"
+        checked = TRANSLATED.get(f"feedback/{key}/{variant}", "") == translated_notes(
+            key, variant, self.source(f"{lid}.{topic}." + ("recheck" if variant == 1 else "quiz")))
+        return materials.note(lid, topic, variant, choice, lang if checked and not (found and found[2]) else "en")
 
     def decide(self, key, action, changes, reason, now):
         """Apply one decision. The read and the write share a transaction, so two decisions made

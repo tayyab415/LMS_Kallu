@@ -74,6 +74,8 @@ When `.local/lectures/pack.json` exists, the server prints `Lecture library: N l
 
 A teacher's decision holds for the exact question, choices, answer, explanation and source quote it was made on. Change any of them afterwards and the item is a draft again, a shipped question included. A shipped question no teacher has decided on is served as shipped. Decisions saved before quotes were covered are carried over only for the shipped questions, against [the frozen list](content/reviewed.json) of what shipped then. For a lecture pack, an earlier approval comes back as a draft with the teacher's wording kept, and an earlier rejection stays.
 
+A Hindi question is read by position against its English one: the English answer number picks the Hindi choice. So a translation is served only as the exact pair on [the list of checked translations](content/translated.json). If the English item or its translation is rebuilt, that item is served in English until the translation has been checked against it (same order of choices, same answer, each note under its choice) and `python3 scripts/translated.py` has written the list again.
+
 The lecture videos and transcripts are licensed CC BY-NC-SA 4.0. They stay in the gitignored `.local/` folder, each lesson shows its credit, and they are for the local demo only: never in the repository and never in pitch material.
 
 ## What runs where

@@ -311,6 +311,8 @@ class Profiles(unittest.TestCase):
         # Each student with a saved row carries a mark of everything saved for them.
         for p in state["personas"]:
             self.assertRegex(p.pop("version",""),r"^([0-9a-f]{16})?$")
+        # And the list says which of the two this page is.
+        self.assertEqual([True,False],[p.pop("here") for p in state["personas"]])
         # It also carries the mark a tab sends back to prove which student it is showing.
         self.assertRegex(state.pop("shown"),r"^[0-9a-f]{16}$")
         expected=dict(learner.dashboard(Records(self.home).get(self.token),self.now),sessions=[])

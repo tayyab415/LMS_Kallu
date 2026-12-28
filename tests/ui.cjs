@@ -545,6 +545,136 @@ async function otherTab(browser){
     await restore(page,'ravi')
     assert.equal((await state(page)).name,'Ravi')
     step('A save made in another tab while samples are being restored refuses the restore and is kept')
+    // The dialog reads what it will replace before it can be confirmed.
+    await page.reload()   // the restore just above was made outside the page
+    await wait(page,'[data-personas]')
+    const confirm=page.locator('#dialog [data-confirm]')
+    let read
+    const reading=new Promise(done=>{read=done})
+    await page.route('**/api/state',async route=>{await reading;await route.continue()})
+    await page.click('[data-personas]')
+    await page.click('[data-restore-samples]')
+    await wait(page,'#dialog [data-confirm]')
+    assert.deepEqual([await confirm.isDisabled(),await confirm.getAttribute('aria-busy')],[true,'true'])
+    read()
+    await page.waitForFunction(()=>!document.querySelector('#dialog [data-confirm]').disabled)
+    await page.unroute('**/api/state')
+    assert.equal(await confirm.getAttribute('aria-busy'),null)
+    // Saved in another tab after that read and before the click: Confirm sends what was read, so
+    // the restore is refused, the save is kept and the learner is asked again.
+    await otherSave(page,'Saved before the click')
+    const refusal=page.waitForResponse(r=>r.url().endsWith('/api/persona'))
+    await confirm.click()
+    const refused=await refusal
+    assert.deepEqual([refused.status(),(await refused.json()).code],[409,'samples_changed'])
+    await page.waitForFunction(()=>!document.querySelector('#dialog').open)
+    await page.waitForFunction(async()=>document.querySelector('#toast').textContent===
+      (await import('/assets/i18n.js')).t('error.code.samples_changed'))
+    s=await state(page)
+    assert.deepEqual([s.persona,s.name],['ravi','Saved before the click'])
+    await page.click('[data-personas]')
+    await page.click('[data-restore-samples]')
+    await confirm.click()
+    await page.waitForFunction(async()=>(await (await fetch('/api/state')).json()).name==='Ravi')
+    step('Restore reads what it replaces before Confirm works. A later save refuses it and asks again')
+    // Both students started fresh: the restore still ends on the one on screen.
+    for(const id of ['asha','ravi']){
+      if((await state(page)).personas.find(p=>p.here).id!==id){
+        await page.click('[data-personas]')
+        await page.click(`[data-persona="${id}"]`)
+        await page.waitForFunction(async id=>(await (await fetch('/api/state')).json()).personas.find(p=>p.here).id===id,id)
+      }
+      await page.goto(local('#profile'))
+      await page.click('[data-reset]')
+      await page.click('[data-confirm]')
+      await wait(page,'.feature')
+    }
+    s=await state(page)
+    assert.deepEqual([s.persona,s.personas.map(p=>p.sample),s.personas.find(p=>p.here).id],['',[false,false],'ravi'])
+    await page.click('[data-personas]')
+    await page.click('[data-restore-samples]')
+    await confirm.click()
+    await page.waitForFunction(()=>/Ravi/.test(document.querySelector('h1')?.textContent))
+    s=await state(page)
+    assert.deepEqual([s.persona,s.name,s.personas.map(p=>p.sample)],['ravi','Ravi',[true,true]])
+    step('With both students started fresh, restore ends on the one on screen')
+  }finally{await page.close()}
+}
+
+// A change another tab of this browser saves for the student on screen.
+const otherSave=(page,name)=>page.evaluate(async name=>{
+  const shown=(await (await fetch('/api/state')).json()).shown
+  const r=await fetch('/api/profile',{method:'POST',headers:{'Content-Type':'application/json','X-Orbit-Shown':shown},
+    body:JSON.stringify({name,signals:true,interests:[]})})
+  if(!r.ok)throw Error('profile '+r.status)
+},name)
+
+async function restoreOverFilm(browser){
+  const page=await browser.newPage({viewport:{width:1280,height:900},reducedMotion:'reduce'})
+  page.setDefaultTimeout(patience||6000)
+  page.on('pageerror',err=>errors.push(err.message))
+  const saves=[]
+  page.on('request',r=>{if(r.url().endsWith('/api/view')||r.url().endsWith('/api/state'))saves.push(r.url().split('/').at(-1))})
+  try{
+    await page.goto(local('#watch/phases'))
+    await movie(page)
+    await position(page,13)
+    await press(page,'ArrowRight')
+    await position(page,18)
+    await page.waitForFunction(()=>!document.querySelector('#film').seeking)
+    await page.waitForLoadState('networkidle')
+    // The film's last save goes first. Until it is answered and the page has read what is saved,
+    // there is nothing to confirm.
+    let letGo
+    const held=new Promise(done=>{letGo=done})
+    await page.route('**/api/view',async route=>{await held;await route.continue()})
+    saves.length=0
+    await page.click('[data-personas]')
+    const lastSave=page.waitForRequest(r=>r.url().endsWith('/api/view'))
+    await page.click('[data-restore-samples]')
+    const confirm=page.locator('#dialog [data-confirm]')
+    await wait(page,'#dialog [data-confirm]')
+    await lastSave
+    assert.equal(await confirm.isDisabled(),true)
+    assert.deepEqual(saves,['view'])
+    letGo()
+    await page.waitForFunction(()=>!document.querySelector('#dialog [data-confirm]').disabled)
+    await page.unroute('**/api/view')
+    assert.deepEqual(saves,['view','state'])
+    // Cancel: nothing is restored and the film is back where it was, ready to play on.
+    await page.click('#dialog .button[data-close]')
+    await movie(page)
+    await position(page,18)
+    let s=await state(page)
+    assert.deepEqual(s.personas.map(p=>p.sample),[true,true])
+    await page.locator('#film').evaluate(v=>v.play())
+    await page.waitForFunction(()=>document.querySelector('#film').currentTime>19.5)
+    await page.locator('#film').evaluate(v=>v.pause())
+    await page.waitForFunction(async()=>(await (await fetch('/api/state')).json()).courses.flatMap(c=>c.lessons).find(l=>l.id==='phases').position>19.5)
+    step('Cancelling the restore dialog brings the film back where it was, and it plays on and saves')
+    // With the film open again: a save from another tab after the dialog has read refuses the
+    // restore. The save is kept and the film comes back. Asked again, the restore goes through.
+    await page.waitForLoadState('networkidle')
+    await page.click('[data-personas]')
+    await page.click('[data-restore-samples]')
+    await page.waitForFunction(()=>!document.querySelector('#dialog [data-confirm]').disabled)
+    await otherSave(page,'Saved while the dialog was open')
+    const refusal=page.waitForResponse(r=>r.url().endsWith('/api/persona'))
+    await confirm.click()
+    assert.equal((await refusal).status(),409)
+    await page.waitForFunction(()=>!document.querySelector('#dialog').open)
+    await movie(page)
+    s=await state(page)
+    assert.equal(s.name,'Saved while the dialog was open')
+    assert.ok(s.courses.flatMap(c=>c.lessons).find(l=>l.id==='phases').position>19.5)
+    await page.waitForLoadState('networkidle')
+    await page.click('[data-personas]')
+    await page.click('[data-restore-samples]')
+    await confirm.click()
+    await page.waitForFunction(()=>/Welcome back, Asha/.test(document.querySelector('h1')?.textContent))
+    s=await state(page)
+    assert.deepEqual([s.name,s.courses.flatMap(c=>c.lessons).find(l=>l.id==='phases').position],['Asha',13])
+    step('With a film open, a save from another tab after the dialog read refuses the restore; asked again it goes through')
   }finally{await page.close()}
 }
 
@@ -1052,6 +1182,7 @@ async function changedQuestion(browser){
     await hindi(browser)
     await liveClass(browser)
     await otherTab(browser)
+    await restoreOverFilm(browser)
     await recovery(browser)
     await unavailableExtras(browser)
     await mobile(browser)

@@ -363,8 +363,9 @@ class Fixes(unittest.TestCase):
         back = self.restore("ravi")
         self.assertEqual(("ravi", "Ravi", "hi", True), tuple(back[k] for k in ("persona", "name", "lang", "sample")))
         self.assertEqual(seeded["courses"], back["courses"])
-        self.assertEqual([dict(id="asha", name="Asha", lang="en", sample=True),
-                          dict(id="ravi", name="Ravi", lang="hi", sample=True)],
+        # Both are samples again, and the page is still the student it restored from.
+        self.assertEqual([dict(id="asha", name="Asha", lang="en", sample=True, here=False),
+                          dict(id="ravi", name="Ravi", lang="hi", sample=True, here=True)],
                          [{k: v for k, v in p.items() if k != "version"} for p in back["personas"]])
         # A restore that does not say what it replaces is refused.
         self.post("persona", 400, id="ravi", restore=True)

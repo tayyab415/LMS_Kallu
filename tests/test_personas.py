@@ -72,8 +72,9 @@ class Personas(unittest.TestCase):
         self.assertEqual(("Asha","asha","en"),(first["name"],first["persona"],first["lang"]))
         # A student with a saved row also carries a mark of everything saved for them.
         self.assertRegex(first["personas"][0].pop("version"),r"^[0-9a-f]{16}$")
-        self.assertEqual([{"id":"asha","name":"Asha","lang":"en","sample":True},
-                          {"id":"ravi","name":"Ravi","lang":"hi","sample":True}],first["personas"])
+        # The list also says which of the two this page is.
+        self.assertEqual([{"id":"asha","name":"Asha","lang":"en","sample":True,"here":True},
+                          {"id":"ravi","name":"Ravi","lang":"hi","sample":True,"here":False}],first["personas"])
         for bad in ({},{"id":"nobody"},{"id":1},{"id":["ravi"]}):
             self.post("persona",400,**bad)
         self.assertEqual(base,self.token())

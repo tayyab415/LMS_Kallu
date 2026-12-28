@@ -13,7 +13,7 @@ import time
 import unittest
 from unittest import mock
 
-from learning import learner, live, nextstep, teacher
+from learning import learner, live, materials, nextstep, teacher
 from learning.materials import BANK
 from learning.server import COOKIE, create_app
 
@@ -306,9 +306,12 @@ class Audit(unittest.TestCase):
         old, was = self.get("state")["shown"], dict(asha=self.version("asha"))
         self.post("reset", confirm=True)
         cleared = self.record()
-        for stale in (dict(shown=old), dict(was=was), dict(shown=old, was=was)):
+        # A page showing another record is told so. A page showing this one, with an older
+        # reading of what is saved, is told that something was saved since.
+        for stale, code in ((dict(shown=old), "persona_changed"), (dict(was=was), "samples_changed"),
+                            (dict(shown=old, was=was), "persona_changed")):
             refused = self.restore("asha", 409, **stale)
-            self.assertEqual("persona_changed", refused["code"])
+            self.assertEqual(code, refused["code"])
             self.assertEqual(cleared, self.record())
         # Nor does a restore that leaves out what it replaces, or which student is on screen.
         now = self.get("state")["shown"]
@@ -356,8 +359,9 @@ class Audit(unittest.TestCase):
         # The page restores both students in one request. Whatever lands in another tab after it
         # read them, on either student, refuses the whole of it: neither record is replaced.
         replace = self.records.replace
-        for change, names in ((fresh_start, ("Asha", "Keep this")), (a_save, ("Asha", "Just saved")),
-                              (her_save, ("Hers, just saved", "Just saved"))):
+        for change, names, code in ((fresh_start, ("Asha", "Keep this"), "persona_changed"),
+                                    (a_save, ("Asha", "Just saved"), "samples_changed"),
+                                    (her_save, ("Hers, just saved", "Just saved"), "samples_changed")):
             with self.subTest(change=change.__name__):
                 shown = self.get("state")["shown"]
                 was = dict(asha=self.version("asha"), ravi=self.version("ravi"))
@@ -369,7 +373,7 @@ class Audit(unittest.TestCase):
                 self.records.replace = racing
                 refused = self.restore("asha", 409, shown, was)
                 self.records.replace = replace
-                self.assertEqual("persona_changed", refused["code"])
+                self.assertEqual(code, refused["code"])
                 self.assertEqual(names, (self.records.get(asha)["name"], self.records.get(ravi)["name"]))
         # Any save changes the mark, so the page reads it again just before it asks.
         self.assertNotEqual(was, dict(asha=self.version("asha"), ravi=self.version("ravi")))
@@ -668,9 +672,14 @@ class Audit(unittest.TestCase):
         self.assertNotIn("example.org", json.dumps(people))
         # The next section's heading still ends the table, with or without anything under it.
         self.assertEqual(3, len(live.parse("teams", head + rows + "3. In-Meeting Activities\n")))
-        # Only the participants' own heading says which number comes next.
-        mixed = "1. Summary\nMeeting duration,5\nParticipants\nName,Duration\nAsha,10\n2. Ajay\n"
-        self.assertEqual(["Asha", "2. Ajay"], [p["name"] for p in live.parse("teams", mixed)])
+        # A number does not make a last line a heading, whatever number the participants' own heading has.
+        names = lambda text: [p["name"] for p in live.parse("teams", text)]
+        self.assertEqual(["Asha", "2. Ajay"], names("1. Summary\nMeeting duration,5\nParticipants\nName,Duration\nAsha,10\n2. Ajay\n"))
+        self.assertEqual(["Asha", "3. Ajay"], names("1. Summary\n\n2. Participants\nName,Duration\nAsha,10\n3. Ajay\n"))
+        # The report's own heading does, numbered or not, under a numbered heading or not.
+        for last in ("3. In-Meeting Activities", "In-Meeting Activities", " 3.  in-meeting activities ,"):
+            for own in ("2. Participants", "Participants"):
+                self.assertEqual(["Asha"], names(f"1. Summary\n\n{own}\nName,Duration\nAsha,10\n{last}\n"), (own, last))
 
     def test_a_numbered_name_does_not_end_the_teams_table(self):
         head = "1. Summary\nMeeting title,Class\n\n2. Participants\nName,First Join,Last Leave,In-Meeting Duration\n"
@@ -754,6 +763,91 @@ class Audit(unittest.TestCase):
         self.assertEqual(visits, len(self.record()["activity"]))
         self.get("state")
         self.assertEqual(500, seen[-1][2] - seen[-1][1][-1])
+
+    # Fifth audit: a switch is saved, so a restore already on its way when it lands is refused.
+    def test_a_switch_made_while_a_restore_is_on_its_way_refuses_it(self):
+        self.ravi()
+        replace = self.records.replace
+        base = self.token().split("~")[0]
+        keys = dict(asha=base, ravi=base + "~ravi")
+        for here, there in (("ravi", "asha"), ("asha", "ravi")):
+            with self.subTest(here=here):
+                self.post("persona", id=here)
+                self.post("profile", name="Worked as " + here, signals=True, interests=[])
+                shown = self.get("state")["shown"]
+                was = dict(asha=self.version("asha"), ravi=self.version("ravi"))
+                other, answers = self.app.test_client(), []
+                other.set_cookie(COOKIE, self.token())
+
+                def racing(fresh, guard):
+                    # The restore has read its cookie and holds no lock yet. Another tab switches.
+                    self.records.replace = replace
+                    switch = threading.Thread(target=lambda: answers.append(
+                        other.post("/api/persona", json=dict(id=there)).status_code))
+                    switch.start()
+                    switch.join()
+                    return replace(fresh, guard)
+                self.records.replace = racing
+                refused = self.restore(here, 409, shown, was)
+                self.records.replace = replace
+                self.assertEqual(("samples_changed", [200]), (refused["code"], answers))
+                self.assertEqual("Worked as " + here, self.records.get(keys[here])["name"])
+                # The browser is on the student the other tab chose, and nothing was restored.
+                self.assertEqual(keys[there], other.get_cookie(COOKIE).value)
+                self.assertNotEqual(was[there], self.version(there))
+        self.assertEqual(["Worked as asha", "Worked as ravi"], [self.records.get(k)["name"] for k in keys.values()])
+
+    # Fifth audit: the page knows which student it is, also once both were started fresh.
+    def test_a_restore_ends_on_the_student_on_screen_after_both_were_started_fresh(self):
+        self.post("reset", confirm=True)
+        self.post("persona", id="ravi")
+        self.post("reset", confirm=True)
+        state = self.get("state")
+        self.assertEqual(("", [False, False], [False, True]),
+                         (state["persona"], [p["sample"] for p in state["personas"]],
+                          [p["here"] for p in state["personas"]]))
+        here = next(p["id"] for p in state["personas"] if p["here"])
+        back = self.restore(here, was={p["id"]: p["version"] for p in state["personas"]})
+        self.assertEqual(("ravi", "Ravi", [True, True], [False, True]),
+                         (back["persona"], back["name"], [p["sample"] for p in back["personas"]],
+                          [p["here"] for p in back["personas"]]))
+
+    # Fifth audit: a translation is read by position, so it counts only as the pair that was checked.
+    def test_a_translation_counts_only_with_the_english_it_was_checked_against(self):
+        # Every shipped translation is on the list as it is now, so each one is served.
+        self.assertEqual(teacher.translations(), teacher.TRANSLATED)
+        self.assertEqual(324, len(teacher.TRANSLATED))
+        key, english, hindi = "winds.0.quiz", BANK["winds.0.quiz"], materials.HI["study"]["winds.0.quiz"]
+        wrong = next(i for i in range(3) if i != english["answer"])
+        self.ravi("hi")
+        asked = self.quiz()
+        self.assertEqual(("hi", hindi["choices"]), (asked["lang"], asked["choices"]))
+        self.assertEqual(materials.HI["feedback"][key][0][wrong], self.content.note("winds", 0, 0, wrong, "hi"))
+        turned = dict(english, choices=english["choices"][::-1], answer=2 - english["answer"])
+        # The English choices are rebuilt in another order and the translation is left as it was.
+        # Served in Hindi, the old first choice would now be marked as the answer.
+        with mock.patch.dict(BANK, {key: turned}):
+            asked = self.quiz()
+            self.assertEqual(("en", turned["choices"]), (asked["lang"], asked["choices"]))
+            self.assertEqual(teacher.FEEDBACK[key][0][wrong], self.content.note("winds", 0, 0, wrong, "hi"))
+            marked = self.post("check", id=asked["id"], choice=turned["answer"])
+            self.assertTrue(marked["correct"])
+        # The translation alone is put in another order.
+        with mock.patch.dict(materials.HI["study"], {key: dict(hindi, choices=hindi["choices"][::-1])}):
+            self.assertEqual(("en", english["choices"]), tuple(self.content.item("study", key, "hi")[k] for k in ("lang", "choices")))
+        with mock.patch.dict(materials.HI["feedback"], {key: [materials.HI["feedback"][key][0][::-1], [None] * 3]}):
+            self.assertEqual(teacher.FEEDBACK[key][0][wrong], self.content.note("winds", 0, 0, wrong, "hi"))
+        # Both rebuilt together, checked, and the list written again: Hindi is served once more.
+        with mock.patch.dict(BANK, {key: turned}), \
+                mock.patch.dict(materials.HI["study"], {key: dict(hindi, choices=hindi["choices"][::-1])}), \
+                mock.patch.object(teacher, "TRANSLATED", teacher.translations()):
+            found = self.content.item("study", key, "hi")
+            self.assertEqual(("hi", hindi["choices"][::-1], turned["answer"]),
+                             (found["lang"], found["choices"], found["answer"]))
+        # A translation with no entry on the list is not served, whatever it says.
+        with mock.patch.object(teacher, "TRANSLATED", {}):
+            self.assertEqual("en", self.content.item("study", key, "hi")["lang"])
+            self.assertEqual(teacher.FEEDBACK[key][0][wrong], self.content.note("winds", 0, 0, wrong, "hi"))
 
 
 if __name__ == "__main__":
