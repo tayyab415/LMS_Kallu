@@ -492,6 +492,13 @@ class Audit(unittest.TestCase):
         self.assertEqual([("Ravi", 2), ("Ravi", 31)], [(p["name"], p["minutes"]) for p in two])
         live.match(two, dict(ravi="Ravi", asha="Asha"))
         self.assertEqual([None, None], [p["student"] for p in two])
+        # Nor does a third person with that first name become the student the two could not be.
+        three = two + [dict(name="Ravi Kumar")]
+        live.match(three, dict(ravi="Ravi", asha="Asha"))
+        self.assertEqual([None, None, None], [p["student"] for p in three])
+        alone = [dict(name="Ravi Kumar")]
+        live.match(alone, dict(ravi="Ravi"))
+        self.assertEqual(["ravi"], [p["student"] for p in alone])
         # One person who left and came back is still one row.
         one = live.parse("zoom", head + "Ravi,r1@example.org,10:00,10:02,2\nRavi,R1@example.org,10:05,10:36,31\n")
         self.assertEqual([("Ravi", 33)], [(p["name"], p["minutes"]) for p in one])

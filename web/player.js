@@ -206,7 +206,7 @@ export function mountPlayer(root,state,id,autoplay,updateState,section=null,star
     },[])
   }
   function packet() {
-    return {lesson:id,position:Math.min(video.currentTime || 0,length),ranges:unsaved().slice(0,BATCH),events:pending.splice(0),play:opening,n:++saves}
+    return {lesson:id,position:Math.min(video.currentTime || 0,length),ranges:unsaved().slice(0,BATCH),events:pending.splice(0)}
   }
   function save() {
     if(!video.readyState || saveBlocked || video.error)return sending
@@ -216,7 +216,9 @@ export function mountPlayer(root,state,id,autoplay,updateState,section=null,star
       // in further saves, and a stretch stays unsaved until the server has answered for it.
       for(;;){
         if(saveBlocked)return
-        const changed=await api('view',batch,{keepalive:true})
+        // Numbered as it leaves, not when it was made: a save waiting behind a long one would
+        // otherwise carry a lower number than that one's later parts, and be taken for a late copy.
+        const changed=await api('view',{...batch,play:opening,n:++saves},{keepalive:true})
         keep(batch.ranges)
         lesson.position=changed.position
         lesson.seconds=changed.seconds
@@ -226,7 +228,7 @@ export function mountPlayer(root,state,id,autoplay,updateState,section=null,star
         if(batch.ranges.length<BATCH)break
         const rest=unsaved().slice(0,BATCH)
         if(!rest.length)break
-        batch={lesson:id,position:batch.position,ranges:rest,events:[],play:opening,n:++saves}
+        batch={lesson:id,position:batch.position,ranges:rest,events:[]}
       }
       if(signal.aborted)return
       refresh()

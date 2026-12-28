@@ -152,10 +152,12 @@ def match(people, roster):
                 claimed.setdefault(id(p), []).append(pid)
     # Two people in the file with one student's exact name: the file cannot say which is the student.
     exact = Counter(p["student"] for p in people)
+    # Nor can a looser match: that student stays unmatched for this file.
+    taken = {pid for pid, n in exact.items() if n > 1}
     for p in people:
-        if p["student"] is not None and exact[p["student"]] > 1:
+        if p["student"] in taken:
             p["student"] = None
-    taken = {p["student"] for p in people}
+    taken |= {p["student"] for p in people}
     for pid, claims in first.items():
         if len(claims) == 1 and pid not in taken and len(claimed[id(claims[0])]) == 1:
             claims[0]["student"] = pid

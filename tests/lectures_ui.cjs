@@ -350,9 +350,10 @@ async function batches(browser){
   await page.addInitScript(all=>{window.__stretches=all},STRETCHES)
   await fresh(page)
   let failNext=true
-  const sent=[]
+  const sent=[], numbers=[]
   await page.context().route('**/api/view',route=>{
     sent.push(route.request().postDataJSON().ranges)
+    numbers.push(route.request().postDataJSON().n)
     if(failNext){failNext=false;return route.abort()}
     return route.continue()
   })
@@ -380,6 +381,18 @@ async function batches(browser){
   await page.evaluate(()=>{window.__stretches.push([400,401]);window.__stretches[0]=[100,100.9]})
   await pause(6)
   assert.deepEqual(sent.at(-1),[[100,100.9],[400,401]])
+  // A second save made while a long one is still going waits its turn. It must not be numbered
+  // before that one's later parts, or the server takes it for a late copy and drops its position.
+  await page.evaluate(()=>{
+    for(let i=0;i<150;i++)window.__stretches.push([402+i,402.5+i])
+    for(const at of [410,420]){window.__video.currentTime=at;window.__video.dispatchEvent(new Event('pause'))}
+  })
+  for(let i=0;i<50&&sent.length<9;i++)await sleep(100)
+  await sleep(400)
+  // The waiting save was made before the first was answered, so it repeats that one's first hundred.
+  assert.deepEqual(sent.slice(6).map(r=>r.length),[100,50,100])
+  assert.ok(numbers.every((n,i)=>Number.isInteger(n) && (!i || n>numbers[i-1])),numbers.join())
+  assert.equal((await lesson(page,'la-span')).position,420)
   step(`230 played stretches reach the server in saves of 100, 100 and 30 after a failed save (${saved.seconds}s counted)`)
   await page.context().close()
 }
