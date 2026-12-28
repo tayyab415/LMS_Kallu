@@ -10,7 +10,9 @@ from reportlab.pdfbase.ttfonts import TTFont as Face
 from reportlab.lib.colors import HexColor
 from reportlab.pdfgen.canvas import Canvas
 
-out = Path('pitch/orbit-activity-results.pdf')
+# The slide in pitch/ is now drawn by ../session/pitch.py. This one keeps the 21 Dec version reproducible.
+out = Path('.local/pace2/orbit-activity-results.pdf')
+out.parent.mkdir(parents=True, exist_ok=True)
 report = json.loads(Path(__file__).with_name('recount.json').read_text())
 results = report['scores']
 a = results['pace']
