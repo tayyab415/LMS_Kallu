@@ -8,10 +8,14 @@ import { setLang, t, tn } from './i18n.js'
 
 const main = $('#main')
 let state, player, playSoon = false, startAt = null, turn = 0
+// A restore of the sample students that has been confirmed and not yet answered. Its answer
+// decides what there is to draw, so a move to another page waits for it.
+let restoring = null
 const course = id => state.courses.find(c=>c.id===id)
 const navigate = hash => { if (location.hash===hash) render(); else location.hash=hash }
 
 async function render() {
+  if (restoring) await restoring
   const current = ++turn
   dismiss()
   const autoplay = playSoon, start = startAt
@@ -192,6 +196,7 @@ function personaMenu(open, refocus=false) {
 
 // The open lesson saves under the learner who watched it before the cookie changes hands.
 async function switchTo(path, body, done) {
+  if (restoring) await restoring
   const pos=scrollY, previous=player
   player=null
   // A new language redraws the lesson. It stays where it was, not at the chapter in the address.
@@ -345,6 +350,7 @@ function restoreSamples() {
   const live=()=>open && turn===opened
   const read=async()=>{
     problem.hidden=true
+    $('p',problem).textContent=t('samples.readError')
     confirm.setAttribute('aria-busy','true')
     try {
       if(film)await film.hold()
@@ -368,16 +374,28 @@ function restoreSamples() {
   $('[data-again]',dlg).onclick=read
   confirm.onclick=()=>busy(confirm,async()=>{
     asking=true
-    let next
+    problem.hidden=true
+    // Until the answer is back the film stays held, also if the dialog is closed: it plays
+    // nothing and saves nothing, so nothing is lost if the restore is refused and nothing of
+    // this page's own doing can refuse it. A move to another page waits for the answer.
+    let answered, next
+    restoring=new Promise(done=>{answered=()=>{restoring=null;done()}})
     try {
       // The tab ends on the student it is showing, also when that one was started fresh.
+      // With a time limit, so a request that never comes back cannot keep the page waiting.
       next=await api('persona',{id:seen.personas.find(p=>p.here).id,restore:true,
-        was:Object.fromEntries(seen.personas.map(p=>[p.id,p.version ?? null]))})
+        was:Object.fromEntries(seen.personas.map(p=>[p.id,p.version ?? null]))},{signal:AbortSignal.timeout(15000)})
     } catch(err){
       asking=false
+      answered()
       if(err.code==='samples_changed')return caughtUp('error.code.samples_changed')
       settle()
-      throw err
+      // Still open: said inside the dialog, where it is read, with the way to try again.
+      if(!live() || err.code==='persona_changed')throw err
+      // A refusal has its own words. No answer at all is said as a save that did not go through.
+      $('p',problem).textContent=err.status?err.message:t('error.save')
+      problem.hidden=false
+      return
     }
     // Everything saved was replaced, so a film on this page has nothing left to save.
     restored=true
@@ -386,6 +404,7 @@ function restoreSamples() {
     if(left)await left.dispose(false)
     state=next
     showing(state.shown)
+    answered()
     dismiss()
     navigate('#today')
     toast(t('samples.done'))

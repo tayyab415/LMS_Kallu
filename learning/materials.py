@@ -42,7 +42,7 @@ def load_hindi(folder=ROOT/"content"):
     for name in ("catalog","study","recheck","later","feedback"):
         try:
             found=json.loads((folder/(name+".hi.json")).read_bytes())
-        except (OSError,ValueError):
+        except (OSError,ValueError,RecursionError):
             found=None
         HI[name]=found if isinstance(found,dict) else {}
 
@@ -54,7 +54,7 @@ def pairing(*parts):
     """Names these texts together. None when one of them is not text that can be written out."""
     try:
         return hashlib.sha256(json.dumps(parts,ensure_ascii=False,sort_keys=True).encode()).hexdigest()[:16]
-    except (TypeError,ValueError):
+    except (TypeError,ValueError,RecursionError):
         return None
 
 
@@ -66,7 +66,7 @@ def _checked_list(folder=ROOT/"content"):
     """A missing or unreadable list checks nothing, so everything on it is served in English."""
     try:
         found=json.loads((folder/"translated.json").read_bytes())
-    except (OSError,ValueError):
+    except (OSError,ValueError,RecursionError):
         found=None
     return found if isinstance(found,dict) else {}
 

@@ -106,7 +106,7 @@ export function mountPlayer(root,state,id,autoplay,updateState,section=null,star
   // A lecture's transcript lines, one per caption cue, once the caption file has loaded.
   let lines=null, starts=[], liveLine=-1, hold=0
   const index=course.lessons.indexOf(lesson)
-  let control, pending=[], sending=Promise.resolve(), liveTab='map', saveBlocked=false, held=false, reviewKey=''
+  let control, pending=[], sending=Promise.resolve(), liveTab='map', saveBlocked=false, held=false, owed=false, reviewKey=''
   let practice='', ticket=0, at=0, lastRank='', drawKey='', lastStatus='', draft=null
   // The explanation on screen, and the answered question it was opened from.
   let shown=null, resume=null
@@ -186,7 +186,8 @@ export function mountPlayer(root,state,id,autoplay,updateState,section=null,star
     refresh()
   }
   function event(type,value) {
-    if(state.signals && Number.isFinite(value)) {
+    // A held film does nothing worth noting: a play tried on it is stopped at once.
+    if(!held && state.signals && Number.isFinite(value)) {
       pending.push({type,value})
       pending=pending.slice(-32)
     }
@@ -220,11 +221,11 @@ export function mountPlayer(root,state,id,autoplay,updateState,section=null,star
     let batch=packet()
     let active=batch.playing
     sending=sending.then(async()=>{
-      // A save that failed while this one waited behind it left its word that the film played.
-      // This one carries it, as it is the next to leave.
-      if(playing && !batch.playing){
+      // A save that failed left its word that the film played. The next save to leave carries
+      // it, once: this one, also when it was made before the failure or already says so itself.
+      if(owed){
+        owed=false
         active=batch.playing=true
-        playing=!video.paused
       }
       // After many pauses or seeks there are more stretches than one save takes. The rest follow
       // in further saves, and a stretch stays unsaved until the server has answered for it.
@@ -248,8 +249,8 @@ export function mountPlayer(root,state,id,autoplay,updateState,section=null,star
       refresh()
       if(external)updateTime(at)   // a section may have just been finished
     }).catch(err=>{
-      // The server has not heard that the lesson played. The next save says so.
-      if(active)playing=true
+      // The server has not heard that the lesson played. The next save to leave says so.
+      if(active)owed=true
       if(signal.aborted)return
       if(err.status>=400 && err.status<500 && err.status!==429){
         saveBlocked=true
@@ -744,15 +745,25 @@ export function mountPlayer(root,state,id,autoplay,updateState,section=null,star
   control=bindControls({root,video,lesson,autoplay,signal,save,event,next,changeTime:updateTime,
     // A first visit to a YouTube lecture starts at the first section used in the course.
     startAt:start ?? lesson.chapters[section]?.start ?? (external && !lesson.position && !lesson.seconds?lesson.chapters[0].start:undefined),
-    onPlay:()=>{playing=true;updateTime(video.currentTime)},onPause:()=>updateTime(video.currentTime)})
+    locked:()=>held,
+    // A play that gets past the controls of a held film, by a media key say, is stopped at once.
+    onPlay:()=>{if(held){video.pause();return} playing=true;updateTime(video.currentTime)},
+    onPause:()=>updateTime(video.currentTime)})
   const captions=lecture && $('track',video)
   if(captions){
     if(captions.readyState===2)buildCues(captions.track)
     else captions.addEventListener('load',()=>buildCues(captions.track),{signal})
   }
   const timer=setInterval(()=>{if(!video.paused)save()},5000)
-  window.addEventListener('pagehide',()=>{if(video.readyState) save()},{signal})
-  document.addEventListener('visibilitychange',()=>{if(document.hidden)save()},{signal})
+  // The save on the way out. A held film saved everything when it was held and has not played,
+  // and a bare save would only renumber the record a restore is about to check, so it sends
+  // none. Watched time that did get past the hold is real, and is saved.
+  const parting=()=>{
+    if(held && unsaved().length)held=false
+    return save()
+  }
+  window.addEventListener('pagehide',()=>{if(video.readyState)parting()},{signal})
+  document.addEventListener('visibilitychange',()=>{if(document.hidden)parting()},{signal})
   return {
     // Where the film is now, or null before it has loaded.
     time() { return video.readyState ? Math.min(video.currentTime,length) : null },
@@ -766,23 +777,31 @@ export function mountPlayer(root,state,id,autoplay,updateState,section=null,star
       replay(from ?? ch.start)
       if(!unavailable)stage.scrollIntoView({block:'nearest'})
     },
-    // For a dialog that has to know what is saved: stop the film, finish every save on its way
-    // and send nothing more until release(). What plays meanwhile is saved after that.
+    // For a dialog that has to know what is saved: stop the film, finish every save on its way,
+    // and until release() play nothing and send nothing. So a held film has nothing unsaved.
     async hold() {
-      video.pause()
+      if(!video.paused){
+        // The pause is saved by the controls, with the film's other saves, before the hold.
+        const stopped=new Promise(done=>video.addEventListener('pause',done,{once:true,signal}))
+        video.pause()
+        await Promise.race([stopped,new Promise(done=>setTimeout(done,1000))])
+      }
       await save()
       held=true
+      stage.inert=true
+      video.pause()
       await sending
     },
-    release() { held=false },
-    // last=false leaves without a last save, for a record that has just been replaced. A last
-    // save goes out even from a held film, so what played while it was held is kept.
+    release() {
+      held=false
+      stage.inert=false
+    },
+    // last=false leaves without a last save, for a record that has just been replaced.
     async dispose(last=true) {
       lifetime.abort()
       clearInterval(timer)
       video.pause()
-      held=false
-      if(last)await save()
+      if(last)await parting()
       if(external){video.destroy();return}
       video.removeAttribute('src')
       video.load()

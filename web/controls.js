@@ -77,7 +77,7 @@ function storeSetting(key,value) {
 }
 
 export function bindControls(ctx) {
-  const {root,video,lesson,event,save,signal,changeTime,onPause,onPlay,next} = ctx
+  const {root,video,lesson,event,save,signal,changeTime,onPause,onPlay,next,locked=()=>false} = ctx
   const stage=$('#stage',root)
   const seek=$('.seek',stage)
   const level=$('.level',stage)
@@ -173,6 +173,7 @@ export function bindControls(ctx) {
   }
   async function toggle() {
     if (!video.paused) {video.pause();return}
+    if (locked()) return
     if (video.ended || elapsed()>=end)jump(0)
     try { await video.play() } catch (err) {
       if (err.name!=='AbortError' && err.name!=='NotAllowedError')toast(t('controls.pressPlay'))

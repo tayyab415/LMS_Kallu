@@ -707,7 +707,7 @@ async function restoreOverFilm(browser){
     let s=await state(page)
     assert.deepEqual(s.personas.map(p=>p.sample),[true,true])
     await page.locator('#film').evaluate(v=>v.play())
-    await page.waitForFunction(()=>document.querySelector('#film').currentTime>19.5)
+    await page.waitForFunction(()=>document.querySelector('#film').currentTime>19.6)
     await page.locator('#film').evaluate(v=>v.pause())
     await eventually(page,async()=>(await (await fetch('/api/state')).json()).courses.flatMap(c=>c.lessons).find(l=>l.id==='phases').position>19.5)
     step('Cancelling the restore dialog leaves the film where it was, and it plays on and saves')
@@ -728,7 +728,7 @@ async function restoreOverFilm(browser){
     await page.unroute('**/api/view')
     const reached=await watched()
     await page.locator('#film').evaluate(v=>v.play())
-    await page.waitForFunction(t=>document.querySelector('#film').currentTime>t+1.5,reached)
+    await page.waitForFunction(t=>document.querySelector('#film').currentTime>t+1.6,reached)
     await page.locator('#film').evaluate(v=>v.pause())
     await eventually(page,async t=>(await (await fetch('/api/state')).json()).courses.flatMap(c=>c.lessons).find(l=>l.id==='phases').position>t+1.5,reached)
     step('Closing the dialog with Escape while the last save is on its way leaves the film saving as before')
@@ -748,8 +748,10 @@ async function restoreOverFilm(browser){
     assert.equal(s.name,'Saved while the dialog was open')
     assert.ok(s.courses.flatMap(c=>c.lessons).find(l=>l.id==='phases').position>19.5)
     step('With a film open, a save from another tab after the dialog read refuses the restore and is kept')
-    // The learner confirms, closes the dialog and plays on while the request waits. Another tab
-    // saves, so the restore is refused: what was just watched is saved, since nothing was restored.
+    // The learner confirms and closes the dialog while the request waits. Until the answer is
+    // back the film plays nothing and saves nothing, and a move to another page waits. So
+    // nothing watched can be lost if the restore is refused,
+    // and nothing this page does can refuse it.
     await page.waitForLoadState('networkidle')
     const seenSoFar=await watched()
     let pass
@@ -762,20 +764,40 @@ async function restoreOverFilm(browser){
     await dispatched
     await press(page,'Escape')
     await page.waitForFunction(()=>!document.querySelector('#dialog').open)
-    await page.locator('#film').evaluate(v=>v.play())
-    await page.waitForFunction(t=>document.querySelector('#film').currentTime>t+1.5,seenSoFar)
-    await page.locator('#film').evaluate(v=>v.pause())
+    saves.length=0
+    const stoodAt=await time(page)
+    const still=()=>page.locator('#film').evaluate(v=>[v.paused,v.currentTime])
+    await press(page,'k')                                         // the play shortcut
+    await page.waitForTimeout(500)
+    assert.deepEqual(await still(),[true,stoodAt])
+    await page.locator('.centre-play').click({force:true,timeout:1000}).catch(()=>{})   // the button takes no click
+    await page.waitForTimeout(500)
+    assert.deepEqual(await still(),[true,stoodAt])
+    await page.evaluate(()=>{location.hash='#profile'})
+    await page.waitForTimeout(400)
+    assert.deepEqual([await page.locator('#film').count(),saves.filter(x=>x==='view')],[1,[]])
     await otherSave(page,'Saved while the restore waited')
     const turnedDown=page.waitForResponse(r=>r.url().endsWith('/api/persona'))
     pass()
     assert.equal((await turnedDown).status(),409)
     await page.unroute('**/api/persona')
-    await eventually(page,async t=>(await (await fetch('/api/state')).json()).courses.flatMap(c=>c.lessons).find(l=>l.id==='phases').position>t+1.5,seenSoFar)
-    assert.equal((await state(page)).name,'Saved while the restore waited')
+    // Refused: the page goes where it was asked to, and what was saved before is all still there.
+    await page.waitForFunction(()=>!document.querySelector('#film') && document.querySelector('[data-reset]'))
+    s=await state(page)
+    assert.deepEqual([s.name,s.courses.flatMap(c=>c.lessons).find(l=>l.id==='phases').position,saves.filter(x=>x==='view')],
+      ['Saved while the restore waited',seenSoFar,[]])
+    // Back on the film, it plays and saves as before.
+    await page.evaluate(()=>{location.hash='#watch/phases'})
     await movie(page)
-    step('A refused restore keeps what was watched while its request waited')
-    // Asked again, the learner confirms and closes the dialog before the answer is back. The
-    // restore still goes through, and the film behind it saves nothing over the restored student.
+    await page.waitForFunction(()=>document.querySelector('#film').readyState>=2)
+    await page.locator('#film').evaluate(v=>v.play())
+    await page.waitForFunction(t=>document.querySelector('#film').currentTime>t+1.6,seenSoFar)
+    await page.locator('#film').evaluate(v=>v.pause())
+    await eventually(page,async t=>(await (await fetch('/api/state')).json()).courses.flatMap(c=>c.lessons).find(l=>l.id==='phases').position>t+1.5,seenSoFar)
+    step('While a confirmed restore waits, the film plays and saves nothing and a page move waits. Refused, nothing is lost')
+    // Asked again in this one tab, the learner confirms, closes the dialog and goes to the
+    // profile before the answer is back. Nothing this page does refuses the restore: it goes
+    // through, and the film behind it saves nothing over the restored student.
     await page.waitForLoadState('networkidle')
     let go
     const waiting=new Promise(done=>{go=done})
@@ -787,9 +809,17 @@ async function restoreOverFilm(browser){
     await sent
     await press(page,'Escape')
     await page.waitForFunction(()=>!document.querySelector('#dialog').open)
-    await page.locator('#film').evaluate(v=>v.play())   // the film is still on the page
+    // The film is still on the page. A play forced past its controls is stopped at once.
+    await page.locator('#film').evaluate(v=>v.play().catch(()=>{}))
+    await page.waitForFunction(()=>document.querySelector('#film').paused)
+    await page.waitForTimeout(300)
+    assert.equal(await page.locator('#film').evaluate(v=>v.paused),true)
     saves.length=0
+    await page.evaluate(()=>{location.hash='#profile'})
+    await page.waitForTimeout(400)
+    const through=page.waitForResponse(r=>r.url().endsWith('/api/persona'))
     go()
+    assert.equal((await through).status(),200)
     await page.waitForFunction(()=>/Welcome back, Asha/.test(document.querySelector('h1')?.textContent))
     await page.unroute('**/api/persona')
     await page.waitForLoadState('networkidle')
@@ -1151,7 +1181,7 @@ async function nextLessons(browser,width){
     await p.click('.course-order a')
     await p.uncheck('[name=signals]')
     await p.click('#preferences [type=submit]')
-    await eventually(p,async()=>!(await (await fetch('/api/state')).json()).signals)
+    await eventually(p,async()=>(await (await fetch('/api/state')).json()).signals===false)
     await p.click('.wordmark')
     await wait(p,'.feature')
     assert.equal(await p.locator('.course-order').count(),0)

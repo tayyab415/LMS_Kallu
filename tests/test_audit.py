@@ -955,7 +955,7 @@ class Audit(unittest.TestCase):
     def test_bad_translation_data_leaves_english(self):
         with tempfile.TemporaryDirectory() as tmp:
             self.assertEqual({}, materials._checked_list(Path(tmp)))
-            for text in (b"{", b"[]", b"null", b'"x"', b"\xff", b""):
+            for text in (b"{", b"[]", b"null", b'"x"', b"\xff", b"", b"[" * 100_000 + b"]" * 100_000):
                 (Path(tmp) / "translated.json").write_bytes(text)
                 self.assertEqual({}, materials._checked_list(Path(tmp)), text)
             (Path(tmp) / "translated.json").write_bytes(b'{"study/a": "b"}')

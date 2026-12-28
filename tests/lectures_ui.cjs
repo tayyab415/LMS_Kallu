@@ -431,6 +431,21 @@ async function batches(browser){
   for(let i=0;i<50&&sent.length<20;i++)await sleep(100)
   await sleep(400)
   assert.deepEqual([sent.length,playing.slice(18)],[20,[true,true]])
+  // That word is said once. With three saves waiting, the first fails after a play, the second
+  // was made after another play and says so itself, and the third was made with nothing played:
+  // the second carries the failed one's word, and the third says nothing played.
+  await pause(21)
+  assert.deepEqual([sent.length,playing.at(-1)],[21,false])
+  failNext=true
+  await page.evaluate(()=>{
+    const v=window.__video
+    v.dispatchEvent(new Event('play'));v.dispatchEvent(new Event('pause'))
+    v.dispatchEvent(new Event('play'));v.dispatchEvent(new Event('pause'))
+    v.dispatchEvent(new Event('pause'))
+  })
+  for(let i=0;i<50&&sent.length<24;i++)await sleep(100)
+  await sleep(400)
+  assert.deepEqual([sent.length,playing.slice(21)],[24,[true,true,false]])
   step(`230 played stretches reach the server in saves of 100, 100 and 30 after a failed save (${saved.seconds}s counted)`)
   await page.context().close()
 }
