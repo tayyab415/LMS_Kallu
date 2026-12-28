@@ -61,8 +61,8 @@ known, and says so (`nextCoursesBy: "session"`, with its own sentence under "Why
 Without a request time it ranks as before. The dashboard ranks one next lesson per enrolled course,
 so the wider shortlist changes nothing a learner sees; the time away does.
 
-Not measured: accuracy in the app. The demo has one local profile and no cohort counts. The trees
-were fitted on a cohort of 7,047 learners. In the log the band comes from the click time; a
+Not measured: accuracy in the app. The demo has one local profile and no cohort counts. The log
+has 7,047 learners; the second look was fitted on rows from 6,830 of them. In the log the band comes from the click time; a
 dashboard knows the time it was drawn, which differs when a page sits open past a band edge.
 
 ## Check it

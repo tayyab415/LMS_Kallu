@@ -50,13 +50,14 @@ def fingerprint(item, fields=REVIEWED):
     return hashlib.sha256(json.dumps(reviewed, ensure_ascii=False).encode()).hexdigest()
 
 
-def decided_on(src):
-    """Fingerprints a stored decision may carry for this content.
+def asked(item):
+    """Names the wording a learner answered: the question and its choices."""
+    return fingerprint(item, ("question", "choices"))[:16]
 
-    Decisions saved before the evidence quote was covered used the shorter list. They still
-    hold, so an upgrade does not undo a teacher's rejections and edits.
-    """
-    return None, fingerprint(src), fingerprint(src, REVIEWED[:-1])
+
+def decided_on(src):
+    """Fingerprints a stored decision may carry for this content. Rows from before fingerprints hold."""
+    return None, fingerprint(src)
 
 
 def attempt_key(a):
@@ -71,6 +72,23 @@ class Content:
     def __init__(self, records, drafts=None):
         self.records = records
         self.drafts = drafts or {}
+
+    def upgrade(self):
+        """Carry over decisions saved before the evidence quote was part of the fingerprint.
+
+        Run once when the app starts. Such a row is tied to the item's quote as it is now,
+        which is the nearest record of what the teacher saw. From then on a rebuilt quote
+        needs a new decision, like any other reviewed part. A row whose item is not loaded
+        in this run, such as a lecture pack that is switched off, waits for the run that has it.
+        """
+        with closing(sqlite3.connect(self.records.database, timeout=5)) as db, db:
+            db.execute("BEGIN IMMEDIATE")
+            for key, changes in db.execute("SELECT key,changes FROM reviews").fetchall():
+                src, edits = self.source(key), json.loads(changes)
+                if src and edits.get("_of") == fingerprint(src, REVIEWED[:-1]):
+                    edits["_of"] = fingerprint(src)
+                    db.execute("UPDATE reviews SET changes=? WHERE key=?",
+                               (json.dumps(edits, ensure_ascii=False), key))
 
     def source(self, key):
         stem, _, kind = key.rpartition(".") if type(key) is str else ("", "", "")
@@ -224,6 +242,7 @@ def register(app, records, code, clock, *, courses=(), drafts=None, classmates=0
     require(type(classmates) is int and 0 <= classmates <= mockclass.LIMIT)
     code = code or new_code()
     content = Content(records, drafts)
+    content.upgrade()
     catalog = list(CATALOG) + list(courses)
     lessons = {l["id"]: l for c in catalog for l in c["lessons"]}
     parent = {l["id"]: c for c in catalog for l in c["lessons"]}
@@ -258,9 +277,17 @@ def register(app, records, code, clock, *, courses=(), drafts=None, classmates=0
     staff.roster = roster
     app.extensions["staff"] = staff
 
-    def choice_text(key, index):
-        found = content.look(key) if key else None
+    def choice_text(key, index, saved=None):
+        found = content.look(key, saved) if key else None
         return found[0]["choices"][index] if found and type(index) is int and 0 <= index < 3 else None
+
+    def as_now(a, key, saved):
+        """Whether an answer was given to the item's wording as it stands in this snapshot."""
+        item = content.look(key, saved)[0]
+        if "asked" in a:
+            return a["asked"] == asked(item)
+        # Answers from before the wording was recorded: told apart by the words chosen.
+        return a.get("choiceText") in (None, item["choices"][a["choice"]])
 
     def here(a):
         return known_topic(lessons, a["lesson"], learner.topic_of(a) if a["lesson"] in lessons else None)
@@ -318,7 +345,7 @@ def register(app, records, code, clock, *, courses=(), drafts=None, classmates=0
 
     @app.get("/api/teacher/class")
     def school_class():
-        students, topics = [], {}
+        students, topics, saved = [], {}, content.saved()
         for pid, data in roster():
             students.append(summary(pid, data, clock(), content.single)[1])
             latest = learner.checks(data)
@@ -331,7 +358,7 @@ def register(app, records, code, clock, *, courses=(), drafts=None, classmates=0
                 if not a["correct"] and "choice" in a and here(a) and answered(a):
                     # Counted by the words chosen: the same position under an older wording is
                     # another answer.
-                    words = a.get("choiceText") or choice_text(answered(a), a["choice"])
+                    words = a.get("choiceText") or choice_text(answered(a), a["choice"], saved)
                     topics[a["lesson"], learner.topic_of(a)]["wrong"][a["choice"], words] += 1
         rows = []
         for (lid, i), t in topics.items():
@@ -351,19 +378,19 @@ def register(app, records, code, clock, *, courses=(), drafts=None, classmates=0
         view, card = summary(pid, data, clock(), content.single)
         ctx = learner.routing_state(data)
         status = lambda l: "watched" if l["watched"] else "started" if l["seconds"] else "new"
-        attempts = []
+        attempts, saved = [], content.saved()
         for a in data["attempts"]:
             if not here(a):
                 # Lecture history from a run that had the lecture library, or a section since removed.
                 continue
             lesson, i, key = lessons[a["lesson"]], learner.topic_of(a), answered(a)
-            item = content.look(key)[0] if key else lesson["diagnostic"]
+            item = content.look(key, saved)[0] if key else lesson["diagnostic"]
             attempts.append(dict(
                 lesson=lesson["id"], lessonTitle=lesson["title"], topic=i,
                 chapterTitle=lesson["chapters"][i]["title"],
                 kind={"diagnostic": "entry", "later": "review"}.get(a["kind"], "practice"),
                 variant=a.get("variant", 0), choice=a.get("choice"),
-                choiceText=a.get("choiceText") or choice_text(key, a.get("choice")), correct=a["correct"],
+                choiceText=a.get("choiceText") or choice_text(key, a.get("choice"), saved), correct=a["correct"],
                 correctText=a.get("correctText") or item["choices"][item["answer"]], hint=a.get("hint", False),
                 when=iso(a.get("when"))))
         return jsonify(**card, attempts=attempts, courses=[
@@ -375,8 +402,8 @@ def register(app, records, code, clock, *, courses=(), drafts=None, classmates=0
                                duration=l["duration"], status=status(l)) for l in c["lessons"]])
             for c in view["courses"] if c["enrolled"]])
 
-    def describe(key, kind, stats):
-        item, status, changes = content.look(key)
+    def describe(key, kind, stats, saved):
+        item, status, changes = content.look(key, saved)
         notes = FEEDBACK.get(key.rpartition(".")[0] + ".quiz") if kind in ("quiz", "recheck") else None
         return dict(key=key, kind=kind, question=item.get("question"), choices=item.get("choices"),
                     answer=item.get("answer"), explanation=item.get("explanation"),
@@ -389,7 +416,9 @@ def register(app, records, code, clock, *, courses=(), drafts=None, classmates=0
     def questions():
         lesson = lessons.get(request.args.get("lesson"))
         require(lesson is not None)
-        lid, stats = lesson["id"], {}
+        # One read of the teacher's decisions for the whole answer: the counts and the wording
+        # they are shown under cannot come from two different moments.
+        lid, stats, saved = lesson["id"], {}, content.saved()
         for _, data in roster():
             for a in data["attempts"]:
                 key = answered(a) if a["lesson"] == lid and here(a) else None
@@ -398,9 +427,8 @@ def register(app, records, code, clock, *, courses=(), drafts=None, classmates=0
                     s["answered"] += 1
                     s["correct"] += a["correct"]
                     if a.get("choice") in (0, 1, 2):
-                        # A choice counts under today's wording only if those were the words chosen.
-                        now = choice_text(key, a["choice"])
-                        if a.get("choiceText") in (None, now):
+                        # A choice counts under today's wording only if that is what was answered.
+                        if as_now(a, key, saved):
                             s["byChoice"][a["choice"]] += 1
                         else:
                             s["earlierWording"] += 1
@@ -410,7 +438,7 @@ def register(app, records, code, clock, *, courses=(), drafts=None, classmates=0
                         # A YouTube lecture has no local film to replay: the creator's video and channel.
                         source=lesson.get("source")),
             chapters=[dict(index=i, **{k: ch[k] for k in ("title", "start", "end", "text")},
-                           items=[describe(f"{lid}.{i}.{kind}", kind, stats) for kind in KINDS
+                           items=[describe(f"{lid}.{i}.{kind}", kind, stats, saved) for kind in KINDS
                                   if content.source(f"{lid}.{i}.{kind}")])
                       for i, ch in enumerate(lesson["chapters"])])
 
@@ -420,6 +448,6 @@ def register(app, records, code, clock, *, courses=(), drafts=None, classmates=0
         require(type(params) is dict)
         key = params.get("key")
         content.decide(key, params.get("action"), params.get("changes"), params.get("reason"), clock())
-        return jsonify(describe(key, key.rpartition(".")[2], {}))
+        return jsonify(describe(key, key.rpartition(".")[2], {}, None))
 
     return staff

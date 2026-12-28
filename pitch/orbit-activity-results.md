@@ -4,11 +4,11 @@ In an offline replay of [Stanford’s public MOOC data](https://snap.stanford.ed
 
 ## What changed
 
-Orbit now notes how long a learner has been away before it orders their courses. It reads this as one of five bands, from under ten minutes to more than three days. With this, the top-three figure rose from 76.8% to 79.4%, 1,063 more matches on the same actions.
+Orbit now takes a second look at its first suggestions before it orders a learner's courses, and that look notes how long the learner has been away. It reads the time away as one of five bands, from under ten minutes to more than three days. The top-three figure rose from 76.8% to 79.4%, 1,063 more matches on the same actions. The time away accounts for 829 of them.
 
 ## Show the dashboard
 
-Watch a few seconds of three lessons across two courses first. The sample student's starter history has no clock, and Orbit does not invent one. Then, under **My courses**, open **Why this order?**. It says the order uses the lessons watched, the time between visits and how long it has been since the last one. Show how a learner can turn off personalisation and still follow the course plan.
+As Asha, first play a few seconds of **Reading contour lines**, then **Why the Moon changes shape**, then **Mixing coloured light**, in that order. The sample student's starter history has no clock, and Orbit does not invent one, so it needs three visits made now. Then, under **My courses**, open **Why this order?**. It says the order uses the lessons watched, the time between visits and how long it has been since the last one. Show how a learner can turn off personalisation and still follow the course plan.
 
 ## How to read the numbers
 

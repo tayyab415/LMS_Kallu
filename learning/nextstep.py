@@ -46,8 +46,12 @@ def _second(factory, now, last):
     return _session_model()
 
 
-def _timed(history, times, ready, now=None):
-    """(order, "session" or "timing"), or None when the visits carry no usable clock."""
+def _timed(history, times, ready, now=None, latest=None):
+    """(order, "session" or "timing"), or None when the visits carry no usable clock.
+
+    latest is the clock of the newest watch update. A long viewing is one visit that starts
+    at times[-1], so the time away is counted from latest, not from that start.
+    """
     # Historic records and the starter example have no clock. Never fabricate gaps.
     start = len(times)
     while start and type(times[start - 1]) is int:
@@ -61,7 +65,8 @@ def _timed(history, times, ready, now=None):
     if not model:
         return None
     factory, trees = model
-    second = _second(factory, now, times[-1])
+    recent = latest if type(latest) is int and latest >= times[-1] else times[-1]
+    second = _second(factory, now, recent)
     stream = session.Session() if second else factory()
     seen, past = [], []
     for item, timestamp in zip(visits, times[start:]):
@@ -70,12 +75,14 @@ def _timed(history, times, ready, now=None):
         past.append(timestamp)
     if second:
         width, later = second
-        return session.rank_visits(stream, seen, past, ready, trees, later, int(now), width), "session"
+        # The second look reads the time away as its clock minus the last visit's start.
+        away = int(now) - recent
+        return session.rank_visits(stream, seen, past, ready, trees, later, times[-1] + away, width), "session"
     return stream.rank_visits(seen, past, ready, trees), "timing"
 
 
-def _timed_order(history, times, ready, now=None):
-    found = _timed(history, times, ready, now)
+def _timed_order(history, times, ready, now=None, latest=None):
+    found = _timed(history, times, ready, now, latest)
     return found and found[0]
 
 
@@ -103,16 +110,19 @@ def ranked(data, courses, now=None):
     if len(ready) < 2:
         return [], None
     allowed = {lesson["id"] for course in joined for lesson in course["lessons"]}
-    history, times = [], []
+    history, times, latest = [], [], None
     for event in data.get("activity", ()):
         item = event.get("lesson")
-        if event.get("type") != "watch" or item not in allowed or history[-1:] == [item]:
+        if event.get("type") != "watch" or item not in allowed:
+            continue
+        latest = event.get("when")
+        if history[-1:] == [item]:
             continue
         history.append(item)
         times.append(event.get("when"))
     if len(set(history)) < 2 or not any(item in ready for item in history):
         return [], None
-    timed = _timed(history, times, ready, now)
+    timed = _timed(history, times, ready, now, latest)
     if timed and timed[0]:
         return [ready[item] for item in timed[0][:3]], timed[1]
     trees = _trees()

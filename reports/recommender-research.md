@@ -2,7 +2,7 @@
 
 Internal, 28 Dec 2026. Research pass and one prototype pass per recommender, run by a research agent in a scratch folder and then checked by rerunning its scripts. Protocols were written before scoring.
 
-**What happened next.** The session-aware reranker is now in the app: [learning/session.py](../learning/session.py), with the study, protocol and a recount that reproduces all 41,175 test ranks in [evals/nextstep/session/](../evals/nextstep/session/README.md). The course-suggestion blend is not in the app. Its code and outputs are not in Git: they sit in the ignored folder `.local/research/2026-12-28/recs-sota/` on the Mac that ran them, with the protocol (`PROTOCOL-oulad.md`) and the freeze file. File names below such as `code/…` and `out/…` refer to that folder.
+**What happened next.** The session-aware reranker is now in the app: [learning/session.py](../learning/session.py), with the study, protocol and a recount that reproduces all 41,175 test ranks in [evals/nextstep/session/](../evals/nextstep/session/README.md). The course-suggestion blend is not in the app. Its code and outputs are not in Git: they are kept outside the repository on the development machine, with the protocol and the freeze file. File names below such as `code/…` and `out/…` refer to that archive.
 
 ## Short answer
 
@@ -47,7 +47,7 @@ Split, candidate set and metrics match. Three things do not, or cannot be checke
 - **Updates.** JODIE's script updates embeddings after every action and takes gradient steps during validation and test (lines 174 to 195). Orbit updates counts after each second and never refits trees. SINCERE and CSincere describe batch prediction. I found no public code for either, so their batch boundaries are unknown.
 - **Ties.** JODIE counts only strictly closer items, which favours the truth on ties (lines 164 to 166). Orbit breaks ties with a fixed permutation. The two papers do not say.
 
-All of these are transductive. Learners in test also appear in training.
+All of these are transductive in the main: 1,550 of the 1,760 test learners also appear in the training period. 210 do not, and 124 of those first appear in the test period.
 
 So the published .630 is context. It is never paired with anything here.
 
@@ -56,7 +56,7 @@ So the published .630 is context. It is never paired with anything here.
 1. **Session-aware reranker.** A second tree model reranks the first 24 items. It reads the shipped model's score, 20 shipped features, 35 new past-only features and 10 features built on a coarse return bucket: under 10 minutes, under 1 hour, under 8 hours, under 3 days, longer. A dashboard knows this bucket when it renders.
 2. **Strict reranker.** The same model without the return bucket. Same information as the shipped ranker.
 
-Considered and not built: a small GRU or SASRec score as an extra feature. It needs torch to train, the tabular model already sits above every published neural number on this log, and the timebox allowed one pass. Nothing needed the GPU. The Windows desktop was unreachable on both routes at 13:38 IST (DNS failure for `ssh rtx` and for the tunnel).
+Considered and not built: a small GRU or SASRec score as an extra feature. It needs torch to train, the tabular model already sits above every published neural number on this log, and the timebox allowed one pass. Nothing needed a GPU.
 
 ### 1.4 What I measured
 
@@ -66,8 +66,8 @@ Tuning used train rows and the first half of validation. Selection used the seco
 
 - Fitting the second stage on train rows only lost to the shipped ranker in the strict arm at every setting, down to −.0114 MRR at 900 rounds. The shipped score is optimistic on train-period rows.
 - Fitting on early validation only (A1) did not beat train plus early validation.
-- Strict at 16 items gained at most +.0019, with the interval touching zero. The new past-only features add little on their own.
-- More than 300 rounds never helped.
+- Strict at 16 items gained at most +.0019 [+.0002, +.0037]. The new past-only features add little on their own.
+- More than 300 rounds did not help beyond noise. The one rise was +.0001 (session arm, 16 items: .6726 at 300 rounds, .6727 at 600).
 
 Test, one pass, frozen models, 41,175 actions, 1,760 learners, 2,000 learner resamples:
 
@@ -99,10 +99,10 @@ Wording I would stand behind: "above the best published result we found on this 
 
 ### 1.6 Ship or drop
 
-- **Shipped on 28 Dec: session-aware reranker.** Tayyab asked for the measured gain to go into the product, which settles the condition below: time since the last visit, in five bands, is allowed input. The agent's note at the time: The gain is large and survives the frozen test. A standard-library scorer reproduces LightGBM on 9,600 scores with a maximum difference of 0.0 and the same order on 400 of 400 lists (`out/mooc_session_portable_check.json`, 300 trees, 1.3 MB). The condition: decide that "time since last visit at render" is allowed product input. The earlier protocol said no.
+- **Shipped on 28 Dec: session-aware reranker.** The owner asked for the measured gain to go into the product, which settles the condition below: time since the last visit, in five bands, is allowed input. The agent's note at the time: The gain is large and survives the frozen test. A standard-library scorer reproduces LightGBM on 9,600 scores with a maximum difference of 0.0 and the same order on 400 of 400 lists (`out/mooc_session_portable_check.json`, 300 trees, 1.3 MB). The condition: decide that "time since last visit at render" is allowed product input. The earlier protocol said no.
 - **Drop: strict reranker.** +.0045 for a second model and 35 features is a poor trade.
 - **Drop for the app, optional for the benchmark: wider shortlist.** The dashboard ranks one next lesson per enrolled course, so its list never reaches 16 items and the width changes nothing a learner sees. With no history the app keeps its ordinary order anyway.
-- **Not measured, as before:** app accuracy. The demo has a single local profile and no cohort counts. All of this was fitted on a cohort of 7,047 learners.
+- **Not measured, as before:** app accuracy. The demo has a single local profile and no cohort counts. The log has 7,047 learners. The first ranker was fitted on the training period (6,708 learners) and the second look on rows up to the middle of validation (6,830).
 
 ## 2. Course suggestions
 
@@ -164,7 +164,7 @@ Trees alone lose to the hand-set rule when they have not seen the module. I froz
 
 - 2014B is a seen split for both parents. The cohort rule was scored there once, and the pacing study chose trees over logistic there. This is a repeat measurement.
 - Five of the six 2014B modules also appear in the fit runs.
-- The 2014J final split was never loaded. It is the only clean test left, and it is yours to run.
+- The 2014J final split was never loaded here. It is not untouched: the pacing study scored on it once (6,520 cases). A run for the blend would be its second use, and that is the owner's call.
 - An item is a page in a module, not a course. Nothing here measures learning.
 
 ### 2.6 Ship or drop
@@ -176,7 +176,7 @@ Trees alone lose to the hand-set rule when they have not seen the module. I froz
 
 ## 3. Reproduce
 
-Next activity: `python -m evals.nextstep.session.score` replays the log through the shipped files and rebuilds the table in section 1.4. `python -m evals.nextstep.session.recount` recomputes it from the saved ranks. Both need the Stanford log at `.local/nextstep/mooc.csv` ([source](https://snap.stanford.edu/jodie/mooc.csv), SHA-256 pinned in `evals/nextstep/stream.py`).
+Next activity: `python -m evals.nextstep.session.score` replays the log through the shipped files and rebuilds three rows of the table in section 1.4 (shipped, width only, session-aware). It needs the Stanford log at `.local/nextstep/mooc.csv` ([source](https://snap.stanford.edu/jodie/mooc.csv), SHA-256 pinned in `evals/nextstep/stream.py`). `python -m evals.nextstep.session.recount` recomputes the same rows from the saved ranks and needs no log. The strict row is not shipped, so neither command rebuilds it; its ranks are in the archived study outputs.
 
 Course suggestions: from the archived folder, `python3 code/oulad_eval.py heldout` after removing `out/oulad_heldout.started`, and `python3 code/oulad_eval.py sim`. They read the repository through `ORBIT_REPO` and the Open University cache through `OULAD_CACHE`. Rerun on 28 Dec by the main session: shipped .4486, blend .4740, 540 of 540 simulated profiles identical.
 
@@ -188,7 +188,7 @@ Keep `learning/cohort.py`, `routing.py`, `suggestions.py` and `recommend.py` byt
 2. A tree file fitted on the 2013 runs only (`out/oulad_tree_inner.json`). `evals/pacing/models/personal.json` also saw 2014B.
 3. `reason()` still comes from `cohort.py`. Nobody has checked that its sentence stays true when the trees carry a pick.
 4. A new eval folder with protocol, freeze and results, and tests modelled on `tests/test_cohort.py`: no calendar means identical lists, pool equality, determinism, no input mutation.
-5. Then one run on the 2014J final split. That split has been used once, by the pacing study. Spending it again is the owner's decision.
+5. Then one run on the 2014J final split. The pacing study has scored on that split once already. Using it again is the owner's decision.
 
 ## 5. Not verified
 

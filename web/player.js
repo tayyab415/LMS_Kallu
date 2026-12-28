@@ -96,6 +96,9 @@ export function mountPlayer(root,state,id,autoplay,updateState,section=null,star
   let unavailable=false, listKey=''
   // Played stretches the server has confirmed, in order and merged.
   let kept=[]
+  // Saves are numbered within this opening of the lesson, so the server can tell one that
+  // arrives twice or late from the same stretch being played again.
+  const opening=crypto.randomUUID?.() ?? Date.now().toString(36)+Math.random().toString(36).slice(2); let saves=0
   const origin=lecture?`<p class="origin">${chip('','check',t('lecture.origin'))}</p>`:''
   // A lecture's transcript lines, one per caption cue, once the caption file has loaded.
   let lines=null, starts=[], liveLine=-1, hold=0
@@ -203,7 +206,7 @@ export function mountPlayer(root,state,id,autoplay,updateState,section=null,star
     },[])
   }
   function packet() {
-    return {lesson:id,position:Math.min(video.currentTime || 0,length),ranges:unsaved().slice(0,BATCH),events:pending.splice(0)}
+    return {lesson:id,position:Math.min(video.currentTime || 0,length),ranges:unsaved().slice(0,BATCH),events:pending.splice(0),play:opening,n:++saves}
   }
   function save() {
     if(!video.readyState || saveBlocked || video.error)return sending
@@ -223,7 +226,7 @@ export function mountPlayer(root,state,id,autoplay,updateState,section=null,star
         if(batch.ranges.length<BATCH)break
         const rest=unsaved().slice(0,BATCH)
         if(!rest.length)break
-        batch={lesson:id,position:batch.position,ranges:rest,events:[]}
+        batch={lesson:id,position:batch.position,ranges:rest,events:[],play:opening,n:++saves}
       }
       if(signal.aborted)return
       refresh()

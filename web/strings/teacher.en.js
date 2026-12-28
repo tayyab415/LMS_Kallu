@@ -113,6 +113,8 @@ export default {
   "staff.videoError": "Couldn’t play this clip. The transcript is still available.",
   "staff.missingQuote": "Quote not found in this section",
   "staff.stats": "{n} answers so far, {correct} correct",
+  "staff.earlierWording.one": "{n} answer was to an earlier wording, so it is not in the bars.",
+  "staff.earlierWording.other": "{n} answers were to an earlier wording, so they are not in the bars.",
   "staff.approve": "Approve",
   "staff.edit": "Edit",
   "staff.reject": "Reject",

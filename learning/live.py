@@ -5,6 +5,7 @@ No meeting account exists, so every join link is a placeholder on a reserved .ex
 from __future__ import annotations
 
 from contextlib import closing
+from collections import Counter
 import csv
 from datetime import datetime, timedelta, timezone
 import hashlib
@@ -28,6 +29,7 @@ COLUMNS = {
     "meet": dict(name=("first name",), joined=("time joined",), left=("time exited",),
                  minutes=("duration",)),
 }
+EMAILS = ("user email", "email", "email address", "participant id (upn)")
 LABELS = {"zoom": "Zoom participants report", "teams": "Microsoft Teams attendance report",
           "meet": "Google Meet attendance report"}
 FIELDS = "id,title,course,start,minutes,provider,join_url,created,recording"
@@ -74,16 +76,21 @@ def columns(provider, row):
 
 
 def table_end(rows, start):
-    """Teams puts an activities table after the participants, under its own heading and header row."""
+    """Teams puts an activities table after the participants, under its own heading and header row.
+
+    A numbered line ends the participants only when a header row or nothing follows it. A
+    participant can be named "1. Ravi", and a row with no duration is one cell wide too.
+    """
     last = start
     alone = lambda i: sum(bool(c.strip()) for c in rows[i]) == 1
-    for i in range(start + 1, len(rows)):
-        if not any(c.strip() for c in rows[i]):
-            continue
-        if alone(i) and re.match(r"\s*\d+\.\s", rows[i][0]):
-            return i
+    filled = [i for i in range(start + 1, len(rows)) if any(c.strip() for c in rows[i])]
+    for at, i in enumerate(filled):
         if columns("teams", rows[i]):
             return last if last > start and alone(last) else i
+        follows = filled[at + 1] if at + 1 < len(filled) else None
+        if (alone(i) and re.match(r"\s*\d+\.\s", rows[i][0])
+                and (follows is None or columns("teams", rows[follows]))):
+            return i
         last = i
     return len(rows)
 
@@ -113,9 +120,11 @@ def parse(provider, text):
             name = f"{name} {cell(row, head.index('last name'))}".strip()
         if not name or "in waiting room" in head and cell(row, head.index("in waiting room")).lower() == "yes":
             continue
-        # Someone who left and came back has several rows in a Zoom report.
-        p = people.setdefault(name.casefold(), dict(name=name[:120], minutes=0,
-                                                    joined=cell(row, where["joined"])[:40], left=""))
+        # Someone who left and came back has several rows in a Zoom report. Two people can share a
+        # display name, so an email column, where the report has one, keeps them apart. It is not kept.
+        email = next((cell(row, head.index(c)) for c in EMAILS if c in head), "")
+        p = people.setdefault((name.casefold(), email.casefold()),
+                              dict(name=name[:120], minutes=0, joined=cell(row, where["joined"])[:40], left=""))
         p["minutes"] += whole_minutes(cell(row, where["minutes"]))
         p["left"] = cell(row, where["left"])[:40]
     return list(people.values())
@@ -125,9 +134,11 @@ def match(people, roster):
     """Add each person's student id or None.
 
     A name shared by several students identifies none of them. A first name counts only when
-    one person in the file and one student in the class share it.
+    one person in the file and one student in the class share it, and only when one of the two
+    names is a first name alone: "Asha Kapoor" is not the class's "Asha Rao".
     """
     norm = lambda s: " ".join(s.casefold().split())
+    alike = lambda a, b: a.split(" ")[:1] == b.split(" ")[:1] and 1 in (len(a.split(" ")), len(b.split(" ")))
     names = {pid: norm(name) for pid, name in roster.items()}
     first, claimed = {}, {}
     for p in people:
@@ -136,9 +147,14 @@ def match(people, roster):
         exact = [pid for pid, n in names.items() if n in options]
         p["student"] = exact[0] if len(exact) == 1 else None
         for pid, n in names.items():
-            if p["student"] is None and any(o.split(" ")[:1] == n.split(" ")[:1] for o in options if o):
+            if p["student"] is None and any(alike(o, n) for o in options if o):
                 first.setdefault(pid, []).append(p)
                 claimed.setdefault(id(p), []).append(pid)
+    # Two people in the file with one student's exact name: the file cannot say which is the student.
+    exact = Counter(p["student"] for p in people)
+    for p in people:
+        if p["student"] is not None and exact[p["student"]] > 1:
+            p["student"] = None
     taken = {p["student"] for p in people}
     for pid, claims in first.items():
         if len(claims) == 1 and pid not in taken and len(claimed[id(claims[0])]) == 1:

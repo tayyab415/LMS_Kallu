@@ -113,6 +113,8 @@ export default {
   "staff.videoError": "क्लिप नहीं चल सकी। आप अब भी ट्रांसक्रिप्ट पढ़ सकते हैं।",
   "staff.missingQuote": "इस हिस्से में यह उद्धरण नहीं मिला",
   "staff.stats": "अब तक {n} जवाब, {correct} सही",
+  "staff.earlierWording.one": "{n} जवाब पहले के शब्दों पर दिया गया था, इसलिए वह पट्टियों में नहीं है।",
+  "staff.earlierWording.other": "{n} जवाब पहले के शब्दों पर दिए गए थे, इसलिए वे पट्टियों में नहीं हैं।",
   "staff.approve": "मंज़ूर करें",
   "staff.edit": "बदलें",
   "staff.reject": "नामंज़ूर करें",

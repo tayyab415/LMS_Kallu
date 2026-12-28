@@ -72,12 +72,21 @@ def length(lesson):
     return lesson.get("length", lesson["duration"])
 
 
+# Every course and lesson id Orbit ships, whether or not the lectures are switched on. Saved
+# progress is kept under these ids, so nothing added later may take one.
+RESERVED = set(COURSES) | set(LESSONS)
+
+
 def _load_lectures():
+    if not LECTURES_FILE.exists():
+        return
+    shipped = json.loads(LECTURES_FILE.read_text())
+    RESERVED.update(i for c in shipped for i in (c["id"], *(l["id"] for l in c["lessons"])))
     # ORBIT_LECTURES=off leaves the six film courses alone. The dated film evidence
     # sets it, to replay against the catalogue it was recorded for.
-    if os.environ.get("ORBIT_LECTURES") == "off" or not LECTURES_FILE.exists():
+    if os.environ.get("ORBIT_LECTURES") == "off":
         return
-    for c in json.loads(LECTURES_FILE.read_text()):
+    for c in shipped:
         if c["id"] in COURSES:
             raise RuntimeError("A lecture course reuses an existing course id")
         for l in c["lessons"]:
@@ -220,12 +229,31 @@ def mark_section(data, lesson, topic):
     data["resume"] = lesson["id"]
 
 
-def save_view(data, lesson, position, ranges, *, when=None):
-    """Merge actual played intervals. Scrubbing, replays and refreshes add no duplicate credit."""
+SAVES = 4  # openings of one lesson whose save numbers are remembered
+
+
+def save_view(data, lesson, position, ranges, *, when=None, save=None):
+    """Merge actual played intervals. Scrubbing, replays and refreshes add no duplicate credit.
+
+    save is (opening id, number) from the player. A number already taken for that opening is a
+    save arriving twice or late: it changes nothing, so the resume point cannot move back and
+    no visit is added. "repeat" in the answer says so.
+    """
     duration, key = length(lesson), lesson["id"]
     require(numeric(position) and 0 <= position <= duration+.5)
     require(isinstance(ranges, list) and len(ranges)<=100)
     previous = data["progress"].get(key, {})
+    saves = dict(previous.get("saves", {}))
+    if save:
+        opening, number = save
+        if saves.get(opening, 0) >= number:
+            for pair in ranges:
+                require(isinstance(pair, list) and len(pair)==2 and all(numeric(x) for x in pair))
+            return {"position":previous["position"],"seconds":previous["seconds"],"repeat":True}
+        saves.pop(opening, None)
+        saves[opening] = number
+        for old in list(saves)[:-SAVES]:
+            del saves[old]
     intervals = list(previous.get("ranges", []))
     for pair in ranges:
         require(isinstance(pair, list) and len(pair)==2 and all(numeric(x) for x in pair))
@@ -250,22 +278,18 @@ def save_view(data, lesson, position, ranges, *, when=None):
                              "reached":high}
     if previous.get("marked"):
         data["progress"][key]["marked"] = previous["marked"]
+    if saves:
+        data["progress"][key]["saves"] = saves
     data["resume"] = key
     # New watch time is always a visit. So is playing a lesson again after watching another one:
     # it adds no time, but the course order follows visits. A seek or a repeated save has no
     # played stretch of its own, so neither counts.
-    # For a lecture the stretch must lie in a listed section, like the time it could earn. A
-    # save that repeats the last one for this lesson word for word is a retry, not a viewing.
+    # For a lecture the stretch must lie in a listed section, like the time it could earn.
     stretches = [[a, b] for a, b in ranges if b-a > .25]
     played = bool(section_seconds(lesson, stretches) > .25 if external(lesson) else stretches)
-    packet = [round(position, 2), ranges]
     last = next((e["lesson"] for e in reversed(data["activity"]) if e["type"] == "watch"), None)
-    if seconds - previous.get("seconds",0) > 0.25 or played and last != key and packet != previous.get("packet"):
+    if seconds - previous.get("seconds",0) > 0.25 or played and last != key:
         record_event(data,key,"watch",seconds,when=when)
-    if played:
-        data["progress"][key]["packet"] = packet
-    elif "packet" in previous:
-        data["progress"][key]["packet"] = previous["packet"]
     return {"position":data["progress"][key]["position"],"seconds":seconds}
 
 
@@ -293,7 +317,7 @@ def record_event(data, lid, action, value, *, when=None):
 
 
 def record_answer(data, lesson, correct, kind, *, topic=None, variant=0, when=None, choice=None, hint=False,
-                  item=None):
+                  item=None, asked=None):
     if topic is None:
         topic=ENTRY_TOPICS[lesson["id"]]
     entry = dict(skill=lesson["skill"],correct=correct,kind=kind,
@@ -305,6 +329,9 @@ def record_answer(data, lesson, correct, kind, *, topic=None, variant=0, when=No
         if item:
             # The wording as answered. A later edit to the question must not rewrite this history.
             entry.update(choiceText=item["choices"][choice], correctText=item["choices"][item["answer"]])
+    if asked:
+        # Which wording of the question this was, for the teacher's counts.
+        entry["asked"]=asked
     if hint:
         entry["hint"]=True
     data["attempts"].append(entry)

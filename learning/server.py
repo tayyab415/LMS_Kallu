@@ -351,8 +351,11 @@ def create_app(storage=None, engine=None, *, clock=time.time, finder=None, teach
             # so the tab asking must be showing this browser's student as it is now.
             shown = request.headers.get("X-Orbit-Shown")
             require(shown is None or shown == marker(g.token, current), STALE, "persona_changed", 409)
-            fresh = lambda data: require(shown is None or target != g.token or shown == marker(target, data),
-                                         STALE, "persona_changed", 409)
+            # Checked again once the write lock is held. No other write can land after that, so
+            # the asking tab's own record is read as it will stay, whichever student is restored.
+            fresh = lambda data: require(
+                shown is None or shown == marker(g.token, data if target == g.token else records.get(g.token)),
+                STALE, "persona_changed", 409)
             with records.edit(target, guard=fresh) as data:
                 data.clear()
                 data.update(learner.new_record(chosen), epoch=secrets.token_urlsafe(12))
@@ -405,10 +408,16 @@ def create_app(storage=None, engine=None, *, clock=time.time, finder=None, teach
         lid = lesson["id"]
         events = params.get("events", [])
         require(isinstance(events, list) and len(events) <= 32)
+        # The player numbers its saves within one opening of a lesson, so a save that arrives
+        # twice or late is told apart from the learner playing the same stretch again.
+        play, count = params.get("play"), params.get("n")
+        require(play is None and count is None
+                or type(play) is str and 0 < len(play) <= 40 and type(count) is int and 0 < count < 10**9)
         with edit() as data:
             require(PARENT[lid] in data["enrolled"])
-            saved = learner.save_view(data, lesson, params.get("position"), params.get("ranges"), when=clock())
-            for event in events:
+            saved = learner.save_view(data, lesson, params.get("position"), params.get("ranges"), when=clock(),
+                                      save=play and (play, count))
+            for event in () if saved.pop("repeat", False) else events:
                 require(type(event) is dict and event.get("type") != "watch")
                 learner.record_event(data, lid, event.get("type"), event.get("value"))
             if learner.external(lesson):
@@ -584,41 +593,45 @@ def create_app(storage=None, engine=None, *, clock=time.time, finder=None, teach
             # nothing. Only an extra question made on demand carries no stamp, and it never counts;
             # a stampless question that would count was issued before stamps existed.
             credit = task.get("counts") is True or task.get("variant") == 2
-            require(task.get("stamp") is not None and content.stamp(task["key"]) == task["stamp"]
-                    if "key" in task else not credit,
-                    "Your teacher has changed this question. Start a new check.", "item_withdrawn")
-            # The answer is kept with its wording in the teacher's language.
-            wording = content.look(task["key"])[0] if "key" in task else item
-            ok = item["answer"] == choice
-            lid=lesson["id"]
-            topic=item["topic"]
-            ch=lesson["chapters"][topic]
-            now=clock()
-            ref=reviews.topic_id(lid,topic)
-            variant = task.get("variant")
-            seen=learner.variants_seen(data,lid,topic)
-            counts = (task.get("counts") is True and type(variant) is int
-                      and variant in (0,1) and variant not in seen)
-            feedback=None
-            used_hint=False
-            if variant==2:
-                due=reviews.schedule(data,now).get((lid,topic))
-                require(due and list(due)==task.get("due"), "This review has closed. Refresh your profile.",
-                        "review_closed")
-                used_hint=data.get("hints",{}).pop(ref,False)
-                data.get("snooze",{}).pop(ref,None)
-                counts=True
-                learner.record_answer(data,lesson,ok,"later",topic=topic,variant=2,when=now,
-                                      choice=choice,hint=used_hint,item=wording)
-            elif counts:
-                learner.record_answer(data,lesson,ok,"practice",topic=topic,variant=variant,
-                                      when=now,choice=choice,item=wording)
-                if not ok:
-                    feedback=content.note(lid,topic,variant,choice,language(data))
-            elif task.get("fallback") and not seen:
-                # A fallback requested before the first check has now shown its
-                # key. A different question is still available for credit.
-                data.setdefault("revealed", []).append(f"{lesson['id']}.{item['topic']}")
+            current = (task.get("stamp") is not None and content.stamp(task["key"]) == task["stamp"]
+                       if "key" in task else not credit)
+            # A refused question stays closed: the removal above is saved, and nothing else is.
+            if current:
+                # The answer is kept with its wording in the teacher's language.
+                wording = content.look(task["key"])[0] if "key" in task else item
+                ok = item["answer"] == choice
+                lid=lesson["id"]
+                topic=item["topic"]
+                ch=lesson["chapters"][topic]
+                now=clock()
+                ref=reviews.topic_id(lid,topic)
+                variant = task.get("variant")
+                seen=learner.variants_seen(data,lid,topic)
+                counts = (task.get("counts") is True and type(variant) is int
+                          and variant in (0,1) and variant not in seen)
+                feedback=None
+                used_hint=False
+                if variant==2:
+                    due=reviews.schedule(data,now).get((lid,topic))
+                    require(due and list(due)==task.get("due"), "This review has closed. Refresh your profile.",
+                            "review_closed")
+                    used_hint=data.get("hints",{}).pop(ref,False)
+                    data.get("snooze",{}).pop(ref,None)
+                    counts=True
+                    learner.record_answer(data,lesson,ok,"later",topic=topic,variant=2,when=now,
+                                          choice=choice,hint=used_hint,item=wording,
+                                          asked=teacher.asked(wording))
+                elif counts:
+                    learner.record_answer(data,lesson,ok,"practice",topic=topic,variant=variant,
+                                          when=now,choice=choice,item=wording,
+                                          asked=teacher.asked(wording))
+                    if not ok:
+                        feedback=content.note(lid,topic,variant,choice,language(data))
+                elif task.get("fallback") and not seen:
+                    # A fallback requested before the first check has now shown its
+                    # key. A different question is still available for credit.
+                    data.setdefault("revealed", []).append(f"{lesson['id']}.{item['topic']}")
+        require(current, "Your teacher has changed this question. Start a new check.", "item_withdrawn")
         return jsonify(correct=ok, answer=item["answer"], explanation=item["explanation"],
                        choiceFeedback=feedback, hintUsed=used_hint,
                        evidence=dict(lesson=lid,start=ch["start"],end=ch["end"]),

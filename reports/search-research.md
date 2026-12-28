@@ -7,7 +7,7 @@ Topics that are absent from the whole lecture remain unsolved.
 
 Internal document, written by a research agent working in a scratch folder. Nothing from it is in the app. No paid service, hosted model or cloud machine was used. There is no transcript text here.
 
-The prototype code, protocol, freeze file and outputs are not in Git. They sit in the ignored folder `.local/research/2026-12-28/search-sota/` on the Mac that ran them. Paths below such as `proto/…` refer to that folder. The main session did not rerun this study: its numbers are the agent's, and it recommends no change to the app.
+The prototype code, protocol, freeze file and outputs are not in Git. They are kept outside the repository on the development machine. Paths below such as `proto/…` refer to that archive. The main session did not rerun this study: its numbers are the agent's, and it recommends no change to the app.
 
 ## 1. Measured results
 
@@ -141,5 +141,5 @@ Run from the archived folder. The commands read caches in the repo's `.local/` a
 - I wrote both the method and the holdout questions. The labels were fixed before scoring, but nobody else checked them.
 - Bed 2 has four lectures and bed 1 has eight. The early drop also holds when resampling lectures: [-50.0, -16.7] pp and [-43.8, -17.7] pp.
 - Bed 1 and the typed-Hindi split had been opened before. Only bed 2 is fresh.
-- The desktop GPU was unreachable, so no larger model was tried.
+- No GPU was used, so no larger model was tried.
 - Lecture captions are MIT OpenCourseWare and NPTEL, CC BY-NC-SA 4.0. They stay in `holdout/` and must not go into a commit or a pitch.

@@ -1,13 +1,16 @@
 """The independent audit of the combined branch: one test per finding fixed on the server."""
 from contextlib import contextmanager
 import json
+import os
 from pathlib import Path
+import subprocess
+import sys
 import tempfile
 import threading
 import time
 import unittest
 
-from learning import learner, nextstep, teacher
+from learning import learner, live, nextstep, teacher
 from learning.materials import BANK
 from learning.server import COOKIE, create_app
 
@@ -64,6 +67,13 @@ class Audit(unittest.TestCase):
         self.assertEqual("approved" if action == "edit" else "rejected", self.content.look(key)[1])
         closed = self.post("check", 400, id=task["id"], choice=BANK["winds.0.quiz"]["answer"])
         self.assertEqual("item_withdrawn", closed["code"])
+        self.assertEqual(before, self.record()["attempts"])
+        # Once refused it is closed for good, even if the teacher approves the same words again.
+        self.assertNotIn(task["id"], self.record()["pending"])
+        if action == "reject":
+            self.content.decide(key, "approve", None, None, self.now)
+        again = self.post("check", 400, id=task["id"], choice=BANK["winds.0.quiz"]["answer"])
+        self.assertEqual("check_closed", again["code"])
         self.assertEqual(before, self.record()["attempts"])
 
     def decided_while_read(self, key, action, changes):
@@ -129,18 +139,47 @@ class Audit(unittest.TestCase):
         content = teacher.Content(self.records, {key: DRAFT})
         content.decide(key, "edit", dict(question="Better?"), None, 1)
         content.decide(key, "reject", None, "Wrong", 2)
+        stored = lambda: json.loads(teacher.run(self.records, "SELECT changes FROM reviews WHERE key=?", (key,))[0][0])
         old = lambda of: teacher.run(self.records, "UPDATE reviews SET changes=? WHERE key=?", (json.dumps(
             dict(question="Better?", _of=of)), key))
+        decided = (dict(DRAFT, question="Better?"), "rejected", dict(question="Better?"))
+        # An earlier row is carried over when the app starts, and holds from then on.
         old(legacy)
-        self.assertEqual((dict(DRAFT, question="Better?"), "rejected", dict(question="Better?")), content.look(key))
+        content.upgrade()
+        self.assertEqual(teacher.fingerprint(DRAFT), stored()["_of"])
+        self.assertEqual(decided, content.look(key))
         with self.assertRaises(teacher.InputError):
             content.item("study", key, "en")
-        # The same row no longer holds once a reviewed part of the item is rebuilt,
-        rebuilt = teacher.Content(self.records, {key: dict(DRAFT, answer=0)})
-        self.assertEqual((dict(DRAFT, answer=0), "draft", {}), rebuilt.look(key))
-        # and a decision made on some other content is not taken for this one.
+        # From then on a rebuilt quote needs a new decision, like any other reviewed part.
+        for change in (dict(quote="another moment"), dict(answer=0)):
+            rebuilt = teacher.Content(self.records, {key: dict(DRAFT, **change)})
+            rebuilt.upgrade()
+            self.assertEqual((dict(DRAFT, **change), "draft", {}), rebuilt.look(key), change)
+        self.assertEqual(decided, content.look(key))
+        # An earlier row is not carried over to an item whose reviewed parts were rebuilt,
+        old(legacy)
+        rebuilt.upgrade()
+        self.assertEqual(legacy, stored()["_of"])
+        self.assertEqual("draft", rebuilt.look(key)[1])
+        # and it waits, unchanged, for a run that has its item: a lecture pack may be switched off.
+        teacher.Content(self.records, {}).upgrade()
+        self.assertEqual(legacy, stored()["_of"])
+        content.upgrade()
+        self.assertEqual(decided, content.look(key))
+        # A decision made on some other content is never taken for this one.
         old("0" * 64)
+        content.upgrade()
         self.assertEqual((DRAFT, "draft", {}), content.look(key))
+
+    def test_the_app_carries_earlier_decisions_over_when_it_starts(self):
+        key = "winds.0.quiz"
+        self.content.decide(key, "reject", None, "Wrong", 1)
+        legacy = teacher.fingerprint(BANK[key], teacher.REVIEWED[:-1])
+        teacher.run(self.records, "UPDATE reviews SET changes=? WHERE key=?", (json.dumps(dict(_of=legacy)), key))
+        self.assertEqual("approved", self.content.look(key)[1])  # not read as a decision until carried over
+        again = create_app(Path(self.records.database).parent, finder=None, teacher_code="246810")
+        self.assertEqual("rejected", again.extensions["staff"].content.look(key)[1])
+        self.assertEqual("rejected", self.content.look(key)[1])
 
     # Finding 4: a question issued before stamps existed cannot earn credit unchecked.
     def issued_earlier(self, **change):
@@ -162,6 +201,7 @@ class Audit(unittest.TestCase):
                 closed = self.post("check", 400, id=task["id"], choice=BANK["winds.0.quiz"]["answer"])
                 self.assertEqual("item_withdrawn", closed["code"])
                 self.assertEqual(before, self.record()["attempts"])
+                self.assertEqual({}, self.record()["pending"])
 
     def test_extra_practice_issued_before_the_upgrade_still_closes(self):
         task = self.issued_earlier(counts=False)
@@ -213,6 +253,28 @@ class Audit(unittest.TestCase):
         ravi = self.record()
         self.assertEqual("persona_changed", self.post("persona", 409, asha, id="ravi", restore=True)["code"])
         self.assertEqual(ravi, self.record())
+
+    def test_a_tab_left_behind_cannot_restore_the_other_student_mid_request(self):
+        self.ravi()
+        self.post("reset", confirm=True)
+        self.post("profile", name="Keep this", signals=True, interests=[])
+        ravi = self.token()
+        self.post("persona", id="asha")
+        shown, real = self.get("state")["shown"], self.records.edit
+
+        def racing(token, **more):
+            # Asha is started afresh in another tab after this request's first check.
+            self.records.edit = real
+            with real(self.token()) as data:
+                data["epoch"] = "started-afresh"
+            return real(token, **more)
+        self.records.edit = racing
+        refused = self.post("persona", 409, shown, id="ravi", restore=True)
+        self.records.edit = real
+        self.assertEqual("persona_changed", refused["code"])
+        self.assertEqual("Keep this", self.records.get(ravi)["name"])
+        # The tab's current view can still restore him.
+        self.assertTrue(self.post("persona", 200, self.get("state")["shown"], id="ravi", restore=True)["sample"])
 
     # Finding 7: two decisions made at once land one after the other.
     def test_an_edit_made_at_once_cannot_bring_back_a_rejected_item(self):
@@ -266,11 +328,49 @@ class Audit(unittest.TestCase):
         # A second student picks the same position under the new words: another answer, not the same one.
         with self.records.edit(self.token()) as data:
             first = next(a for a in data["attempts"] if a.get("choiceText") == said)
-            data["attempts"].append(dict(first, choiceText=["One", "Two", "Three"][choice]))
+            data["attempts"].append(dict(first, choiceText=["One", "Two", "Three"][choice],
+                                         asked=teacher.asked(self.content.look("winds.0.quiz")[0])))
         self.assertEqual(1, row()["commonWrong"]["count"])
         counted = [0, 0, 0]
         counted[choice] = 1
         self.assertEqual(dict(answered=2, correct=0, byChoice=counted, earlierWording=1), item()["stats"])
+
+    def test_a_reworded_question_counts_its_earlier_answers_apart(self):
+        self.ravi()
+        self.staff()
+        item = lambda: next(i for i in self.get("teacher/questions?lesson=winds")["chapters"][0]["items"]
+                            if i["kind"] == "quiz")
+        choice = self.wrong()
+        self.post("check", id=self.quiz()["id"], choice=choice)
+        counted = [0, 0, 0]
+        counted[choice] = 1
+        self.assertEqual(dict(answered=1, correct=0, byChoice=counted, earlierWording=0), item()["stats"])
+        # Only the question changes. The choices read the same, but it is another question now.
+        self.post("teacher/review", key="winds.0.quiz", action="edit", changes=dict(question="Reworded?"))
+        self.assertEqual(dict(answered=1, correct=0, byChoice=[0, 0, 0], earlierWording=1), item()["stats"])
+        # A reworded explanation is not what the learner answered: the answer stays in the bars.
+        self.setUp()
+        self.ravi()
+        self.staff()
+        self.post("check", id=self.quiz()["id"], choice=choice)
+        self.post("teacher/review", key="winds.0.quiz", action="edit", changes=dict(explanation="Because."))
+        self.assertEqual(dict(answered=1, correct=0, byChoice=counted, earlierWording=0), item()["stats"])
+
+    def test_teacher_counts_come_from_one_read_of_the_decisions(self):
+        self.ravi()
+        self.staff()
+        self.post("check", id=self.quiz()["id"], choice=self.wrong())
+        real, calls = self.content.look, []
+
+        def look(key, saved=None):
+            calls.append(saved is not None)
+            return real(key, saved)
+        self.content.look = look
+        self.get("teacher/questions?lesson=winds")
+        self.content.look = real
+        # Each lookup uses the snapshot read at the start, so an edit cannot land between two of them.
+        self.assertGreater(len(calls), 8)
+        self.assertTrue(all(calls), calls.count(False))
 
     # Finding 14: the order skips the courses the dashboard's list does not show.
     def test_a_library_course_takes_no_place_in_the_order(self):
@@ -301,26 +401,42 @@ class Audit(unittest.TestCase):
         self.assertEqual(20, saved["seconds"])
         self.assertEqual(1, len(self.visits("lt-basics")))
 
-    def test_a_save_sent_twice_is_one_visit(self):
-        self.post("path", course="laplace", budget=None, answers={})
+    def test_a_save_that_arrives_twice_or_late_changes_nothing(self):
+        self.post("reset", confirm=True)
+        for course in ("laplace", "sky"):
+            self.post("path", course=course, budget=None, answers={})
         opens = learner.LESSONS["lt-basics"]["chapters"][0]["start"]
-        packets = dict(lecture=dict(lesson="lt-basics", position=opens + 20, ranges=[[opens, opens + 20]]),
-                       film=dict(lesson="phases", position=6, ranges=[[0, 6]]))
-        for kind, lid in (("lecture", "lt-basics"), ("film", "phases")):
-            with self.subTest(kind=kind):
-                other = packets["film" if kind == "lecture" else "lecture"]
-                self.post("view", **packets[kind])
+        for lid, start, other in (("lt-basics", opens, "phases"), ("rotation", 0, "eclipse")):
+            with self.subTest(lesson=lid):
+                first = dict(lesson=lid, position=start + 7, ranges=[[start, start + 7]], play="one", n=1,
+                             events=[dict(type="pause", value=start + 7)])
+                self.assertEqual(7, self.post("view", **first)["seconds"])
+                grown = self.post("view", lesson=lid, position=start + 9, ranges=[[start, start + 9]], play="one", n=2)
+                self.assertEqual((start + 9, 9), (grown["position"], grown["seconds"]))
+                self.post("view", lesson=other, position=6, ranges=[[0, 6]], play="other", n=1)
+                before = self.record()
+                # The first save again, late. Nothing moves: not the resume point, not the visits.
+                late = self.post("view", **first)
+                self.assertEqual((start + 9, 9), (late["position"], late["seconds"]))
+                self.assertEqual(before, self.record())
+                # The learner comes back and plays the very same seven seconds: a visit.
                 count = len(self.visits(lid))
-                self.post("view", **dict(other, position=other["position"] + 9,
-                                         ranges=[[other["position"], other["position"] + 9]]))
-                # The first save again, late: the network retried it. No new viewing happened.
-                self.post("view", **packets[kind])
-                self.assertEqual(count, len(self.visits(lid)))
-                # Playing that stretch again from another point is a viewing.
-                again = dict(packets[kind], position=packets[kind]["position"] - 1)
-                again["ranges"] = [[again["ranges"][0][0], again["position"]]]
-                self.post("view", **again)
+                self.post("view", **dict(first, play="two", events=[dict(type="replay", value=start)]))
                 self.assertEqual(count + 1, len(self.visits(lid)))
+                self.assertEqual(["watch", "replay"], [e["type"] for e in self.record()["activity"][-2:]])
+                # So is the same stretch again later in the same opening.
+                self.post("view", lesson=other, position=6, ranges=[[0, 6]], play="other", n=2)
+                self.post("view", **dict(first, n=3, events=[]))
+                self.assertEqual(count + 2, len(self.visits(lid)))
+        # The numbers of the last few openings are kept, not every one ever seen.
+        for i in range(8):
+            self.post("view", lesson="phases", position=3, ranges=[], play=f"p{i}", n=1)
+        self.assertEqual({f"p{i}": 1 for i in range(4, 8)}, self.record()["progress"]["phases"]["saves"])
+        for bad in (dict(play="one"), dict(n=1), dict(play="", n=1), dict(play="x" * 41, n=1), dict(play="one", n=0),
+                    dict(play="one", n=True), dict(play=1, n=1), dict(play="one", n=1.5)):
+            self.post("view", 400, lesson="phases", position=3, ranges=[], **bad)
+        # A player that sends no numbers is taken at its word, as before.
+        self.assertEqual(3, self.post("view", lesson="phases", position=3, ranges=[[0, 3]])["position"])
 
     # Finding 17: only an item the teacher edited is called edited.
     def test_only_an_edited_item_is_called_edited(self):
@@ -356,6 +472,74 @@ class Audit(unittest.TestCase):
         self.assertEqual(dict(present=0, roster=2, unmatched=0, rows=[]), booked["attendance"])
         self.assertEqual([booked], self.get("teacher/sessions")["sessions"])
         self.assertEqual([booked], self.get("teacher/class")["sessions"])
+
+    # Second audit: attendance names.
+    def test_a_different_surname_is_a_different_person(self):
+        def matched(report, roster):
+            people = [dict(name=name) for name in report]
+            live.match(people, roster)
+            return [p["student"] for p in people]
+        self.assertEqual([None], matched(["Asha Kapoor"], dict(a="Asha Rao")))
+        self.assertEqual(["a"], matched(["Asha"], dict(a="Asha Rao")))
+        self.assertEqual(["a"], matched(["Asha Rao"], dict(a="Asha")))
+        self.assertEqual(["a"], matched(["asha  RAO"], dict(a="Asha Rao", b="Asha Kapoor")))
+        self.assertEqual([None], matched(["Asha"], dict(a="Asha Rao", b="Asha Kapoor")))
+        self.assertEqual(["a"], matched(["Ash (Asha Rao)"], dict(a="Asha Rao")))
+
+    def test_two_people_with_one_display_name_stay_two(self):
+        head = "Name (Original Name),User Email,Join Time,Leave Time,Duration (Minutes)\n"
+        two = live.parse("zoom", head + "Ravi,r1@example.org,10:00,10:02,2\nRavi,r2@example.org,10:00,10:31,31\n")
+        self.assertEqual([("Ravi", 2), ("Ravi", 31)], [(p["name"], p["minutes"]) for p in two])
+        live.match(two, dict(ravi="Ravi", asha="Asha"))
+        self.assertEqual([None, None], [p["student"] for p in two])
+        # One person who left and came back is still one row.
+        one = live.parse("zoom", head + "Ravi,r1@example.org,10:00,10:02,2\nRavi,R1@example.org,10:05,10:36,31\n")
+        self.assertEqual([("Ravi", 33)], [(p["name"], p["minutes"]) for p in one])
+        self.assertTrue(all("email" not in str(sorted(p)) for p in two + one))
+
+    def test_a_numbered_name_does_not_end_the_teams_table(self):
+        head = "1. Summary\nMeeting title,Class\n\n2. Participants\nName,First Join,Last Leave,In-Meeting Duration\n"
+        rows = "Asha,10:00,10:40,40m\n1. Ravi\nMeera,10:00,10:30,30m\n"
+        names = lambda text: [(p["name"], p["minutes"]) for p in live.parse("teams", text)]
+        self.assertEqual([("Asha", 40), ("1. Ravi", 0), ("Meera", 30)], names(head + rows))
+        # A real section heading still ends it: its own header row follows.
+        after = "\n3. In-Meeting Activities\nName,Join Time,Leave Time,Duration\nAsha,10:00,10:40,40m\n"
+        self.assertEqual([("Asha", 40), ("1. Ravi", 0), ("Meera", 30)], names(head + rows + after))
+
+    # Second audit: saved progress is kept under shipped ids, so they are never free for a lecture pack.
+    def test_shipped_ids_stay_reserved_when_the_lectures_are_off(self):
+        shipped = json.loads(learner.LECTURES_FILE.read_text())
+        ids = {i for c in shipped for i in (c["id"], *(l["id"] for l in c["lessons"]))}
+        self.assertEqual(14, len(ids))
+        self.assertTrue(ids | set(learner.COURSES) | set(learner.LESSONS) <= learner.RESERVED)
+        code = ("from learning import learner; "
+                "print('laplace' in learner.RESERVED, 'lt-basics' in learner.RESERVED, 'lt-basics' in learner.LESSONS)")
+        off = subprocess.run([sys.executable, "-B", "-c", code], cwd=Path(__file__).resolve().parents[1],
+                             env=dict(os.environ, ORBIT_LECTURES="off"), capture_output=True, text=True)
+        self.assertEqual("True True False", off.stdout.strip(), off.stderr)
+
+    # Second audit: a long viewing is one visit, and the time away is counted from its latest save.
+    def test_time_away_is_counted_from_the_latest_save(self):
+        seen = []
+        real = nextstep.session.rank_visits
+
+        def rank_visits(stream, h, times, candidates, first, second, now, width=24):
+            seen.append((list(h), list(times), now))
+            return real(stream, h, times, candidates, first, second, now, width)
+        self.addCleanup(setattr, nextstep.session, "rank_visits", real)
+        nextstep.session.rank_visits = rank_visits
+        start = self.now
+        for at, lid, position in ((10, "prism", 5), (20, "contours", 5), (30, "phases", 10), (700, "phases", 25)):
+            self.now = start + at
+            self.post("view", lesson=lid, position=position, ranges=[[position - 5, position]])
+        self.now = start + 701
+        state = self.get("state")
+        self.assertEqual("session", state["nextCoursesBy"])
+        history, times, clock = seen[-1]
+        self.assertEqual((["prism", "contours", "phases"], [start + 10, start + 20, start + 30]),
+                         (history, [float(t) for t in times]))
+        # One second after the last save, not 671 seconds after the visit began.
+        self.assertEqual(1, clock - times[-1])
 
 
 if __name__ == "__main__":

@@ -470,7 +470,7 @@ function bindPlayer(ch, item, lesson) {
 
 function questionBody(item) {
   if (item.steps) return `<ol class="beats read" lang="en">${item.steps.map(step=>`<li>${esc(step)}</li>`).join('')}</ol>`
-  const {answered,correct,byChoice} = item.stats
+  const {answered,correct,byChoice,earlierWording} = item.stats
   return `<h3 class="question" lang="en">${esc(item.question)}</h3>
     <div class="options">${item.choices.map((choice,i)=>{
       const right = i===item.answer
@@ -482,7 +482,8 @@ function questionBody(item) {
     <p class="read" lang="en">${esc(item.explanation)}</p>
     <div class="stats"><small>${T('stats',{n:answered,correct})}</small>
     <div class="bars">${byChoice.map((n,i)=>`<div>${letter(i)}<span><i class="${i===item.answer?'right':''}"
-      style="width:${answered?100*n/answered:0}%"></i></span><b>${n}</b></div>`).join('')}</div></div>`
+      style="width:${answered?100*n/answered:0}%"></i></span><b>${n}</b></div>`).join('')}</div>
+    ${earlierWording?`<small class="earlier">${N('earlierWording',earlierWording)}</small>`:''}</div>`
 }
 
 const submitButton = (key,style='primary') => `<div class="errors"></div><button class="button ${style}" type="submit">${T(key)}</button>`
