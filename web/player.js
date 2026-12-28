@@ -769,11 +769,13 @@ export function mountPlayer(root,state,id,autoplay,updateState,section=null,star
       await sending
     },
     release() { held=false },
-    // last=false leaves without a last save, for a record that has just been replaced.
+    // last=false leaves without a last save, for a record that has just been replaced. A last
+    // save goes out even from a held film, so what played while it was held is kept.
     async dispose(last=true) {
       lifetime.abort()
       clearInterval(timer)
       video.pause()
+      held=false
       if(last)await save()
       if(external){video.destroy();return}
       video.removeAttribute('src')
