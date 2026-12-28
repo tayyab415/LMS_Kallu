@@ -1,4 +1,5 @@
 """Reviewed content loaded locally. Keep keys and wrong-choice notes server-side."""
+import hashlib
 import json
 import re
 
@@ -49,6 +50,28 @@ def load_hindi(folder=ROOT/"content"):
 load_hindi()
 
 
+def pairing(*parts):
+    return hashlib.sha256(json.dumps(parts,ensure_ascii=False,sort_keys=True).encode()).hexdigest()[:16]
+
+
+# A translation is read by position: the English answer number picks the Hindi choice, and a note
+# belongs to the choice with its number. So each one counts only as the pair that was checked:
+# this English item with this translation. Rebuild either side and the item is served in English
+# until the translation has been checked against it and this list written again.
+TRANSLATED=_read("translated")
+
+
+def entry_pair(lesson):
+    """Names a lesson's English entry question together with its translation. None without both."""
+    hindi=HI["catalog"].get("lessons")
+    hindi=hindi.get(lesson["id"]) if isinstance(hindi,dict) else None
+    hindi=hindi.get("diagnostic") if isinstance(hindi,dict) else None
+    english=lesson.get("diagnostic")
+    if hindi is None or english is None:
+        return None
+    return pairing([english.get(k) for k in ("question","choices","answer","explanation")],hindi)
+
+
 def _same_shape(english, hindi):
     if isinstance(english,str):
         return isinstance(hindi,str) and bool(hindi.strip())
@@ -81,7 +104,10 @@ def lesson_text(lesson, lang):
     out=_merge(lesson,hindi,("title","summary"))
     out["chapters"]=[_merge(ch,chapters[i] if i<len(chapters) else None,("title","text","visual"))
                      for i,ch in enumerate(lesson["chapters"])]
-    out["diagnostic"]=_merge(lesson["diagnostic"],hindi.get("diagnostic"),("question","choices","explanation"))
+    # Marked by the English answer number, so the translation counts only as the checked pair.
+    checked=TRANSLATED.get("entry/"+lesson["id"],"")==entry_pair(lesson)
+    out["diagnostic"]=_merge(lesson["diagnostic"],hindi.get("diagnostic") if checked else None,
+                             ("question","choices","explanation"))
     return out
 
 

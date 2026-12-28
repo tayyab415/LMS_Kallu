@@ -651,7 +651,28 @@ async function restoreOverFilm(browser){
     await page.waitForFunction(()=>document.querySelector('#film').currentTime>19.5)
     await page.locator('#film').evaluate(v=>v.pause())
     await page.waitForFunction(async()=>(await (await fetch('/api/state')).json()).courses.flatMap(c=>c.lessons).find(l=>l.id==='phases').position>19.5)
-    step('Cancelling the restore dialog brings the film back where it was, and it plays on and saves')
+    step('Cancelling the restore dialog leaves the film where it was, and it plays on and saves')
+    // Closed with Escape while the film's last save is still on its way: the film saves again afterwards.
+    const watched=()=>state(page).then(s=>s.courses.flatMap(c=>c.lessons).find(l=>l.id==='phases').position)
+    await page.waitForLoadState('networkidle')
+    let free
+    const stuck=new Promise(done=>{free=done})
+    await page.route('**/api/view',async route=>{await stuck;await route.continue()})
+    await page.click('[data-personas]')
+    const waitingSave=page.waitForRequest(r=>r.url().endsWith('/api/view'))
+    await page.click('[data-restore-samples]')
+    await waitingSave
+    await press(page,'Escape')
+    await page.waitForFunction(()=>!document.querySelector('#dialog').open)
+    free()
+    await page.waitForLoadState('networkidle')
+    await page.unroute('**/api/view')
+    const reached=await watched()
+    await page.locator('#film').evaluate(v=>v.play())
+    await page.waitForFunction(t=>document.querySelector('#film').currentTime>t+1.5,reached)
+    await page.locator('#film').evaluate(v=>v.pause())
+    await page.waitForFunction(async t=>(await (await fetch('/api/state')).json()).courses.flatMap(c=>c.lessons).find(l=>l.id==='phases').position>t+1.5,reached)
+    step('Closing the dialog with Escape while the last save is on its way leaves the film saving as before')
     // With the film open again: a save from another tab after the dialog has read refuses the
     // restore. The save is kept and the film comes back. Asked again, the restore goes through.
     await page.waitForLoadState('networkidle')
@@ -667,14 +688,29 @@ async function restoreOverFilm(browser){
     s=await state(page)
     assert.equal(s.name,'Saved while the dialog was open')
     assert.ok(s.courses.flatMap(c=>c.lessons).find(l=>l.id==='phases').position>19.5)
+    step('With a film open, a save from another tab after the dialog read refuses the restore and is kept')
+    // Asked again, the learner confirms and closes the dialog before the answer is back. The
+    // restore still goes through, and the film behind it saves nothing over the restored student.
     await page.waitForLoadState('networkidle')
+    let go
+    const waiting=new Promise(done=>{go=done})
+    await page.route('**/api/persona',async route=>{await waiting;await route.continue()})
     await page.click('[data-personas]')
     await page.click('[data-restore-samples]')
+    const sent=page.waitForRequest(r=>r.url().endsWith('/api/persona'))
     await confirm.click()
+    await sent
+    await press(page,'Escape')
+    await page.waitForFunction(()=>!document.querySelector('#dialog').open)
+    await page.locator('#film').evaluate(v=>v.play())   // the film is still on the page
+    saves.length=0
+    go()
     await page.waitForFunction(()=>/Welcome back, Asha/.test(document.querySelector('h1')?.textContent))
+    await page.unroute('**/api/persona')
+    await page.waitForLoadState('networkidle')
     s=await state(page)
-    assert.deepEqual([s.name,s.courses.flatMap(c=>c.lessons).find(l=>l.id==='phases').position],['Asha',13])
-    step('With a film open, a save from another tab after the dialog read refuses the restore; asked again it goes through')
+    assert.deepEqual([s.name,s.courses.flatMap(c=>c.lessons).find(l=>l.id==='phases').position,saves.filter(x=>x==='view')],['Asha',13,[]])
+    step('A restore confirmed and then closed mid-request goes through, and the film saves nothing over it')
   }finally{await page.close()}
 }
 

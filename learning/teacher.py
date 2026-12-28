@@ -66,20 +66,16 @@ def before_quotes(item):
 SHIPPED = json.loads((ROOT / "content" / "reviewed.json").read_text())
 
 
-def pairing(*parts):
-    return hashlib.sha256(json.dumps(parts, ensure_ascii=False, sort_keys=True).encode()).hexdigest()[:16]
-
-
 def translation(name, key, source):
     """Names one translated item together with the English it stands for. None without both."""
     hindi = materials.HI[name].get(key)
-    return None if hindi is None or source is None else pairing(fingerprint(source), hindi)
+    return None if hindi is None or source is None else materials.pairing(fingerprint(source), hindi)
 
 
 def translated_notes(key, variant, source):
     """The same for the notes on one question's wrong choices."""
     try:
-        return source and pairing(fingerprint(source), FEEDBACK[key][variant], materials.HI["feedback"][key][variant])
+        return source and materials.pairing(fingerprint(source), FEEDBACK[key][variant], materials.HI["feedback"][key][variant])
     except (LookupError, TypeError):
         return None
 
@@ -97,14 +93,11 @@ def translations():
             mark = translated_notes(key, variant, made.source(key.rpartition(".")[0] + "." + kind))
             if mark:
                 found[f"feedback/{key}/{variant}"] = mark
+    for lid, lesson in learner.LESSONS.items():
+        mark = materials.entry_pair(lesson)
+        if mark:
+            found[f"entry/{lid}"] = mark
     return found
-
-
-# A translation is read by position: the English answer number picks the Hindi choice, and a note
-# belongs to the choice with its number. So each one counts only as the pair that was checked:
-# this English item with this translation. Rebuild either side and the item is served in English
-# until the translation has been checked against it and this list written again.
-TRANSLATED = json.loads((ROOT / "content" / "translated.json").read_text())
 
 
 def attempt_key(a):
@@ -204,7 +197,7 @@ class Content:
 
         A teacher's edit is written in English, so an edited item is served whole in English
         instead of mixing the edit into a translation it no longer matches. So is an item whose
-        translation is not the one checked against this English (see TRANSLATED). "lang" says which,
+        translation is not the one checked against this English (see materials.TRANSLATED). "lang" says which,
         and "edited" says whether an edit is the reason. The stamp names the approved wording
         that was read, so a later rejection or edit can be told apart from it.
         """
@@ -213,7 +206,7 @@ class Content:
         require(found and found[1] == "approved", NO_PRACTICE, "no_practice")
         stamp = fingerprint(found[0])
         if (found[2] or lang != "hi"
-                or TRANSLATED.get(f"{name}/{key}", "") != translation(name, key, self.source(mine))):
+                or materials.TRANSLATED.get(f"{name}/{key}", "") != translation(name, key, self.source(mine))):
             return {**found[0], "lang": "en", "edited": bool(found[2])}, stamp
         return {**materials.item(name, key, self.source(mine), lang), "lang": "hi", "edited": False}, stamp
 
@@ -226,7 +219,7 @@ class Content:
         if f"{lid}.{topic}.quiz" not in FEEDBACK or found and "choices" in found[2]:
             return None
         key = f"{lid}.{topic}.quiz"
-        checked = TRANSLATED.get(f"feedback/{key}/{variant}", "") == translated_notes(
+        checked = materials.TRANSLATED.get(f"feedback/{key}/{variant}", "") == translated_notes(
             key, variant, self.source(f"{lid}.{topic}." + ("recheck" if variant == 1 else "quiz")))
         return materials.note(lid, topic, variant, choice, lang if checked and not (found and found[2]) else "en")
 

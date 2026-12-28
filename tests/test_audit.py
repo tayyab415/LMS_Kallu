@@ -815,8 +815,9 @@ class Audit(unittest.TestCase):
     # Fifth audit: a translation is read by position, so it counts only as the pair that was checked.
     def test_a_translation_counts_only_with_the_english_it_was_checked_against(self):
         # Every shipped translation is on the list as it is now, so each one is served.
-        self.assertEqual(teacher.translations(), teacher.TRANSLATED)
-        self.assertEqual(324, len(teacher.TRANSLATED))
+        self.assertEqual(teacher.translations(), materials.TRANSLATED)
+        # 216 questions and explanations, 108 sets of notes and the 18 entry questions.
+        self.assertEqual(342, len(materials.TRANSLATED))
         key, english, hindi = "winds.0.quiz", BANK["winds.0.quiz"], materials.HI["study"]["winds.0.quiz"]
         wrong = next(i for i in range(3) if i != english["answer"])
         self.ravi("hi")
@@ -840,14 +841,41 @@ class Audit(unittest.TestCase):
         # Both rebuilt together, checked, and the list written again: Hindi is served once more.
         with mock.patch.dict(BANK, {key: turned}), \
                 mock.patch.dict(materials.HI["study"], {key: dict(hindi, choices=hindi["choices"][::-1])}), \
-                mock.patch.object(teacher, "TRANSLATED", teacher.translations()):
+                mock.patch.object(materials, "TRANSLATED", teacher.translations()):
             found = self.content.item("study", key, "hi")
             self.assertEqual(("hi", hindi["choices"][::-1], turned["answer"]),
                              (found["lang"], found["choices"], found["answer"]))
         # A translation with no entry on the list is not served, whatever it says.
-        with mock.patch.object(teacher, "TRANSLATED", {}):
+        with mock.patch.object(materials, "TRANSLATED", {}):
             self.assertEqual("en", self.content.item("study", key, "hi")["lang"])
             self.assertEqual(teacher.FEEDBACK[key][0][wrong], self.content.note("winds", 0, 0, wrong, "hi"))
+
+    # The entry question of a course is marked by the English answer number too.
+    def test_an_entry_question_is_translated_only_as_the_checked_pair(self):
+        winds = learner.LESSONS["winds"]
+        english, hindi = winds["diagnostic"], materials.HI["catalog"]["lessons"]["winds"]["diagnostic"]
+        asked = lambda: next(q for q in self.get("entry/weather") if q["id"] == "winds")
+        self.post("reset", confirm=True)
+        self.post("language", lang="hi")
+        self.assertEqual((hindi["question"], hindi["choices"]), (asked()["question"], asked()["choices"]))
+        turned = dict(english, choices=english["choices"][::-1], answer=len(english["choices"]) - 1 - english["answer"])
+        # Its English choices are rebuilt in another order: the old translation would mark another choice right.
+        with mock.patch.dict(winds, diagnostic=turned):
+            self.assertEqual((turned["question"], turned["choices"]), (asked()["question"], asked()["choices"]))
+            marked = self.post("path", course="weather", budget=None, answers=dict(winds=turned["answer"]))
+            result = next(r for r in marked["results"] if r["lesson"] == "winds")
+            self.assertEqual((True, turned["explanation"]), (result["correct"], result["explanation"]))
+        # The translation alone is put in another order.
+        with mock.patch.dict(materials.HI["catalog"]["lessons"]["winds"],
+                             diagnostic=dict(hindi, choices=hindi["choices"][::-1])):
+            self.assertEqual(english["choices"], asked()["choices"])
+        # Both rebuilt, checked, and the list written again.
+        with mock.patch.dict(winds, diagnostic=turned), \
+                mock.patch.dict(materials.HI["catalog"]["lessons"]["winds"],
+                                diagnostic=dict(hindi, choices=hindi["choices"][::-1])), \
+                mock.patch.object(materials, "TRANSLATED", teacher.translations()):
+            self.assertEqual(hindi["choices"][::-1], asked()["choices"])
+        self.assertEqual(hindi["choices"], asked()["choices"])
 
 
 if __name__ == "__main__":

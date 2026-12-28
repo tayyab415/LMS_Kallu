@@ -39,7 +39,7 @@ class Language(unittest.TestCase):
         materials.load_hindi(self.sidecars)
         self.addCleanup(materials.load_hindi)
         # These translations count as checked against the English they stand for.
-        checked=patch.object(teacher,"TRANSLATED",teacher.translations())
+        checked=patch.object(materials,"TRANSLATED",teacher.translations())
         checked.start()
         self.addCleanup(checked.stop)
         self.now=1_800_000_000

@@ -106,7 +106,7 @@ export function mountPlayer(root,state,id,autoplay,updateState,section=null,star
   // A lecture's transcript lines, one per caption cue, once the caption file has loaded.
   let lines=null, starts=[], liveLine=-1, hold=0
   const index=course.lessons.indexOf(lesson)
-  let control, pending=[], sending=Promise.resolve(), liveTab='map', saveBlocked=false, reviewKey=''
+  let control, pending=[], sending=Promise.resolve(), liveTab='map', saveBlocked=false, held=false, reviewKey=''
   let practice='', ticket=0, at=0, lastRank='', drawKey='', lastStatus='', draft=null
   // The explanation on screen, and the answered question it was opened from.
   let shown=null, resume=null
@@ -216,7 +216,7 @@ export function mountPlayer(root,state,id,autoplay,updateState,section=null,star
     return {lesson:id,position:Math.min(video.currentTime || 0,length),ranges:unsaved().slice(0,BATCH),events:pending.splice(0),playing:active}
   }
   function save() {
-    if(!video.readyState || saveBlocked || video.error)return sending
+    if(!video.readyState || saveBlocked || held || video.error)return sending
     let batch=packet()
     const active=batch.playing
     sending=sending.then(async()=>{
@@ -760,11 +760,21 @@ export function mountPlayer(root,state,id,autoplay,updateState,section=null,star
       replay(from ?? ch.start)
       if(!unavailable)stage.scrollIntoView({block:'nearest'})
     },
-    async dispose() {
+    // For a dialog that has to know what is saved: stop the film, finish every save on its way
+    // and send nothing more until release(). What plays meanwhile is saved after that.
+    async hold() {
+      video.pause()
+      await save()
+      held=true
+      await sending
+    },
+    release() { held=false },
+    // last=false leaves without a last save, for a record that has just been replaced.
+    async dispose(last=true) {
       lifetime.abort()
       clearInterval(timer)
       video.pause()
-      await save()
+      if(last)await save()
       if(external){video.destroy();return}
       video.removeAttribute('src')
       video.load()

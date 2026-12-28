@@ -311,45 +311,55 @@ async function caughtUp(why) {
 window.addEventListener('orbit:persona',()=>caughtUp('error.code.persona_changed'))
 
 // Restoring replaces what is saved for every student, so the dialog settles what that is before
-// it can be confirmed: the film's last save is finished, then the page reads what is saved for
-// each student. Confirm sends exactly what was read. Anything saved in any tab after the read,
-// before or after the click, makes the server refuse, and the learner is asked again.
+// it can be confirmed: the film stops and its last save is finished, then the page reads what is
+// saved for each student. Confirm sends exactly what was read. Anything saved in any tab after
+// the read, before or after the click, makes the server refuse, and the learner is asked again.
 function restoreSamples() {
   const film=player, before=state.shown, opened=turn
-  let seen, restored=false
-  player=null
+  let seen, open=true, asking=false, restored=false
+  // Closed without restoring: the film on this page saves again. While the request is on its
+  // way, its answer decides.
+  const settle=()=>{if(!open && !asking && !restored && player===film)film?.release()}
   const dlg=modal(`${modalTitle(t('samples.title'))}
     <p class="dialog-intro">${t('samples.text')}</p>
     <div class="row-between"><button class="button soft" data-close>${t('common.cancel')}</button>
-    <button class="button primary" data-confirm disabled aria-busy="true">${t('samples.confirm')}</button></div>`,'',async()=>{
-    // Closed without restoring, and no other page has been drawn since: the film comes back.
-    if(restored || !film || turn!==opened)return
-    await reading
-    if(turn===opened)render()
-  })
+    <button class="button primary" data-confirm disabled aria-busy="true">${t('samples.confirm')}</button></div>`,
+    '',()=>{open=false;settle()})
   const confirm=$('[data-confirm]',dlg)
-  const reading=(async()=>{
+  const live=()=>open && turn===opened
+  ;(async()=>{
     try {
-      if(film)await film.dispose()
+      if(film)await film.hold()
+      if(!live())return
       const read=await api('state')
-      if(turn!==opened)return
+      if(!live())return
       // Another tab moved this browser to its other student: this page is behind.
       if(read.shown!==before)return caughtUp('error.code.persona_changed')
-      state=seen=read
+      seen=read
       confirm.disabled=false
       confirm.removeAttribute('aria-busy')
-    } catch(err){if(turn===opened)toast(err.message)}
+    } catch(err){if(live())toast(err.message)}
+    finally{settle()}
   })()
   confirm.onclick=()=>busy(confirm,async()=>{
+    asking=true
+    let next
     try {
       // The tab ends on the student it is showing, also when that one was started fresh.
-      state=await api('persona',{id:seen.personas.find(p=>p.here).id,restore:true,
+      next=await api('persona',{id:seen.personas.find(p=>p.here).id,restore:true,
         was:Object.fromEntries(seen.personas.map(p=>[p.id,p.version ?? null]))})
     } catch(err){
-      if(err.code!=='samples_changed')throw err
-      return caughtUp('error.code.samples_changed')
+      asking=false
+      if(err.code==='samples_changed')return caughtUp('error.code.samples_changed')
+      settle()
+      throw err
     }
+    // Everything saved was replaced, so a film on this page has nothing left to save.
     restored=true
+    const left=player
+    player=null
+    if(left)await left.dispose(false)
+    state=next
     showing(state.shown)
     dismiss()
     navigate('#today')
