@@ -27,3 +27,6 @@ output/playwright/
 
 # Short course films ship with the offline learner demo.
 !media/*.mp4
+
+# Pull request evidence is small and kept with the report.
+!reports/evidence/*.mp4
