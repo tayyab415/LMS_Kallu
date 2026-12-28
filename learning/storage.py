@@ -89,13 +89,17 @@ class Records:
             return _load(db,token)[1]
 
     @contextmanager
-    def edit(self, token, *, create=False, sample=True, guard=None):
-        """guard(record) runs on an existing record once the write lock is held. It may refuse."""
+    def edit(self, token, *, create=False, start=False, sample=True, guard=None):
+        """guard(record) runs on an existing record once the write lock is held. It may refuse.
+
+        create makes a record that must not exist yet. start makes it only if it is missing,
+        decided once the write lock is held, so two first visits at once both go through.
+        """
         with closing(sqlite3.connect(self.database, timeout=5)) as db, db:
             db.execute("PRAGMA foreign_keys=ON")
             db.execute("BEGIN IMMEDIATE")
             old, data = _load(db,token)
-            if create:
+            if create or start and old is None:
                 require(old is None)
                 data = new_record(sample)
             require(data is not None,"Refresh this page to start a new session.","session_missing")
@@ -104,7 +108,9 @@ class Records:
             # Every answer is flat. Dismissing a review changes just its own row.
             migrated = old is not None and "attempts" not in json.loads(old)
             before = [a.copy() for a in data["attempts"]] if migrated else []
-            data.setdefault("epoch",secrets.token_urlsafe(12))
+            # A row saved before epochs existed keeps the empty one its open tabs already name it
+            # by. A reset or a restore gives it a real one.
+            data.setdefault("epoch","" if old is not None else secrets.token_urlsafe(12))
             yield data
             _store(db, token, old, data, before)
 

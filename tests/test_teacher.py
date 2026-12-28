@@ -100,8 +100,10 @@ class Staff(unittest.TestCase):
         self.post("persona", id="ravi")
         wrong = (BANK["winds.0.quiz"]["answer"] + 1) % 3
         self.post("check", id=self.quiz()["id"], choice=wrong)  # open-book practice
-        entry = {l["id"]: 0 for l in self.c.get("/api/entry/sky").json}
-        self.post("path", course="sky", budget=None, answers=entry)  # unaided entry questions
+        read = self.c.get("/api/entry/sky").json
+        entry = {l["id"]: 0 for l in read}
+        self.post("path", course="sky", budget=None, answers=entry,
+                  seen={l["id"]: l["stamp"] for l in read})  # unaided entry questions
         detail = self.get("teacher/student/ravi")
         self.assertEqual(5, detail["helped"]["total"])
         self.assertEqual(4, detail["own"]["total"])  # three here and his seeded one

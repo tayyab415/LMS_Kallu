@@ -421,6 +421,16 @@ async function batches(browser){
   await pause(15)
   await pause(17)
   assert.deepEqual([sent.slice(14).map(r=>r.length),playing.slice(14)],[[100,100,50],[true,true,true]])
+  // A save that waits behind one that fails was made before the failure, when nothing had played
+  // since. It is the next to leave, so it says what the failed one said.
+  await pause(18)
+  assert.deepEqual([sent.length,playing.at(-1)],[18,false])
+  await page.evaluate(()=>window.__video.dispatchEvent(new Event('play')))
+  failNext=true
+  await page.evaluate(()=>{for(let i=0;i<2;i++)window.__video.dispatchEvent(new Event('pause'))})
+  for(let i=0;i<50&&sent.length<20;i++)await sleep(100)
+  await sleep(400)
+  assert.deepEqual([sent.length,playing.slice(18)],[20,[true,true]])
   step(`230 played stretches reach the server in saves of 100, 100 and 30 after a failed save (${saved.seconds}s counted)`)
   await page.context().close()
 }

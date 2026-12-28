@@ -335,8 +335,9 @@ class Fixes(unittest.TestCase):
         wrong = (BANK["winds.0.quiz"]["answer"] + 1) % 3
         said = BANK["winds.0.quiz"]["choices"][wrong]
         self.miss(self.quiz())
-        entry = {l["id"]: 0 for l in self.get("entry/sky")}
-        self.post("path", course="sky", budget=None, answers=entry)
+        read = self.get("entry/sky")
+        entry = {l["id"]: 0 for l in read}
+        self.post("path", course="sky", budget=None, answers=entry, seen={l["id"]: l["stamp"] for l in read})
         stored = self.records.get(self.c.get_cookie(COOKIE).value)["attempts"][-3:]
         for a in stored:
             q = learner.LESSONS[a["lesson"]]["diagnostic"]

@@ -206,7 +206,7 @@ class Content:
         require(found and found[1] == "approved", NO_PRACTICE, "no_practice")
         stamp = fingerprint(found[0])
         if (found[2] or lang != "hi"
-                or materials.TRANSLATED.get(f"{name}/{key}", "") != translation(name, key, self.source(mine))):
+                or not materials.checked(f"{name}/{key}", translation(name, key, self.source(mine)))):
             return {**found[0], "lang": "en", "edited": bool(found[2])}, stamp
         return {**materials.item(name, key, self.source(mine), lang), "lang": "hi", "edited": False}, stamp
 
@@ -219,8 +219,8 @@ class Content:
         if f"{lid}.{topic}.quiz" not in FEEDBACK or found and "choices" in found[2]:
             return None
         key = f"{lid}.{topic}.quiz"
-        checked = materials.TRANSLATED.get(f"feedback/{key}/{variant}", "") == translated_notes(
-            key, variant, self.source(f"{lid}.{topic}." + ("recheck" if variant == 1 else "quiz")))
+        checked = materials.checked(f"feedback/{key}/{variant}", translated_notes(
+            key, variant, self.source(f"{lid}.{topic}." + ("recheck" if variant == 1 else "quiz"))))
         return materials.note(lid, topic, variant, choice, lang if checked and not (found and found[2]) else "en")
 
     def decide(self, key, action, changes, reason, now):

@@ -257,8 +257,36 @@ async function desktop(page){
   await page.click('[data-plan]')
   await screen(page,'time-check')
   await page.click('[data-time="60"]')
+  // The check is rebuilt while it is open, so the page holds a question that is no longer the one
+  // marked. Its answer is a choice number: nothing is marked, and the check starts again with
+  // the reason said inside the dialog.
+  let rebuilt=true
+  await page.route('**/api/entry/weather',async route=>{
+    if(!rebuilt)return route.continue()
+    rebuilt=false
+    const read=await route.fetch(), questions=await read.json()
+    questions[0].stamp='0'.repeat(16)
+    await route.fulfill({response:read,json:questions})
+  })
   await page.click('[data-entry]')
   await wait(page,'[data-choice]')
+  await page.click('[data-choice="1"]')
+  await page.click('[data-advance]')
+  await page.click('[data-pass]')
+  const turnedDown=page.waitForResponse(r=>r.url().endsWith('/api/path'))
+  await page.click('[data-pass]')
+  assert.deepEqual([(await turnedDown).status(),(await (await turnedDown).json()).code],[409,'entry_changed'])
+  assert.match(expected.pop(),/^409 .*\/api\/path$/)
+  await wait(page,'#dialog [role=status]')
+  assert.equal(await page.evaluate(async()=>document.querySelector('#dialog [role=status]').textContent===
+    (await import('/assets/i18n.js')).t('error.code.entry_changed')),true)
+  assert.equal(await page.locator('#dialog .track i').getAttribute('style'),`width:${100/3}%`)
+  assert.equal(await page.locator('#dialog [data-choice][aria-pressed=true]').count(),0)
+  const unmarked=await state(page)
+  assert.equal(unmarked.courses.find(c=>c.id==='weather').enrolled,false)
+  await screen(page,'entry-check-rebuilt')
+  await page.unroute('**/api/entry/weather')
+  step('An entry check rebuilt while open marks nothing and starts again')
   await page.click('[data-choice="1"]')
   await page.click('[data-advance]')
   await page.click('[data-prev]')
@@ -587,6 +615,27 @@ async function otherTab(browser){
     await confirm.click()
     await eventually(page,async()=>(await (await fetch('/api/state')).json()).name==='Ravi')
     step('Restore reads what it replaces before Confirm works. A later save refuses it and asks again')
+    // The read fails. Confirm stays off and stops saying it is busy, and the reason and a way to
+    // try again are inside the dialog. Closing it puts focus back on the menu button.
+    let down=true
+    await page.route('**/api/state',route=>down?route.fulfill({status:503,json:{}}):route.continue())
+    provoked.add('503 /api/state')
+    await page.click('[data-personas]')
+    await page.click('[data-restore-samples]')
+    await wait(page,'#dialog [data-problem]')
+    assert.deepEqual([await confirm.isDisabled(),await confirm.getAttribute('aria-busy')],[true,null])
+    assert.equal(await page.evaluate(async()=>document.querySelector('#dialog [data-problem] p').textContent===
+      (await import('/assets/i18n.js')).t('samples.readError')),true)
+    await screen(page,'restore-read-failed')
+    down=false
+    await page.click('#dialog [data-again]')
+    await page.waitForFunction(()=>!document.querySelector('#dialog [data-confirm]').disabled)
+    assert.deepEqual([await page.locator('#dialog [data-problem]').isHidden(),await confirm.getAttribute('aria-busy')],[true,null])
+    await page.unroute('**/api/state')
+    await press(page,'Escape')
+    await page.waitForFunction(()=>document.activeElement?.matches('[data-personas]'))
+    assert.equal((await state(page)).name,'Ravi')
+    step('A failed read is said inside the restore dialog and can be tried again. Closing returns focus to the menu button')
     // Both students started fresh: the restore still ends on the one on screen.
     for(const id of ['asha','ravi']){
       if((await state(page)).personas.find(p=>p.here).id!==id){

@@ -218,8 +218,14 @@ export function mountPlayer(root,state,id,autoplay,updateState,section=null,star
   function save() {
     if(!video.readyState || saveBlocked || held || video.error)return sending
     let batch=packet()
-    const active=batch.playing
+    let active=batch.playing
     sending=sending.then(async()=>{
+      // A save that failed while this one waited behind it left its word that the film played.
+      // This one carries it, as it is the next to leave.
+      if(playing && !batch.playing){
+        active=batch.playing=true
+        playing=!video.paused
+      }
       // After many pauses or seeks there are more stretches than one save takes. The rest follow
       // in further saves, and a stretch stays unsaved until the server has answered for it.
       for(;;){

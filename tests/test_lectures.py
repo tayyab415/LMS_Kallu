@@ -337,7 +337,8 @@ class Server(unittest.TestCase):
         self.assertEqual([q["id"] for q in questions], [l["id"] for l in LECTURES[1]["lessons"]])
         self.assertNotIn("answer", json.dumps(questions))
         entry = LECTURES[1]["lessons"][0]["diagnostic"]
-        results = self.post("path", course="linalg", budget=None, answers={"la-vectors": entry["answer"]})
+        results = self.post("path", course="linalg", budget=None, answers={"la-vectors": entry["answer"]},
+                            seen={"la-vectors": questions[0]["stamp"]})
         self.assertTrue(results["results"][0]["correct"])
         plan = self.post("path", course="linalg", budget=900)["state"]
         course = next(c for c in plan["courses"] if c["id"] == "linalg")

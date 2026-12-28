@@ -39,6 +39,7 @@ def find(index, key):
 NO_PRACTICE = "There's no practice for this part yet."
 STALE = "The student was changed in another tab. Reload to continue."
 CHANGED = "Something was saved in another tab. Nothing was restored."
+REWORDED = "This course check was updated. Start it again."
 
 
 def language(data):
@@ -375,7 +376,7 @@ def create_app(storage=None, engine=None, *, clock=time.time, finder=None, teach
         elif target != g.token:
             # A switch is saved on the student it goes to. A restore that read what is saved before
             # the switch then names an older record, and is refused even if it was already on its way.
-            with records.edit(target, create=records.get(target) is None, sample=chosen) as data:
+            with records.edit(target, start=True, sample=chosen) as data:
                 data["switches"] = data.get("switches", 0) + 1
         g.token = target
         g.issue = True
@@ -399,21 +400,40 @@ def create_app(storage=None, engine=None, *, clock=time.time, finder=None, teach
             data.update(learner.new_record(sample=False), **kept, epoch=secrets.token_urlsafe(12))
         return jsonify(dashboard(data))
 
+    def entry_stamp(lesson, lang):
+        """Names an entry question as one learner reads it: its words and the order of its
+        choices, as shown and in English. An answer is a choice number, so it counts only for these.
+
+        The answer key is left out, or the page could find it by trying each number. A key
+        corrected under the same choices marks the same words the learner chose.
+        """
+        key, shown = lesson["diagnostic"], materials.lesson_text(lesson, lang)["diagnostic"]
+        return materials.pairing(shown["question"], shown["choices"], key["question"], key["choices"])
+
     @app.get("/api/entry/<course>")
     def entry(course):
         c = find(COURSES, course)
         lang = language(records.get(g.token))
-        return jsonify([{"id":l["id"], "title":l["title"],
-                         "question":l["diagnostic"]["question"], "choices":l["diagnostic"]["choices"]}
-                        for l in (materials.lesson_text(l, lang) for l in c["lessons"])
+        return jsonify([{"id":l["id"], "title":shown["title"], "stamp":entry_stamp(l, lang),
+                         "question":shown["diagnostic"]["question"], "choices":shown["diagnostic"]["choices"]}
+                        for l, shown in ((l, materials.lesson_text(l, lang)) for l in c["lessons"])
                         if "diagnostic" in l])
 
     @app.post("/api/path")
     def tailor():
         params = body()
         c = find(COURSES, params.get("course"))
+        answers, seen = params.get("answers", {}), params.get("seen", {})
+        asked = {l["id"]: l for l in c["lessons"] if "diagnostic" in l}
+        require(isinstance(answers, dict) and isinstance(seen, dict) and answers.keys() <= asked.keys())
         with edit() as data:
-            results = learner.set_path(data, c, params.get("budget"), params.get("answers", {}), clock())
+            # Before anything is saved: a question rebuilt since it was read is not marked. The
+            # choice number would be read against other words, and the first answer is the one kept.
+            lang = language(data)
+            marks = {lid: entry_stamp(asked[lid], lang) for lid in answers}
+            require(all(mark is not None and seen.get(lid) == mark for lid, mark in marks.items()),
+                    REWORDED, "entry_changed", 409)
+            results = learner.set_path(data, c, params.get("budget"), answers, clock())
             for r in results:
                 r["explanation"] = materials.lesson_text(
                     LESSONS[r["lesson"]], language(data))["diagnostic"]["explanation"]
@@ -616,6 +636,18 @@ def create_app(storage=None, engine=None, *, clock=time.time, finder=None, teach
             credit = task.get("counts") is True or task.get("variant") == 2
             current = (task.get("stamp") is not None and content.stamp(task["key"]) == task["stamp"]
                        if "key" in task else not credit)
+            if current and item.get("lang") == "hi":
+                # A Hindi question is marked by the English choice number. It counts only while
+                # the same Hindi words would be served for it now, so a translation rebuilt since,
+                # or one an earlier build served without checking the pair, is not marked.
+                variant = task.get("variant")
+                name = ("recheck" if variant == 1 else "study" if variant != 2 or lesson["id"] not in learner.LESSONS
+                        else "later")
+                try:
+                    again = content.served(name, f"{lesson['id']}.{item.get('topic')}.quiz", "hi")[0]
+                except learner.InputError:
+                    again = {}
+                current = all(again.get(k) == item.get(k) for k in ("lang", "question", "choices"))
             # A refused question stays closed: the removal above is saved, and nothing else is.
             if current:
                 # The answer is kept with its wording in the teacher's language.

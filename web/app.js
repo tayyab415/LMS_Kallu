@@ -62,8 +62,11 @@ async function render() {
   main.focus({preventScroll:true})
 }
 
-async function setPath(c,budget,answers={}) {
-  const result = await api('path',{course:c.id,budget,answers})
+async function setPath(c,budget,answers={},questions=[]) {
+  // An answer is a choice number. It goes with the name of the question as it was read, so one
+  // rebuilt since is not marked against other words.
+  const seen=Object.fromEntries(questions.filter(q=>q.id in answers).map(q=>[q.id,q.stamp]))
+  const result = await api('path',{course:c.id,budget,answers,seen})
   state=result.state
   return result.results
 }
@@ -98,10 +101,11 @@ function usePlan(c) {
   })
 }
 
-function diagnose(c,budget,qs,i,answers) {
+function diagnose(c,budget,qs,i,answers,note='') {
   const q=qs[i]
   const last=i===qs.length-1
   const dlg=modal(`${modalTitle(t('entry.title'))}
+    ${note?`<p class="dialog-intro" role="status">${e(note)}</p>`:''}
     <div class="step-row"><span>${t('entry.questionOf',{n:i+1,total:qs.length})}</span><span>${budget?duration(budget):t('entry.noTimeLimit')}</span></div>
     <div class="track"><i style="width:${100*(i+1)/qs.length}%"></i></div>
     <h3 class="question">${e(q.question)}</h3>
@@ -118,7 +122,16 @@ function diagnose(c,budget,qs,i,answers) {
   if (i) $('[data-prev]',dlg).onclick=()=>diagnose(c,budget,qs,i-1,answers)
   const advance=async()=>{
     if (!last) return diagnose(c,budget,qs,i+1,answers)
-    const results=await setPath(c,budget,answers)
+    let results
+    try {results=await setPath(c,budget,answers,qs)}
+    catch(err) {
+      if(err.code!=='entry_changed')throw err
+      // The check was rebuilt while it was open. Nothing was marked, and it starts again with
+      // the questions as they are now. The reason is said inside the dialog, where it is read.
+      const again=await api('entry/'+c.id)
+      if(dlg.open && next.isConnected)diagnose(c,budget,again,0,{},err.message)
+      return
+    }
     if (!dlg.open || !next.isConnected) return
     const path=course(c.id).path
     const d=modal(`${modalTitle(t('entry.ready'))}
@@ -322,25 +335,37 @@ function restoreSamples() {
   const settle=()=>{if(!open && !asking && !restored && player===film)film?.release()}
   const dlg=modal(`${modalTitle(t('samples.title'))}
     <p class="dialog-intro">${t('samples.text')}</p>
+    <div class="review-error" data-problem role="alert" hidden><p>${t('samples.readError')}</p>
+      <button class="button soft" data-again>${t('common.tryAgain')}</button></div>
     <div class="row-between"><button class="button soft" data-close>${t('common.cancel')}</button>
     <button class="button primary" data-confirm disabled aria-busy="true">${t('samples.confirm')}</button></div>`,
-    '',()=>{open=false;settle()})
-  const confirm=$('[data-confirm]',dlg)
+    // Closed without a redraw: focus goes back to the menu button the dialog was opened from.
+    '',()=>{open=false;settle();if(!restored && turn===opened)$('[data-personas]')?.focus()})
+  const confirm=$('[data-confirm]',dlg), problem=$('[data-problem]',dlg)
   const live=()=>open && turn===opened
-  ;(async()=>{
+  const read=async()=>{
+    problem.hidden=true
+    confirm.setAttribute('aria-busy','true')
     try {
       if(film)await film.hold()
       if(!live())return
-      const read=await api('state')
+      const found=await api('state')
       if(!live())return
       // Another tab moved this browser to its other student: this page is behind.
-      if(read.shown!==before)return caughtUp('error.code.persona_changed')
-      seen=read
+      if(found.shown!==before)return caughtUp('error.code.persona_changed')
+      seen=found
       confirm.disabled=false
-      confirm.removeAttribute('aria-busy')
-    } catch(err){if(live())toast(err.message)}
-    finally{settle()}
-  })()
+    } catch {
+      // Said inside the dialog, with a way to try again: a message behind an open dialog is not
+      // read out. Confirm stays off until a read has worked.
+      if(live())problem.hidden=false
+    } finally {
+      if(live())confirm.removeAttribute('aria-busy')
+      settle()
+    }
+  }
+  read()
+  $('[data-again]',dlg).onclick=read
   confirm.onclick=()=>busy(confirm,async()=>{
     asking=true
     let next

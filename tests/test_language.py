@@ -89,7 +89,8 @@ class Language(unittest.TestCase):
         self.assertEqual(("चंद्रमा की कलाएँ","प्रश्न?",L["diagnostic"]["choices"]),
                          (row["title"],row["question"],row["choices"]))
         self.assertEqual([r for r in english if r["id"]!="phases"],[r for r in hindi if r["id"]!="phases"])
-        result=self.post("path",course="sky",answers={"phases":L["diagnostic"]["answer"]})["results"][0]
+        result=self.post("path",course="sky",answers={"phases":L["diagnostic"]["answer"]},
+                         seen={"phases":row["stamp"]})["results"][0]
         self.assertEqual((True,"कारण"),(result["correct"],result["explanation"]))
 
     def test_practice_feedback_and_recheck(self):

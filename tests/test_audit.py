@@ -1,5 +1,5 @@
 """The independent audit of the combined branch: one test per finding fixed on the server."""
-from contextlib import contextmanager
+from contextlib import closing, contextmanager
 import hashlib
 import json
 import os
@@ -862,7 +862,8 @@ class Audit(unittest.TestCase):
         # Its English choices are rebuilt in another order: the old translation would mark another choice right.
         with mock.patch.dict(winds, diagnostic=turned):
             self.assertEqual((turned["question"], turned["choices"]), (asked()["question"], asked()["choices"]))
-            marked = self.post("path", course="weather", budget=None, answers=dict(winds=turned["answer"]))
+            marked = self.post("path", course="weather", budget=None, answers=dict(winds=turned["answer"]),
+                               seen=dict(winds=asked()["stamp"]))
             result = next(r for r in marked["results"] if r["lesson"] == "winds")
             self.assertEqual((True, turned["explanation"]), (result["correct"], result["explanation"]))
         # The translation alone is put in another order.
@@ -876,6 +877,147 @@ class Audit(unittest.TestCase):
                 mock.patch.object(materials, "TRANSLATED", teacher.translations()):
             self.assertEqual(hindi["choices"][::-1], asked()["choices"])
         self.assertEqual(hindi["choices"], asked()["choices"])
+
+    # Sixth audit: an entry answer is a choice number, so it is marked only for the question as read.
+    def test_an_entry_answer_counts_only_for_the_question_as_it_was_read(self):
+        winds = learner.LESSONS["winds"]
+        english = winds["diagnostic"]
+        asked = lambda: next(q for q in self.get("entry/weather") if q["id"] == "winds")
+        turned = dict(english, choices=english["choices"][::-1], answer=2 - english["answer"])
+        for lang in ("en", "hi"):
+            for choice in range(3):
+                with self.subTest(lang=lang, choice=choice):
+                    self.post("reset", confirm=True)
+                    self.post("language", lang=lang)
+                    read = asked()
+                    self.assertNotIn("answer", read)
+                    # The course is rebuilt with the choices in another order while the check is open.
+                    with mock.patch.dict(winds, diagnostic=turned):
+                        refused = self.post("path", 409, course="weather", budget=None,
+                                            answers=dict(winds=choice), seen=dict(winds=read["stamp"]))
+                        self.assertEqual("entry_changed", refused["code"])
+                        # Nothing was marked and the course was not started.
+                        self.assertEqual(([], []), (self.record()["attempts"], self.record()["enrolled"]))
+                        # Read again, the words chosen before are marked as those words.
+                        again = asked()
+                        said = english["choices"][choice]
+                        marked = self.post("path", course="weather", budget=None,
+                                           answers=dict(winds=again["choices"].index(said)),
+                                           seen=dict(winds=again["stamp"]))["results"][0]
+                        kept = self.record()["attempts"][-1]
+                        self.assertEqual((choice == english["answer"], said, english["choices"][english["answer"]]),
+                                         (marked["correct"], kept["choiceText"], kept["correctText"]))
+        # An answer that does not say which question it was read as is not marked either.
+        self.post("reset", confirm=True)
+        self.post("language", lang="en")
+        for seen in ({}, dict(winds=None), dict(winds="0" * 16), dict(clouds=asked()["stamp"])):
+            self.post("path", 409, course="weather", budget=None, answers=dict(winds=0), seen=seen)
+        self.post("path", 400, course="weather", budget=None, answers=dict(winds=0), seen=[])
+        self.assertEqual(([], []), (self.record()["attempts"], self.record()["enrolled"]))
+        # A key corrected under the same choices marks the same words, by the key as it is now.
+        read, other = asked(), (english["answer"] + 1) % 3
+        with mock.patch.dict(winds, diagnostic=dict(english, answer=other)):
+            self.assertEqual(read["stamp"], asked()["stamp"])
+            marked = self.post("path", course="weather", budget=None, answers=dict(winds=other),
+                               seen=dict(winds=read["stamp"]))["results"][0]
+        self.assertEqual((True, english["choices"][other]), (marked["correct"], self.record()["attempts"][-1]["choiceText"]))
+
+    # A Hindi question left open by an earlier build, which served a translation without checking
+    # it against its English, is not marked.
+    def test_a_hindi_question_is_marked_only_as_the_words_served_now(self):
+        key, english, hindi = "winds.0.quiz", BANK["winds.0.quiz"], materials.HI["study"]["winds.0.quiz"]
+        turned = dict(english, choices=english["choices"][::-1], answer=2 - english["answer"])
+        self.ravi("hi")
+        unchecked = mock.patch.object(materials, "checked", lambda key, pair: True)
+        # The translation was in another order when the question was read.
+        with unchecked, mock.patch.dict(materials.HI["study"], {key: dict(hindi, choices=hindi["choices"][::-1])}):
+            asked = self.quiz()
+            self.assertEqual(("hi", hindi["choices"][::-1]), (asked["lang"], asked["choices"]))
+        before = self.record()["attempts"]
+        closed = self.post("check", 400, id=asked["id"], choice=english["answer"])
+        self.assertEqual(("item_withdrawn", before, {}),
+                         (closed["code"], self.record()["attempts"], self.record()["pending"]))
+        # The English was in another order, and still is: the old build read Hindi against it.
+        with mock.patch.dict(BANK, {key: turned}):
+            with unchecked:
+                asked = self.quiz()
+                self.assertEqual(("hi", hindi["choices"]), (asked["lang"], asked["choices"]))
+            closed = self.post("check", 400, id=asked["id"], choice=turned["answer"])
+            self.assertEqual(("item_withdrawn", before), (closed["code"], self.record()["attempts"]))
+        # The checked pair, read and answered as it is, is marked.
+        asked = self.quiz()
+        self.assertEqual(("hi", hindi["choices"]), (asked["lang"], asked["choices"]))
+        self.assertTrue(self.post("check", id=asked["id"], choice=english["answer"])["correct"])
+        self.assertEqual(len(before) + 1, len(self.record()["attempts"]))
+
+    # A list of checked translations that is missing or unreadable, or text that cannot be
+    # written out, leaves English. Nothing stops working.
+    def test_bad_translation_data_leaves_english(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            self.assertEqual({}, materials._checked_list(Path(tmp)))
+            for text in (b"{", b"[]", b"null", b'"x"', b"\xff", b""):
+                (Path(tmp) / "translated.json").write_bytes(text)
+                self.assertEqual({}, materials._checked_list(Path(tmp)), text)
+            (Path(tmp) / "translated.json").write_bytes(b'{"study/a": "b"}')
+            self.assertEqual({"study/a": "b"}, materials._checked_list(Path(tmp)))
+        key, english, hindi = "winds.0.quiz", BANK["winds.0.quiz"], materials.HI["study"]["winds.0.quiz"]
+        self.ravi("hi")
+        broken = "\ud800"
+        self.assertIsNone(materials.pairing(broken))
+        for listed in ({}, {"study/" + key: None, "entry/winds": None, f"feedback/{key}/0": None}):
+            with self.subTest(listed=listed), mock.patch.dict(materials.TRANSLATED, listed):
+                with mock.patch.dict(materials.HI["study"], {key: dict(hindi, question=broken)}):
+                    self.assertNotIn("study/" + key, teacher.translations())
+                    asked = self.quiz()
+                    self.assertEqual(("en", english["question"]), (asked["lang"], asked["question"]))
+                    self.post("check", id=asked["id"], choice=self.wrong())
+                entry = materials.HI["catalog"]["lessons"]["winds"]
+                with mock.patch.dict(entry, diagnostic=dict(entry["diagnostic"], question=broken)):
+                    read = next(q for q in self.get("entry/weather") if q["id"] == "winds")
+                    self.assertEqual(learner.LESSONS["winds"]["diagnostic"]["question"], read["question"])
+                    self.post("persona", id="asha")
+                    self.post("persona", id="ravi")
+                notes = materials.HI["feedback"][key]
+                wrong = self.wrong()
+                with mock.patch.dict(materials.HI["feedback"], {key: [[broken] * 3, notes[1]]}):
+                    self.assertEqual(teacher.FEEDBACK[key][0][wrong], self.content.note("winds", 0, 0, wrong, "hi"))
+                self.setUp()
+                self.ravi("hi")
+
+    # Two tabs go to a student for the first time at once. Whether the row exists is decided
+    # under the write lock, so both go through and it is made once.
+    def test_two_first_switches_at_once_both_go_through(self):
+        edit, other, answers = self.records.edit, self.app.test_client(), []
+        other.set_cookie(COOKIE, self.token())
+
+        def racing(token, **how):
+            # This switch has found no row for Ravi and holds no lock yet. The other tab's lands first.
+            self.records.edit = edit
+            first = threading.Thread(target=lambda: answers.append(
+                other.post("/api/persona", json=dict(id="ravi")).status_code))
+            first.start()
+            first.join()
+            return edit(token, **how)
+        self.records.edit = racing
+        state = self.post("persona", id="ravi")
+        self.assertEqual(([200], "ravi", 2), (answers, state["persona"], self.record()["switches"]))
+        self.assertEqual(len(learner.new_record("ravi")["attempts"]), len(self.record()["attempts"]))
+
+    # A row saved before epochs existed keeps the name its open tabs know it by when another tab
+    # switches to it. Starting fresh still gives it a new one.
+    def test_a_row_from_before_epochs_keeps_its_name_through_a_switch(self):
+        self.ravi()
+        with closing(sqlite3.connect(self.records.database)) as db, db:
+            saved = json.loads(db.execute("SELECT body FROM learners WHERE id=?", (self.token(),)).fetchone()[0])
+            del saved["epoch"]
+            db.execute("UPDATE learners SET body=? WHERE id=?", (json.dumps(saved), self.token()))
+        shown = self.get("state")["shown"]
+        self.post("persona", id="asha")
+        self.post("persona", id="ravi")
+        self.assertEqual(shown, self.get("state")["shown"])
+        self.assertEqual("Still Ravi", self.post("profile", shown=shown, name="Still Ravi", signals=True,
+                                                 interests=[])["name"])
+        self.assertNotEqual(shown, self.post("reset", confirm=True)["shown"])
 
 
 if __name__ == "__main__":
