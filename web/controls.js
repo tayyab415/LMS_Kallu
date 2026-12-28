@@ -282,7 +282,7 @@ export function bindControls(ctx) {
   on(document,'fullscreenchange',fullState)
   on(document,'keydown',ev=>{
     if (ev.key==='Tab') {pointerType='keyboard';return}
-    if (ev.altKey||ev.ctrlKey||ev.metaKey||ev.defaultPrevented||$('#dialog').open) return
+    if (ev.altKey||ev.ctrlKey||ev.metaKey||ev.defaultPrevented||$('#dialog').open||locked()) return
     if(ev.target.closest('textarea,select,[contenteditable=true],input:not([type=range])'))return
     // The explanation has its own clip and steps. Keys pressed there are not for the lesson behind it.
     if(ev.target.closest('.explanation-dialog,video:not(#film)'))return

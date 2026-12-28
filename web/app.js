@@ -11,6 +11,9 @@ let state, player, playSoon = false, startAt = null, turn = 0
 // A restore of the sample students that has been confirmed and not yet answered. Its answer
 // decides what there is to draw, so a move to another page waits for it.
 let restoring = null
+// A restore whose answer was lost, as {before, here}: the record that was to be replaced and the
+// student on screen. It may have happened, or may still happen. Settled before the next redraw.
+let unsettled = null
 const course = id => state.courses.find(c=>c.id===id)
 const navigate = hash => { if (location.hash===hash) render(); else location.hash=hash }
 
@@ -24,8 +27,18 @@ async function render() {
   const previous = player
   player = null
   if (previous) await previous.dispose()
-  if (!state || previous || ['','#today','#profile'].includes(location.hash)) {
+  if (unsettled || !state || previous || ['','#today','#profile'].includes(location.hash)) {
     try {
+      if (unsettled) {
+        // Read which record is current. If it is still the one that was to be replaced, a mark
+        // is saved on it: a restore still on its way then names an older record and is refused.
+        // Only then is the page drawn again, from what is saved.
+        const {before,here} = unsettled
+        // Each with a time limit: if Orbit cannot be reached, the page says so and offers to try again.
+        const limit = () => ({signal:AbortSignal.timeout(8000)})
+        if ((await api('state',undefined,limit())).shown===before) await api('persona',{id:here,touch:true},limit())
+        unsettled = null
+      }
       const snapshot = await api('state')
       if (current!==turn) return
       state = snapshot
@@ -333,27 +346,39 @@ window.addEventListener('orbit:persona',()=>caughtUp('error.code.persona_changed
 // saved for each student. Confirm sends exactly what was read. Anything saved in any tab after
 // the read, before or after the click, makes the server refuse, and the learner is asked again.
 function restoreSamples() {
-  const film=player, before=state.shown, opened=turn
-  let seen, open=true, asking=false, restored=false
-  // Closed without restoring: the film on this page saves again. While the request is on its
-  // way, its answer decides.
-  const settle=()=>{if(!open && !asking && !restored && player===film)film?.release()}
+  // One at a time: a restore that is waiting, or whose answer was lost, is settled first.
+  if(restoring || unsettled)return
+  const before=state.shown, opened=turn
+  // This dialog's own hold on the film. Ending it never ends a hold a later dialog took.
+  const grip=player?.hold()
+  let seen=null, open=true, asking=false, restored=false
+  // Closed without restoring: the hold ends and the film saves again.
+  const settle=()=>{if(!open && !asking && !restored)grip?.release()}
   const dlg=modal(`${modalTitle(t('samples.title'))}
     <p class="dialog-intro">${t('samples.text')}</p>
     <div class="review-error" data-problem role="alert" hidden><p>${t('samples.readError')}</p>
       <button class="button soft" data-again>${t('common.tryAgain')}</button></div>
     <div class="row-between"><button class="button soft" data-close>${t('common.cancel')}</button>
     <button class="button primary" data-confirm disabled aria-busy="true">${t('samples.confirm')}</button></div>`,
-    // Closed without a redraw: focus goes back to the menu button the dialog was opened from.
-    '',()=>{open=false;settle();if(!restored && turn===opened)$('[data-personas]')?.focus()})
+    '',()=>{
+      // Escape pressed twice gets past a locked dialog. While the request waits, it comes back.
+      if(asking)return dlg.showModal()
+      open=false
+      settle()
+      // Closed without a redraw: focus goes back to the menu button the dialog was opened from.
+      if(!restored && turn===opened)$('[data-personas]')?.focus()
+    })
   const confirm=$('[data-confirm]',dlg), problem=$('[data-problem]',dlg)
   const live=()=>open && turn===opened
   const read=async()=>{
+    // Nothing is confirmed on an earlier read.
+    seen=null
+    confirm.disabled=true
     problem.hidden=true
     $('p',problem).textContent=t('samples.readError')
     confirm.setAttribute('aria-busy','true')
     try {
-      if(film)await film.hold()
+      await grip?.ready
       if(!live())return
       const found=await api('state')
       if(!live())return
@@ -373,32 +398,50 @@ function restoreSamples() {
   read()
   $('[data-again]',dlg).onclick=read
   confirm.onclick=()=>busy(confirm,async()=>{
+    if(!seen)return
+    // The tab ends on the student it is showing, also when that one was started fresh.
+    const here=seen.personas.find(p=>p.here).id
     asking=true
     problem.hidden=true
-    // Until the answer is back the film stays held, also if the dialog is closed: it plays
-    // nothing and saves nothing, so nothing is lost if the restore is refused and nothing of
-    // this page's own doing can refuse it. A move to another page waits for the answer.
+    // Until the answer is back the dialog stays up, so the page behind it is out of reach, and
+    // the film stays held: nothing plays, nothing is saved, and a move to another page waits.
+    // So nothing can be lost if the restore is refused, and nothing this page does refuses it.
+    dlg.setAttribute('data-locked','')
     let answered, next
     restoring=new Promise(done=>{answered=()=>{restoring=null;done()}})
     try {
-      // The tab ends on the student it is showing, also when that one was started fresh.
       // With a time limit, so a request that never comes back cannot keep the page waiting.
-      next=await api('persona',{id:seen.personas.find(p=>p.here).id,restore:true,
+      next=await api('persona',{id:here,restore:true,
         was:Object.fromEntries(seen.personas.map(p=>[p.id,p.version ?? null]))},{signal:AbortSignal.timeout(15000)})
     } catch(err){
       asking=false
+      dlg.removeAttribute('data-locked')
+      if(err.code==='samples_changed'){
+        answered()
+        return caughtUp('error.code.samples_changed')
+      }
+      // Orbit's own refusals carry a code in words. A time limit that ran out, a lost connection
+      // or an error from something in between does not.
+      if(typeof err.code!=='string'){
+        // No answer from Orbit itself: the restore may have happened, or may still happen. That
+        // is settled from what is saved, before this page draws or plays anything again.
+        unsettled={before,here}
+        answered()
+        await render()
+        if(!unsettled)toast(t('samples.unknown'))
+        return
+      }
+      // Refused for a reason Orbit gave. Said inside the dialog if it is still there.
       answered()
-      if(err.code==='samples_changed')return caughtUp('error.code.samples_changed')
       settle()
-      // Still open: said inside the dialog, where it is read, with the way to try again.
       if(!live() || err.code==='persona_changed')throw err
-      // A refusal has its own words. No answer at all is said as a save that did not go through.
-      $('p',problem).textContent=err.status?err.message:t('error.save')
+      $('p',problem).textContent=err.message
       problem.hidden=false
       return
     }
     // Everything saved was replaced, so a film on this page has nothing left to save.
     restored=true
+    asking=false
     const left=player
     player=null
     if(left)await left.dispose(false)

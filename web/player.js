@@ -106,7 +106,7 @@ export function mountPlayer(root,state,id,autoplay,updateState,section=null,star
   // A lecture's transcript lines, one per caption cue, once the caption file has loaded.
   let lines=null, starts=[], liveLine=-1, hold=0
   const index=course.lessons.indexOf(lesson)
-  let control, pending=[], sending=Promise.resolve(), liveTab='map', saveBlocked=false, held=false, owed=false, reviewKey=''
+  let control, pending=[], sending=Promise.resolve(), liveTab='map', saveBlocked=false, held=false, holds=0, owed=false, reviewKey=''
   let practice='', ticket=0, at=0, lastRank='', drawKey='', lastStatus='', draft=null
   // The explanation on screen, and the answered question it was opened from.
   let shown=null, resume=null
@@ -193,13 +193,11 @@ export function mountPlayer(root,state,id,autoplay,updateState,section=null,star
     }
   }
   // Played stretches the server does not have yet. One it has confirmed is sent again only if it has grown.
+  const undelivered=([a,b])=>!kept.some(([from,to])=>from<=a+.02 && b<=to+.02)
   function unsaved() {
     const out=[]
-    for(let i=0;i<video.played.length;i++){
-      const a=video.played.start(i), b=video.played.end(i)
-      if(!kept.some(([from,to])=>from<=a+.02 && b<=to+.02))out.push([a,b])
-    }
-    return out
+    for(let i=0;i<video.played.length;i++)out.push([video.played.start(i),video.played.end(i)])
+    return out.filter(undelivered)
   }
   function keep(ranges) {
     kept=[...kept,...ranges].sort((x,y)=>x[0]-y[0]).reduce((all,[a,b])=>{
@@ -216,8 +214,9 @@ export function mountPlayer(root,state,id,autoplay,updateState,section=null,star
     playing=!video.paused
     return {lesson:id,position:Math.min(video.currentTime || 0,length),ranges:unsaved().slice(0,BATCH),events:pending.splice(0),playing:active}
   }
-  function save() {
-    if(!video.readyState || saveBlocked || held || video.error)return sending
+  // A held film sends nothing, unless told that what it has is watched time to keep.
+  function save(anyway=false) {
+    if(!video.readyState || saveBlocked || held && !anyway || video.error)return sending
     let batch=packet()
     let active=batch.playing
     sending=sending.then(async()=>{
@@ -231,6 +230,10 @@ export function mountPlayer(root,state,id,autoplay,updateState,section=null,star
       // in further saves, and a stretch stays unsaved until the server has answered for it.
       for(;;){
         if(saveBlocked)return
+        // A save made while another was on its way lists the same stretches. Once that one has
+        // delivered them they are left out: sent again, they would read as watched just now.
+        const full=batch.ranges.length>=BATCH
+        batch.ranges=batch.ranges.filter(undelivered)
         // Numbered as it leaves, not when it was made: a save waiting behind a long one would
         // otherwise carry a lower number than that one's later parts, and be taken for a late copy.
         const changed=await api('view',{...batch,play:opening,n:++saves},{keepalive:true})
@@ -240,7 +243,7 @@ export function mountPlayer(root,state,id,autoplay,updateState,section=null,star
         lesson.watched=changed.watched
         Object.assign(course,{path:changed.path,fullPath:changed.fullPath,remaining:changed.remaining})
         if(changed.done)lesson.done=changed.done
-        if(batch.ranges.length<BATCH)break
+        if(!full)break
         const rest=unsaved().slice(0,BATCH)
         if(!rest.length)break
         batch={lesson:id,position:batch.position,ranges:rest,events:[],playing:batch.playing}
@@ -757,11 +760,8 @@ export function mountPlayer(root,state,id,autoplay,updateState,section=null,star
   const timer=setInterval(()=>{if(!video.paused)save()},5000)
   // The save on the way out. A held film saved everything when it was held and has not played,
   // and a bare save would only renumber the record a restore is about to check, so it sends
-  // none. Watched time that did get past the hold is real, and is saved.
-  const parting=()=>{
-    if(held && unsaved().length)held=false
-    return save()
-  }
+  // none. Watched time that did get past the hold is real: it is saved, and the hold stays.
+  const parting=()=>save(held && unsaved().length>0)
   window.addEventListener('pagehide',()=>{if(video.readyState)parting()},{signal})
   document.addEventListener('visibilitychange',()=>{if(document.hidden)parting()},{signal})
   return {
@@ -778,23 +778,33 @@ export function mountPlayer(root,state,id,autoplay,updateState,section=null,star
       if(!unavailable)stage.scrollIntoView({block:'nearest'})
     },
     // For a dialog that has to know what is saved: stop the film, finish every save on its way,
-    // and until release() play nothing and send nothing. So a held film has nothing unsaved.
-    async hold() {
-      if(!video.paused){
-        // The pause is saved by the controls, with the film's other saves, before the hold.
-        const stopped=new Promise(done=>video.addEventListener('pause',done,{once:true,signal}))
+    // then play nothing and send nothing until the hold is released. A hold belongs to whoever
+    // took it: ready settles once it is in place, and release() ends this hold only. One given
+    // up before it was in place never takes effect, and one a later hold has replaced cannot
+    // end that later one.
+    hold() {
+      const mine=++holds
+      let over=false
+      const ready=(async()=>{
+        if(!video.paused){
+          // The pause is saved by the controls, with the film's other saves, before the hold.
+          const stopped=new Promise(done=>video.addEventListener('pause',done,{once:true,signal}))
+          video.pause()
+          await Promise.race([stopped,new Promise(done=>setTimeout(done,1000))])
+        }
+        await save()
+        if(over || mine!==holds)return
+        held=true
+        stage.inert=true
         video.pause()
-        await Promise.race([stopped,new Promise(done=>setTimeout(done,1000))])
-      }
-      await save()
-      held=true
-      stage.inert=true
-      video.pause()
-      await sending
-    },
-    release() {
-      held=false
-      stage.inert=false
+        await sending
+      })()
+      return {ready, release() {
+        over=true
+        if(mine!==holds)return
+        held=false
+        stage.inert=false
+      }}
     },
     // last=false leaves without a last save, for a record that has just been replaced.
     async dispose(last=true) {

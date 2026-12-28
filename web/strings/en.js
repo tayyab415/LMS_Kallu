@@ -449,6 +449,7 @@ export default {
   "samples.text": "Asha and Ravi go back to their sample progress and languages. Anything done as them on this device is replaced.",
   "samples.confirm": "Restore",
   "samples.readError": "Couldn’t check what is saved, so nothing can be restored yet.",
+  "samples.unknown": "The restore got no answer, so this page was read again. Check the students and restore again if you still want to.",
   "samples.done": "Asha and Ravi are back to their sample progress.",
   "live.past": "Recordings of past classes",
   "live.simulatedText": "No meeting account is connected yet, so this class has a practice link and there is no room to open. Once an account is connected, Join opens the meeting.",

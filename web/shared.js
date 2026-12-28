@@ -133,6 +133,7 @@ export function toast(message, undo) {
 
 export function modal(content, cls='', onClose=null) {
   const dlg = $('#dialog')
+  dlg.removeAttribute('data-locked')
   dlg.className = cls
   dlg.innerHTML = content
   dlg.onclose = onClose
@@ -150,7 +151,11 @@ export function modalTitle(title) {
     <button type="button" class="icon-button" data-close aria-label="${t('common.close')}">${icon('close')}</button></div>`
 }
 export function dismiss() { if ($('#dialog').open) $('#dialog').close() }
+// A dialog marked data-locked is waiting for an answer that decides what happens next. Its close
+// button, its backdrop and Escape do nothing until the mark is taken off.
+$('#dialog').addEventListener('cancel', e => { if (e.currentTarget.hasAttribute('data-locked')) e.preventDefault() })
 $('#dialog').addEventListener('click', e => {
+  if (e.currentTarget.hasAttribute('data-locked')) return
   if (e.target.closest('[data-close]')) dismiss()
   if (e.target === e.currentTarget) {
     const bounds = e.target.getBoundingClientRect()

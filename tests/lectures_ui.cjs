@@ -390,8 +390,9 @@ async function batches(browser){
   })
   for(let i=0;i<50&&sent.length<9;i++)await sleep(100)
   await sleep(400)
-  // The waiting save was made before the first was answered, so it repeats that one's first hundred.
-  assert.deepEqual(sent.slice(6).map(r=>r.length),[100,50,100])
+  // The waiting save was made before the first was answered and listed that one's first hundred.
+  // By the time it leaves they are delivered, so it sends none of them again.
+  assert.deepEqual(sent.slice(6).map(r=>r.length),[100,50,0])
   assert.ok(numbers.every((n,i)=>Number.isInteger(n) && (!i || n>numbers[i-1])),numbers.join())
   assert.equal((await lesson(page,'la-span')).position,420)
   // A watched part played again leaves no new stretch to send. The save still says the lesson
@@ -446,6 +447,18 @@ async function batches(browser){
   for(let i=0;i<50&&sent.length<24;i++)await sleep(100)
   await sleep(400)
   assert.deepEqual([sent.length,playing.slice(21)],[24,[true,true,false]])
+  // A newly watched stretch is listed by the save made after it and by the idle save made while
+  // that one is on its way. Sent twice, the second would read as watched at the later time. Only
+  // the first sends it.
+  await page.evaluate(()=>{
+    const v=window.__video
+    window.__stretches.push([595,596])
+    v.dispatchEvent(new Event('play'));v.dispatchEvent(new Event('pause'))
+    v.dispatchEvent(new Event('pause'))
+  })
+  for(let i=0;i<50&&sent.length<26;i++)await sleep(100)
+  await sleep(400)
+  assert.deepEqual([sent.length,sent.slice(24),playing.slice(24)],[26,[[[595,596]],[]],[true,false]])
   step(`230 played stretches reach the server in saves of 100, 100 and 30 after a failed save (${saved.seconds}s counted)`)
   await page.context().close()
 }

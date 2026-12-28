@@ -1019,6 +1019,27 @@ class Audit(unittest.TestCase):
                                                  interests=[])["name"])
         self.assertNotEqual(shown, self.post("reset", confirm=True)["shown"])
 
+    # Eighth audit: a page whose restore got no answer marks the student it shows. A restore that
+    # is still on its way then names an older record and is refused.
+    def test_a_restore_whose_answer_was_lost_cannot_land_after_the_page_marked_the_record(self):
+        self.ravi()
+        self.post("profile", name="Worked as Ravi", signals=True, interests=[])
+        shown, was = self.get("state")["shown"], dict(asha=self.version("asha"), ravi=self.version("ravi"))
+        before = self.record()
+        marked = self.post("persona", id="ravi", touch=True)
+        # The same student, the same name for the record, and nothing changed but the mark.
+        self.assertEqual((shown, "ravi", "Worked as Ravi"), (marked["shown"], marked["persona"], marked["name"]))
+        self.assertEqual(dict(before, switches=before.get("switches", 0) + 1), self.record())
+        self.assertEqual("samples_changed", self.restore("ravi", 409, shown, was)["code"])
+        self.assertEqual("Worked as Ravi", self.record()["name"])
+        # Without the mark the same request restores, and the mark is only ever true or false.
+        self.assertEqual("Ravi", self.restore("ravi", 200, shown, dict(was, ravi=self.version("ravi")))["name"])
+        self.post("persona", 400, id="ravi", touch="yes")
+        # A plain repeat of the student on screen still saves nothing.
+        again = self.record()
+        self.post("persona", id="ravi")
+        self.assertEqual(again, self.record())
+
 
 if __name__ == "__main__":
     unittest.main()
