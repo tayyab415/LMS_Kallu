@@ -242,3 +242,10 @@ body:has(dialog[open]){overflow:hidden}
 .found p{padding:16px 0;color:var(--sub)}
 #toast{position:fixed;left:50%;bottom:32px;z-index:30;color:white;background:#181f38;transform:translate(-50%,12px);pointer-events:none;border-radius:16px;box-shadow:0 4px 30px #1113;padding:13px 22px;font-size:.957rem;opacity:0;transition:all .18s;max-width:calc(100% - 40px);width:max-content}
 #toast.visible{opacity:1;transform:translate(-50%,0)}
+
+.course-order{margin:-12px 0 16px;font-size:.92rem;color:var(--sub)}
+.course-order summary{display:flex;align-items:center;gap:6px;min-height:32px;width:fit-content;cursor:pointer;color:var(--active)}
+.course-order summary::-webkit-details-marker{display:none}
+.course-order summary:hover,.course-order a{text-decoration:underline;text-underline-offset:3px}
+.course-order p{max-width:66ch;margin:4px 0 18px;line-height:1.55}
+.course-order a{color:var(--active)}

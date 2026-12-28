@@ -614,10 +614,51 @@ async function personalised(browser,width){
   finally{await p.close();clock(0)}
 }
 
+async function nextLessons(browser,width){
+  const p=await pageFor(browser,width,850,width<500)
+  try{
+    await p.goto(base)
+    await wait(p,'.course-order')
+    const cards=()=>p.locator('.course-order + .grid .course-card').evaluateAll(links=>links.map(l=>l.hash))
+    assert.deepEqual(await cards(),['#course/sky','#course/optics','#course/maps'])
+    await p.click('.course-order summary')
+    await screen(p,'next-lessons-'+width)
+    const saved=await p.evaluate(async()=> (await fetch('/api/view',{method:'POST',
+      headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({lesson:'contours',position:12,ranges:[[9,12]]})})).ok)
+    assert.ok(saved)
+    await p.reload()
+    await wait(p,'.course-order')
+    assert.equal((await cards())[0],'#course/maps')
+    for (const [lesson,from] of [['phases',13],['mixing',7]]) {
+      const ok=await p.evaluate(async([lesson,from])=>(await fetch('/api/view',{method:'POST',
+        headers:{'Content-Type':'application/json'},
+        body:JSON.stringify({lesson,position:from+1,ranges:[[from,from+1]]})})).ok,[lesson,from])
+      assert.ok(ok)
+    }
+    await p.reload()
+    await wait(p,'.course-order')
+    const ordered=(await state(p)).nextCourses
+    assert.deepEqual(await cards(),ordered.map(id=>'#course/'+id))
+    assert.deepEqual([...ordered].sort(),['maps','optics','sky'])
+    await p.click('.course-order summary')
+    await p.click('.course-order a')
+    await p.uncheck('[name=signals]')
+    await p.click('#preferences [type=submit]')
+    await p.waitForFunction(async()=>!(await (await fetch('/api/state')).json()).signals)
+    await p.click('.wordmark')
+    await wait(p,'.feature')
+    assert.equal(await p.locator('.course-order').count(),0)
+    assert.deepEqual((await state(p)).nextCourses,[])
+    step('Next lessons reorder after a visit and respect the activity switch at '+width+' px')
+  } finally { await p.close() }
+}
+
 ;(async()=>{
   const browser=await chromium.launch({...browserArgs,headless:true})
   const page=await pageFor(browser,1440,960)
   try{
+    for(const width of [1320,390])await nextLessons(browser,width)
     if(!process.argv.includes("--profiles")){
     await desktop(page)
     await newLearner(browser)

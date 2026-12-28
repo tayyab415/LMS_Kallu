@@ -1,0 +1,21 @@
+{
+  "reference": "transition",
+  "steps": {
+    "sequence": 220,
+    "at_request": 220
+  },
+  "files": {
+    "learning/sequence.py": "49ae21e27284e16441ecc244aa2bb6c59ce928df723d9f2494511e55faae73f4",
+    "content/nextstep.json": "a6524c69d50a8d0bdaa6702072c84b7e9b3d55337159408ce744080acf3b4c10",
+    "evals/nextstep/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "evals/nextstep/score.py": "a2690cbfeab94973a961c6c0e9c62f270c4513fb61b96a371263ff163b295450",
+    "evals/nextstep/stream.py": "7896a05ecbda1f606b7cbc3b82f5acd708fa605a4eed5f3058c128ee809e3503",
+    "evals/nextstep/train.py": "fbc68c90617053d2e9b0d03bc8f6ae8a34730a1437ee68c53c78ba771d1355f1",
+    "evals/nextstep/PROTOCOL.md": "bdef288d78ee0c602f54374c8db16b8411f9dd56b1a0f4395ceb496f2883fdde",
+    "evals/nextstep/validation.json": "64f690ecfda46dd3772858cfdb4233cb51ee5b355b928783002db94fb100693a"
+  },
+  "weights": {
+    "sequence": "98b15507be3ed7ccafa68619378b6d3e3b48469d38882620d9fda0c2513ed68d",
+    "at_request": "ac036957abaa081fcaffbaa1da876f89933c6d4edc10dba6303b68003ce08eb7"
+  }
+}

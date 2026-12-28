@@ -19,6 +19,10 @@ Open [127.0.0.1:8765](http://127.0.0.1:8765/). **The default works offline.** It
 - Open the profile from the avatar. Watched time, lessons watched, checks passed and topics to revisit stay separate. Hide or restore a suggestion. **Practice history** separates first tries, follow-ups and later reviews. A new problem becomes available 24 hours after the last eligible check on a topic. Opening its hint is recorded separately. **Start fresh** clears this browser’s learner record and preserves the activity preference.
 - Hover, focus or tap the course overlay to see progress and what comes next. Press **?** for shortcuts. **Space/K** plays or pauses, **J/L** moves ten seconds, arrows move five seconds or adjust volume, **M** mutes, **C** toggles captions, **T** changes theatre mode and **F** toggles full screen. Double-tap either side to seek on touch devices.
 
+## Dashboard suggestions
+
+When **Why this order?** appears under **My courses**, open it to see how viewing order and the time between visits guide the first three cards. Orbit uses each course’s next eligible lesson and keeps your lesson plans intact. In your profile, switch off activity to clear the local viewing events and their timestamps. The [offline study](evals/nextstep/challenge/README.md) measures next activity prediction on a public dataset. It does not establish learning gains.
+
 ## Search ideas and pictures
 
 Searching by title always works. For optional on-device search inside videos, stop the app, install the text encoder once, then restart. This downloads [four pinned files](scripts/setup_search.py) totalling about 207 MB. The check verifies the local files without downloading anything.

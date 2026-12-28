@@ -201,7 +201,7 @@ def create_app(storage=None, engine=None, *, clock=time.time, finder=None):
         require(isinstance(events, list) and len(events) <= 32)
         with records.edit(g.token) as data:
             require(PARENT[lid] in data["enrolled"])
-            saved = learner.save_view(data, lesson, params.get("position"), params.get("ranges"))
+            saved = learner.save_view(data, lesson, params.get("position"), params.get("ranges"), when=clock())
             for event in events:
                 require(type(event) is dict and event.get("type") != "watch")
                 learner.record_event(data, lid, event.get("type"), event.get("value"))

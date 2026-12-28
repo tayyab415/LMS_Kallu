@@ -7,7 +7,7 @@ import math
 import time
 from pathlib import Path
 
-from . import review
+from . import nextstep, review
 from .recommend import RECENT_TYPES
 from .routing import covered, plan, reason, recommend
 
@@ -75,7 +75,7 @@ def new_record(sample=True):
     return data
 
 
-def save_view(data, lesson, position, ranges):
+def save_view(data, lesson, position, ranges, *, when=None):
     """Merge actual played intervals. Scrubbing, replays and refreshes add no duplicate credit."""
     duration, key = lesson["duration"], lesson["id"]
     require(numeric(position) and 0 <= position <= duration+.5)
@@ -102,14 +102,16 @@ def save_view(data, lesson, position, ranges):
                              "reached":high}
     data["resume"] = key
     if seconds - previous.get("seconds",0) > 0.25:
-        record_event(data,key,"watch",seconds)
+        record_event(data,key,"watch",seconds,when=when)
     return {"position":data["progress"][key]["position"],"seconds":seconds}
 
 
-def record_event(data, lid, action, value):
+def record_event(data, lid, action, value, *, when=None):
     require(type(action) is str and action in EVENTS and numeric(value) and 0<=value<=LESSONS[lid]["duration"]+.5)
     if data["signals"]:
         entry = {"lesson":lid,"type":action,"value":round(value,2)}
+        if action == "watch" and when is not None:
+            entry["when"] = int(when)
         if not data["activity"] or data["activity"][-1]!=entry:
             events=data["activity"]
             events.append(entry)
@@ -283,4 +285,5 @@ def dashboard(data, now=None):
             "hidden":data.get("hidden",[]),
             "review":review.summary(data,time.time() if now is None else now,LESSONS,topics),
             "interests":data["interests"],"topics":TOPICS, "courses":courses,
-            "resume":data.get("resume"),"picks":picks}
+            "resume":data.get("resume"),"picks":picks,
+            "nextCourses":nextstep.shortlist(data, courses)}

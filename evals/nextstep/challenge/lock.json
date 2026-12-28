@@ -1,0 +1,66 @@
+{
+  "validation": {
+    "pace": {
+      "120": {
+        "mrr": 0.6315001184952788,
+        "top1": 0.463010637781124,
+        "top3": 0.7605770631952203,
+        "top10": 0.9377762665759946
+      },
+      "220": {
+        "mrr": 0.6350821068574074,
+        "top1": 0.46728517996794094,
+        "top3": 0.7645844464953612,
+        "top10": 0.9394035070675669
+      },
+      "380": {
+        "mrr": 0.6373456404085861,
+        "top1": 0.4691067178316413,
+        "top3": 0.7687132656530821,
+        "top10": 0.9400349735269831
+      }
+    },
+    "groups": {
+      "120": {
+        "mrr": 0.6327313820841588,
+        "top1": 0.4638606887841842,
+        "top3": 0.764098703065041,
+        "top10": 0.9380919998057027
+      },
+      "220": {
+        "mrr": 0.6362316209228392,
+        "top1": 0.46818380531403314,
+        "top3": 0.768276096565794,
+        "top10": 0.9390634866663429
+      },
+      "380": {
+        "mrr": 0.6379325907660227,
+        "top1": 0.4694710254043814,
+        "top3": 0.7703405061446544,
+        "top10": 0.9403264195851752
+      },
+      "580": {
+        "mrr": 0.6392940120204589,
+        "top1": 0.4708311070092777,
+        "top3": 0.7719434594647108,
+        "top10": 0.9409093117015592
+      }
+    }
+  },
+  "name": "groups",
+  "steps": 580,
+  "files": {
+    "evals/nextstep/challenge/PROTOCOL.md": "431f94dc4af9017f507bad366fd3cd7391af49f4b54feb75cb851bf88630e86a",
+    "evals/nextstep/challenge/fit.py": "8956bd864379468440fea50e6a4f6d493b1e1acfd4f8e7d8d87e3f30b209bc51",
+    "evals/nextstep/challenge/score.py": "439c559b5fa652b06d13471c7b7377eb5d1b11004964ab7145207eaaeb00399a",
+    "evals/nextstep/challenge/recount.py": "49ee22320adb62a4fea8908e7e17a072907e7fb814de13dd014a2e8510b7de8d",
+    "content/pace.json": "b41a37949b4e820cda5484a436be6842e7103a2620d881e314281602437c0b99",
+    "learning/pace.py": "5bfe2b74e52ed87d6633c6e4510e2c8d761c3edee8d56e22c0448ec3a1d6d8c0",
+    "evals/nextstep/challenge/parity.py": "dd1868ca436ca0546263700a00c6d024ebaea57f1648c2cd0b841b6b00dd2ffe",
+    "learning/sequence.py": "49ae21e27284e16441ecc244aa2bb6c59ce928df723d9f2494511e55faae73f4",
+    "evals/nextstep/stream.py": "7896a05ecbda1f606b7cbc3b82f5acd708fa605a4eed5f3058c128ee809e3503",
+    "evals/nextstep/recount.py": "0d5abeba29b57c02a37fef9c714897131a35a4a6ccac0dad0ac73d1e06ba4d06",
+    "evals/nextstep/train.py": "fbc68c90617053d2e9b0d03bc8f6ae8a34730a1437ee68c53c78ba771d1355f1",
+    "evals/nextstep/score.py": "a2690cbfeab94973a961c6c0e9c62f270c4513fb61b96a371263ff163b295450"
+  }
+}
