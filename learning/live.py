@@ -86,7 +86,8 @@ def table_end(rows, start):
     last = start
     alone = lambda i: sum(bool(c.strip()) for c in rows[i]) == 1
     number = lambda i: alone(i) and re.match(r"\s*(\d+)\.\s", rows[i][0])
-    heading = next((int(number(i).group(1)) for i in range(start - 1, -1, -1) if number(i)), None)
+    above = next((i for i in range(start - 1, -1, -1) if any(c.strip() for c in rows[i])), None)
+    heading = int(number(above).group(1)) if above is not None and number(above) else None
     filled = [i for i in range(start + 1, len(rows)) if any(c.strip() for c in rows[i])]
     for at, i in enumerate(filled):
         if columns("teams", rows[i]):

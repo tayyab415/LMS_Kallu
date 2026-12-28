@@ -258,20 +258,18 @@ document.addEventListener('click', ev=>{
       <button class="button primary" data-confirm>${t('samples.confirm')}</button></div>`)
     const confirm=$('[data-confirm]',dlg)
     confirm.onclick=()=>busy(confirm,async()=>{
-      // One call per student; the tab ends on the last, so the one on screen (or the one started fresh) goes last.
+      // The tab ends on the student on screen, or the one started fresh.
       const here=state.persona || state.personas.find(p=>!p.sample)?.id
       const ids=state.personas.map(p=>p.id).sort((a,b)=>(a===here)-(b===here))
       const previous=player
       player=null
       if(previous)await previous.dispose()
-      // Each call names what it replaces, as read just now. A change saved in another tab after
-      // this point is refused instead of being wiped.
+      // One call restores every student or none. It names what is saved for each, as read just
+      // now, so a change saved in another tab after this point is refused instead of being wiped.
       state=await api('state')
-      for(const id of ids){
-        state=await api('persona',{id,restore:true,was:state.personas.find(p=>p.id===id).version})
-        // The answer is the student this tab now shows. The next restore has to say so, or it is refused.
-        showing(state.shown)
-      }
+      state=await api('persona',{id:ids.at(-1),restore:true,
+        was:Object.fromEntries(state.personas.map(p=>[p.id,p.version ?? null]))})
+      showing(state.shown)
       dismiss()
       navigate('#today')
       toast(t('samples.done'))

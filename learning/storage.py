@@ -36,6 +36,22 @@ def _load(db, token):
     return row[0], data
 
 
+def _store(db, token, old, data, before):
+    """Write one record. before is its answers as the answers table has them now."""
+    body = _pack({k:v for k,v in data.items() if k!="attempts"})
+    if old is None:
+        db.execute("INSERT INTO learners(id,body) VALUES (?,?)", (token,body))
+    elif old != body:
+        db.execute("UPDATE learners SET body=? WHERE id=?", (body,token))
+    answers = data["attempts"]
+    if len(answers)<len(before):
+        db.execute("DELETE FROM answers WHERE learner=? AND seq>=?",(token,len(answers)))
+    for i,a in enumerate(answers):
+        if i>=len(before) or a!=before[i]:
+            db.execute("INSERT OR REPLACE INTO answers VALUES (?,?,?,?,?,?,?,?)",
+                       (token,i,*_parts(a)))
+
+
 class Records:
     """One anonymous session per cookie, one short transaction per update."""
 
@@ -90,15 +106,21 @@ class Records:
             before = [a.copy() for a in data["attempts"]] if migrated else []
             data.setdefault("epoch",secrets.token_urlsafe(12))
             yield data
-            body = _pack({k:v for k,v in data.items() if k!="attempts"})
-            if old is None:
-                db.execute("INSERT INTO learners(id,body) VALUES (?,?)", (token,body))
-            elif old != body:
-                db.execute("UPDATE learners SET body=? WHERE id=?", (body,token))
-            answers = data["attempts"]
-            if len(answers)<len(before):
-                db.execute("DELETE FROM answers WHERE learner=? AND seq>=?",(token,len(answers)))
-            for i,a in enumerate(answers):
-                if i>=len(before) or a!=before[i]:
-                    db.execute("INSERT OR REPLACE INTO answers VALUES (?,?,?,?,?,?,?,?)",
-                               (token,i,*_parts(a)))
+            _store(db, token, old, data, before)
+
+    def replace(self, fresh, guard):
+        """Put a new record in place of each of several, in one write: all of them or none.
+
+        fresh maps each key to its new record. guard(found) is given what is saved under each
+        key, None where there is no row, once the write lock is held. It may refuse, and then
+        nothing changes.
+        """
+        with closing(sqlite3.connect(self.database, timeout=5)) as db, db:
+            db.execute("PRAGMA foreign_keys=ON")
+            db.execute("BEGIN IMMEDIATE")
+            found = {token: _load(db, token) for token in fresh}
+            guard({token: data for token, (old, data) in found.items()})
+            for token, data in fresh.items():
+                old, was = found[token]
+                kept = old is not None and "attempts" not in json.loads(old)
+                _store(db, token, old, data, was["attempts"] if kept else [])

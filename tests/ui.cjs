@@ -520,6 +520,31 @@ async function otherTab(browser){
     assert.ok(s.courses.some(c=>c.enrolled))
     assert.ok(s.personas.every(p=>p.sample))
     step('Start fresh on a sample student can be undone from the student menu')
+    // Another tab saves something while the restore is on its way. The restore is refused whole:
+    // nothing is restored and the save is still there.
+    let release
+    const held=new Promise(done=>{release=done})
+    await page.route('**/api/persona',async route=>{await held;await route.continue()})
+    await page.click('[data-personas]')
+    await page.click('[data-restore-samples]')
+    const asked=page.waitForRequest(r=>r.url().endsWith('/api/persona'))
+    const answered=page.waitForResponse(r=>r.url().endsWith('/api/persona'))
+    await page.click('#dialog [data-confirm]')
+    assert.deepEqual(Object.keys((await asked).postDataJSON().was).sort(),['asha','ravi'])
+    await page.evaluate(async()=>{
+      const shown=(await (await fetch('/api/state')).json()).shown
+      const r=await fetch('/api/profile',{method:'POST',headers:{'Content-Type':'application/json','X-Orbit-Shown':shown},
+        body:JSON.stringify({name:'Just saved',signals:true,interests:[]})})
+      if(!r.ok)throw Error('profile '+r.status)
+    })
+    release()
+    assert.equal((await answered).status(),409)
+    await page.unroute('**/api/persona')
+    s=await state(page)
+    assert.deepEqual([s.persona,s.name],['ravi','Just saved'])
+    await restore(page,'ravi')
+    assert.equal((await state(page)).name,'Ravi')
+    step('A save made in another tab while samples are being restored refuses the restore and is kept')
   }finally{await page.close()}
 }
 
@@ -893,7 +918,7 @@ const send=(page,path,body)=>page.evaluate(async([path,body])=>{
 const restore=(page,id)=>page.evaluate(async id=>{
   const s=await (await fetch('/api/state')).json()
   const r=await fetch('/api/persona',{method:'POST',headers:{'Content-Type':'application/json','X-Orbit-Shown':s.shown},
-    body:JSON.stringify({id,restore:true,was:s.personas.find(p=>p.id===id).version})})
+    body:JSON.stringify({id,restore:true,was:{[id]:s.personas.find(p=>p.id===id).version ?? null}})})
   if(!r.ok)throw Error('restore '+r.status)
   return r.json()
 },id)

@@ -133,6 +133,10 @@ class Content:
                 # the quote the teacher saw cannot be shown to be this one. A rejection holds. An
                 # approval is a draft again, with the teacher's wording kept for a second look.
                 status, changes = "rejected" if row[0] == "rejected" else "draft", edits
+            else:
+                # Decided on other content. A teacher has taken this item in hand, so the rebuilt
+                # one waits for them, even where it ships approved.
+                status = "draft"
         return {**src, **changes}, status, changes
 
     def approved(self, key, saved=None):

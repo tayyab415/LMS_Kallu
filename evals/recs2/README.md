@@ -27,7 +27,7 @@ One frozen set of weights produced all three rows: trust .4, calm 4, settled .25
 
 ## OULAD next item
 
-Unchanged [nextcourse](../nextcourse/PROTOCOL.md) cases, candidates, metrics and student-grouped bootstrap (1,000 draws). Only `--split dev` data was loaded. The 2014J final split was never run and stays sealed for Tayyab.
+Unchanged [nextcourse](../nextcourse/PROTOCOL.md) cases, candidates, metrics and student-grouped bootstrap (1,000 draws). Only `--split dev` data was loaded. The 2014J final split was never run and stays sealed for the owner.
 
 Split fixed before tuning: tune on the nine 2013 runs, hold out the six 2014B runs, score them once after the freeze.
 

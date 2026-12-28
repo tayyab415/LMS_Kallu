@@ -66,12 +66,12 @@ class Audit(unittest.TestCase):
         self.post("teacher/enter", code="246810")
 
     def version(self, student):
-        return next(p["version"] for p in self.get("state")["personas"] if p["id"] == student)
+        return next(p.get("version") for p in self.get("state")["personas"] if p["id"] == student)
 
     def restore(self, student, status=200, shown=None, was=None):
-        """As the page does it: say which student is on screen and what is saved for the one restored."""
+        """As the page does it: say which student is on screen and what is saved for each one restored."""
         return self.post("persona", status, shown or self.get("state")["shown"], id=student, restore=True,
-                         was=was or self.version(student))
+                         was=was or {student: self.version(student)})
 
     # Finding 2: the question and its stamp come from one read.
     def refused(self, key, action, before, task):
@@ -189,6 +189,15 @@ class Audit(unittest.TestCase):
         content = teacher.Content(self.records, {key: DRAFT})
         self.earlier(key, "rejected", _of="0" * 64)
         self.assertEqual((DRAFT, "draft", {}), content.look(key))
+        # That holds for a shipped question too: once decided on, a changed one is not served
+        # until the teacher has seen it, whether they had approved or rejected the old one.
+        for status in ("approved", "rejected"):
+            self.earlier("winds.0.quiz", status, _of="0" * 64)
+            self.assertEqual((BANK["winds.0.quiz"], "draft", {}), self.content.look("winds.0.quiz"))
+            self.ravi()
+            self.assertEqual("no_practice", self.quiz(400)["code"])
+        self.content.decide("winds.0.quiz", "approve", None, None, 3)
+        self.assertEqual(BANK["winds.0.quiz"]["question"], self.quiz()["question"])
         self.earlier(key, "approved", _of=teacher.before_quotes(dict(DRAFT, answer=0)))
         self.assertEqual((DRAFT, "draft", {}), content.look(key))
 
@@ -224,7 +233,9 @@ class Audit(unittest.TestCase):
             with mock.patch.dict(BANK, {key: changed}):
                 later = start()
                 self.assertEqual(teacher.SHIPPED[key], self.stored(key)["_of"])
-                self.assertEqual((changed, "approved", {}), later.look(key), carried)
+                # A teacher had this question in hand, so the changed one waits for them.
+                self.assertEqual((changed, "draft", {}), later.look(key), carried)
+                self.assertIsNone(later.stamp(key))
 
     def test_the_list_of_shipped_questions_is_frozen(self):
         # One entry per shipped item, as it stood in the first teacher release. If a question
@@ -292,7 +303,7 @@ class Audit(unittest.TestCase):
         self.records.edit = real
 
     def test_a_tab_left_behind_cannot_restore_the_sample(self):
-        old, was = self.get("state")["shown"], self.version("asha")
+        old, was = self.get("state")["shown"], dict(asha=self.version("asha"))
         self.post("reset", confirm=True)
         cleared = self.record()
         for stale in (dict(shown=old), dict(was=was), dict(shown=old, was=was)):
@@ -302,10 +313,21 @@ class Audit(unittest.TestCase):
         # Nor does a restore that leaves out what it replaces, or which student is on screen.
         now = self.get("state")["shown"]
         self.assertNotEqual(old, now)
-        self.post("persona", 409, now, id="asha", restore=True)
-        self.post("persona", 409, id="asha", restore=True, was=self.version("asha"))
+        current = dict(asha=self.version("asha"))
+        for missing in (None, {}, dict(ravi=None), dict(asha=1), dict(current, nobody=None), "x"):
+            self.post("persona", 400, now, id="asha", restore=True, was=missing)
+        self.post("persona", 409, id="asha", restore=True, was=current)
+        # Ravi has no row yet. Saying so restores him too; claiming a saved version for him does not.
+        self.assertIsNone(self.version("ravi"))
+        self.post("persona", 409, now, id="asha", restore=True, was=dict(current, ravi="0" * 16))
         self.assertEqual(cleared, self.record())
-        self.assertTrue(self.restore("asha")["sample"])
+        self.assertIsNone(self.version("ravi"))
+        both = self.post("persona", 200, now, id="asha", restore=True, was=dict(current, ravi=None))
+        self.assertEqual([True, True], [p["sample"] for p in both["personas"]])
+        self.assertTrue(all(p["version"] for p in both["personas"]))
+        # Once he has a row, "nothing saved yet" is out of date.
+        self.post("persona", 409, self.get("state")["shown"], id="asha", restore=True,
+                  was=dict(asha=self.version("asha"), ravi=None))
         # A tab still showing Asha cannot restore Ravi over the top of his own work either.
         asha = self.get("state")["shown"]
         self.ravi("hi")
@@ -321,14 +343,6 @@ class Audit(unittest.TestCase):
         self.post("persona", id="asha")
         asha, real = self.token(), self.records.edit
 
-        def other_tab(change):
-            def racing(token, **more):
-                # Lands after this request's first reads and before its write.
-                self.records.edit = real
-                change()
-                return real(token, **more)
-            return racing
-
         def fresh_start():
             with real(asha) as data:
                 data["epoch"] = "started-afresh"
@@ -336,18 +350,34 @@ class Audit(unittest.TestCase):
         def a_save():
             with real(ravi) as data:
                 data["name"] = "Just saved"
-        # The student on screen is started afresh, or the student being restored saves something.
-        for change, kept in ((fresh_start, "Keep this"), (a_save, "Just saved")):
+        def her_save():
+            with real(asha) as data:
+                data["name"] = "Hers, just saved"
+        # The page restores both students in one request. Whatever lands in another tab after it
+        # read them, on either student, refuses the whole of it: neither record is replaced.
+        replace = self.records.replace
+        for change, names in ((fresh_start, ("Asha", "Keep this")), (a_save, ("Asha", "Just saved")),
+                              (her_save, ("Hers, just saved", "Just saved"))):
             with self.subTest(change=change.__name__):
-                shown, was = self.get("state")["shown"], self.version("ravi")
-                self.records.edit = other_tab(change)
-                refused = self.restore("ravi", 409, shown, was)
-                self.records.edit = real
+                shown = self.get("state")["shown"]
+                was = dict(asha=self.version("asha"), ravi=self.version("ravi"))
+
+                def racing(fresh, guard):
+                    self.records.replace = replace
+                    change()
+                    return replace(fresh, guard)
+                self.records.replace = racing
+                refused = self.restore("asha", 409, shown, was)
+                self.records.replace = replace
                 self.assertEqual("persona_changed", refused["code"])
-                self.assertEqual(kept, self.records.get(ravi)["name"])
+                self.assertEqual(names, (self.records.get(asha)["name"], self.records.get(ravi)["name"]))
         # Any save changes the mark, so the page reads it again just before it asks.
-        self.assertNotEqual(was, self.version("ravi"))
-        self.assertTrue(self.restore("ravi")["sample"])
+        self.assertNotEqual(was, dict(asha=self.version("asha"), ravi=self.version("ravi")))
+        with real(asha) as data:
+            data["epoch"] = "as-shown"
+        back = self.restore("asha", was=dict(asha=self.version("asha"), ravi=self.version("ravi")))
+        self.assertEqual([("Asha", True), ("Ravi", True)], [(p["name"], p["sample"]) for p in back["personas"]])
+        self.assertEqual(4, len(self.records.get(asha)["attempts"]))
 
     # Finding 7: two decisions made at once land one after the other.
     def test_an_edit_made_at_once_cannot_bring_back_a_rejected_item(self):
@@ -638,6 +668,9 @@ class Audit(unittest.TestCase):
         self.assertNotIn("example.org", json.dumps(people))
         # The next section's heading still ends the table, with or without anything under it.
         self.assertEqual(3, len(live.parse("teams", head + rows + "3. In-Meeting Activities\n")))
+        # Only the participants' own heading says which number comes next.
+        mixed = "1. Summary\nMeeting duration,5\nParticipants\nName,Duration\nAsha,10\n2. Ajay\n"
+        self.assertEqual(["Asha", "2. Ajay"], [p["name"] for p in live.parse("teams", mixed)])
 
     def test_a_numbered_name_does_not_end_the_teams_table(self):
         head = "1. Summary\nMeeting title,Class\n\n2. Participants\nName,First Join,Last Leave,In-Meeting Duration\n"

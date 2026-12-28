@@ -72,7 +72,7 @@ python3 scripts/lectures.py build   # write .local/lectures/pack.json, videos an
 
 When `.local/lectures/pack.json` exists, the server prints `Lecture library: N lectures` and lists the lecture courses beside the short ones. Start with `--no-lectures` to leave them out. Their questions and explanations are drafts: a learner gets one only after it is approved in the teacher view. **Search so far** in a lecture searches its captions up to the pause.
 
-A teacher's decision holds for the exact question, choices, answer, explanation and source quote it was made on. Rebuild any of them and the item is a draft again. Decisions saved before quotes were covered are carried over only for the shipped questions, against [the frozen list](content/reviewed.json) of what shipped then. For a lecture pack, an earlier approval comes back as a draft with the teacher's wording kept, and an earlier rejection stays.
+A teacher's decision holds for the exact question, choices, answer, explanation and source quote it was made on. Change any of them afterwards and the item is a draft again, a shipped question included. A shipped question no teacher has decided on is served as shipped. Decisions saved before quotes were covered are carried over only for the shipped questions, against [the frozen list](content/reviewed.json) of what shipped then. For a lecture pack, an earlier approval comes back as a draft with the teacher's wording kept, and an earlier rejection stays.
 
 The lecture videos and transcripts are licensed CC BY-NC-SA 4.0. They stay in the gitignored `.local/` folder, each lesson shows its credit, and they are for the local demo only: never in the repository and never in pitch material.
 

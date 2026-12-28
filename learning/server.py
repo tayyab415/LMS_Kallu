@@ -348,26 +348,31 @@ def create_app(storage=None, engine=None, *, clock=time.time, finder=None, teach
         require(type(chosen) is str and chosen in learner.SAMPLES and type(restore) is bool)
         current = records.get(g.token)
         require(current is not None, "Refresh this page to start a new session.", "session_missing")
-        target = row(g.token.split("~")[0], chosen)
-        if records.get(target) is None:
+        base = g.token.split("~")[0]
+        target = row(base, chosen)
+        if restore:
+            # Bring sample students back after "Start fresh". Their history is replaced, so the
+            # tab asking must say what it means to replace: the student it is showing, and what is
+            # saved for every student it restores, None for one with nothing saved yet. All of them
+            # are restored in one write or none is, so no save made in another tab after the page
+            # read them can be wiped, whichever student it was made for.
+            shown, was = request.headers.get("X-Orbit-Shown"), params.get("was")
+            require(type(was) is dict and chosen in was and was.keys() <= learner.SAMPLES.keys()
+                    and all(v is None or type(v) is str for v in was.values()))
+            rows = {row(base, student): student for student in was}
+
+            def fresh(found):
+                # Runs once the write lock is held. No other write can land after that.
+                own = found[g.token] if g.token in found else records.get(g.token)
+                require(own is not None and shown == marker(g.token, own)
+                        and all((data and version(token, data)) == was[rows[token]]
+                                for token, data in found.items()),
+                        STALE, "persona_changed", 409)
+            records.replace({token: dict(learner.new_record(student), epoch=secrets.token_urlsafe(12))
+                             for token, student in rows.items()}, fresh)
+        elif records.get(target) is None:
             with records.edit(target, create=True, sample=chosen):
                 pass
-        elif restore:
-            # Bring the sample student back after "Start fresh". The row's own history is replaced,
-            # so the tab asking must say what it means to replace: the student it is showing, and
-            # everything saved for the student being restored, both as the tab last read them.
-            shown, was = request.headers.get("X-Orbit-Shown"), params.get("was")
-
-            def fresh(data):
-                # Runs once the write lock is held. No other write can land after that, so a
-                # switch, a fresh start or any save made in another tab since then is caught
-                # before either record changes.
-                own = data if target == g.token else records.get(g.token)
-                require(own is not None and shown == marker(g.token, own) and was == version(target, data),
-                        STALE, "persona_changed", 409)
-            with records.edit(target, guard=fresh) as data:
-                data.clear()
-                data.update(learner.new_record(chosen), epoch=secrets.token_urlsafe(12))
         g.token = target
         g.issue = True
         return jsonify(dashboard(records.get(target)))

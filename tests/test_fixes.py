@@ -47,7 +47,7 @@ class Fixes(unittest.TestCase):
     def restore(self, student, status=200):
         """As the page does it: say which student is on screen and what is saved for the one restored."""
         state = self.get("state")
-        was = next(p["version"] for p in state["personas"] if p["id"] == student)
+        was = {p["id"]: p.get("version") for p in state["personas"] if p["id"] == student}
         return self.send(self.c, "POST", "persona", status, dict(id=student, restore=True, was=was),
                          {"X-Orbit-Shown": state["shown"]})
 
@@ -367,8 +367,8 @@ class Fixes(unittest.TestCase):
                           dict(id="ravi", name="Ravi", lang="hi", sample=True)],
                          [{k: v for k, v in p.items() if k != "version"} for p in back["personas"]])
         # A restore that does not say what it replaces is refused.
-        self.post("persona", 409, id="ravi", restore=True)
-        self.post("persona", 409, id="ravi", restore=True, was=self.get("state")["personas"][1]["version"])
+        self.post("persona", 400, id="ravi", restore=True)
+        self.post("persona", 409, id="ravi", restore=True, was=dict(ravi=self.get("state")["personas"][1]["version"]))
         # Restoring the other student from here works too, and moves this tab to her.
         self.post("persona", id="asha")
         self.post("reset", confirm=True)
