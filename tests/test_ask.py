@@ -92,6 +92,17 @@ class Quotes(unittest.TestCase):
         self.assertEqual("L{e^(at)} = 1/(s − a)", ask.locate("“L{e^(at)} = 1/(s - a)”", self.BODY))
         self.assertEqual("the Sun lights half of it", ask.locate("the Sun lights half of it", self.BODY))
 
+    def test_typed_and_typeset_notation_are_the_same_quote(self):
+        body = "Reading the table backwards gives inverses, such as L⁻¹{1/(s²+49)} = sin 7t / 7. So sin 3t sin 4t = ½[cos t − cos 7t]. A 2×2 matrix has ∫₀^∞ and tⁿ."
+        for typed, typeset in (("L^-1{1/(s^2+49)} = sin 7t/7", "L⁻¹{1/(s²+49)} = sin 7t / 7"),
+                               ("sin 3t sin 4t = 1/2[cos t - cos 7t]", "sin 3t sin 4t = ½[cos t − cos 7t]"),
+                               ("A 2x2 matrix has ∫_0^∞ and t^n", "A 2×2 matrix has ∫₀^∞ and tⁿ")):
+            self.assertEqual(typeset, ask.locate(typed, body), typed)
+        # The power, the sign and the number still have to be the lesson's.
+        for wrong in ("L^-1{1/(s^3+49)} = sin 7t/7", "L^1{1/(s^2+49)} = sin 7t/7", "L^-1{1/(s^2-49)} = sin 7t/7",
+                      "sin 3t sin 4t = 1/3[cos t - cos 7t]", "L^-1{1/(s2+49)} = sin 7t/7"):
+            self.assertIsNone(ask.locate(wrong, body), wrong)
+
     def test_a_changed_word_number_or_sign_is_not_a_quote(self):
         for wrong in ("The Moon reflects moonlight.", "the Sun lights all of it", "L{e^(at)} = 1/(s + a)",
                       "L{e^(at)} = 2/(s − a)", "The Moon reflects sunlight, always."):
@@ -158,6 +169,13 @@ class Checking(unittest.TestCase):
     def test_the_script_on_the_page_decides_the_language(self):
         self.assertEqual("hi", ask.accept(answer(part("चाँद का आधा हिस्सा रोशन रहता है।"), language="en"), self.sources)["language"])
         self.assertEqual("hi-Latn", ask.accept(answer(part("Chand ka aadha hissa roshan rehta hai."), language="hi-Latn"), self.sources)["language"])
+        # Roman Hindi the model called English is still read by the Hindi voice.
+        roman = "First shifting rule kehta hai ki agar L{f(t)} = F(s) hai, toh s ko s - a se replace kar dena chahiye."
+        self.assertEqual("hi-Latn", ask.accept(answer(part(roman), language="en"), self.sources)["language"])
+        self.assertEqual("hi-Latn", ask.accept(answer(check="Agar a = 3 hai, toh F(s) ka shift kya hoga?", language="en"), self.sources)["language"])
+        # And English with a symbol or two that looks like a Hindi word is still English.
+        for english in ("Let h(t) be the step. Then ke and ka are constants in this model.", "The answer is se, as in the table."):
+            self.assertEqual("en", ask.accept(answer(part(english), language="en"), self.sources)["language"], english)
         self.assertEqual("en", ask.accept(answer(part("Half is lit."), language="hi"), self.sources)["language"])
         self.assertEqual("en", ask.accept(answer(part("Half is lit."), language="fr"), self.sources)["language"])
 
@@ -168,6 +186,11 @@ class Checking(unittest.TestCase):
             self.assertEqual("", ask.accept(answer(part("Here is one."), check=bad), self.sources)["check"])
 
     def test_anything_but_an_answer_is_refused(self):
+        # A paragraph that only repeats the tutor's question is dropped.
+        twice = ask.accept(answer(part("Find  L{e^(2t) sin t}."), part("Use the shifting rule."), check="Find L{e^(2t) sin t}."), self.sources)
+        self.assertEqual(["Use the shifting rule."], [p["text"] for p in twice["parts"]])
+        only = ask.accept(answer(check="Find L{e^(2t) sin t}."), self.sources)
+        self.assertEqual(([], "Find L{e^(2t) sin t}.", "related"), (only["parts"], only["check"], only["relation"]))
         for output in (None, [], "text", {}, answer(relation="outside"), answer(part("Paris."), relation="outside"),
                        answer(), dict(relation="covered", parts="x"), answer(part("x"), relation="nonsense")):
             self.assertIsNone(ask.accept(output, self.sources), output)
@@ -246,6 +269,10 @@ class Speech(unittest.TestCase):
         engine = Tutor()
         self.assertEqual("The Moon reflects sunlight.", ask.spoken(engine, "The Moon reflects sunlight."))
         self.assertEqual([], engine.chats)
+        for signs in ("f/4 gives a wider opening than f/8.", "Take 3/4 of it.", "So x = 2.", "Use g(t) here."):
+            self.assertFalse(ask.speakable(signs), signs)
+        for plain in ("Use red and/or green light.", "It is 10 metres higher - twice.", "Waxing, then waning: compare two nights."):
+            self.assertTrue(ask.speakable(plain), plain)
 
     def test_a_formula_is_put_into_words_first_and_a_bad_rewrite_is_refused(self):
         engine = Tutor()
