@@ -151,7 +151,7 @@ Code in `learning/meetings.py`, routes in `learning/live.py`.
 - **Every call** has an 8 second socket timeout, an 8 second limit on reading the reply, a 256 KB cap, no redirects and no proxy. An attendance fetch makes at most 150 calls, then tells the teacher to import the report file.
 - **Deleting a class** always removes Orbit's row. For Zoom it first tries to cancel the meeting. If that fails, or for Meet where no delete exists, the answer says `meeting: "kept"` and the teacher reads that the link still works. I chose this so a provider outage cannot trap a class in the list.
 - **If saving the class fails** after Zoom made the meeting, Orbit tries once to cancel it.
-- **Attendance** from either provider goes through the same name matching and the same table as the report import. Emails and account IDs tell two people apart during the fetch and are not kept.
+- **Attendance** from either provider goes through the same name matching and the same table as the report import. On Zoom, one account that leaves and comes back under another name is one person, shown as "First name (Later name)". Two names on one account at the same moment stay two people. A class deleted while its attendance was being read saves no list. Emails and account IDs tell two people apart during the fetch and are not kept.
 
 ### Time zones
 

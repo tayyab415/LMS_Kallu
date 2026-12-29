@@ -469,6 +469,51 @@ class ZoomMeetings(Case):
                 self.assertEqual(before, self.send("GET", "teacher/sessions"))
         self.send("POST", "teacher/sessions/nope/attendance/fetch", 400)
 
+    def test_one_account_under_two_names_is_one_person_unless_both_were_in_at_once(self):
+        s = self.session()
+        path, route = "/v2/past_meetings/85746065432/participants", f"teacher/sessions/{s['id']}/attendance/fetch"
+        row = lambda name, mail, joined, left, seconds: dict(
+            id="", name=name, user_email=mail, join_time=f"2026-12-21T{joined}:00Z", leave_time=f"2026-12-21T{left}:00Z",
+            duration=seconds, status="in_meeting")
+        def fetch(*rows):
+            self.fake.on("GET", path, (200, dict(participants=list(rows))))
+            with patch.dict(os.environ, ORBIT_TIMEZONE="Asia/Kolkata"):
+                return self.send("POST", route)
+        table = lambda got: ([(m["name"], m["student"], m["minutes"]) for m in got["matched"]], got["unmatched"])
+        # Left as "iPad", came back under her own name: one person, all her minutes.
+        got = fetch(row("iPad", "asha@school.example", "11:30", "11:40", 600),
+                    row("Asha Verma", "ASHA@school.example", "11:45", "12:15", 1800),
+                    row("Ravi Kumar", "", "11:30", "12:15", 2700))
+        self.assertEqual(([("iPad (Asha Verma)", "asha", 40), ("Ravi Kumar", "ravi", 45)], []), table(got))
+        self.assertEqual(("2026-12-21 17:00", "2026-12-21 17:45"), (got["matched"][0]["joined"], got["matched"][0]["left"]))
+        # Two students on one family account at the same moment stay two people.
+        got = fetch(row("Asha Verma", "home@school.example", "11:30", "12:15", 2700),
+                    row("Ravi Kumar", "home@school.example", "11:31", "12:15", 2640))
+        self.assertEqual(([("Asha Verma", "asha", 45), ("Ravi Kumar", "ravi", 44)], []), table(got))
+        # No account and two names: nothing says they are one person.
+        got = fetch(row("iPad", "", "11:30", "11:40", 600), row("Asha Verma", "", "11:45", "12:15", 1800))
+        self.assertEqual(([("Asha Verma", "asha", 30)], ["iPad"]), table(got))
+
+    def test_a_class_deleted_while_its_attendance_was_being_read_keeps_no_list(self):
+        s = self.session()
+        route = f"teacher/sessions/{s['id']}"
+        def gone(handler):
+            # The teacher deletes the class in another tab while Zoom is still answering.
+            with closing(sqlite3.connect(self.folder / "learners.sqlite3")) as db, db:
+                db.execute("DELETE FROM attendance WHERE session=?", (s["id"],))
+                db.execute("DELETE FROM sessions WHERE id=?", (s["id"],))
+            body = json.dumps(dict(participants=[dict(id="", name="Asha Verma", user_email="", duration=600,
+                                                      status="in_meeting")])).encode()
+            handler.send_response(200)
+            handler.send_header("Content-Type", "application/json")
+            handler.send_header("Content-Length", str(len(body)))
+            handler.end_headers()
+            handler.wfile.write(body)
+        self.fake.on("GET", "/v2/past_meetings/85746065432/participants", gone)
+        self.assertEqual("class_missing", self.send("POST", route + "/attendance/fetch", 400)["code"])
+        with closing(sqlite3.connect(self.folder / "learners.sqlite3")) as db:
+            self.assertEqual(0, db.execute("SELECT count(*) FROM attendance").fetchone()[0])
+
 
 class GoogleMeetings(Case):
     env = GOOGLE

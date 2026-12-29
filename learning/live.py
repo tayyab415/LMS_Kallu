@@ -177,7 +177,7 @@ def invite(s):
     """An RFC 5545 calendar with one event in floating local time, as the teacher entered it."""
     start = datetime.fromisoformat(s["start"])
     stamp = lambda d: d.strftime("%Y%m%dT%H%M%S")
-    esc = lambda t: t.replace("\\", "\\\\").replace(";", "\;").replace(",", "\\,").replace("\n", "\\n")
+    esc = lambda t: t.replace("\\", "\\\\").replace(";", "\\;").replace(",", "\\,").replace("\n", "\\n")
     lines = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//Orbit//Live classes//EN", "METHOD:PUBLISH",
              "BEGIN:VEVENT", f"UID:{s['id']}@orbit.invalid",
              f"DTSTAMP:{stamp(datetime.fromtimestamp(s['created'], timezone.utc))}Z",
@@ -306,6 +306,11 @@ def register(app, staff, records, clock):
         match(people, {pid: data["name"] or pid for pid, data in staff.roster()})
         # A new list replaces the earlier one for this class, in one step: a failed insert keeps the old one.
         with closing(sqlite3.connect(records.database, timeout=5)) as db, db:
+            # Reading a provider takes seconds. A class deleted meanwhile must not get a list
+            # no screen can reach, so the check and the write share one write lock.
+            db.execute("BEGIN IMMEDIATE")
+            require(db.execute("SELECT 1 FROM sessions WHERE id=?", (s["id"],)).fetchone(),
+                    "That class no longer exists.", "class_missing")
             db.execute("DELETE FROM attendance WHERE session=?", (s["id"],))
             db.executemany("INSERT INTO attendance VALUES (?,?,?,?,?,?)", [
                 (s["id"], q["name"], q["student"], q["minutes"], q["joined"], q["left"]) for q in people])
