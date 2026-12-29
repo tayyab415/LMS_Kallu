@@ -265,29 +265,17 @@ class Provider:
         return rows
 
 
-def renamed(people):
-    """One row per person where one account came back under another name.
-
-    people is keyed by (account, name). Names on one account that were never in the meeting at
-    the same moment are one person who changed their name, shown as "First name (Later name)",
-    the form Zoom itself uses. Names on one account at the same moment are two people sharing
-    it, and stay apart. With no account, or no times to compare, the name alone decides.
-    """
-    groups = {}
-    for (who, name), p in people.items():
-        groups.setdefault(who or ("", name), []).append(p)  # in the order Zoom listed them
-    out = []
-    for group in groups.values():
-        timed = all(p["joined"] and p["left"] for p in group)
-        group = sorted(group, key=lambda p: p["joined"]) if timed else group
-        apart = timed and all(a["left"] <= b["joined"] for a, b in zip(group, group[1:]))
-        if len(group) == 1 or not apart:
-            out += group
-            continue
-        first, later = group[0]["name"], ", ".join(p["name"] for p in group[1:])
-        out.append(dict(name=f"{first} ({later})"[:120], seconds=sum(p["seconds"] for p in group),
-                        joined=group[0]["joined"], left=max(p["left"] for p in group)))
-    return out
+def present(spans):
+    """Seconds covered by a person's visits, counting a moment on two devices once. None if a time is missing."""
+    if not all(a and b and a <= b for a, b in spans):
+        return None
+    total, end = 0.0, None
+    for a, b in sorted(spans):
+        if end is None or a > end:
+            total, end = total + (b - a).total_seconds(), b
+        elif b > end:
+            total, end = total + (b - end).total_seconds(), b
+    return total
 
 
 class Zoom(Provider):
@@ -337,16 +325,26 @@ class Zoom(Provider):
                 continue
             if type(seconds) is not int or not 0 <= seconds <= WEEK:
                 self.fail("meeting_reply")
-            # Someone who left and came back has one row per visit. Two people can share a display
-            # name, so the email or account ID Zoom gives keeps them apart. Neither is kept.
+            # Someone who left and came back has one row per visit. The email or account ID Zoom
+            # gives says whose visit it is, whatever name it was under: a rename, or a phone beside
+            # a laptop, is still one person. With neither, the name decides. Neither is kept.
             who = next((r[k] for k in ("user_email", "id") if type(r.get(k)) is str and r[k]), "")
-            p = people.setdefault((who.casefold(), name.strip().casefold()),
-                                  dict(name=name.strip()[:120], seconds=0, joined=None, left=None))
+            p = people.setdefault(("account", who.casefold()) if who else ("name", name.strip().casefold()),
+                                  dict(names=[], seconds=0, joined=None, left=None, spans=[]))
+            if name.strip().casefold() not in (n.casefold() for n in p["names"]):
+                p["names"].append(name.strip())
             joined, left = moment(r.get("join_time")), moment(r.get("leave_time"))
             p["seconds"] += seconds
+            p["spans"].append((joined, left))
             p["joined"] = min(filter(None, (p["joined"], joined)), default=None)
             p["left"] = max(filter(None, (p["left"], left)), default=None)
-        return self.rows(renamed(people))
+        for p in people.values():
+            # Zoom writes a renamed person as "Shown name (Original name)". Later names go the same way.
+            first, *later = p.pop("names")
+            p["name"] = (f"{first} ({', '.join(later)})" if later else first)[:120]
+            covered = present(p.pop("spans"))
+            p["seconds"] = p["seconds"] if covered is None else min(p["seconds"], covered)
+        return self.rows(people.values())
 
 
 class Meet(Provider):

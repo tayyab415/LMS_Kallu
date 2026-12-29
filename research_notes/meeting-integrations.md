@@ -151,7 +151,7 @@ Code in `learning/meetings.py`, routes in `learning/live.py`.
 - **Every call** has an 8 second socket timeout, an 8 second limit on reading the reply, a 256 KB cap, no redirects and no proxy. An attendance fetch makes at most 150 calls, then tells the teacher to import the report file.
 - **Deleting a class** always removes Orbit's row. For Zoom it first tries to cancel the meeting. If that fails, or for Meet where no delete exists, the answer says `meeting: "kept"` and the teacher reads that the link still works. I chose this so a provider outage cannot trap a class in the list.
 - **If saving the class fails** after Zoom made the meeting, Orbit tries once to cancel it.
-- **Attendance** from either provider goes through the same name matching and the same table as the report import. On Zoom, one account that leaves and comes back under another name is one person, shown as "First name (Later name)". Two names on one account at the same moment stay two people. A class deleted while its attendance was being read saves no list. Emails and account IDs tell two people apart during the fetch and are not kept.
+- **Attendance** from either provider goes through the same name matching and the same table as the report import. On Zoom, every visit under one email or account ID is one person, whatever name it used, shown as "First name (Later name)". Time on two devices at once counts once. A class deleted while its attendance was being read saves no list. Emails and account IDs tell two people apart during the fetch and are not kept.
 
 ### Time zones
 
@@ -172,6 +172,7 @@ Google Meet takes no time at all. The space exists from the moment it is made.
 - Zoom Basic creating meetings by API rests on the reference page plus a 2022 forum answer.
 - Meet REST API on a personal Gmail account: unverified.
 - A Meet link cannot be deleted. It works until Google expires the code.
+- Two students who join on one Zoom account become one row with both names, matched to neither. The teacher sees it under "Not on the class list".
 - Zoom attendance covers the latest time the meeting ran. If a teacher restarts the same meeting, earlier runs are not added.
 - Meet attendance covers every call in the space, including a test call the teacher made alone.
 - Changing a class is not supported in Orbit, so there is no update call to either provider.

@@ -469,12 +469,12 @@ class ZoomMeetings(Case):
                 self.assertEqual(before, self.send("GET", "teacher/sessions"))
         self.send("POST", "teacher/sessions/nope/attendance/fetch", 400)
 
-    def test_one_account_under_two_names_is_one_person_unless_both_were_in_at_once(self):
+    def test_one_account_is_one_person_whatever_names_it_used(self):
         s = self.session()
         path, route = "/v2/past_meetings/85746065432/participants", f"teacher/sessions/{s['id']}/attendance/fetch"
-        row = lambda name, mail, joined, left, seconds: dict(
-            id="", name=name, user_email=mail, join_time=f"2026-12-21T{joined}:00Z", leave_time=f"2026-12-21T{left}:00Z",
-            duration=seconds, status="in_meeting")
+        row = lambda name, mail, joined, left, seconds, **more: dict(dict(
+            id="", name=name, user_email=mail, join_time=joined and f"2026-12-21T{joined}:00Z",
+            leave_time=left and f"2026-12-21T{left}:00Z", duration=seconds, status="in_meeting"), **more)
         def fetch(*rows):
             self.fake.on("GET", path, (200, dict(participants=list(rows))))
             with patch.dict(os.environ, ORBIT_TIMEZONE="Asia/Kolkata"):
@@ -486,10 +486,19 @@ class ZoomMeetings(Case):
                     row("Ravi Kumar", "", "11:30", "12:15", 2700))
         self.assertEqual(([("iPad (Asha Verma)", "asha", 40), ("Ravi Kumar", "ravi", 45)], []), table(got))
         self.assertEqual(("2026-12-21 17:00", "2026-12-21 17:45"), (got["matched"][0]["joined"], got["matched"][0]["left"]))
-        # Two students on one family account at the same moment stay two people.
+        # A phone beside a laptop, and a reconnect that overlaps the dropped visit: one person, and
+        # a minute spent on two devices is one minute. The account ID serves where there is no email.
+        got = fetch(row("Asha's iPhone", "", "11:30", "12:15", 2700, id="Uab12"),
+                    row("Asha Verma", "", "11:31", "12:00", 1740, id="uAB12"),
+                    row("asha verma", "", "11:59", "12:15", 960, id="Uab12"))
+        self.assertEqual(([("Asha's iPhone (Asha Verma)", "asha", 45)], []), table(got))
+        # With no times to compare, the seconds Zoom gives are added up.
+        got = fetch(row("iPad", "asha@school.example", None, None, 600), row("Asha Verma", "asha@school.example", "11:45", None, 1800))
+        self.assertEqual(([("iPad (Asha Verma)", "asha", 40)], []), table(got))
+        # Two students on one account cannot be told apart. The teacher sees both names, matched to neither.
         got = fetch(row("Asha Verma", "home@school.example", "11:30", "12:15", 2700),
                     row("Ravi Kumar", "home@school.example", "11:31", "12:15", 2640))
-        self.assertEqual(([("Asha Verma", "asha", 45), ("Ravi Kumar", "ravi", 44)], []), table(got))
+        self.assertEqual(([], ["Asha Verma (Ravi Kumar)"]), table(got))
         # No account and two names: nothing says they are one person.
         got = fetch(row("iPad", "", "11:30", "11:40", 600), row("Asha Verma", "", "11:45", "12:15", 1800))
         self.assertEqual(([("Asha Verma", "asha", 30)], ["iPad"]), table(got))
