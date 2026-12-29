@@ -1,0 +1,87 @@
+/* Ask: the course tutor in the study panel. The conversation scrolls; the box to ask in stays put. */
+.visually-hidden{position:absolute;width:var(--bw);height:var(--bw);overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+#pane-ask:not([hidden]){display:flex;flex-direction:column;gap:0;padding:0;overflow:hidden}
+.ask-body{position:relative;flex:1 1 0;min-height:0;overflow:auto;display:grid;gap:var(--sp-3);align-content:start;padding:var(--card-pad)}
+.ask-foot{flex:none;display:grid;gap:var(--sp-2);padding:var(--sp-3) var(--card-pad) var(--card-pad);border-top:var(--bw) solid var(--c-border);background:var(--c-surface)}
+.ask-body>.quiz-footer{margin-top:0}
+
+.ask-log{display:grid;gap:var(--sp-5)}
+.ask-log:empty{display:none}
+.ask-turn{display:grid;gap:var(--sp-3)}
+.ask-who{display:block;color:var(--c-muted);font:var(--fw-medium) var(--fs-meta)/var(--lh-meta) var(--font-text)}
+.ask-q{display:grid;gap:var(--sp-1);padding:var(--sp-3) var(--sp-4);background:var(--c-raised);border-radius:var(--r-control)}
+.ask-q p{font-size:var(--fs-read);line-height:var(--lh-read);white-space:pre-line;overflow-wrap:anywhere}
+.ask-q img{width:128px;height:auto;border-radius:var(--r-chip);background:var(--c-stage)}
+.ask-a{display:grid;gap:var(--sp-3)}
+.ask-text{display:grid;gap:var(--sp-3)}
+.ask-text p{font-size:var(--fs-read);line-height:var(--lh-read);overflow-wrap:anywhere}
+.ask-none{font-size:var(--fs-read);line-height:var(--lh-read)}
+
+/* The number that ties a paragraph to the section it rests on. */
+.ask-cite{display:inline-grid;place-items:center;min-width:18px;height:18px;padding:0 var(--sp-1);margin-inline:2px;border-radius:var(--r-chip);
+  background:var(--c-text);color:var(--c-on-primary);font:var(--fw-medium) var(--fs-meta)/1 var(--font-text);font-variant-numeric:tabular-nums;vertical-align:2px}
+sup.ask-cite{vertical-align:3px}
+
+/* A part that is not from the course: set apart and named, never mixed with the cited parts. */
+.ask-beyond{display:grid;gap:var(--sp-2);padding:var(--sp-3) var(--sp-4);border:var(--bw) dashed var(--c-control);border-radius:var(--r-control)}
+.ask-beyond .chip{background:var(--c-warning-bg);color:var(--c-warning-ink)}
+.ask-check{display:grid;gap:var(--sp-1);padding:var(--sp-3) var(--sp-4);background:var(--c-ground);border-left:3px solid var(--c-text);
+  border-radius:0 var(--r-control) var(--r-control) 0}
+
+.ask-sources{display:grid;gap:var(--sp-2)}
+.ask-sources summary{display:flex;align-items:center;min-height:var(--control-h);font-weight:var(--fw-medium);cursor:pointer}
+.ask-sources summary::before{content:"";width:6px;height:6px;margin:0 var(--sp-3) 0 2px;border-right:1.5px solid currentColor;border-bottom:1.5px solid currentColor;transform:rotate(-45deg);flex:none}
+.ask-sources[open] summary::before{transform:rotate(45deg)}
+.ask-sources ol{display:grid;gap:var(--sp-4);padding:0;list-style:none}
+.ask-sources li{display:grid;gap:var(--sp-2)}
+/* A section's picture is a thumbnail here: enough to recognise the moment, small enough to leave room for its words. */
+.ask-source{display:flex;align-items:center;gap:var(--sp-3)}
+.ask-source .still{flex:none;width:104px;border-radius:var(--r-chip)}
+.ask-source p{display:grid;gap:2px;min-width:0}
+.ask-source b{font-weight:var(--fw-medium)}
+.ask-where{color:var(--c-muted);font-size:var(--fs-meta);line-height:var(--lh-meta);font-variant-numeric:tabular-nums}
+.ask-sources li>.text-link{display:inline-flex;align-items:center;gap:var(--sp-1);width:fit-content;min-height:var(--control-h)}
+.ask-hint{display:flex;gap:var(--sp-2);align-items:flex-start;padding:var(--sp-3) var(--sp-4);background:var(--c-warning-bg);color:var(--c-warning-ink);border-radius:var(--r-control)}
+.ask-hint .icon{flex:none;margin-top:2px}
+.ask-actions{display:flex;flex-wrap:wrap;align-items:center;gap:var(--sp-2) var(--sp-4)}
+.ask-actions .text-link{min-height:var(--control-h)}
+.ask-a>.quiz-footer{margin-top:0}
+
+.ask-starters{display:grid;gap:var(--sp-2)}
+.ask-starters:empty{display:none}
+.ask-starter{min-height:var(--control-h);padding:var(--sp-2) var(--sp-3);border:var(--bw) solid var(--c-control);border-radius:var(--r-control);
+  background:var(--c-surface);text-align:start;font-size:var(--fs-ui);line-height:var(--lh-ui);cursor:pointer}
+.ask-starter:hover{background:var(--c-raised)}
+
+.ask-form{display:grid;gap:var(--sp-2)}
+.ask-form textarea{display:block;width:100%;min-height:calc(var(--lh-read)*2 + var(--sp-4) + 2px);resize:none;overflow:auto;padding:var(--sp-2) var(--sp-3);
+  border:var(--bw) solid var(--c-control);border-radius:var(--r-control);background:var(--c-surface);color:var(--c-text);
+  font:var(--fw-regular) var(--fs-read)/var(--lh-read) var(--font-text)}
+.ask-form textarea:disabled{background:var(--c-ground)}
+.ask-tools{display:flex;flex-wrap:wrap;align-items:center;gap:var(--sp-2)}
+.ask-tools [data-ask-send]{margin-inline-start:auto}
+.ask-tool{display:inline-grid;place-items:center;width:var(--control-h);height:var(--control-h);border-radius:var(--r-control);
+  background:var(--c-raised);color:var(--c-text);cursor:pointer}
+.ask-tool:hover{background:var(--c-border)}
+.ask-tool[aria-pressed=true]{background:var(--c-primary);color:var(--c-on-primary)}
+.ask-tool:disabled,.ask-tools .button:disabled{opacity:.55;cursor:default}
+.ask-attached{display:flex;align-items:center;gap:var(--sp-3);padding:var(--sp-2);background:var(--c-ground);border-radius:var(--r-control)}
+.ask-attached[hidden]{display:none}
+.ask-attached img{width:72px;height:auto;border-radius:var(--r-chip);background:var(--c-stage)}
+.ask-attached span{flex:1;min-width:0}
+.ask-status:empty{display:none}
+.ask-wait{color:var(--c-muted)}
+
+/* Listen sits with the explanation's own actions. */
+.explanation-dialog [data-listen]{width:fit-content}
+
+/* Four tabs share the panel's width; a long label wraps instead of pushing the last one out. */
+.tabs button{min-width:0;overflow-wrap:anywhere}
+
+@media (max-width:1023px){
+  #pane-ask:not([hidden]){overflow:visible}
+  .ask-body{overflow:visible;flex:none}
+}
+.theatre #pane-ask:not([hidden]){overflow:visible}
+.theatre .ask-body{overflow:visible;flex:none}
+.ask-source b .ask-cite{margin-inline:0 var(--sp-2)}

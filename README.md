@@ -50,6 +50,27 @@ Out of the box every live class gets a placeholder link on a reserved `.example`
 - **Delete class** cancels the Zoom meeting too. If Zoom cannot be reached the class is still deleted and the teacher is told the meeting remains. Google has no call to delete a Meet link, so it keeps working.
 - Keep these values out of the project folder and out of Git. Orbit reads them from the environment on each call, keeps tokens in memory and writes none of them to the database or a log. Values that are only partly set refuse new classes on that provider.
 
+## Ask and voice
+
+*Ask* is the fourth tab beside every lesson. With no service connected it answers from the course's own words: the matching sections, quoted, with replay. Prepared explanations can still be listened to, because their 144 clips ship in `media/voice/`.
+
+With `SARVAM_API_KEY` in the environment, `./start.sh --live` connects the tutor and the voice:
+
+- A trainee types, speaks, attaches a picture or attaches the paused frame. The answer comes in English, Hindi or Roman Hindi to match the question.
+- A paragraph from the course cites a section and quotes it. The server finds the quote in that section before the page shows it. Anything else is labelled "Beyond the course".
+- *Listen* reads an answer aloud, a piece at a time. "Test me" sets one question and marks the reply.
+- The server keeps no question, picture or recording.
+
+| Option | Default | Meaning |
+| --- | --- | --- |
+| `--questions N` | 300 | Most answers, and most spoken questions, for this process. |
+| `--speech N` | 60000 | Most characters read aloud for this process. |
+| `--course-only` | off | The tutor may not add a paragraph of its own. |
+
+Each trainee is also limited to 15 questions, 20 spoken questions and 40 clips in any five minutes. Typed answers cost about ₹0.10 each on 29 Dec 2026 prices, and reading 700 characters aloud about ₹1.40. [What was built and measured](reports/chat-and-voice.md) · [pictures and a recording](reports/evidence/README.md#ask-and-voice-from-the-real-service).
+
+`python scripts/voice_pack.py` lists prepared explanations with no clip and costs nothing. Add `--make` to record them, which costs money. An explanation with formulas is read from its written spoken form in `content/spoken.json`. `--score` compares every clip's transcript with its words again, with no calls.
+
 ## Real lectures
 
 Two more courses use real lectures: **Laplace transforms** (six lectures from Dr.Gajendra Purohit’s [Laplace Transform 2.O](https://www.youtube.com/playlist?list=PLU6SqdYcYsfIWugLkTq1nMoU3rDDx7xpG) series, in Hindi) and **Essence of linear algebra** (six lectures from [3Blue1Brown](https://www.youtube.com/playlist?list=PLZHQObOWTQDPD3MizzM2xVFitgF8hE_ab)).
@@ -144,6 +165,7 @@ python3 -m evals.verify
 - [Research model](evals/challenger/config.json). For the additional compiled-model tests, `python3 evals/challenger/setup_lightfm.py` downloads the pinned LightFM source and builds it locally with a C compiler and Python headers. Tests that require this build skip when absent. The app does not import it.
 - [Browser checks](tests/ui.cjs). Install `npm install --prefix .local/tools playwright-core@1.56.1 @axe-core/playwright@4.11.0` once. Run `python3 tests/run_ui.py` with Chrome installed. Set `CHROME` to the browser executable outside the default Mac location. This launches an isolated, temporary offline instance. It writes screenshots and the accessibility report under `output/playwright`. The separate `tests/live_ui.cjs` requires an explicit live flag and can incur charges.
 - [Lecture checks](tests/test_lectures.py). `python3 -m evals.lectures.check` recomputes the lecture answer keys. `node tests/lecture_player.mjs` runs the player wrapper against a stand-in player with no network. `python3 tests/run_lectures_ui.py` drives the real embed in headless Chrome at desktop and phone widths, with YouTube reachable and then blocked, and plays the start of all twelve lectures. It needs a connection and writes screenshots to `.local/lectures-ui`. YouTube gives a headless browser only about the first minute of a video, so that run finishes a whole section against a stand-in player. `HEADED=1 python3 tests/run_lectures_ui.py real-section` runs the same section flow against YouTube itself in a normal Chrome window. The dated film evidence replays with `ORBIT_LECTURES=off`, which `evals.verify` and `evals.develop` set themselves.
+- [Ask and voice](tests/test_ask.py). The quote check, language detection, limits and routes run against a stand-in service on this machine. `python3 tests/run_ask_ui.py` drives the tab in Chrome with a fake microphone at desktop and phone widths, in both languages, connected and not. [The clip tests](tests/test_voice_pack.py) check that all 144 prepared explanations have a clip named by their words, and that each formula explanation has a written spoken form. `python3 -m evals.ask.run --voice` puts 58 fixed questions to the real service and `python3 -m evals.ask.evidence` retakes the pictures. Both need the key and cost about ₹10 and ₹4.
 - [Teacher browser checks](tests/teacher_ui.cjs) and [lecture browser checks](tests/lecture_ui.cjs). Run `python3 tests/run_teacher_ui.py` and `python3 tests/run_lecture_ui.py` (the second needs FFmpeg to make a test video). All three browser runners accept `ORBIT_TIMEOUT=20000` when the machine is busy.
 - [Meeting providers](tests/test_meetings.py). A local stand-in plays Zoom and Google Meet: the exact token and create requests, token reuse, refused credentials, timeouts, oversized and malformed replies, links on the wrong host, cancelling, paged attendance and a database saved before real meetings existed. The teacher and learner browser checks switch the same stand-in on and off. No test reaches a real provider.
 - [Class simulation](tests/test_classroom.py). Ten simulated classmates are checked from the teacher's side: every card must show the numbers that student's own page shows, and the topic table must add up from the students' answers. Then two scripted students and a scripted teacher act in a random order through the HTTP API. After every step the test checks that no question was served or credited unless the teacher had approved it as it stood.

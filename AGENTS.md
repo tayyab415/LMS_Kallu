@@ -2,7 +2,9 @@
 
 Tayyab is building a narrow, polished MVP alone for a client pitch. Show what the product does and keep implementation details internal.
 
-**The entire client brief is "AI-based LMS".** Tayyab confirmed this on 18 Dec 2026. This supersedes the earlier account of a lost specification. The Indian government context comes from project discussions. The buyer's identity, users, workflows and procurement process remain open.
+**The client brief, in the client's words (Tayyab, 29 Dec 2026):** "AI powered Learning Management Application to manage Training sessions with features like Multi-modal Chat, Voice explanations, archival of class & study material and 3rd Party integrations. Annual Subscription model."
+
+This replaces the earlier one-line brief ("AI-based LMS", confirmed with Nikunj on 18 Dec 2026) and the still earlier account of a lost specification. The Indian government context comes from project discussions. The buyer's identity, users, workflows and procurement process remain open. [PROGRESS.md](PROGRESS.md) tracks each of the five named items against what the app does.
 
 Read next:
 - [PROGRESS.md](PROGRESS.md): status, decisions and open questions. Read it at the start of every session; update it before you stop.
@@ -16,6 +18,8 @@ The design reflects assumptions about the project. Its bill of quantities, inclu
 Read [audit/00-summary.md](audit/00-summary.md) before proposing any architecture, model or plan. The audit evaluates that design. The competitor study explores one possible market. Neither tells us what this client wants. The internal explainer also predates the clarification.
 
 ## Product direction is open
+
+**Audience: adult trainees and their trainers.** Tayyab, 29 Dec 2026: "dont be shallow" and "this isnt for 5yo kids". Anything a trainee or trainer reads or hears is written for a professional adult: full reasoning, worked steps, the course's own terms, no talking down. Build the complete version of a feature and state what is missing.
 
 First identify who uses the LMS, what they do today and what they want to improve. Compare ideas by the outcome a user can demonstrate. Use the market as a benchmark and build in weeks.
 

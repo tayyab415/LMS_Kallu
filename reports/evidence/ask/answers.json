@@ -1,0 +1,58 @@
+{
+ "pieces": 1,
+ "said": [
+  {
+   "label": "film",
+   "question": "Why does the Moon look different across the month, if the Sun always lights half of it?",
+   "seconds": 3.3,
+   "answer": "Tutor\n\nThe Moon looks different because its orbit around Earth changes the angle from which we view the sunlit half. \nsource 1\n1\n\nWhile the Sun consistently illuminates one half of the Moon, the portion of that bright side facing Earth varies. This results in the visible bright area growing from a sliver to almost a full circle. \nsource 1\n1\n\nSections cited\n\n1Our changing view\n0:10 to 0:20\n\nAs the Moon orbits Earth, we see the sunlit half from different angles.\nThe visible bright area grows from a sliver to almost a full circle.\nReplay from 0:10\nListen\nGo deeper\nWorked example\nTest me\n\nWritten by AI. The quotes are checked against the course. The wording around them is not."
+  },
+  {
+   "label": "test me",
+   "question": "You\n\nTest me on that with one question that needs reasoning, not recall.",
+   "answer": "Tutor\nYour turn\n\nIf the Moon is currently a thin crescent and is waxing, what will happen to the visible bright area over the next few nights?\n\nListen\nGo deeper\nWorked example\n\nWritten by AI. The quotes are checked against the course. The wording around them is not."
+  },
+  {
+   "label": "marked",
+   "question": "The Moon shrinks because Earth's shadow covers part of it.",
+   "seconds": 2.8,
+   "answer": "Tutor\n\nThat is incorrect. The Moon appears to shrink because of the angle from which we view the sunlit half, not because of Earth's shadow. \nsource 1\n1\n\nThe Sun always lights half of the Moon. The changing shape occurs because the portion of that bright side facing Earth varies as the Moon orbits. \nsource 2\n2\n\nEarth's shadow only covers the Moon during a lunar eclipse, which is a specific event rather than the cause of the monthly phases. \nsource 3\n3\n\nSections cited\n\n1Our changing view\n0:10 to 0:20\n\nAs the Moon orbits Earth, we see the sunlit half from different angles.\nReplay from 0:10\n\n2A sunlit sphere\n0:00 to 0:10\n\nExcept during an eclipse, the Sun lights half of it.\nReplay from 0:00\n\n3A lunar eclipse\nWhen shadows line up · 0:11 to 0:19\n\nWhen Earth sits between the Sun and Moon, the full Moon can travel through Earth's shadow.\nOpen in When shadows line up\nListen\nGo deeper\nWorked example\nTest me\n\nWritten by AI. The quotes are checked against the course. The wording around them is not."
+  },
+  {
+   "label": "worked",
+   "question": "Compute L{e^(-3t) cos 2t} and show each step.",
+   "seconds": 4.1,
+   "answer": "Tutor\n\nL{e^(-3t) cos 2t} = (s+3)/((s+3)^2 + 4) \nsource 1\n1\n\nFirst, find the transform of the function without the exponential. For f(t) = cos 2t, the transform is F(s) = s/(s^2 + 4). \nsource 2\n2\n\nNext, apply the first shifting rule for the factor e^(-3t). This requires replacing every s in F(s) with s + 3. \nsource 1\n1\n\nBeyond the course\n\nSubstituting s + 3 into the numerator and denominator of s/(s^2 + 4) gives the final result: (s+3)/((s+3)^2 + 4).\n\nSections cited\n\n1Multiplying by e^(at) shifts s\n0:35 to 2:22\n\nReplace s by s − a everywhere it appears, in the numerator as well as the denominator.\nWith e^(−at), s becomes s + a.\nReplay from 0:35\n\n2Standard results for powers, exponentials, sine and cosine\nThe transform and its standard results · 2:56 to 10:25\n\nL{cos at} = s/(s²+a²)\nOpen in The transform and its standard results\nListen\nGo deeper\nWorked example\nTest me\n\nWritten by AI. The quotes are checked against the course. Parts marked “Beyond the course” come from the AI's general knowledge and are not checked."
+  },
+  {
+   "label": "picture",
+   "question": "Here is my working. Is it right?",
+   "seconds": 3.4,
+   "answer": "Tutor\n\nThe working is wrong. The shift is s -> s - 3, not s -> s + 3, so the answer is 4!/(s-3)^5. \nsource 1\n1\n\nThe first line L{t^4} = 4!/s^5 is correct. However, the second line 'shift: s -> s + 3' is where the error occurs. Because the exponential is e^(3t), the value of a is 3, which requires replacing s with s - 3. \nsource 1\n1\n\nA shift of s + a is only used when the exponential has a negative exponent, e^(-at). \nsource 1\n1\n\nSections cited\n\n1Multiplying by e^(at) shifts s\n0:35 to 2:22\n\nFirst shifting rule: if L{f(t)} = F(s), then L{e^(at) f(t)} = F(s−a).\nReplace s by s − a everywhere it appears, in the numerator as well as the denominator.\nWith e^(−at), s becomes s + a.\nReplay from 0:35\nListen\nGo deeper\nWorked example\nTest me\n\nWritten by AI. The quotes are checked against the course. The wording around them is not."
+  },
+  {
+   "label": "roman hindi",
+   "question": "First shifting rule kya kehta hai? Ek example ke saath samjhao.",
+   "seconds": 3.9,
+   "answer": "Tutor\n\nFirst shifting rule kehta hai ki agar L{f(t)} = F(s) hai, toh L{e^(at) f(t)} = F(s-a). Iska matlab hai ki jahan bhi F(s) mein s aata hai, use s - a se replace kar dena chahiye, chahe woh numerator mein ho ya denominator mein. \nsource 1\n1\n\nAgar exponential factor e^(-at) hai, toh s ko s + a se replace kiya jata hai. \nsource 1\n1\n\nExample: L{e^(3t) t^4} nikalne ke liye, pehle L{t^4} ka transform dekhte hain, jo 4!/s^5 hai. Ab e^(3t) ki wajah se s ko s - 3 se replace karne par result 4!/(s-3)^5 aata hai. \nsource 1\n1\n\nSections cited\n\n1Multiplying by e^(at) shifts s\n0:35 to 2:22\n\nFirst shifting rule: if L{f(t)} = F(s), then L{e^(at) f(t)} = F(s−a).\nWith e^(−at), s becomes s + a.\nL{e^(3t) t⁴} = 4!/(s−3)⁵.\nReplay from 0:35\nListen\nGo deeper\nWorked example\nTest me\n\nWritten by AI. The quotes are checked against the course. The wording around them is not."
+  },
+  {
+   "label": "outside",
+   "question": "Who won the 2011 cricket world cup?",
+   "seconds": 1.4,
+   "answer": "From the course\n\nThat is outside this course, so the tutor has not answered it."
+  },
+  {
+   "label": "09-hindi",
+   "question": "चाँद का आकार हर रात बदलता हुआ क्यों दिखता है?",
+   "seconds": 1.3,
+   "answer": "ट्यूटर\n\nचाँद का आकार इसलिए बदलता हुआ दिखता है क्योंकि जैसे-जैसे चाँद पृथ्वी का चक्कर लगाता है, हम उसके सूरज से रोशन आधे हिस्से को अलग-अलग कोणों से देखते हैं। \nस्रोत 1\n1\n\nसूरज हमेशा चाँद के आधे हिस्से को रोशन रखता है। हमारी स्थिति बदलने के कारण हमें कभी उस रोशन हिस्से का छोटा भाग (पतली फाँक) दिखता है और कभी ज़्यादा भाग। \nस्रोत 2\n2\n\nजिन भागों का हवाला दिया गया\n\n1हमारी बदलती नज़र\n0:10 से 0:20 तक\n\nजैसे-जैसे चाँद पृथ्वी का चक्कर लगाता है, हम उसके सूरज से रोशन आधे हिस्से को अलग-अलग कोणों से देखते हैं।\n0:10 से दोबारा चलाएँ\n\n2सूरज से रोशन गोला\n0:00 से 0:10 तक\n\nग्रहण के समय को छोड़कर, सूरज इसके आधे हिस्से को रोशन करता है।\n0:00 से दोबारा चलाएँ\nसुनें\nऔर गहराई से\nहल किया हुआ उदाहरण\nमुझे परखें\n\nAI ने लिखा है। उद्धरण कोर्स से मिलाकर जाँचे गए हैं। उनके आसपास के शब्द नहीं जाँचे गए।"
+  },
+  {
+   "label": "10-hindi-phone",
+   "question": "चाँद का आकार हर रात बदलता हुआ क्यों दिखता है?",
+   "seconds": 1.3,
+   "answer": "ट्यूटर\n\nचाँद का आकार इसलिए बदलता हुआ दिखता है क्योंकि जैसे-जैसे चाँद पृथ्वी का चक्कर लगाता है, हम उसके सूरज से रोशन आधे हिस्से को अलग-अलग कोणों से देखते हैं। \nस्रोत 1\n1\n\nसूरज हमेशा चाँद के आधे हिस्से को रोशन रखता है। हमारी स्थिति बदलने के कारण हमें कभी उस रोशन हिस्से का छोटा भाग (पतली फाँक) दिखता है और कभी ज़्यादा भाग। \nस्रोत 2\n2\n\nजिन भागों का हवाला दिया गया\n\n1हमारी बदलती नज़र\n0:10 से 0:20 तक\n\nजैसे-जैसे चाँद पृथ्वी का चक्कर लगाता है, हम उसके सूरज से रोशन आधे हिस्से को अलग-अलग कोणों से देखते हैं।\n0:10 से दोबारा चलाएँ\n\n2सूरज से रोशन गोला\n0:00 से 0:10 तक\n\nग्रहण के समय को छोड़कर, सूरज इसके आधे हिस्से को रोशन करता है।\n0:00 से दोबारा चलाएँ\nसुनें\nऔर गहराई से\nहल किया हुआ उदाहरण\nमुझे परखें\n\nAI ने लिखा है। उद्धरण कोर्स से मिलाकर जाँचे गए हैं। उनके आसपास के शब्द नहीं जाँचे गए।"
+  }
+ ]
+}

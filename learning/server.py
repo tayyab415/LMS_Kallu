@@ -2,7 +2,11 @@
 from __future__ import annotations
 
 import argparse
+import base64
+import binascii
+from collections import deque
 import hashlib
+import hmac
 import json
 import logging
 import re
@@ -15,7 +19,8 @@ from pathlib import Path
 
 from flask import Flask, g, jsonify, request, send_file, send_from_directory
 
-from . import clips, learner, live, materials, mockclass, practice, provider, review as reviews, teacher, tutor
+from . import (ask, clips, learner, live, materials, mockclass, practice, provider, review as reviews, speech,
+               teacher, tutor, voice)
 from .gloss import Search as Library, gloss
 from .lectures import load as load_lectures
 from .materials import BANK, LATER, RECHECKS
@@ -65,6 +70,44 @@ def still(lesson, topic, cache, src):
     return f"/clips/{key}.jpg"
 
 
+def paused(src, at, cache):
+    """The frame a learner paused on, as JPEG bytes, cached to the half second."""
+    at = round(at * 2) / 2
+    stat = src.stat()
+    key = hashlib.sha256(repr(("paused", src.name, stat.st_size, stat.st_mtime_ns, at)).encode()).hexdigest()
+    dest = cache / (key + ".jpg")
+    if not dest.exists():
+        cache.mkdir(parents=True, exist_ok=True)
+        with tempfile.TemporaryDirectory(dir=cache) as temp:
+            output = Path(temp) / "paused.jpg"
+            subprocess.run(["ffmpeg", "-v", "error", "-nostdin", "-ss", str(at), "-i", str(src), "-frames:v", "1",
+                            "-vf", "scale=960:-2", "-q:v", "5", str(output)],
+                           capture_output=True, check=True, timeout=20)
+            output.replace(dest)
+    return dest.read_bytes()
+
+
+class Pace:
+    """How often one learner may call an outside service: a count within a stretch of seconds."""
+
+    def __init__(self, clock, count, seconds):
+        self.clock, self.count, self.seconds, self.seen = clock, count, seconds, {}
+
+    def wait(self, who):
+        """0 and the call is counted, or the whole seconds until the next one is allowed."""
+        now = self.clock()
+        if len(self.seen) > 4096:
+            # Forget learners with nothing recent, so the table cannot grow without end.
+            self.seen = {k: v for k, v in self.seen.items() if v and now - v[-1] < self.seconds}
+        times = self.seen.setdefault(who, deque())
+        while times and now - times[0] >= self.seconds:
+            times.popleft()
+        if len(times) >= self.count:
+            return max(1, int(self.seconds - (now - times[0])) + 1)
+        times.append(now)
+        return 0
+
+
 def item_for(lesson, at, topic, kind, engine, *, another):
     fallback = BANK.get(f"{lesson['id']}.{topic}.{kind}")
     if engine:
@@ -98,10 +141,14 @@ def warm(finder, pack=None):
 
 
 def create_app(storage=None, engine=None, *, clock=time.time, finder=None, teacher_code=None,
-               lectures=None, classmates=0):
+               lectures=None, classmates=0, speaker=None, beyond=True):
     """lectures is an optional learning.lectures.Pack. Its courses exist for this app only.
 
     classmates adds that many simulated students to the teacher's class view.
+    speaker is an optional speech.Sarvam: it answers questions in Ask, turns a spoken
+    question into words and reads answers and explanations aloud. Without it Ask answers
+    from the course's own words and only the shipped explanation clips can be played.
+    beyond=False keeps the tutor to the course material: it may not add a paragraph of its own.
     """
     library = lectures.courses if lectures else []
     # This app's catalogue: the shared one plus its own lecture courses.
@@ -114,7 +161,50 @@ def create_app(storage=None, engine=None, *, clock=time.time, finder=None, teach
     records = Records(folder)
     app.extensions["records"] = records
     cache = folder / "clips"
+    voices = folder / "voice"
     search = Library() if finder is None else finder
+    # Signs the words this server offers to read aloud, so the speech service reads nothing else.
+    seal = secrets.token_bytes(32)
+    asking, hearing, saying = Pace(clock, 15, 300), Pace(clock, 20, 300), Pace(clock, 40, 300)
+
+    def sealed(text, lang):
+        return hmac.new(seal, f"{lang}\0{text}".encode(), hashlib.sha256).hexdigest()
+
+    def aloud(text, lang):
+        """What the page needs to play these words, or None when they cannot be read aloud.
+
+        src lists clips that already exist, one for each piece of the text. Otherwise the page
+        asks for each piece with the words and this server's signature on them.
+        """
+        if not text or lang not in speech.Sarvam.VOICES or len(text) > voice.LONGEST:
+            return None
+        parts = voice.pieces(text)
+        made = [voice.ready(part, lang, voices) for part in parts]
+        if parts and all(made):
+            return dict(src=[f"/voice/{key}.mp3" for key in made], pieces=len(parts))
+        if speaker is None or not parts:
+            return None
+        return dict(text=text, lang=lang, token=sealed(text, lang), pieces=len(parts))
+
+    def paced(pace, code):
+        wait = pace.wait(g.token)
+        if wait:
+            err = InputError("You have asked a lot in a short time. Try again in a moment.", code, 429)
+            err.extra = dict(wait=wait)
+            raise err
+
+    def outside(call, *args):
+        """One call to the outside service, with its failures in the learner's terms."""
+        try:
+            return call(*args)
+        except provider.ModelError as err:
+            logging.getLogger(__name__).warning("Outside service: %s", err)
+            reason = getattr(err, "reason", "down")
+            if reason == "limit":
+                raise InputError("This server has used up its AI allowance. Ask your teacher.", "ask_limit", 503) from None
+            if reason == "busy":
+                raise InputError("The service is busy. Try again in a moment.", "ask_busy", 503) from None
+            raise InputError("The service did not answer. Try again.", "ask_down", 503) from None
 
     def row(base, persona):
         return base if persona == "asha" else f"{base}~{persona}"
@@ -155,6 +245,8 @@ def create_app(storage=None, engine=None, *, clock=time.time, finder=None, teach
         view = learner.dashboard(data,clock(),lambda lid,topic:content.single(lid,topic,decided))
         view["shown"] = marker(g.token, data)
         view["sessions"] = sessions([c["id"] for c in view["courses"] if c["enrolled"]])
+        # What Ask can do on this server: answers written by a model, and spoken questions and answers.
+        view["ask"] = dict(ai=speaker is not None, voice=speaker is not None, beyond=bool(beyond))
         base = g.token.split("~")[0]
         for p in view["personas"]:
             # Which of the two this page is, also after "Start fresh" has taken the sample away.
@@ -181,6 +273,9 @@ def create_app(storage=None, engine=None, *, clock=time.time, finder=None, teach
         if re.fullmatch(r"/api/teacher/sessions/[^/]+/attendance", request.path):
             # An attendance export is the one upload larger than a form.
             request.max_content_length = 262144
+        if request.path in ("/api/ask", "/api/listen"):
+            # A question may carry a picture, and a spoken one is a short recording.
+            request.max_content_length = 1_100_000
         origin = request.headers.get("Origin")
         if (request.headers.get("Sec-Fetch-Site") == "cross-site" and request.method != "GET"
                 or origin and origin != request.host_url.rstrip("/")):
@@ -218,7 +313,7 @@ def create_app(storage=None, engine=None, *, clock=time.time, finder=None, teach
             "style-src 'self' 'unsafe-inline'; img-src 'self' data:; media-src 'self'; "
             "script-src 'self' https://www.youtube.com/iframe_api https://www.youtube.com/s/player/; "
             "frame-src https://www.youtube-nocookie.com")
-        if request.path.startswith(("/api/", "/clips/")):
+        if request.path.startswith(("/api/", "/clips/", "/voice/")):
             response.headers["Cache-Control"] = "private, no-store"
         return response
 
@@ -273,6 +368,13 @@ def create_app(storage=None, engine=None, *, clock=time.time, finder=None, teach
             return "", 404
         return send_from_directory(cache, f"{key}.{extension}", conditional=True,
                                    mimetype="video/mp4" if extension == "mp4" else "image/jpeg")
+
+    @app.get("/voice/<key>.mp3")
+    def spoken_clip(key):
+        path = voice.find(key, voices)
+        if path is None:
+            return "", 404
+        return send_file(path, conditional=True, mimetype="audio/mpeg")
 
     @app.get("/api/state")
     def state():
@@ -581,6 +683,7 @@ def create_app(storage=None, engine=None, *, clock=time.time, finder=None, teach
                 pass
             return jsonify(**common, end=chapter["end"], visual=chapter["visual"], image=image,
                            steps=item["steps"], quote=item["quote"], video=video,
+                           voice=aloud(voice.narration(chapter["title"], item["steps"]), item.get("lang", "en")),
                            lang=item.get("lang","en"), edited=item.get("edited",False),
                            fallback=fresh and not live)
         variant = 0
@@ -599,6 +702,155 @@ def create_app(storage=None, engine=None, *, clock=time.time, finder=None, teach
             counts = not fresh and variant not in learner.variants_seen(data,lid,topic)
             q=issue(data,lid,item,variant,counts,fallback=fresh and not live,**timed(data),**served)
         return jsonify(**common,**q,followUp=bool(variant),single=single)
+
+    @app.post("/api/ask")
+    def ask_course():
+        """One message to the tutor, asked beside an open lesson and answered from its whole course.
+
+        The message, the picture and the earlier exchanges are used for this answer and then
+        dropped: they are not saved, logged or put in a clip's name.
+        """
+        params = body()
+        lesson = find(LESSONS, params.get("lesson"))
+        lid = lesson["id"]
+        at, question, frame, sent = params.get("at"), params.get("q"), params.get("frame", False), params.get("picture")
+        require(learner.numeric(at) and 0 <= at <= learner.length(lesson)+.5 and type(frame) is bool
+                and not (frame and sent is not None))
+        require(type(question) is str and 2 <= len(question.strip()) and len(question) <= ask.QUESTION
+                and all(ch.isprintable() or ch.isspace() or ch in "\u200c\u200d" for ch in question),
+                "Ask in a sentence or two.", "ask_input")
+        question = "\n".join(" ".join(line.split()) for line in question.strip().splitlines() if line.strip())
+        try:
+            before = ask.earlier(params.get("earlier"))
+        except ValueError:
+            require(False)
+        data = records.get(g.token)
+        course = COURSES[PARENT[lid]]
+        require(data and course["id"] in data["enrolled"])
+        # Counted before the frame is cut, the picture decoded or the lecture searched:
+        # a learner over the limit costs this server no more than the checks above.
+        paced(asking, "ask_wait")
+        foreign, lecture = learner.external(lesson), lid not in learner.LESSONS
+        picture, kind = None, None
+        if frame or sent is not None:
+            require(speaker is not None, "Pictures need the AI service, which is not connected here.", "ask_picture_off")
+            if frame:
+                require(not foreign, "This lecture plays from YouTube, so Orbit has no picture of it.", "ask_no_frame")
+                try:
+                    picture, kind = paused(lectures.file(lid, lesson["media"]) if lecture
+                                           else ROOT / "media" / (lid + ".mp4"), min(at, learner.length(lesson)), cache), "frame"
+                except (OSError, subprocess.SubprocessError, AttributeError):
+                    require(False, "The picture of this moment could not be read. Ask without it.", "ask_no_frame")
+            else:
+                try:
+                    picture, kind = ask.picture(sent), "own"
+                except ValueError:
+                    require(False, "That picture could not be read. Use a JPEG or PNG photo.", "ask_picture")
+        lang = language(data)
+        # The whole course, lesson by lesson, in the words this learner reads it in.
+        sources, shown = [], {}
+        for l in course["lessons"]:
+            shown[l["id"]] = text = materials.lesson_text(l, lang)
+            for i, ch in enumerate(text["chapters"]):
+                sources.append(ask.source(len(sources) + 1, l["id"], text["title"], i, ch["title"],
+                                          ch["start"], ch["end"], ch["text"], ch.get("visual", "")))
+        english = gloss(question) or ""
+        if lecture and not foreign:
+            # A long lecture's sections are summaries. Its own captions are quotable too.
+            try:
+                for h in lectures.search(lid, english or question, until=learner.length(lesson), k=4):
+                    topic = next(i for i, ch in enumerate(lesson["chapters"])
+                                 if h["start"] < ch["end"] or ch is lesson["chapters"][-1])
+                    sources.append(ask.source(len(sources) + 1, lid, shown[lid]["title"], topic,
+                                              shown[lid]["chapters"][topic]["title"], h["start"], h["end"], h["text"]))
+            except Exception as exc:
+                logging.getLogger(__name__).warning("Lecture search unavailable (%s)", type(exc).__name__)
+        current = next((ch for ch in shown[lid]["chapters"] if at < ch["end"]), shown[lid]["chapters"][-1])
+        place = (f'The learner has the lesson "{shown[lid]["title"]}" open, paused at {ask.clock(at)}, '
+                 f'in the section "{current["title"]}".')
+        answer, receipt = outside(lambda: ask.reply(
+            speaker, course["title"], sources, question, here=lid, place=place, before=before, image=picture, kind=kind, extra=english,
+            beyond=beyond))
+        logging.getLogger(__name__).info("Ask: %s", {k: v for k, v in receipt.items() if k != "model"})
+        hinted = []
+        cited = {(s["lesson"], s["topic"]) for s in answer["sources"]}
+        if cited and any(key in cited for key in reviews.schedule(data, clock())):
+            # Help on a topic whose review is due is the same help as opening that review's hint.
+            with edit() as data:
+                for key in sorted(cited & set(reviews.schedule(data, clock()))):
+                    data.setdefault("hints", {})[reviews.topic_id(*key)] = True
+                    hinted.append(shown[key[0]]["chapters"][key[1]]["title"])
+        stills = {}
+        for s in answer["sources"][:3]:
+            source_lesson = LESSONS[s["lesson"]]
+            if learner.external(source_lesson):
+                continue
+            try:
+                stills[s["n"]] = still(source_lesson, s["topic"], cache,
+                                       lectures.file(s["lesson"], source_lesson["media"]) if s["lesson"] not in learner.LESSONS
+                                       else ROOT / "media" / (s["lesson"] + ".mp4"))
+            except (OSError, subprocess.SubprocessError, AttributeError):
+                pass
+        said = "\n".join([p["text"] for p in answer["parts"]] + ([answer["check"]] if answer["check"] else []))
+        tongue = voice.spoken(answer["language"]) if answer["mode"] == "ai" else None
+        return jsonify(mode=answer["mode"], why=answer["why"], lang=answer["language"] or lang,
+                       parts=answer["parts"], check=answer["check"],
+                       sources=[dict(n=s["n"], lesson=s["lesson"], name=s["name"], here=s["lesson"] == lid,
+                                     topic=s["topic"], title=s["title"], start=s["start"], end=s["end"],
+                                     image=stills.get(s["n"]),
+                                     visual=shown[s["lesson"]]["chapters"][s["topic"]].get("visual", ""))
+                                for s in answer["sources"]],
+                       hinted=hinted, voice=aloud(said, tongue) if tongue else None)
+
+    @app.post("/api/listen")
+    def listen():
+        """A spoken question as words, for the learner to read and send. The recording is not kept."""
+        params = body()
+        require(speaker is not None, "Voice is not connected on this server.", "voice_off", 404)
+        sound, kind = params.get("audio"), params.get("type")
+        kind = kind.split(";")[0].strip().lower() if type(kind) is str else ""
+        require(kind in ("audio/webm", "audio/ogg", "audio/mp4", "audio/wav", "audio/mpeg")
+                and type(sound) is str and 0 < len(sound) <= 1_000_000,
+                "That recording could not be read. Try again.", "voice_input")
+        try:
+            raw = base64.b64decode(sound, validate=True)
+        except (binascii.Error, ValueError):
+            require(False, "That recording could not be read. Try again.", "voice_input")
+        require(records.get(g.token) is not None)
+        paced(hearing, "ask_wait")
+        heard, tongue = outside(speaker.hear, raw, kind)
+        heard = " ".join(heard.split())[:ask.QUESTION]
+        require(len(heard) >= 2, "No words were heard. Try again, a little closer to the microphone.", "voice_unclear", 422)
+        return jsonify(text=heard, lang=tongue)
+
+    @app.post("/api/speak")
+    def speak():
+        """Reads aloud words this server offered, and no others: the page sends them back signed.
+
+        A long text is read a piece at a time. The page names the piece it wants next.
+        """
+        params = body()
+        text, tongue, token, piece = params.get("text"), params.get("lang"), params.get("token"), params.get("piece", 0)
+        require(type(text) is str and type(tongue) is str and type(token) is str and len(token) == 64
+                and tongue in speech.Sarvam.VOICES
+                and hmac.compare_digest(token.encode(), sealed(text, tongue).encode()),
+                "That can no longer be read aloud. Ask again.", "voice_closed")
+        parts = voice.pieces(text)
+        require(type(piece) is int and 0 <= piece < len(parts))
+        require(speaker is not None, "Voice is not connected on this server.", "voice_off", 404)
+        require(records.get(g.token) is not None)
+        words = parts[piece]
+        key = voice.name(words, tongue)
+        # Two requests for the same words, from two tabs, are made once: the second waits and finds the clip.
+        with voice.making(key):
+            made = voice.ready(words, tongue, voices)
+            if not made:
+                paced(saying, "ask_wait")
+                # A formula is put into words first. The clip is kept under the words on the page.
+                said = outside(ask.spoken, speaker, words)
+                require(said and len(said) <= 2400, "This answer cannot be read aloud. Read it on the page.", "voice_unreadable", 422)
+                made = outside(voice.clip, speaker, said, tongue, voices, key)
+        return jsonify(src=f"/voice/{made}.mp3", pieces=len(parts))
 
     @app.post("/api/later")
     def later():
@@ -731,6 +983,12 @@ def main():
     p.add_argument("--no-lectures", action="store_true",
                    help="Leave out the local lecture library in .local/lectures.")
     p.add_argument("--limit", type=int, default=40, help="Maximum model requests for this server process.")
+    p.add_argument("--questions", type=int, default=300,
+                   help="With --live and SARVAM_API_KEY: maximum Ask answers, and spoken questions, for this process.")
+    p.add_argument("--course-only", action="store_true",
+                   help="Keep the tutor to the course material. It may not add explanation of its own.")
+    p.add_argument("--speech", type=int, default=60000,
+                   help="With --live and SARVAM_API_KEY: maximum characters read aloud for this process.")
     args = p.parse_args()
     engine = None
     if args.live and args.limit > 0:
@@ -738,11 +996,20 @@ def main():
             engine = provider.Luna(provider.credential(opencode=args.opencode), limit=args.limit, timeout=18)
         except provider.ModelError:
             print("No API key available. Using the prepared study set.")
+    speaker = None
+    if args.live and args.questions > 0:
+        try:
+            speaker = speech.Sarvam(speech.credential(), questions=args.questions, clips=args.questions,
+                                      characters=args.speech)
+        except provider.ModelError:
+            print("No SARVAM_API_KEY. Ask answers from the lesson text, and only the prepared clips play.")
     finder = Library()
     code = args.teacher_code or teacher.new_code()
     pack = None if args.no_lectures else load_lectures(ROOT / ".local" / "lectures")
     app = create_app(args.storage, engine, finder=finder, teacher_code=code, lectures=pack,
-                     classmates=args.classmates)
+                     classmates=args.classmates, speaker=speaker, beyond=not args.course_only)
+    if speaker:
+        print(f"Ask and voice: connected ({args.questions} answers, {args.speech} spoken characters)")
     if pack:
         print(f"Lecture library: {sum(len(c['lessons']) for c in pack.courses)} lectures")
     print(f"Teacher view: http://127.0.0.1:{args.port}/teacher  (code {code})")

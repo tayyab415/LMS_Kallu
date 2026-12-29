@@ -82,6 +82,9 @@ const paths = {
   user:'M3 21a9 8 0 0 1 18 0M16 7a4 4 0 1 1-8 0 4 4 0 1 1 8 0Z',
   warning:'M12 8v5m0 4h.01M12 2 1 21h22Z',
   info:'M2 12a10 10 0 1 1 20 0 10 10 0 1 1-20 0Zm10-1v6m0-10h.01',
+  mic:'M12 2a3 3 0 0 0-3 3v6a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3ZM5 11a7 7 0 0 0 14 0m-7 7v4',
+  image:'M3 5h18v14H3Zm0 11 5-5 4 4 3-3 6 5M16 9.5h.01',
+  stop:'M6 6h12v12H6Z',
 }
 export function icon(name, size=20) {
   const solid = ['play','pause','next'].includes(name)

@@ -3,6 +3,8 @@ import { $, $$, api, busy, chip, escape as e, findLesson, icon, lessonStatus,
 import { bindControls, shortcuts, stageHTML } from './controls.js'
 import { LectureVideo, watchUrl } from './youtube.js'
 import { lang, t, tn } from './i18n.js'
+import { mountAsk } from './ask.js'
+import { listener } from './voice.js'
 
 const narrow = () => matchMedia('(max-width: 1023px)').matches
 const range = ch => t('common.range',{from:time(ch.start),to:time(ch.end)})
@@ -14,6 +16,7 @@ const foreign = (item, external) => item.lang==='en' && lang()!=='en' ? `<p clas
 const outside = (href, label, size=14) => `<a class="text-link" target="_blank" rel="noopener" href="${e(href)}">${label} ${icon('arrowUp',size)}</a>`
 // The server accepts this many played stretches in one save.
 const BATCH = 100
+const TABS = ['map','transcript','practice','ask']
 
 function layout(course,lesson) {
   const lecture=course.kind==='lecture'
@@ -44,7 +47,7 @@ function layout(course,lesson) {
     </article>
     <aside class="side panel" aria-label="${t('player.tools')}">
       <div class="tabs" role="tablist" aria-label="${t('player.tabs')}">
-        ${['map','transcript','practice'].map(tab=>
+        ${TABS.map(tab=>
           `<button role="tab" id="tab-${tab}" aria-selected="${tab==='map'}" tabindex="${tab==='map'?0:-1}"
             aria-controls="pane-${tab}" data-tab="${tab}">${t(external && tab==='transcript'?'youtube.sections':'player.tab.'+tab)}</button>`).join('')}
       </div>
@@ -62,6 +65,7 @@ function layout(course,lesson) {
             <time>${time(ch.start)}</time><b>${e(ch.title)}</b><span>${e(ch.text)}</span></button></li>`).join('')}</ol>
       </section>
       <section class="tab-panel" role="tabpanel" id="pane-practice" aria-labelledby="tab-practice" hidden></section>
+      <section class="tab-panel" role="tabpanel" id="pane-ask" aria-labelledby="tab-ask" hidden></section>
     </aside></div>`
 }
 
@@ -110,6 +114,9 @@ export function mountPlayer(root,state,id,autoplay,updateState,section=null,star
   let practice='', ticket=0, at=0, lastRank='', drawKey='', lastStatus='', draft=null
   // The explanation on screen, and the answered question it was opened from.
   let shown=null, resume=null
+  // The one voice clip that can play, and the tutor panel once it is mounted.
+  const speaker=listener(signal)
+  let asking=null
   root.innerHTML=layout(course,lesson)
   const video=external?new LectureVideo($('#film',root),{video:external.video,length,title:lesson.title}):$('#film',root)
   const practicePanel=$('#pane-practice',root)
@@ -301,6 +308,7 @@ export function mountPlayer(root,state,id,autoplay,updateState,section=null,star
   function updateTime(sec) {
     // With no working embed there is no pause point. Practice reaches as far as the finished sections.
     at=unavailable?reachedEnd():sec
+    asking?.update()
     if(lines)follow(sec)
     const count=finished(at).length
     const key=[count,video.paused,video.ended,video.paused?Math.floor(sec):'',unavailable,external?lesson.done:''].join()
@@ -380,6 +388,7 @@ export function mountPlayer(root,state,id,autoplay,updateState,section=null,star
   // Leave an explanation (or its loading or error line) for the state it was opened from.
   function leave() {
     shown=null
+    speaker.stop()
     if(returnToQuestion())return
     ticket++
     if(resume){
@@ -520,6 +529,7 @@ export function mountPlayer(root,state,id,autoplay,updateState,section=null,star
   // The explanation sits in the study panel, so the paused lesson stays on screen beside it.
   function showExplanation(item,sec) {
     pausedAt()
+    speaker.stop()
     practice='explanation'
     shown={item,sec}
     const ch=lesson.chapters[item.topic]
@@ -532,6 +542,7 @@ export function mountPlayer(root,state,id,autoplay,updateState,section=null,star
       ${external?`<p class="helper">${t('youtube.explain.read')}</p>`:''}
       <div class="explain-media">${item.image?`<img class="still" src="${e(item.image)}" width="1152" height="648" alt="${e(item.visual)}">`:''}</div>
       ${clip?`<button class="button soft" data-clip>${icon('play',16)}${t('explain.playClip')}</button>`:''}
+      ${item.voice?`<button class="button soft" data-listen aria-pressed="false">${icon('volume',16)}${t('voice.listen')}</button>`:''}
       <ol class="beats" ${said(item)}>${item.steps.map((s,i)=>`<li><b>${stepName(i)}</b><span>${e(s)}</span></li>`).join('')}</ol>
       <details class="source-note" open><summary>${t(item.live?'explain.newAi':external?'youtube.explain.steps':'explain.guided')} · ${t(external?'youtube.explain.notesFor':'explain.evidenceAt',{time:time(item.start)})}</summary>
         <p ${said(item)}>“${e(item.quote)}”</p>
@@ -717,7 +728,8 @@ export function mountPlayer(root,state,id,autoplay,updateState,section=null,star
       if('close'in d)leave()
       if('more'in d)requestItem('explain',shown.item.topic,shown.sec,true)
       if('source'in d)replay(shown.item.start)
-      if('clip'in d)busy(b,()=>playClip(b))
+      if('clip'in d){speaker.stop();busy(b,()=>playClip(b))}
+      if('listen'in d)busy(b,()=>speaker.toggle(b,shown.item.voice))
     }
   },{signal})
   document.addEventListener('keydown',ev=>{
@@ -726,12 +738,13 @@ export function mountPlayer(root,state,id,autoplay,updateState,section=null,star
   $('.tabs',root).addEventListener('keydown',ev=>{
     if(!['ArrowLeft','ArrowRight','Home','End'].includes(ev.key))return
     ev.preventDefault()
-    const names=['map','transcript','practice']
-    const i=names.indexOf(liveTab)
-    tab(names[ev.key==='Home'?0:ev.key==='End'?2:(i+(ev.key==='ArrowRight'?1:2))%3],true)
+    const i=TABS.indexOf(liveTab), n=TABS.length
+    tab(TABS[ev.key==='Home'?0:ev.key==='End'?n-1:(i+(ev.key==='ArrowRight'?1:n-1))%n],true)
   },{signal})
   refresh()
   updateTime(0)
+  asking=mountAsk($('#pane-ask',root),{id,lesson,course,external:Boolean(external),signal,state,video,speaker,pausedAt,
+    at:()=>at,open:()=>tab('ask')})
   if(external) {
     // The embed failing hands the lesson to the section list. A working embed takes it back.
     const available=on=>()=>{
@@ -753,7 +766,7 @@ export function mountPlayer(root,state,id,autoplay,updateState,section=null,star
     // Each time the film starts, one save goes at once. If another tab has replaced this record,
     // the page hears of it now and not after a watched stretch. And a restore read before this
     // moment and still on its way is refused, so it cannot land under the stretch about to play.
-    onPlay:()=>{if(held){video.pause();return} playing=true;updateTime(video.currentTime);save()},
+    onPlay:()=>{if(held){video.pause();return} speaker.stop();playing=true;updateTime(video.currentTime);save()},
     onPause:()=>updateTime(video.currentTime)})
   const captions=lecture && $('track',video)
   if(captions){

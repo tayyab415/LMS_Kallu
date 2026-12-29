@@ -1,0 +1,268 @@
+[
+ {
+  "lesson": "aperture",
+  "topic": 1,
+  "lang": "en",
+  "text": "Reading the number. Compare the two circles: f/4 is wider than f/8. Read f/4 as a quarter and f/8 as an eighth. A quarter is bigger, so a smaller f-number means a wider opening.",
+  "said": "Reading the number. Compare the two circles: f over four is wider than f over eight. Read f over four as a quarter and f over eight as an eighth. A quarter is bigger, so a smaller f-number means a wider opening."
+ },
+ {
+  "lesson": "lt-basics",
+  "topic": 0,
+  "lang": "en",
+  "text": "Why we transform, and linearity. Given L{1} = 1/s and L{t} = 1/s², find L{3 + 5t} without integrating. Linearity splits it: 3·L{1} + 5·L{t} = 3/s + 5/s². Check at s = 1: ∫₀^∞ e^(−t)(3 + 5t) dt = 3 + 5 = 8, and 3/1 + 5/1 = 8.",
+  "said": "Why we transform, and linearity. Given the Laplace transform of one equals one over s, and the Laplace transform of t equals one over s squared, find the Laplace transform of three plus five t without integrating. Linearity splits it: three times the Laplace transform of one, plus five times the Laplace transform of t, which is three over s, plus five over s squared. Check at s equals one: the integral from zero to infinity of e to the minus t, times the quantity three plus five t, d t, is three plus five, which is eight; and three over one, plus five over one, is eight."
+ },
+ {
+  "lesson": "lt-basics",
+  "topic": 1,
+  "lang": "en",
+  "text": "Standard results for powers, exponentials, sine and cosine. Invert 1/s⁴. The power rule gives L{t³} = 3!/s⁴ = 6/s⁴. That is six times too big, so L⁻¹{1/s⁴} = t³/6. Pattern: the power of t is one less than the power of s, divided by its factorial.",
+  "said": "Standard results for powers, exponentials, sine and cosine. Invert one over s to the fourth. The power rule gives the Laplace transform of t cubed as three factorial over s to the fourth, which is six over s to the fourth. That is six times too big, so the inverse Laplace transform of one over s to the fourth is t cubed over six. Pattern: the power of t is one less than the power of s, divided by its factorial."
+ },
+ {
+  "lesson": "lt-basics",
+  "topic": 2,
+  "lang": "en",
+  "text": "A product of sines becomes a sum. Test the shortcut on t × t. Each factor has transform 1/s². Multiplying gives 1/s⁴, but L{t²} = 2/s³. At s = 1 that is 1 against 2. Always turn a product into a sum first.",
+  "said": "A product of sines becomes a sum. Test the shortcut on t times t. Each factor has transform one over s squared. Multiplying gives one over s to the fourth, but the Laplace transform of t squared is two over s cubed. At s equals one that is one against two. Always turn a product into a sum first."
+ },
+ {
+  "lesson": "lt-shift",
+  "topic": 0,
+  "lang": "en",
+  "text": "Multiplying by e^(at) shifts s. Given L{cos t} = s/(s²+1), e^(2t) replaces every s, numerator included. So L{e^(2t) cos t} = (s−2)/((s−2)²+1), not s/((s−2)²+1). Check: s/((s−2)²+1) is larger by 2/((s−2)²+1), which is L{2e^(2t) sin t}.",
+  "said": "Multiplying by e to the a t shifts s. Given the Laplace transform of cosine t is s, over, s squared plus one, e to the two t replaces every s, numerator included. So the Laplace transform of e to the two t, times cosine t, is s minus two, all over, the quantity s minus two, squared, plus one; not s, over, the quantity s minus two, squared, plus one. Check: s, over, the quantity s minus two, squared, plus one, is larger by two, over, the quantity s minus two, squared, plus one, which is the Laplace transform of two, e to the two t, sine t."
+ },
+ {
+  "lesson": "lt-shift",
+  "topic": 1,
+  "lang": "en",
+  "text": "The inverse shift and completing the square. Invert 1/(s²+4s+13). Half of 4 is 2, and (s+2)² uses up 4 of the 13. That leaves 1/((s+2)² + 9), a shifted copy of 1/(s² + 9). Unshift: e^(−2t) times sin 3t / 3. The 3 below comes from 9 = 3².",
+  "said": "The inverse shift and completing the square. Invert one, over, s squared plus four s plus thirteen. Half of four is two, and the quantity s plus two, squared, uses up four of the thirteen. That leaves one, over, the quantity s plus two, squared, plus nine: a shifted copy of one, over, s squared plus nine. Unshift: e to the minus two t, times sine three t over three. The three below comes from nine being three squared."
+ },
+ {
+  "lesson": "lt-shift",
+  "topic": 2,
+  "lang": "en",
+  "text": "A product of sine and cosine with an exponential. Can we multiply transforms? At s=1 both sin t and cos t transform to ½. Their product in time is ½ sin 2t. Given L{sin 2t}=2/(s²+4), that yields ⅕. Multiplying the separate answers gives ¼ instead. Split the trigonometric product before transforming.",
+  "said": "A product of sine and cosine with an exponential. Can we multiply transforms? At s equals one, both sine t and cosine t transform to one half. Their product in time is one half sine two t. Given the Laplace transform of sine two t is two, over, s squared plus four, that yields one fifth. Multiplying the separate answers gives one quarter instead. Split the trigonometric product before transforming."
+ },
+ {
+  "lesson": "lt-step",
+  "topic": 0,
+  "lang": "en",
+  "text": "The unit step and a delayed start. Take t² switched on at t = 1. It is not yet in the form f(t−1)H(t−1). Rewrite t as (t−1) + 1, so t² = (t−1)² + 2(t−1) + 1. Now each piece is delayed by 1: e^(−s)(2/s³ + 2/s² + 1/s).",
+  "said": "The unit step and a delayed start. Take t squared, switched on at t equals one. It is not yet in the form f of t minus one, times H of t minus one. Rewrite t as the quantity t minus one, plus one, so t squared is the quantity t minus one, squared, plus two times the quantity t minus one, plus one. Now each piece is delayed by one: e to the minus s, times the sum two over s cubed, plus two over s squared, plus one over s."
+ },
+ {
+  "lesson": "lt-step",
+  "topic": 1,
+  "lang": "en",
+  "text": "Inverting a factor e^(−as). Invert e^(−3s)/(s−1). Set e^(−3s) aside and invert 1/(s−1) to get e^t. Delay by 3 and switch on: e^(t−3) for t ≥ 3, and 0 before. Check the start: at t = 3 the signal is e⁰ = 1, the value e^t had at t = 0.",
+  "said": "Inverting a factor e to the minus a s. Invert e to the minus three s, over, the quantity s minus one. Set e to the minus three s aside, and invert one over the quantity s minus one, to get e to the t. Delay by three and switch on: e to the power t minus three, for t greater than or equal to three, and zero before. Check the start: at t equals three the signal is e to the zero, which is one, the value e to the t had at t equals zero."
+ },
+ {
+  "lesson": "lt-step",
+  "topic": 2,
+  "lang": "en",
+  "text": "Practice in both directions. Compare t·H(t−1) with (t−1)H(t−1). Only the second is in delayed form. Since t = (t−1) + 1, the first is (t−1)H(t−1) + H(t−1). So L{t·H(t−1)} = e^(−s)/s² + e^(−s)/s, with an extra term for the jump.",
+  "said": "Practice in both directions. Compare t times H of t minus one, with the quantity t minus one, times H of t minus one. Only the second is in delayed form. Since t is the quantity t minus one, plus one, the first is the quantity t minus one, times H of t minus one, plus H of t minus one. So the Laplace transform of t times H of t minus one is e to the minus s, over s squared, plus e to the minus s, over s, with an extra term for the jump."
+ },
+ {
+  "lesson": "lt-times",
+  "topic": 0,
+  "lang": "en",
+  "text": "Multiplying by t differentiates the transform. Shifting 4s/(s²+4)² gives L{e^(−t) t sin 2t} = 4(s+1)/((s+1)²+4)². Reverse the order: shift first to 2/((s+1)²+4), then take −d/ds. Same result, 4(s+1)/((s+1)²+4)²: the chain-rule factor from s+1 is just 1.",
+  "said": "Multiplying by t differentiates the transform. Shifting four s, over, the quantity s squared plus four, all squared, gives the Laplace transform of e to the minus t, times t sine two t. It is four times the quantity s plus one, all over, the quantity s plus one, squared, plus four, all squared. Reverse the order: shift first to two, over, the quantity s plus one, squared, plus four, then take minus d by d s. Same result, four times the quantity s plus one, all over, the quantity s plus one, squared, plus four, all squared: the chain-rule factor from s plus one is just one."
+ },
+ {
+  "lesson": "lt-times",
+  "topic": 1,
+  "lang": "en",
+  "text": "Taking a derivative back out. Take F(s) = log(1 + 1/s) = log(s+1) − log s. No table lists it. Its derivative is 1/(s+1) − 1/s, which inverts to e^(−t) − 1. That equals −t f(t), so f(t) = (1 − e^(−t))/t.",
+  "said": "Taking a derivative back out. Take F of s as log of the quantity one plus one over s, which is log of the quantity s plus one, minus log s. No table lists it. Its derivative is one over the quantity s plus one, minus one over s, which inverts to e to the minus t, minus one. That is minus t times f of t, so f of t is the quantity one minus e to the minus t, all over t."
+ },
+ {
+  "lesson": "lt-times",
+  "topic": 2,
+  "lang": "en",
+  "text": "t cos 2t and an integral read from the transform. At s = 2, ∫₀^∞ e^(−2t) t cos 2t dt = (4−4)/8² = 0. The integrand is not zero; its positive and negative stretches cancel exactly. Check s = 4: 12/400 > 0, as strong decay keeps the early positive values.",
+  "said": "t cosine two t, and an integral read from the transform. At s equals two, the integral from zero to infinity of e to the minus two t, times t cosine two t, d t, is four minus four, over eight squared, which is zero. The integrand is not zero; its positive and negative stretches cancel exactly. Check s equals four: twelve over four hundred is greater than zero, as strong decay keeps the early positive values."
+ },
+ {
+  "lesson": "lt-divide",
+  "topic": 0,
+  "lang": "en",
+  "text": "Dividing by t integrates the transform. Test the rule on t²/t = t. L{t²} = 2/s³ and L{t} = 1/s². Integrate 2/u³ from s to ∞: the result is 1/s². It matches. Integrating from 0 to s instead would blow up at u = 0.",
+  "said": "Dividing by t integrates the transform. Test the rule on t squared over t, which is t. The Laplace transform of t squared is two over s cubed, and the Laplace transform of t is one over s squared. Integrate two over u cubed from s to infinity: the result is one over s squared. It matches. Integrating from zero to s instead would blow up at u equals zero."
+ },
+ {
+  "lesson": "lt-divide",
+  "topic": 1,
+  "lang": "en",
+  "text": "Dividing F(s) by s integrates the signal. Check 1/(s(s²+1)) another way: it equals 1/s − s/(s²+1). Those invert to 1 and cos t, so the answer is 1 − cos t again. Both routes give 0 at t = 0, as any integral from 0 to 0 must.",
+  "said": "Dividing F of s by s integrates the signal. Check one, over, s times the quantity s squared plus one, another way: it is one over s, minus s over the quantity s squared plus one. Those invert to one and cosine t, so the answer is one minus cosine t again. Both routes give zero at t equals zero, as any integral from zero to zero must."
+ },
+ {
+  "lesson": "lt-divide",
+  "topic": 2,
+  "lang": "en",
+  "text": "A difference of exponentials over t. Why does a plus sign fail? Near t = 0, e^(−4t) + e^(2t) is close to 2. So the signal behaves like 2/t there, and ∫ 2/t dt blows up at 0. With a minus sign the top is close to −6t, so the signal stays finite.",
+  "said": "A difference of exponentials over t. Why does a plus sign fail? Near t equals zero, e to the minus four t, plus e to the two t, is close to two. So the signal behaves like two over t there, and the integral of two over t, d t, blows up at zero. With a minus sign the top is close to minus six t, so the signal stays finite."
+ },
+ {
+  "lesson": "lt-convolve",
+  "topic": 0,
+  "lang": "en",
+  "text": "The convolution theorem. Swap roles: give e^(−2t) the u, and integrate e^(−2u) e^(t−u) from 0 to t. Pull out e^t: e^t ∫₀^t e^(−3u) du = e^t(1 − e^(−3t))/3. That is (e^t − e^(−2t))/3 again; both forms give 0 at t = 0.",
+  "said": "The convolution theorem. Swap roles: give e to the minus two t the u, and integrate e to the minus two u, times e to the power t minus u, from zero to t. Pull out e to the t: e to the t, times the integral from zero to t of e to the minus three u, d u, is e to the t, times the quantity one minus e to the minus three t, all over three. That is the quantity e to the t, minus e to the minus two t, all over three, again; both forms give zero at t equals zero."
+ },
+ {
+  "lesson": "lt-convolve",
+  "topic": 1,
+  "lang": "en",
+  "text": "A squared quadratic: s/(s²+a²)². With a = 1 the integrand is cos u · sin(t − u) = ½[sin t − sin(2u − t)]. The sin t part has no u, so its integral from 0 to t is t sin t. The other part integrates to zero over 0 to t. Result: t sin t / 2.",
+  "said": "A squared quadratic: s, over, the quantity s squared plus a squared, all squared. With a equal to one, the integrand is cosine u, times sine of the quantity t minus u, which is one half of the difference: sine t, minus sine of the quantity two u minus t. The sine t part has no u, so its integral from zero to t is t sine t. The other part integrates to zero over zero to t. Result: t sine t, over two."
+ },
+ {
+  "lesson": "lt-convolve",
+  "topic": 2,
+  "lang": "en",
+  "text": "Two different frequencies. Could we use the same shortcut for two factors with frequency 3? The numerator becomes 3 sin 3t − 3 sin 3t. The denominator becomes 9−9. That gives 0/0, which cannot establish zero. Keep the original convolution integral instead.",
+  "said": "Two different frequencies. Could we use the same shortcut for two factors with frequency three? The numerator becomes three sine three t, minus three sine three t. The denominator becomes nine minus nine. That gives zero over zero, which cannot establish zero. Keep the original convolution integral instead."
+ },
+ {
+  "lesson": "la-vectors",
+  "topic": 0,
+  "lang": "en",
+  "text": "Coordinates locate a vector. An arrow drawn from (1, 1) to (4, 3) is not at the origin yet. Subtract the tail from the tip: [4 − 1, 3 − 1] = [3, 2]. Slide it to the origin. Its tip lands on (3, 2), matching its coordinates.",
+  "said": "Coordinates locate a vector. An arrow drawn from the point one, one, to the point four, three, is not at the origin yet. Subtract the tail from the tip: four minus one, and three minus one, give the vector three, two. Slide it to the origin. Its tip lands on the point three, two, matching its coordinates."
+ },
+ {
+  "lesson": "la-vectors",
+  "topic": 1,
+  "lang": "en",
+  "text": "Adding vectors tip to tail. Does adding vectors add their lengths? Try [3, 0] + [0, 4]. The lengths are 3 and 4, but the sum [3, 4] has length 5, not 7. Tip to tail, the sum is the direct route. A detour is never shorter.",
+  "said": "Adding vectors tip to tail. Does adding vectors add their lengths? Try the vector three, zero, plus the vector zero, four. The lengths are three and four, but the sum, the vector three, four, has length five, not seven. Tip to tail, the sum is the direct route. A detour is never shorter."
+ },
+ {
+  "lesson": "la-vectors",
+  "topic": 2,
+  "lang": "en",
+  "text": "Scaling a vector. Scale [3, 4] by −2. Each entry is multiplied: [−6, −8]. Its length goes from 5 to 10: the size of the scalar sets the stretch. The sign sets the direction: [−6, −8] points exactly opposite to [3, 4].",
+  "said": "Scaling a vector. Scale the vector three, four, by minus two. Each entry is multiplied: minus six, minus eight. Its length goes from five to ten: the size of the scalar sets the stretch. The sign sets the direction: the vector minus six, minus eight, points exactly opposite to the vector three, four."
+ },
+ {
+  "lesson": "la-span",
+  "topic": 0,
+  "lang": "en",
+  "text": "Coordinates scale the basis vectors. Each [2, −1] step takes you two units right and one down. Two steps give [4, −2]. Undo both components with −4·i-hat + 2·j-hat. Reversing only x leaves [4, −2] + [−4, −2] = [0, −4], four units down.",
+  "said": "Coordinates scale the basis vectors. Each step of the vector two, minus one, takes you two units right and one down. Two steps give the vector four, minus two. Undo both components with minus four i hat, plus two j hat. Reversing only x leaves the vector four, minus two, plus the vector minus four, minus two, which is the vector zero, minus four: four units down."
+ },
+ {
+  "lesson": "la-span",
+  "topic": 1,
+  "lang": "en",
+  "text": "Linear combinations and span. Can [1, 1] and [1, −1] reach [5, 1]? Try a·[1, 1] + b·[1, −1]. That needs a + b = 5 and a − b = 1, so a = 3 and b = 2. Any target works the same way, so this pair spans the whole plane.",
+  "said": "Linear combinations and span. Can the vector one, one, and the vector one, minus one, reach the vector five, one? Try a times the vector one, one, plus b times the vector one, minus one. That needs a plus b equal to five, and a minus b equal to one, so a is three and b is two. Any target works the same way, so this pair spans the whole plane."
+ },
+ {
+  "lesson": "la-span",
+  "topic": 2,
+  "lang": "en",
+  "text": "Linear dependence and the definition of a basis. Suppose u and v span the plane. Add w=u+v. Does it help? Independence means no vector can be built from the others. Yet w already is. For instance, 2u+v and u+w now reach the same point with different coordinates.",
+  "said": "Linear dependence and the definition of a basis. Suppose u and v span the plane. Add w, equal to u plus v. Does it help? Independence means no vector can be built from the others. Yet w already is. For instance, two u plus v, and u plus w, now reach the same point with different coordinates."
+ },
+ {
+  "lesson": "la-maps",
+  "topic": 0,
+  "lang": "en",
+  "text": "What makes a transformation linear. Try the map (x, y) → (x³, y). The origin stays put. Horizontal and vertical lines stay straight; only their positions shift. But the diagonal y = x becomes the curve (x³, x). One bent line breaks linearity.",
+  "said": "What makes a transformation linear. Try the map that sends the point x, y to the point x cubed, y. The origin stays put. Horizontal and vertical lines stay straight; only their positions shift. But the diagonal, y equal to x, becomes the curve x cubed, x. One bent line breaks linearity."
+ },
+ {
+  "lesson": "la-maps",
+  "topic": 1,
+  "lang": "en",
+  "text": "Follow the basis vectors. Why do two landing spots settle everything? Grid lines stay evenly spaced. So a vector 3 steps along i-hat ends 3 steps along the new i-hat. Check with [2, 0] = 2·i-hat: it must land at twice the new i-hat.",
+  "said": "Follow the basis vectors. Why do two landing spots settle everything? Grid lines stay evenly spaced. So a vector three steps along i hat ends three steps along the new i hat. Check with the vector two, zero, which is two times i hat: it must land at twice the new i hat."
+ },
+ {
+  "lesson": "la-maps",
+  "topic": 2,
+  "lang": "en",
+  "text": "Matrix columns are the landing spots. Take the shear with columns [1, 0] and [1, 1]. Apply it to [2, 3]. 2·[1, 0] + 3·[1, 1] = [5, 3]. The height stays 3; the point slides right. Points on the x-axis have y = 0, so they do not move at all.",
+  "said": "Matrix columns are the landing spots. Take the shear with columns one, zero, and one, one. Apply it to the vector two, three. Two times the column one, zero, plus three times the column one, one, gives the vector five, three. The height stays three; the point slides right. Points on the x-axis have y equal to zero, so they do not move at all."
+ },
+ {
+  "lesson": "la-compose",
+  "topic": 0,
+  "lang": "en",
+  "text": "Two transformations in a row. Let D(x,y) = (2x,y) and S(x,y) = (x+y,y). In DS, S acts first. Both orders send (1,0) to (2,0) because S adds zero there. Try (0,1). DS gives (1,1) then (2,1), while SD gives (0,1) then (1,1).",
+  "said": "Two transformations in a row. Let D send the point x, y to the point two x, y, and let S send the point x, y to the point x plus y, y. In D S, S acts first. Both orders send the point one, zero to the point two, zero, because S adds zero there. Try the point zero, one. D S gives one, one, then two, one, while S D gives zero, one, then one, one."
+ },
+ {
+  "lesson": "la-compose",
+  "topic": 1,
+  "lang": "en",
+  "text": "Computing a product column by column. Test the product on [1, 1]. First M1: 1·[1, 1] + 1·[−2, 0] = [−1, 1]. Then M2: −1·[0, 1] + 1·[2, 0] = [2, −1]. The product in one go: 1·[2, 1] + 1·[0, −2] = [2, −1]. They agree.",
+  "said": "Computing a product column by column. Test the product on the vector one, one. First M one: one times the column one, one, plus one times the column minus two, zero, gives the vector minus one, one. Then M two: minus one times the column zero, one, plus one times the column two, zero, gives the vector two, minus one. The product in one go: one times the column two, one, plus one times the column zero, minus two, gives the vector two, minus one. They agree."
+ },
+ {
+  "lesson": "la-compose",
+  "topic": 2,
+  "lang": "en",
+  "text": "Order matters, grouping does not. Let C(x,y) = (x/2,y), B(x,y) = (2x,y), and A(x,y) = (y,x). In (AB)C = A(BC), B undoes C, leaving A. So (6,4) becomes (4,6). Swapping A and B breaks cancellation. BAC sends (6,4) through (3,4), (4,3), then (8,3).",
+  "said": "Order matters, grouping does not. Let C send the point x, y to the point x over two, y. Let B send it to two x, y, and let A send it to y, x. In the product A B, times C, which is the same as A times the product B C, B undoes C, leaving A. So the point six, four becomes the point four, six. Swapping A and B breaks cancellation. B A C sends the point six, four through three, four, then four, three, then eight, three."
+ },
+ {
+  "lesson": "la-space",
+  "topic": 0,
+  "lang": "en",
+  "text": "Three basis vectors, nine numbers. Why does j-hat stay put? It lies along the y-axis, the axis of rotation. Points on the axis of a rotation never move, so the middle column is [0, 1, 0]. A quick test for any rotation matrix: its axis vector must come out unchanged.",
+  "said": "Three basis vectors, nine numbers. Why does j hat stay put? It lies along the y-axis, the axis of rotation. Points on the axis of a rotation never move, so the middle column is zero, one, zero. A quick test for any rotation matrix: its axis vector must come out unchanged."
+ },
+ {
+  "lesson": "la-space",
+  "topic": 1,
+  "lang": "en",
+  "text": "Applying a 3×3 matrix. Feed in [1, 0, 0]. The sum keeps only 1 times the first column. So the output is the first column itself: where i-hat lands. The same test with [0, 0, 1] returns the third column, where k-hat lands.",
+  "said": "Applying a three by three matrix. Feed in the vector one, zero, zero. The sum keeps only one times the first column. So the output is the first column itself: where i hat lands. The same test with the vector zero, zero, one returns the third column, where k hat lands."
+ },
+ {
+  "lesson": "la-space",
+  "topic": 2,
+  "lang": "en",
+  "text": "Multiplying two 3×3 matrices. Each column of a product is the left matrix applied to a column of the right. Take S doubling z, and R sending i-hat to [0, 0, −1]. First column of SR: S·[0, 0, −1] = [0, 0, −2]. Repeat for the other two.",
+  "said": "Multiplying two three by three matrices. Each column of a product is the left matrix applied to a column of the right. Take S doubling z, and R sending i hat to the vector zero, zero, minus one. First column of S R: S applied to the vector zero, zero, minus one gives the vector zero, zero, minus two. Repeat for the other two."
+ },
+ {
+  "lesson": "la-det",
+  "topic": 0,
+  "lang": "en",
+  "text": "The determinant scales areas. A linear map turns a unit square into a 2-by-2 square, so areas quadruple. A 10 cm² sheet with a 3 cm² hole leaves 7 cm², becoming 28 cm². Check each area separately. The hole quadruples too, leaving 40−12=28 cm².",
+  "said": "The determinant scales areas. A linear map turns a unit square into a two by two square, so areas quadruple. A sheet of ten square centimetres with a hole of three square centimetres leaves seven square centimetres, becoming twenty-eight square centimetres. Check each area separately. The hole quadruples too, leaving forty minus twelve, which is twenty-eight square centimetres."
+ },
+ {
+  "lesson": "la-det",
+  "topic": 1,
+  "lang": "en",
+  "text": "Zero and negative determinants. Before the map, j-hat is a left turn from i-hat. After it, i-hat is at [1, 1] and j-hat at [2, −1], a right turn from i-hat. The turn direction reversed, so the sign is negative. The area is 3, so the determinant is −3.",
+  "said": "Zero and negative determinants. Before the map, j hat is a left turn from i hat. After it, i hat is at the vector one, one, and j hat at the vector two, minus one, a right turn from i hat. The turn direction reversed, so the sign is negative. The area is three, so the determinant is minus three."
+ },
+ {
+  "lesson": "la-det",
+  "topic": 2,
+  "lang": "en",
+  "text": "The formula ad − bc. A 2×2 matrix has ad = 10, b = 2 and c = 3. Changing b to −2 raises its determinant from 4 to 10 − (−6) = 16. Then set c = −3. Now (−2)(−3) = 6, restoring the original determinant of 4.",
+  "said": "The formula a d minus b c. A two by two matrix has a d equal to ten, b equal to two and c equal to three. Changing b to minus two raises its determinant from four to ten minus minus six, which is sixteen. Then set c to minus three. Now minus two times minus three is six, restoring the original determinant of four."
+ },
+ {
+  "lesson": "aperture",
+  "topic": 1,
+  "lang": "hi",
+  "text": "नंबर को पढ़ना. दोनों गोलों की तुलना करें: f/4 वाला f/8 वाले से ज़्यादा चौड़ा है। f/4 को एक चौथाई और f/8 को एक बटा आठ पढ़ें। एक चौथाई बड़ा होता है, इसलिए छोटे f-नंबर का मतलब है ज़्यादा चौड़ा छेद।",
+  "said": "नंबर को पढ़ना. दोनों गोलों की तुलना करें: एफ बटा चार वाला एफ बटा आठ वाले से ज़्यादा चौड़ा है। एफ बटा चार को एक चौथाई और एफ बटा आठ को एक बटा आठ पढ़ें। एक चौथाई बड़ा होता है, इसलिए छोटे एफ-नंबर का मतलब है ज़्यादा चौड़ा छेद।"
+ }
+]

@@ -398,7 +398,8 @@ class AppTests(unittest.TestCase):
         obj=dict(lesson="phases",kind="explain",at=13,topic=0,fresh=True)
         self.engine.item={k:v for k,v in BANK["phases.0.explain"].items() if k!="topic"}
         self.engine.item["supported"]=True
-        self.engine.item["steps"][0]="Look at the narrow bright curve we see from Earth."
+        # A new list: the bank's own steps are shared by every test in the process.
+        self.engine.item["steps"]=["Look at the narrow bright curve we see from Earth.",*self.engine.item["steps"][1:]]
         with patch("learning.clips.clip",return_value="0"*64):
             r=self.client.post("/api/study",json=obj).json
             self.assertTrue(r["live"])
