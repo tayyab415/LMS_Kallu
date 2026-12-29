@@ -596,6 +596,7 @@ export default {
   "archive.found.other": "{n} passages found",
   "archive.nothing": "Nothing found",
   "archive.nothing.text": "Search finds the words that are in a document or were said in a recording. Try the term your teacher used.",
+  "archive.byMeaning": "Close in meaning",
   "archive.clear": "Clear the search",
   "archive.recording": "Recording",
   "archive.count.page.one": "{n} page",

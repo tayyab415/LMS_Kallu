@@ -237,12 +237,20 @@ async function student(context){
   await page.fill('.archive-search input','quantum chromodynamics')
   await page.press('.archive-search input','Enter')
   await page.locator('.archive-empty',{hasText:'Nothing found'}).waitFor()
+  // The same thing asked in other words is found by its meaning, and the result says so.
+  await page.fill('.archive-search input','What score do I need to clear the exam?')
+  await page.press('.archive-search input','Enter')
+  const meant=page.locator('.archive-hit',{hasText:'Visit handout · Page 4'})
+  await meant.waitFor()
+  assert.match(await meant.locator('small').textContent(),/Close in meaning/)
+  assert.equal(await meant.locator('mark').count(),0)
+  await screen(page,'archive-search-meaning')
   await page.click('[data-clear]')
   await page.locator('.archive-course').waitFor()
   await page.fill('.archive-search input','pass mark')
   await page.press('.archive-search input','Enter')
   await page.locator('.archive-hit').first().click()
-  step('Search finds a page of the handout and a minute of the recording, and says when it finds nothing')
+  step('Search finds a page by its words or by its meaning, a minute of the recording, and says when it finds nothing')
 
   // The document opens at the page that was found.
   await page.locator('.archive-pages section').first().waitFor()

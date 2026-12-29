@@ -23,7 +23,7 @@ sys.path.insert(0, str(ROOT))
 from learning import archive, ask, speech
 from learning.server import create_app
 from tests.provider_fake import Fake
-from tests.test_archive import crafted
+from tests.test_archive import Ideas, crafted
 
 HEARD = "The rods use a pigment called rhodopsin, and bright white light bleaches it."
 
@@ -95,7 +95,8 @@ if __name__ == "__main__":
         speaker = speech.Sarvam("stand-in-key", host=fake.url, timeout=10)
         scribe = speech.Sarvam("stand-in-key", host=fake.url, questions=0, clips=60, characters=0, timeout=10)
         app = create_app(Path(d) / "orbit", finder=NoSearch(), teacher_code="246810", speaker=speaker, scribe=scribe,
-                         shelf=dict(file_mb=5, total_mb=40, minutes=10, price=speech.Sarvam.HEAR_PRICE))
+                         shelf=dict(file_mb=5, total_mb=40, minutes=10, price=speech.Sarvam.HEAR_PRICE,
+                                    meaning=archive.Meaning(Ideas, "stand-in")))
         server = make_server("127.0.0.1", 0, app, threaded=True)
         thread = threading.Thread(target=server.serve_forever, daemon=True)
         thread.start()

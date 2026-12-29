@@ -57,6 +57,7 @@
 .archive-view .side{position:sticky;top:calc(var(--header-h) + var(--sp-3));height:calc(100dvh - var(--header-h) - 2*var(--sp-3));min-height:0;align-self:start}
 .archive-within .search-input{min-height:var(--control-h)}
 .archive-found button time{font-weight:var(--fw-medium)}
+.archive-found button small{color:var(--c-muted);font-size:var(--fs-meta)}
 .archive-view .transcript-lines[hidden]{display:none}
 
 @media (max-width:1023px){

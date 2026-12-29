@@ -563,6 +563,7 @@ export default {
   "archive.found.other": "{n} अंश मिले",
   "archive.nothing": "कुछ नहीं मिला",
   "archive.nothing.text": "खोज वही शब्द ढूँढ़ती है जो दस्तावेज़ में लिखे हैं या रिकॉर्डिंग में बोले गए हैं। वह शब्द आज़माएँ जो आपके शिक्षक ने इस्तेमाल किया था।",
+  "archive.byMeaning": "अर्थ से मिलता-जुलता",
   "archive.clear": "खोज हटाएँ",
   "archive.recording": "रिकॉर्डिंग",
   "archive.count.page.one": "{n} पृष्ठ",

@@ -21,8 +21,11 @@ function marked(text, marks) {
 // The sentences of a passage that hold the most of what was searched for, at most about 300 characters.
 // marks are the passage's own words that matched, as the server found them.
 function snippet(text, marks) {
-  const sentences = text.split(/(?<=[.!?।])\s+|\n+/).filter(Boolean)
   const hits = s => marks.filter(word => s.toLowerCase().includes(word)).length
+  const lines = text.split(/(?<=[.!?।])\s+|\n+/).filter(Boolean)
+  // A heading is not what the passage says. It is left out unless it holds a word that was searched for.
+  const said = lines.filter(s => /[.!?।:]$/.test(s) || hits(s))
+  const sentences = said.length ? said : lines
   let best = 0
   sentences.forEach((s, i) => { if (hits(s) > hits(sentences[best])) best = i })
   let out = sentences[best], next = best + 1
@@ -81,7 +84,7 @@ export function mountArchiveList(main, state) {
     hitsNode.innerHTML = found.hits.length ? `<ol>${found.hits.map(h => `<li><a class="archive-hit panel" href="#archive/${e(h.item.id)}/${h.item.unit === 'time' ? Math.floor(h.place) : h.place}">
         <span class="archive-kind ${h.item.kind}">${icon(glyph(h.item), 20)}</span>
         <span class="archive-name"><b>${e(h.item.title)} · ${e(place(h.item.unit, h.place))}</b>
-          <small>${e(h.item.courseTitle)}</small>
+          <small>${e(h.item.courseTitle)}${h.marks.length ? '' : ` · ${t('archive.byMeaning')}`}</small>
           <span class="archive-snippet" lang="${e(h.item.lang || 'en')}">${marked(snippet(h.text, h.marks), h.marks)}</span></span></a></li>`).join('')}</ol>
         <button class="text-link" data-clear>${t('archive.clear')}</button>`
       : `<div class="panel archive-empty"><h2>${t('archive.nothing')}</h2><p>${t('archive.nothing.text')}</p>
@@ -267,7 +270,7 @@ export function mountArchiveItem(main, state, id, where) {
       lines.hidden = Boolean(hits.length)
       found.hidden = !hits.length
       found.innerHTML = hits.map(h => `<li><button data-jump="${h.place}" data-play><time>${e(place(item.unit, h.place))}</time>
-        <span>${marked(snippet(h.text, h.marks), h.marks)}</span></button></li>`).join('')
+        <span>${h.marks.length ? '' : `<small>${t('archive.byMeaning')}</small> `}${marked(snippet(h.text, h.marks), h.marks)}</span></button></li>`).join('')
     }
     $('.archive-within', main)?.addEventListener('submit', ev => { ev.preventDefault(); find() }, {signal})
     within?.addEventListener('input', () => { if (!within.value.trim()) find() }, {signal})

@@ -14,6 +14,7 @@ from collections import Counter
 from contextlib import closing
 import html
 import json
+import logging
 import math
 import os
 from pathlib import Path
@@ -599,11 +600,68 @@ def rank(query, passages, k):
     return [(-i, score) for score, i in sorted(scored, reverse=True)[:k]]
 
 
+# How alike a question and a passage must be, by meaning, for the passage to be offered on that ground alone.
+# Measured with the on-device encoder on 72 questions over 379 passages (the archive report has the run): every passage that
+# answered a question scored 0.61 or more, and questions about other subjects (a recipe, a cricket score)
+# peaked at 0.56. A question on the archive's own subject that it cannot answer scores as high as one it can,
+# so this floor keeps out other subjects and nothing more.
+CLOSE = 0.60
+NEAR = 12   # passages taken from each way of matching before the two lists are joined
+
+
+class Meaning:
+    """Matching by meaning, from an encoder kept on this machine. Without one the archive matches by words alone.
+
+    load() returns an object with query(text) and document(title, text), each giving a vector of
+    length one. It is called once, on first use. tag names the encoder: vectors made by another are not used.
+    """
+
+    def __init__(self, load, tag):
+        self._load, self.tag = load, tag
+        self._encoder, self.off, self._lock = None, False, threading.Lock()
+
+    def _made(self, task, *args):
+        with self._lock:
+            if self.off:
+                return None
+            try:
+                if self._encoder is None:
+                    self._encoder = self._load()
+                return getattr(self._encoder, task)(*args)
+            except Exception as err:
+                # Native libraries fail in their own ways. No text is logged.
+                logging.getLogger(__name__).warning("Meaning-based search unavailable (%s)", type(err).__name__)
+                self.off = True
+                return None
+
+    def query(self, text):
+        return self._made("query", text[:500])
+
+    def document(self, title, text):
+        return self._made("document", title, text)
+
+
+def joined(by_words, by_meaning, k):
+    """One list from two, best first. A passage both ways found ranks above one found one way.
+
+    The best match by words stays first: sharing the question's own words is the surer sign. On the
+    evaluation questions it was right 46 times in the 47 it existed.
+    """
+    score = {}
+    for found in (by_words, by_meaning):
+        for place, i in enumerate(found, 1):
+            score[i] = score.get(i, 0) + 1 / (60 + place)
+    rest = sorted(score, key=lambda i: (-score[i], i))
+    return (by_words[:1] + [i for i in rest if i not in by_words[:1]])[:k]
+
+
 class Store:
     """The archive's rows, files and passages. One per server, used from request threads and one worker."""
 
-    def __init__(self, database, folder, *, file_mb=200, total_mb=2000, minutes=0, price=0.0):
+    def __init__(self, database, folder, *, file_mb=200, total_mb=2000, minutes=0, price=0.0, meaning=None):
         self.database, self.folder = database, Path(folder)
+        # _held guards the vectors kept in memory against a change to the stored ones while they are being read.
+        self.meaning, self._vectors, self._held = meaning, {}, threading.Lock()
         self.file_bytes, self.total_bytes = int(file_mb * 1_000_000), int(total_mb * 1_000_000)
         # Seconds of sound this process may still send to the speech service, and its price a minute.
         self.sound, self.price = minutes * 60.0, price
@@ -617,6 +675,8 @@ class Store:
                  "lost TEXT NOT NULL DEFAULT '[]')")
         if "lost" not in [column[1] for column in self.run("PRAGMA table_info(archive)")]:
             self.run("ALTER TABLE archive ADD COLUMN lost TEXT NOT NULL DEFAULT '[]'")
+        self.run("CREATE TABLE IF NOT EXISTS archive_vectors (item TEXT NOT NULL, n INTEGER NOT NULL, tag TEXT NOT NULL, "
+                 "vector BLOB NOT NULL, PRIMARY KEY(item,n)) WITHOUT ROWID")
         self.run("CREATE TABLE IF NOT EXISTS archive_parts (item TEXT NOT NULL, n INTEGER NOT NULL, place REAL NOT NULL, "
                  "upto REAL NOT NULL, text TEXT NOT NULL, PRIMARY KEY(item,n)) WITHOUT ROWID")
         # A stopped server leaves work half done. Hearing costs money, so the trainer starts it again
@@ -626,6 +686,12 @@ class Store:
             self.remove(lost)
         for (waiting,) in self.run("SELECT id FROM archive WHERE state=?", (READING,)):
             self._queue(self.read, waiting)
+        if meaning is not None:
+            # Passages read before the encoder was here, or by another encoder, are given their vectors now.
+            for (key,) in self.run(
+                    "SELECT id FROM archive a WHERE state=? AND (SELECT COUNT(*) FROM archive_parts p WHERE p.item=a.id) > "
+                    "(SELECT COUNT(*) FROM archive_vectors v WHERE v.item=a.id AND v.tag=?)", (READY, meaning.tag)):
+                self._queue(self.embed, key)
 
     def run(self, sql, args=(), *, many=False):
         with closing(sqlite3.connect(self.database, timeout=10)) as db, db:
@@ -666,11 +732,65 @@ class Store:
 
     def _keep(self, key, rows):
         """Replaces an item's passages in one transaction: [(place, upto, text)]."""
-        with closing(sqlite3.connect(self.database, timeout=10)) as db, db:
-            db.execute("DELETE FROM archive_parts WHERE item=?", (key,))
-            db.executemany("INSERT INTO archive_parts (item,n,place,upto,text) VALUES (?,?,?,?,?)",
-                           [(key, n, place, upto, text[:PASSAGE * 2]) for n, (place, upto, text) in enumerate(rows)])
+        with self._held:
+            with closing(sqlite3.connect(self.database, timeout=10)) as db, db:
+                db.execute("DELETE FROM archive_parts WHERE item=?", (key,))
+                db.execute("DELETE FROM archive_vectors WHERE item=?", (key,))
+                db.executemany("INSERT INTO archive_parts (item,n,place,upto,text) VALUES (?,?,?,?,?)",
+                               [(key, n, place, upto, text[:PASSAGE * 2]) for n, (place, upto, text) in enumerate(rows)])
+            self._vectors.pop(key, None)
         self._terms.pop(key, None)
+        if rows and self.meaning is not None:
+            self._queue(self.embed, key)
+
+    def embed(self, key):
+        """Gives each passage of an item its vector, for matching by meaning. The item is searchable by words meanwhile."""
+        try:
+            item = self._one(key)
+            if self.meaning is None or item is None:
+                return
+            have = {n for (n,) in self.run("SELECT n FROM archive_vectors WHERE item=? AND tag=?", (key, self.meaning.tag))}
+            for part in self.parts(key):
+                if part["n"] in have:
+                    continue
+                vector = self.meaning.document(item["title"], part["text"])
+                if vector is None:
+                    return
+                import numpy
+                # Kept only if the passage is still the one that was read: it may have been replaced meanwhile.
+                with self._held:
+                    self.run("INSERT OR REPLACE INTO archive_vectors (item,n,tag,vector) SELECT ?,?,?,? WHERE EXISTS "
+                             "(SELECT 1 FROM archive_parts WHERE item=? AND n=? AND text=?)",
+                             (key, part["n"], self.meaning.tag, numpy.asarray(vector, numpy.float32).tobytes(), key, part["n"],
+                              part["text"]))
+                    self._vectors.pop(key, None)
+        except Exception as err:  # matching by words does not depend on this
+            logging.getLogger(__name__).warning("Passage vectors not made (%s)", type(err).__name__)
+
+    def _close(self, pool, query):
+        """Indexes into pool of the passages nearest the query in meaning, nearest first, with how near each is."""
+        if self.meaning is None or not pool:
+            return [], {}
+        import numpy
+        rows, vectors = [], []
+        held = {}
+        with self._held:
+            for key in dict.fromkeys(item["id"] for item, _ in pool):
+                if key not in self._vectors:
+                    self._vectors[key] = {n: numpy.frombuffer(raw, numpy.float32) for n, raw in self.run(
+                        "SELECT n,vector FROM archive_vectors WHERE item=? AND tag=?", (key, self.meaning.tag))}
+                held[key] = self._vectors[key]
+        for i, (item, part) in enumerate(pool):
+            vector = held[item["id"]].get(part["n"])
+            if vector is not None:
+                rows.append(i)
+                vectors.append(vector)
+        asked = self.meaning.query(query) if rows else None
+        if asked is None or len({len(v) for v in vectors} | {len(asked)}) != 1:
+            return [], {}
+        near = numpy.stack(vectors) @ numpy.asarray(asked, numpy.float32)
+        order = [j for j in numpy.argsort(-near, kind="stable")[:NEAR] if near[j] >= CLOSE]
+        return [rows[j] for j in order], {rows[j]: round(float(near[j]), 3) for j in order}
 
     # Taking a file
 
@@ -746,6 +866,9 @@ class Store:
 
     def remove(self, key):
         self.run("DELETE FROM archive_parts WHERE item=?", (key,))
+        with self._held:
+            self.run("DELETE FROM archive_vectors WHERE item=?", (key,))
+            self._vectors.pop(key, None)
         self.run("DELETE FROM archive WHERE id=?", (key,))
         self._terms.pop(key, None)
         shutil.rmtree(self.folder / key, ignore_errors=True)
@@ -931,9 +1054,11 @@ class Store:
         return self._terms[key]
 
     def find(self, owner, courses, query, extra="", k=8, only=None):
-        """The passages that best match, best first: [dict(item, n, place, upto, text, score)].
+        """The passages that best match, best first: [dict(item, n, place, upto, text, score, terms, marks, near)].
 
-        extra holds other spellings of the query, such as Roman Hindi read as English.
+        A passage matches by sharing the question's words, or, when an encoder is here, by meaning:
+        the same thing said in other words or in the other language. extra holds other spellings of
+        the query, such as Roman Hindi read as English. near is how close the meaning is, when known.
         """
         items = [i for i in self.items(owner, courses, (READY,)) if only is None or i["id"] == only]
         pool, counted = [], []
@@ -945,10 +1070,15 @@ class Store:
             # A passage table changed between the two reads. Count again from what was read.
             counted = [Counter(terms(p["text"])) for _, p in pool]
         asked = set(terms(f"{query} {extra}"))
+        ranked = rank(f"{query} {extra}", counted, max(k, NEAR))
+        scores = dict(ranked)
+        # A question with no subject word in it ("what is this?") has no meaning to match either.
+        close, near = self._close(pool, query) if asked else ([], {})
+        order = joined([i for i, _ in ranked], close, k) if close else [i for i, _ in ranked][:k]
         # marks are the passage's own words that matched, as written, for a page to highlight.
-        return [dict(item=pool[i][0], **pool[i][1], score=score, terms=sorted(asked & set(counted[i])),
-                     marks=sorted({written for written, key in words(pool[i][1]["text"]) if key in asked}))
-                for i, score in rank(f"{query} {extra}", counted, k)]
+        return [dict(item=pool[i][0], **pool[i][1], score=scores.get(i, 0.0), terms=sorted(asked & set(counted[i])),
+                     marks=sorted({written for written, key in words(pool[i][1]["text"]) if key in asked}), near=near.get(i))
+                for i in order]
 
     def around(self, item, place, reach=1):
         """The passages at a place and beside it: the page being read, or the minute being played."""

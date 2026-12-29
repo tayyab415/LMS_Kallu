@@ -141,6 +141,28 @@ def warm(finder, pack=None):
             logging.getLogger(__name__).warning("Lecture search unavailable (%s)", type(exc).__name__)
 
 
+def meaning(finder):
+    """Matching by meaning for the class archive, or None when the encoder's files are not on this machine.
+
+    The lesson search loads the same encoder. It is loaded once and lent, so it is in memory once.
+    """
+    if not (ROOT / ".local/gemma/onnx/model_q4.onnx_data").is_file():
+        return None
+    try:
+        from .encoding import Encoder, REVISION
+    except ImportError:
+        return None
+
+    def load():
+        with finder.lock:
+            if finder.encoder is None and not finder.disabled:
+                finder._load()
+            if finder.encoder is not None:
+                return finder.encoder
+        return Encoder()  # the lesson index is not here, but the encoder is
+    return archive.Meaning(load, REVISION[:12])
+
+
 def create_app(storage=None, engine=None, *, clock=time.time, finder=None, teacher_code=None,
                lectures=None, classmates=0, speaker=None, beyond=True, scribe=None, shelf=None):
     """lectures is an optional learning.lectures.Pack. Its courses exist for this app only.
@@ -151,7 +173,8 @@ def create_app(storage=None, engine=None, *, clock=time.time, finder=None, teach
     from the course's own words and only the shipped explanation clips can be played.
     beyond=False keeps the tutor to the course material: it may not add a paragraph of its own.
     scribe is an optional speech.Sarvam used only to put uploaded class recordings into words.
-    shelf holds the class archive's limits: file_mb, total_mb, minutes of transcription and its price.
+    shelf holds the class archive's limits: file_mb, total_mb, minutes of transcription and its price,
+    and meaning, the encoder its search matches by meaning with (see meaning()).
     """
     library = lectures.courses if lectures else []
     # This app's catalogue: the shared one plus its own lecture courses.
@@ -791,7 +814,7 @@ def create_app(storage=None, engine=None, *, clock=time.time, finder=None, teach
         # then the ones its own search finds for the question. Each is quoted with its page or its time.
         filed, taken = {}, set()
         near = [dict(p, item=entry) for p in store.around(entry, at)] if entry and entry["state"] == archive.READY else []
-        for p in near + store.find(live.owner(), [course["id"]], question, english, k=6):
+        for p in near + store.find(live.owner(), [course["id"]], question, english, k=8):
             if (p["item"]["id"], p["n"]) in taken:
                 continue
             taken.add((p["item"]["id"], p["n"]))
@@ -1065,7 +1088,10 @@ def main():
     app = create_app(args.storage, engine, finder=finder, teacher_code=code, lectures=pack,
                      classmates=args.classmates, speaker=speaker, beyond=not args.course_only, scribe=scribe,
                      shelf=dict(file_mb=args.archive_mb[0], total_mb=args.archive_mb[1],
-                                minutes=args.transcribe if scribe else 0, price=speech.Sarvam.HEAR_PRICE))
+                                minutes=args.transcribe if scribe else 0, price=speech.Sarvam.HEAR_PRICE,
+                                meaning=meaning(finder)))
+    print("Archive search: by words and by meaning" if app.extensions["archive"].meaning
+          else "Archive search: by words. The on-device encoder is not installed.")
     if speaker:
         print(f"Ask and voice: connected ({args.questions} answers, {args.speech} spoken characters)")
     if scribe:

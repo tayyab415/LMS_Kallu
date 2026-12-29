@@ -3,6 +3,7 @@ import copy
 import io
 import json
 from pathlib import Path
+import re
 import shutil
 import sqlite3
 import struct
@@ -672,6 +673,164 @@ class Shelf(unittest.TestCase):
         self.assertIsNotNone(self.store.item("owner", key))
         self.store.sweep(1000.0 + 3700)
         self.assertIsNone(self.store.item("owner", key))
+
+
+class Ideas:
+    """A stand-in encoder: a text is the ideas it mentions, whatever the words or the language."""
+    IDEAS = ("score mark marks अंक exam test परीक्षा pass पास", "bus बस leaves leave निकलती depart", "torch light रोशनी flashlight",
+             "deadline handed जमा diary log लॉग submit", "cold colder warm clothes pack layer")
+
+    def __init__(self, broken=False):
+        self.broken, self.documents, self.queries = broken, 0, 0
+
+    def _vector(self, text, alone):
+        import numpy
+        said = {written for written, _ in archive.words(text.lower())}
+        vector = numpy.array([float(bool(said & set(idea.split()))) for idea in self.IDEAS] + [0.0, 0.0], numpy.float32)
+        if not vector.any():
+            vector[alone] = 1.0  # no idea this encoder knows: like nothing else
+        return vector / numpy.linalg.norm(vector)
+
+    def query(self, text):
+        if self.broken:
+            raise RuntimeError("native failure")
+        self.queries += 1
+        return self._vector(text, -1)
+
+    def document(self, title, text):
+        if self.broken:
+            raise RuntimeError("native failure")
+        self.documents += 1
+        return self._vector(text, -2)
+
+
+class ByMeaning(unittest.TestCase):
+    """Search by meaning, with a stand-in for the encoder. The real one is measured in the evaluation."""
+
+    def setUp(self):
+        tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(tmp.cleanup)
+        self.home = Path(tmp.name)
+        self.ideas = Ideas()
+        self.store = self.open()
+
+    def open(self, ideas=None, tag="one"):
+        ideas = ideas or self.ideas
+        return Store(self.home / "db.sqlite3", self.home / "archive", meaning=archive.Meaning(lambda: ideas, tag))
+
+    def put(self, name, raw, store=None, title="An item"):
+        store = store or self.store
+        key = store.add("owner", "sky", title, name, len(raw), None, 100.0)
+        store.take(store.item("owner", key), io.BytesIO(raw))
+        store.wait()
+        return store.item("owner", key)
+
+    def vectors(self, key=None):
+        return self.store.run("SELECT COUNT(*) FROM archive_vectors" + (" WHERE item=?" if key else ""), (key,) if key else ())[0][0]
+
+    def test_the_same_thing_in_other_words_or_the_other_language_is_found(self):
+        handout = self.put("handout.pdf", HANDOUT.read_bytes())
+        self.assertEqual(5, self.vectors(handout["id"]))
+        for asked in ("What score do I need to clear the exam?", "पास होने के लिए कितने अंक चाहिए?"):
+            hit = self.store.find("owner", ["sky"], asked)[0]
+            self.assertEqual((handout["id"], 4.0, [], 0.0), (hit["item"]["id"], hit["place"], hit["marks"], hit["score"]), asked)
+            self.assertGreaterEqual(hit["near"], archive.CLOSE)
+        # By words alone neither is found.
+        plain = Store(self.home / "db.sqlite3", self.home / "archive")
+        self.assertEqual([], plain.find("owner", ["sky"], "What score do I need to clear the exam?"))
+
+    def test_the_best_match_by_words_stays_first_and_a_match_both_ways_comes_next(self):
+        self.put("handout.pdf", HANDOUT.read_bytes())
+        self.put("late.txt", b"A log book handed in late is marked down. Ask the duty trainer about the deadline.")
+        hits = self.store.find("owner", ["sky"], "How many marks does a late log book lose?")
+        self.assertEqual(4.0, hits[0]["place"])
+        self.assertIn("late", hits[0]["marks"])
+        self.assertEqual("late.txt"[-3:], hits[1]["item"]["ext"])
+        self.assertTrue(all(h["near"] is None or h["near"] >= archive.CLOSE for h in hits))
+
+    def test_another_subject_and_a_question_with_no_subject_find_nothing(self):
+        self.put("handout.pdf", HANDOUT.read_bytes())
+        before = self.ideas.queries
+        self.assertEqual([], self.store.find("owner", ["sky"], "pizza recipe with mushrooms"))
+        self.assertEqual([], self.store.find("owner", ["sky"], "what is this?"))
+        self.assertEqual(before + 1, self.ideas.queries)  # the second question was never sent to the encoder
+
+    def test_vectors_follow_their_passages(self):
+        note = self.put("a.txt", b"The bus leaves at noon.")
+        self.assertEqual((1, 1), (self.vectors(note["id"]), self.ideas.documents))
+        self.store.reread(note["id"])
+        self.store.wait()
+        self.assertEqual(1, self.vectors(note["id"]))
+        self.store.remove(note["id"])
+        self.assertEqual(0, self.vectors())
+
+    def test_passages_read_before_the_encoder_came_or_by_another_one_get_their_vectors_at_start(self):
+        plain = Store(self.home / "db.sqlite3", self.home / "archive")
+        note = self.put("a.txt", b"The pass mark is 70 percent.", store=plain)
+        self.assertEqual(0, self.vectors())
+        again = self.open()
+        again.wait()
+        self.assertEqual(1, self.vectors(note["id"]))
+        self.assertEqual(note["id"], again.find("owner", ["sky"], "exam score needed")[0]["item"]["id"])
+        other = self.open(tag="two")
+        self.assertEqual(note["id"], other.find("owner", ["sky"], "pass mark")[0]["item"]["id"])  # by words, at once
+        other.wait()
+        self.assertEqual([("two",)], other.run("SELECT tag FROM archive_vectors"))
+
+    def test_an_encoder_that_fails_leaves_search_by_words_working(self):
+        broken = self.open(Ideas(broken=True))
+        note = self.put("a.txt", b"The pass mark is 70 percent.", store=broken)
+        self.assertEqual((archive.READY, 0), (note["state"], self.vectors()))
+        self.assertTrue(broken.meaning.off)
+        self.assertEqual(note["id"], broken.find("owner", ["sky"], "pass mark")[0]["item"]["id"])
+        self.assertEqual([], broken.find("owner", ["sky"], "exam score needed"))
+
+    def test_the_server_lends_the_lesson_search_encoder_and_does_without_when_its_files_are_absent(self):
+        from unittest import mock
+        from learning import server
+
+        class Finder:
+            def __init__(self, encoder):
+                self.lock, self.encoder, self.disabled, self.loads = threading.Lock(), None, False, 0
+                self._given = encoder
+
+            def _load(self):
+                self.loads += 1
+                self.encoder = self._given
+
+        with mock.patch.object(server, "ROOT", self.home):
+            self.assertIsNone(server.meaning(Finder(self.ideas)))
+            (self.home / ".local/gemma/onnx").mkdir(parents=True)
+            (self.home / ".local/gemma/onnx/model_q4.onnx_data").write_bytes(b"")
+            finder = Finder(self.ideas)
+            lent = server.meaning(finder)
+        self.assertEqual((0, 12), (finder.loads, len(lent.tag)))  # nothing is loaded until it is first needed
+        self.assertEqual(1.0, round(float(lent.query("exam score") @ lent.document("", "The pass mark")), 3))
+        lent.query("bus")
+        self.assertEqual((1, self.ideas), (finder.loads, finder.encoder))
+
+    def test_the_tutor_is_given_the_passage_a_reworded_question_means(self):
+        chat = Chat()
+        app = create_app(self.home / "app", clock=lambda: 1_800_000_000, teacher_code="246810", speaker=chat,
+                         shelf=dict(meaning=archive.Meaning(lambda: self.ideas, "one")))
+        app.testing = True
+        c = app.test_client()
+        c.get("/api/state")
+        for route, payload in (("reset", dict(confirm=True)), ("path", dict(course="sky")), ("teacher/enter", dict(code="246810"))):
+            self.assertEqual(200, c.post("/api/" + route, json=payload).status_code)
+        raw = HANDOUT.read_bytes()
+        made = c.post("/api/teacher/archive", json=dict(course="sky", title="Visit handout", name="handout.pdf", size=len(raw))).json
+        self.assertEqual(200, c.put(f"/api/teacher/archive/{made['id']}/file", data=raw).status_code)
+        app.extensions["archive"].wait()
+        asked = "What score do I need to clear the exam?"
+        hits = c.post("/api/archive/find", json=dict(q=asked)).json["hits"]
+        self.assertEqual((made["id"], 4.0, []), (hits[0]["item"]["id"], hits[0]["place"], hits[0]["marks"]))
+        chat.reply = lambda content: dict(working="", relation="covered", language="en", check="", parts=[
+            dict(text="You need 70 percent.", basis="course", section=numbered(content, "The pass mark is 70 percent."),
+                 quote="the pass mark is 70 percent.")])
+        got = c.post("/api/ask", json=dict(lesson="phases", at=12, q=asked)).json
+        self.assertEqual(("ai", "The pass mark is 70 percent."), (got["mode"], got["parts"][0]["quote"]))
+        self.assertEqual((made["id"], 4.0), (got["sources"][0]["item"], got["sources"][0]["start"]))
 
 
 class Routes(unittest.TestCase):
