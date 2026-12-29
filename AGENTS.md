@@ -2,7 +2,9 @@
 
 Tayyab is building a narrow, polished MVP alone for a client pitch. Show what the product does and keep implementation details internal.
 
-**The entire client brief is "AI-based LMS".** Tayyab confirmed this on 18 Dec 2026. This supersedes the earlier account of a lost specification. The Indian government context comes from project discussions. The buyer's identity, users, workflows and procurement process remain open.
+**The client brief, in the client's words (Tayyab, 29 Dec 2026):** "AI powered Learning Management Application to manage Training sessions with features like Multi-modal Chat, Voice explanations, archival of class & study material and 3rd Party integrations. Annual Subscription model."
+
+This replaces the earlier one-line brief ("AI-based LMS", confirmed with Nikunj on 18 Dec 2026) and the still earlier account of a lost specification. The Indian government context comes from project discussions. The buyer's identity, users, workflows and procurement process remain open. [PROGRESS.md](PROGRESS.md) tracks each of the five named items against what the app does.
 
 Read next:
 - [PROGRESS.md](PROGRESS.md): status, decisions and open questions. Read it at the start of every session; update it before you stop.

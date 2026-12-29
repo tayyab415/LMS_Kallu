@@ -17,6 +17,22 @@ Status file. Read at the start of every session; update before you stop. Keep th
 
 ## Scope
 
+**29 Dec 2026, the client's brief in full, and chat and voice first.** Tayyab gave the client's own sentence: "AI powered Learning Management Application to manage Training sessions with features like Multi-modal Chat, Voice explanations, archival of class & study material and 3rd Party integrations. Annual Subscription model." Asked which of these the app has: sessions mostly, integrations built but unproven, archive partly, chat and voice not at all, subscription not at all. Tayyab: "build the chat and voice first. Build everything perfect quality."
+
+- **Claim.** A learner asks a question about the lesson they are watching by typing, speaking or attaching a picture, in English or Hindi. The answer rests on the parts of the lesson they have watched: each part of it names a section, quotes it and replays it. The learner can listen to the answer, and to any prepared explanation, in the same language.
+- **In.**
+  - *Ask*, a fourth tab beside the lesson. Text, voice and picture in. The paused frame can be attached with one tap. Text, cited sections, a still and voice out.
+  - Grounding the server checks, not the model: every part shown names a section the learner has finished and carries a quote the server finds word for word in it. A part that fails is dropped. Nothing left means "this lesson has not covered that yet".
+  - With no AI service connected (the default), *Ask* still answers from the lesson itself: the matching sections, quoted, with replay. It says so.
+  - Voice: spoken answers on request, and *Listen* on every prepared explanation. The prepared ones for the 18 films ship as audio in English and Hindi, so they play offline.
+  - A question about a topic with a review due counts as opening that review's hint, and the learner is told.
+  - Questions, pictures and recordings are not saved. The page says what is sent and where.
+  - Limits per learner and per server, sizes capped, the key kept on the server, and one transport file for every outside call.
+  - A fixed question set run against the real service, with counts: answered, quotes verified, declined when the lesson has no answer, language matched, speech round trip.
+- **Out.** Chat outside a lesson (course page, dashboard). A teacher's view of what was asked. Answers from material the learner has not reached. Spoken formulas for the two maths lecture courses. The archive, the live meeting check and the subscription model, which come next in that order.
+- **Spend.** Tayyab's go-ahead covers the AI and speech calls. Development and the question set should stay under 300 INR on the shared speech and model balance; the ledger goes in the log.
+- **Done when** the Python suite, the 21 saved checks and the browser suites pass, the question set has its numbers, the pull request shows pictures and a short recording from the real service, and the review is 5/5 with no open comment.
+
 **29 Dec 2026, answer model in the app, and real meeting links.** Tayyab: "merge pr 6 and port the answer model into the app. See if you can do the Google Meet and Zoom integrations too or not."
 
 - **Claim.** Orbit estimates how likely a learner is to get the next question right, from their own earlier answers, and shows it as an estimate. A class made with Zoom or Google Meet configured gets a real meeting link.
