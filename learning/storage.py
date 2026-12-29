@@ -75,9 +75,14 @@ class Records:
                        "provider TEXT NOT NULL, join_url TEXT NOT NULL, created REAL NOT NULL, recording TEXT)")
             db.execute("CREATE TABLE IF NOT EXISTS attendance (session TEXT NOT NULL, name TEXT NOT NULL, "
                        "student TEXT, minutes INTEGER NOT NULL, joined TEXT NOT NULL, left TEXT NOT NULL)")
-            if "owner" not in [c[1] for c in db.execute("PRAGMA table_info(sessions)")]:
+            had = [c[1] for c in db.execute("PRAGMA table_info(sessions)")]
+            if "owner" not in had:
                 # Which browser's class a live session belongs to, as a hash of its base key.
                 db.execute("ALTER TABLE sessions ADD COLUMN owner TEXT")
+            if "meeting" not in had:
+                # The provider's own ID for a real meeting. Empty for a placeholder link, which is
+                # every class saved before real meetings existed.
+                db.execute("ALTER TABLE sessions ADD COLUMN meeting TEXT")
         self.database.chmod(0o600)
 
     def get(self, token):

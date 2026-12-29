@@ -58,6 +58,8 @@ const retry = () => problem(T('offline')) + `<button class="text-link" data-retr
 const skeleton = '<span class="skeleton" aria-hidden="true"></span>'
 const panelBars = n => `<div class="panel stack">${skeleton.repeat(n)}</div>`
 let roster, courses, lessons, generation = 0
+// Which providers make a real meeting on this server. Read with the live classes page.
+let connected = {}
 const reports = new Map()
 const student = id => roster.students.find(s=>s.id===id)
 // Answers can outlive a lesson that has left the catalogue. Those rows are left out.
@@ -67,6 +69,7 @@ function chip(key) {
   const [style,glyph] = ({
     approved:['pass','check'], passed:['pass','check'], watched:['pass','check'], correct:['pass','check'],
     rejected:['fail','close'], revisit:['warn','replay'], simulated:['warn','info'], simulatedStudent:['warn','info'],
+    real:['pass','check'], connected:['pass','check'], notConnected:['','info'],
     draft:['warn','clock'], missingQuote:['warn','warning'], started:['','clock'], edited:['','pen'],
   })[key] || ['', 'info']
   return `<span class="chip ${style}">${icon(glyph,14)}${T(key)}</span>`
@@ -613,9 +616,15 @@ function review(data, requested, filter='all') {
 }
 
 const sessionDate = s=>when(s.start,true)+' · '+T('min',{n:s.minutes})
-const providerLine = s=>`<div class="provider"><span lang="en">${providers[s.provider]}</span>${chip('simulated')}</div>`
+const providerLine = s=>`<div class="provider"><span lang="en">${providers[s.provider]}</span>${chip(s.simulated?'simulated':'real')}</div>`
+// A real link was checked by the server: https, on the provider's own host.
+const joinLink = s=>s.simulated?`<span class="url" title="${esc(s.joinUrl)}">${esc(s.joinUrl)}</span>`
+  :`<a class="url" lang="en" href="${esc(s.joinUrl)}" target="_blank" rel="noopener noreferrer">${esc(s.joinUrl)}</a>`
+const canFetch = s=>!s.simulated && connected[s.provider]
 const invite = s=>`<a class="text-link" href="/api/teacher/sessions/${s.id}/invite.ics" download>${icon('book',16)}${T('invite')}</a>`
-const demoText = provider=>T('demo',{provider:providers[provider]})
+const demoText = provider=>T(connected[provider]?'demoReal':'demo',{provider:providers[provider]})
+const connections = ()=>`<ul class="connections" aria-label="${T('connections')}">${Object.entries(providers).map(([id,name])=>
+  `<li><span lang="en">${name}</span>${chip(connected[id]?'connected':'notConnected')}</li>`).join('')}</ul>`
 function scheduleForm() {
   return `<form id="schedule" class="panel stack">
     <h2>${T('schedule')}</h2>
@@ -662,10 +671,12 @@ function sessionRow(s) {
   return `<article data-session="${s.id}">
     <p class="muted">${sessionDate(s)}</p><h3 tabindex="-1">${esc(s.title)}</h3>
     <p class="muted">${label('course.'+s.course,s.courseTitle)}</p>
-    <div class="join">${providerLine(s)}<span class="url" title="${esc(s.joinUrl)}">${esc(s.joinUrl)}</span></div>
+    <div class="join">${providerLine(s)}${joinLink(s)}</div>
     <div class="actions">${invite(s)}<button class="text-link remove" data-remove>${T('remove')}</button></div>
     <details class="attendance"><summary>${T('attendance')}<small>${matched(s.attendance)}</small></summary>
-      <form class="stack">
+      ${canFetch(s)?`<form class="stack fetch"><small>${T('fetchNote',{provider:providers[s.provider]})}</small>
+        <div class="errors"></div><button class="button soft" type="submit">${T('fetch',{provider:providers[s.provider]})}</button></form>`:''}
+      <form class="stack import">
         <label>${T('provider')}<select name="provider">${Object.entries(providers).map(([id,name])=>
           `<option lang="en" value="${id}" ${id===provider?'selected':''}>${name}</option>`).join('')}</select></label>
         <label>${T('file')}<input type="file" name="file" accept=".csv,.tsv,.txt,text/csv"></label>
@@ -698,8 +709,25 @@ async function readReport(file) {
 }
 
 function bindSession(article,s) {
-  const attendance = $('.attendance form',article)
+  const attendance = $('.attendance form.import',article)
   const {file,csv,provider} = attendance.elements
+  const listed = result=>{
+    reports.set(s.id,{format:result.format,unmatched:result.unmatched})
+    s.attendance.rows = result.matched
+    s.attendance.unmatched = result.unmatched.length
+    $('.attendance small',article).textContent = matched(s.attendance)
+    const report = $('.report',article)
+    report.innerHTML = attendanceResult(s)
+    report.scrollIntoView({block:'nearest'})
+  }
+  const fetched = $('.attendance form.fetch',article)
+  if (fetched) fetched.onsubmit = e=>{
+    e.preventDefault()
+    submit(fetched,'fetching',async ()=>{
+      const result = await teacher('sessions/'+s.id+'/attendance/fetch',{})
+      if (article.isConnected) listed(result)
+    })
+  }
   file.onchange = ()=>{ if (file.files.length) { csv.value=''; csv.dispatchEvent(new Event('input')) } }
   csv.oninput = ()=>{ if (csv.value.trim()) { file.value=''; file.dispatchEvent(new Event('input')) } }
   attendance.onsubmit = e=>{
@@ -709,14 +737,7 @@ function bindSession(article,s) {
       if (fields.file.size>524288) return fieldError(file,T('tooLarge'))
       const text = fields.file.name ? await readReport(fields.file) : fields.csv
       const result = await teacher('sessions/'+s.id+'/attendance',{provider:fields.provider,csv:text})
-      if (!article.isConnected) return
-      reports.set(s.id,{format:result.format,unmatched:result.unmatched})
-      s.attendance.rows = result.matched
-      s.attendance.unmatched = result.unmatched.length
-      $('.attendance small',article).textContent = matched(s.attendance)
-      const report = $('.report',article)
-      report.innerHTML = attendanceResult(s)
-      report.scrollIntoView({block:'nearest'})
+      if (article.isConnected) listed(result)
     },error=>error.status===413?T('tooLarge'):!error.status?T('offline'):
       error.known&&error.code!=='attendance_format'?error.message:T('badReport',{provider:providers[provider.value]}))
   }
@@ -733,12 +754,13 @@ function bindSession(article,s) {
     remove.onblur = null
     remove.disabled = true
     try {
-      const {sessions} = await teacher('sessions/'+s.id,undefined,{method:'DELETE'})
+      const {sessions,meeting} = await teacher('sessions/'+s.id,undefined,{method:'DELETE'})
       reports.delete(s.id)
       roster.sessions = sessions
       if (!article.isConnected) return
       live()
-      toast(T('removed'))
+      // The class is gone from Orbit either way. A meeting the provider still holds is named.
+      toast(meeting==='kept'?T('removedKept',{provider:providers[s.provider]}):T('removed'))
       ;($('article h3') || $('#schedule [name=title]')).focus({preventScroll:true})
     } catch (error) {
       if (error.status===403) return
@@ -763,7 +785,8 @@ function live(target) {
   const {sessions} = roster
   main.innerHTML = `<div class="title between"><h1>${T('live')}</h1>
     <button class="text-link schedule-jump">${T('schedule')}${icon('down',16)}</button></div>
-    <p class="notice">${icon('info',16)}${T('notice')}</p>
+    <p class="notice">${icon('info',16)}${T(Object.values(connected).some(Boolean)?'noticeSome':'notice')}</p>
+    ${connections()}
     <div class="grid live"><section class="panel scheduled"><h2>${T('scheduled')}</h2>
       <div id="sessions">${sessions.map(sessionRow).join('')||`<p class="muted">${T('empty')}</p>`}</div></section>
       ${scheduleForm()}</div>`
@@ -846,7 +869,11 @@ async function load() {
       const result = await teacher('questions?lesson='+encodeURIComponent(lesson))
       if (version!==generation) return
       review(result,key,filter)
-    } else if (route==='live') live(id)
+    } else if (route==='live') {
+      connected = await teacher('meetings')
+      if (version!==generation) return
+      live(id)
+    }
     else overview()
     main.removeAttribute('aria-busy')
     document.title = $('h1').textContent.trim()+' • Orbit'

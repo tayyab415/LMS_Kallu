@@ -225,7 +225,8 @@ def create_app(storage=None, engine=None, *, clock=time.time, finder=None, teach
 
     @app.errorhandler(InputError)
     def bad(err):
-        return jsonify(error=str(err), code=err.code), err.status
+        # A refusal from a meeting provider also names the provider, for the browser's own wording.
+        return jsonify(error=str(err), code=err.code, **getattr(err, "extra", {})), err.status
 
     # Registered after the guards above, so they apply to every teacher route.
     # Lecture questions are drafts until a teacher approves them.
