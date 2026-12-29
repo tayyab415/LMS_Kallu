@@ -17,6 +17,28 @@ Status file. Read at the start of every session; update before you stop. Keep th
 
 ## Scope
 
+**30 Dec 2026, what is left of the brief (proposed, waiting for Tayyab's yes).** The class archive is merged (#9, `bf72a58`). Of the client's sentence, two things remain: "3rd Party integrations" is built but has never met the real services, and "Annual Subscription model" does not exist. The agreed order is the live meeting check, then the subscription model.
+
+*Live Zoom and Google Meet check.* Blocked on credentials only Tayyab can create.
+
+- **Claim.** A class made in Orbit gets a real Zoom or Google Meet link that opens the meeting, and deleting the class cancels the Zoom meeting.
+- **Needed from Tayyab.** For Zoom: a Server-to-Server OAuth app's account ID, client ID and client secret, and the host's sign-in email. For Google Meet: a Desktop OAuth client's ID and secret, then one sign-in on this Mac to print the refresh token. The steps are in [README.md](README.md#meeting-providers) and the research note it links.
+- **In.** One real class on each service, made, opened and deleted from the teacher page. A recording of it for the evidence folder. Any fault the real services show, fixed with a test against the stand-in.
+- **Out.** Attendance fetched from Zoom, which needs a Pro plan. Fetching recordings into the archive. Microsoft Teams.
+- **Done when** both links have opened a real meeting, the README no longer says the code has not met the services, and the pull request shows the recording.
+
+*Annual subscription.* Not started. Three choices below are Tayyab's, and the build waits for them.
+
+- **Claim.** An institute holds a subscription with a start date, an end date one year later and a number of trainee seats. Orbit counts the seats in use, tells the trainer what is left and when the year ends, and applies the limit.
+- **In (proposed).** One organisation record: name, seats, start, end. A trainee takes a seat when they join a course. A subscription panel on the teacher page: seats used and left, days left, archive space and transcription minutes used. A notice from 30 days before the end. After the end, a grace period and then read-only. A renewal that moves the end date a year. A usage export for the renewal conversation. A pitch slide that states the plan and what it includes.
+- **Out (proposed).** Taking payment, invoices and GST. Self-service sign-up. More than one organisation on one server. A price inside the app.
+- **Tayyab decides.**
+  1. The unit: a price per institute per year with a seat ceiling, or a price per trainee seat. The competitor study argues for per institute ([study](<reports/AI LMS competitor landscape India.md>), "Price anchors"), as an inference.
+  2. What a trainee can do after the year ends: read what they already have, or nothing.
+  3. The price on the slide, or a blank for the conversation. The study's anchors run from free to about ₹22,500 a user a year.
+- **Open fact.** Orbit has no sign-in for trainees: a trainee is a browser. A seat that means a person needs a name or a code per trainee. This is the largest piece of the work and it changes the trainee's first screen.
+- **Done when** the choices are made, the tests and browser suites pass, the slide exists in the pitch folder with no internal names, and the review is 5/5.
+
 **29 Dec 2026, the class archive.** Tayyab: "merge 8 and build the archive next". #8 reached 5/5 on b1795f9 with no open comment and was merged as 5119843. The brief's words are "archival of class & study material". Before this the app could only point a finished class at a lesson already in the catalogue. Nothing could be uploaded.
 
 - **Claim.** A trainer uploads a class recording and a handout. Both become searchable text with their places kept: a page number for a document, a time for a recording. A trainee finds a passage by searching, opens the item at that place, and can ask the tutor. The tutor's answer cites the handout's page or the recording's minute, checked the same way as a lesson quote.
@@ -130,6 +152,7 @@ Tayyab authorised this local prototype on 18 Dec with "take full authority ... g
   - **Not shown.** No trainer or trainee has used it. Speech-to-text ran on synthetic speech only. Scans and legacy-font Hindi are not read (OCR and font conversion are roadmap). The encoder was not compared with others, and across languages the right page is seldom first. A Hindi speaker has not reviewed the Hindi sample, strings or answers.
   - **Spend.** About ₹60 on the archive: narration ₹4.8, question runs ₹45.8, transcription ₹4.5, evidence ₹5.3. Running total about ₹247 of the ₹300 cap, estimated from list prices. Check dashboard.sarvam.ai.
   - **Review, 30 Dec.** The first review of pull request #9 scored 3 of 5 with six findings, all real, all fixed with a test that fails on the reviewed code: the header's search, language switch and "restore samples" threw on archive pages; two uploads at once could pass the archive's size; two transcription requests for one recording both took its minutes; a file longer than 1,500 pages or parts looked fully read; an item deleted while being read got its passages back; a scan showed "Page 0 of 0". Reading the same code for the same kinds of fault found three more, also fixed: minutes not returned when a recording is deleted before its turn, a server error when an item is deleted while its file arrives, and word counts that could go stale during a captions upload. The free evaluation run again on the fixed code gives all 72 questions the same rank as before, so no paid run was repeated. Checks on the fixed code: 868 tests and 483 subtests, 21 of 21 saved checks, archive browser suite 21 steps with 21 scans clear, the five older browser suites and both lecture checks passed. Detail in the [report](reports/class-archive.md#found-in-review-and-fixed).
+  - **Merged, 30 Dec.** Second review 5/5 on `9ebeb68`, no open thread, check green. Merged as `bf72a58` under Tayyab's "take full authority, complete the whole thing", after I said twice in the thread that I would merge at 5/5.
   - **Next check.** Review of the pull request to 5/5. Then the live Zoom and Meet check once credentials exist, then the subscription model. Before the pitch: a real class recording through the transcription, and a Hindi speaker's read of the Hindi.
 - 29 Dec 2026, chat and voice ([report](reports/chat-and-voice.md), [evidence](reports/evidence/README.md#ask-and-voice-from-the-real-service), [README section](README.md#ask-and-voice)). Branch `feature/chat-voice`.
   - **Built.** The *Ask* tab, spoken questions, pictures and the paused frame, cited and labelled answers, test-me with marking, *Listen* on answers and explanations, and 144 prepared clips (11.8 MB, 39 minutes). Service: Sarvam `gemma4`, `saaras:v4`, `bulbul:v4-flash`, all in `learning/speech.py`.
