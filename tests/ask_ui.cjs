@@ -200,19 +200,33 @@ async function conversation(browser){
     assert.equal(await far.locator('.ask-sources li').count(),2)
     const link=far.locator('.ask-sources a[data-ask-follow]')
     assert.match(await link.textContent(),/^Open in /)
+    assert.match(await link.getAttribute('href'),/^#watch\/eclipse\/\d$/)
+    assert.equal(await far.locator('.ask-sources [data-jump]').count(),1)
     const count=await turns(page).count()
     await link.click()
     await page.waitForFunction(()=>location.hash.startsWith('#watch/eclipse'))
     await film(page)
     await page.waitForFunction(()=>document.querySelector('#tab-ask')?.getAttribute('aria-selected')==='true')
     assert.equal(await turns(page).count(),count)
-    // In the lesson it now sits in, the same source is replayed in place.
-    assert.equal(await turns(page).last().locator('.ask-sources [data-jump]').count(),1)
+    // In the lesson it now sits in, that source is replayed in place. The source from the lesson just
+    // left has become a link back: its Replay would move this film to a time in another film.
+    const linked=to=>page.waitForFunction(to=>document.querySelector('.ask-turn:last-child .ask-sources a[data-ask-follow]')
+      ?.getAttribute('href').startsWith('#watch/'+to+'/'),to)
+    await linked('phases')
+    const kept=turns(page).last()
+    assert.equal(await kept.locator('.ask-sources [data-jump]').count(),1)
+    assert.match(await kept.locator('.ask-sources a[data-ask-follow]').getAttribute('href'),/^#watch\/phases\/\d$/)
+    assert.match(await kept.locator('.ask-sources li').filter({has:page.locator('a[data-ask-follow]')}).locator('.ask-where').textContent(),/ · /)
+    // Every earlier answer cites the lesson just left, so none of them offers a replay here.
+    assert.equal(await page.locator('.ask-turn [data-jump]').count(),1)
+    assert.ok(await page.locator('.ask-turn a[data-ask-follow]').count()>=2)
     await page.goBack()
     await page.waitForFunction(()=>location.hash==='#watch/phases')
     await film(page)
     await page.click('#tab-ask')
+    await linked('eclipse')
     assert.equal(await turns(page).count(),count)
+    assert.equal(await turns(page).first().locator('a[data-ask-follow]').count(),0)
 
     // Shift+Enter makes a line, Enter sends. Nothing a model or a learner writes becomes markup.
     await page.fill('#ask-q','First line')
@@ -262,10 +276,13 @@ async function pictures(browser){
     await page.click('[data-ask-frame]')
     assert.equal(await pressed(page.locator('[data-ask-frame]')),'true')
     assert.match(await page.locator('.ask-attached').textContent(),/The lesson at 0:16/)
+    // The lesson moves on before the question is sent. The question is still about the frame attached.
+    await page.locator('#film').evaluate(v=>{v.currentTime=4})
     const framed=page.waitForRequest(r=>r.url().endsWith('/api/ask'))
     const turn=await ask(page,'What is this frame showing?')
     const body=(await framed).postDataJSON()
     assert.equal(body.frame,true)
+    assert.ok(Math.abs(body.at-16)<.5,'frame asked for at '+body.at)
     assert.equal('picture' in body,false)
     assert.match(await turn.locator('.ask-beyond p').textContent(),/I read the picture you attached \(frame\)/)
     assert.ok(await page.locator('.ask-attached').isHidden())
@@ -306,15 +323,28 @@ async function voices(browser){
   const page=await pageFor(browser,1320,900)
   try{
     await lesson(page,base)
+    // Every microphone the page opens is counted, to see that none is opened twice or left on.
+    await page.evaluate(()=>{
+      const open=navigator.mediaDevices.getUserMedia.bind(navigator.mediaDevices)
+      window.mics=[]
+      navigator.mediaDevices.getUserMedia=async wanted=>{const stream=await open(wanted);window.mics.push(stream);return stream}
+    })
+    const live=()=>page.evaluate(()=>window.mics.filter(s=>s.getTracks().some(track=>track.readyState==='live')).length)
     // Speaking: the words come back into the box for the learner to check. Nothing is sent as a question yet.
     const heard=page.waitForRequest(r=>r.url().endsWith('/api/listen'))
-    await page.click('[data-ask-mic]')
+    // Two presses before the microphone has opened start one recording, not two.
+    await page.evaluate(()=>{const mic=document.querySelector('[data-ask-mic]');mic.click();mic.click()})
     await page.waitForFunction(()=>document.querySelector('[data-ask-mic]').getAttribute('aria-pressed')==='true')
+    await page.waitForTimeout(300)
+    assert.equal(await page.evaluate(()=>window.mics.length),1)
     assert.match(await page.locator('.ask-status').textContent(),/^Listening\./)
     assert.equal(await page.locator('[data-ask-mic]').getAttribute('aria-label'),'Stop')
     assert.ok(await page.locator('[data-ask-send]').isDisabled())
     await page.waitForTimeout(900)
     await page.click('[data-ask-mic]')
+    // While the words are on their way nothing can be sent and no second recording can start.
+    assert.ok(await page.locator('[data-ask-send]').isDisabled())
+    assert.ok(await page.locator('[data-ask-mic]').isDisabled())
     const clip=(await heard).postDataJSON()
     assert.match(clip.type,/^audio\/(webm|mp4|ogg)/)
     assert.ok(clip.audio.length>1000)
@@ -322,6 +352,21 @@ async function voices(browser){
     assert.equal(await page.locator('.ask-status').textContent(),'Check the words, then send.')
     assert.equal(await turns(page).count(),0)
     assert.equal(await page.evaluate(()=>document.activeElement.id),'ask-q')
+    assert.equal(await live(),0)
+    assert.ok(await page.locator('[data-ask-send]').isEnabled())
+    // Spoken words join a draft already in the box. Enter pressed before they arrive sends nothing,
+    // so they cannot land in the box of the question after.
+    await page.fill('#ask-q','Tell me this:')
+    await page.click('[data-ask-mic]')
+    await page.waitForFunction(()=>document.querySelector('[data-ask-mic]').getAttribute('aria-pressed')==='true')
+    await page.waitForTimeout(900)
+    await page.click('[data-ask-mic]')
+    await page.press('#ask-q','Enter')
+    await page.waitForFunction(words=>document.querySelector('#ask-q').value==='Tell me this: '+words,process.env.ORBIT_SPOKEN)
+    assert.equal(await turns(page).count(),0)
+    assert.equal(await page.evaluate(()=>window.mics.length),2)
+    assert.equal(await live(),0)
+    await page.fill('#ask-q',process.env.ORBIT_SPOKEN)
     await page.press('#ask-q','Enter')
     const turn=turns(page).first()
     await turn.locator('.ask-text').waitFor()

@@ -1,7 +1,7 @@
 """Spoken explanations and answers. A clip is made once and kept under a name made from its words.
 
-The prepared explanations of the short films ship as clips in media/voice, so they play with
-no speech service connected. Anything else is made on request and kept beside the learner
+The prepared explanations ship as clips in media/voice, so they play with no speech service
+connected. Anything else is made on request and kept beside the learner
 database. A clip's name says nothing about who asked for it.
 """
 from __future__ import annotations
@@ -10,6 +10,8 @@ import hashlib
 import os
 import re
 import tempfile
+import threading
+from contextlib import contextmanager
 from pathlib import Path
 
 from .speech import Sarvam
@@ -77,6 +79,29 @@ def ready(text, lang, cache):
     return key if find(key, cache) else None
 
 
+_makers, _guard = {}, threading.Lock()
+
+
+@contextmanager
+def making(key):
+    """One maker at a time for each clip in this process.
+
+    A second request for the same words, from another tab or another learner, waits here
+    and then finds the file, so the speech is paid for once. The same thread may enter twice.
+    """
+    with _guard:
+        entry = _makers.setdefault(key, [threading.RLock(), 0])
+        entry[1] += 1
+    try:
+        with entry[0]:
+            yield
+    finally:
+        with _guard:
+            entry[1] -= 1
+            if not entry[1]:
+                _makers.pop(key, None)
+
+
 def clip(engine, text, lang, cache, key=None):
     """The clip's name, made now if it does not exist. Raises the engine's own error.
 
@@ -84,17 +109,18 @@ def clip(engine, text, lang, cache, key=None):
     formula in them had to be put into speech first.
     """
     key = key or name(text, lang)
-    if find(key, cache):
-        return key
-    sound = engine.say(text, lang)
-    cache = Path(cache)
-    cache.mkdir(parents=True, exist_ok=True)
-    handle, temp = tempfile.mkstemp(dir=cache, suffix=".part")
-    try:
-        with os.fdopen(handle, "wb") as f:
-            f.write(sound)
-        os.replace(temp, cache / (key + ".mp3"))
-    finally:
-        if os.path.exists(temp):
-            os.unlink(temp)
+    with making(key):
+        if find(key, cache):
+            return key
+        sound = engine.say(text, lang)
+        cache = Path(cache)
+        cache.mkdir(parents=True, exist_ok=True)
+        handle, temp = tempfile.mkstemp(dir=cache, suffix=".part")
+        try:
+            with os.fdopen(handle, "wb") as f:
+                f.write(sound)
+            os.replace(temp, cache / (key + ".mp3"))
+        finally:
+            if os.path.exists(temp):
+                os.unlink(temp)
     return key

@@ -10,7 +10,10 @@ import re
 import shutil
 import sqlite3
 import tempfile
+import threading
+import time
 import unittest
+from unittest.mock import patch
 
 from PIL import Image, PngImagePlugin
 
@@ -316,6 +319,31 @@ class Speech(unittest.TestCase):
             self.assertEqual([key + ".mp3"], sorted(p.name for p in Path(home).iterdir()))
             for name in ("../" + key, key + "/..", key.upper(), key[:-1], "", None, key + ".mp3"):
                 self.assertIsNone(voice.find(name, home), name)
+
+    def test_requests_for_the_same_clip_at_the_same_moment_pay_for_one(self):
+        class Slow(Tutor):
+            def say(self, text, lang):
+                time.sleep(.15)
+                return super().say(text, lang)
+
+        with tempfile.TemporaryDirectory() as home:
+            engine, keys = Slow(), []
+            crowd = [threading.Thread(target=lambda: keys.append(voice.clip(engine, "The Moon reflects sunlight.", "en", home)))
+                     for _ in range(4)]
+            for thread in crowd:
+                thread.start()
+            for thread in crowd:
+                thread.join(10)
+            self.assertEqual([voice.name("The Moon reflects sunlight.", "en")] * 4, keys)
+            self.assertEqual(1, len(engine.said))
+            # Nothing is kept about a clip once it is made, and a failed attempt does not block the next.
+            self.assertEqual({}, voice._makers)
+            engine.error = RuntimeError("down")
+            with self.assertRaises(RuntimeError):
+                voice.clip(engine, "Other words.", "en", home)
+            engine.error = None
+            self.assertEqual(voice.name("Other words.", "en"), voice.clip(engine, "Other words.", "en", home))
+            self.assertEqual({}, voice._makers)
 
     def test_narration_reads_the_title_and_then_each_step_as_a_sentence(self):
         self.assertEqual("Why the Moon changes. It reflects sunlight. We see it from the side!",
@@ -628,6 +656,13 @@ class Routes(unittest.TestCase):
         self.assertEqual("ask_wait", refused["code"])
         self.assertTrue(1 <= refused["wait"] <= 301)
         self.assertEqual(15, len(self.tutor.chats))
+        # Past the limit the server does no more work: no picture is decoded and no frame is cut.
+        self.assertEqual("ask_wait", self.ask(429, picture="not a picture")["code"])
+        with patch("learning.server.paused") as cut, patch("learning.server.ask.picture") as decode:
+            self.assertEqual("ask_wait", self.ask(429, frame=True)["code"])
+            self.assertEqual("ask_wait", self.ask(429, picture=png())["code"])
+            cut.assert_not_called()
+            decode.assert_not_called()
         other = self.c.application.test_client()
         other.get("/api/state")
         self.post("path", client=other, course="sky")
@@ -702,6 +737,29 @@ class Routes(unittest.TestCase):
         self.tutor.aloud = "F(s) = 2/(s^2 + 4) again, unchanged from before."
         self.assertEqual("voice_unreadable", self.post("speak", 422, **offer)["code"])
         self.assertEqual(1, len(self.tutor.said))
+
+    def test_two_tabs_listening_to_the_same_answer_are_charged_once(self):
+        self.tutor.reply = answer(part("The transform is L{e^(at)} = 1/(s - a), valid for s > a."))
+        offer = self.ask()["voice"]
+        self.tutor.aloud = "The transform of e to the a t is one over s minus a, valid for s greater than a."
+        say = self.tutor.say
+        self.tutor.say = lambda text, lang: (time.sleep(.15), say(text, lang))[1]
+        before, made = len(self.tutor.chats), []
+
+        def tab():
+            client = self.c.application.test_client()
+            client.get("/api/state")
+            made.append(client.post("/api/speak", json=offer).json)
+
+        tabs = [threading.Thread(target=tab) for _ in range(3)]
+        for thread in tabs:
+            thread.start()
+        for thread in tabs:
+            thread.join(10)
+        self.assertEqual([f"/voice/{voice.name(offer['text'], 'en')}.mp3"] * 3, [m.get("src") for m in made])
+        self.assertEqual(1, len(self.tutor.said))
+        # The formula was put into words once too.
+        self.assertEqual(1, len(self.tutor.chats) - before)
 
     def test_a_hindi_reader_gets_the_course_in_hindi_a_hindi_answer_and_the_hindi_voice(self):
         self.post("language", lang="hi")

@@ -108,7 +108,8 @@ def tutor(fake, sound):
         done(dict(relation="covered", language="hi" if hindi else "en", parts=parts, check=check))
 
     fake.on("POST", "/v2/chat/completions", chat)
-    fake.on("POST", "/speech-to-text", (200, dict(transcript=SPOKEN, language_code="en-IN")))
+    # Slow enough for the page to be caught between Stop and the words coming back.
+    fake.on("POST", "/speech-to-text", (200, dict(transcript=SPOKEN, language_code="en-IN"), .7))
     fake.on("POST", "/text-to-speech", (200, dict(audios=[base64.b64encode(sound).decode()]), .3))
 
 

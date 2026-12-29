@@ -727,6 +727,9 @@ def create_app(storage=None, engine=None, *, clock=time.time, finder=None, teach
         data = records.get(g.token)
         course = COURSES[PARENT[lid]]
         require(data and course["id"] in data["enrolled"])
+        # Counted before the frame is cut, the picture decoded or the lecture searched:
+        # a learner over the limit costs this server no more than the checks above.
+        paced(asking, "ask_wait")
         foreign, lecture = learner.external(lesson), lid not in learner.LESSONS
         picture, kind = None, None
         if frame or sent is not None:
@@ -765,7 +768,6 @@ def create_app(storage=None, engine=None, *, clock=time.time, finder=None, teach
         current = next((ch for ch in shown[lid]["chapters"] if at < ch["end"]), shown[lid]["chapters"][-1])
         place = (f'The learner has the lesson "{shown[lid]["title"]}" open, paused at {ask.clock(at)}, '
                  f'in the section "{current["title"]}".')
-        paced(asking, "ask_wait")
         answer, receipt = outside(lambda: ask.reply(
             speaker, course["title"], sources, question, here=lid, place=place, before=before, image=picture, kind=kind, extra=english,
             beyond=beyond))
@@ -838,13 +840,16 @@ def create_app(storage=None, engine=None, *, clock=time.time, finder=None, teach
         require(speaker is not None, "Voice is not connected on this server.", "voice_off", 404)
         require(records.get(g.token) is not None)
         words = parts[piece]
-        made = voice.ready(words, tongue, voices)
-        if not made:
-            paced(saying, "ask_wait")
-            # A formula is put into words first. The clip is kept under the words on the page.
-            said = outside(ask.spoken, speaker, words)
-            require(said and len(said) <= 2400, "This answer cannot be read aloud. Read it on the page.", "voice_unreadable", 422)
-            made = outside(voice.clip, speaker, said, tongue, voices, voice.name(words, tongue))
+        key = voice.name(words, tongue)
+        # Two requests for the same words, from two tabs, are made once: the second waits and finds the clip.
+        with voice.making(key):
+            made = voice.ready(words, tongue, voices)
+            if not made:
+                paced(saying, "ask_wait")
+                # A formula is put into words first. The clip is kept under the words on the page.
+                said = outside(ask.spoken, speaker, words)
+                require(said and len(said) <= 2400, "This answer cannot be read aloud. Read it on the page.", "voice_unreadable", 422)
+                made = outside(voice.clip, speaker, said, tongue, voices, key)
         return jsonify(src=f"/voice/{made}.mp3", pieces=len(parts))
 
     @app.post("/api/later")

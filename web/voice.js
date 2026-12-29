@@ -72,12 +72,14 @@ export const canRecord = () => Boolean(navigator.mediaDevices?.getUserMedia && w
 // One recording of at most `limit` seconds. start() resolves once the microphone is open;
 // finish() resolves with {audio, type} for the server, or null when nothing was recorded.
 export function recording(limit = 25) {
-  let recorder, stream, timer, done
+  let recorder, stream, timer, done, cancelled = false
   const chunks = []
   const release = () => { clearTimeout(timer); stream?.getTracks().forEach(track => track.stop()) }
   return {
     async start(onLimit) {
       stream = await navigator.mediaDevices.getUserMedia({audio:{channelCount:1, echoCancellation:true, noiseSuppression:true}})
+      // Cancelled while the browser was still asking for the microphone: it must not stay on.
+      if (cancelled) { release(); return }
       const type = KINDS.find(k => MediaRecorder.isTypeSupported(k))
       recorder = new MediaRecorder(stream, {mimeType:type, audioBitsPerSecond:32000})
       recorder.ondataavailable = ev => { if (ev.data.size) chunks.push(ev.data) }
@@ -97,7 +99,7 @@ export function recording(limit = 25) {
       for (let i = 0; i < bytes.length; i += 32768) binary += String.fromCharCode(...bytes.subarray(i, i + 32768))
       return {audio:btoa(binary), type:recorder.mimeType}
     },
-    cancel() { try { if (recorder?.state !== 'inactive') recorder?.stop() } catch {} release() },
+    cancel() { cancelled = true; try { if (recorder?.state !== 'inactive') recorder?.stop() } catch {} release() },
   }
 }
 

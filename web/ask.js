@@ -26,7 +26,8 @@ export function mountAsk(pane, ctx) {
   // Each exchange: {q, picture, reply, error}. Newest last.
   const turns = kept.get(key)
   for (const turn of turns) if (!turn.reply && !turn.error) turn.error = t('ask.interrupted')
-  let attached = null, waiting = false, take = null
+  // A recording passes through three states: opening the microphone, taking sound, and being heard (put into words).
+  let attached = null, waiting = false, take = null, opening = null, hearing = false
 
   pane.innerHTML = `<div class="ask-body"><div class="row-between"><h2>${t('ask.title')}</h2>
       <button class="text-link" data-ask-clear hidden>${t('ask.clear')}</button></div>
@@ -70,8 +71,11 @@ export function mountAsk(pane, ctx) {
     $('[data-ask-frame]', pane)?.setAttribute('aria-pressed', String(attached?.kind === 'frame'))
   }
 
+  // A source is in the lesson on screen now, which need not be the lesson the question was asked in:
+  // the conversation is kept when a link to another lesson of the course is followed.
+  const here = s => s.lesson === ctx.id
   // Where a source can be replayed: a jump in this lesson, or a link to the section in another.
-  const replayLink = s => s.here
+  const replayLink = s => here(s)
     ? `<button class="text-link" data-jump="${s.start}">${icon('replay',16)}${t('ask.replayAt', {time:time(s.start)})}</button>`
     : `<a class="text-link" data-ask-follow href="#watch/${e(s.lesson)}/${s.topic}">${icon('play',16)}${t('ask.openLesson', {lesson:e(s.name)})}</a>`
 
@@ -93,7 +97,7 @@ export function mountAsk(pane, ctx) {
       ${sources.length ? `<details class="ask-sources" open><summary>${t('ask.sources')}</summary><ol>${sources.map(s => `<li>
         <div class="ask-source">${s.image ? `<img class="still" src="${e(s.image)}" width="1152" height="648" alt="${e(s.visual)}" loading="lazy">` : ''}
           <p><b><span class="ask-cite" aria-hidden="true">${number(s.n)}</span>${e(s.title)}</b>
-            <span class="ask-where">${s.here ? '' : e(s.name)+' · '}${range(s)}</span></p></div>
+            <span class="ask-where">${here(s) ? '' : e(s.name)+' · '}${range(s)}</span></p></div>
         ${quotes(s.n).map(q => `<blockquote>${e(q)}</blockquote>`).join('')}
         ${replayLink(s)}</li>`).join('')}</ol></details>` : ''}
       ${r.hinted.length ? `<p class="helper ask-hint">${icon('info',16)}<span>${t('ask.hinted', {titles:e(r.hinted.join(', '))})}</span></p>` : ''}
@@ -115,7 +119,10 @@ export function mountAsk(pane, ctx) {
           : `<p class="ask-wait">${t('ask.thinking')}</p><div class="bars" aria-hidden="true"><i></i><i></i><i></i></div>`}</div></article>`).join('')
     $('[data-ask-clear]', pane).hidden = !turns.length
     starters()
-    for (const b of pane.querySelectorAll('.ask-tools button')) b.disabled = waiting && !('askMic' in b.dataset) || Boolean(take) && 'askSend' in b.dataset
+    // While a recording is taken or heard nothing can be sent: its words belong in this message's box.
+    for (const b of pane.querySelectorAll('.ask-tools button')) {
+      b.disabled = 'askMic' in b.dataset ? hearing : waiting || 'askSend' in b.dataset && Boolean(take || hearing)
+    }
     box.disabled = waiting
   }
 
@@ -136,7 +143,9 @@ export function mountAsk(pane, ctx) {
   async function send(question, picture) {
     if (waiting || !question.trim()) return
     ctx.speaker.stop()
-    const sec = ctx.pausedAt()
+    const now = ctx.pausedAt()
+    // A question about a frame is about the moment that was attached, wherever the lesson is by now.
+    const sec = picture?.kind === 'frame' ? picture.at : now
     const turn = {q:question.trim(), picture}
     // The exchanges before this one, so a follow-up or an answer to the tutor's question makes sense.
     const earlier = turns.filter(x => x.reply?.mode === 'ai').slice(-4)
@@ -181,31 +190,42 @@ export function mountAsk(pane, ctx) {
       button.setAttribute('aria-label', label)
       button.setAttribute('aria-pressed', String(recording))
     }
+    // A press while the microphone is opening or the words are on their way does nothing:
+    // a second recording would have no button to stop it.
+    if (opening || hearing) return
     if (take) {
       const mine = take
       take = null
+      hearing = true
       name(false)
       say(t('ask.hearing'))
       draw()
-      const clip = await mine.finish()
-      if (signal.aborted) return
-      if (!clip) { say(t('ask.heardNothing')); return }
-      const heard = await api('listen', clip, {signal})
-      if (signal.aborted) return
-      box.value = ((box.value.trim() ? box.value.trim()+' ' : '') + heard.text).slice(0, 600)
-      fit()
-      say(t('ask.heard'))
-      box.focus()
+      try {
+        const clip = await mine.finish()
+        if (signal.aborted) return
+        if (!clip) { say(t('ask.heardNothing')); return }
+        const heard = await api('listen', clip, {signal})
+        if (signal.aborted) return
+        box.value = ((box.value.trim() ? box.value.trim()+' ' : '') + heard.text).slice(0, 600)
+        fit()
+        say(t('ask.heard'))
+        box.focus()
+      } finally {
+        hearing = false
+        if (!signal.aborted) draw()
+      }
       return
     }
     ctx.speaker.stop()
     ctx.pausedAt()
-    const mine = recording()
+    const mine = opening = recording()
     try {
       await mine.start(() => { if (take === mine) microphone(button).catch(err => say(err.message)) })
     } catch (err) {
       mine.cancel()
       throw new Error(t(err?.name === 'NotAllowedError' ? 'ask.micBlocked' : 'ask.micMissing'))
+    } finally {
+      opening = null
     }
     if (signal.aborted) { mine.cancel(); return }
     take = mine
@@ -216,7 +236,7 @@ export function mountAsk(pane, ctx) {
 
   form.addEventListener('submit', ev => {
     ev.preventDefault()
-    if (waiting || take) return
+    if (waiting || take || hearing) return
     const question = box.value
     if (question.trim().length < 2) { say(t('error.code.ask_input')); box.focus(); return }
     const picture = attached
@@ -252,7 +272,10 @@ export function mountAsk(pane, ctx) {
     if ('askFile' in d) file.click()
     if ('askFrame' in d) {
       if (attached?.kind === 'frame') attached = null
-      else attached = {kind:'frame', thumb:framePreview(), label:t('ask.frameAt', {time:time(ctx.pausedAt())})}
+      else {
+        const at = ctx.pausedAt()
+        attached = {kind:'frame', at, thumb:framePreview(), label:t('ask.frameAt', {time:time(at)})}
+      }
       drawAttached()
       box.focus()
     }
@@ -268,7 +291,7 @@ export function mountAsk(pane, ctx) {
       busy(b, () => ctx.speaker.toggle(b, turn.reply.voice))
     }
   }, {signal})
-  signal.addEventListener('abort', () => take?.cancel())
+  signal.addEventListener('abort', () => { take?.cancel(); opening?.cancel() })
   draw()
   if (followed === key) { followed = null; ctx.open() }
   // The starters name the section the learner is in, so they follow the lesson.
