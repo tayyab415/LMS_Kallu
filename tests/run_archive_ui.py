@@ -23,6 +23,7 @@ sys.path.insert(0, str(ROOT))
 from learning import archive, ask, speech
 from learning.server import create_app
 from tests.provider_fake import Fake
+from tests.test_archive import crafted
 
 HEARD = "The rods use a pigment called rhodopsin, and bright white light bleaches it."
 
@@ -102,6 +103,10 @@ if __name__ == "__main__":
         scan = io.BytesIO()
         Image.new("RGB", (600, 800), "white").save(scan, "PDF")
         (Path(d) / "scan.pdf").write_bytes(scan.getvalue())
+        # A circular as offices send them: Hindi in a font from before Unicode, a scanned page, a page of plain text.
+        (Path(d) / "mixed.pdf").write_bytes(crafted(
+            [("Helvetica", None, [b"Sub: iGOT Karmayogi Platform for all staff"]), ("ABCDEE+KrutiDev100Wide", None, [b"egkys[kkdkj dk dk;kZy;"])],
+            [], [("Helvetica", None, [b"Every employee completes six hours of training each year."])]))
         (Path(d) / "renamed.docx").write_bytes((ROOT / "tests/fixtures/archive/handout.pdf").read_bytes())
         (Path(d) / "big.txt").write_bytes(b"word " * 1_100_000)
         try:

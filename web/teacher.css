@@ -399,3 +399,4 @@ details button { align-self:flex-start }
 .archive-progress progress { width:100%; height:var(--sp-2); accent-color:var(--c-data) }
 .words form+form,.words form+p { border-top:var(--bw) solid var(--c-rule); padding-top:var(--sp-3) }
 #add button[type=submit] { align-self:flex-end }
+.archive-gap{max-width:72ch;padding:var(--sp-2) var(--sp-3);border-inline-start:3px solid var(--c-warning-ink);background:var(--c-warning-bg);color:var(--c-warning-ink);font-size:var(--fs-meta);line-height:var(--lh-meta)}

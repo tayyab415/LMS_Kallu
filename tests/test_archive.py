@@ -23,7 +23,7 @@ from learning.speech import ServiceError
 
 FIXTURES = ROOT / "tests" / "fixtures" / "archive"
 HANDOUT, NOTES, DECK = (FIXTURES / name for name in ("handout.pdf", "notes.docx", "deck.pptx"))
-FILM, CAPTIONS = FIXTURES / "class.mp4", FIXTURES / "class.vtt"
+FILM, CAPTIONS, CIRCULAR = FIXTURES / "class.mp4", FIXTURES / "class.vtt", FIXTURES / "circular-hi.pdf"
 TOOLS = bool(shutil.which("ffmpeg") and shutil.which("ffprobe"))
 
 
@@ -48,6 +48,43 @@ def office(name, parts):
         for member, text in parts.items():
             z.writestr(member, text)
     return out.getvalue()
+
+
+def crafted(*pages):
+    """A PDF made by hand. A page is [(font name, to-Unicode table or None, [lines as bytes])]."""
+    from pypdf import PdfWriter
+    from pypdf.generic import DecodedStreamObject, DictionaryObject, NameObject
+    writer = PdfWriter()
+    for runs in pages:
+        page = writer.add_blank_page(595, 842)
+        fonts, drawn = DictionaryObject(), [b"BT 72 780 Td"]
+        for i, (name, table, lines) in enumerate(runs, 1):
+            font = DictionaryObject({NameObject("/Type"): NameObject("/Font"), NameObject("/Subtype"): NameObject("/Type1"),
+                                     NameObject("/BaseFont"): NameObject("/" + name)})
+            if table:
+                stream = DecodedStreamObject()
+                stream.set_data(b"/CIDInit /ProcSet findresource begin 12 dict begin begincmap /CMapType 2 def\n"
+                                b"1 begincodespacerange <00> <FF> endcodespacerange\n"
+                                + f"{len(table)} beginbfchar\n".encode()
+                                + "".join(f"<{code:02X}> <{''.join(f'{ord(ch):04X}' for ch in text)}>\n" for code, text in table.items()).encode()
+                                + b"endbfchar endcmap end end")
+                font[NameObject("/ToUnicode")] = writer._add_object(stream)
+            fonts[NameObject(f"/F{i}")] = font
+            for line in lines:
+                drawn.append(f"/F{i} 12 Tf 0 -18 Td <".encode() + line.hex().encode() + b"> Tj")
+        content = DecodedStreamObject()
+        content.set_data(b"\n".join(drawn + [b"ET"]))
+        page[NameObject("/Resources")] = DictionaryObject({NameObject("/Font"): fonts})
+        page[NameObject("/Contents")] = writer._add_object(content)
+    out = io.BytesIO()
+    writer.write(out)
+    return out.getvalue()
+
+
+# One byte for each Hindi sign a test page needs, as a PDF font would number its shapes.
+SHAPES = {i + 1: ch for i, ch in enumerate(" " + "".join(map(chr, range(0x0901, 0x0966))))}
+DRAW = {ch: code for code, ch in SHAPES.items()}
+shapes = lambda text: bytes(DRAW[ch] for ch in text)
 
 
 class Listener:
@@ -113,6 +150,67 @@ class Reading(unittest.TestCase):
             self.assertEqual("archive_unreadable", refused.exception.code)
             Image.new("RGB", (300, 400), "white").save(scan, "PDF")
             self.assertEqual([(1, "")], archive.pdf(scan))
+
+    def test_hindi_drawn_as_joined_shapes_is_read_from_the_text_noted_beside_them(self):
+        lost = []
+        pages = archive.pdf(CIRCULAR, lost)
+        self.assertEqual(([], 2, "hi"), (lost, len(pages), archive.tongue(pages[0][1])))
+        first, second = pages[0][1], pages[1][1]
+        self.assertTrue(first.startswith("वेधशाला भ्रमण: यात्रा और सुरक्षा निर्देश\n\nयात्रा\n\nदो बसें चलेंगी। बस संख्या 1 में समूह क और ख बैठेंगे।"), first[:120])
+        # Every sentence comes back letter for letter: vowel signs, half letters and dotted letters included.
+        for said in ("अपना संस्थान पहचान पत्र साथ रखें। इसके बिना वेधशाला के द्वार पर प्रवेश नहीं मिलेगा।",
+                     "पानी की बोतल साथ लाएँ। डेक पर खाने की कोई चीज़ न ले जाएँ।"):
+            self.assertIn(said, first)
+        for said in ("अवलोकन डेक ज़मीन से 12 मीटर ऊँचा है। रेलिंग पर न झुकें और सीढ़ियों पर दौड़ें नहीं।",
+                     "आपात स्थिति में ड्यूटी प्रशिक्षक को एक्सटेंशन 214 पर फ़ोन करें।",
+                     "वापसी की बस 22:15 बजे चलेगी। सभी प्रशिक्षुओं की गिनती पूरी होने तक बस नहीं चलेगी।"):
+            self.assertIn(said, second)
+        self.assertEqual((first, False), archive.hindi(first))
+
+    def test_the_shapes_alone_would_lose_the_vowel_signs(self):
+        # What the same file gives without the noted text. This is the fault the reader works around.
+        from pypdf import PdfReader
+        plain = PdfReader(str(CIRCULAR)).pages[0].extract_text()
+        self.assertNotIn("संस्थान पहचान पत्र", plain)
+        self.assertTrue(archive.hindi(plain)[1])
+
+    def test_hindi_in_a_font_from_before_unicode_is_left_out_and_the_page_is_named(self):
+        raw = crafted([("Helvetica", None, [b"OFFICE OF THE ACCOUNTANT GENERAL", b"Sub: iGOT Karmayogi Platform"]),
+                       ("ABCDEE+KrutiDev100Wide", None, [b"egkys[kkdkj dk dk;kZy;", b"Hkkjr ljdkj"])],
+                      [("TimesNewRomanPSMT", None, [b"The portal has a mix of online trainings."])])
+        path = Path(self.enterContext(tempfile.TemporaryDirectory())) / "old.pdf"
+        path.write_bytes(raw)
+        lost = []
+        pages = archive.pdf(path, lost)
+        self.assertEqual([1], lost)
+        self.assertEqual("OFFICE OF THE ACCOUNTANT GENERAL Sub: iGOT Karmayogi Platform", " ".join(pages[0][1].split()))
+        self.assertEqual("The portal has a mix of online trainings.", pages[1][1])
+
+    def test_scrambled_hindi_is_left_out_and_its_english_is_kept(self):
+        # A page as Word can write it: the sign for i is lost, and a letter comes back as a vowel sign.
+        scrambled = ["ह ंदी में काम", "ंदी का पालन करें", "मंतरािय", "नयम का पालन", "ि वभाग"]
+        raw = crafted([("ABCDEE+Mangal", SHAPES, [shapes(line) for line in scrambled]),
+                       ("Helvetica", None, [b"MINISTRY OF HOME AFFAIRS", b"Annual programme 2025-26"])],
+                      [("ABCDEE+Mangal", SHAPES, [shapes("बस में पानी रखें।"), shapes("सीमा पर काम करें।")])])
+        path = Path(self.enterContext(tempfile.TemporaryDirectory())) / "word.pdf"
+        path.write_bytes(raw)
+        lost = []
+        pages = archive.pdf(path, lost)
+        self.assertEqual([1], lost)
+        self.assertEqual("MINISTRY OF HOME AFFAIRS Annual programme 2025-26", " ".join(pages[0][1].split()))
+        self.assertEqual("बस में पानी रखें। सीमा पर काम करें।", " ".join(pages[1][1].split()))
+
+    def test_sound_hindi_is_never_taken_for_scrambled(self):
+        import glob
+        own = " ".join(Path(f).read_text() for f in [ROOT / "web/strings/hi.js", ROOT / "web/strings/teacher.hi.js",
+                                                    *glob.glob(str(ROOT / "content/*.json"))])
+        words = archive.HINDI.findall(own)
+        self.assertGreater(len(words), 30_000)
+        self.assertEqual(0, sum(1 for w in words if archive.BROKEN.search(w.strip("।॥"))))
+        self.assertEqual((own, False), archive.hindi(own))
+        # A numbered list by letter, (क) (ख) (ग), is not a page fallen into single letters.
+        listed = "नियम: (क) समय पर आएँ। (ख) पहचान पत्र साथ रखें। (ग) डेक पर दौड़ें नहीं। (घ) प्रशिक्षक की बात मानें।"
+        self.assertEqual((listed, False), archive.hindi(listed))
 
     def test_a_word_file_and_a_deck_are_read(self):
         text = "\n".join(t for _, t in archive.docx(NOTES))
@@ -201,10 +299,20 @@ class Finding(unittest.TestCase):
         for apart in ("class", "focus", "analysis", "glass", "this"):
             self.assertEqual(apart, archive.stem(apart))
 
-    def test_terms_keep_numbers_and_whole_hindi_words(self):
+    def test_terms_keep_numbers_and_drop_words_that_say_nothing(self):
         self.assertEqual(["pass", "mark", "70", "percent"], archive.terms("What is the pass mark? 70 percent."))
-        self.assertEqual(["चंद्रमा", "कलाएँ", "70", "आवर्धन"], archive.terms("चंद्रमा की कलाएँ 70 आवर्धन है।"))
+        self.assertEqual(["चंद्रम", "कला", "70", "आवर्धन"], archive.terms("चंद्रमा की कलाएँ 70 आवर्धन है।"))
         self.assertEqual([], archive.terms("what is the of and?"))
+        self.assertEqual([], archive.terms("क्या यह नहीं है? कहाँ, किसके लिए और कब तक?"))
+
+    def test_a_hindi_word_is_found_whatever_its_spelling_or_ending(self):
+        for family in ("हिंदी हिन्दी", "संबंध सम्बन्ध", "आँख आंख आँखें आँखों", "ज़मीन जमीन \u095bमीन", "फ़ोन फोन", "सीढ़ी सीढ़ियाँ सीढ़ियों सीढियों",
+                       "बस बसें बसों", "कक्षा कक्षाएँ कक्षाओं", "लड़का लड़के लड़कों", "प्रशिक्षु प्रशिक्षुओं", "दूरबीन दूरबीनें दूरबीनों"):
+            self.assertEqual(1, len({archive.stem_hi(w) for w in family.split()}), family)
+        for apart in ("बस", "डेक", "सूर्य", "भोजन", "द्वार", "संख्या"):
+            self.assertIn(archive.stem_hi(apart), (apart, apart[:-1]))
+        # Words that differ stay different.
+        self.assertEqual(4, len({archive.stem_hi(w) for w in "बस बात भोजन भवन".split()}))
 
     def test_the_best_passage_comes_first_and_a_stray_word_is_no_match(self):
         from collections import Counter
@@ -367,7 +475,7 @@ class Shelf(unittest.TestCase):
         self.put("deck.pptx", DECK.read_bytes(), title="Briefing slides")
         hit = self.store.find("owner", ["sky"], "what is the pass mark")[0]
         self.assertEqual((handout["id"], 4.0), (hit["item"]["id"], hit["place"]))
-        self.assertEqual(["mark", "pass"], hit["terms"])
+        self.assertEqual((["mark", "pass"], ["mark", "marks", "pass"]), (hit["terms"], hit["marks"]))
         self.assertEqual("maps", self.store.find("owner", ["maps"], "pass mark")[0]["item"]["course"])
         self.assertEqual([], self.store.find("owner", [], "pass mark"))
         self.assertEqual([], self.store.find("someone else", ["sky", "maps"], "pass mark"))
@@ -516,9 +624,9 @@ class Shelf(unittest.TestCase):
         waiting = self.store.add("owner", "sky", "Never sent", "b.txt", 5, None, 1.0)
         db = sqlite3.connect(self.home / "db.sqlite3")
         with db:
-            db.execute("INSERT INTO archive SELECT 'aaaaaaaaaaaaaaaa',owner,course,kind,title,ext,bytes,created,session,?,note,size,words,lang "
+            db.execute("INSERT INTO archive SELECT 'aaaaaaaaaaaaaaaa',owner,course,kind,title,ext,bytes,created,session,?,note,size,words,lang,lost "
                        "FROM archive WHERE id=?", (archive.HEARING, ready["id"]))
-            db.execute("INSERT INTO archive SELECT 'bbbbbbbbbbbbbbbb',owner,course,kind,title,ext,bytes,created,session,?,note,size,words,lang "
+            db.execute("INSERT INTO archive SELECT 'bbbbbbbbbbbbbbbb',owner,course,kind,title,ext,bytes,created,session,?,note,size,words,lang,lost "
                        "FROM archive WHERE id=?", (archive.READING, ready["id"]))
         db.close()
         shutil.copytree(self.home / "archive" / ready["id"], self.home / "archive" / "bbbbbbbbbbbbbbbb")
@@ -528,6 +636,35 @@ class Shelf(unittest.TestCase):
         self.assertEqual({ready["id"]: (archive.READY, ""), "aaaaaaaaaaaaaaaa": (archive.FAILED, "archive_interrupted"),
                           "bbbbbbbbbbbbbbbb": (archive.READY, "")}, states)
         self.assertNotIn(waiting, states)
+
+    def test_a_shelf_made_before_lost_pages_were_recorded_still_opens(self):
+        self.store.wait()
+        with sqlite3.connect(self.home / "db.sqlite3") as db:
+            db.execute("DROP TABLE archive")
+            db.execute("CREATE TABLE archive (id TEXT PRIMARY KEY, owner TEXT NOT NULL, course TEXT NOT NULL, kind TEXT NOT NULL, "
+                       "title TEXT NOT NULL, ext TEXT NOT NULL, bytes INTEGER NOT NULL, created REAL NOT NULL, session TEXT, "
+                       "state TEXT NOT NULL, note TEXT NOT NULL, size REAL, words TEXT NOT NULL, lang TEXT NOT NULL)")
+            db.execute("INSERT INTO archive VALUES ('cccccccccccccccc','owner','sky','document','Old','txt',5,1.0,NULL,'ready','',1.0,'text','en')")
+        db.close()
+        again = self.open()
+        self.assertEqual([], again.item("owner", "cccccccccccccccc")["lost"])
+        self.assertEqual([], self.put("a.txt", b"Some words here.", store=again)["lost"])
+
+    def test_the_pages_some_text_was_left_out_of_stay_with_the_item(self):
+        raw = crafted([("Helvetica", None, [b"Sub: iGOT Karmayogi Platform"])],
+                      [("Helvetica", None, [b"Office of the Accountant General"]), ("KrutiDev010", None, [b"Hkkjr ljdkj"])])
+        item = self.put("old.pdf", raw)
+        self.assertEqual((archive.READY, [2], 2.0), (item["state"], item["lost"], item["size"]))
+        self.assertEqual([], self.put("handout.pdf", HANDOUT.read_bytes())["lost"])
+
+    def test_a_hindi_document_is_found_by_a_hindi_question_however_it_is_spelt(self):
+        item = self.put("circular-hi.pdf", CIRCULAR.read_bytes())
+        self.assertEqual((archive.READY, "hi", 2.0), (item["state"], item["lang"], item["size"]))
+        for asked, page in (("वापसी की बस कितने बजे चलेगी", 2), ("पहचान पत्र क्यों चाहिए", 1), ("डेक जमीन से कितना ऊंचा है", 2),
+                            ("फोन किस एक्सटेंशन पर करें", 2), ("भोजन कब और कहाँ मिलेगा", 1), ("प्राथमिक उपचार पेटी कहां रखी है", 2)):
+            hits = self.store.find("owner", ["sky"], asked)
+            self.assertTrue(hits and hits[0]["place"] == page, (asked, [(h["place"], h["terms"]) for h in hits]))
+        self.assertEqual([], self.store.find("owner", ["sky"], "क्या यह नहीं है"))
 
     def test_a_row_whose_file_never_came_is_swept_after_an_hour(self):
         key = self.store.add("owner", "sky", "Never sent", "b.txt", 5, None, 1000.0)
@@ -583,7 +720,7 @@ class Routes(unittest.TestCase):
         self.assertNotIn("state", shelf[0])
         self.assertEqual(1, self.c.get("/api/state").json["archive"])
         found = self.post("archive/find", q="When does the bus leave?")["hits"]
-        self.assertEqual((key, 1.0, ["bus", "leav"]), (found[0]["item"]["id"], found[0]["place"], found[0]["terms"]))
+        self.assertEqual((key, 1.0, ["bus", "leaves"]), (found[0]["item"]["id"], found[0]["place"], found[0]["marks"]))
         self.assertIn("The bus leaves at 18:30 and does not wait.", found[0]["text"])
         opened = self.c.get(f"/api/archive/{key}").json
         self.assertEqual([1, 2, 3, 3, 4], [int(p["place"]) for p in opened["parts"]])
@@ -694,6 +831,34 @@ class Routes(unittest.TestCase):
         self.assertEqual((200, []), (gone.status_code, gone.json["items"]))
         self.assertFalse((self.home / "archive" / key).exists())
         self.assertEqual(404, self.c.delete(f"/api/teacher/archive/{key}").status_code)
+
+    def test_pages_that_could_not_be_read_are_counted_for_the_trainer_and_the_trainee(self):
+        raw = crafted([("Helvetica", None, [b"Sub: iGOT Karmayogi Platform for all staff"]),
+                       ("ABCDEE+KrutiDev100Wide", None, [b"egkys[kkdkj dk dk;kZy;"])],
+                      [],  # a page with nothing drawn as text, as a scan is
+                      [("Helvetica", None, [b"Every employee completes six hours of training each year."])])
+        key = self.upload(None, raw=raw, name="circular.pdf", title="Old circular")
+        mine = self.listed()[key]
+        self.assertEqual(("ready", 3.0, 2, 1, [1]), tuple(mine[k] for k in ("state", "size", "passages", "blank", "lost")))
+        seen = self.c.get(f"/api/archive/{key}").json
+        self.assertEqual((1, [1], [1.0, 3.0]), (seen["item"]["blank"], seen["item"]["lost"], [p["place"] for p in seen["parts"]]))
+        self.assertNotIn("egkys", " ".join(p["text"] for p in seen["parts"]))
+        whole = self.upload(HANDOUT)
+        whole = self.listed()[whole]
+        self.assertEqual((0, []), (whole["blank"], whole["lost"]))
+        scan = io.BytesIO()
+        Image.new("RGB", (60, 80), "white").save(scan, "PDF")
+        kept = self.upload(None, raw=scan.getvalue(), name="scan.pdf", title="A scan")
+        kept = self.listed()[kept]
+        self.assertEqual(("kept", 1, []), (kept["state"], kept["blank"], kept["lost"]))
+
+    def test_a_hindi_circular_is_found_and_its_own_words_are_marked(self):
+        key = self.upload(CIRCULAR, title="यात्रा निर्देश")
+        self.assertEqual(("hi", 2.0, 0, []), tuple(self.listed()[key][k] for k in ("lang", "size", "blank", "lost")))
+        hit = self.post("archive/find", q="डेक जमीन से कितना ऊंचा है")["hits"][0]
+        self.assertEqual((key, 2.0), (hit["item"]["id"], hit["place"]))
+        # The question left the dots out. The page's own spelling is what gets marked.
+        self.assertEqual(["ऊँचा", "ज़मीन", "डेक"], hit["marks"])
 
     def test_a_trainer_sees_what_was_read(self):
         key = self.upload(HANDOUT)

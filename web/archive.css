@@ -51,6 +51,8 @@
 .archive-pages p{max-width:72ch;font-size:var(--fs-read);line-height:var(--lh-read);overflow-wrap:anywhere}
 .archive-pages h3{max-width:72ch;margin-top:var(--sp-2);font:var(--fw-strong) var(--fs-read)/var(--lh-read) var(--font-text);letter-spacing:0;overflow-wrap:anywhere}
 .archive-pages h2+h3{margin-top:0}
+/* A page, or part of one, that the file did not give back as text. */
+.archive-pages .archive-left{padding:var(--sp-2) var(--sp-3);border-inline-start:3px solid var(--c-rule);color:var(--c-muted);font-size:var(--fs-meta);line-height:var(--lh-meta)}
 /* The panel is as tall as the window, so a conversation has room, and it stays in view while a document scrolls. */
 .archive-view .side{position:sticky;top:calc(var(--header-h) + var(--sp-3));height:calc(100dvh - var(--header-h) - 2*var(--sp-3));min-height:0;align-self:start}
 .archive-within .search-input{min-height:var(--control-h)}

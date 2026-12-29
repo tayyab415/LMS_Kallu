@@ -13,19 +13,16 @@ const glyph = item => item.kind === 'recording' ? 'play' : 'file'
 const about = item => [item.kind === 'recording' ? t('archive.recording') : `<span lang="en">${e(item.ext.toUpperCase())}</span>`,
   item.kind === 'recording' ? item.size && duration(item.size) : item.size && tn('archive.count.'+item.unit, item.size)].filter(Boolean).join(' · ')
 
-// The words a search matched, marked in a passage. A term is a word without its ending, so it
-// marks every word that starts with it.
-function marked(text, terms) {
-  const stems = terms.filter(s => s.length > 1)
-  return e(text).replace(/[\p{L}\p{M}\p{N}]+/gu, word => {
-    const low = word.toLowerCase()
-    return stems.some(s => low === s || s.length > 2 && low.startsWith(s) && low.length - s.length <= 4) ? `<mark>${word}</mark>` : word
-  })
+// The words a search matched, marked in a passage.
+function marked(text, marks) {
+  const set = new Set(marks)
+  return e(text).replace(/[\p{L}\p{M}\p{N}]+/gu, word => set.has(word.toLowerCase()) ? `<mark>${word}</mark>` : word)
 }
 // The sentences of a passage that hold the most of what was searched for, at most about 300 characters.
-function snippet(text, terms) {
+// marks are the passage's own words that matched, as the server found them.
+function snippet(text, marks) {
   const sentences = text.split(/(?<=[.!?।])\s+|\n+/).filter(Boolean)
-  const hits = s => terms.filter(term => s.toLowerCase().includes(term)).length
+  const hits = s => marks.filter(word => s.toLowerCase().includes(word)).length
   let best = 0
   sentences.forEach((s, i) => { if (hits(s) > hits(sentences[best])) best = i })
   let out = sentences[best], next = best + 1
@@ -85,7 +82,7 @@ export function mountArchiveList(main, state) {
         <span class="archive-kind ${h.item.kind}">${icon(glyph(h.item), 20)}</span>
         <span class="archive-name"><b>${e(h.item.title)} · ${e(place(h.item.unit, h.place))}</b>
           <small>${e(h.item.courseTitle)}</small>
-          <span class="archive-snippet" lang="${e(h.item.lang || 'en')}">${marked(snippet(h.text, h.terms), h.terms)}</span></span></a></li>`).join('')}</ol>
+          <span class="archive-snippet" lang="${e(h.item.lang || 'en')}">${marked(snippet(h.text, h.marks), h.marks)}</span></span></a></li>`).join('')}</ol>
         <button class="text-link" data-clear>${t('archive.clear')}</button>`
       : `<div class="panel archive-empty"><h2>${t('archive.nothing')}</h2><p>${t('archive.nothing.text')}</p>
           <button class="text-link" data-clear>${t('archive.clear')}</button></div>`
@@ -131,7 +128,10 @@ export function mountArchiveItem(main, state, id, where) {
     const speaker = listener(signal)
     document.title = t('app.pageTitle', {page:item.title})
     // Pages of a document, each with its passages. A recording's passages are its transcript.
-    const pages = recorded ? [] : [...new Set(parts.map(p => p.place))].map(n => ({n, parts:parts.filter(p => p.place === n)}))
+    // A page or slide with no passage is a scan or a picture: it still has its place, and says so.
+    const numbered = ['page', 'slide'].includes(item.unit) && item.searchable
+    const places = recorded ? [] : numbered ? Array.from({length:Math.max(1, item.size || 1)}, (_, i) => i + 1) : [...new Set(parts.map(p => p.place))]
+    const pages = places.map(n => ({n, parts:parts.filter(p => p.place === n), lost:item.lost.includes(n)}))
     const last = recorded ? item.size : Math.max(1, item.size || 1)
     const source = item.words === 'captions' ? 'archive.words.captions' : item.words === 'speech' ? 'archive.words.speech' : 'archive.words.none'
     const tabs = [recorded ? 'transcript' : 'pages', 'ask']
@@ -151,7 +151,9 @@ export function mountArchiveItem(main, state, id, where) {
               <a class="button soft" data-original href="${file}" ${item.inline ? 'target="_blank" rel="noopener"' : 'download'}>${icon(item.inline ? 'arrowUp' : 'download', 16)}${t(item.inline ? 'archive.original' : 'archive.download')}</a></div>
             ${item.searchable ? '' : `<p class="hint archive-plain">${t('archive.noText.text')}</p>`}
             <div class="archive-pages" lang="${e(item.lang || 'en')}">${pages.map(page => `<section data-page="${page.n}" tabindex="-1">
-              <h2>${e(place(item.unit, page.n))}</h2>${laid(page.parts.flatMap(p => p.text.split('\n')), item.ext)}</section>`).join('')}</div></div>`}
+              <h2>${e(place(item.unit, page.n))}</h2>${page.lost ? `<p class="archive-left" lang="${locale()}">${t('archive.page.lost')}</p>` : ''}${
+                page.parts.length ? laid(page.parts.flatMap(p => p.text.split('\n')), item.ext)
+                  : page.lost ? '' : `<p class="archive-left" lang="${locale()}">${t('archive.page.blank.'+item.unit)}</p>`}</section>`).join('')}</div></div>`}
           <div class="lesson-foot"><div class="foot-meta"><span class="watch-stats">${about(item)} · ${size(item.bytes)}</span>
             ${recorded ? `<a class="text-link" href="${file}" download>${t('archive.download')}</a>` : ''}</div></div>
         </article>
@@ -168,7 +170,7 @@ export function mountArchiveItem(main, state, id, where) {
             <ol class="transcript-lines archive-lines" ${recorded ? `lang="${e(item.lang || 'en')}"` : ''}>${recorded
               ? parts.map(p => `<li><button data-jump="${p.place}" data-part="${p.n}"><time>${time(p.place)}</time><span>${e(p.text)}</span></button></li>`).join('')
               : pages.map(page => `<li><button data-jump="${page.n}" data-part="${page.n}"><time>${e(place(item.unit, page.n))}</time>
-                  <span>${e(page.parts[0].text.split('\n')[0].slice(0, 90))}</span></button></li>`).join('')}</ol>
+                  <span ${page.parts.length ? '' : `class="muted" lang="${locale()}"`}>${page.parts.length ? e(page.parts[0].text.split('\n')[0].slice(0, 90)) : t('archive.page.none')}</span></button></li>`).join('')}</ol>
           </section>
           <section class="tab-panel" role="tabpanel" id="pane-ask" aria-labelledby="tab-ask" hidden></section>
         </aside></div>`
@@ -265,7 +267,7 @@ export function mountArchiveItem(main, state, id, where) {
       lines.hidden = Boolean(hits.length)
       found.hidden = !hits.length
       found.innerHTML = hits.map(h => `<li><button data-jump="${h.place}" data-play><time>${e(place(item.unit, h.place))}</time>
-        <span>${marked(snippet(h.text, h.terms), h.terms)}</span></button></li>`).join('')
+        <span>${marked(snippet(h.text, h.marks), h.marks)}</span></button></li>`).join('')
     }
     $('.archive-within', main)?.addEventListener('submit', ev => { ev.preventDefault(); find() }, {signal})
     within?.addEventListener('input', () => { if (!within.value.trim()) find() }, {signal})

@@ -1,6 +1,7 @@
 """Builds the sample class material the archive is tested and measured with.
 
-    python scripts/archive_sample.py            the handout, the notes, the deck and the slides (free)
+    python scripts/archive_sample.py            the handout, the Hindi circular, the notes and the deck (free)
+    python scripts/archive_sample.py --only circular   one of them, leaving the rest as they are
     python scripts/archive_sample.py --narrate  also records the class with the speech service (paid, about 5 rupees)
 
 Everything lands in tests/fixtures/archive/. The material is a made-up briefing for an observatory
@@ -129,6 +130,34 @@ NOTES = [
     ]),
 ]
 
+# A circular in Hindi. Its facts are in no other file, so a question about them is answered from Hindi or not at all.
+CIRCULAR = [
+    ("वेधशाला भ्रमण: यात्रा और सुरक्षा निर्देश", [
+        ("यात्रा", [
+            "दो बसें चलेंगी। बस संख्या 1 में समूह क और ख बैठेंगे। बस संख्या 2 में समूह ग और घ बैठेंगे।",
+            "यात्रा में लगभग 45 मिनट लगते हैं। रास्ते में कोई ठहराव नहीं है।",
+            "अपना संस्थान पहचान पत्र साथ रखें। इसके बिना वेधशाला के द्वार पर प्रवेश नहीं मिलेगा।",
+        ]),
+        ("भोजन", [
+            "रात का भोजन 21:00 बजे वेधशाला के भोजनालय में मिलेगा। भोजन शाकाहारी है।",
+            "पानी की बोतल साथ लाएँ। डेक पर खाने की कोई चीज़ न ले जाएँ।",
+        ]),
+    ]),
+    ("सुरक्षा", [
+        ("डेक पर", [
+            "अवलोकन डेक ज़मीन से 12 मीटर ऊँचा है। रेलिंग पर न झुकें और सीढ़ियों पर दौड़ें नहीं।",
+            "बारिश होने पर दूरबीन को तुरंत ढक दें और प्रशिक्षक के कहने पर ही नीचे उतरें।",
+        ]),
+        ("आपात स्थिति", [
+            "आपात स्थिति में ड्यूटी प्रशिक्षक को एक्सटेंशन 214 पर फ़ोन करें।",
+            "प्राथमिक उपचार पेटी बस संख्या 1 में और डेक के प्रवेश द्वार पर रखी है।",
+        ]),
+        ("वापसी", [
+            "वापसी की बस 22:15 बजे चलेगी। सभी प्रशिक्षुओं की गिनती पूरी होने तक बस नहीं चलेगी।",
+        ]),
+    ]),
+]
+
 STYLE = """body{font:15px/1.5 Helvetica,Arial,sans-serif;color:#111;margin:0}
 section{page-break-after:always;padding:8mm 6mm}section:last-child{page-break-after:auto}
 h1{font-size:24px;margin:0 0 14px}h2{font-size:17px;margin:20px 0 6px}p{margin:0 0 9px}"""
@@ -144,15 +173,25 @@ def chrome(*args):
                    check=True, capture_output=True, timeout=120)
 
 
-def handout(folder):
+def printed(name, title, content, style=STYLE):
     pages = "".join(
-        "<section><h1>{}</h1>{}</section>".format(html.escape(title), "".join(
-            f"<h2>{html.escape(head)}</h2>" + "".join(f"<p>{html.escape(line)}</p>" for line in lines)
-            for head, lines in blocks)) for title, blocks in HANDOUT)
-    source = OUT / "handout.html"
-    source.write_text(f'<!doctype html><meta charset="utf-8"><title>Observatory field visit: trainee handout</title>'
-                      f"<style>{STYLE}</style>{pages}\n")
-    chrome(f"--print-to-pdf={OUT / 'handout.pdf'}", "--no-pdf-header-footer", source.as_uri())
+        "<section><h1>{}</h1>{}</section>".format(html.escape(head), "".join(
+            f"<h2>{html.escape(sub)}</h2>" + "".join(f"<p>{html.escape(line)}</p>" for line in lines)
+            for sub, lines in blocks)) for head, blocks in content)
+    source = OUT / f"{name}.html"
+    source.write_text(f'<!doctype html><meta charset="utf-8"><title>{html.escape(title)}</title>'
+                      f"<style>{style}</style>{pages}\n")
+    chrome(f"--print-to-pdf={OUT / f'{name}.pdf'}", "--no-pdf-header-footer", source.as_uri())
+
+
+def handout(folder):
+    printed("handout", "Observatory field visit: trainee handout", HANDOUT)
+
+
+def circular(folder):
+    # Chrome writes Hindi as joined shapes with the text they stand for noted beside them, as most tools do.
+    printed("circular-hi", CIRCULAR[0][0], CIRCULAR,
+            STYLE.replace("Helvetica,Arial,sans-serif", "'Kohinoor Devanagari','Noto Sans Devanagari',sans-serif"))
 
 
 def notes():
@@ -231,13 +270,16 @@ def narrate(folder, pictures):
 def main():
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     p.add_argument("--narrate", action="store_true", help="Record the class with the speech service. Paid.")
+    p.add_argument("--only", choices=["handout", "circular", "notes", "deck"], nargs="*",
+                   help="Build these and leave the other files as they are.")
     args = p.parse_args()
     OUT.mkdir(parents=True, exist_ok=True)
     with tempfile.TemporaryDirectory() as tmp:
         folder = Path(tmp)
-        handout(folder)
-        notes()
-        deck()
+        for name, build in (("handout", lambda: handout(folder)), ("circular", lambda: circular(folder)),
+                            ("notes", notes), ("deck", deck)):
+            if not args.only or name in args.only:
+                build()
         if args.narrate:
             narrate(folder, slides(folder))
     for f in sorted(OUT.iterdir()):

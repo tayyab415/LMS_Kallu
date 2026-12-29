@@ -41,14 +41,21 @@ def register(app, staff, records, clock, store, scribe, gloss):
             records, "SELECT id,title,course FROM sessions WHERE owner=?", (owner(),)) if course in staff.courses}
 
     def counts():
-        return dict(run(records, "SELECT item,COUNT(*) FROM archive_parts GROUP BY item"))
+        """{item: (its passages, the pages or slides that hold them)}"""
+        return {key: (parts, places) for key, parts, places in run(
+            records, "SELECT item,COUNT(*),COUNT(DISTINCT place) FROM archive_parts GROUP BY item")}
 
     def view(item, held, passages, staffed):
         """One item as a page gets it. A trainer also sees its state, and what a transcript would cost."""
         out = dict(id=item["id"], course=item["course"], courseTitle=staff.courses[item["course"]]["title"],
                    kind=item["kind"], unit=unit(item), title=item["title"], ext=item["ext"], bytes=item["bytes"],
                    created=item["created"], size=item["size"], lang=item["lang"], words=item["words"],
-                   searchable=item["state"] == archive.READY, passages=passages.get(item["id"], 0),
+                   searchable=item["state"] == archive.READY, passages=passages.get(item["id"], (0, 0))[0],
+                   # Pages with no text at all (a scan, a picture), and pages some text was left out of
+                   # because the file did not give it back readably.
+                   blank=max(0, int(item["size"] or 0) - passages.get(item["id"], (0, 0))[1])
+                   if item["ext"] in ("pdf", "pptx") and item["state"] in archive.OPEN else 0,
+                   lost=item["lost"],
                    session=item["session"] if item["session"] in held else None,
                    sessionTitle=held.get(item["session"]), inline=item["ext"] in archive.INLINE,
                    video=item["ext"] in ("mp4", "webm"))
@@ -232,7 +239,7 @@ def register(app, staff, records, clock, store, scribe, gloss):
         held, passages = classes(), counts()
         hits = store.find(owner(), courses, query, gloss(query) or "", k=12, only=only)
         return jsonify(hits=[dict(item=view(h["item"], held, passages, False), n=h["n"], place=h["place"], upto=h["upto"],
-                                  text=h["text"], terms=h["terms"]) for h in hits])
+                                  text=h["text"], marks=h["marks"]) for h in hits])
 
     @app.get("/api/archive/<key>")
     def archive_opened(key):

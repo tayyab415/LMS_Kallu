@@ -25,6 +25,7 @@ import sqlite3
 import subprocess
 import tempfile
 import threading
+import unicodedata
 import zipfile
 from xml.etree import ElementTree
 
@@ -49,7 +50,7 @@ SHORTEST = 10          # a piece is cut at a silence, but not before this many s
 READY, KEPT, FAILED, EMPTY, ARRIVING, READING, HEARING = "ready", "kept", "failed", "empty", "arriving", "reading", "hearing"
 # States a trainee can open. A kept item has no words to search: it is opened and nothing more.
 OPEN = (READY, KEPT)
-FIELDS = "id,owner,course,kind,title,ext,bytes,created,session,state,note,size,words,lang"
+FIELDS = "id,owner,course,kind,title,ext,bytes,created,session,state,note,size,words,lang,lost"
 
 
 class Refused(ValueError):
@@ -154,7 +155,7 @@ def reflow(text):
         out.append(line)
         if not line or not after:
             out.append("\n")
-        elif len(line) < .7 * width and (after[0].isupper() or after[0].isdigit() or not after[0].isalnum()):
+        elif len(line) < .7 * width and not after[0].islower():  # Hindi has no capitals: any Hindi letter can start a sentence
             out.append("\n\n")
         elif line[-1] in ".!?।" and len(after) < .5 * width and after[-1] not in ".!?।,;:":
             out.append("\n\n")  # a heading after a full line
@@ -184,8 +185,141 @@ def _member(z, name, limit=30_000_000):
         return f.read(limit + 1)[:limit]
 
 
-def pdf(path):
-    """[(page number, text)] of a PDF. A locked PDF is refused. A scanned page comes back empty."""
+# Hindi fonts from before Unicode. A PDF set in one gives its Hindi back as Latin letters that mean nothing.
+LEGACY = re.compile(r"kruti|devlys|chanakya|shusha|shivaji|akruti|aps-?dv|naidunia|4cgandhi", re.I)
+HINDI = re.compile(r"[\u0900-\u097f\u200c\u200d]+")
+SIGNS = "\u0900-\u0903\u093a-\u094f\u0951-\u0957\u0962\u0963"
+# What no Hindi word does: start with a vowel sign or a half ra, or carry two vowel signs in a row.
+BROKEN = re.compile(f"^[{SIGNS}]|^\u0930\u094d|[\u093e-\u094c][\u093e-\u094c]")
+ACTUAL = "/OrbitActual"
+IDENTITY = b"""/CIDInit /ProcSet findresource begin 12 dict begin begincmap
+/CIDSystemInfo << /Registry (Adobe) /Ordering (UCS) /Supplement 0 >> def
+/CMapName /Adobe-Identity-UCS def /CMapType 2 def
+1 begincodespacerange <0000> <FFFF> endcodespacerange
+1 beginbfrange <0000> <FFFF> <0000> endbfrange
+endcmap CMapName currentdict /CMap defineresource pop end end"""
+
+
+def hindi(text):
+    """(the text, False), or (the text with its Hindi left out, True) when the file gave the Hindi back scrambled.
+
+    Word and other tools can write Hindi into a PDF as shapes whose letters cannot be told again:
+    a vowel sign goes missing or lands on the wrong letter, or a word falls into single letters.
+    Such text looks like Hindi and says something else, so none of it is kept.
+
+    Measured on 34,948 words of this app's own Hindi: no impossible word, and 1 word in 500 is a
+    single letter. On the scrambled pages of a Word-made government PDF: 2 to 20 in 100 impossible,
+    4 to 26 in 100 single. The marks are set between the two.
+    """
+    words = [word.strip("।॥") for word in HINDI.findall(text)]
+    words = [word for word in words if word and not word.isdigit()]
+    broken = sum(1 for word in words if BROKEN.search(word))
+    single = sum(1 for word in words if len(word) == 1)
+    if (broken >= 2 and broken * 100 >= len(words)) or (single >= 5 and single * 100 >= 8 * len(words)):
+        return HINDI.sub("", text), True
+    return text, False
+
+
+def _actual(page, reader):
+    """Puts the words a PDF says its shapes stand for in place of the shapes. True when it changed the page.
+
+    Chrome, Word and others draw joined letters as shapes and note beside them the text they stand
+    for (ActualText). The shapes alone lose vowel signs and half letters, so Hindi comes out wrong.
+    The noted text is written in a font of our own that maps every code to its own character.
+    """
+    from pypdf.generic import (ArrayObject, ByteStringObject, ContentStream, DecodedStreamObject, DictionaryObject,
+                               NameObject, NumberObject, TextStringObject)
+    content = page.get_contents()
+    if content is None or b"ActualText" not in content.get_data():
+        return False
+    content = ContentStream(content, reader, "bytes")
+    resources = page["/Resources"].get_object()
+    named = resources.get("/Properties") or {}
+    out, open_, font, used = [], [], None, False
+    for operands, operator in content.operations:
+        if operator == b"Tf":
+            font = list(operands)
+        if operator in (b"BDC", b"BMC"):
+            span = None
+            if operator == b"BDC" and len(operands) == 2 and not any(open_):
+                given = operands[1]
+                given = named.get(given) if isinstance(given, NameObject) else given
+                given = given.get_object() if given is not None else None
+                if isinstance(given, dict) and "/ActualText" in given:
+                    said = given["/ActualText"]
+                    if not isinstance(said, str):
+                        raw = bytes(said)
+                        said = raw[2:].decode("utf-16-be", "replace") if raw[:2] == b"\xfe\xff" else raw.decode("latin-1")
+                    span = [said.lstrip("\ufeff")]
+            open_.append(span)
+        elif operator == b"EMC":
+            if open_:
+                open_.pop()
+        elif operator in (b"Tj", b"TJ", b"'", b'"') and any(open_):
+            span = next(s for s in open_ if s)
+            if span[0] and font:
+                out += [([NameObject(ACTUAL), font[1]], b"Tf"),
+                        ([ByteStringObject(span[0].encode("utf-16-be", "surrogatepass"))], b"Tj"), (font, b"Tf")]
+                used = True
+            span[0] = ""  # the noted text stands for every shape in the span, and is written once
+            continue
+        out.append((operands, operator))
+    if not used:
+        return False
+    table = DecodedStreamObject()
+    table.set_data(IDENTITY)
+    name = lambda text: NameObject("/" + text)
+    inner = DictionaryObject({name("Type"): name("Font"), name("Subtype"): name("CIDFontType2"), name("BaseFont"): name("OrbitActual"),
+                              name("CIDSystemInfo"): DictionaryObject({name("Registry"): TextStringObject("Adobe"),
+                                                                       name("Ordering"): TextStringObject("Identity"),
+                                                                       name("Supplement"): NumberObject(0)}),
+                              name("DW"): NumberObject(0)})
+    fonts = resources.get("/Font")
+    fonts = DictionaryObject(fonts.get_object()) if fonts is not None else DictionaryObject()
+    fonts[NameObject(ACTUAL)] = DictionaryObject({
+        name("Type"): name("Font"), name("Subtype"): name("Type0"), name("BaseFont"): name("OrbitActual"),
+        name("Encoding"): name("Identity-H"), name("DescendantFonts"): ArrayObject([inner]), name("ToUnicode"): table})
+    content.operations = out
+    resources[NameObject("/Font")] = fonts
+    page[NameObject("/Contents")] = content
+    return True
+
+
+def _page(page, reader):
+    """(the text of one PDF page, whether text was left out because it could not be read back)."""
+    from pypdf.generic import NameObject
+    before = page.get("/Contents"), (page.get("/Resources") or {}).get("/Font")
+    chunks, left = [], []
+
+    def visit(text, cm, tm, font, size):
+        if LEGACY.search(str((font or {}).get("/BaseFont", ""))):
+            left.append(text.strip())
+            text = re.sub(r"\S+", "", text)
+        chunks.append(text)
+
+    try:
+        _actual(page, reader)
+        whole = page.extract_text(visitor_text=visit) or ""
+    except Exception:
+        # The noted text could not be used. The page is read as its shapes say, as before.
+        if before[0] is not None:
+            page[NameObject("/Contents")] = before[0]
+        if before[1] is not None:
+            page["/Resources"].get_object()[NameObject("/Font")] = before[1]
+        chunks, left = [], []
+        whole = page.extract_text(visitor_text=visit) or ""
+    text = "".join(chunks) if any(left) else whole
+    # Our font gives a character beyond the basic plane back as its two halves.
+    text = text.encode("utf-16", "surrogatepass").decode("utf-16", "replace")
+    text, scrambled = hindi(text)
+    return text, scrambled or any(left)
+
+
+def pdf(path, lost=None):
+    """[(page number, text)] of a PDF. A locked PDF is refused. A scanned page comes back empty.
+
+    lost, when given, collects the numbers of the pages some text was left out of.
+    """
     try:
         from pypdf import PdfReader
         from pypdf.errors import PyPdfError
@@ -199,7 +333,10 @@ def pdf(path):
         for number, page in enumerate(reader.pages, 1):
             if number > PAGES or seen > TEXT:
                 break
-            text = "\n\n".join(paragraphs(reflow(page.extract_text() or "")))
+            text, left = _page(page, reader)
+            text = "\n\n".join(paragraphs(reflow(text)))
+            if left and lost is not None:
+                lost.append(number)
             seen += len(text)
             out.append((number, text))
         return out
@@ -393,14 +530,54 @@ def stem(w):
     return w
 
 
-def terms(text):
-    """The words a passage is found by: subject words without their English endings, and numbers."""
+# Hindi words that say nothing about a subject, beyond the ones the tutor's own list holds.
+PLAIN = frozenset("""नहीं लिए साथ तक कोई अपना अपनी अपने कितना कितनी कितने किस किसे किसको किसी जब तब अगर लेकिन
+होगा होगी होंगे हूं रहा रही रहे गया गई गए वाला वाली वाले सभी कुछ बहुत ऐसा ऐसे जैसे द्वारा बाद चाहिए सकता सकती सकते
+क्यों कहां जहां वहां यहां इसके उसके इसे उसे इन उन हम आप मैं मुझे हमें आपको जाए जाएं लेकर बारे किसके किसका किसकी
+उनके उनका उनकी इनके इनका इनकी आपके आपका आपकी हमारे हमारा हमारी मेरे मेरा मेरी इसका इसकी उसका उसकी""".split())
+# One way to write a nasal: हिन्दी and हिंदी are one word, and so are आँख and आंख.
+NASAL = re.compile("[ङञणनम]्(?=[क-म])")
+ENDINGS = (("ियों", "ी"), ("ियां", "ी"), ("ाओं", "ा"), ("ाएं", "ा"), ("ुओं", "ु"), ("ुएं", "ु"), ("ओं", ""), ("ों", ""), ("ें", ""), ("एं", ""))
+
+
+def stem_hi(w):
+    """A Hindi word as the search compares it: one spelling, without its plural or gender ending.
+
+    The dot under a letter (ज़, फ़, ड़) is often left out when typing, so it is left out here.
+    बसें and बसों become बस. लड़का, लड़के and लड़की become one word. This is only a key for matching:
+    the passage is always shown as it was written.
+    """
+    w = unicodedata.normalize("NFD", w).replace("़", "").replace("ँ", "ं")
+    w = NASAL.sub("ं", w)
+    for ending, kept in ENDINGS:
+        if w.endswith(ending) and len(w) - len(ending) >= 2:
+            w = w[:len(w) - len(ending)] + kept
+            break
+    if len(w) >= 4 and w[-1] in "ाेीो" and w[-2] != "्":
+        w = w[:-1]
+    return w
+
+
+def words(text):
+    """[(the word as written, the word as the search compares it)] for the subject words and numbers of a text."""
     out = []
     for w in re.findall(r"(?:[^\W_]|[\u0900-\u0963\u0966-\u097f])+", ask.flat(text)):
         if w in ask.COMMON or len(w) < 2 and not w.isdigit():
             continue
-        out.append(stem(w) if w.isascii() and w.isalpha() else w)
+        if w.isascii():
+            out.append((w, stem(w) if w.isalpha() else w))
+        elif "\u0900" <= w[0] <= "\u097f":
+            plain = unicodedata.normalize("NFD", w).replace("़", "").replace("ँ", "ं")
+            if plain not in PLAIN and plain not in ask.COMMON:
+                out.append((w, stem_hi(w)))
+        else:
+            out.append((w, w))
     return out
+
+
+def terms(text):
+    """The words a passage is found by: subject words without their endings, and numbers."""
+    return [key for _, key in words(text)]
 
 
 def rank(query, passages, k):
@@ -436,7 +613,10 @@ class Store:
         self._worker = None
         self.run("CREATE TABLE IF NOT EXISTS archive (id TEXT PRIMARY KEY, owner TEXT NOT NULL, course TEXT NOT NULL, "
                  "kind TEXT NOT NULL, title TEXT NOT NULL, ext TEXT NOT NULL, bytes INTEGER NOT NULL, created REAL NOT NULL, "
-                 "session TEXT, state TEXT NOT NULL, note TEXT NOT NULL, size REAL, words TEXT NOT NULL, lang TEXT NOT NULL)")
+                 "session TEXT, state TEXT NOT NULL, note TEXT NOT NULL, size REAL, words TEXT NOT NULL, lang TEXT NOT NULL, "
+                 "lost TEXT NOT NULL DEFAULT '[]')")
+        if "lost" not in [column[1] for column in self.run("PRAGMA table_info(archive)")]:
+            self.run("ALTER TABLE archive ADD COLUMN lost TEXT NOT NULL DEFAULT '[]'")
         self.run("CREATE TABLE IF NOT EXISTS archive_parts (item TEXT NOT NULL, n INTEGER NOT NULL, place REAL NOT NULL, "
                  "upto REAL NOT NULL, text TEXT NOT NULL, PRIMARY KEY(item,n)) WITHOUT ROWID")
         # A stopped server leaves work half done. Hearing costs money, so the trainer starts it again
@@ -456,6 +636,7 @@ class Store:
     def _row(self, row):
         item = dict(zip(FIELDS.split(","), row))
         item["kind"] = kind(item["ext"])
+        item["lost"] = json.loads(item["lost"])  # the pages some text was left out of
         return item
 
     def items(self, owner, courses=None, states=None):
@@ -501,8 +682,8 @@ class Store:
             raise Refused("Give the item a title.", "archive_title")
         self._room(size)
         key = secrets.token_hex(8)
-        self.run(f"INSERT INTO archive ({FIELDS}) VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?)",
-                 (key, owner, course, kind(ext), title, ext, 0, now, session, EMPTY, "", None, "", ""))
+        self.run(f"INSERT INTO archive ({FIELDS}) VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)",
+                 (key, owner, course, kind(ext), title, ext, 0, now, session, EMPTY, "", None, "", "", "[]"))
         return key
 
     def _room(self, size):
@@ -621,10 +802,12 @@ class Store:
             # Captions may have arrived while this waited its turn. Without them it is played and not searched.
             self.run("UPDATE archive SET state=?, note='' WHERE id=? AND state=?", (KEPT, key, READING))
             return
-        pages = READERS[item["ext"]](path)
+        lost = []
+        pages = pdf(path, lost) if item["ext"] == "pdf" else READERS[item["ext"]](path)
         rows = [(float(number), float(number), text) for number, page in pages for text in pieces(page)]
         self._keep(key, rows)
         self._set(key, size=float(len(pages)), state=READY if rows else KEPT, note="" if rows else "archive_no_text",
+                  lost=json.dumps(lost),
                   words="text" if rows else "", lang=tongue(" ".join(r[2] for r in rows[:60])))
 
     def caption(self, item, raw):
@@ -762,7 +945,9 @@ class Store:
             # A passage table changed between the two reads. Count again from what was read.
             counted = [Counter(terms(p["text"])) for _, p in pool]
         asked = set(terms(f"{query} {extra}"))
-        return [dict(item=pool[i][0], **pool[i][1], score=score, terms=sorted(asked & set(counted[i])))
+        # marks are the passage's own words that matched, as written, for a page to highlight.
+        return [dict(item=pool[i][0], **pool[i][1], score=score, terms=sorted(asked & set(counted[i])),
+                     marks=sorted({written for written, key in words(pool[i][1]["text"]) if key in asked}))
                 for i, score in rank(f"{query} {extra}", counted, k)]
 
     def around(self, item, place, reach=1):
