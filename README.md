@@ -1,6 +1,6 @@
 # Orbit
 
-A local learner demo for the AI-based LMS brief. [Open Orbit](http://127.0.0.1:8765/) · [MVP upgrade, 20 Dec](reports/mvp-upgrade.md) · [Latest findings](reports/learner-improvements.md) · [Earlier evaluation](reports/learner-evaluation.md) · [Original walkthrough](explainers/learner-explainer/orbit.mp4) · [Captions](explainers/learner-explainer/orbit.srt)
+A local learner demo for the AI-based LMS brief. [Open Orbit](http://127.0.0.1:8765/) · [MVP upgrade, 20 Dec](reports/mvp-upgrade.md) · [Latest findings](reports/learner-improvements.md) · [Learner profile research](reports/learner-profile-research.md) · [Earlier evaluation](reports/learner-evaluation.md) · [Original walkthrough](explainers/learner-explainer/orbit.mp4) · [Captions](explainers/learner-explainer/orbit.srt)
 
 ## Start the demo
 
