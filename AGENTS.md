@@ -19,6 +19,8 @@ Read [audit/00-summary.md](audit/00-summary.md) before proposing any architectur
 
 ## Product direction is open
 
+**Audience: adult trainees and their trainers.** Tayyab, 29 Dec 2026: "dont be shallow" and "this isnt for 5yo kids". Anything a trainee or trainer reads or hears is written for a professional adult: full reasoning, worked steps, the course's own terms, no talking down. Build the complete version of a feature and state what is missing.
+
 First identify who uses the LMS, what they do today and what they want to improve. Compare ideas by the outcome a user can demonstrate. Use the market as a benchmark and build in weeks.
 
 The earlier institute concept combined sessions and attendance, a class archive, a tutor with page or timestamp citations, Hindi voice and India hosting. Keep it as one candidate. Confirm any need for iGOT, multi-site administration, integrations, languages and hosting separately. Keep model and speech providers swappable.

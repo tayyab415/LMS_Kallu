@@ -315,6 +315,8 @@ class Profiles(unittest.TestCase):
         self.assertEqual([True,False],[p.pop("here") for p in state["personas"]])
         # It also carries the mark a tab sends back to prove which student it is showing.
         self.assertRegex(state.pop("shown"),r"^[0-9a-f]{16}$")
+        # And what the tutor can do on this server: with no service connected, the course's own words only.
+        self.assertEqual(dict(ai=False,voice=False,beyond=True),state.pop("ask"))
         expected=dict(learner.dashboard(Records(self.home).get(self.token),self.now),sessions=[])
         for p in expected["personas"]:
             del p["sample"]
