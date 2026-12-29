@@ -71,6 +71,18 @@ TOKENS = [  # (provider, the refusal of the adapter's own request, the refusal o
     (MEET, "HTTP 401, invalid_client", "HTTP 400, unsupported_grant_type"),
 ]
 live = meetings.send
+SILENT = "no answer"  # the server could not be reached, or did not reply in time
+
+
+def ask(label, method, url, headers, data=None):
+    """One live request as a row to keep. A server that does not answer is a row too, never a crash."""
+    kept = dict(method=method, address=url.split("?")[0], query=sorted(parse.parse_qs(url.partition("?")[2])), answer=SILENT)
+    try:
+        status, body = live(label, method, url, headers, data)
+    except meetings.ProviderError as failed:
+        return kept, failed
+    kept["answer"] = meetings.detail(status, body)
+    return kept, (status, body)
 
 
 class Line:
@@ -87,10 +99,11 @@ class Line:
         if self.grant and data:
             form = dict(parse.parse_qsl(data.decode()), grant_type=self.grant)
             data = parse.urlencode(form).encode()
-        status, body = live(label, method, url, headers, data)
-        self.seen.append(dict(method=method, address=address, query=sorted(parse.parse_qs(url.partition("?")[2])),
-                              answer=meetings.detail(status, body)))
-        return status, body
+        kept, reply = ask(label, method, url, headers, data)
+        self.seen.append(kept)
+        if isinstance(reply, meetings.ProviderError):
+            raise reply  # the adapter words this for the trainer, as it would in the app
+        return reply
 
 
 def attempt(act, line):
@@ -110,7 +123,7 @@ def run():
         line, control = Line(), Line(grant="no_such_grant")
         orbit = attempt(provider.token, line)
         attempt(provider.token, control)
-        got, changed = line.seen[-1], control.seen[-1]
+        got, changed = (tried.seen[-1] if tried.seen else dict(answer="nothing was sent") for tried in (line, control))
         rows.append(dict(provider=provider.label, step="token", sent=got, expected=own, orbit=orbit,
                          control=dict(what="the same request with a grant type that does not exist", sent=changed, expected=other),
                          passed=got["answer"] == own and changed["answer"] == other and orbit["code"] == "meeting_auth"))
@@ -119,11 +132,11 @@ def run():
         with patch.object(meetings.Provider, "token", lambda self, fresh=False: "not-a-token"):
             orbit = attempt(act, line)
         got = line.seen[-1] if line.seen else dict(answer="nothing was sent")
-        status, body = live(provider.label, method, unknown, {"Authorization": "Bearer not-a-token", "Accept": "application/json"})
-        beside = dict(method=method, address=unknown, answer=meetings.detail(status, body))
+        beside, _ = ask(provider.label, method, unknown, {"Authorization": "Bearer not-a-token", "Accept": "application/json"})
         rows.append(dict(provider=provider.label, step=step, sent=got, expected=known, orbit=orbit, **(dict(limit=loose) if loose else {}),
                          control=dict(what="a neighbouring address that should not exist", sent=beside, expected="HTTP 404"),
-                         passed=got["answer"] == known and status == 404 and orbit["code"] == "meeting_auth"))
+                         passed=got["answer"] == known and beside["answer"].startswith("HTTP 404")
+                         and orbit["code"] == "meeting_auth"))
     return rows
 
 

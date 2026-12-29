@@ -36,7 +36,7 @@ The Zoom file is the one behind the "Download OpenAPI" link on https://developer
 
 ## What the contract test shows
 
-17 tests and 22 subtests. Each runs the adapter itself with its transport replaced by a recorder, so the request checked is the one a provider would receive.
+19 tests and 26 subtests. Each runs the adapter itself with its transport replaced by a recorder, so the request checked is the one a provider would receive.
 
 - **Token.** Zoom: `POST https://zoom.us/oauth/token`, client ID and secret in a Basic header, which is the one method Zoom's metadata lists. Google: `POST https://oauth2.googleapis.com/token` with the `refresh_token` grant and the client in the form, both listed in Google's metadata.
 - **Requests.** Address, method, path and query parameters, body fields, types and limits for all seven calls: Zoom create, cancel and past participants; Meet create space, list conference records, list participants, list participant sessions.
@@ -67,6 +67,8 @@ Reading it:
 - **Token rows.** The servers refuse the made-up client. The same request with a grant type that does not exist is refused for its grant type instead. So both servers know the grant type Orbit sends. This matters for Zoom, whose `account_credentials` grant is its own and is missing from its metadata.
 - **Call rows.** A known address and method gets "bad token". A misspelt neighbour gets "not found". So each address and method exists at the provider today.
 - **In every row** Orbit turned the refusal into the trainer message "did not accept the saved credentials" with the status and code, and changed nothing.
+
+A server that cannot be reached, or does not answer in 8 seconds, is written as a failed row that says "no answer". The run still finishes and saves its result. Two offline tests run the probe against a stand-in for both providers: one that knows the contract's calls and no others, and one that goes silent.
 
 One row is weaker than the rest. Zoom answers "bad token" to any GET under `/past_meetings/{id}/`, whatever the last word is. So the live result shows the start of that address and the method. The last word, `participants`, rests on Zoom's definition alone.
 

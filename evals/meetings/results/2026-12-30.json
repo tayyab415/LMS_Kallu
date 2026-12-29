@@ -76,6 +76,7 @@
     "sent": {
      "method": "POST",
      "address": "https://api.zoom.us/v2/users/nobody%40example.com/meetingz",
+     "query": [],
      "answer": "HTTP 404, 2300"
     },
     "expected": "HTTP 404"
@@ -101,6 +102,7 @@
     "sent": {
      "method": "DELETE",
      "address": "https://api.zoom.us/v2/meetingz/85746065432",
+     "query": [],
      "answer": "HTTP 404, 2300"
     },
     "expected": "HTTP 404"
@@ -129,6 +131,7 @@
     "sent": {
      "method": "GET",
      "address": "https://api.zoom.us/v2/past_meetingz/85746065432/participants",
+     "query": [],
      "answer": "HTTP 404, 2300"
     },
     "expected": "HTTP 404"
@@ -154,6 +157,7 @@
     "sent": {
      "method": "POST",
      "address": "https://meet.googleapis.com/v2/spacez",
+     "query": [],
      "answer": "HTTP 404"
     },
     "expected": "HTTP 404"
@@ -182,6 +186,7 @@
     "sent": {
      "method": "GET",
      "address": "https://meet.googleapis.com/v2/conferenceRecordz",
+     "query": [],
      "answer": "HTTP 404"
     },
     "expected": "HTTP 404"
@@ -209,6 +214,7 @@
     "sent": {
      "method": "GET",
      "address": "https://meet.googleapis.com/v2/conferenceRecords/probe-record/participantz",
+     "query": [],
      "answer": "HTTP 404"
     },
     "expected": "HTTP 404"
@@ -236,6 +242,7 @@
     "sent": {
      "method": "GET",
      "address": "https://meet.googleapis.com/v2/conferenceRecords/probe-record/participants/probe-person/participantSessionz",
+     "query": [],
      "answer": "HTTP 404"
     },
     "expected": "HTTP 404"

@@ -61,6 +61,13 @@ def wrong(value, shape):
     return found
 
 
+def held(start, call, address):
+    """The path parameters of an address, once it is the published one for this call. None when it is not."""
+    shape = re.sub(r"\\\{\\\+(\w+)\\\}", r"(?P<\1>.+)", re.sub(r"\\\{(\w+)\\\}", r"(?P<\1>[^/]+)", re.escape(call["path"])))
+    found = re.fullmatch(re.escape(start) + shape, address)
+    return None if not found else {k: parse.unquote(v) for k, v in found.groupdict().items()}
+
+
 class Wire:
     """Stands where learning.meetings.send is. Keeps each request and answers it."""
 
@@ -118,9 +125,7 @@ class Case(unittest.TestCase):
 
     def held(self, call, asked):
         """The path parameters of a request, once its address is the published one for this call."""
-        shape = re.sub(r"\\\{\\\+(\w+)\\\}", r"(?P<\1>.+)", re.sub(r"\\\{(\w+)\\\}", r"(?P<\1>[^/]+)", re.escape(call["path"])))
-        found = re.fullmatch(re.escape(self.start) + shape, asked["address"])
-        return None if not found else {k: parse.unquote(v) for k, v in found.groupdict().items()}
+        return held(self.start, call, asked["address"])
 
     def which(self, asked):
         """The published call a request is, by method and address. The longest match wins."""
@@ -405,6 +410,49 @@ class Sources(unittest.TestCase):
         # Its credentials are made-up words on reserved names, and it never reads a real one.
         self.assertTrue(all(v.startswith(("not-a", "nobody@example.com", "Asia/")) for v in probe.FAKE.values()))
         self.assertEqual({k for p in meetings.PROVIDERS.values() for k in p.keys} | {"ORBIT_TIMEZONE"}, set(probe.FAKE))
+
+    def provider(self, silent=()):
+        """Both providers as the probe found them on 30 Dec 2026, for the calls in the contract and no others."""
+        zoom, google = CONTRACT["zoom"], CONTRACT["google"]
+
+        def answer(label, method, url, headers, data=None):
+            address, mine = url.split("?")[0], zoom if "zoom.us" in url else google
+            if any(word in address for word in silent):
+                raise meetings.ProviderError(label, "meeting_unreachable", status=504)
+            if address == mine["token"]["endpoint"]:
+                known = parse.parse_qs(data.decode())["grant_type"][0] in ("account_credentials", "refresh_token")
+                return (400 if mine is zoom or not known else 401), json.dumps(
+                    dict(error="invalid_client" if known else "unsupported_grant_type")).encode()
+            start = mine.get("server") or mine["root"]
+            if any(call["method"] == method and held(start, call, address) is not None for call in mine["calls"].values()):
+                return 401, json.dumps(dict(code=124) if mine is zoom else dict(error=dict(code=401, status="UNAUTHENTICATED"))).encode()
+            return 404, json.dumps(dict(code=2300)).encode() if mine is zoom else b"<!DOCTYPE html>"
+        return answer
+
+    def test_the_probe_passes_on_providers_that_know_the_contracts_calls_and_no_others(self):
+        with patch.dict(os.environ, probe.FAKE), patch.object(probe, "live", self.provider()):
+            rows = probe.run()
+        self.assertEqual([True] * 9, [r["passed"] for r in rows])
+        self.assertEqual(25, probe.line_count(rows))
+        # Every request the adapters built is a call in the contract, and no control is.
+        for r in rows[2:]:
+            mine = CONTRACT["zoom" if r["provider"] == "Zoom" else "google"]
+            known = lambda sent: any(c["method"] == sent["method"] and held(mine.get("server") or mine["root"], c, sent["address"])
+                                     is not None for c in mine["calls"].values())
+            self.assertEqual((True, False), (known(r["sent"]), known(r["control"]["sent"])), r["step"])
+
+    def test_a_provider_that_does_not_answer_is_a_failed_row_in_the_probe(self):
+        for silent, failed in ((("oauth", "/token"), [0, 1]), (("api.zoom.us",), [2, 3, 4]), (("spacez",), [5]),
+                               (("zoom", "google"), list(range(9)))):
+            with self.subTest(silent=silent):
+                with patch.dict(os.environ, probe.FAKE), patch.object(probe, "live", self.provider(silent)):
+                    rows = probe.run()
+                self.assertEqual(failed, [i for i, r in enumerate(rows) if not r["passed"]])
+                quiet = [r for r in rows if probe.SILENT in (r["sent"]["answer"], r["control"]["sent"]["answer"])]
+                self.assertEqual(failed, [rows.index(r) for r in quiet])
+                for r in quiet:
+                    if r["sent"]["answer"] == probe.SILENT:
+                        self.assertEqual("meeting_unreachable", r["orbit"]["code"])
 
     def test_a_value_is_checked_against_a_published_shape(self):
         for value, shape, fits in ((2, dict(type="integer", enum=[1, 2]), True), (5, dict(type="integer", enum=[1, 2]), False),
