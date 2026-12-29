@@ -207,6 +207,20 @@ def locate(quote, body):
     return body[marks[at][1]:marks[at + len(wanted) - 1][1] + 1]
 
 
+def quoted(quote, body):
+    """What a quote copies from body, as body has it, or None.
+
+    A quote is one stretch of the text, or several sentences of it with others left out between
+    them. Every sentence must be found. Those are shown with the gap marked.
+    """
+    whole = locate(quote, body)
+    if whole:
+        return whole
+    pieces = [piece for piece in re.split(r"(?<=[.!?।])\s+|\s*(?:…|\.{3})\s*|\n+", quote.strip()) if piece.strip()]
+    found = [locate(piece, body) for piece in pieces]
+    return " … ".join(found) if len(pieces) > 1 and all(found) else None
+
+
 def tidy(text):
     """A paragraph as shown: its own line breaks kept, runs of spaces and blank lines closed up."""
     lines = [" ".join(line.split()) for line in text.splitlines()]
@@ -217,15 +231,20 @@ def roman_hindi(text, claimed=False):
     """Whether the text is Hindi written in Roman letters, by the small words only that writing uses.
 
     Two different ones, making up a tenth of the words, and one of them longer than the two-letter
-    words that also turn up as symbols in English. One is enough when the writer says it is Hindi.
+    words that also turn up as symbols in English. One of any length is enough when there is another
+    reason to expect Hindi: the writer says it is, or it answers a question asked that way.
     """
     typed = re.findall(r"[a-z]+", text.lower())
     hits = [w for w in typed if len(w) > 1 and w in MARKERS]
-    return (len(set(hits)) >= (1 if claimed else 2) and any(len(w) > 2 for w in hits) and len(hits) * 10 >= len(typed))
+    if not hits or len(hits) * 10 < len(typed):
+        return False
+    return claimed or len(set(hits)) >= 2 and any(len(w) > 2 for w in hits)
 
 
-def accept(output, sources, beyond=True):
+def accept(output, sources, beyond=True, roman=False):
     """dict(relation, language, parts, check) with every part checked, or None when nothing stands.
+
+    roman says the question was Hindi in Roman letters, so a short answer in kind is read as that.
 
     A course part is kept as one only if it names a section given to the model and its quote is
     found in that section. Its quote is then the lesson's own text, not the model's copy. A course
@@ -248,7 +267,7 @@ def accept(output, sources, beyond=True):
             continue
         exact = None
         if basis == "course" and type(quote) is str and type(n) is int and n in known:
-            exact = next((found for found in (locate(quote, b) for b in known[n]["body"]) if found), None)
+            exact = next((found for found in (quoted(quote, b) for b in known[n]["body"]) if found), None)
         if not exact and not beyond:
             continue
         text = tidy(text)
@@ -266,7 +285,7 @@ def accept(output, sources, beyond=True):
     shown = " ".join([k["text"] for k in kept] + [check])
     if re.search(r"[ऀ-ॿ]", shown):
         language = "hi"
-    elif roman_hindi(shown, output.get("language") == "hi-Latn"):
+    elif roman_hindi(shown, roman or output.get("language") == "hi-Latn"):
         language = "hi-Latn"
     else:
         language = "en"
@@ -435,7 +454,7 @@ def reply(engine, course, sources, question, *, here=None, place="", before=(), 
             content = [{"type": "text", "text": content},
                        {"type": "image_url", "image_url": {"url": "data:image/jpeg;base64," + base64.b64encode(image).decode()}}]
         output, receipt = engine.chat(task, content, SCHEMA, tokens=2400, earlier=before)
-        checked = accept(output, given, beyond)
+        checked = accept(output, given, beyond, roman=bool(extra) or roman_hindi(question))
         written = output.get("parts") if type(output) is dict and type(output.get("parts")) is list else []
         # How many parts the model said were the course's, to set beside how many passed the check.
         receipt = {**receipt, "claimed": sum(type(p) is dict and p.get("basis") == "course" for p in written)}

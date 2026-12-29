@@ -13,6 +13,7 @@ from __future__ import annotations
 from collections import Counter
 from contextlib import closing
 import html
+import itertools
 import json
 import logging
 import math
@@ -532,10 +533,13 @@ def stem(w):
 
 
 # Hindi words that say nothing about a subject, beyond the ones the tutor's own list holds.
-PLAIN = frozenset("""नहीं लिए साथ तक कोई अपना अपनी अपने कितना कितनी कितने किस किसे किसको किसी जब तब अगर लेकिन
+PLAIN = frozenset(unicodedata.normalize("NFD", w).replace("़", "").replace("ँ", "ं") for w in """नहीं लिए साथ तक कोई अपना अपनी अपने कितना कितनी कितने किस किसे किसको किसी जब तब अगर लेकिन
 होगा होगी होंगे हूं रहा रही रहे गया गई गए वाला वाली वाले सभी कुछ बहुत ऐसा ऐसे जैसे द्वारा बाद चाहिए सकता सकती सकते
 क्यों कहां जहां वहां यहां इसके उसके इसे उसे इन उन हम आप मैं मुझे हमें आपको जाए जाएं लेकर बारे किसके किसका किसकी
-उनके उनका उनकी इनके इनका इनकी आपके आपका आपकी हमारे हमारा हमारी मेरे मेरा मेरी इसका इसकी उसका उसकी""".split())
+उनके उनका उनकी इनके इनका इनकी आपके आपका आपकी हमारे हमारा हमारी मेरे मेरा मेरी इसका इसकी उसका उसकी
+होना होने हुआ हुई हुए हों होकर करना करने करता करती करते करेगा करेगी करेंगे किया किए करके जाना जाने जाता जाती जाते जा
+लेना लेने लेता लेती लेते ले लें लिया देना देने देता देती देते दे दें दिया दिए लगना लगने लगता लगती लगते लगा लगी लगे
+रहना रहने रहता रहती रहते सकना सकें पड़ता पड़ती पड़ते पड़ा पड़ी पड़े""".split())
 # One way to write a nasal: हिन्दी and हिंदी are one word, and so are आँख and आंख.
 NASAL = re.compile("[ङञणनम]्(?=[क-म])")
 ENDINGS = (("ियों", "ी"), ("ियां", "ी"), ("ाओं", "ा"), ("ाएं", "ा"), ("ुओं", "ु"), ("ुएं", "ु"), ("ओं", ""), ("ों", ""), ("ें", ""), ("एं", ""))
@@ -667,7 +671,8 @@ class Store:
         self.sound, self.price = minutes * 60.0, price
         self._lock = threading.Lock()
         self._terms = {}
-        self._jobs = queue.Queue()
+        # Reading and hearing go first. Making vectors waits its turn behind them.
+        self._jobs, self._order = queue.PriorityQueue(), itertools.count()
         self._worker = None
         self.run("CREATE TABLE IF NOT EXISTS archive (id TEXT PRIMARY KEY, owner TEXT NOT NULL, course TEXT NOT NULL, "
                  "kind TEXT NOT NULL, title TEXT NOT NULL, ext TEXT NOT NULL, bytes INTEGER NOT NULL, created REAL NOT NULL, "
@@ -691,7 +696,7 @@ class Store:
             for (key,) in self.run(
                     "SELECT id FROM archive a WHERE state=? AND (SELECT COUNT(*) FROM archive_parts p WHERE p.item=a.id) > "
                     "(SELECT COUNT(*) FROM archive_vectors v WHERE v.item=a.id AND v.tag=?)", (READY, meaning.tag)):
-                self._queue(self.embed, key)
+                self._queue(self.embed, key, later=True)
 
     def run(self, sql, args=(), *, many=False):
         with closing(sqlite3.connect(self.database, timeout=10)) as db, db:
@@ -741,7 +746,7 @@ class Store:
             self._vectors.pop(key, None)
         self._terms.pop(key, None)
         if rows and self.meaning is not None:
-            self._queue(self.embed, key)
+            self._queue(self.embed, key, later=True)
 
     def embed(self, key):
         """Gives each passage of an item its vector, for matching by meaning. The item is searchable by words meanwhile."""
@@ -764,6 +769,10 @@ class Store:
                              (key, part["n"], self.meaning.tag, numpy.asarray(vector, numpy.float32).tobytes(), key, part["n"],
                               part["text"]))
                     self._vectors.pop(key, None)
+                if not self._jobs.empty():
+                    # Something else is waiting, perhaps a file just uploaded. It goes first and this carries on after.
+                    self._queue(self.embed, key, later=True)
+                    return
         except Exception as err:  # matching by words does not depend on this
             logging.getLogger(__name__).warning("Passage vectors not made (%s)", type(err).__name__)
 
@@ -878,9 +887,9 @@ class Store:
 
     # Reading
 
-    def _queue(self, work, *args):
+    def _queue(self, work, *args, later=False):
         with self._lock:
-            self._jobs.put((work, args))
+            self._jobs.put((int(later), next(self._order), work, args))
             if self._worker is None or not self._worker.is_alive():
                 self._worker = threading.Thread(target=self._work, daemon=True)
                 self._worker.start()
@@ -888,7 +897,7 @@ class Store:
     def _work(self):
         while True:
             try:
-                work, args = self._jobs.get(timeout=.5)
+                _, _, work, args = self._jobs.get(timeout=.5)
             except queue.Empty:
                 with self._lock:
                     if self._jobs.empty():
@@ -1072,8 +1081,10 @@ class Store:
         asked = set(terms(f"{query} {extra}"))
         ranked = rank(f"{query} {extra}", counted, max(k, NEAR))
         scores = dict(ranked)
-        # A question with no subject word in it ("what is this?") has no meaning to match either.
-        close, near = self._close(pool, query) if asked else ([], {})
+        # A question with no subject word in it ("what is this?") has no meaning to match either. A word or
+        # two typed, that the archive holds, is a lookup: the passages with those words are what was asked for.
+        lookup = ranked and len(query.split()) <= 2
+        close, near = self._close(pool, query) if asked and not lookup else ([], {})
         order = joined([i for i, _ in ranked], close, k) if close else [i for i, _ in ranked][:k]
         # marks are the passage's own words that matched, as written, for a page to highlight.
         return [dict(item=pool[i][0], **pool[i][1], score=scores.get(i, 0.0), terms=sorted(asked & set(counted[i])),

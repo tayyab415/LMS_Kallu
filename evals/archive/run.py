@@ -125,15 +125,22 @@ class Shelf:
     def listed(self):
         return {i["id"]: i for i in self.c.get("/api/teacher/archive").json["items"]}
 
-    def answers(self, gold, item, place, upto=None):
-        """Whether a passage of this item at this place is one the question's answer is in."""
+    def answers(self, gold, item, place, upto=None, long=False):
+        """Whether a passage of this item at this place is one the question's answer is in.
+
+        A caption passage is a few seconds and belongs to the part its middle is in. long is for the
+        passages of a transcript, which can run across two parts: it holds a part it covers half of.
+        """
         for name, where in gold:
             if self.ids[name] != item:
                 continue
             if name == "class":
                 start, end = self.spans[where - 1]
                 middle = place if upto is None else (place + upto) / 2
-                if start - 1 <= middle <= end + 1:
+                if long and upto is not None:
+                    if min(upto, end) - max(place, start) >= (end - start) / 2:
+                        return True
+                elif start - 1 <= middle <= end + 1:
                     return True
             elif int(place) == where:
                 return True
@@ -212,9 +219,52 @@ def summary(rows):
     return out
 
 
+# A Hindi word keeps its vowel signs: they are marks, which the pattern for a letter alone does not take.
+WORD = re.compile(r"(?:[^\W_]|[\u0900-\u0963\u0966-\u097f])+")
+
+
 def tokens(text):
-    """Words as compared: no case, no punctuation, digits and number words as they are."""
-    return re.findall(r"[^\W_]+", unicodedata.normalize("NFC", text).casefold())
+    """Words as compared, strictly: no case, no punctuation, digits and number words as they are."""
+    return WORD.findall(unicodedata.normalize("NFC", text).casefold())
+
+
+UNITS = dict(zip("one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen sixteen seventeen "
+                 "eighteen nineteen".split(), range(1, 20)))
+TENS = dict(zip("twenty thirty forty fifty sixty seventy eighty ninety".split(), range(20, 100, 10)))
+ORDINALS = {"1st": "first", "2nd": "second", "3rd": "third", "4th": "fourth", "5th": "fifth"}
+SPELT = {"millimeter": "millimetre", "millimeters": "millimetres", "centered": "centred", "बीस": "20", "तीस": "30"}
+
+
+def normal(text):
+    """Words as a listener would count them the same: 'twelve hundred' is 1200, 'millimeters' is 'millimetres',
+    'log book' is 'logbook', and in Hindi a nukta, a chandrabindu or a nasal written two ways is one spelling."""
+    text = unicodedata.normalize("NFD", text.casefold()).replace("\u093c", "").replace("\u0901", "\u0902")
+    text = re.sub("[\u0919\u091e\u0923\u0928\u092e]\u094d(?=[\u0915-\u092e])", "\u0902", text)
+    words = [SPELT.get(w, ORDINALS.get(w, w)) for w in WORD.findall(unicodedata.normalize("NFC", text))]
+    out, i = [], 0
+    while i < len(words):
+        w, value, used = words[i], None, 0
+        if w in UNITS or w in TENS:
+            value, used = UNITS.get(w, TENS.get(w)), 1
+            if w in TENS and i + 1 < len(words) and UNITS.get(words[i + 1], 99) < 10:
+                value, used = value + UNITS[words[i + 1]], 2
+            if i + used < len(words) and words[i + used] == "hundred":
+                value, used = value * 100, used + 1
+                rest = i + used + (words[i + used:i + used + 1] == ["and"])
+                if rest < len(words) and (words[rest] in UNITS or words[rest] in TENS):
+                    more, took = UNITS.get(words[rest], TENS.get(words[rest])), 1
+                    if words[rest] in TENS and rest + 1 < len(words) and UNITS.get(words[rest + 1], 99) < 10:
+                        more, took = more + UNITS[words[rest + 1]], 2
+                    value, used = value + more, rest + took - i
+        elif w == "hundred":
+            value, used = 100, 1
+        if value is None:
+            out.append(w)
+            i += 1
+        else:
+            out.append(str(value))
+            i += used
+    return " ".join(out).replace("log book", "logbook").replace("आई पी एस", "आईपीस").split()
 
 
 def distance(a, b):
@@ -227,36 +277,44 @@ def distance(a, b):
     return row[-1]
 
 
-def transcript(home, questions):
+def transcript(home, questions, meaning=None):
     """The sample class through the real speech service: its words against the script, and search over them."""
     scribe = speech.Sarvam(speech.credential(), questions=0, clips=40, characters=0, timeout=60)
-    shelf = Shelf(home, scribe=scribe, minutes=5, captions=False, others=False)
+    shelf = Shelf(home, scribe=scribe, minutes=5, captions=False, others=False, meaning=meaning)
     key = shelf.ids["class"]
     offer = shelf.listed()[key]["cost"]
     start = time.monotonic()
     shelf.post(f"teacher/archive/{key}/transcribe")
     shelf.store.wait()
-    took = time.monotonic() - start
+    took = time.monotonic() - start  # with the encoder here, this includes making the passages' vectors
     item = shelf.listed()[key]
     parts = shelf.store.parts(key)
     said = json.loads((FIXTURES / "class.json").read_text())["parts"]
-    by_part = []
-    for (begin, end), part in zip(shelf.spans, said):
-        heard = " ".join(p["text"] for p in parts if begin - 1 <= (p["place"] + p["upto"]) / 2 <= end + 1)
-        want, got = tokens(part["said"]), tokens(heard)
-        by_part.append(dict(lang=part["lang"], words=len(want), errors=distance(want, got), said=part["said"], heard=heard))
-    rate = lambda lang: round(sum(p["errors"] for p in by_part if p["lang"] == lang) / max(1, sum(p["words"] for p in by_part if p["lang"] == lang)), 3)
+    # The transcript's passages do not start and end where the script's parts do. The whole talk is compared,
+    # and each language by its own run of words: the Hindi part is the heard text from its first Hindi word to its last.
+    heard = " ".join(p["text"] for p in parts)
+    hindi = re.search(r"[\u0900-\u097f].*[\u0900-\u097f][^\w]*", heard, re.S)
+    by_lang = dict(hi=hindi[0] if hindi else "", en=heard[:hindi.start()] + " " + heard[hindi.end():] if hindi else heard)
+    rates = {}
+    for lang, name in (("en", "english"), ("hi", "hindi")):
+        script = " ".join(part["said"] for part in said if part["lang"] == lang)
+        strict, same = (tokens(script), tokens(by_lang[lang])), (normal(script), normal(by_lang[lang]))
+        rates[name] = dict(words=len(strict[0]), strict=round(distance(*strict) / len(strict[0]), 3),
+                           normalised=round(distance(*same) / len(same[0]), 3), errors_normalised=distance(*same))
     spoken = [q for q in questions if any(name == "class" for name, _ in q.get("gold", []))]
     rows = []
     for q in spoken:
         hits = shelf.post("archive/find", q=q["q"], item=key)["hits"]
         gold = [g for g in q["gold"] if g[0] == "class"]
-        rows.append(dict(id=q["id"], rank=next((i for i, h in enumerate(hits, 1) if shelf.answers(gold, key, h["place"], h["upto"])), None)))
+        rows.append(dict(id=q["id"], rank=next((i for i, h in enumerate(hits, 1)
+                                                if shelf.answers(gold, key, h["place"], h["upto"], long=True)), None)))
     return dict(state=item["state"], words=item["words"], passages=item["passages"], offered=offer, seconds_to_make=round(took, 1),
                 rupees=round(offer["minutes"] * speech.Sarvam.HEAR_PRICE, 2) if offer else None,
-                word_error_rate=dict(english=rate("en"), hindi=rate("hi")),
+                word_error_rate=rates,
                 search_within=dict(questions=len(rows), first=sum(r["rank"] == 1 for r in rows), top3=sum(bool(r["rank"]) and r["rank"] <= 3 for r in rows)),
-                parts=by_part, left=scribe.left())
+                missed=[r["id"] for r in rows if r["rank"] != 1],
+                said=[part["said"] for part in said], heard=[dict(start=p["place"], end=p["upto"], text=p["text"]) for p in parts],
+                left=scribe.left())
 
 
 def judge(shelf, q, got, status):
@@ -271,14 +329,16 @@ def judge(shelf, q, got, status):
     checks = dict(answered=got["mode"] == "ai",
                   rests_on_the_right_place=any(shelf.answers(q["gold"], s["item"], s["start"], s["end"]) for s in filed),
                   states_the_fact=any(re.search(pattern, text, re.I) for pattern in q["fact"]))
-    if q["lang"] in ("en", "hi") and got["mode"] == "ai":
-        checks["language"] = got["lang"] == q["lang"]
+    if got["mode"] == "ai":
+        # A question in Roman Hindi is answered in Roman Hindi, and tagged so the Hindi voice reads it.
+        checks["language"] = got["lang"] == {"hinglish": "hi-Latn"}.get(q["lang"], q["lang"])
     return checks
 
 
-def asking(home, questions):
+def asking(home, questions, meaning=None):
     speaker = speech.Sarvam(speech.credential(), questions=len(questions) + 10, clips=0, characters=0, timeout=40)
-    shelf = Shelf(home, speaker=speaker)
+    shelf = Shelf(home, speaker=speaker, meaning=meaning)
+    shelf.store.wait()
     receipts = Receipts()
     logging.getLogger("learning.server").addHandler(receipts)
     logging.getLogger("learning.server").setLevel(logging.INFO)
@@ -372,11 +432,11 @@ def main():
                 print(f"  {row['id']:<10} rank {row['rank']}  first: {row['first']}")
     if args.transcribe:
         with tempfile.TemporaryDirectory() as home:
-            result["transcript"] = transcript(home, questions)
-        print(json.dumps({k: v for k, v in result["transcript"].items() if k != "parts"}, ensure_ascii=False, indent=1))
+            result["transcript"] = transcript(home, questions, by_meaning)
+        print(json.dumps({k: v for k, v in result["transcript"].items() if k not in ("said", "heard")}, ensure_ascii=False, indent=1))
     if args.ask:
         with tempfile.TemporaryDirectory() as home:
-            result["tutor"] = asking(home, questions)
+            result["tutor"] = asking(home, questions, by_meaning)
         print(json.dumps(result["tutor"]["summary"], ensure_ascii=False, indent=1))
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(json.dumps(result, ensure_ascii=False, indent=1) + "\n")

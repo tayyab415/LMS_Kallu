@@ -748,6 +748,18 @@ class ByMeaning(unittest.TestCase):
         self.assertEqual("late.txt"[-3:], hits[1]["item"]["ext"])
         self.assertTrue(all(h["near"] is None or h["near"] >= archive.CLOSE for h in hits))
 
+    def test_a_word_or_two_that_the_archive_holds_is_looked_up_by_words_alone(self):
+        self.put("handout.pdf", HANDOUT.read_bytes())
+        self.put("late.txt", b"The exam is on Friday.")
+        before = self.ideas.queries
+        hits = self.store.find("owner", ["sky"], "pass mark")
+        self.assertEqual(([4.0], before), ([h["place"] for h in hits], self.ideas.queries))
+        self.assertTrue(all(h["marks"] for h in hits))
+        # Two words the archive does not hold are still matched by meaning.
+        self.assertEqual({"txt", "pdf"}, {h["item"]["ext"] for h in self.store.find("owner", ["sky"], "score needed")})
+        # And a whole question is matched both ways.
+        self.assertIn("txt", [h["item"]["ext"] for h in self.store.find("owner", ["sky"], "What is the pass mark for the practical?")])
+
     def test_another_subject_and_a_question_with_no_subject_find_nothing(self):
         self.put("handout.pdf", HANDOUT.read_bytes())
         before = self.ideas.queries
@@ -763,6 +775,36 @@ class ByMeaning(unittest.TestCase):
         self.assertEqual(1, self.vectors(note["id"]))
         self.store.remove(note["id"])
         self.assertEqual(0, self.vectors())
+
+    def test_a_file_just_uploaded_is_read_before_another_files_vectors_are_finished(self):
+        gate, seen = threading.Event(), []
+
+        class Slow(Ideas):
+            def document(self, title, text):
+                seen.append(title)
+                gate.wait(5)
+                return super().document(title, text)
+
+        store = self.open(Slow())
+        long = "\n\n".join(f"Paragraph {n}. " + "The bus leaves at noon and the torch is red. " * 40 for n in range(6)).encode()
+        first = store.add("owner", "sky", "Long notes", "long.txt", len(long), None, 100.0)
+        store.take(store.item("owner", first), io.BytesIO(long))
+        for _ in range(200):
+            if seen:
+                break
+            threading.Event().wait(.01)
+        self.assertEqual(["Long notes"], seen)  # its first vector is being made
+        self.assertGreater(len(store.parts(first)), 3)
+        read = store.read
+        store.read = lambda key: (seen.append("read"), read(key))[1]
+        second = store.add("owner", "sky", "Short note", "short.txt", 20, None, 101.0)
+        store.take(store.item("owner", second), io.BytesIO(b"The pass mark is 70."))
+        gate.set()
+        store.wait()
+        # The short note was read after one more passage at most, not after all of the long one's.
+        self.assertLessEqual(seen.index("read"), 2, seen)
+        self.assertEqual(len(store.parts(first)) + 1, store.run("SELECT COUNT(*) FROM archive_vectors")[0][0])
+        self.assertEqual(archive.READY, store.item("owner", second)["state"])
 
     def test_passages_read_before_the_encoder_came_or_by_another_one_get_their_vectors_at_start(self):
         plain = Store(self.home / "db.sqlite3", self.home / "archive")

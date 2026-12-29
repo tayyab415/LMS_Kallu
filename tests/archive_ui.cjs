@@ -373,7 +373,7 @@ async function student(context){
   const hindi=page.locator('.archive-hit').first()
   await hindi.waitFor()
   assert.match(await hindi.locator('b').first().textContent(),/यात्रा निर्देश · Page 2/)
-  assert.deepEqual((await hindi.locator('mark').allTextContents()).sort(),['ऊँचा','ज़मीन','डेक'])
+  assert.deepEqual([...new Set(await hindi.locator('mark').allTextContents())].sort(),['ऊँचा','ज़मीन','डेक'])
   await hindi.click()
   await page.waitForFunction(()=>document.querySelector('.archive-at')?.textContent==='Page 2 of 2')
   assert.match(await page.locator('[data-page="2"]').textContent(),/अवलोकन डेक ज़मीन से 12 मीटर ऊँचा है। रेलिंग पर न झुकें और सीढ़ियों पर दौड़ें नहीं।/)

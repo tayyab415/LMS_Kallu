@@ -115,10 +115,29 @@ class Quotes(unittest.TestCase):
         for scrap in ("", "Moon", "the", "sunlight.", "a b", "  …  "):
             self.assertIsNone(ask.locate(scrap, self.BODY), scrap)
 
+    def test_a_quote_may_leave_out_sentences_between_the_ones_it_copies(self):
+        body = "The pass mark is 70 percent. Setting up carries 30 marks. A trainee who does not pass may take the test again once."
+        self.assertEqual("The pass mark is 70 percent. … A trainee who does not pass may take the test again once.",
+                         ask.quoted("The pass mark is 70 percent. A trainee who does not pass may take the test again once.", body))
+        self.assertEqual("The pass mark is 70 percent … may take the test again once.",
+                         ask.quoted("the pass mark is 70 percent... may take the test again once.", body))
+        self.assertEqual("Setting up carries 30 marks.", ask.quoted("Setting up carries 30 marks.", body))
+        # Every sentence has to be the section's. One that is not spoils the quote.
+        for wrong in ("The pass mark is 70 percent. A trainee may take it twice.", "The pass mark is 80 percent. Setting up carries 30 marks.",
+                      "The pass mark is 70 percent. Yes.", "The pass mark is 70 percent, always."):
+            self.assertIsNone(ask.quoted(wrong, body), wrong)
+        sources = [ask.source(1, "a", "A", 0, "One", 0, 10, body)]
+        out = ask.accept(answer(part("x", 1, "The pass mark is 70 percent. A trainee who does not pass may take the test again once.")), sources)
+        self.assertEqual(("course", "The pass mark is 70 percent. … A trainee who does not pass may take the test again once."),
+                         (out["parts"][0]["basis"], out["parts"][0]["quote"]))
+
     def test_a_quote_cannot_join_two_sections(self):
         sources = [ask.source(1, "a", "A", 0, "One", 0, 10, "The Moon reflects sunlight."),
                    ask.source(2, "a", "A", 1, "Two", 10, 20, "Except during an eclipse, the Sun lights half of it.")]
         out = ask.accept(answer(part("x is so", 1, "Except during an eclipse, the Sun lights half of it.")), sources, beyond=False)
+        self.assertIsNone(out)
+        out = ask.accept(answer(part("x is so", 1, "The Moon reflects sunlight. Except during an eclipse, the Sun lights half of it.")),
+                         sources, beyond=False)
         self.assertIsNone(out)
 
 
@@ -180,6 +199,13 @@ class Checking(unittest.TestCase):
         for english in ("Let h(t) be the step. Then ke and ka are constants in this model.", "The answer is se, as in the table."):
             self.assertEqual("en", ask.accept(answer(part(english), language="en"), self.sources)["language"], english)
         self.assertEqual("en", ask.accept(answer(part("Half is lit."), language="hi"), self.sources)["language"])
+        # A short answer to a question asked in Roman Hindi may hold one small Hindi word. It is still Roman Hindi.
+        for short in ("Wapsi ki bus 22:15 baje chalegi.", "Pass hone ke liye 70 percent marks chahiye."):
+            self.assertEqual("en", ask.accept(answer(part(short), language="en"), self.sources)["language"], short)
+            self.assertEqual("hi-Latn", ask.accept(answer(part(short), language="en"), self.sources, roman=True)["language"], short)
+            self.assertEqual("hi-Latn", ask.accept(answer(part(short), language="hi-Latn"), self.sources)["language"], short)
+        # An English answer to such a question stays English.
+        self.assertEqual("en", ask.accept(answer(part("The bus leaves at 22:15."), language="en"), self.sources, roman=True)["language"])
         self.assertEqual("en", ask.accept(answer(part("Half is lit."), language="fr"), self.sources)["language"])
 
     def test_the_tutors_own_question_is_kept_only_when_it_is_plain(self):
