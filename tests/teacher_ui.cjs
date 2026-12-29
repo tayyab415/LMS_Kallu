@@ -88,6 +88,15 @@ async function classScreens(p) {
   assert.match(await p.locator('h1').innerText(),/Ravi/)
   assert.equal(await p.locator('.pair>div').count(),2)
   assert.ok(await p.locator('.checks .correct-text').count()>=4)
+  // The estimate says what it is and is not, lists each topic Ravi has answered once, and never claims a certainty.
+  const hindi = await p.locator('html').getAttribute('lang')==='hi'
+  const estimate = p.locator('.estimate')
+  assert.match(await estimate.locator('.small-note').innerText(),
+    hindi ? /इस कक्षा पर इसकी जाँच अभी नहीं हुई है। यह अब तक के \d+ जवाबों पर टिका है।$/
+      : /^How likely Ravi is .* It has not been checked on this class\. It rests on \d+ answers so far\.$/)
+  const odds = await estimate.locator('tbody .chance').evaluateAll(cells=>cells.map(c=>c.lastChild.textContent.trim()))
+  assert.ok(odds.length>=2 && odds.every(text=>(hindi ? /^10 में से लगभग [1-9]$/ : /^About [1-9] in 10$/).test(text)),odds.join())
+  assert.equal(odds.length,new Set(await p.locator('.checks tbody th b').allTextContents()).size)
   await p.click('[href="#compare"]')
   await screen(p,'compare','.comparison')
   assert.equal(await p.locator('.comparison thead th').count(),2)
@@ -234,6 +243,93 @@ async function offTheList(p) {
   await screen(p,'off-list','.report table')
   await p.unroute('**/api/teacher/class')
   console.log('✓ An attendance row for a student no longer on the class list is shown as not on the list')
+}
+
+// A connected provider makes a real meeting, shown as real. One that fails is said so, and nothing is saved.
+// The provider is a stand-in on this machine (tests/provider_fake.py): the browser itself never calls it.
+async function realMeetings(p) {
+  const provider = mode=>fetch(process.env.ORBIT_FAKE_PROVIDER+'/control/'+mode,{method:'POST'})
+  const open = async()=>{
+    await p.click('nav a[href="#overview"]')
+    await ready(p,'.students')
+    await p.click('nav a[href="#live"]')
+    await ready(p,'#schedule')
+  }
+  const accounts = async()=>(await p.locator('.connections li').allInnerTexts()).map(t=>t.replace(/\s+/g,' ').trim())
+  const schedule = async title=>{
+    await p.fill('#schedule [name=title]',title)
+    await p.selectOption('#schedule [name=course]','maps')
+    await p.fill('[name=date]',new Date(Date.now()+3*86400000).toISOString().slice(0,10))
+    await p.fill('[name=start]','17:00')
+    await p.click('#schedule button[type=submit]')
+  }
+  await open()
+  const before = await p.locator('article').count()
+  assert.deepEqual(await accounts(),['Zoom Not connected','Google Meet Not connected','Microsoft Teams Not connected'])
+  assert.equal(await p.locator('.fetch').count(),0)
+  await provider('on')
+  await open()
+  assert.deepEqual(await accounts(),['Zoom Connected','Google Meet Not connected','Microsoft Teams Not connected'])
+  assert.match(await p.locator('.notice').innerText(),/connected account gets a real meeting/)
+  assert.equal(await p.locator('#demo').innerText(),'Orbit will create a real Zoom meeting on the connected account.')
+  await p.check('#schedule [value=teams]')
+  assert.match(await p.locator('#demo').innerText(),/simulated Microsoft Teams link/)
+  await p.check('#schedule [value=zoom]')
+  await schedule('Slopes, live on Zoom')
+  await ready(p,'article a.url')
+  const made = p.locator('article',{hasText:'Slopes, live on Zoom'})
+  assert.equal(await made.locator('a.url').getAttribute('href'),'https://us05web.zoom.us/j/85746065432?pwd=aBc.1')
+  assert.equal(await made.locator('a.url').getAttribute('rel'),'noopener noreferrer')
+  assert.match(await made.locator('.provider').innerText(),/Zoom\s*Real meeting/)
+  assert.doesNotMatch(await made.innerText(),/Simulated link/)
+  // The class scheduled before the account was connected keeps its placeholder and its label.
+  assert.equal(await p.locator('article a.url').count(),1)
+  assert.equal(await p.locator('article',{hasText:'Simulated link'}).count(),before)
+  const invite = await (await p.request.get(new URL(await made.locator('[download]').getAttribute('href'),base).href)).text()
+  assert.ok(invite.includes('us05web.zoom.us') && !invite.includes('simulated'))
+  await screen(p,'real-meeting','article a.url')
+  // Attendance straight from the provider, into the same table the report import fills.
+  await made.locator('.attendance summary').click()
+  await made.locator('.fetch button').click()
+  await made.locator('.report table').waitFor()
+  assert.deepEqual((await made.locator('.report tbody th').allInnerTexts()).map(t=>t.trim()),['Asha Verma','Ravi K'])
+  assert.match(await made.locator('.report').innerText(),/Zoom report · 3 names[\s\S]+39[\s\S]+30[\s\S]+Not on the class list · Priya Iyer/)
+  assert.equal(await made.locator('.attendance summary small').innerText(),'2 of 3 names matched')
+  await screen(p,'fetched-attendance','.report table')
+  // The provider fails: the teacher reads why, the form keeps what was typed and no class appears.
+  await provider('down')
+  await schedule('Summits, live on Zoom')
+  await ready(p,'#schedule .errors [role=alert]')
+  assert.equal((await p.locator('#schedule .errors').innerText()).trim(),
+    'Zoom is not working right now (HTTP 500). Nothing was changed. Try again in a moment.')
+  assert.equal(await p.inputValue('#schedule [name=title]'),'Summits, live on Zoom')
+  assert.equal(await p.locator('article').count(),before+1)
+  assert.equal((await call(p,'teacher/sessions')).sessions.length,before+1)
+  await screen(p,'provider-error','#schedule .errors [role=alert]')
+  await language(p,'hi')
+  await ready(p,'#schedule')
+  await schedule('Summits, live on Zoom')
+  await ready(p,'#schedule .errors [role=alert]')
+  assert.equal((await p.locator('#schedule .errors').innerText()).trim(),
+    'Zoom अभी काम नहीं कर रहा है (HTTP 500)। कुछ नहीं बदला। थोड़ी देर बाद फिर कोशिश करें।')
+  assert.deepEqual((await accounts())[0],'Zoom खाता जुड़ा है')
+  assert.match(await made.locator('.provider').innerText(),/Zoom\s*असली मीटिंग/)
+  await screen(p,'provider-error','#schedule .errors [role=alert]')
+  await language(p,'en')
+  await ready(p,'#schedule')
+  // Deleting still works while the provider is down. The teacher is told the meeting is still there.
+  const remove = made.locator('[data-remove]')
+  await remove.click()
+  await remove.click()
+  await p.locator('#toast.visible').waitFor()
+  assert.equal(await p.locator('#toast').innerText(),'Class deleted here. Its Zoom meeting was not cancelled and the link still works.')
+  assert.equal(await p.locator('article').count(),before)
+  await p.locator('#toast.visible').waitFor({state:'detached'})
+  await provider('off')
+  await open()
+  assert.deepEqual(await accounts(),['Zoom Not connected','Google Meet Not connected','Microsoft Teams Not connected'])
+  assert.equal(await p.locator('article a.url').count(),0)
+  console.log('✓ A connected provider gives a real link and attendance. A failing one shows its error in English and Hindi and saves nothing')
 }
 
 async function liveWorkflow(p) {
@@ -396,6 +492,7 @@ async function signOut(p) {
     await youtubeSource(p)
     await liveWorkflow(p)
     await offTheList(p)
+    await realMeetings(p)
     await language(p,'hi')
     await screen(p,'live','.scheduled article')
     await p.click('.attendance summary')

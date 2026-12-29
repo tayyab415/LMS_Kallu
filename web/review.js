@@ -9,7 +9,8 @@ export function dueNow(state, all=false, alone=true) {
   const rows=state.review.due
   if(!rows.length)return ''
   if(all)return `<section class="review-queue panel">
-    <div><h2>${t('review.due')}</h2><p class="small-note">${t('review.ready.text')}</p></div>
+    <div><h2>${t('review.due')}</h2><p class="small-note">${t('review.ready.text')}${
+      state.review.estimated?' '+t('review.order.text'):''}</p></div>
     <div class="queue-rows">${rows.map((row,i)=>`<div class="queued">
       <div><b>${e(row.title)}</b><small>${e(findLesson(state,row.lesson).title)}</small></div>
       ${action(row,t('review.reviewNow'),i?'soft':'primary')}</div>`).join('')}</div></section>`

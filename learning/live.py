@@ -1,6 +1,7 @@
-"""Live classes: sessions, calendar invites and attendance from the meeting provider's own export.
+"""Live classes: sessions, calendar invites and attendance from the meeting provider.
 
-No meeting account exists, so every join link is a placeholder on a reserved .example domain.
+A provider the operator has connected (see learning/meetings.py) gets a real meeting. Any other
+class gets a placeholder link on a reserved .example domain, and is labelled simulated.
 """
 from __future__ import annotations
 
@@ -17,7 +18,8 @@ import string
 
 from flask import g, jsonify, request
 
-from .learner import require
+from . import meetings
+from .learner import InputError, require
 from .teacher import run
 
 # Header names per export, lower case. Sources and unverified parts: tests/fixtures/attendance/README.md
@@ -32,7 +34,8 @@ COLUMNS = {
 EMAILS = ("user email", "email", "email address", "participant id (upn)")
 LABELS = {"zoom": "Zoom participants report", "teams": "Microsoft Teams attendance report",
           "meet": "Google Meet attendance report"}
-FIELDS = "id,title,course,start,minutes,provider,join_url,created,recording"
+FIELDS = "id,title,course,start,minutes,provider,join_url,created,recording,meeting"
+HIDDEN = ("created", "meeting")  # kept on the server
 
 
 def join_url(provider):
@@ -174,13 +177,14 @@ def invite(s):
     """An RFC 5545 calendar with one event in floating local time, as the teacher entered it."""
     start = datetime.fromisoformat(s["start"])
     stamp = lambda d: d.strftime("%Y%m%dT%H%M%S")
-    esc = lambda t: t.replace("\\", "\\\\").replace(";", "\;").replace(",", "\\,").replace("\n", "\\n")
+    esc = lambda t: t.replace("\\", "\\\\").replace(";", "\\;").replace(",", "\\,").replace("\n", "\\n")
     lines = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//Orbit//Live classes//EN", "METHOD:PUBLISH",
              "BEGIN:VEVENT", f"UID:{s['id']}@orbit.invalid",
              f"DTSTAMP:{stamp(datetime.fromtimestamp(s['created'], timezone.utc))}Z",
              f"DTSTART:{stamp(start)}", f"DTEND:{stamp(start + timedelta(minutes=s['minutes']))}",
              "SUMMARY:" + esc(s["title"]),
-             "DESCRIPTION:" + esc(f"Join: {s['joinUrl']}\nPractice setup: this meeting link is simulated."),
+             "DESCRIPTION:" + esc(f"Join: {s['joinUrl']}" + (
+                 "\nPractice setup: this meeting link is simulated." if s["simulated"] else "")),
              "LOCATION:" + esc(s["joinUrl"]), "END:VEVENT", "END:VCALENDAR"]
     out = []
     for line in lines:
@@ -196,8 +200,9 @@ def invite(s):
 
 
 def ended(s, now):
-    """Starts are local wall-clock times, as the teacher typed them."""
-    return datetime.fromisoformat(s["start"]) + timedelta(minutes=s["minutes"]) <= datetime.fromtimestamp(now)
+    """Starts are local wall-clock times, as the teacher typed them: this machine's zone, or ORBIT_TIMEZONE."""
+    return (datetime.fromisoformat(s["start"]) + timedelta(minutes=s["minutes"])
+            <= datetime.fromtimestamp(now, meetings.zone()).replace(tzinfo=None))
 
 
 def register(app, staff, records, clock):
@@ -209,9 +214,9 @@ def register(app, staff, records, clock):
     def sessions(where="", args=()):
         # A class or recording from a run with other courses (the lecture library) is left out.
         return [dict(id=i, title=title, course=course, start=start, minutes=minutes, provider=provider,
-                     joinUrl=url, simulated=True, created=created,
+                     joinUrl=url, simulated=meeting is None, created=created, meeting=meeting,
                      recordingLesson=recording if recording in staff.lessons else None)
-                for i, title, course, start, minutes, provider, url, created, recording in run(
+                for i, title, course, start, minutes, provider, url, created, recording, meeting in run(
                     records, f"SELECT {FIELDS} FROM sessions WHERE owner=? {where} ORDER BY start,created",
                     (owner(), *args)) if course in staff.courses]
 
@@ -231,7 +236,7 @@ def register(app, staff, records, clock):
             rows = [dict(name=n, student=st if st in roster else None, minutes=m, joined=j, left=l)
                     for n, st, m, j, l in run(records, "SELECT name,student,minutes,joined,left "
                                               "FROM attendance WHERE session=? ORDER BY rowid", (s["id"],))]
-            del s["created"]
+            s = {k: v for k, v in s.items() if k not in HIDDEN}
             out.append(dict(s, courseTitle=staff.courses[s["course"]]["title"], attendance=dict(
                 present=len({r["student"] for r in rows if r["student"]}), roster=len(roster),
                 unmatched=sum(not r["student"] for r in rows), rows=[r for r in rows if r["student"]])))
@@ -241,6 +246,11 @@ def register(app, staff, records, clock):
     @app.get("/api/teacher/sessions")
     def all_sessions():
         return jsonify(sessions=listing())
+
+    @app.get("/api/teacher/meetings")
+    def connected():
+        """Which providers make a real meeting here. True or false for each, and nothing else."""
+        return jsonify({provider: bool(meetings.status().get(provider)) for provider in COLUMNS})
 
     @app.post("/api/teacher/sessions")
     def create():
@@ -258,10 +268,22 @@ def register(app, staff, records, clock):
             when = None
         require(when and when.tzinfo is None, "Give the start as a local date and time.", "class_start")
         staff.roster()
-        sid = secrets.token_hex(6)
-        run(records, f"INSERT INTO sessions({FIELDS},owner) VALUES (?,?,?,?,?,?,?,?,NULL,?)",
-            (sid, " ".join(title.split()), p["course"], when.isoformat(timespec="minutes"), minutes, provider,
-             join_url(provider), clock(), owner()))
+        sid, title = secrets.token_hex(6), " ".join(title.split())
+        # A connected provider makes the meeting or the class is refused: never a placeholder in its place.
+        real = meetings.adapter(provider)
+        made = real.create(title, when, minutes) if real else dict(join_url=join_url(provider), meeting_id=None)
+        try:
+            run(records, f"INSERT INTO sessions({FIELDS},owner) VALUES (?,?,?,?,?,?,?,?,NULL,?,?)",
+                (sid, title, p["course"], when.isoformat(timespec="minutes"), minutes, provider,
+                 made["join_url"], clock(), made["meeting_id"], owner()))
+        except sqlite3.Error:
+            if real:
+                # The class was not saved, so its meeting should not be left behind either.
+                try:
+                    real.remove(made["meeting_id"])
+                except InputError:
+                    pass
+            raise
         return jsonify(next(s for s in listing() if s["id"] == sid))
 
     @app.get("/api/teacher/sessions/<sid>/invite.ics")
@@ -278,15 +300,35 @@ def register(app, staff, records, clock):
                 and type(p.get("csv")) is str, "Choose the export file and where it came from.", "attendance_input")
         people = parse(p["provider"], p["csv"])
         require(people, "No participants were found in that file.", "attendance_empty")
+        return keep(s, p["provider"], people)
+
+    def keep(s, source, people):
         match(people, {pid: data["name"] or pid for pid, data in staff.roster()})
-        # A new upload replaces the earlier one for this class, in one step: a failed insert keeps the old one.
+        # A new list replaces the earlier one for this class, in one step: a failed insert keeps the old one.
         with closing(sqlite3.connect(records.database, timeout=5)) as db, db:
+            # Reading a provider takes seconds. A class deleted meanwhile must not get a list
+            # no screen can reach, so the check and the write share one write lock.
+            db.execute("BEGIN IMMEDIATE")
+            require(db.execute("SELECT 1 FROM sessions WHERE id=?", (s["id"],)).fetchone(),
+                    "That class no longer exists.", "class_missing")
             db.execute("DELETE FROM attendance WHERE session=?", (s["id"],))
             db.executemany("INSERT INTO attendance VALUES (?,?,?,?,?,?)", [
                 (s["id"], q["name"], q["student"], q["minutes"], q["joined"], q["left"]) for q in people])
-        return jsonify(format=p["provider"], simulated=True,
+        return jsonify(format=source, simulated=s["simulated"],
                        matched=[q for q in people if q["student"]],
                        unmatched=[q["name"] for q in people if not q["student"]])
+
+    @app.post("/api/teacher/sessions/<sid>/attendance/fetch")
+    def fetch(sid):
+        """Attendance read from the provider itself, for a class whose meeting is real."""
+        s = one(sid)
+        real = None if s["simulated"] else meetings.adapter(s["provider"])
+        require(real, "This class has no meeting to read attendance from. Import the report file instead.",
+                "attendance_source")
+        people = real.participants(s["meeting"])
+        if not people:
+            real.fail("attendance_none", status=400)
+        return keep(s, s["provider"], people)
 
     @app.post("/api/teacher/sessions/<sid>/recording")
     def recording(sid):
@@ -301,10 +343,19 @@ def register(app, staff, records, clock):
     @app.delete("/api/teacher/sessions/<sid>")
     def remove(sid):
         s = one(sid)
+        # The class row always goes, so a provider that is down cannot stop a teacher clearing the
+        # list. The answer says whether the meeting itself went too.
+        gone = None
+        if not s["simulated"]:
+            try:
+                real = meetings.adapter(s["provider"])
+                gone = bool(real and real.remove(s["meeting"]))
+            except InputError:
+                gone = False
         with closing(sqlite3.connect(records.database, timeout=5)) as db, db:
             db.execute("DELETE FROM attendance WHERE session=?", (s["id"],))
             db.execute("DELETE FROM sessions WHERE id=?", (s["id"],))
-        return jsonify(sessions=listing())
+        return jsonify(sessions=listing(), **({} if gone is None else dict(meeting="removed" if gone else "kept")))
 
     def for_learner(enrolled):
         """Classes still to come, then finished ones that have a recording to watch.
@@ -313,7 +364,7 @@ def register(app, staff, records, clock):
         No attendance, nothing about other students.
         """
         now = clock()
-        rows = [dict({k: v for k, v in s.items() if k != "created"}, ended=ended(s, now))
+        rows = [dict({k: v for k, v in s.items() if k not in HIDDEN}, ended=ended(s, now))
                 for s in sessions() if s["course"] in enrolled]
         return ([s for s in rows if not s["ended"]]
                 + [s for s in reversed(rows) if s["ended"] and s["recordingLesson"]])

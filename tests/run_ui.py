@@ -13,6 +13,7 @@ from werkzeug.serving import make_server
 ROOT=Path(__file__).resolve().parents[1]
 sys.path.insert(0,str(ROOT))
 from learning.server import create_app
+from tests.provider_fake import browser_stand_in
 
 
 if __name__ == "__main__":
@@ -25,6 +26,8 @@ if __name__ == "__main__":
         def clock():
             return time.time()+int(marker.read_text() or "0")
         # A known code lets the browser suite schedule a live class through the teacher API.
+        # A local stand-in for Zoom. It stays switched off until a scenario connects it.
+        provider=browser_stand_in()
         app=create_app(d,clock=clock,teacher_code="246810")
         server=make_server("127.0.0.1",0,app,threaded=True)
         t=threading.Thread(target=server.serve_forever,daemon=True)
@@ -35,6 +38,7 @@ if __name__ == "__main__":
             env["ORBIT_URL"]=f"http://127.0.0.1:{server.server_port}/"
             env["ORBIT_TEST_CLOCK"]=str(marker)
             env["ORBIT_TEST_CODE"]="246810"
+            env["ORBIT_FAKE_PROVIDER"]=provider.url
             script = ("explainers/learner-explainer/capture.cjs" if "--walkthrough" in sys.argv
                       else "tests/ui.cjs")
             sys.exit(subprocess.run(["node",script,*sys.argv[1:]],cwd=ROOT,env=env).returncode)
@@ -42,3 +46,4 @@ if __name__ == "__main__":
             server.shutdown()
             t.join(timeout=5)
             server.server_close()
+            provider.close()

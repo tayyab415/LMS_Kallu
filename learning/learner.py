@@ -10,7 +10,7 @@ import re
 import time
 from pathlib import Path
 
-from . import nextstep, review, tutor
+from . import answers, nextstep, review, tutor
 from .recommend import RECENT_TYPES
 from .cohort import reason, recommend
 from .routing import covered, plan
@@ -335,7 +335,7 @@ def wording(item):
 
 
 def record_answer(data, lesson, correct, kind, *, topic=None, variant=0, when=None, choice=None, hint=False,
-                  item=None, asked=None):
+                  item=None, asked=None, took=None):
     if topic is None:
         topic=ENTRY_TOPICS[lesson["id"]]
     entry = dict(skill=lesson["skill"],correct=correct,kind=kind,
@@ -352,6 +352,9 @@ def record_answer(data, lesson, correct, kind, *, topic=None, variant=0, when=No
         entry["asked"]=asked or wording(item)
     if hint:
         entry["hint"]=True
+    if took is not None and data["signals"]:
+        # Seconds from the question being served to the answer arriving. Activity, like a replay.
+        entry["took"]=took
     data["attempts"].append(entry)
     data["attempts"] = data["attempts"][-300:]
 
@@ -430,6 +433,11 @@ def set_preferences(data, body):
     data.update(name=name.strip(), interests=list(dict.fromkeys(interests)), signals=signals)
     if not signals:
         data["activity"].clear()
+        for a in data["attempts"]:
+            a.pop("took", None)
+        # An open question forgets when it was served, so switching back on cannot time it.
+        for task in data["pending"].values():
+            task.pop("shown", None)
 
 
 def suggestion(data, course, hidden):
@@ -487,6 +495,27 @@ def path(data,c,context=None):
     return {"budget":budget,"remaining":remaining,
             "path":plan(c,context,remaining,catalog=CATALOG),
             "fullPath":plan(c,context,None,catalog=CATALOG)}
+
+
+def reused(lid):
+    """A lecture section's one approved question also serves as its review."""
+    return lid not in LESSONS
+
+
+def due_first(data, answered, now, known, topics):
+    """Due reviews with the likeliest miss first, when the learner allows their activity to be used.
+
+    The schedule puts missed topics first, then the oldest. An estimate reorders within that: lowest
+    chance of a right answer first, to the nearest tenth, and the schedule's order breaks a tie.
+    One due review needs no order, so no estimate is made for it.
+    """
+    out = review.summary(answered,now,known,topics)
+    out["estimated"] = bool(data["signals"]) and len(out["due"])>1
+    if out["estimated"]:
+        odds = answers.estimates(answered,[(r["lesson"],r["topic"]) for r in out["due"]],now,reused=reused)
+        key = lambda r: (r["lesson"],r["topic"])
+        out["due"].sort(key=lambda r: (topics.get(key(r),{}).get("correct",True), round(odds[key(r)],1)))
+    return out
 
 
 def helped(attempt):
@@ -555,6 +584,7 @@ def dashboard(data, now=None, single=None):
                         **({} if cid in COURSES else {"kind":"lecture","source":c["source"]}),
                         **path(data,c,ctx)})
     order, scorer = nextstep.ranked(data, courses, now)
+    at = time.time() if now is None else now
     return {"name":data["name"],"sample":data["sample"],"signals":data["signals"],
             # Rows saved before personas existed: a sample row was always Asha.
             "persona":data.get("persona","asha" if data["sample"] else ""),
@@ -563,7 +593,7 @@ def dashboard(data, now=None, single=None):
             "lang":data.get("lang","en"),
             # A hidden course can outlive its catalogue, for example when lectures are switched off.
             "hidden":[cid for cid in data.get("hidden",[]) if any(c["id"]==cid for c in courses)],
-            "review":review.summary(answered,time.time() if now is None else now,known,topics),
+            "review":due_first(data,answered,at,known,topics),
             "interests":data["interests"],"topics":TOPICS, "courses":courses,
             "resume":data.get("resume") if data.get("resume") in known else "","picks":picks,
             "nextCourses":order, "nextCoursesBy":scorer}

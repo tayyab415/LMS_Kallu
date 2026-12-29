@@ -29,3 +29,26 @@ YouTube does not play a lecture to a browser driven by a script. The stream neve
 same check fails the same way on the lectures branch before the merge, so it is not a change in
 this pull request. Screenshots 03 and 04 and the video were therefore recorded in a normal
 browser window against the same server setup, with the steps scripted in the page.
+
+## Next-answer estimate, 29 Dec 2026
+
+Written by the browser suites on the `feature/answer-model` branch (`tests/run_teacher_ui.py`,
+`tests/run_ui.py`), not by `scripts/evidence.py`.
+
+| File | What it shows |
+| --- | --- |
+| `16-teacher-next-answer-estimate.png` | A student's page with "Next answer, estimated": "About N in 10" per topic, the number of answers it rests on, and the line saying it has not been checked on this class. |
+| `17-teacher-estimate-phone.png`, `18-teacher-estimate-hindi.png` | The same page at 390 px, and in Hindi. |
+| `19-review-order.png` | A learner's profile with two reviews due: the missed topic first, the sentence about the estimate, and the reworded activity switch. |
+
+## Meeting links (29 Dec 2026)
+
+Written by `tests/run_teacher_ui.py` with Zoom pointed at a local stand-in (`tests/provider_fake.py`).
+No picture here comes from a real Zoom or Google account: the link and the three names are the
+stand-in's replies.
+
+| File | What it shows |
+| --- | --- |
+| `20-live-classes-real-meeting.png` | Live classes with Zoom shown as connected: the new class carries "Real meeting" and a `zoom.us` link, the older one keeps "Simulated link". |
+| `21-attendance-fetched.png` | The same class after "Fetch attendance from Zoom": two names matched to students, one not on the class list. |
+| `22-real-meeting-phone.png` | The first screen at 390 px. |

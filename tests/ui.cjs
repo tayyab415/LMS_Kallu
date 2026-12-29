@@ -537,6 +537,39 @@ async function liveClass(browser){
     assert.equal(page.context().pages().length,1)
     await screen(page,'live-join')
     await page.click('#dialog .form-actions [data-close]')
+    // A class on a connected account has a real meeting: Join is a plain link to it, with no label and no dialog.
+    // The account is a stand-in on this machine (tests/provider_fake.py), and the page never calls it.
+    const provider=mode=>fetch(process.env.ORBIT_FAKE_PROVIDER+'/control/'+mode,{method:'POST'})
+    const staff=(method,path,body)=>page.evaluate(async([code,method,path,body])=>{
+      const call=(method,path,body)=>fetch('/api/teacher/'+path,{method,headers:{'Content-Type':'application/json'},body:body&&JSON.stringify(body)}).then(async r=>{
+        if(!r.ok)throw Error(await r.text())
+        return r.json()
+      })
+      await call('POST','enter',{code})
+      const answer=await call(method,path,body)
+      await call('POST','leave',{})
+      return answer
+    },[process.env.ORBIT_TEST_CODE,method,path,body])
+    await provider('on')
+    const real=await staff('POST','sessions',{title:'Tides, live',course:'sky',start:'2031-03-03T10:00',minutes:40,provider:'zoom'})
+    assert.equal(real.simulated,false)
+    await page.reload()
+    await wait(page,'.live-classes')
+    assert.deepEqual(await page.locator('.live-classes li b').allTextContents(),['Tides, live','Moon phases, live','Clouds, last term'])
+    const join=row.first().locator('a[target=_blank]')
+    assert.equal(await join.getAttribute('href'),'https://us05web.zoom.us/j/85746065432?pwd=aBc.1')
+    assert.equal(await join.getAttribute('rel'),'noopener')
+    const top=await row.first().innerText()
+    assert.ok(top.includes('Zoom') && top.includes('Join') && !top.includes('Simulated link'),top)
+    assert.equal(await row.first().locator('[data-join]').count(),0,'a real meeting still explains itself in a dialog')
+    assert.ok((await row.nth(1).innerText()).includes('Simulated link'),'the placeholder class lost its label')
+    assert.equal(await page.locator('.live-classes a[target]').count(),1)
+    await screen(page,'live-class-real')
+    assert.equal((await staff('DELETE','sessions/'+real.id)).meeting,'removed')
+    await provider('off')
+    await page.reload()
+    await wait(page,'.live-classes')
+    assert.deepEqual(await page.locator('.live-classes li b').allTextContents(),['Moon phases, live','Clouds, last term'])
     // The recording is in a course she has not joined: it joins her and opens that lesson, not the course's first.
     assert.equal((await state(page)).courses.find(c=>c.id==='weather').enrolled,false)
     await row.nth(1).locator('[data-start="clouds"]').click()
@@ -1376,6 +1409,17 @@ async function personalised(browser,width){
     await p.reload()
     await wait(p,'.review-now')
     await screen(p,'next-day-'+width)
+    // Two reviews are due, so their order is Orbit's estimate, and the full list says so.
+    // The missed idea still comes first.
+    const queued=(await state(p)).review
+    assert.deepEqual([queued.estimated,queued.due.map(r=>r.topic)],[true,[0,1]])
+    await p.click('.avatar')
+    await wait(p,'.review-queue')
+    assert.ok((await p.textContent('.review-queue .small-note')).endsWith('First is the one Orbit estimates you are most likely to miss.'))
+    assert.equal(await p.locator('.review-queue .queued').count(),2)
+    await screen(p,'review-order-'+width)
+    await p.goBack()
+    await wait(p,'.review-now')
     await p.click('.review-now [data-later]')
     await wait(p,'.later-dialog [data-mark]')
     assert.equal(await p.isDisabled('[data-mark]'),true)
@@ -1398,6 +1442,9 @@ async function personalised(browser,width){
     clock(2*86401)
     await p.click('.avatar')
     await wait(p,'.review-queue')
+    // One review is due now. One needs no order, so nothing is said about an estimate.
+    assert.equal((await state(p)).review.estimated,false)
+    assert.ok(!(await p.textContent('.review-queue .small-note')).includes('estimates'))
     // A review answered after its hint had help. It is listed under With help, where the figure counts it.
     const halves=await p.locator('.pair .half').evaluateAll(all=>all.map(h=>[...h.querySelectorAll('.review-list a small')].map(s=>s.textContent)))
     const tally=(await state(p)).summary
