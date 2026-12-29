@@ -2,6 +2,7 @@ import { $, $$, api, busy, chip, dismiss, duration, escape as e, findLesson,
   icon, modal, modalTitle, option, owner, showing, toast } from './shared.js'
 import { courseView, interestChoices, joinDialog, library, navbar, profile, today } from './views.js'
 import { mountPlayer } from './player.js'
+import { mountArchiveItem, mountArchiveList } from './archive.js'
 import { openReview } from './review.js'
 import { openSearch } from './discovery.js'
 import { setLang, t, tn } from './i18n.js'
@@ -91,7 +92,8 @@ async function render() {
   showing(state.shown)
   $('.skip').textContent = t('app.skip')
   let [page,id,section] = location.hash.slice(1).split('/')
-  const titles = {today:t('nav.dashboard'),courses:t('nav.courses'),explore:t('nav.explore'),profile:t('profile.title')}
+  const titles = {today:t('nav.dashboard'),courses:t('nav.courses'),explore:t('nav.explore'),profile:t('profile.title'),
+    archive:t('archive.title')}
   if (page==='course' && course(id)) titles.course=course(id).title
   if (page==='watch') {
     const c = owner(state,id)
@@ -111,6 +113,9 @@ async function render() {
       player=mountPlayer(main,state,id,autoplay,updated=>{state=updated},
         /^\d+$/.test(section)?Number(section):null,start)
       break
+    // An archive page keeps a search or a recording going, so it is taken down like a player. It is not a
+    // film: it has no chapter to search from and nothing to save, so the header asks for those only if offered.
+    case 'archive': player=id?mountArchiveItem(main,state,id,start??section??null):mountArchiveList(main,state); break
     default: main.innerHTML=today(state)
   }
   window.scrollTo(0,0)
@@ -223,7 +228,7 @@ function interests() {
 }
 
 function search(here=false) {
-  const place=player?.searchPoint()
+  const place=player?.searchPoint?.()
   openSearch(state,(lesson,topic,snapshot,start)=>{
     dismiss()
     if(place?.lesson===lesson && player && !snapshot) {
@@ -250,8 +255,8 @@ async function switchTo(path, body, done) {
   if (restoring) await restoring
   const pos=scrollY, previous=player
   player=null
-  // A new language redraws the lesson. It stays where it was, not at the chapter in the address.
-  if(path==='language')startAt=previous?.time() ?? null
+  // A new language redraws the lesson, or the archive item. It stays where it was, not at the place in the address.
+  if(path==='language')startAt=previous?.time?.() ?? null
   if(previous)await previous.dispose()
   let ok=true
   try {state=await api(path,body)} catch {ok=false}
@@ -388,7 +393,7 @@ function restoreSamples() {
   if(restoring || unsettled)return
   const before=state.shown, opened=turn
   // This dialog's own hold on the film. Ending it never ends a hold a later dialog took.
-  const grip=player?.hold()
+  const grip=player?.hold?.()
   let seen=null, open=true, asking=false, restored=false
   // Closed without restoring: the hold ends and the film saves again.
   const settle=()=>{if(!open && !asking && !restored)grip?.release()}

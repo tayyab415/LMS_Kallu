@@ -1,6 +1,7 @@
 import { $, $$, api, escape as esc, icon, time, toast } from './shared.js'
 import { lang, setLang, t, tn, locale } from './i18n.js'
 import { watchUrl } from './youtube.js'
+import { archivePage } from './teacher-archive.js'
 import en from './strings/en.js'
 import hi from './strings/hi.js'
 import teacherEn from './strings/teacher.en.js'
@@ -76,7 +77,7 @@ function chip(key) {
 }
 
 function header(page) {
-  const current = ['questions','live'].includes(page) ? page : 'overview'
+  const current = ['questions','live','archive'].includes(page) ? page : 'overview'
   $('.skip').textContent = T('skip')
   const toggle = `<div class="seg languages" role="group" aria-label="${T('language')}">
     ${Object.entries(languages).map(([code,name]) => `<button lang="${code}" data-language="${code}"
@@ -84,7 +85,7 @@ function header(page) {
   $('#top').className = page ? '' : 'signed-out'
   $('#top').innerHTML = page ? `<div class="shell bar">
     <a class="wordmark" href="#overview">${mark}<span class="chip">${T('staff')}</span></a>
-    <nav aria-label="${T('nav')}">${['overview','questions','live'].map(k =>
+    <nav aria-label="${T('nav')}">${['overview','questions','live','archive'].map(k =>
       `<a href="#${k}" ${k===current?'aria-current="page"':''}>${T(k)}</a>`).join('')}</nav>
     ${toggle}<a href="/" class="text-link learner" data-leave>${T('learner')}${icon('arrowUp',16)}</a>
     <button class="text-link leave" data-leave>${T('signOut')}</button></div>`
@@ -821,7 +822,8 @@ function live(target) {
 
 function loading(page,id) {
   const title = page==='questions'?T('questionReview'):page==='student'?esc(student(id)?.name):
-    page==='compare' && roster.students.length===2?compareTitle(roster.students):page==='live'?T('live'):T('overview')
+    page==='compare' && roster.students.length===2?compareTitle(roster.students):page==='live'?T('live'):
+    page==='archive'?T('archive.heading'):T('overview')
   main.setAttribute('aria-busy','true')
   main.innerHTML = `<h1 class="title">${title}</h1>`+(page==='questions'?
     `<div class="review-grid">${panelBars(8)}${panelBars(5)}${panelBars(4)}</div>`:
@@ -834,7 +836,7 @@ async function load() {
   const [page,id,key,filter] = location.hash.slice(1).split('/').map(part=>{
     try { return decodeURIComponent(part) } catch { return '' }
   })
-  const route = ['student','compare','questions','live'].includes(page) ? page : 'overview'
+  const route = ['student','compare','questions','live','archive'].includes(page) ? page : 'overview'
   try {
     if (roster) { header(route); loading(route,id) }
     // Class creates this browser's two personas. Only then read the lesson catalogue.
@@ -873,6 +875,10 @@ async function load() {
       connected = await teacher('meetings')
       if (version!==generation) return
       live(id)
+    } else if (route==='archive') {
+      await archivePage(main,{teacher,courses,courseTitle,submit,problem,sessions:()=>roster.sessions,
+        live:()=>version===generation && main.isConnected})
+      if (version!==generation) return
     }
     else overview()
     main.removeAttribute('aria-busy')

@@ -22,6 +22,7 @@ from flask import Flask, g, jsonify, request, send_file, send_from_directory
 from . import (ask, clips, learner, live, materials, mockclass, practice, provider, review as reviews, speech,
                teacher, tutor, voice)
 from .gloss import Search as Library, gloss
+from . import archive, archive_routes
 from .lectures import load as load_lectures
 from .materials import BANK, LATER, RECHECKS
 from .storage import Records
@@ -140,8 +141,30 @@ def warm(finder, pack=None):
             logging.getLogger(__name__).warning("Lecture search unavailable (%s)", type(exc).__name__)
 
 
+def meaning(finder):
+    """Matching by meaning for the class archive, or None when the encoder's files are not on this machine.
+
+    The lesson search loads the same encoder. It is loaded once and lent, so it is in memory once.
+    """
+    if not (ROOT / ".local/gemma/onnx/model_q4.onnx_data").is_file():
+        return None
+    try:
+        from .encoding import Encoder, REVISION
+    except ImportError:
+        return None
+
+    def load():
+        with finder.lock:
+            if finder.encoder is None and not finder.disabled:
+                finder._load()
+            if finder.encoder is not None:
+                return finder.encoder
+        return Encoder()  # the lesson index is not here, but the encoder is
+    return archive.Meaning(load, REVISION[:12])
+
+
 def create_app(storage=None, engine=None, *, clock=time.time, finder=None, teacher_code=None,
-               lectures=None, classmates=0, speaker=None, beyond=True):
+               lectures=None, classmates=0, speaker=None, beyond=True, scribe=None, shelf=None):
     """lectures is an optional learning.lectures.Pack. Its courses exist for this app only.
 
     classmates adds that many simulated students to the teacher's class view.
@@ -149,6 +172,9 @@ def create_app(storage=None, engine=None, *, clock=time.time, finder=None, teach
     question into words and reads answers and explanations aloud. Without it Ask answers
     from the course's own words and only the shipped explanation clips can be played.
     beyond=False keeps the tutor to the course material: it may not add a paragraph of its own.
+    scribe is an optional speech.Sarvam used only to put uploaded class recordings into words.
+    shelf holds the class archive's limits: file_mb, total_mb, minutes of transcription and its price,
+    and meaning, the encoder its search matches by meaning with (see meaning()).
     """
     library = lectures.courses if lectures else []
     # This app's catalogue: the shared one plus its own lecture courses.
@@ -161,6 +187,8 @@ def create_app(storage=None, engine=None, *, clock=time.time, finder=None, teach
     records = Records(folder)
     app.extensions["records"] = records
     cache = folder / "clips"
+    store = archive.Store(records.database, folder / "archive", **(shelf or {}))
+    app.extensions["archive"] = store
     voices = folder / "voice"
     search = Library() if finder is None else finder
     # Signs the words this server offers to read aloud, so the speech service reads nothing else.
@@ -247,6 +275,8 @@ def create_app(storage=None, engine=None, *, clock=time.time, finder=None, teach
         view["sessions"] = sessions([c["id"] for c in view["courses"] if c["enrolled"]])
         # What Ask can do on this server: answers written by a model, and spoken questions and answers.
         view["ask"] = dict(ai=speaker is not None, voice=speaker is not None, beyond=bool(beyond))
+        # How many archive items this learner can open, for the link to the archive.
+        view["archive"] = len(store.items(live.owner(), [c["id"] for c in view["courses"] if c["enrolled"]], archive.OPEN))
         base = g.token.split("~")[0]
         for p in view["personas"]:
             # Which of the two this page is, also after "Start fresh" has taken the sample away.
@@ -308,12 +338,13 @@ def create_app(storage=None, engine=None, *, clock=time.time, finder=None, teach
         response.headers["Referrer-Policy"] = "no-referrer"
         # Lectures play in YouTube's own embed. Allow its player script and that one
         # frame host. Images, media, styles and requests still come from this app only.
-        response.headers["Content-Security-Policy"] = (
+        # An uploaded file sets its own, tighter rule.
+        response.headers.setdefault("Content-Security-Policy", (
             "default-src 'self'; object-src 'none'; base-uri 'none'; frame-ancestors 'none'; "
             "style-src 'self' 'unsafe-inline'; img-src 'self' data:; media-src 'self'; "
             "script-src 'self' https://www.youtube.com/iframe_api https://www.youtube.com/s/player/; "
-            "frame-src https://www.youtube-nocookie.com")
-        if request.path.startswith(("/api/", "/clips/", "/voice/")):
+            "frame-src https://www.youtube-nocookie.com"))
+        if request.path.startswith(("/api/", "/clips/", "/voice/", "/archive/")):
             response.headers["Cache-Control"] = "private, no-store"
         return response
 
@@ -331,7 +362,8 @@ def create_app(storage=None, engine=None, *, clock=time.time, finder=None, teach
     # Lecture questions are drafts until a teacher approves them.
     staff = teacher.register(app, records, teacher_code, clock, courses=library,
                              drafts=lectures.items if lectures else None, classmates=classmates)
-    sessions = live.register(app, staff, records, clock)
+    sessions = live.register(app, staff, records, clock, store.material)
+    archive_routes.register(app, staff, records, clock, store, scribe, gloss)
     content = staff.content
 
     @app.get("/")
@@ -711,11 +743,23 @@ def create_app(storage=None, engine=None, *, clock=time.time, finder=None, teach
         dropped: they are not saved, logged or put in a clip's name.
         """
         params = body()
-        lesson = find(LESSONS, params.get("lesson"))
-        lid = lesson["id"]
+        entry = lesson = lid = None
+        if params.get("item") is not None:
+            # Asked beside an open archive item: a page of a document or a moment of a class recording.
+            entry = store.item(live.owner(), params["item"])
+            require(entry and entry["state"] in archive.OPEN and entry["course"] in COURSES,
+                    "That item is not in your archive.", "archive_missing", 404)
+            course, here = COURSES[entry["course"]], "archive:" + entry["id"]
+        else:
+            lesson = find(LESSONS, params.get("lesson"))
+            lid = here = lesson["id"]
+            course = COURSES[PARENT[lid]]
         at, question, frame, sent = params.get("at"), params.get("q"), params.get("frame", False), params.get("picture")
-        require(learner.numeric(at) and 0 <= at <= learner.length(lesson)+.5 and type(frame) is bool
-                and not (frame and sent is not None))
+        if entry and entry["kind"] == "document":
+            require(type(at) is int and 1 <= at <= max(1, int(entry["size"] or 1)))
+        else:
+            require(learner.numeric(at) and 0 <= at <= (entry["size"] if entry else learner.length(lesson)) + .5)
+        require(type(frame) is bool and not (frame and sent is not None))
         require(type(question) is str and 2 <= len(question.strip()) and len(question) <= ask.QUESTION
                 and all(ch.isprintable() or ch.isspace() or ch in "\u200c\u200d" for ch in question),
                 "Ask in a sentence or two.", "ask_input")
@@ -725,20 +769,21 @@ def create_app(storage=None, engine=None, *, clock=time.time, finder=None, teach
         except ValueError:
             require(False)
         data = records.get(g.token)
-        course = COURSES[PARENT[lid]]
         require(data and course["id"] in data["enrolled"])
         # Counted before the frame is cut, the picture decoded or the lecture searched:
         # a learner over the limit costs this server no more than the checks above.
         paced(asking, "ask_wait")
-        foreign, lecture = learner.external(lesson), lid not in learner.LESSONS
+        foreign, lecture = bool(lesson) and learner.external(lesson), bool(lesson) and lid not in learner.LESSONS
         picture, kind = None, None
         if frame or sent is not None:
             require(speaker is not None, "Pictures need the AI service, which is not connected here.", "ask_picture_off")
             if frame:
                 require(not foreign, "This lecture plays from YouTube, so Orbit has no picture of it.", "ask_no_frame")
+                require(not entry or entry["ext"] in ("mp4", "webm"), "This item has no picture to send.", "ask_no_frame")
                 try:
-                    picture, kind = paused(lectures.file(lid, lesson["media"]) if lecture
-                                           else ROOT / "media" / (lid + ".mp4"), min(at, learner.length(lesson)), cache), "frame"
+                    film = (store.path(entry) if entry else lectures.file(lid, lesson["media"]) if lecture
+                            else ROOT / "media" / (lid + ".mp4"))
+                    picture, kind = paused(film, min(at, entry["size"] if entry else learner.length(lesson)), cache), "frame"
                 except (OSError, subprocess.SubprocessError, AttributeError):
                     require(False, "The picture of this moment could not be read. Ask without it.", "ask_no_frame")
             else:
@@ -765,15 +810,33 @@ def create_app(storage=None, engine=None, *, clock=time.time, finder=None, teach
                                               shown[lid]["chapters"][topic]["title"], h["start"], h["end"], h["text"]))
             except Exception as exc:
                 logging.getLogger(__name__).warning("Lecture search unavailable (%s)", type(exc).__name__)
-        current = next((ch for ch in shown[lid]["chapters"] if at < ch["end"]), shown[lid]["chapters"][-1])
-        place = (f'The learner has the lesson "{shown[lid]["title"]}" open, paused at {ask.clock(at)}, '
-                 f'in the section "{current["title"]}".')
+        # The class archive of this course: the passages beside the place the learner has open,
+        # then the ones its own search finds for the question. Each is quoted with its page or its time.
+        filed, taken = {}, set()
+        near = [dict(p, item=entry) for p in store.around(entry, at)] if entry and entry["state"] == archive.READY else []
+        for p in near + store.find(live.owner(), [course["id"]], question, english, k=8):
+            if (p["item"]["id"], p["n"]) in taken:
+                continue
+            taken.add((p["item"]["id"], p["n"]))
+            recorded = p["item"]["kind"] == "recording"
+            sources.append(ask.passage(len(sources) + 1, p["item"]["id"], p["item"]["title"], p["n"],
+                                       ask.clock(p["place"]) if recorded else archive_routes.label(p["item"], p["place"]),
+                                       p["place"], p["upto"], p["text"], p["item"]["kind"]))
+            filed[sources[-1]["n"]] = p["item"]
+        if entry and entry["kind"] == "document":
+            place = f'The learner has the document "{entry["title"]}" open at {archive_routes.label(entry, at).lower()}.'
+        elif entry:
+            place = f'The learner has the class recording "{entry["title"]}" open, paused at {ask.clock(at)}.'
+        else:
+            current = next((ch for ch in shown[lid]["chapters"] if at < ch["end"]), shown[lid]["chapters"][-1])
+            place = (f'The learner has the lesson "{shown[lid]["title"]}" open, paused at {ask.clock(at)}, '
+                     f'in the section "{current["title"]}".')
         answer, receipt = outside(lambda: ask.reply(
-            speaker, course["title"], sources, question, here=lid, place=place, before=before, image=picture, kind=kind, extra=english,
+            speaker, course["title"], sources, question, here=here, place=place, before=before, image=picture, kind=kind, extra=english,
             beyond=beyond))
         logging.getLogger(__name__).info("Ask: %s", {k: v for k, v in receipt.items() if k != "model"})
         hinted = []
-        cited = {(s["lesson"], s["topic"]) for s in answer["sources"]}
+        cited = {(s["lesson"], s["topic"]) for s in answer["sources"] if "kind" not in s}
         if cited and any(key in cited for key in reviews.schedule(data, clock())):
             # Help on a topic whose review is due is the same help as opening that review's hint.
             with edit() as data:
@@ -781,7 +844,7 @@ def create_app(storage=None, engine=None, *, clock=time.time, finder=None, teach
                     data.setdefault("hints", {})[reviews.topic_id(*key)] = True
                     hinted.append(shown[key[0]]["chapters"][key[1]]["title"])
         stills = {}
-        for s in answer["sources"][:3]:
+        for s in [s for s in answer["sources"] if "kind" not in s][:3]:
             source_lesson = LESSONS[s["lesson"]]
             if learner.external(source_lesson):
                 continue
@@ -795,7 +858,10 @@ def create_app(storage=None, engine=None, *, clock=time.time, finder=None, teach
         tongue = voice.spoken(answer["language"]) if answer["mode"] == "ai" else None
         return jsonify(mode=answer["mode"], why=answer["why"], lang=answer["language"] or lang,
                        parts=answer["parts"], check=answer["check"],
-                       sources=[dict(n=s["n"], lesson=s["lesson"], name=s["name"], here=s["lesson"] == lid,
+                       sources=[dict(n=s["n"], kind=s["kind"], item=s["item"], unit=archive_routes.unit(filed[s["n"]]),
+                                     name=s["name"], here=s["lesson"] == here, topic=s["topic"], title=s["title"],
+                                     start=s["start"], end=s["end"], image=None, visual="") if "kind" in s else
+                                dict(n=s["n"], lesson=s["lesson"], name=s["name"], here=s["lesson"] == here,
                                      topic=s["topic"], title=s["title"], start=s["start"], end=s["end"],
                                      image=stills.get(s["n"]),
                                      visual=shown[s["lesson"]]["chapters"][s["topic"]].get("visual", ""))
@@ -989,6 +1055,11 @@ def main():
                    help="Keep the tutor to the course material. It may not add explanation of its own.")
     p.add_argument("--speech", type=int, default=60000,
                    help="With --live and SARVAM_API_KEY: maximum characters read aloud for this process.")
+    p.add_argument("--archive-mb", type=int, nargs=2, default=(200, 2000), metavar=("FILE", "TOTAL"),
+                   help="Largest file a trainer may upload to the class archive, and the archive's size in all, in MB.")
+    p.add_argument("--transcribe", type=int, default=0, metavar="MINUTES",
+                   help="With --live and SARVAM_API_KEY: minutes of uploaded class recordings this process may "
+                        "put into words. 0 leaves transcripts to captions files.")
     args = p.parse_args()
     engine = None
     if args.live and args.limit > 0:
@@ -1003,13 +1074,28 @@ def main():
                                       characters=args.speech)
         except provider.ModelError:
             print("No SARVAM_API_KEY. Ask answers from the lesson text, and only the prepared clips play.")
+    scribe = None
+    if args.live and args.transcribe > 0:
+        try:
+            # Its own allowance, so a long recording cannot use up the trainees' spoken questions.
+            scribe = speech.Sarvam(speech.credential(), questions=0, clips=args.transcribe * 60 // archive.SHORTEST + 10,
+                                   characters=0, timeout=40)
+        except provider.ModelError:
+            print("No SARVAM_API_KEY. Class recordings get their words from a captions file.")
     finder = Library()
     code = args.teacher_code or teacher.new_code()
     pack = None if args.no_lectures else load_lectures(ROOT / ".local" / "lectures")
     app = create_app(args.storage, engine, finder=finder, teacher_code=code, lectures=pack,
-                     classmates=args.classmates, speaker=speaker, beyond=not args.course_only)
+                     classmates=args.classmates, speaker=speaker, beyond=not args.course_only, scribe=scribe,
+                     shelf=dict(file_mb=args.archive_mb[0], total_mb=args.archive_mb[1],
+                                minutes=args.transcribe if scribe else 0, price=speech.Sarvam.HEAR_PRICE,
+                                meaning=meaning(finder)))
+    print("Archive search: by words and by meaning" if app.extensions["archive"].meaning
+          else "Archive search: by words. The on-device encoder is not installed.")
     if speaker:
         print(f"Ask and voice: connected ({args.questions} answers, {args.speech} spoken characters)")
+    if scribe:
+        print(f"Class recordings: up to {args.transcribe} minutes can be transcribed")
     if pack:
         print(f"Lecture library: {sum(len(c['lessons']) for c in pack.courses)} lectures")
     print(f"Teacher view: http://127.0.0.1:{args.port}/teacher  (code {code})")

@@ -1,0 +1,83 @@
+{
+ "read": "29 Dec 2026",
+ "use": "Public government documents, fetched to test reading and to stand in a search as other material. They are kept in .local/archive-docs and are not part of this repository.",
+ "documents": [
+  {
+   "name": "d1",
+   "url": "https://cag.gov.in/uploads/media/MHA-ANNUAL-PROGRAME-2025-26-1-0683ecb8bb38709-51695944.pdf",
+   "sha256": "d7461274d7f53a28d7b7767411954e69b5df1b56da1bfe5676d1b4dfd68a76bb",
+   "bytes": 1163366,
+   "about": "Department of Official Language annual programme 2025-26. Hindi and English on facing pages, made with Word."
+  },
+  {
+   "name": "d4",
+   "url": "https://www.staffnews.in/wp-content/uploads/2025/10/Instructions-for-Mandatory-Induction-Training-Programme-of-Multi-Tasking-Staff-of-Central-Secretariat.pdf",
+   "sha256": "c5f3573e9ac9834fef3d5067c052f7e2994bd6d54b3d760a304c8a977c65df45",
+   "bytes": 166307,
+   "about": "DoPT office memorandum of 27 Oct 2025 on induction training, as re-hosted."
+  },
+  {
+   "name": "d7",
+   "url": "https://www.icmr.gov.in/icmrobject/uploads/Circular/1766466727_nominationofhindicadreofficialsfortrainingatcentraltranslationbureauctb.pdf",
+   "sha256": "326b764b2e8b0f67411d5f6c26ac0f4966c2de953c8aad631493b247f2aa0c51",
+   "bytes": 1245791,
+   "about": "ICMR circular. A scan with a poor text layer."
+  },
+  {
+   "name": "d10",
+   "url": "https://services.delhi.gov.in/sites/default/files/Services/universal-tab/1_127.pdf",
+   "sha256": "9b648b7f0f40461674518fb8abd37f0f0b4328e0b7cb4f902a90ba9900efe647",
+   "bytes": 3329331,
+   "about": "Delhi Services Department training papers. Printed e-mails and lists."
+  },
+  {
+   "name": "d11",
+   "url": "https://cag.gov.in/uploads/ae_circulars_office_orders/CircularsOfficeOrders-069cd0cd547b2e2-94002493.pdf",
+   "sha256": "81f9ed3a608a11026f66c331235255c798866a5ce4be0e384be06507ffe1d6cc",
+   "bytes": 2313600,
+   "about": "Audit office order on iGOT courses. A scan: two pages with no text, the rest with a text layer."
+  },
+  {
+   "name": "d13",
+   "url": "https://mohua.gov.in/static/uploads/2026/06/57fd6e79eca51c5e4e1cc9780f2a5ac4.pdf",
+   "sha256": "1af3bee5b43059b1f9adf8de129765bff10936a59553564eb7904f726d5098f2",
+   "bytes": 926094,
+   "about": "MoHUA note on Mission Karmayogi."
+  },
+  {
+   "name": "d14",
+   "url": "https://static.pib.gov.in/WriteReadData/specificdocs/documents/2024/oct/doc20241027424701.pdf",
+   "sha256": "6f0ed526ea45462407fa204097d95329d78be80435ca78dfa43e0e5f979a8f27",
+   "bytes": 540383,
+   "about": "PIB backgrounder on Karmayogi Saptah, Oct 2024."
+  },
+  {
+   "name": "d15",
+   "url": "https://www.surveyofindia.gov.in/documents/circulars/document-69303-OM-19-01-2024.pdf",
+   "sha256": "7e7e5c268ae680a04262c0a2ee61349e2333226639085886c8314d265646e991",
+   "bytes": 3170115,
+   "about": "Survey of India circular carrying a DoPT iGOT memorandum. A scan with a text layer."
+  },
+  {
+   "name": "d17",
+   "url": "https://www.staffnews.in/wp-content/uploads/2025/08/CORRIG_19.08.2025_APAR-iGOT.pdf",
+   "sha256": "6605a3a0591cc172eb7e25a883a1e76e3ee1ab535fada0ac642e9c87d636603d",
+   "bytes": 181660,
+   "about": "DoPT memorandum T-28/27/2025-iGOT on course completion, as re-hosted."
+  },
+  {
+   "name": "d18",
+   "url": "https://services.delhi.gov.in/sites/default/files/Services/universal-tab/draft_2_0.pdf",
+   "sha256": "7c5916cff9cbe37c06853e745455ae8f5f8d096232d01935bf35b5ab254a202f",
+   "bytes": 53866,
+   "about": "Delhi Services Department training circular."
+  },
+  {
+   "name": "d19",
+   "url": "https://cag.gov.in/uploads/ae_circulars_office_orders/CircularsOfficeOrders-062d65860b74da1-57869197.pdf",
+   "sha256": "23d6f758f64beb3ea953f3a0c04c7a45d5ee6f8a237b2f2d1f3f2062b3844225",
+   "bytes": 351042,
+   "about": "Accountant General (Audit-II) Odisha circular on iGOT. Hindi set in Kruti Dev."
+  }
+ ]
+}

@@ -10,6 +10,8 @@ export const time = n => {
   const m = Math.floor(s/60), pad = v => String(v).padStart(2, '0')
   return s >= 3600 ? `${Math.floor(m/60)}:${pad(m%60)}:${pad(s%60)}` : `${m}:${pad(s%60)}`
 }
+// A place in an archive item as a reader names it: "Page 4", "Slide 3", or a time in a recording.
+export const place = (unit, n) => unit === 'time' ? time(n) : t('archive.'+unit, {n:Math.round(n)})
 export const duration = n => {
   const s = Math.round(n)
   if (s >= 3600) return [t('unit.hour',{n:Math.floor(s/3600)}), s%3600 >= 60 && t('unit.min',{n:Math.floor(s%3600/60)})].filter(Boolean).join(' ')
@@ -85,6 +87,9 @@ const paths = {
   mic:'M12 2a3 3 0 0 0-3 3v6a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3ZM5 11a7 7 0 0 0 14 0m-7 7v4',
   image:'M3 5h18v14H3Zm0 11 5-5 4 4 3-3 6 5M16 9.5h.01',
   stop:'M6 6h12v12H6Z',
+  file:'M6 2h8l5 5v15H6ZM14 2v5h5M9 13h7M9 17h7',
+  download:'M12 3v12m-5-5 5 5 5-5M4 21h16',
+  archive:'M3 4h18v5H3Zm2 5v11h14V9M10 13h4',
 }
 export function icon(name, size=20) {
   const solid = ['play','pause','next'].includes(name)

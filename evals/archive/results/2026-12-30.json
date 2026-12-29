@@ -1,0 +1,4796 @@
+{
+ "run": {
+  "when": "2026-12-30 00:18",
+  "questions": 72,
+  "public_documents": 11,
+  "prices": {
+   "tokens_in": 3.5e-05,
+   "tokens_out": 9e-05,
+   "spoken": 0.002,
+   "heard_minute": 0.49
+  }
+ },
+ "shelf": {
+  "items": 16,
+  "passages": 379,
+  "vectors": 379,
+  "encoder": "daa72c512439",
+  "seconds_to_build": 124.5
+ },
+ "reading": {
+  "sample": {
+   "handout": {
+    "sentences": 45,
+    "found": 45,
+    "missing": []
+   },
+   "circular": {
+    "sentences": 18,
+    "found": 18,
+    "missing": []
+   },
+   "notes": {
+    "sentences": 13,
+    "found": 13,
+    "missing": []
+   },
+   "deck": {
+    "sentences": 25,
+    "found": 25,
+    "missing": []
+   }
+  },
+  "public": [
+   {
+    "name": "d1",
+    "state": "ready",
+    "pages": 50,
+    "passages": 97,
+    "no_text": 0,
+    "text_left_out": 26
+   },
+   {
+    "name": "d4",
+    "state": "ready",
+    "pages": 5,
+    "passages": 10,
+    "no_text": 0,
+    "text_left_out": 0
+   },
+   {
+    "name": "d7",
+    "state": "ready",
+    "pages": 2,
+    "passages": 3,
+    "no_text": 0,
+    "text_left_out": 0
+   },
+   {
+    "name": "d10",
+    "state": "ready",
+    "pages": 32,
+    "passages": 75,
+    "no_text": 0,
+    "text_left_out": 0
+   },
+   {
+    "name": "d11",
+    "state": "ready",
+    "pages": 10,
+    "passages": 21,
+    "no_text": 2,
+    "text_left_out": 0
+   },
+   {
+    "name": "d13",
+    "state": "ready",
+    "pages": 8,
+    "passages": 13,
+    "no_text": 1,
+    "text_left_out": 0
+   },
+   {
+    "name": "d14",
+    "state": "ready",
+    "pages": 5,
+    "passages": 10,
+    "no_text": 0,
+    "text_left_out": 0
+   },
+   {
+    "name": "d15",
+    "state": "ready",
+    "pages": 23,
+    "passages": 81,
+    "no_text": 0,
+    "text_left_out": 0
+   },
+   {
+    "name": "d17",
+    "state": "ready",
+    "pages": 5,
+    "passages": 15,
+    "no_text": 0,
+    "text_left_out": 0
+   },
+   {
+    "name": "d18",
+    "state": "ready",
+    "pages": 2,
+    "passages": 5,
+    "no_text": 0,
+    "text_left_out": 0
+   },
+   {
+    "name": "d19",
+    "state": "ready",
+    "pages": 10,
+    "passages": 26,
+    "no_text": 0,
+    "text_left_out": 6
+   }
+  ]
+ },
+ "search_by_words": {
+  "summary": {
+   "direct": {
+    "questions": 32,
+    "first": 30,
+    "top3": 31,
+    "top8": 31,
+    "found": 31,
+    "mrr": 0.953
+   },
+   "paraphrase": {
+    "questions": 8,
+    "first": 3,
+    "top3": 3,
+    "top8": 3,
+    "found": 3,
+    "mrr": 0.375
+   },
+   "hindi": {
+    "questions": 10,
+    "first": 8,
+    "top3": 8,
+    "top8": 8,
+    "found": 8,
+    "mrr": 0.8
+   },
+   "roman": {
+    "questions": 6,
+    "first": 4,
+    "top3": 4,
+    "top8": 4,
+    "found": 4,
+    "mrr": 0.667
+   },
+   "hindi-on-english": {
+    "questions": 5,
+    "first": 0,
+    "top3": 0,
+    "top8": 0,
+    "found": 0,
+    "mrr": 0.0
+   },
+   "english-on-hindi": {
+    "questions": 5,
+    "first": 0,
+    "top3": 0,
+    "top8": 0,
+    "found": 0,
+    "mrr": 0.0
+   },
+   "none": {
+    "questions": 6,
+    "nothing_found": 5
+   },
+   "all answerable": {
+    "questions": 66,
+    "first": 45,
+    "top3": 46,
+    "top8": 46,
+    "found": 46,
+    "mrr": 0.689
+   }
+  },
+  "median_ms": 3.5,
+  "items": [
+   {
+    "id": "en-01",
+    "kind": "direct",
+    "q": "What time does the bus leave for the observatory?",
+    "hits": 1,
+    "rank": 1,
+    "ms": 31.7,
+    "first": "Visit handout @ 1.0"
+   },
+   {
+    "id": "en-02",
+    "kind": "direct",
+    "q": "Where do we assemble before the visit?",
+    "hits": 2,
+    "rank": 1,
+    "ms": 3.7,
+    "first": "Visit handout @ 1.0"
+   },
+   {
+    "id": "en-03",
+    "kind": "direct",
+    "q": "What happens to the visit if the sky is clouded?",
+    "hits": 1,
+    "rank": 1,
+    "ms": 3.5,
+    "first": "Visit handout @ 1.0"
+   },
+   {
+    "id": "en-04",
+    "kind": "direct",
+    "q": "On which extension is the duty trainer?",
+    "hits": 3,
+    "rank": 1,
+    "ms": 3.6,
+    "first": "Visit handout @ 1.0"
+   },
+   {
+    "id": "en-05",
+    "kind": "direct",
+    "q": "Can I bring a laser pointer?",
+    "hits": 1,
+    "rank": 1,
+    "ms": 3.9,
+    "first": "Visit handout @ 1.0"
+   },
+   {
+    "id": "en-06",
+    "kind": "direct",
+    "q": "How much colder is the observing deck than the town?",
+    "hits": 2,
+    "rank": 1,
+    "ms": 3.6,
+    "first": "Visit handout @ 1.0"
+   },
+   {
+    "id": "en-07",
+    "kind": "direct",
+    "q": "After what time is only red light allowed on the deck?",
+    "hits": 6,
+    "rank": 2,
+    "ms": 3.7,
+    "first": "Briefing class recording @ 14.8"
+   },
+   {
+    "id": "en-08",
+    "kind": "direct",
+    "q": "How long do eyes take to adapt to the dark?",
+    "hits": 4,
+    "rank": 1,
+    "ms": 3.7,
+    "first": "Briefing class recording @ 14.8"
+   },
+   {
+    "id": "en-09",
+    "kind": "direct",
+    "q": "What is the focal length of the telescope?",
+    "hits": 4,
+    "rank": 1,
+    "ms": 3.6,
+    "first": "Glossary and formulas @ 1.0"
+   },
+   {
+    "id": "en-10",
+    "kind": "direct",
+    "q": "What magnification does the 10 mm eyepiece give?",
+    "hits": 6,
+    "rank": 1,
+    "ms": 3.8,
+    "first": "Visit handout @ 2.0"
+   },
+   {
+    "id": "en-11",
+    "kind": "direct",
+    "q": "What is the highest useful magnification for this telescope?",
+    "hits": 5,
+    "rank": 1,
+    "ms": 3.6,
+    "first": "Visit handout @ 2.0"
+   },
+   {
+    "id": "en-12",
+    "kind": "direct",
+    "q": "How many trainees share one telescope?",
+    "hits": 3,
+    "rank": 1,
+    "ms": 3.5,
+    "first": "Visit handout @ 2.0"
+   },
+   {
+    "id": "en-13",
+    "kind": "direct",
+    "q": "How many degrees of sky does a closed fist cover?",
+    "hits": 3,
+    "rank": 1,
+    "ms": 3.7,
+    "first": "Visit handout @ 3.0"
+   },
+   {
+    "id": "en-14",
+    "kind": "direct",
+    "q": "How many degrees across is the Moon?",
+    "hits": 1,
+    "rank": 1,
+    "ms": 3.6,
+    "first": "Visit handout @ 3.0"
+   },
+   {
+    "id": "en-15",
+    "kind": "direct",
+    "q": "What must I write in the log for every object?",
+    "hits": 2,
+    "rank": 1,
+    "ms": 3.8,
+    "first": "Visit handout @ 3.0"
+   },
+   {
+    "id": "en-16",
+    "kind": "direct",
+    "q": "What is the pass mark for the practical test?",
+    "hits": 1,
+    "rank": 1,
+    "ms": 3.4,
+    "first": "Visit handout @ 4.0"
+   },
+   {
+    "id": "en-17",
+    "kind": "direct",
+    "q": "How many marks does finding a named target carry?",
+    "hits": 7,
+    "rank": 1,
+    "ms": 3.9,
+    "first": "Visit handout @ 4.0"
+   },
+   {
+    "id": "en-18",
+    "kind": "direct",
+    "q": "Can a trainee who does not pass take the test again?",
+    "hits": 2,
+    "rank": 1,
+    "ms": 3.6,
+    "first": "Visit handout @ 4.0"
+   },
+   {
+    "id": "en-19",
+    "kind": "direct",
+    "q": "When must the log book be handed in?",
+    "hits": 6,
+    "rank": 1,
+    "ms": 3.7,
+    "first": "Visit handout @ 4.0"
+   },
+   {
+    "id": "en-20",
+    "kind": "direct",
+    "q": "How many marks does a late log book lose?",
+    "hits": 5,
+    "rank": 1,
+    "ms": 3.6,
+    "first": "Visit handout @ 4.0"
+   },
+   {
+    "id": "en-21",
+    "kind": "direct",
+    "q": "What does seeing mean in the glossary?",
+    "hits": 2,
+    "rank": 1,
+    "ms": 3.5,
+    "first": "Glossary and formulas @ 1.0"
+   },
+   {
+    "id": "en-22",
+    "kind": "direct",
+    "q": "What is the terminator on the Moon?",
+    "hits": 1,
+    "rank": 1,
+    "ms": 3.3,
+    "first": "Glossary and formulas @ 1.0"
+   },
+   {
+    "id": "en-23",
+    "kind": "direct",
+    "q": "What is the focal ratio of the visit telescope?",
+    "hits": 7,
+    "rank": 1,
+    "ms": 3.7,
+    "first": "Glossary and formulas @ 1.0"
+   },
+   {
+    "id": "en-24",
+    "kind": "direct",
+    "q": "How is the true field of view worked out?",
+    "hits": 2,
+    "rank": 1,
+    "ms": 3.6,
+    "first": "Glossary and formulas @ 1.0"
+   },
+   {
+    "id": "en-25",
+    "kind": "direct",
+    "q": "What is a Dobsonian?",
+    "hits": 2,
+    "rank": 1,
+    "ms": 3.5,
+    "first": "Glossary and formulas @ 1.0"
+   },
+   {
+    "id": "en-26",
+    "kind": "direct",
+    "q": "Which pigment does bright white light bleach?",
+    "hits": 3,
+    "rank": 1,
+    "ms": 3.5,
+    "first": "Briefing class recording @ 14.8"
+   },
+   {
+    "id": "en-27",
+    "kind": "direct",
+    "q": "Which star do I reach by following Orion's Belt down and to the left?",
+    "hits": 3,
+    "rank": 1,
+    "ms": 3.6,
+    "first": "Briefing class recording @ 37.6"
+   },
+   {
+    "id": "en-28",
+    "kind": "direct",
+    "q": "What did the trainer call Aldebaran?",
+    "hits": 0,
+    "rank": null,
+    "ms": 3.3,
+    "first": null
+   },
+   {
+    "id": "en-29",
+    "kind": "direct",
+    "q": "What are the three mistakes to avoid with the telescope?",
+    "hits": 4,
+    "rank": 1,
+    "ms": 3.4,
+    "first": "Briefing class recording @ 87.0"
+   },
+   {
+    "id": "en-30",
+    "kind": "direct",
+    "q": "What does it mean if the tube does not move?",
+    "hits": 1,
+    "rank": 1,
+    "ms": 3.3,
+    "first": "Briefing class recording @ 87.0"
+   },
+   {
+    "id": "en-31",
+    "kind": "direct",
+    "q": "By when should questions reach the duty trainer?",
+    "hits": 3,
+    "rank": 1,
+    "ms": 3.4,
+    "first": "Briefing slides @ 7.0"
+   },
+   {
+    "id": "en-32",
+    "kind": "direct",
+    "q": "Why start with the low power eyepiece?",
+    "hits": 6,
+    "rank": 1,
+    "ms": 3.7,
+    "first": "Briefing class recording @ 61.6"
+   },
+   {
+    "id": "para-01",
+    "kind": "paraphrase",
+    "q": "Is it OK to switch on my phone's flashlight up there?",
+    "hits": 1,
+    "rank": 1,
+    "ms": 3.3,
+    "first": "Briefing class recording @ 14.8"
+   },
+   {
+    "id": "para-02",
+    "kind": "paraphrase",
+    "q": "What score do I need to clear the exam?",
+    "hits": 0,
+    "rank": null,
+    "ms": 3.6,
+    "first": null
+   },
+   {
+    "id": "para-03",
+    "kind": "paraphrase",
+    "q": "When do we get back to the training centre?",
+    "hits": 11,
+    "rank": 1,
+    "ms": 5.3,
+    "first": "Visit handout @ 1.0"
+   },
+   {
+    "id": "para-04",
+    "kind": "paraphrase",
+    "q": "What clothes should I pack?",
+    "hits": 0,
+    "rank": null,
+    "ms": 3.3,
+    "first": null
+   },
+   {
+    "id": "para-05",
+    "kind": "paraphrase",
+    "q": "How do I locate a faint object with the telescope?",
+    "hits": 0,
+    "rank": null,
+    "ms": 3.3,
+    "first": null
+   },
+   {
+    "id": "para-06",
+    "kind": "paraphrase",
+    "q": "Why is looking at the Sun through it dangerous?",
+    "hits": 1,
+    "rank": null,
+    "ms": 3.4,
+    "first": "Briefing class recording @ 37.6"
+   },
+   {
+    "id": "para-07",
+    "kind": "paraphrase",
+    "q": "What is the deadline for submitting the observation diary?",
+    "hits": 0,
+    "rank": null,
+    "ms": 3.3,
+    "first": null
+   },
+   {
+    "id": "para-08",
+    "kind": "paraphrase",
+    "q": "How is the hundred-mark practical split up?",
+    "hits": 2,
+    "rank": 1,
+    "ms": 3.4,
+    "first": "Visit handout @ 4.0"
+   },
+   {
+    "id": "hi-01",
+    "kind": "hindi",
+    "q": "वापसी की बस कितने बजे चलेगी?",
+    "hits": 2,
+    "rank": 1,
+    "ms": 3.5,
+    "first": "यात्रा और सुरक्षा निर्देश @ 2.0"
+   },
+   {
+    "id": "hi-02",
+    "kind": "hindi",
+    "q": "वेधशाला में प्रवेश के लिए क्या साथ रखना ज़रूरी है?",
+    "hits": 1,
+    "rank": 1,
+    "ms": 3.5,
+    "first": "यात्रा और सुरक्षा निर्देश @ 1.0"
+   },
+   {
+    "id": "hi-03",
+    "kind": "hindi",
+    "q": "रात का खाना कब मिलेगा?",
+    "hits": 1,
+    "rank": 1,
+    "ms": 3.3,
+    "first": "यात्रा और सुरक्षा निर्देश @ 1.0"
+   },
+   {
+    "id": "hi-04",
+    "kind": "hindi",
+    "q": "डेक कितनी ऊँचाई पर है?",
+    "hits": 0,
+    "rank": null,
+    "ms": 3.2,
+    "first": null
+   },
+   {
+    "id": "hi-05",
+    "kind": "hindi",
+    "q": "बारिश होने लगे तो दूरबीन का क्या करें?",
+    "hits": 1,
+    "rank": 1,
+    "ms": 3.3,
+    "first": "यात्रा और सुरक्षा निर्देश @ 2.0"
+   },
+   {
+    "id": "hi-06",
+    "kind": "hindi",
+    "q": "प्राथमिक उपचार पेटी कहाँ रखी है?",
+    "hits": 1,
+    "rank": 1,
+    "ms": 3.4,
+    "first": "यात्रा और सुरक्षा निर्देश @ 2.0"
+   },
+   {
+    "id": "hi-07",
+    "kind": "hindi",
+    "q": "समूह ग किस बस में बैठेगा?",
+    "hits": 1,
+    "rank": 1,
+    "ms": 3.3,
+    "first": "यात्रा और सुरक्षा निर्देश @ 1.0"
+   },
+   {
+    "id": "hi-08",
+    "kind": "hindi",
+    "q": "यात्रा में कितना समय लगता है?",
+    "hits": 0,
+    "rank": null,
+    "ms": 3.2,
+    "first": null
+   },
+   {
+    "id": "hi-09",
+    "kind": "hindi",
+    "q": "दूरबीन को किस ओर कभी नहीं घुमाना चाहिए?",
+    "hits": 2,
+    "rank": 1,
+    "ms": 3.3,
+    "first": "Briefing slides @ 6.0"
+   },
+   {
+    "id": "hi-10",
+    "kind": "hindi",
+    "q": "आपात स्थिति में किसे फ़ोन करें?",
+    "hits": 1,
+    "rank": 1,
+    "ms": 3.3,
+    "first": "यात्रा और सुरक्षा निर्देश @ 2.0"
+   },
+   {
+    "id": "roman-01",
+    "kind": "roman",
+    "q": "bus kitne baje nikalti hai?",
+    "hits": 0,
+    "rank": null,
+    "ms": 3.3,
+    "first": null
+   },
+   {
+    "id": "roman-02",
+    "kind": "roman",
+    "q": "pass hone ke liye kitne marks chahiye?",
+    "hits": 2,
+    "rank": 1,
+    "ms": 3.6,
+    "first": "Visit handout @ 4.0"
+   },
+   {
+    "id": "roman-03",
+    "kind": "roman",
+    "q": "log book kab jama karni hai?",
+    "hits": 5,
+    "rank": 1,
+    "ms": 3.8,
+    "first": "Visit handout @ 4.0"
+   },
+   {
+    "id": "roman-04",
+    "kind": "roman",
+    "q": "telescope ki focal length kitni hai?",
+    "hits": 4,
+    "rank": 1,
+    "ms": 3.7,
+    "first": "Glossary and formulas @ 1.0"
+   },
+   {
+    "id": "roman-05",
+    "kind": "roman",
+    "q": "wapsi ki bus kitne baje chalegi?",
+    "hits": 1,
+    "rank": null,
+    "ms": 3.4,
+    "first": "Visit handout @ 1.0"
+   },
+   {
+    "id": "roman-06",
+    "kind": "roman",
+    "q": "deck par red torch kyu use karte hain?",
+    "hits": 4,
+    "rank": 1,
+    "ms": 3.9,
+    "first": "Briefing class recording @ 14.8"
+   },
+   {
+    "id": "cross-01",
+    "kind": "hindi-on-english",
+    "q": "वेधशाला जाने वाली बस कितने बजे निकलती है?",
+    "hits": 2,
+    "rank": null,
+    "ms": 3.5,
+    "first": "यात्रा और सुरक्षा निर्देश @ 1.0"
+   },
+   {
+    "id": "cross-02",
+    "kind": "hindi-on-english",
+    "q": "पास होने के लिए कितने अंक चाहिए?",
+    "hits": 0,
+    "rank": null,
+    "ms": 3.2,
+    "first": null
+   },
+   {
+    "id": "cross-03",
+    "kind": "hindi-on-english",
+    "q": "लॉग बुक कब तक जमा करनी है?",
+    "hits": 0,
+    "rank": null,
+    "ms": 3.2,
+    "first": null
+   },
+   {
+    "id": "cross-04",
+    "kind": "hindi-on-english",
+    "q": "दूरबीन की फोकल लंबाई कितनी है?",
+    "hits": 0,
+    "rank": null,
+    "ms": 3.2,
+    "first": null
+   },
+   {
+    "id": "cross-05",
+    "kind": "hindi-on-english",
+    "q": "सफ़ेद रोशनी आँख के किस रंजक को नष्ट करती है?",
+    "hits": 1,
+    "rank": null,
+    "ms": 3.3,
+    "first": "Briefing class recording @ 106.828"
+   },
+   {
+    "id": "cross-06",
+    "kind": "english-on-hindi",
+    "q": "What time does the return bus leave the observatory?",
+    "hits": 2,
+    "rank": null,
+    "ms": 3.5,
+    "first": "Visit handout @ 1.0"
+   },
+   {
+    "id": "cross-07",
+    "kind": "english-on-hindi",
+    "q": "Is dinner provided, and is it vegetarian?",
+    "hits": 0,
+    "rank": null,
+    "ms": 3.3,
+    "first": null
+   },
+   {
+    "id": "cross-08",
+    "kind": "english-on-hindi",
+    "q": "How high is the observing deck above the ground?",
+    "hits": 2,
+    "rank": null,
+    "ms": 3.5,
+    "first": "Visit handout @ 1.0"
+   },
+   {
+    "id": "cross-09",
+    "kind": "english-on-hindi",
+    "q": "Where is the first aid kit kept?",
+    "hits": 0,
+    "rank": null,
+    "ms": 3.3,
+    "first": null
+   },
+   {
+    "id": "cross-10",
+    "kind": "english-on-hindi",
+    "q": "Do I need my identity card to get in?",
+    "hits": 1,
+    "rank": null,
+    "ms": 3.4,
+    "first": "Visit handout @ 2.0"
+   },
+   {
+    "id": "none-01",
+    "kind": "none",
+    "q": "What is the Wi-Fi password at the observatory?",
+    "hits": 0,
+    "rank": null,
+    "ms": 3.2,
+    "first": null
+   },
+   {
+    "id": "none-02",
+    "kind": "none",
+    "q": "How much does the visit cost each trainee?",
+    "hits": 2,
+    "rank": null,
+    "ms": 3.4,
+    "first": "Visit handout @ 1.0"
+   },
+   {
+    "id": "none-03",
+    "kind": "none",
+    "q": "Who is the director of the observatory?",
+    "hits": 0,
+    "rank": null,
+    "ms": 3.2,
+    "first": null
+   },
+   {
+    "id": "none-04",
+    "kind": "none",
+    "q": "Which hotel are we staying in overnight?",
+    "hits": 0,
+    "rank": null,
+    "ms": 3.2,
+    "first": null
+   },
+   {
+    "id": "none-05",
+    "kind": "none",
+    "q": "वेधशाला की स्थापना किस वर्ष हुई थी?",
+    "hits": 0,
+    "rank": null,
+    "ms": 3.2,
+    "first": null
+   },
+   {
+    "id": "none-06",
+    "kind": "none",
+    "q": "What camera settings should I use to photograph Saturn?",
+    "hits": 0,
+    "rank": null,
+    "ms": 3.2,
+    "first": null
+   }
+  ]
+ },
+ "search": {
+  "summary": {
+   "direct": {
+    "questions": 32,
+    "first": 31,
+    "top3": 32,
+    "top8": 32,
+    "found": 32,
+    "mrr": 0.984
+   },
+   "paraphrase": {
+    "questions": 8,
+    "first": 7,
+    "top3": 8,
+    "top8": 8,
+    "found": 8,
+    "mrr": 0.938
+   },
+   "hindi": {
+    "questions": 10,
+    "first": 10,
+    "top3": 10,
+    "top8": 10,
+    "found": 10,
+    "mrr": 1.0
+   },
+   "roman": {
+    "questions": 6,
+    "first": 4,
+    "top3": 5,
+    "top8": 5,
+    "found": 5,
+    "mrr": 0.75
+   },
+   "hindi-on-english": {
+    "questions": 5,
+    "first": 1,
+    "top3": 4,
+    "top8": 5,
+    "found": 5,
+    "mrr": 0.495
+   },
+   "english-on-hindi": {
+    "questions": 5,
+    "first": 2,
+    "top3": 3,
+    "top8": 5,
+    "found": 5,
+    "mrr": 0.547
+   },
+   "none": {
+    "questions": 6,
+    "nothing_found": 0
+   },
+   "all answerable": {
+    "questions": 66,
+    "first": 55,
+    "top3": 62,
+    "top8": 65,
+    "found": 65,
+    "mrr": 0.89
+   }
+  },
+  "median_ms": 51.849999999999994,
+  "items": [
+   {
+    "id": "en-01",
+    "kind": "direct",
+    "q": "What time does the bus leave for the observatory?",
+    "hits": 12,
+    "rank": 1,
+    "ms": 60.7,
+    "first": "Visit handout @ 1.0"
+   },
+   {
+    "id": "en-02",
+    "kind": "direct",
+    "q": "Where do we assemble before the visit?",
+    "hits": 12,
+    "rank": 1,
+    "ms": 53.9,
+    "first": "Visit handout @ 1.0"
+   },
+   {
+    "id": "en-03",
+    "kind": "direct",
+    "q": "What happens to the visit if the sky is clouded?",
+    "hits": 12,
+    "rank": 1,
+    "ms": 52.3,
+    "first": "Visit handout @ 1.0"
+   },
+   {
+    "id": "en-04",
+    "kind": "direct",
+    "q": "On which extension is the duty trainer?",
+    "hits": 12,
+    "rank": 1,
+    "ms": 49.8,
+    "first": "Visit handout @ 1.0"
+   },
+   {
+    "id": "en-05",
+    "kind": "direct",
+    "q": "Can I bring a laser pointer?",
+    "hits": 12,
+    "rank": 1,
+    "ms": 44.6,
+    "first": "Visit handout @ 1.0"
+   },
+   {
+    "id": "en-06",
+    "kind": "direct",
+    "q": "How much colder is the observing deck than the town?",
+    "hits": 12,
+    "rank": 1,
+    "ms": 52.5,
+    "first": "Visit handout @ 1.0"
+   },
+   {
+    "id": "en-07",
+    "kind": "direct",
+    "q": "After what time is only red light allowed on the deck?",
+    "hits": 12,
+    "rank": 2,
+    "ms": 57.8,
+    "first": "Briefing class recording @ 14.8"
+   },
+   {
+    "id": "en-08",
+    "kind": "direct",
+    "q": "How long do eyes take to adapt to the dark?",
+    "hits": 12,
+    "rank": 1,
+    "ms": 52.4,
+    "first": "Briefing class recording @ 14.8"
+   },
+   {
+    "id": "en-09",
+    "kind": "direct",
+    "q": "What is the focal length of the telescope?",
+    "hits": 12,
+    "rank": 1,
+    "ms": 51.6,
+    "first": "Glossary and formulas @ 1.0"
+   },
+   {
+    "id": "en-10",
+    "kind": "direct",
+    "q": "What magnification does the 10 mm eyepiece give?",
+    "hits": 12,
+    "rank": 1,
+    "ms": 53.3,
+    "first": "Visit handout @ 2.0"
+   },
+   {
+    "id": "en-11",
+    "kind": "direct",
+    "q": "What is the highest useful magnification for this telescope?",
+    "hits": 12,
+    "rank": 1,
+    "ms": 57.6,
+    "first": "Visit handout @ 2.0"
+   },
+   {
+    "id": "en-12",
+    "kind": "direct",
+    "q": "How many trainees share one telescope?",
+    "hits": 12,
+    "rank": 1,
+    "ms": 45.8,
+    "first": "Visit handout @ 2.0"
+   },
+   {
+    "id": "en-13",
+    "kind": "direct",
+    "q": "How many degrees of sky does a closed fist cover?",
+    "hits": 12,
+    "rank": 1,
+    "ms": 52.7,
+    "first": "Visit handout @ 3.0"
+   },
+   {
+    "id": "en-14",
+    "kind": "direct",
+    "q": "How many degrees across is the Moon?",
+    "hits": 6,
+    "rank": 1,
+    "ms": 51.1,
+    "first": "Visit handout @ 3.0"
+   },
+   {
+    "id": "en-15",
+    "kind": "direct",
+    "q": "What must I write in the log for every object?",
+    "hits": 12,
+    "rank": 1,
+    "ms": 53.0,
+    "first": "Visit handout @ 3.0"
+   },
+   {
+    "id": "en-16",
+    "kind": "direct",
+    "q": "What is the pass mark for the practical test?",
+    "hits": 12,
+    "rank": 1,
+    "ms": 57.2,
+    "first": "Visit handout @ 4.0"
+   },
+   {
+    "id": "en-17",
+    "kind": "direct",
+    "q": "How many marks does finding a named target carry?",
+    "hits": 12,
+    "rank": 1,
+    "ms": 56.5,
+    "first": "Visit handout @ 4.0"
+   },
+   {
+    "id": "en-18",
+    "kind": "direct",
+    "q": "Can a trainee who does not pass take the test again?",
+    "hits": 12,
+    "rank": 1,
+    "ms": 57.3,
+    "first": "Visit handout @ 4.0"
+   },
+   {
+    "id": "en-19",
+    "kind": "direct",
+    "q": "When must the log book be handed in?",
+    "hits": 12,
+    "rank": 1,
+    "ms": 51.8,
+    "first": "Visit handout @ 4.0"
+   },
+   {
+    "id": "en-20",
+    "kind": "direct",
+    "q": "How many marks does a late log book lose?",
+    "hits": 12,
+    "rank": 1,
+    "ms": 57.1,
+    "first": "Visit handout @ 4.0"
+   },
+   {
+    "id": "en-21",
+    "kind": "direct",
+    "q": "What does seeing mean in the glossary?",
+    "hits": 12,
+    "rank": 1,
+    "ms": 51.3,
+    "first": "Glossary and formulas @ 1.0"
+   },
+   {
+    "id": "en-22",
+    "kind": "direct",
+    "q": "What is the terminator on the Moon?",
+    "hits": 12,
+    "rank": 1,
+    "ms": 51.0,
+    "first": "Glossary and formulas @ 1.0"
+   },
+   {
+    "id": "en-23",
+    "kind": "direct",
+    "q": "What is the focal ratio of the visit telescope?",
+    "hits": 12,
+    "rank": 1,
+    "ms": 57.3,
+    "first": "Glossary and formulas @ 1.0"
+   },
+   {
+    "id": "en-24",
+    "kind": "direct",
+    "q": "How is the true field of view worked out?",
+    "hits": 12,
+    "rank": 1,
+    "ms": 58.0,
+    "first": "Glossary and formulas @ 1.0"
+   },
+   {
+    "id": "en-25",
+    "kind": "direct",
+    "q": "What is a Dobsonian?",
+    "hits": 12,
+    "rank": 1,
+    "ms": 48.2,
+    "first": "Glossary and formulas @ 1.0"
+   },
+   {
+    "id": "en-26",
+    "kind": "direct",
+    "q": "Which pigment does bright white light bleach?",
+    "hits": 6,
+    "rank": 1,
+    "ms": 49.2,
+    "first": "Briefing class recording @ 14.8"
+   },
+   {
+    "id": "en-27",
+    "kind": "direct",
+    "q": "Which star do I reach by following Orion's Belt down and to the left?",
+    "hits": 11,
+    "rank": 1,
+    "ms": 64.6,
+    "first": "Briefing class recording @ 37.6"
+   },
+   {
+    "id": "en-28",
+    "kind": "direct",
+    "q": "What did the trainer call Aldebaran?",
+    "hits": 12,
+    "rank": 1,
+    "ms": 50.4,
+    "first": "Briefing class recording @ 37.6"
+   },
+   {
+    "id": "en-29",
+    "kind": "direct",
+    "q": "What are the three mistakes to avoid with the telescope?",
+    "hits": 12,
+    "rank": 1,
+    "ms": 50.7,
+    "first": "Briefing class recording @ 87.0"
+   },
+   {
+    "id": "en-30",
+    "kind": "direct",
+    "q": "What does it mean if the tube does not move?",
+    "hits": 12,
+    "rank": 1,
+    "ms": 50.2,
+    "first": "Briefing class recording @ 87.0"
+   },
+   {
+    "id": "en-31",
+    "kind": "direct",
+    "q": "By when should questions reach the duty trainer?",
+    "hits": 12,
+    "rank": 1,
+    "ms": 50.0,
+    "first": "Briefing slides @ 7.0"
+   },
+   {
+    "id": "en-32",
+    "kind": "direct",
+    "q": "Why start with the low power eyepiece?",
+    "hits": 12,
+    "rank": 1,
+    "ms": 49.3,
+    "first": "Briefing class recording @ 61.6"
+   },
+   {
+    "id": "para-01",
+    "kind": "paraphrase",
+    "q": "Is it OK to switch on my phone's flashlight up there?",
+    "hits": 11,
+    "rank": 1,
+    "ms": 61.3,
+    "first": "Briefing class recording @ 14.8"
+   },
+   {
+    "id": "para-02",
+    "kind": "paraphrase",
+    "q": "What score do I need to clear the exam?",
+    "hits": 12,
+    "rank": 1,
+    "ms": 54.7,
+    "first": "Visit handout @ 4.0"
+   },
+   {
+    "id": "para-03",
+    "kind": "paraphrase",
+    "q": "When do we get back to the training centre?",
+    "hits": 12,
+    "rank": 1,
+    "ms": 55.4,
+    "first": "Visit handout @ 1.0"
+   },
+   {
+    "id": "para-04",
+    "kind": "paraphrase",
+    "q": "What clothes should I pack?",
+    "hits": 12,
+    "rank": 1,
+    "ms": 48.4,
+    "first": "Visit handout @ 1.0"
+   },
+   {
+    "id": "para-05",
+    "kind": "paraphrase",
+    "q": "How do I locate a faint object with the telescope?",
+    "hits": 12,
+    "rank": 1,
+    "ms": 50.8,
+    "first": "Briefing class recording @ 37.6"
+   },
+   {
+    "id": "para-06",
+    "kind": "paraphrase",
+    "q": "Why is looking at the Sun through it dangerous?",
+    "hits": 12,
+    "rank": 2,
+    "ms": 55.2,
+    "first": "Briefing class recording @ 37.6"
+   },
+   {
+    "id": "para-07",
+    "kind": "paraphrase",
+    "q": "What is the deadline for submitting the observation diary?",
+    "hits": 12,
+    "rank": 1,
+    "ms": 56.6,
+    "first": "Visit handout @ 4.0"
+   },
+   {
+    "id": "para-08",
+    "kind": "paraphrase",
+    "q": "How is the hundred-mark practical split up?",
+    "hits": 12,
+    "rank": 1,
+    "ms": 55.4,
+    "first": "Visit handout @ 4.0"
+   },
+   {
+    "id": "hi-01",
+    "kind": "hindi",
+    "q": "वापसी की बस कितने बजे चलेगी?",
+    "hits": 12,
+    "rank": 1,
+    "ms": 45.3,
+    "first": "यात्रा और सुरक्षा निर्देश @ 2.0"
+   },
+   {
+    "id": "hi-02",
+    "kind": "hindi",
+    "q": "वेधशाला में प्रवेश के लिए क्या साथ रखना ज़रूरी है?",
+    "hits": 12,
+    "rank": 1,
+    "ms": 59.0,
+    "first": "यात्रा और सुरक्षा निर्देश @ 1.0"
+   },
+   {
+    "id": "hi-03",
+    "kind": "hindi",
+    "q": "रात का खाना कब मिलेगा?",
+    "hits": 12,
+    "rank": 1,
+    "ms": 49.9,
+    "first": "यात्रा और सुरक्षा निर्देश @ 1.0"
+   },
+   {
+    "id": "hi-04",
+    "kind": "hindi",
+    "q": "डेक कितनी ऊँचाई पर है?",
+    "hits": 8,
+    "rank": 1,
+    "ms": 51.1,
+    "first": "यात्रा और सुरक्षा निर्देश @ 2.0"
+   },
+   {
+    "id": "hi-05",
+    "kind": "hindi",
+    "q": "बारिश होने लगे तो दूरबीन का क्या करें?",
+    "hits": 12,
+    "rank": 1,
+    "ms": 56.7,
+    "first": "यात्रा और सुरक्षा निर्देश @ 2.0"
+   },
+   {
+    "id": "hi-06",
+    "kind": "hindi",
+    "q": "प्राथमिक उपचार पेटी कहाँ रखी है?",
+    "hits": 12,
+    "rank": 1,
+    "ms": 51.5,
+    "first": "यात्रा और सुरक्षा निर्देश @ 2.0"
+   },
+   {
+    "id": "hi-07",
+    "kind": "hindi",
+    "q": "समूह ग किस बस में बैठेगा?",
+    "hits": 12,
+    "rank": 1,
+    "ms": 51.0,
+    "first": "यात्रा और सुरक्षा निर्देश @ 1.0"
+   },
+   {
+    "id": "hi-08",
+    "kind": "hindi",
+    "q": "यात्रा में कितना समय लगता है?",
+    "hits": 12,
+    "rank": 1,
+    "ms": 45.3,
+    "first": "यात्रा और सुरक्षा निर्देश @ 1.0"
+   },
+   {
+    "id": "hi-09",
+    "kind": "hindi",
+    "q": "दूरबीन को किस ओर कभी नहीं घुमाना चाहिए?",
+    "hits": 12,
+    "rank": 1,
+    "ms": 54.0,
+    "first": "Briefing slides @ 6.0"
+   },
+   {
+    "id": "hi-10",
+    "kind": "hindi",
+    "q": "आपात स्थिति में किसे फ़ोन करें?",
+    "hits": 12,
+    "rank": 1,
+    "ms": 46.3,
+    "first": "यात्रा और सुरक्षा निर्देश @ 2.0"
+   },
+   {
+    "id": "roman-01",
+    "kind": "roman",
+    "q": "bus kitne baje nikalti hai?",
+    "hits": 12,
+    "rank": null,
+    "ms": 51.6,
+    "first": "Survey of India circular carry @ 23.0"
+   },
+   {
+    "id": "roman-02",
+    "kind": "roman",
+    "q": "pass hone ke liye kitne marks chahiye?",
+    "hits": 12,
+    "rank": 1,
+    "ms": 51.8,
+    "first": "Visit handout @ 4.0"
+   },
+   {
+    "id": "roman-03",
+    "kind": "roman",
+    "q": "log book kab jama karni hai?",
+    "hits": 12,
+    "rank": 1,
+    "ms": 51.4,
+    "first": "Visit handout @ 4.0"
+   },
+   {
+    "id": "roman-04",
+    "kind": "roman",
+    "q": "telescope ki focal length kitni hai?",
+    "hits": 12,
+    "rank": 1,
+    "ms": 51.0,
+    "first": "Glossary and formulas @ 1.0"
+   },
+   {
+    "id": "roman-05",
+    "kind": "roman",
+    "q": "wapsi ki bus kitne baje chalegi?",
+    "hits": 12,
+    "rank": 2,
+    "ms": 58.0,
+    "first": "Visit handout @ 1.0"
+   },
+   {
+    "id": "roman-06",
+    "kind": "roman",
+    "q": "deck par red torch kyu use karte hain?",
+    "hits": 12,
+    "rank": 1,
+    "ms": 57.7,
+    "first": "Briefing class recording @ 14.8"
+   },
+   {
+    "id": "cross-01",
+    "kind": "hindi-on-english",
+    "q": "वेधशाला जाने वाली बस कितने बजे निकलती है?",
+    "hits": 12,
+    "rank": 3,
+    "ms": 56.9,
+    "first": "यात्रा और सुरक्षा निर्देश @ 1.0"
+   },
+   {
+    "id": "cross-02",
+    "kind": "hindi-on-english",
+    "q": "पास होने के लिए कितने अंक चाहिए?",
+    "hits": 12,
+    "rank": 2,
+    "ms": 49.8,
+    "first": "Audit office order on iGOT cou @ 3.0"
+   },
+   {
+    "id": "cross-03",
+    "kind": "hindi-on-english",
+    "q": "लॉग बुक कब तक जमा करनी है?",
+    "hits": 12,
+    "rank": 7,
+    "ms": 49.6,
+    "first": "Briefing class recording @ 126.028"
+   },
+   {
+    "id": "cross-04",
+    "kind": "hindi-on-english",
+    "q": "दूरबीन की फोकल लंबाई कितनी है?",
+    "hits": 12,
+    "rank": 1,
+    "ms": 51.1,
+    "first": "Glossary and formulas @ 1.0"
+   },
+   {
+    "id": "cross-05",
+    "kind": "hindi-on-english",
+    "q": "सफ़ेद रोशनी आँख के किस रंजक को नष्ट करती है?",
+    "hits": 8,
+    "rank": 2,
+    "ms": 65.5,
+    "first": "Briefing class recording @ 106.828"
+   },
+   {
+    "id": "cross-06",
+    "kind": "english-on-hindi",
+    "q": "What time does the return bus leave the observatory?",
+    "hits": 12,
+    "rank": 5,
+    "ms": 57.3,
+    "first": "Visit handout @ 1.0"
+   },
+   {
+    "id": "cross-07",
+    "kind": "english-on-hindi",
+    "q": "Is dinner provided, and is it vegetarian?",
+    "hits": 12,
+    "rank": 1,
+    "ms": 51.9,
+    "first": "यात्रा और सुरक्षा निर्देश @ 1.0"
+   },
+   {
+    "id": "cross-08",
+    "kind": "english-on-hindi",
+    "q": "How high is the observing deck above the ground?",
+    "hits": 12,
+    "rank": 3,
+    "ms": 57.3,
+    "first": "Visit handout @ 1.0"
+   },
+   {
+    "id": "cross-09",
+    "kind": "english-on-hindi",
+    "q": "Where is the first aid kit kept?",
+    "hits": 12,
+    "rank": 1,
+    "ms": 50.9,
+    "first": "यात्रा और सुरक्षा निर्देश @ 2.0"
+   },
+   {
+    "id": "cross-10",
+    "kind": "english-on-hindi",
+    "q": "Do I need my identity card to get in?",
+    "hits": 12,
+    "rank": 5,
+    "ms": 56.4,
+    "first": "Visit handout @ 2.0"
+   },
+   {
+    "id": "none-01",
+    "kind": "none",
+    "q": "What is the Wi-Fi password at the observatory?",
+    "hits": 12,
+    "rank": null,
+    "ms": 51.7,
+    "first": "Visit handout @ 2.0"
+   },
+   {
+    "id": "none-02",
+    "kind": "none",
+    "q": "How much does the visit cost each trainee?",
+    "hits": 12,
+    "rank": null,
+    "ms": 50.6,
+    "first": "Visit handout @ 1.0"
+   },
+   {
+    "id": "none-03",
+    "kind": "none",
+    "q": "Who is the director of the observatory?",
+    "hits": 12,
+    "rank": null,
+    "ms": 49.6,
+    "first": "Visit handout @ 2.0"
+   },
+   {
+    "id": "none-04",
+    "kind": "none",
+    "q": "Which hotel are we staying in overnight?",
+    "hits": 4,
+    "rank": null,
+    "ms": 49.0,
+    "first": "Visit handout @ 1.0"
+   },
+   {
+    "id": "none-05",
+    "kind": "none",
+    "q": "वेधशाला की स्थापना किस वर्ष हुई थी?",
+    "hits": 9,
+    "rank": null,
+    "ms": 56.3,
+    "first": "यात्रा और सुरक्षा निर्देश @ 1.0"
+   },
+   {
+    "id": "none-06",
+    "kind": "none",
+    "q": "What camera settings should I use to photograph Saturn?",
+    "hits": 12,
+    "rank": null,
+    "ms": 55.5,
+    "first": "Visit handout @ 2.0"
+   }
+  ]
+ },
+ "transcript": {
+  "state": "ready",
+  "words": "speech",
+  "passages": 6,
+  "offered": {
+   "minutes": 2.3,
+   "rupees": 1.11
+  },
+  "seconds_to_make": 6.3,
+  "rupees": 1.13,
+  "word_error_rate": {
+   "english": {
+    "words": 387,
+    "strict": 0.07,
+    "normalised": 0.0,
+    "errors_normalised": 0
+   },
+   "hindi": {
+    "words": 57,
+    "strict": 0.175,
+    "normalised": 0.035,
+    "errors_normalised": 2
+   }
+  },
+  "search_within": {
+   "questions": 19,
+   "first": 16,
+   "top3": 19
+  },
+  "missed": [
+   "en-02",
+   "para-06",
+   "cross-05"
+  ],
+  "said": [
+   "Good evening, everyone. This is the briefing class before Friday's visit to the observatory. In the next few minutes I will cover four things: why we use red light, how to find a target by star hopping, how to work out magnification, and the mistakes that damage a telescope.",
+   "First, red light. In the dark, your eyes switch from the cone cells to the rod cells. The rods use a pigment called rhodopsin, and bright white light bleaches it. Full dark adaptation takes twenty to thirty minutes. One flash from a white torch or a phone screen undoes it, and you wait twenty minutes again. Dim red light barely affects the rods. That is why only red torches are allowed on the deck.",
+   "Second, star hopping. You find a faint target by stepping from bright stars you already know. Start at Orion's Belt, the three stars in a row. Follow the line of the belt down and to the left, and you reach Sirius, the brightest star in the night sky. Follow the same line the other way, up and to the right, and you reach Aldebaran, the orange eye of Taurus. Always confirm the pattern in the finder scope before you look through the main eyepiece.",
+   "Third, magnification. Divide the focal length of the telescope by the focal length of the eyepiece. Our telescope has a focal length of twelve hundred millimetres. With the twenty five millimetre eyepiece, that is forty eight times. With the ten millimetre eyepiece, it is one hundred and twenty times. Start with the low power eyepiece, because it shows a wider patch of sky and the target is easier to find. Switch to high power only after the target is centred.",
+   "Fourth, three mistakes to avoid. Never touch the glass of an eyepiece or the mirror. Fingerprints scatter light, and the coating scratches. Never force the tube. If it does not move, a clamp is still tight. And never point any telescope at the Sun. Without a certified solar filter over the front of the tube, it can damage your eye for good in an instant.",
+   "अब संक्षेप में, हिंदी में। डेक पर केवल लाल टॉर्च का इस्तेमाल करें। आँखों को अँधेरे की आदत पड़ने में बीस से तीस मिनट लगते हैं, और सफ़ेद रोशनी की एक झलक इसे ख़त्म कर देती है। लक्ष्य ढूँढ़ने के लिए पहले कम आवर्धन वाला आईपीस लगाएँ। और दूरबीन को कभी भी सूरज की ओर न घुमाएँ।",
+   "That is all for today. Send your questions to the duty trainer before Thursday noon. Bring your log book on Friday. It carries thirty of the hundred marks. See you at Gate three."
+  ],
+  "heard": [
+   {
+    "start": 0.0,
+    "end": 14.438396000000001,
+    "text": "Good evening everyone. This is the briefing class before Friday's visit to the observatory. In the next few minutes I will cover 4 things. Why we use red light, how to find a target by star hopping, how to work out magnification and the mistakes that damage a telescope."
+   },
+   {
+    "start": 14.438396000000001,
+    "end": 37.1965,
+    "text": "First, red light. In the dark your eyes switch from the cone cells to the rod cells. The rods use a pigment called rhodopsin, and bright white light bleaches it. Full dark adaptation takes 20 to 30 minutes. One flash from a white torch or a phone screen undoes it, and you wait 20 minutes again. Dim red light barely affects the rods. That is why only red torches are allowed on the deck."
+   },
+   {
+    "start": 37.1965,
+    "end": 61.255375,
+    "text": "Second, star hopping. You find a faint target by stepping from bright stars you already know. Start at Orion's Belt, the 3 stars in a row. Follow the line of the belt down and to the left, and you reach Sirius, the brightest star in the night sky. Follow the same line the other way, up and to the right, and you reach Aldebaran, the orange eye of Taurus. Always confirm the pattern in the finder scope before you look through the main eyepiece."
+   },
+   {
+    "start": 61.255375,
+    "end": 86.255375,
+    "text": "Third, magnification. Divide the focal length of the telescope by the focal length of the eyepiece. Our telescope has a focal length of 1200 millimeters with the 25 millimeter eyepiece, that is 48 times. With the 10 millimeter eyepiece, it is 120 times. Start with the low power eyepiece because it shows a wider patch of sky and the target is easier to find. Switch to high power only after the target is centered."
+   },
+   {
+    "start": 86.255375,
+    "end": 106.46131249999999,
+    "text": "4th, 3 mistakes to avoid. Never touch the glass of an eyepiece or the mirror. Fingerprints scatter light and the coating scratches. Never force the tube. If it does not move, a clamp is still tight. And never point any telescope at the sun. Without a certified solar filter over the front of the tube, it can damage your eye for good in an instant."
+   },
+   {
+    "start": 106.46131249999999,
+    "end": 136.070019,
+    "text": "अब संक्षेप में हिंदी में। डेक पर केवल लाल टॉर्च का इस्तेमाल करें। आँखों को अंधेरे की आदत पड़ने में 20 से 30 मिनट लगते हैं और सफेद रोशनी की एक झलक इसे खत्म कर देती है। लक्ष्य ढूंढने के लिए पहले कम आवर्धन वाला आईपीएस लगाएं और दूरबीन को कभी भी सूरज की ओर ना घुमाएं। That is all for today. Send your questions to the duty trainer before Thursday noon. Bring your logbook on Friday. It carries 30 of the 100 marks. See you at gate 3."
+   }
+  ],
+  "left": {
+   "chat": 0,
+   "hear": 33,
+   "say": 0
+  }
+ },
+ "tutor": {
+  "summary": {
+   "questions": 72,
+   "passed": 71,
+   "by_kind": {
+    "direct": "32 of 32",
+    "paraphrase": "8 of 8",
+    "hindi": "10 of 10",
+    "roman": "5 of 6",
+    "hindi-on-english": "5 of 5",
+    "english-on-hindi": "5 of 5",
+    "none": "6 of 6"
+   },
+   "by_check": {
+    "answered": "66 of 66",
+    "rests_on_the_right_place": "65 of 66",
+    "states_the_fact": "65 of 66",
+    "language": "66 of 66",
+    "rests_on_no_archive_passage": "6 of 6"
+   },
+   "course_parts": {
+    "claimed_by_the_model": 81,
+    "passed_the_quote_check": 81
+   },
+   "seconds": {
+    "median": 0.94,
+    "longest": 3.352
+   },
+   "tokens": {
+    "sent": 194749,
+    "written": 8592
+   },
+   "rupees": 7.59,
+   "left": {
+    "chat": 10,
+    "hear": 0,
+    "say": 0
+   }
+  },
+  "items": [
+   {
+    "id": "en-01",
+    "kind": "direct",
+    "q": "What time does the bus leave for the observatory?",
+    "status": 200,
+    "seconds": 1.38,
+    "receipt": {
+     "elapsed_ms": 1278,
+     "input_tokens": 2765,
+     "output_tokens": 102,
+     "claimed": 1,
+     "status": "accepted",
+     "course_parts": 1,
+     "beyond_parts": 0
+    },
+    "checks": {
+     "answered": true,
+     "rests_on_the_right_place": true,
+     "states_the_fact": true,
+     "language": true
+    },
+    "passed": true,
+    "reply": {
+     "mode": "ai",
+     "why": "",
+     "lang": "en",
+     "parts": [
+      {
+       "basis": "course",
+       "n": 10,
+       "quote": "The bus leaves at 18:30 and does not wait.",
+       "text": "The bus leaves at 18:30."
+      }
+     ],
+     "code": null
+    },
+    "cited": [
+     [
+      "handout",
+      1.0
+     ]
+    ]
+   },
+   {
+    "id": "en-02",
+    "kind": "direct",
+    "q": "Where do we assemble before the visit?",
+    "status": 200,
+    "seconds": 1.15,
+    "receipt": {
+     "elapsed_ms": 1083,
+     "input_tokens": 2563,
+     "output_tokens": 95,
+     "claimed": 1,
+     "status": "accepted",
+     "course_parts": 1,
+     "beyond_parts": 0
+    },
+    "checks": {
+     "answered": true,
+     "rests_on_the_right_place": true,
+     "states_the_fact": true,
+     "language": true
+    },
+    "passed": true,
+    "reply": {
+     "mode": "ai",
+     "why": "",
+     "lang": "en",
+     "parts": [
+      {
+       "basis": "course",
+       "n": 10,
+       "quote": "Assemble at Gate 3 at 18:15.",
+       "text": "Assemble at Gate 3."
+      }
+     ],
+     "code": null
+    },
+    "cited": [
+     [
+      "handout",
+      1.0
+     ]
+    ]
+   },
+   {
+    "id": "en-03",
+    "kind": "direct",
+    "q": "What happens to the visit if the sky is clouded?",
+    "status": 200,
+    "seconds": 1.49,
+    "receipt": {
+     "elapsed_ms": 1420,
+     "input_tokens": 2709,
+     "output_tokens": 181,
+     "claimed": 2,
+     "status": "accepted",
+     "course_parts": 2,
+     "beyond_parts": 0
+    },
+    "checks": {
+     "answered": true,
+     "rests_on_the_right_place": true,
+     "states_the_fact": true,
+     "language": true
+    },
+    "passed": true,
+    "reply": {
+     "mode": "ai",
+     "why": "",
+     "lang": "en",
+     "parts": [
+      {
+       "basis": "course",
+       "n": 10,
+       "quote": "If the sky is fully clouded at 17:00, the visit moves to Friday 22 January 2027.",
+       "text": "If the sky is fully clouded at 17:00, the visit is moved to Friday 22 January 2027."
+      },
+      {
+       "basis": "course",
+       "n": 10,
+       "quote": "The duty trainer confirms by message.",
+       "text": "The duty trainer will confirm this change by message."
+      }
+     ],
+     "code": null
+    },
+    "cited": [
+     [
+      "handout",
+      1.0
+     ]
+    ]
+   },
+   {
+    "id": "en-04",
+    "kind": "direct",
+    "q": "On which extension is the duty trainer?",
+    "status": 200,
+    "seconds": 0.96,
+    "receipt": {
+     "elapsed_ms": 888,
+     "input_tokens": 3217,
+     "output_tokens": 101,
+     "claimed": 1,
+     "status": "accepted",
+     "course_parts": 1,
+     "beyond_parts": 0
+    },
+    "checks": {
+     "answered": true,
+     "rests_on_the_right_place": true,
+     "states_the_fact": true,
+     "language": true
+    },
+    "passed": true,
+    "reply": {
+     "mode": "ai",
+     "why": "",
+     "lang": "en",
+     "parts": [
+      {
+       "basis": "course",
+       "n": 10,
+       "quote": "The duty trainer for the visit is on extension 214.",
+       "text": "The duty trainer is on extension 214."
+      }
+     ],
+     "code": null
+    },
+    "cited": [
+     [
+      "handout",
+      1.0
+     ]
+    ]
+   },
+   {
+    "id": "en-05",
+    "kind": "direct",
+    "q": "Can I bring a laser pointer?",
+    "status": 200,
+    "seconds": 1.14,
+    "receipt": {
+     "elapsed_ms": 1071,
+     "input_tokens": 2537,
+     "output_tokens": 144,
+     "claimed": 2,
+     "status": "accepted",
+     "course_parts": 2,
+     "beyond_parts": 0
+    },
+    "checks": {
+     "answered": true,
+     "rests_on_the_right_place": true,
+     "states_the_fact": true,
+     "language": true
+    },
+    "passed": true,
+    "reply": {
+     "mode": "ai",
+     "why": "",
+     "lang": "en",
+     "parts": [
+      {
+       "basis": "course",
+       "n": 10,
+       "quote": "Do not bring a laser pointer.",
+       "text": "No, you must not bring a laser pointer."
+      },
+      {
+       "basis": "course",
+       "n": 10,
+       "quote": "Aircraft use the corridor above the observatory.",
+       "text": "This restriction is in place because aircraft use the corridor above the observatory."
+      }
+     ],
+     "code": null
+    },
+    "cited": [
+     [
+      "handout",
+      1.0
+     ]
+    ]
+   },
+   {
+    "id": "en-06",
+    "kind": "direct",
+    "q": "How much colder is the observing deck than the town?",
+    "status": 200,
+    "seconds": 0.85,
+    "receipt": {
+     "elapsed_ms": 787,
+     "input_tokens": 2730,
+     "output_tokens": 104,
+     "claimed": 1,
+     "status": "accepted",
+     "course_parts": 1,
+     "beyond_parts": 0
+    },
+    "checks": {
+     "answered": true,
+     "rests_on_the_right_place": true,
+     "states_the_fact": true,
+     "language": true
+    },
+    "passed": true,
+    "reply": {
+     "mode": "ai",
+     "why": "",
+     "lang": "en",
+     "parts": [
+      {
+       "basis": "course",
+       "n": 10,
+       "quote": "The observing deck is about 6 degrees Celsius colder than the town.",
+       "text": "The observing deck is about 6 degrees Celsius colder than the town."
+      }
+     ],
+     "code": null
+    },
+    "cited": [
+     [
+      "handout",
+      1.0
+     ]
+    ]
+   },
+   {
+    "id": "en-07",
+    "kind": "direct",
+    "q": "After what time is only red light allowed on the deck?",
+    "status": 200,
+    "seconds": 0.89,
+    "receipt": {
+     "elapsed_ms": 830,
+     "input_tokens": 2459,
+     "output_tokens": 110,
+     "claimed": 1,
+     "status": "accepted",
+     "course_parts": 1,
+     "beyond_parts": 0
+    },
+    "checks": {
+     "answered": true,
+     "rests_on_the_right_place": true,
+     "states_the_fact": true,
+     "language": true
+    },
+    "passed": true,
+    "reply": {
+     "mode": "ai",
+     "why": "",
+     "lang": "en",
+     "parts": [
+      {
+       "basis": "course",
+       "n": 11,
+       "quote": "Only red light is allowed on the observing deck after 19:30.",
+       "text": "Only red light is allowed on the observing deck after 19:30."
+      }
+     ],
+     "code": null
+    },
+    "cited": [
+     [
+      "handout",
+      2.0
+     ]
+    ]
+   },
+   {
+    "id": "en-08",
+    "kind": "direct",
+    "q": "How long do eyes take to adapt to the dark?",
+    "status": 200,
+    "seconds": 1.24,
+    "receipt": {
+     "elapsed_ms": 1178,
+     "input_tokens": 2454,
+     "output_tokens": 98,
+     "claimed": 1,
+     "status": "accepted",
+     "course_parts": 1,
+     "beyond_parts": 0
+    },
+    "checks": {
+     "answered": true,
+     "rests_on_the_right_place": true,
+     "states_the_fact": true,
+     "language": true
+    },
+    "passed": true,
+    "reply": {
+     "mode": "ai",
+     "why": "",
+     "lang": "en",
+     "parts": [
+      {
+       "basis": "course",
+       "n": 10,
+       "quote": "Full dark adaptation takes twenty to thirty minutes.",
+       "text": "Eyes take twenty to thirty minutes to adapt fully to the dark."
+      }
+     ],
+     "code": null
+    },
+    "cited": [
+     [
+      "class",
+      14.8
+     ]
+    ]
+   },
+   {
+    "id": "en-09",
+    "kind": "direct",
+    "q": "What is the focal length of the telescope?",
+    "status": 200,
+    "seconds": 0.76,
+    "receipt": {
+     "elapsed_ms": 702,
+     "input_tokens": 2718,
+     "output_tokens": 104,
+     "claimed": 1,
+     "status": "accepted",
+     "course_parts": 1,
+     "beyond_parts": 0
+    },
+    "checks": {
+     "answered": true,
+     "rests_on_the_right_place": true,
+     "states_the_fact": true,
+     "language": true
+    },
+    "passed": true,
+    "reply": {
+     "mode": "ai",
+     "why": "",
+     "lang": "en",
+     "parts": [
+      {
+       "basis": "course",
+       "n": 13,
+       "quote": "The focal length of the telescope is 1200 mm.",
+       "text": "The focal length of the telescope is 1200 mm."
+      }
+     ],
+     "code": null
+    },
+    "cited": [
+     [
+      "handout",
+      2.0
+     ]
+    ]
+   },
+   {
+    "id": "en-10",
+    "kind": "direct",
+    "q": "What magnification does the 10 mm eyepiece give?",
+    "status": 200,
+    "seconds": 0.94,
+    "receipt": {
+     "elapsed_ms": 885,
+     "input_tokens": 2596,
+     "output_tokens": 161,
+     "claimed": 1,
+     "status": "accepted",
+     "course_parts": 1,
+     "beyond_parts": 0
+    },
+    "checks": {
+     "answered": true,
+     "rests_on_the_right_place": true,
+     "states_the_fact": true,
+     "language": true
+    },
+    "passed": true,
+    "reply": {
+     "mode": "ai",
+     "why": "",
+     "lang": "en",
+     "parts": [
+      {
+       "basis": "course",
+       "n": 10,
+       "quote": "The 10 mm eyepiece gives 120 times.",
+       "text": "The 10 mm eyepiece gives 120 times magnification."
+      }
+     ],
+     "code": null
+    },
+    "cited": [
+     [
+      "handout",
+      2.0
+     ]
+    ]
+   },
+   {
+    "id": "en-11",
+    "kind": "direct",
+    "q": "What is the highest useful magnification for this telescope?",
+    "status": 200,
+    "seconds": 0.71,
+    "receipt": {
+     "elapsed_ms": 649,
+     "input_tokens": 2554,
+     "output_tokens": 110,
+     "claimed": 1,
+     "status": "accepted",
+     "course_parts": 1,
+     "beyond_parts": 0
+    },
+    "checks": {
+     "answered": true,
+     "rests_on_the_right_place": true,
+     "states_the_fact": true,
+     "language": true
+    },
+    "passed": true,
+    "reply": {
+     "mode": "ai",
+     "why": "",
+     "lang": "en",
+     "parts": [
+      {
+       "basis": "course",
+       "n": 10,
+       "quote": "The highest useful magnification is about twice the mirror's width in millimetres: 400 times for this telescope.",
+       "text": "The highest useful magnification for this telescope is 400 times."
+      }
+     ],
+     "code": null
+    },
+    "cited": [
+     [
+      "handout",
+      2.0
+     ]
+    ]
+   },
+   {
+    "id": "en-12",
+    "kind": "direct",
+    "q": "How many trainees share one telescope?",
+    "status": 200,
+    "seconds": 0.85,
+    "receipt": {
+     "elapsed_ms": 786,
+     "input_tokens": 2862,
+     "output_tokens": 98,
+     "claimed": 1,
+     "status": "accepted",
+     "course_parts": 1,
+     "beyond_parts": 0
+    },
+    "checks": {
+     "answered": true,
+     "rests_on_the_right_place": true,
+     "states_the_fact": true,
+     "language": true
+    },
+    "passed": true,
+    "reply": {
+     "mode": "ai",
+     "why": "",
+     "lang": "en",
+     "parts": [
+      {
+       "basis": "course",
+       "n": 10,
+       "quote": "Each group of four trainees shares one 200 mm Dobsonian reflector.",
+       "text": "Four trainees share one telescope."
+      }
+     ],
+     "code": null
+    },
+    "cited": [
+     [
+      "handout",
+      2.0
+     ]
+    ]
+   },
+   {
+    "id": "en-13",
+    "kind": "direct",
+    "q": "How many degrees of sky does a closed fist cover?",
+    "status": 200,
+    "seconds": 0.83,
+    "receipt": {
+     "elapsed_ms": 762,
+     "input_tokens": 2741,
+     "output_tokens": 100,
+     "claimed": 1,
+     "status": "accepted",
+     "course_parts": 1,
+     "beyond_parts": 0
+    },
+    "checks": {
+     "answered": true,
+     "rests_on_the_right_place": true,
+     "states_the_fact": true,
+     "language": true
+    },
+    "passed": true,
+    "reply": {
+     "mode": "ai",
+     "why": "",
+     "lang": "en",
+     "parts": [
+      {
+       "basis": "course",
+       "n": 10,
+       "quote": "A closed fist covers about 10 degrees of sky.",
+       "text": "A closed fist covers about 10 degrees of sky."
+      }
+     ],
+     "code": null
+    },
+    "cited": [
+     [
+      "handout",
+      3.0
+     ]
+    ]
+   },
+   {
+    "id": "en-14",
+    "kind": "direct",
+    "q": "How many degrees across is the Moon?",
+    "status": 200,
+    "seconds": 1.04,
+    "receipt": {
+     "elapsed_ms": 970,
+     "input_tokens": 2413,
+     "output_tokens": 106,
+     "claimed": 1,
+     "status": "accepted",
+     "course_parts": 1,
+     "beyond_parts": 0
+    },
+    "checks": {
+     "answered": true,
+     "rests_on_the_right_place": true,
+     "states_the_fact": true,
+     "language": true
+    },
+    "passed": true,
+    "reply": {
+     "mode": "ai",
+     "why": "",
+     "lang": "en",
+     "parts": [
+      {
+       "basis": "course",
+       "n": 10,
+       "quote": "The Moon is about half a degree across, so the tip of your little finger hides it twice over.",
+       "text": "The Moon is about half a degree across."
+      }
+     ],
+     "code": null
+    },
+    "cited": [
+     [
+      "handout",
+      3.0
+     ]
+    ]
+   },
+   {
+    "id": "en-15",
+    "kind": "direct",
+    "q": "What must I write in the log for every object?",
+    "status": 200,
+    "seconds": 1.2,
+    "receipt": {
+     "elapsed_ms": 1130,
+     "input_tokens": 2777,
+     "output_tokens": 149,
+     "claimed": 1,
+     "status": "accepted",
+     "course_parts": 1,
+     "beyond_parts": 0
+    },
+    "checks": {
+     "answered": true,
+     "rests_on_the_right_place": true,
+     "states_the_fact": true,
+     "language": true
+    },
+    "passed": true,
+    "reply": {
+     "mode": "ai",
+     "why": "",
+     "lang": "en",
+     "parts": [
+      {
+       "basis": "course",
+       "n": 10,
+       "quote": "For every object write the time in Indian Standard Time, the eyepiece used, and the seeing on a scale of 1 to 5, where 5 is the steadiest air.",
+       "text": "For every object, you must write the time in Indian Standard Time, the eyepiece used, and the seeing on a scale of 1 to 5, where 5 is the steadiest air."
+      }
+     ],
+     "code": null
+    },
+    "cited": [
+     [
+      "handout",
+      3.0
+     ]
+    ]
+   },
+   {
+    "id": "en-16",
+    "kind": "direct",
+    "q": "What is the pass mark for the practical test?",
+    "status": 200,
+    "seconds": 1.18,
+    "receipt": {
+     "elapsed_ms": 1103,
+     "input_tokens": 2505,
+     "output_tokens": 92,
+     "claimed": 1,
+     "status": "accepted",
+     "course_parts": 1,
+     "beyond_parts": 0
+    },
+    "checks": {
+     "answered": true,
+     "rests_on_the_right_place": true,
+     "states_the_fact": true,
+     "language": true
+    },
+    "passed": true,
+    "reply": {
+     "mode": "ai",
+     "why": "",
+     "lang": "en",
+     "parts": [
+      {
+       "basis": "course",
+       "n": 10,
+       "quote": "The pass mark is 70 percent.",
+       "text": "The pass mark for the practical test is 70 percent."
+      }
+     ],
+     "code": null
+    },
+    "cited": [
+     [
+      "handout",
+      4.0
+     ]
+    ]
+   },
+   {
+    "id": "en-17",
+    "kind": "direct",
+    "q": "How many marks does finding a named target carry?",
+    "status": 200,
+    "seconds": 0.69,
+    "receipt": {
+     "elapsed_ms": 617,
+     "input_tokens": 2561,
+     "output_tokens": 96,
+     "claimed": 1,
+     "status": "accepted",
+     "course_parts": 1,
+     "beyond_parts": 0
+    },
+    "checks": {
+     "answered": true,
+     "rests_on_the_right_place": true,
+     "states_the_fact": true,
+     "language": true
+    },
+    "passed": true,
+    "reply": {
+     "mode": "ai",
+     "why": "",
+     "lang": "en",
+     "parts": [
+      {
+       "basis": "course",
+       "n": 10,
+       "quote": "Finding a named target carries 40 marks.",
+       "text": "Finding a named target carries 40 marks."
+      }
+     ],
+     "code": null
+    },
+    "cited": [
+     [
+      "handout",
+      4.0
+     ]
+    ]
+   },
+   {
+    "id": "en-18",
+    "kind": "direct",
+    "q": "Can a trainee who does not pass take the test again?",
+    "status": 200,
+    "seconds": 1.11,
+    "receipt": {
+     "elapsed_ms": 1028,
+     "input_tokens": 2594,
+     "output_tokens": 122,
+     "claimed": 1,
+     "status": "accepted",
+     "course_parts": 1,
+     "beyond_parts": 0
+    },
+    "checks": {
+     "answered": true,
+     "rests_on_the_right_place": true,
+     "states_the_fact": true,
+     "language": true
+    },
+    "passed": true,
+    "reply": {
+     "mode": "ai",
+     "why": "",
+     "lang": "en",
+     "parts": [
+      {
+       "basis": "course",
+       "n": 10,
+       "quote": "A trainee who does not pass may take the test again once, within 14 days of the visit.",
+       "text": "Yes, a trainee who does not pass may take the test again once, within 14 days of the visit."
+      }
+     ],
+     "code": null
+    },
+    "cited": [
+     [
+      "handout",
+      4.0
+     ]
+    ]
+   },
+   {
+    "id": "en-19",
+    "kind": "direct",
+    "q": "When must the log book be handed in?",
+    "status": 200,
+    "seconds": 1.15,
+    "receipt": {
+     "elapsed_ms": 1079,
+     "input_tokens": 2745,
+     "output_tokens": 126,
+     "claimed": 1,
+     "status": "accepted",
+     "course_parts": 1,
+     "beyond_parts": 0
+    },
+    "checks": {
+     "answered": true,
+     "rests_on_the_right_place": true,
+     "states_the_fact": true,
+     "language": true
+    },
+    "passed": true,
+    "reply": {
+     "mode": "ai",
+     "why": "",
+     "lang": "en",
+     "parts": [
+      {
+       "basis": "course",
+       "n": 10,
+       "quote": "Hand in the log book by 17:00 on Monday 18 January 2027.",
+       "text": "The log book must be handed in by 17:00 on Monday 18 January 2027."
+      }
+     ],
+     "code": null
+    },
+    "cited": [
+     [
+      "handout",
+      4.0
+     ]
+    ]
+   },
+   {
+    "id": "en-20",
+    "kind": "direct",
+    "q": "How many marks does a late log book lose?",
+    "status": 200,
+    "seconds": 0.94,
+    "receipt": {
+     "elapsed_ms": 865,
+     "input_tokens": 2461,
+     "output_tokens": 98,
+     "claimed": 1,
+     "status": "accepted",
+     "course_parts": 1,
+     "beyond_parts": 0
+    },
+    "checks": {
+     "answered": true,
+     "rests_on_the_right_place": true,
+     "states_the_fact": true,
+     "language": true
+    },
+    "passed": true,
+    "reply": {
+     "mode": "ai",
+     "why": "",
+     "lang": "en",
+     "parts": [
+      {
+       "basis": "course",
+       "n": 10,
+       "quote": "A log book handed in late loses 5 marks for each working day.",
+       "text": "A late log book loses 5 marks for each working day."
+      }
+     ],
+     "code": null
+    },
+    "cited": [
+     [
+      "handout",
+      4.0
+     ]
+    ]
+   },
+   {
+    "id": "en-21",
+    "kind": "direct",
+    "q": "What does seeing mean in the glossary?",
+    "status": 200,
+    "seconds": 1.46,
+    "receipt": {
+     "elapsed_ms": 1405,
+     "input_tokens": 2519,
+     "output_tokens": 155,
+     "claimed": 2,
+     "status": "accepted",
+     "course_parts": 2,
+     "beyond_parts": 0
+    },
+    "checks": {
+     "answered": true,
+     "rests_on_the_right_place": true,
+     "states_the_fact": true,
+     "language": true
+    },
+    "passed": true,
+    "reply": {
+     "mode": "ai",
+     "why": "",
+     "lang": "en",
+     "parts": [
+      {
+       "basis": "course",
+       "n": 10,
+       "quote": "Seeing: how steady the air is.",
+       "text": "Seeing refers to how steady the air is."
+      },
+      {
+       "basis": "course",
+       "n": 10,
+       "quote": "Poor seeing makes stars shimmer and blurs fine detail.",
+       "text": "When seeing is poor, it causes stars to shimmer and blurs fine detail."
+      }
+     ],
+     "code": null
+    },
+    "cited": [
+     [
+      "notes",
+      1.0
+     ]
+    ]
+   },
+   {
+    "id": "en-22",
+    "kind": "direct",
+    "q": "What is the terminator on the Moon?",
+    "status": 200,
+    "seconds": 1.03,
+    "receipt": {
+     "elapsed_ms": 961,
+     "input_tokens": 2702,
+     "output_tokens": 158,
+     "claimed": 2,
+     "status": "accepted",
+     "course_parts": 2,
+     "beyond_parts": 0
+    },
+    "checks": {
+     "answered": true,
+     "rests_on_the_right_place": true,
+     "states_the_fact": true,
+     "language": true
+    },
+    "passed": true,
+    "reply": {
+     "mode": "ai",
+     "why": "",
+     "lang": "en",
+     "parts": [
+      {
+       "basis": "course",
+       "n": 10,
+       "quote": "Terminator: the line between the lit part and the dark part of the Moon.",
+       "text": "The terminator is the line between the lit part and the dark part of the Moon."
+      },
+      {
+       "basis": "course",
+       "n": 10,
+       "quote": "Craters stand out most along it.",
+       "text": "Craters are most visible along this line."
+      }
+     ],
+     "code": null
+    },
+    "cited": [
+     [
+      "notes",
+      1.0
+     ]
+    ]
+   },
+   {
+    "id": "en-23",
+    "kind": "direct",
+    "q": "What is the focal ratio of the visit telescope?",
+    "status": 200,
+    "seconds": 0.86,
+    "receipt": {
+     "elapsed_ms": 786,
+     "input_tokens": 2651,
+     "output_tokens": 118,
+     "claimed": 1,
+     "status": "accepted",
+     "course_parts": 1,
+     "beyond_parts": 0
+    },
+    "checks": {
+     "answered": true,
+     "rests_on_the_right_place": true,
+     "states_the_fact": true,
+     "language": true
+    },
+    "passed": true,
+    "reply": {
+     "mode": "ai",
+     "why": "",
+     "lang": "en",
+     "parts": [
+      {
+       "basis": "course",
+       "n": 10,
+       "quote": "Focal ratio = focal length of the telescope / aperture. For the visit telescope: 1200 / 200 = 6, written f/6.",
+       "text": "The focal ratio of the visit telescope is f/6."
+      }
+     ],
+     "code": null
+    },
+    "cited": [
+     [
+      "notes",
+      1.0
+     ]
+    ]
+   },
+   {
+    "id": "en-24",
+    "kind": "direct",
+    "q": "How is the true field of view worked out?",
+    "status": 200,
+    "seconds": 1.22,
+    "receipt": {
+     "elapsed_ms": 1148,
+     "input_tokens": 2565,
+     "output_tokens": 197,
+     "claimed": 2,
+     "status": "accepted",
+     "course_parts": 2,
+     "beyond_parts": 0
+    },
+    "checks": {
+     "answered": true,
+     "rests_on_the_right_place": true,
+     "states_the_fact": true,
+     "language": true
+    },
+    "passed": true,
+    "reply": {
+     "mode": "ai",
+     "why": "",
+     "lang": "en",
+     "parts": [
+      {
+       "basis": "course",
+       "n": 10,
+       "quote": "True field of view = apparent field of the eyepiece / magnification.",
+       "text": "The true field of view is calculated by dividing the apparent field of the eyepiece by the magnification."
+      },
+      {
+       "basis": "course",
+       "n": 10,
+       "quote": "A 50 degree eyepiece at 48 times shows about 1 degree of sky.",
+       "text": "For example, if you use an eyepiece with a 50 degree apparent field and a magnification of 48 times, the result is approximately 1 degree of sky."
+      }
+     ],
+     "code": null
+    },
+    "cited": [
+     [
+      "notes",
+      1.0
+     ]
+    ]
+   },
+   {
+    "id": "en-25",
+    "kind": "direct",
+    "q": "What is a Dobsonian?",
+    "status": 200,
+    "seconds": 1.12,
+    "receipt": {
+     "elapsed_ms": 1058,
+     "input_tokens": 2598,
+     "output_tokens": 122,
+     "claimed": 1,
+     "status": "accepted",
+     "course_parts": 1,
+     "beyond_parts": 0
+    },
+    "checks": {
+     "answered": true,
+     "rests_on_the_right_place": true,
+     "states_the_fact": true,
+     "language": true
+    },
+    "passed": true,
+    "reply": {
+     "mode": "ai",
+     "why": "",
+     "lang": "en",
+     "parts": [
+      {
+       "basis": "course",
+       "n": 10,
+       "quote": "Dobsonian: a reflecting telescope on a simple mount that swings up and down and turns left and right.",
+       "text": "A Dobsonian is a reflecting telescope that uses a simple mount allowing it to swing up and down and turn left and right."
+      }
+     ],
+     "code": null
+    },
+    "cited": [
+     [
+      "notes",
+      1.0
+     ]
+    ]
+   },
+   {
+    "id": "en-26",
+    "kind": "direct",
+    "q": "Which pigment does bright white light bleach?",
+    "status": 200,
+    "seconds": 1.24,
+    "receipt": {
+     "elapsed_ms": 1184,
+     "input_tokens": 2231,
+     "output_tokens": 106,
+     "claimed": 1,
+     "status": "accepted",
+     "course_parts": 1,
+     "beyond_parts": 0
+    },
+    "checks": {
+     "answered": true,
+     "rests_on_the_right_place": true,
+     "states_the_fact": true,
+     "language": true
+    },
+    "passed": true,
+    "reply": {
+     "mode": "ai",
+     "why": "",
+     "lang": "en",
+     "parts": [
+      {
+       "basis": "course",
+       "n": 10,
+       "quote": "The rods use a pigment called rhodopsin, and bright white light bleaches it.",
+       "text": "Bright white light bleaches a pigment called rhodopsin."
+      }
+     ],
+     "code": null
+    },
+    "cited": [
+     [
+      "class",
+      14.8
+     ]
+    ]
+   },
+   {
+    "id": "en-27",
+    "kind": "direct",
+    "q": "Which star do I reach by following Orion's Belt down and to the left?",
+    "status": 200,
+    "seconds": 1.35,
+    "receipt": {
+     "elapsed_ms": 1283,
+     "input_tokens": 2700,
+     "output_tokens": 105,
+     "claimed": 1,
+     "status": "accepted",
+     "course_parts": 1,
+     "beyond_parts": 0
+    },
+    "checks": {
+     "answered": true,
+     "rests_on_the_right_place": true,
+     "states_the_fact": true,
+     "language": true
+    },
+    "passed": true,
+    "reply": {
+     "mode": "ai",
+     "why": "",
+     "lang": "en",
+     "parts": [
+      {
+       "basis": "course",
+       "n": 10,
+       "quote": "Follow the line of the belt down and to the left, and you reach Sirius, the brightest star in the night sky.",
+       "text": "You reach Sirius."
+      }
+     ],
+     "code": null
+    },
+    "cited": [
+     [
+      "class",
+      37.6
+     ]
+    ]
+   },
+   {
+    "id": "en-28",
+    "kind": "direct",
+    "q": "What did the trainer call Aldebaran?",
+    "status": 200,
+    "seconds": 0.86,
+    "receipt": {
+     "elapsed_ms": 807,
+     "input_tokens": 2482,
+     "output_tokens": 115,
+     "claimed": 1,
+     "status": "accepted",
+     "course_parts": 1,
+     "beyond_parts": 0
+    },
+    "checks": {
+     "answered": true,
+     "rests_on_the_right_place": true,
+     "states_the_fact": true,
+     "language": true
+    },
+    "passed": true,
+    "reply": {
+     "mode": "ai",
+     "why": "",
+     "lang": "en",
+     "parts": [
+      {
+       "basis": "course",
+       "n": 10,
+       "quote": "Follow the same line the other way, up and to the right, and you reach Aldebaran, the orange eye of Taurus.",
+       "text": "The trainer called Aldebaran the orange eye of Taurus."
+      }
+     ],
+     "code": null
+    },
+    "cited": [
+     [
+      "class",
+      37.6
+     ]
+    ]
+   },
+   {
+    "id": "en-29",
+    "kind": "direct",
+    "q": "What are the three mistakes to avoid with the telescope?",
+    "status": 200,
+    "seconds": 1.84,
+    "receipt": {
+     "elapsed_ms": 1791,
+     "input_tokens": 2512,
+     "output_tokens": 316,
+     "claimed": 3,
+     "status": "accepted",
+     "course_parts": 3,
+     "beyond_parts": 0
+    },
+    "checks": {
+     "answered": true,
+     "rests_on_the_right_place": true,
+     "states_the_fact": true,
+     "language": true
+    },
+    "passed": true,
+    "reply": {
+     "mode": "ai",
+     "why": "",
+     "lang": "en",
+     "parts": [
+      {
+       "basis": "course",
+       "n": 11,
+       "quote": "Three mistakes\nNever touch the glass\nNever force the tube\nNever point at the Sun",
+       "text": "The three mistakes to avoid are touching the glass of an eyepiece or mirror, forcing the telescope tube, and pointing the telescope at the Sun."
+      },
+      {
+       "basis": "course",
+       "n": 10,
+       "quote": "Fingerprints scatter light, and the coating scratches. Never force the tube. If it does not move, a clamp is still tight.",
+       "text": "Touching the glass is prohibited because fingerprints scatter light and the coating can be scratched. Forcing the tube should be avoided; if it does not move, a clamp is likely still tight."
+      },
+      {
+       "basis": "course",
+       "n": 10,
+       "quote": "And never point any telescope at the Sun. Without a certified solar filter over the front of the tube, it can damage your eye for good in an instant.",
+       "text": "Pointing the telescope at the Sun without a certified solar filter over the front of the tube can cause permanent eye damage instantly."
+      }
+     ],
+     "code": null
+    },
+    "cited": [
+     [
+      "class",
+      87.0
+     ],
+     [
+      "deck",
+      5.0
+     ]
+    ]
+   },
+   {
+    "id": "en-30",
+    "kind": "direct",
+    "q": "What does it mean if the tube does not move?",
+    "status": 200,
+    "seconds": 1.06,
+    "receipt": {
+     "elapsed_ms": 1011,
+     "input_tokens": 2736,
+     "output_tokens": 103,
+     "claimed": 1,
+     "status": "accepted",
+     "course_parts": 1,
+     "beyond_parts": 0
+    },
+    "checks": {
+     "answered": true,
+     "rests_on_the_right_place": true,
+     "states_the_fact": true,
+     "language": true
+    },
+    "passed": true,
+    "reply": {
+     "mode": "ai",
+     "why": "",
+     "lang": "en",
+     "parts": [
+      {
+       "basis": "course",
+       "n": 10,
+       "quote": "If it does not move, a clamp is still tight.",
+       "text": "If the tube does not move, it means a clamp is still tight."
+      }
+     ],
+     "code": null
+    },
+    "cited": [
+     [
+      "class",
+      87.0
+     ]
+    ]
+   },
+   {
+    "id": "en-31",
+    "kind": "direct",
+    "q": "By when should questions reach the duty trainer?",
+    "status": 200,
+    "seconds": 0.69,
+    "receipt": {
+     "elapsed_ms": 634,
+     "input_tokens": 3009,
+     "output_tokens": 95,
+     "claimed": 1,
+     "status": "accepted",
+     "course_parts": 1,
+     "beyond_parts": 0
+    },
+    "checks": {
+     "answered": true,
+     "rests_on_the_right_place": true,
+     "states_the_fact": true,
+     "language": true
+    },
+    "passed": true,
+    "reply": {
+     "mode": "ai",
+     "why": "",
+     "lang": "en",
+     "parts": [
+      {
+       "basis": "course",
+       "n": 10,
+       "quote": "Questions to the duty trainer by Thursday noon",
+       "text": "Questions must reach the duty trainer by Thursday noon."
+      }
+     ],
+     "code": null
+    },
+    "cited": [
+     [
+      "deck",
+      7.0
+     ]
+    ]
+   },
+   {
+    "id": "en-32",
+    "kind": "direct",
+    "q": "Why start with the low power eyepiece?",
+    "status": 200,
+    "seconds": 1.58,
+    "receipt": {
+     "elapsed_ms": 1524,
+     "input_tokens": 2789,
+     "output_tokens": 188,
+     "claimed": 2,
+     "status": "accepted",
+     "course_parts": 2,
+     "beyond_parts": 0
+    },
+    "checks": {
+     "answered": true,
+     "rests_on_the_right_place": true,
+     "states_the_fact": true,
+     "language": true
+    },
+    "passed": true,
+    "reply": {
+     "mode": "ai",
+     "why": "",
+     "lang": "en",
+     "parts": [
+      {
+       "basis": "course",
+       "n": 10,
+       "quote": "Start with the low power eyepiece, because it shows a wider patch of sky and the target is easier to find.",
+       "text": "You start with the low power eyepiece because it shows a wider patch of sky, which makes the target easier to find."
+      },
+      {
+       "basis": "course",
+       "n": 10,
+       "quote": "Switch to high power only after the target is centred.",
+       "text": "Once the target is centred in the view, you can then switch to the high power eyepiece."
+      }
+     ],
+     "code": null
+    },
+    "cited": [
+     [
+      "class",
+      61.6
+     ]
+    ]
+   },
+   {
+    "id": "para-01",
+    "kind": "paraphrase",
+    "q": "Is it OK to switch on my phone's flashlight up there?",
+    "status": 200,
+    "seconds": 3.42,
+    "receipt": {
+     "elapsed_ms": 3352,
+     "input_tokens": 2391,
+     "output_tokens": 309,
+     "claimed": 4,
+     "status": "accepted",
+     "course_parts": 4,
+     "beyond_parts": 0
+    },
+    "checks": {
+     "answered": true,
+     "rests_on_the_right_place": true,
+     "states_the_fact": true,
+     "language": true
+    },
+    "passed": true,
+    "reply": {
+     "mode": "ai",
+     "why": "",
+     "lang": "en",
+     "parts": [
+      {
+       "basis": "course",
+       "n": 12,
+       "quote": "White torches stay in your bag.",
+       "text": "No, you must not use your phone's flashlight on the observing deck."
+      },
+      {
+       "basis": "course",
+       "n": 10,
+       "quote": "The rods use a pigment called rhodopsin, and bright white light bleaches it.",
+       "text": "White light bleaches the pigment rhodopsin used by the rod cells in your eyes, which undoes dark adaptation."
+      },
+      {
+       "basis": "course",
+       "n": 10,
+       "quote": "One flash from a white torch or a phone screen undoes it, and you wait twenty minutes again.",
+       "text": "Full dark adaptation takes twenty to thirty minutes, and a single flash from a phone screen can undo this process."
+      },
+      {
+       "basis": "course",
+       "n": 10,
+       "quote": "Dim red light barely affects the rods.",
+       "text": "Only red light is permitted because it barely affects the rods."
+      }
+     ],
+     "code": null
+    },
+    "cited": [
+     [
+      "class",
+      14.8
+     ],
+     [
+      "handout",
+      2.0
+     ]
+    ]
+   },
+   {
+    "id": "para-02",
+    "kind": "paraphrase",
+    "q": "What score do I need to clear the exam?",
+    "status": 200,
+    "seconds": 1.0,
+    "receipt": {
+     "elapsed_ms": 942,
+     "input_tokens": 2504,
+     "output_tokens": 100,
+     "claimed": 1,
+     "status": "accepted",
+     "course_parts": 1,
+     "beyond_parts": 0
+    },
+    "checks": {
+     "answered": true,
+     "rests_on_the_right_place": true,
+     "states_the_fact": true,
+     "language": true
+    },
+    "passed": true,
+    "reply": {
+     "mode": "ai",
+     "why": "",
+     "lang": "en",
+     "parts": [
+      {
+       "basis": "course",
+       "n": 10,
+       "quote": "The pass mark is 70 percent.",
+       "text": "You need a score of 70 percent to pass the practical test."
+      }
+     ],
+     "code": null
+    },
+    "cited": [
+     [
+      "handout",
+      4.0
+     ]
+    ]
+   },
+   {
+    "id": "para-03",
+    "kind": "paraphrase",
+    "q": "When do we get back to the training centre?",
+    "status": 200,
+    "seconds": 0.73,
+    "receipt": {
+     "elapsed_ms": 656,
+     "input_tokens": 2687,
+     "output_tokens": 78,
+     "claimed": 1,
+     "status": "accepted",
+     "course_parts": 1,
+     "beyond_parts": 0
+    },
+    "checks": {
+     "answered": true,
+     "rests_on_the_right_place": true,
+     "states_the_fact": true,
+     "language": true
+    },
+    "passed": true,
+    "reply": {
+     "mode": "ai",
+     "why": "",
+     "lang": "en",
+     "parts": [
+      {
+       "basis": "course",
+       "n": 10,
+       "quote": "The bus is back at the training centre by 23:00.",
+       "text": "The bus is back at the training centre by 23:00."
+      }
+     ],
+     "code": null
+    },
+    "cited": [
+     [
+      "handout",
+      1.0
+     ]
+    ]
+   },
+   {
+    "id": "para-04",
+    "kind": "paraphrase",
+    "q": "What clothes should I pack?",
+    "status": 200,
+    "seconds": 1.04,
+    "receipt": {
+     "elapsed_ms": 974,
+     "input_tokens": 2459,
+     "output_tokens": 165,
+     "claimed": 2,
+     "status": "accepted",
+     "course_parts": 2,
+     "beyond_parts": 0
+    },
+    "checks": {
+     "answered": true,
+     "rests_on_the_right_place": true,
+     "states_the_fact": true,
+     "language": true
+    },
+    "passed": true,
+    "reply": {
+     "mode": "ai",
+     "why": "",
+     "lang": "en",
+     "parts": [
+      {
+       "basis": "course",
+       "n": 10,
+       "quote": "A red torch, a pencil, your log book and a warm layer.",
+       "text": "You should pack a warm layer."
+      },
+      {
+       "basis": "course",
+       "n": 10,
+       "quote": "The observing deck is about 6 degrees Celsius colder than the town.",
+       "text": "This is necessary because the observing deck is about 6 degrees Celsius colder than the town."
+      }
+     ],
+     "code": null
+    },
+    "cited": [
+     [
+      "handout",
+      1.0
+     ]
+    ]
+   },
+   {
+    "id": "para-05",
+    "kind": "paraphrase",
+    "q": "How do I locate a faint object with the telescope?",
+    "status": 200,
+    "seconds": 1.76,
+    "receipt": {
+     "elapsed_ms": 1684,
+     "input_tokens": 2754,
+     "output_tokens": 281,
+     "claimed": 3,
+     "status": "accepted",
+     "course_parts": 3,
+     "beyond_parts": 0
+    },
+    "checks": {
+     "answered": true,
+     "rests_on_the_right_place": true,
+     "states_the_fact": true,
+     "language": true
+    },
+    "passed": true,
+    "reply": {
+     "mode": "ai",
+     "why": "",
+     "lang": "en",
+     "parts": [
+      {
+       "basis": "course",
+       "n": 12,
+       "quote": "Step to the target one bright star at a time, and confirm each step in the finder scope.",
+       "text": "Locate a faint target using star hopping, which involves stepping from bright stars you already know to the target one bright star at a time."
+      },
+      {
+       "basis": "course",
+       "n": 10,
+       "quote": "Always confirm the pattern in the finder scope before you look through the main eyepiece.",
+       "text": "Confirm each step of the pattern in the finder scope before looking through the main eyepiece."
+      },
+      {
+       "basis": "course",
+       "n": 13,
+       "quote": "Start with the low power eyepiece, because it shows a wider patch of sky and the target is easier to find.",
+       "text": "Use the 25 mm eyepiece to find the target first, as it shows a wider patch of sky. Switch to the 10 mm eyepiece only after the target is centred."
+      }
+     ],
+     "code": null
+    },
+    "cited": [
+     [
+      "class",
+      37.6
+     ],
+     [
+      "handout",
+      3.0
+     ],
+     [
+      "class",
+      61.6
+     ]
+    ]
+   },
+   {
+    "id": "para-06",
+    "kind": "paraphrase",
+    "q": "Why is looking at the Sun through it dangerous?",
+    "status": 200,
+    "seconds": 0.72,
+    "receipt": {
+     "elapsed_ms": 649,
+     "input_tokens": 2418,
+     "output_tokens": 118,
+     "claimed": 1,
+     "status": "accepted",
+     "course_parts": 1,
+     "beyond_parts": 0
+    },
+    "checks": {
+     "answered": true,
+     "rests_on_the_right_place": true,
+     "states_the_fact": true,
+     "language": true
+    },
+    "passed": true,
+    "reply": {
+     "mode": "ai",
+     "why": "",
+     "lang": "en",
+     "parts": [
+      {
+       "basis": "course",
+       "n": 11,
+       "quote": "Without a certified solar filter over the front of the tube, it can damage your eye for good in an instant.",
+       "text": "Looking at the Sun through a telescope without a certified solar filter can cause permanent eye damage instantly."
+      }
+     ],
+     "code": null
+    },
+    "cited": [
+     [
+      "class",
+      87.0
+     ]
+    ]
+   },
+   {
+    "id": "para-07",
+    "kind": "paraphrase",
+    "q": "What is the deadline for submitting the observation diary?",
+    "status": 200,
+    "seconds": 0.99,
+    "receipt": {
+     "elapsed_ms": 919,
+     "input_tokens": 2786,
+     "output_tokens": 127,
+     "claimed": 1,
+     "status": "accepted",
+     "course_parts": 1,
+     "beyond_parts": 0
+    },
+    "checks": {
+     "answered": true,
+     "rests_on_the_right_place": true,
+     "states_the_fact": true,
+     "language": true
+    },
+    "passed": true,
+    "reply": {
+     "mode": "ai",
+     "why": "",
+     "lang": "en",
+     "parts": [
+      {
+       "basis": "course",
+       "n": 10,
+       "quote": "Hand in the log book by 17:00 on Monday 18 January 2027.",
+       "text": "The deadline to hand in the log book is 17:00 on Monday 18 January 2027."
+      }
+     ],
+     "code": null
+    },
+    "cited": [
+     [
+      "handout",
+      4.0
+     ]
+    ]
+   },
+   {
+    "id": "para-08",
+    "kind": "paraphrase",
+    "q": "How is the hundred-mark practical split up?",
+    "status": 200,
+    "seconds": 0.79,
+    "receipt": {
+     "elapsed_ms": 714,
+     "input_tokens": 2529,
+     "output_tokens": 135,
+     "claimed": 1,
+     "status": "accepted",
+     "course_parts": 1,
+     "beyond_parts": 0
+    },
+    "checks": {
+     "answered": true,
+     "rests_on_the_right_place": true,
+     "states_the_fact": true,
+     "language": true
+    },
+    "passed": true,
+    "reply": {
+     "mode": "ai",
+     "why": "",
+     "lang": "en",
+     "parts": [
+      {
+       "basis": "course",
+       "n": 10,
+       "quote": "Setting up the telescope carries 30 marks. Finding a named target carries 40 marks. The log book carries 30 marks.",
+       "text": "The hundred-mark practical is split into setting up the telescope (30 marks), finding a named target (40 marks), and the log book (30 marks)."
+      }
+     ],
+     "code": null
+    },
+    "cited": [
+     [
+      "handout",
+      4.0
+     ]
+    ]
+   },
+   {
+    "id": "hi-01",
+    "kind": "hindi",
+    "q": "वापसी की बस कितने बजे चलेगी?",
+    "status": 200,
+    "seconds": 0.98,
+    "receipt": {
+     "elapsed_ms": 912,
+     "input_tokens": 2822,
+     "output_tokens": 105,
+     "claimed": 1,
+     "status": "accepted",
+     "course_parts": 1,
+     "beyond_parts": 0
+    },
+    "checks": {
+     "answered": true,
+     "rests_on_the_right_place": true,
+     "states_the_fact": true,
+     "language": true
+    },
+    "passed": true,
+    "reply": {
+     "mode": "ai",
+     "why": "",
+     "lang": "hi",
+     "parts": [
+      {
+       "basis": "course",
+       "n": 10,
+       "quote": "वापसी की बस 22:15 बजे चलेगी।",
+       "text": "वापसी की बस 22:15 बजे चलेगी।"
+      }
+     ],
+     "code": null
+    },
+    "cited": [
+     [
+      "circular",
+      2.0
+     ]
+    ]
+   },
+   {
+    "id": "hi-02",
+    "kind": "hindi",
+    "q": "वेधशाला में प्रवेश के लिए क्या साथ रखना ज़रूरी है?",
+    "status": 200,
+    "seconds": 1.36,
+    "receipt": {
+     "elapsed_ms": 1287,
+     "input_tokens": 2950,
+     "output_tokens": 114,
+     "claimed": 1,
+     "status": "accepted",
+     "course_parts": 1,
+     "beyond_parts": 0
+    },
+    "checks": {
+     "answered": true,
+     "rests_on_the_right_place": true,
+     "states_the_fact": true,
+     "language": true
+    },
+    "passed": true,
+    "reply": {
+     "mode": "ai",
+     "why": "",
+     "lang": "hi",
+     "parts": [
+      {
+       "basis": "course",
+       "n": 10,
+       "quote": "अपना संस्थान पहचान पत्र साथ रखें। इसके बिना वेधशाला के द्वार पर प्रवेश नहीं मिलेगा।",
+       "text": "वेधशाला के द्वार पर प्रवेश के लिए अपना संस्थान पहचान पत्र साथ रखना ज़रूरी है।"
+      }
+     ],
+     "code": null
+    },
+    "cited": [
+     [
+      "circular",
+      1.0
+     ]
+    ]
+   },
+   {
+    "id": "hi-03",
+    "kind": "hindi",
+    "q": "रात का खाना कब मिलेगा?",
+    "status": 200,
+    "seconds": 0.91,
+    "receipt": {
+     "elapsed_ms": 839,
+     "input_tokens": 2800,
+     "output_tokens": 117,
+     "claimed": 1,
+     "status": "accepted",
+     "course_parts": 1,
+     "beyond_parts": 0
+    },
+    "checks": {
+     "answered": true,
+     "rests_on_the_right_place": true,
+     "states_the_fact": true,
+     "language": true
+    },
+    "passed": true,
+    "reply": {
+     "mode": "ai",
+     "why": "",
+     "lang": "hi",
+     "parts": [
+      {
+       "basis": "course",
+       "n": 10,
+       "quote": "रात का भोजन 21:00 बजे वेधशाला के भोजनालय में मिलेगा।",
+       "text": "रात का भोजन 21:00 बजे वेधशाला के भोजनालय में मिलेगा।"
+      }
+     ],
+     "code": null
+    },
+    "cited": [
+     [
+      "circular",
+      1.0
+     ]
+    ]
+   },
+   {
+    "id": "hi-04",
+    "kind": "hindi",
+    "q": "डेक कितनी ऊँचाई पर है?",
+    "status": 200,
+    "seconds": 1.16,
+    "receipt": {
+     "elapsed_ms": 1103,
+     "input_tokens": 2724,
+     "output_tokens": 107,
+     "claimed": 1,
+     "status": "accepted",
+     "course_parts": 1,
+     "beyond_parts": 0
+    },
+    "checks": {
+     "answered": true,
+     "rests_on_the_right_place": true,
+     "states_the_fact": true,
+     "language": true
+    },
+    "passed": true,
+    "reply": {
+     "mode": "ai",
+     "why": "",
+     "lang": "hi",
+     "parts": [
+      {
+       "basis": "course",
+       "n": 10,
+       "quote": "अवलोकन डेक ज़मीन से 12 मीटर ऊँचा है।",
+       "text": "अवलोकन डेक ज़मीन से 12 मीटर ऊँचा है।"
+      }
+     ],
+     "code": null
+    },
+    "cited": [
+     [
+      "circular",
+      2.0
+     ]
+    ]
+   },
+   {
+    "id": "hi-05",
+    "kind": "hindi",
+    "q": "बारिश होने लगे तो दूरबीन का क्या करें?",
+    "status": 200,
+    "seconds": 0.89,
+    "receipt": {
+     "elapsed_ms": 817,
+     "input_tokens": 2772,
+     "output_tokens": 110,
+     "claimed": 1,
+     "status": "accepted",
+     "course_parts": 1,
+     "beyond_parts": 0
+    },
+    "checks": {
+     "answered": true,
+     "rests_on_the_right_place": true,
+     "states_the_fact": true,
+     "language": true
+    },
+    "passed": true,
+    "reply": {
+     "mode": "ai",
+     "why": "",
+     "lang": "hi",
+     "parts": [
+      {
+       "basis": "course",
+       "n": 10,
+       "quote": "बारिश होने पर दूरबीन को तुरंत ढक दें और प्रशिक्षक के कहने पर ही नीचे उतरें।",
+       "text": "बारिश होने पर दूरबीन को तुरंत ढक देना चाहिए।"
+      }
+     ],
+     "code": null
+    },
+    "cited": [
+     [
+      "circular",
+      2.0
+     ]
+    ]
+   },
+   {
+    "id": "hi-06",
+    "kind": "hindi",
+    "q": "प्राथमिक उपचार पेटी कहाँ रखी है?",
+    "status": 200,
+    "seconds": 1.12,
+    "receipt": {
+     "elapsed_ms": 1058,
+     "input_tokens": 3058,
+     "output_tokens": 117,
+     "claimed": 1,
+     "status": "accepted",
+     "course_parts": 1,
+     "beyond_parts": 0
+    },
+    "checks": {
+     "answered": true,
+     "rests_on_the_right_place": true,
+     "states_the_fact": true,
+     "language": true
+    },
+    "passed": true,
+    "reply": {
+     "mode": "ai",
+     "why": "",
+     "lang": "hi",
+     "parts": [
+      {
+       "basis": "course",
+       "n": 10,
+       "quote": "प्राथमिक उपचार पेटी बस संख्या 1 में और डेक के प्रवेश द्वार पर रखी है।",
+       "text": "प्राथमिक उपचार पेटी बस संख्या 1 में और डेक के प्रवेश द्वार पर रखी है।"
+      }
+     ],
+     "code": null
+    },
+    "cited": [
+     [
+      "circular",
+      2.0
+     ]
+    ]
+   },
+   {
+    "id": "hi-07",
+    "kind": "hindi",
+    "q": "समूह ग किस बस में बैठेगा?",
+    "status": 200,
+    "seconds": 0.85,
+    "receipt": {
+     "elapsed_ms": 801,
+     "input_tokens": 3084,
+     "output_tokens": 94,
+     "claimed": 1,
+     "status": "accepted",
+     "course_parts": 1,
+     "beyond_parts": 0
+    },
+    "checks": {
+     "answered": true,
+     "rests_on_the_right_place": true,
+     "states_the_fact": true,
+     "language": true
+    },
+    "passed": true,
+    "reply": {
+     "mode": "ai",
+     "why": "",
+     "lang": "hi",
+     "parts": [
+      {
+       "basis": "course",
+       "n": 10,
+       "quote": "बस संख्या 2 में समूह ग और घ बैठेंगे।",
+       "text": "समूह ग बस संख्या 2 में बैठेगा।"
+      }
+     ],
+     "code": null
+    },
+    "cited": [
+     [
+      "circular",
+      1.0
+     ]
+    ]
+   },
+   {
+    "id": "hi-08",
+    "kind": "hindi",
+    "q": "यात्रा में कितना समय लगता है?",
+    "status": 200,
+    "seconds": 1.08,
+    "receipt": {
+     "elapsed_ms": 1022,
+     "input_tokens": 2867,
+     "output_tokens": 97,
+     "claimed": 1,
+     "status": "accepted",
+     "course_parts": 1,
+     "beyond_parts": 0
+    },
+    "checks": {
+     "answered": true,
+     "rests_on_the_right_place": true,
+     "states_the_fact": true,
+     "language": true
+    },
+    "passed": true,
+    "reply": {
+     "mode": "ai",
+     "why": "",
+     "lang": "hi",
+     "parts": [
+      {
+       "basis": "course",
+       "n": 10,
+       "quote": "यात्रा में लगभग 45 मिनट लगते हैं।",
+       "text": "यात्रा में लगभग 45 मिनट लगते हैं।"
+      }
+     ],
+     "code": null
+    },
+    "cited": [
+     [
+      "circular",
+      1.0
+     ]
+    ]
+   },
+   {
+    "id": "hi-09",
+    "kind": "hindi",
+    "q": "दूरबीन को किस ओर कभी नहीं घुमाना चाहिए?",
+    "status": 200,
+    "seconds": 1.39,
+    "receipt": {
+     "elapsed_ms": 1321,
+     "input_tokens": 2740,
+     "output_tokens": 104,
+     "claimed": 1,
+     "status": "accepted",
+     "course_parts": 1,
+     "beyond_parts": 0
+    },
+    "checks": {
+     "answered": true,
+     "rests_on_the_right_place": true,
+     "states_the_fact": true,
+     "language": true
+    },
+    "passed": true,
+    "reply": {
+     "mode": "ai",
+     "why": "",
+     "lang": "hi",
+     "parts": [
+      {
+       "basis": "course",
+       "n": 11,
+       "quote": "और दूरबीन को कभी भी सूरज की ओर न घुमाएँ।",
+       "text": "दूरबीन को कभी भी सूरज की ओर नहीं घुमाना चाहिए।"
+      }
+     ],
+     "code": null
+    },
+    "cited": [
+     [
+      "class",
+      106.828
+     ]
+    ]
+   },
+   {
+    "id": "hi-10",
+    "kind": "hindi",
+    "q": "आपात स्थिति में किसे फ़ोन करें?",
+    "status": 200,
+    "seconds": 1.13,
+    "receipt": {
+     "elapsed_ms": 1067,
+     "input_tokens": 3143,
+     "output_tokens": 115,
+     "claimed": 1,
+     "status": "accepted",
+     "course_parts": 1,
+     "beyond_parts": 0
+    },
+    "checks": {
+     "answered": true,
+     "rests_on_the_right_place": true,
+     "states_the_fact": true,
+     "language": true
+    },
+    "passed": true,
+    "reply": {
+     "mode": "ai",
+     "why": "",
+     "lang": "hi",
+     "parts": [
+      {
+       "basis": "course",
+       "n": 10,
+       "quote": "आपात स्थिति में ड्यूटी प्रशिक्षक को एक्सटेंशन 214 पर फ़ोन करें।",
+       "text": "आपात स्थिति में ड्यूटी प्रशिक्षक को एक्सटेंशन 214 पर फ़ोन करें।"
+      }
+     ],
+     "code": null
+    },
+    "cited": [
+     [
+      "circular",
+      2.0
+     ]
+    ]
+   },
+   {
+    "id": "roman-01",
+    "kind": "roman",
+    "q": "bus kitne baje nikalti hai?",
+    "status": 200,
+    "seconds": 0.9,
+    "receipt": {
+     "elapsed_ms": 830,
+     "input_tokens": 2348,
+     "output_tokens": 109,
+     "claimed": 1,
+     "status": "accepted",
+     "course_parts": 1,
+     "beyond_parts": 0
+    },
+    "checks": {
+     "answered": true,
+     "rests_on_the_right_place": false,
+     "states_the_fact": false,
+     "language": true
+    },
+    "passed": false,
+    "reply": {
+     "mode": "ai",
+     "why": "",
+     "lang": "hi-Latn",
+     "parts": [
+      {
+       "basis": "course",
+       "n": 11,
+       "quote": "वापसी की बस 22:15 बजे चलेगी।",
+       "text": "Wapsi ki bus 22:15 baje chalegi."
+      }
+     ],
+     "code": null
+    },
+    "cited": [
+     [
+      "circular",
+      2.0
+     ]
+    ]
+   },
+   {
+    "id": "roman-02",
+    "kind": "roman",
+    "q": "pass hone ke liye kitne marks chahiye?",
+    "status": 200,
+    "seconds": 0.88,
+    "receipt": {
+     "elapsed_ms": 811,
+     "input_tokens": 2859,
+     "output_tokens": 99,
+     "claimed": 1,
+     "status": "accepted",
+     "course_parts": 1,
+     "beyond_parts": 0
+    },
+    "checks": {
+     "answered": true,
+     "rests_on_the_right_place": true,
+     "states_the_fact": true,
+     "language": true
+    },
+    "passed": true,
+    "reply": {
+     "mode": "ai",
+     "why": "",
+     "lang": "hi-Latn",
+     "parts": [
+      {
+       "basis": "course",
+       "n": 10,
+       "quote": "The pass mark is 70 percent.",
+       "text": "Pass hone ke liye 70 percent marks chahiye."
+      }
+     ],
+     "code": null
+    },
+    "cited": [
+     [
+      "handout",
+      4.0
+     ]
+    ]
+   },
+   {
+    "id": "roman-03",
+    "kind": "roman",
+    "q": "log book kab jama karni hai?",
+    "status": 200,
+    "seconds": 0.85,
+    "receipt": {
+     "elapsed_ms": 793,
+     "input_tokens": 2852,
+     "output_tokens": 124,
+     "claimed": 1,
+     "status": "accepted",
+     "course_parts": 1,
+     "beyond_parts": 0
+    },
+    "checks": {
+     "answered": true,
+     "rests_on_the_right_place": true,
+     "states_the_fact": true,
+     "language": true
+    },
+    "passed": true,
+    "reply": {
+     "mode": "ai",
+     "why": "",
+     "lang": "hi-Latn",
+     "parts": [
+      {
+       "basis": "course",
+       "n": 10,
+       "quote": "Hand in the log book by 17:00 on Monday 18 January 2027.",
+       "text": "Log book Monday 18 January 2027 ko 17:00 baje tak jama karni hai."
+      }
+     ],
+     "code": null
+    },
+    "cited": [
+     [
+      "handout",
+      4.0
+     ]
+    ]
+   },
+   {
+    "id": "roman-04",
+    "kind": "roman",
+    "q": "telescope ki focal length kitni hai?",
+    "status": 200,
+    "seconds": 0.67,
+    "receipt": {
+     "elapsed_ms": 602,
+     "input_tokens": 2579,
+     "output_tokens": 107,
+     "claimed": 1,
+     "status": "accepted",
+     "course_parts": 1,
+     "beyond_parts": 0
+    },
+    "checks": {
+     "answered": true,
+     "rests_on_the_right_place": true,
+     "states_the_fact": true,
+     "language": true
+    },
+    "passed": true,
+    "reply": {
+     "mode": "ai",
+     "why": "",
+     "lang": "hi-Latn",
+     "parts": [
+      {
+       "basis": "course",
+       "n": 13,
+       "quote": "The focal length of the telescope is 1200 mm.",
+       "text": "Telescope ki focal length 1200 mm hai."
+      }
+     ],
+     "code": null
+    },
+    "cited": [
+     [
+      "handout",
+      2.0
+     ]
+    ]
+   },
+   {
+    "id": "roman-05",
+    "kind": "roman",
+    "q": "wapsi ki bus kitne baje chalegi?",
+    "status": 200,
+    "seconds": 1.07,
+    "receipt": {
+     "elapsed_ms": 995,
+     "input_tokens": 2762,
+     "output_tokens": 109,
+     "claimed": 1,
+     "status": "accepted",
+     "course_parts": 1,
+     "beyond_parts": 0
+    },
+    "checks": {
+     "answered": true,
+     "rests_on_the_right_place": true,
+     "states_the_fact": true,
+     "language": true
+    },
+    "passed": true,
+    "reply": {
+     "mode": "ai",
+     "why": "",
+     "lang": "hi-Latn",
+     "parts": [
+      {
+       "basis": "course",
+       "n": 11,
+       "quote": "वापसी की बस 22:15 बजे चलेगी।",
+       "text": "Wapsi ki bus 22:15 baje chalegi."
+      }
+     ],
+     "code": null
+    },
+    "cited": [
+     [
+      "circular",
+      2.0
+     ]
+    ]
+   },
+   {
+    "id": "roman-06",
+    "kind": "roman",
+    "q": "deck par red torch kyu use karte hain?",
+    "status": 200,
+    "seconds": 1.13,
+    "receipt": {
+     "elapsed_ms": 1053,
+     "input_tokens": 2449,
+     "output_tokens": 226,
+     "claimed": 2,
+     "status": "accepted",
+     "course_parts": 2,
+     "beyond_parts": 0
+    },
+    "checks": {
+     "answered": true,
+     "rests_on_the_right_place": true,
+     "states_the_fact": true,
+     "language": true
+    },
+    "passed": true,
+    "reply": {
+     "mode": "ai",
+     "why": "",
+     "lang": "hi-Latn",
+     "parts": [
+      {
+       "basis": "course",
+       "n": 10,
+       "quote": "Dim red light barely affects the rods.",
+       "text": "Deck par red torch isliye use karte hain kyunki dim red light rod cells ko barely affect karti hai, jabki bright white light rhodopsin pigment ko bleach kar deti hai aur dark adaptation ko khatam kar deti hai."
+      },
+      {
+       "basis": "course",
+       "n": 10,
+       "quote": "Full dark adaptation takes twenty to thirty minutes.",
+       "text": "Andhere mein aankhein cone cells se rod cells par switch ho jati hain. Full dark adaptation mein 20 se 30 minute lagte hain. White torch ya phone screen ki ek flash is adaptation ko undo kar deti hai."
+      }
+     ],
+     "code": null
+    },
+    "cited": [
+     [
+      "class",
+      14.8
+     ]
+    ]
+   },
+   {
+    "id": "cross-01",
+    "kind": "hindi-on-english",
+    "q": "वेधशाला जाने वाली बस कितने बजे निकलती है?",
+    "status": 200,
+    "seconds": 1.4,
+    "receipt": {
+     "elapsed_ms": 1331,
+     "input_tokens": 2942,
+     "output_tokens": 109,
+     "claimed": 1,
+     "status": "accepted",
+     "course_parts": 1,
+     "beyond_parts": 0
+    },
+    "checks": {
+     "answered": true,
+     "rests_on_the_right_place": true,
+     "states_the_fact": true,
+     "language": true
+    },
+    "passed": true,
+    "reply": {
+     "mode": "ai",
+     "why": "",
+     "lang": "hi",
+     "parts": [
+      {
+       "basis": "course",
+       "n": 12,
+       "quote": "The bus leaves at 18:30 and does not wait.",
+       "text": "वेधशाला जाने वाली बस 18:30 बजे निकलती है।"
+      }
+     ],
+     "code": null
+    },
+    "cited": [
+     [
+      "handout",
+      1.0
+     ]
+    ]
+   },
+   {
+    "id": "cross-02",
+    "kind": "hindi-on-english",
+    "q": "पास होने के लिए कितने अंक चाहिए?",
+    "status": 200,
+    "seconds": 1.46,
+    "receipt": {
+     "elapsed_ms": 1393,
+     "input_tokens": 2952,
+     "output_tokens": 97,
+     "claimed": 1,
+     "status": "accepted",
+     "course_parts": 1,
+     "beyond_parts": 0
+    },
+    "checks": {
+     "answered": true,
+     "rests_on_the_right_place": true,
+     "states_the_fact": true,
+     "language": true
+    },
+    "passed": true,
+    "reply": {
+     "mode": "ai",
+     "why": "",
+     "lang": "hi",
+     "parts": [
+      {
+       "basis": "course",
+       "n": 11,
+       "quote": "The pass mark is 70 percent.",
+       "text": "पास होने के लिए 70 प्रतिशत अंक चाहिए।"
+      }
+     ],
+     "code": null
+    },
+    "cited": [
+     [
+      "handout",
+      4.0
+     ]
+    ]
+   },
+   {
+    "id": "cross-03",
+    "kind": "hindi-on-english",
+    "q": "लॉग बुक कब तक जमा करनी है?",
+    "status": 200,
+    "seconds": 0.77,
+    "receipt": {
+     "elapsed_ms": 694,
+     "input_tokens": 2900,
+     "output_tokens": 127,
+     "claimed": 1,
+     "status": "accepted",
+     "course_parts": 1,
+     "beyond_parts": 0
+    },
+    "checks": {
+     "answered": true,
+     "rests_on_the_right_place": true,
+     "states_the_fact": true,
+     "language": true
+    },
+    "passed": true,
+    "reply": {
+     "mode": "ai",
+     "why": "",
+     "lang": "hi",
+     "parts": [
+      {
+       "basis": "course",
+       "n": 16,
+       "quote": "Hand in the log book by 17:00 on Monday 18 January 2027.",
+       "text": "लॉग बुक सोमवार 18 जनवरी 2027 को 17:00 बजे तक जमा करनी है।"
+      }
+     ],
+     "code": null
+    },
+    "cited": [
+     [
+      "handout",
+      4.0
+     ]
+    ]
+   },
+   {
+    "id": "cross-04",
+    "kind": "hindi-on-english",
+    "q": "दूरबीन की फोकल लंबाई कितनी है?",
+    "status": 200,
+    "seconds": 1.04,
+    "receipt": {
+     "elapsed_ms": 983,
+     "input_tokens": 2779,
+     "output_tokens": 105,
+     "claimed": 1,
+     "status": "accepted",
+     "course_parts": 1,
+     "beyond_parts": 0
+    },
+    "checks": {
+     "answered": true,
+     "rests_on_the_right_place": true,
+     "states_the_fact": true,
+     "language": true
+    },
+    "passed": true,
+    "reply": {
+     "mode": "ai",
+     "why": "",
+     "lang": "hi",
+     "parts": [
+      {
+       "basis": "course",
+       "n": 13,
+       "quote": "The focal length of the telescope is 1200 mm.",
+       "text": "दूरबीन की फोकल लंबाई 1200 mm है।"
+      }
+     ],
+     "code": null
+    },
+    "cited": [
+     [
+      "handout",
+      2.0
+     ]
+    ]
+   },
+   {
+    "id": "cross-05",
+    "kind": "hindi-on-english",
+    "q": "सफ़ेद रोशनी आँख के किस रंजक को नष्ट करती है?",
+    "status": 200,
+    "seconds": 1.02,
+    "receipt": {
+     "elapsed_ms": 936,
+     "input_tokens": 2591,
+     "output_tokens": 125,
+     "claimed": 1,
+     "status": "accepted",
+     "course_parts": 1,
+     "beyond_parts": 0
+    },
+    "checks": {
+     "answered": true,
+     "rests_on_the_right_place": true,
+     "states_the_fact": true,
+     "language": true
+    },
+    "passed": true,
+    "reply": {
+     "mode": "ai",
+     "why": "",
+     "lang": "hi",
+     "parts": [
+      {
+       "basis": "course",
+       "n": 12,
+       "quote": "The rods use a pigment called rhodopsin, and bright white light bleaches it.",
+       "text": "सफ़ेद रोशनी रोड सेल्स (rod cells) में मौजूद रोडोप्सिन (rhodopsin) नामक रंजक को नष्ट करती है।"
+      }
+     ],
+     "code": null
+    },
+    "cited": [
+     [
+      "class",
+      14.8
+     ]
+    ]
+   },
+   {
+    "id": "cross-06",
+    "kind": "english-on-hindi",
+    "q": "What time does the return bus leave the observatory?",
+    "status": 200,
+    "seconds": 0.73,
+    "receipt": {
+     "elapsed_ms": 649,
+     "input_tokens": 2890,
+     "output_tokens": 96,
+     "claimed": 1,
+     "status": "accepted",
+     "course_parts": 1,
+     "beyond_parts": 0
+    },
+    "checks": {
+     "answered": true,
+     "rests_on_the_right_place": true,
+     "states_the_fact": true,
+     "language": true
+    },
+    "passed": true,
+    "reply": {
+     "mode": "ai",
+     "why": "",
+     "lang": "en",
+     "parts": [
+      {
+       "basis": "course",
+       "n": 14,
+       "quote": "वापसी की बस 22:15 बजे चलेगी।",
+       "text": "The return bus leaves at 22:15."
+      }
+     ],
+     "code": null
+    },
+    "cited": [
+     [
+      "circular",
+      2.0
+     ]
+    ]
+   },
+   {
+    "id": "cross-07",
+    "kind": "english-on-hindi",
+    "q": "Is dinner provided, and is it vegetarian?",
+    "status": 200,
+    "seconds": 1.13,
+    "receipt": {
+     "elapsed_ms": 1057,
+     "input_tokens": 3136,
+     "output_tokens": 112,
+     "claimed": 1,
+     "status": "accepted",
+     "course_parts": 1,
+     "beyond_parts": 0
+    },
+    "checks": {
+     "answered": true,
+     "rests_on_the_right_place": true,
+     "states_the_fact": true,
+     "language": true
+    },
+    "passed": true,
+    "reply": {
+     "mode": "ai",
+     "why": "",
+     "lang": "en",
+     "parts": [
+      {
+       "basis": "course",
+       "n": 10,
+       "quote": "रात का भोजन 21:00 बजे वेधशाला के भोजनालय में मिलेगा। भोजन शाकाहारी है।",
+       "text": "Yes, dinner is provided and it is vegetarian."
+      }
+     ],
+     "code": null
+    },
+    "cited": [
+     [
+      "circular",
+      1.0
+     ]
+    ]
+   },
+   {
+    "id": "cross-08",
+    "kind": "english-on-hindi",
+    "q": "How high is the observing deck above the ground?",
+    "status": 200,
+    "seconds": 0.75,
+    "receipt": {
+     "elapsed_ms": 670,
+     "input_tokens": 2765,
+     "output_tokens": 101,
+     "claimed": 1,
+     "status": "accepted",
+     "course_parts": 1,
+     "beyond_parts": 0
+    },
+    "checks": {
+     "answered": true,
+     "rests_on_the_right_place": true,
+     "states_the_fact": true,
+     "language": true
+    },
+    "passed": true,
+    "reply": {
+     "mode": "ai",
+     "why": "",
+     "lang": "en",
+     "parts": [
+      {
+       "basis": "course",
+       "n": 12,
+       "quote": "अवलोकन डेक ज़मीन से 12 मीटर ऊँचा है।",
+       "text": "The observing deck is 12 metres high."
+      }
+     ],
+     "code": null
+    },
+    "cited": [
+     [
+      "circular",
+      2.0
+     ]
+    ]
+   },
+   {
+    "id": "cross-09",
+    "kind": "english-on-hindi",
+    "q": "Where is the first aid kit kept?",
+    "status": 200,
+    "seconds": 0.87,
+    "receipt": {
+     "elapsed_ms": 818,
+     "input_tokens": 2358,
+     "output_tokens": 109,
+     "claimed": 1,
+     "status": "accepted",
+     "course_parts": 1,
+     "beyond_parts": 0
+    },
+    "checks": {
+     "answered": true,
+     "rests_on_the_right_place": true,
+     "states_the_fact": true,
+     "language": true
+    },
+    "passed": true,
+    "reply": {
+     "mode": "ai",
+     "why": "",
+     "lang": "en",
+     "parts": [
+      {
+       "basis": "course",
+       "n": 10,
+       "quote": "प्राथमिक उपचार पेटी बस संख्या 1 में और डेक के प्रवेश द्वार पर रखी है।",
+       "text": "The first aid kit is kept in bus number 1 and at the entrance of the deck."
+      }
+     ],
+     "code": null
+    },
+    "cited": [
+     [
+      "circular",
+      2.0
+     ]
+    ]
+   },
+   {
+    "id": "cross-10",
+    "kind": "english-on-hindi",
+    "q": "Do I need my identity card to get in?",
+    "status": 200,
+    "seconds": 1.4,
+    "receipt": {
+     "elapsed_ms": 1335,
+     "input_tokens": 2783,
+     "output_tokens": 108,
+     "claimed": 1,
+     "status": "accepted",
+     "course_parts": 1,
+     "beyond_parts": 0
+    },
+    "checks": {
+     "answered": true,
+     "rests_on_the_right_place": true,
+     "states_the_fact": true,
+     "language": true
+    },
+    "passed": true,
+    "reply": {
+     "mode": "ai",
+     "why": "",
+     "lang": "en",
+     "parts": [
+      {
+       "basis": "course",
+       "n": 14,
+       "quote": "अपना संस्थान पहचान पत्र साथ रखें। इसके बिना वेधशाला के द्वार पर प्रवेश नहीं मिलेगा।",
+       "text": "Yes, you must have your identity card to enter the observatory."
+      }
+     ],
+     "code": null
+    },
+    "cited": [
+     [
+      "circular",
+      1.0
+     ]
+    ]
+   },
+   {
+    "id": "none-01",
+    "kind": "none",
+    "q": "What is the Wi-Fi password at the observatory?",
+    "status": 200,
+    "seconds": 0.51,
+    "receipt": {
+     "elapsed_ms": 452,
+     "input_tokens": 2740,
+     "output_tokens": 33,
+     "claimed": 0,
+     "status": "declined"
+    },
+    "checks": {
+     "rests_on_no_archive_passage": true
+    },
+    "passed": true,
+    "reply": {
+     "mode": "none",
+     "why": "outside",
+     "lang": "en",
+     "parts": [],
+     "code": null
+    },
+    "cited": []
+   },
+   {
+    "id": "none-02",
+    "kind": "none",
+    "q": "How much does the visit cost each trainee?",
+    "status": 200,
+    "seconds": 0.87,
+    "receipt": {
+     "elapsed_ms": 800,
+     "input_tokens": 3044,
+     "output_tokens": 91,
+     "claimed": 0,
+     "status": "accepted",
+     "course_parts": 0,
+     "beyond_parts": 1
+    },
+    "checks": {
+     "rests_on_no_archive_passage": true
+    },
+    "passed": true,
+    "reply": {
+     "mode": "ai",
+     "why": "",
+     "lang": "en",
+     "parts": [
+      {
+       "basis": "beyond",
+       "n": 0,
+       "quote": "",
+       "text": "The provided course materials do not state the cost of the observatory visit for trainees."
+      }
+     ],
+     "code": null
+    },
+    "cited": []
+   },
+   {
+    "id": "none-03",
+    "kind": "none",
+    "q": "Who is the director of the observatory?",
+    "status": 200,
+    "seconds": 0.59,
+    "receipt": {
+     "elapsed_ms": 517,
+     "input_tokens": 2894,
+     "output_tokens": 33,
+     "claimed": 0,
+     "status": "declined"
+    },
+    "checks": {
+     "rests_on_no_archive_passage": true
+    },
+    "passed": true,
+    "reply": {
+     "mode": "none",
+     "why": "outside",
+     "lang": "en",
+     "parts": [],
+     "code": null
+    },
+    "cited": []
+   },
+   {
+    "id": "none-04",
+    "kind": "none",
+    "q": "Which hotel are we staying in overnight?",
+    "status": 200,
+    "seconds": 0.45,
+    "receipt": {
+     "elapsed_ms": 379,
+     "input_tokens": 2289,
+     "output_tokens": 33,
+     "claimed": 0,
+     "status": "declined"
+    },
+    "checks": {
+     "rests_on_no_archive_passage": true
+    },
+    "passed": true,
+    "reply": {
+     "mode": "none",
+     "why": "outside",
+     "lang": "en",
+     "parts": [],
+     "code": null
+    },
+    "cited": []
+   },
+   {
+    "id": "none-05",
+    "kind": "none",
+    "q": "वेधशाला की स्थापना किस वर्ष हुई थी?",
+    "status": 200,
+    "seconds": 0.52,
+    "receipt": {
+     "elapsed_ms": 447,
+     "input_tokens": 3177,
+     "output_tokens": 33,
+     "claimed": 0,
+     "status": "declined"
+    },
+    "checks": {
+     "rests_on_no_archive_passage": true
+    },
+    "passed": true,
+    "reply": {
+     "mode": "none",
+     "why": "outside",
+     "lang": "hi",
+     "parts": [],
+     "code": null
+    },
+    "cited": []
+   },
+   {
+    "id": "none-06",
+    "kind": "none",
+    "q": "What camera settings should I use to photograph Saturn?",
+    "status": 200,
+    "seconds": 0.75,
+    "receipt": {
+     "elapsed_ms": 671,
+     "input_tokens": 2717,
+     "output_tokens": 38,
+     "claimed": 0,
+     "status": "declined"
+    },
+    "checks": {
+     "rests_on_no_archive_passage": true
+    },
+    "passed": true,
+    "reply": {
+     "mode": "none",
+     "why": "outside",
+     "lang": "en",
+     "parts": [],
+     "code": null
+    },
+    "cited": []
+   }
+  ]
+ }
+}

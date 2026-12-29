@@ -1,0 +1,73 @@
+/* The class archive: a list that is searched, and one item open beside its own words. */
+.archive-search{display:flex;gap:var(--sp-2);max-width:720px}
+.archive-search .search-input{flex:1}
+.archive-scope{display:flex;flex-wrap:wrap;gap:var(--sp-2);margin-top:var(--sp-3)}
+.archive-scope:empty{display:none}
+.archive-scope .choice{padding-inline:var(--sp-3)}
+.archive-scope .choice[aria-pressed=true]{padding-inline:calc(var(--sp-3) - 1px)}
+.archive-shelf,.archive-hits ol{display:grid;gap:var(--sp-4);margin-top:var(--sp-5)}
+.archive-hits ol{gap:var(--sp-3);padding:0;list-style:none}
+.archive-hits>.text-link{display:inline-flex;align-items:center;min-height:var(--control-h);margin-top:var(--sp-3)}
+.archive-course,.archive-empty{padding:var(--card-pad)}
+.archive-course h2,.archive-empty h2{font-size:var(--fs-item);line-height:var(--lh-item);letter-spacing:0}
+.archive-empty{display:grid;gap:var(--sp-3);justify-items:start}
+.archive-empty p{color:var(--c-muted)}
+.archive-course ul{display:grid;margin-top:var(--sp-2);padding:0;list-style:none}
+.archive-course li+li{border-top:var(--bw) solid var(--c-rule)}
+.archive-item,.archive-hit{display:flex;align-items:center;gap:var(--sp-3);padding-block:var(--sp-3);color:inherit;text-decoration:none}
+.archive-hit{align-items:flex-start;padding:var(--card-pad)}
+.archive-item:hover b,.archive-hit:hover b{text-decoration:underline}
+.archive-kind{display:inline-grid;place-items:center;flex:none;width:var(--control-h);height:var(--control-h);border-radius:var(--r-control);
+  background:var(--c-raised);color:var(--c-text)}
+.archive-kind.recording{background:var(--c-data-tint);color:var(--c-data)}
+.archive-name{display:grid;gap:2px;flex:1;min-width:0}
+.archive-name b{font-size:var(--fs-read);line-height:var(--lh-read);font-weight:var(--fw-medium);overflow-wrap:anywhere}
+.archive-name small{color:var(--c-muted);font-size:var(--fs-meta);line-height:var(--lh-meta)}
+.archive-snippet{margin-top:var(--sp-1);font-size:var(--fs-ui);line-height:var(--lh-read);overflow-wrap:anywhere}
+.archive-view mark,.archive-hits mark{background:var(--c-warning-bg);color:var(--c-warning-ink);border-radius:2px;padding-inline:1px}
+
+/* A recording: the browser's own player on the dark stage. */
+.archive-stage{display:grid;overflow:hidden;background:var(--c-stage);color:var(--c-on-stage);border-radius:var(--r-card)}
+.archive-stage video{display:block;width:100%;aspect-ratio:16/9;background:var(--c-stage)}
+.archive-stage.sound{gap:var(--sp-4);padding:var(--sp-6) var(--card-pad) var(--card-pad)}
+.archive-stage audio{width:100%}
+.archive-plate{display:grid;justify-items:center;gap:var(--sp-3);text-align:center}
+.archive-plate b{font-size:var(--fs-item);line-height:var(--lh-item);font-weight:var(--fw-medium)}
+
+/* A document: its words page by page. The original file is one tap away. */
+.archive-doc{display:grid}
+.archive-bar{position:sticky;top:var(--header-h);z-index:2;display:flex;align-items:center;gap:var(--sp-2);padding:var(--sp-2) var(--card-pad);
+  background:var(--c-surface);border-bottom:var(--bw) solid var(--c-border);border-radius:var(--r-card) var(--r-card) 0 0}
+.archive-bar .button{margin-inline-start:auto}
+.archive-at{min-width:9ch;text-align:center;color:var(--c-muted);font-variant-numeric:tabular-nums}
+.archive-bar .icon-button{margin:0}
+.archive-bar .icon-button:disabled{opacity:.4;cursor:default}
+.archive-plain{margin:var(--card-pad) var(--card-pad) 0}
+.archive-pages{display:grid}
+/* Nothing was read from the file: its note is all the panel holds, and keeps the panel's own edge below it. */
+.archive-pages:empty{min-height:var(--card-pad)}
+.archive-pages section{display:grid;gap:var(--sp-3);padding:var(--sp-5) var(--card-pad);scroll-margin-top:calc(var(--header-h) + var(--control-h) + var(--sp-5))}
+.archive-pages section+section{border-top:var(--bw) solid var(--c-rule)}
+.archive-pages section:focus{outline:0}
+.archive-pages h2{color:var(--c-muted);font:var(--fw-medium) var(--fs-meta)/var(--lh-meta) var(--font-text);letter-spacing:0}
+.archive-pages p{max-width:72ch;font-size:var(--fs-read);line-height:var(--lh-read);overflow-wrap:anywhere}
+.archive-pages h3{max-width:72ch;margin-top:var(--sp-2);font:var(--fw-strong) var(--fs-read)/var(--lh-read) var(--font-text);letter-spacing:0;overflow-wrap:anywhere}
+.archive-pages h2+h3{margin-top:0}
+/* A page, or part of one, that the file did not give back as text. */
+.archive-pages .archive-left{padding:var(--sp-2) var(--sp-3);border-inline-start:3px solid var(--c-rule);color:var(--c-muted);font-size:var(--fs-meta);line-height:var(--lh-meta)}
+/* The panel is as tall as the window, so a conversation has room, and it stays in view while a document scrolls. */
+.archive-view .side{position:sticky;top:calc(var(--header-h) + var(--sp-3));height:calc(100dvh - var(--header-h) - 2*var(--sp-3));min-height:0;align-self:start}
+.archive-within .search-input{min-height:var(--control-h)}
+.archive-found button time{font-weight:var(--fw-medium)}
+.archive-found button small{color:var(--c-muted);font-size:var(--fs-meta)}
+.archive-view .transcript-lines[hidden]{display:none}
+
+@media (max-width:1023px){
+  .archive-view .side{position:static;height:auto}
+  .archive-bar{top:0}
+}
+@media (max-width:639px){
+  .archive-search{flex-direction:column}
+  .archive-item{flex-wrap:wrap}
+  .archive-stage{margin-inline:calc(-1*var(--gutter));border-radius:0}
+}

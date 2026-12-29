@@ -111,7 +111,7 @@ class NotConnected(Case):
                 self.assertRegex(s["joinUrl"], shape + "$")
                 self.assertIs(True, s["simulated"])
                 self.assertEqual({"id", "title", "course", "start", "minutes", "provider", "joinUrl", "simulated",
-                                  "recordingLesson", "courseTitle", "attendance"}, set(s))
+                                  "recordingLesson", "material", "courseTitle", "attendance"}, set(s))
                 self.assertIn("this meeting link is simulated",
                               self.send("GET", f"teacher/sessions/{s['id']}/invite.ics").replace("\r\n ", ""))
                 got = self.send("POST", f"teacher/sessions/{s['id']}/attendance", provider="zoom", csv="Name,Duration\nAsha,9\n")
@@ -120,7 +120,7 @@ class NotConnected(Case):
                     "POST", f"teacher/sessions/{s['id']}/attendance/fetch", 400)["code"])
             self.assertEqual([None] * 3, [meeting for _, _, meeting in self.rows()])
             self.assertEqual({"id", "title", "course", "start", "minutes", "provider", "joinUrl", "simulated",
-                              "recordingLesson", "ended"}, set(self.send("GET", "state")["sessions"][0]))
+                              "recordingLesson", "material", "ended"}, set(self.send("GET", "state")["sessions"][0]))
             # Deleting a placeholder answers exactly as before: the list and nothing about a meeting.
             self.assertEqual({"sessions"}, set(self.send("DELETE", f"teacher/sessions/{s['id']}")))
         self.assertEqual([], self.fake.seen)
@@ -218,7 +218,7 @@ class ZoomMeetings(Case):
         [mine] = self.send("GET", "state")["sessions"]
         self.assertEqual((MEETING["join_url"], False), (mine["joinUrl"], mine["simulated"]))
         self.assertEqual({"id", "title", "course", "start", "minutes", "provider", "joinUrl", "simulated",
-                          "recordingLesson", "ended"}, set(mine))
+                          "recordingLesson", "material", "ended"}, set(mine))
         # Other providers on the same server are untouched: Meet and Teams still get placeholders.
         self.assertRegex(self.session("teams")["joinUrl"], r"^https://teams\.example/")
         self.assertIs(True, self.session("meet")["simulated"])

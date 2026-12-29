@@ -2,7 +2,7 @@
 // picture. The server answers from the whole course. Each part of an answer either names a
 // section and quotes it, checked on the server, or is marked as going beyond the course.
 // The conversation lives in this tab only and is never saved.
-import { $, api, busy, escape as e, icon, time, toast } from './shared.js'
+import { $, api, busy, escape as e, icon, place, time, toast } from './shared.js'
 import { canRecord, recording, shrink } from './voice.js'
 import { t } from './i18n.js'
 
@@ -14,6 +14,7 @@ const kept = new Map()
 let followed = null
 
 // ctx: {id, lesson, course, external, signal, state, video, speaker, pausedAt(), at(), open()}
+// Beside an archive item, ctx has item (its id) in place of id and lesson, and starters() for its own ways in.
 // A tool beside the box: an icon, named for a screen reader and on hover.
 const tool = (name, glyph, label, toggles = false) => `<button type="button" class="ask-tool" data-${name} aria-label="${label}" title="${label}"
   ${toggles ? 'aria-pressed="false"' : ''}>${icon(glyph, 20)}</button>`
@@ -73,11 +74,24 @@ export function mountAsk(pane, ctx) {
 
   // A source is in the lesson on screen now, which need not be the lesson the question was asked in:
   // the conversation is kept when a link to another lesson of the course is followed.
-  const here = s => s.lesson === ctx.id
-  // Where a source can be replayed: a jump in this lesson, or a link to the section in another.
-  const replayLink = s => here(s)
-    ? `<button class="text-link" data-jump="${s.start}">${icon('replay',16)}${t('ask.replayAt', {time:time(s.start)})}</button>`
-    : `<a class="text-link" data-ask-follow href="#watch/${e(s.lesson)}/${s.topic}">${icon('play',16)}${t('ask.openLesson', {lesson:e(s.name)})}</a>`
+  // A source from the class archive names its item: a page of a document or a time in a class recording.
+  const here = s => s.kind ? s.item === ctx.item : s.lesson === ctx.id
+  const filed = s => s.kind === 'recording' ? Math.floor(s.start) : s.start
+  // Where a source can be replayed: a jump in what is open, or a link to the section or the page elsewhere.
+  const replayLink = s => s.kind
+    ? here(s)
+      ? `<button class="text-link" data-jump="${s.start}">${icon(s.kind === 'recording' ? 'replay' : 'file',16)}${
+          t(s.kind === 'recording' ? 'ask.replayAt' : 'ask.goTo', {time:time(s.start), place:e(place(s.unit, s.start))})}</button>`
+      : `<a class="text-link" data-ask-follow href="#archive/${e(s.item)}/${filed(s)}">${icon(s.kind === 'recording' ? 'play' : 'file',16)}${
+          t('ask.openItem', {item:e(s.name), place:e(place(s.unit, s.start))})}</a>`
+    : here(s)
+      ? `<button class="text-link" data-jump="${s.start}">${icon('replay',16)}${t('ask.replayAt', {time:time(s.start)})}</button>`
+      : `<a class="text-link" data-ask-follow href="#watch/${e(s.lesson)}/${s.topic}">${icon('play',16)}${t('ask.openLesson', {lesson:e(s.name)})}</a>`
+  // A source's heading and where it is: a lesson section with its times, a page, or a stretch of a recording.
+  const heading = s => s.kind ? s.kind === 'recording' ? e(s.name) : `${e(s.name)} · ${e(place(s.unit, s.start))}` : e(s.title)
+  const whereabouts = s => s.kind
+    ? `${t(s.kind === 'recording' ? 'ask.fromRecording' : 'ask.fromDocument')}${s.kind === 'recording' ? ' · '+range(s) : ''}`
+    : `${here(s) ? '' : e(s.name)+' · '}${range(s)}`
 
   // The answer's paragraphs, then the sections they rest on, numbered in the order they are first used.
   function answer(turn, last) {
@@ -96,8 +110,8 @@ export function mountAsk(pane, ctx) {
         : `<p class="helper">${t(able.ai ? 'ask.matchUnchecked' : 'ask.match')}</p>`}
       ${sources.length ? `<details class="ask-sources" open><summary>${t('ask.sources')}</summary><ol>${sources.map(s => `<li>
         <div class="ask-source">${s.image ? `<img class="still" src="${e(s.image)}" width="1152" height="648" alt="${e(s.visual)}" loading="lazy">` : ''}
-          <p><b><span class="ask-cite" aria-hidden="true">${number(s.n)}</span>${e(s.title)}</b>
-            <span class="ask-where">${here(s) ? '' : e(s.name)+' · '}${range(s)}</span></p></div>
+          <p><b><span class="ask-cite" aria-hidden="true">${number(s.n)}</span>${heading(s)}</b>
+            <span class="ask-where">${whereabouts(s)}</span></p></div>
         ${quotes(s.n).map(q => `<blockquote>${e(q)}</blockquote>`).join('')}
         ${replayLink(s)}</li>`).join('')}</ol></details>` : ''}
       ${r.hinted.length ? `<p class="helper ask-hint">${icon('info',16)}<span>${t('ask.hinted', {titles:e(r.hinted.join(', '))})}</span></p>` : ''}
@@ -130,14 +144,20 @@ export function mountAsk(pane, ctx) {
   function starters() {
     const node = $('.ask-starters', pane)
     if (turns.length || !able.ai) { node.innerHTML = ''; node.dataset.for = ''; return }
-    const sec = ctx.at()
-    const section = ctx.lesson.chapters.find(ch => sec < ch.end) ?? ctx.lesson.chapters[ctx.lesson.chapters.length - 1]
-    const mark = section.title
+    let mark, list, lead = 'ask.try'
+    if (ctx.starters) {
+      ({mark, list} = ctx.starters())
+      lead = 'ask.tryItem'
+    } else {
+      const sec = ctx.at()
+      const section = ctx.lesson.chapters.find(ch => sec < ch.end) ?? ctx.lesson.chapters[ctx.lesson.chapters.length - 1]
+      mark = section.title
+      list = ['ask.starter.key','ask.starter.example','ask.starter.mistake','ask.starter.test'].map(name => t(name, {title:section.title}))
+    }
     if (node.dataset.for === mark) return
     node.dataset.for = mark
-    node.innerHTML = `<p class="helper">${t('ask.try')}</p>
-      ${['ask.starter.key','ask.starter.example','ask.starter.mistake','ask.starter.test'].map(name =>
-        `<button type="button" class="ask-starter" data-ask-starter>${e(t(name, {title:section.title}))}</button>`).join('')}`
+    node.innerHTML = `<p class="helper">${t(lead)}</p>
+      ${list.map(text => `<button type="button" class="ask-starter" data-ask-starter>${e(text)}</button>`).join('')}`
   }
 
   async function send(question, picture) {
@@ -156,7 +176,7 @@ export function mountAsk(pane, ctx) {
     reveal(log.lastElementChild)
     say(t('ask.thinking'), true)
     try {
-      turn.reply = await api('ask', {lesson:ctx.id, at:sec, q:turn.q, earlier,
+      turn.reply = await api('ask', {...(ctx.item ? {item:ctx.item} : {lesson:ctx.id}), at:sec, q:turn.q, earlier,
         ...(picture?.kind === 'frame' ? {frame:true} : picture ? {picture:picture.data} : {})}, {signal})
       say(t(turn.reply.mode === 'none' ? 'ask.noAnswer' : 'ask.answered'), true)
     } catch (err) {

@@ -205,20 +205,26 @@ def ended(s, now):
             <= datetime.fromtimestamp(now, meetings.zone()).replace(tzinfo=None))
 
 
-def register(app, staff, records, clock):
-    def owner():
-        """The class a live session belongs to: a hash of this browser's base key, never the key."""
-        base = (g.token or "").split("~")[0]
-        return base and hashlib.sha256(base.encode()).hexdigest()
+def owner():
+    """The class a live session or an archive item belongs to: a hash of this browser's base key, never the key."""
+    base = (g.token or "").split("~")[0]
+    return base and hashlib.sha256(base.encode()).hexdigest()
+
+
+def register(app, staff, records, clock, material=None):
+    """material(owner, class ids) gives each class its archive items: {class id: [dict(id, kind, title)]}."""
+    def attached(rows):
+        found = material(owner(), [s["id"] for s in rows]) if material and rows else {}
+        return [dict(s, material=found.get(s["id"], [])) for s in rows]
 
     def sessions(where="", args=()):
         # A class or recording from a run with other courses (the lecture library) is left out.
-        return [dict(id=i, title=title, course=course, start=start, minutes=minutes, provider=provider,
-                     joinUrl=url, simulated=meeting is None, created=created, meeting=meeting,
-                     recordingLesson=recording if recording in staff.lessons else None)
-                for i, title, course, start, minutes, provider, url, created, recording, meeting in run(
-                    records, f"SELECT {FIELDS} FROM sessions WHERE owner=? {where} ORDER BY start,created",
-                    (owner(), *args)) if course in staff.courses]
+        return attached([dict(id=i, title=title, course=course, start=start, minutes=minutes, provider=provider,
+                              joinUrl=url, simulated=meeting is None, created=created, meeting=meeting,
+                              recordingLesson=recording if recording in staff.lessons else None)
+                         for i, title, course, start, minutes, provider, url, created, recording, meeting in run(
+                             records, f"SELECT {FIELDS} FROM sessions WHERE owner=? {where} ORDER BY start,created",
+                             (owner(), *args)) if course in staff.courses])
 
     def one(sid):
         staff.roster()
@@ -358,14 +364,14 @@ def register(app, staff, records, clock):
         return jsonify(sessions=listing(), **({} if gone is None else dict(meeting="removed" if gone else "kept")))
 
     def for_learner(enrolled):
-        """Classes still to come, then finished ones that have a recording to watch.
+        """Classes still to come, then finished ones that have a recording or material to open.
 
-        A finished class without a recording has nothing to offer and is left out.
+        A finished class with neither has nothing to offer and is left out.
         No attendance, nothing about other students.
         """
         now = clock()
         rows = [dict({k: v for k, v in s.items() if k not in HIDDEN}, ended=ended(s, now))
                 for s in sessions() if s["course"] in enrolled]
         return ([s for s in rows if not s["ended"]]
-                + [s for s in reversed(rows) if s["ended"] and s["recordingLesson"]])
+                + [s for s in reversed(rows) if s["ended"] and (s["recordingLesson"] or s["material"])])
     return for_learner

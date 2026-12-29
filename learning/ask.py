@@ -108,6 +108,11 @@ PICTURES = {
            "If it shows working, check it line by line against the course and name the first line that "
            "goes wrong. If it has nothing to do with the course, set relation to \"outside\".",
 }
+# Added only when the class archive gave sections for this question.
+ARCHIVE = ("- Some sections come from the class archive: a page of a document the trainer uploaded (its words "
+           "follow \"Text:\"), or a stretch of a class recording. They are course material like any lesson. "
+           "A part that rests on one has the course basis, that section's number and a quote copied from it.")
+HEADS = {"document": "Document", "recording": "Class recording"}
 SPEECH = {"type": "object", "additionalProperties": False, "required": ["spoken"],
           "properties": {"spoken": {"type": "string"}}}
 ALOUD = """Rewrite the text so that it can be read aloud by a voice. Keep the same content, the same order
@@ -139,6 +144,15 @@ def source(n, lesson, name, topic, title, start, end, *body):
     """One quotable stretch of the course: a lesson's section, or a passage of a long lecture's captions."""
     return dict(n=n, lesson=lesson, name=name, topic=topic, title=title, start=start, end=end,
                 body=[b.strip() for b in body if b and b.strip()])
+
+
+def passage(n, item, name, part, label, place, upto, text, kind):
+    """One quotable passage of the class archive: a page of a document, or a stretch of a class recording.
+
+    kind is "document" or "recording". label is the place as the learner reads it: "Page 4", "Slide 3".
+    """
+    return dict(n=n, lesson="archive:" + item, name=name, topic=part, title=label, start=place, end=upto,
+                body=[text.strip()], kind=kind, item=item)
 
 
 def flat(text):
@@ -193,6 +207,20 @@ def locate(quote, body):
     return body[marks[at][1]:marks[at + len(wanted) - 1][1] + 1]
 
 
+def quoted(quote, body):
+    """What a quote copies from body, as body has it, or None.
+
+    A quote is one stretch of the text, or several sentences of it with others left out between
+    them. Every sentence must be found. Those are shown with the gap marked.
+    """
+    whole = locate(quote, body)
+    if whole:
+        return whole
+    pieces = [piece for piece in re.split(r"(?<=[.!?।])\s+|\s*(?:…|\.{3})\s*|\n+", quote.strip()) if piece.strip()]
+    found = [locate(piece, body) for piece in pieces]
+    return " … ".join(found) if len(pieces) > 1 and all(found) else None
+
+
 def tidy(text):
     """A paragraph as shown: its own line breaks kept, runs of spaces and blank lines closed up."""
     lines = [" ".join(line.split()) for line in text.splitlines()]
@@ -203,15 +231,20 @@ def roman_hindi(text, claimed=False):
     """Whether the text is Hindi written in Roman letters, by the small words only that writing uses.
 
     Two different ones, making up a tenth of the words, and one of them longer than the two-letter
-    words that also turn up as symbols in English. One is enough when the writer says it is Hindi.
+    words that also turn up as symbols in English. One of any length is enough when there is another
+    reason to expect Hindi: the writer says it is, or it answers a question asked that way.
     """
     typed = re.findall(r"[a-z]+", text.lower())
     hits = [w for w in typed if len(w) > 1 and w in MARKERS]
-    return (len(set(hits)) >= (1 if claimed else 2) and any(len(w) > 2 for w in hits) and len(hits) * 10 >= len(typed))
+    if not hits or len(hits) * 10 < len(typed):
+        return False
+    return claimed or len(set(hits)) >= 2 and any(len(w) > 2 for w in hits)
 
 
-def accept(output, sources, beyond=True):
+def accept(output, sources, beyond=True, roman=False):
     """dict(relation, language, parts, check) with every part checked, or None when nothing stands.
+
+    roman says the question was Hindi in Roman letters, so a short answer in kind is read as that.
 
     A course part is kept as one only if it names a section given to the model and its quote is
     found in that section. Its quote is then the lesson's own text, not the model's copy. A course
@@ -234,7 +267,7 @@ def accept(output, sources, beyond=True):
             continue
         exact = None
         if basis == "course" and type(quote) is str and type(n) is int and n in known:
-            exact = next((found for found in (locate(quote, b) for b in known[n]["body"]) if found), None)
+            exact = next((found for found in (quoted(quote, b) for b in known[n]["body"]) if found), None)
         if not exact and not beyond:
             continue
         text = tidy(text)
@@ -252,7 +285,7 @@ def accept(output, sources, beyond=True):
     shown = " ".join([k["text"] for k in kept] + [check])
     if re.search(r"[ऀ-ॿ]", shown):
         language = "hi"
-    elif roman_hindi(shown, output.get("language") == "hi-Latn"):
+    elif roman_hindi(shown, roman or output.get("language") == "hi-Latn"):
         language = "hi-Latn"
     else:
         language = "en"
@@ -307,8 +340,10 @@ def nearest(question, sources, here, extra=""):
     """At most SOURCES sections for one question: the open lesson's own, then the best matches."""
     if len(sources) <= SOURCES:
         return sources
-    own = [s for s in sources if s["lesson"] == here][:SOURCES]
-    rest = [s for s in sources if s["lesson"] != here]
+    # Archive passages were already chosen for this question by the archive's own search.
+    held = lambda s: s["lesson"] == here or "kind" in s
+    own = [s for s in sources if held(s)][:SOURCES]
+    rest = [s for s in sources if not held(s)]
     close = [s for s, _ in match(question + " " + extra, rest, limit=SOURCES - len(own))]
     chosen = {s["n"] for s in own + close}
     return [s for s in sources if s["n"] in chosen]
@@ -320,8 +355,14 @@ def prompt(course, sources, question, place=""):
     for s in sources:
         if s["lesson"] != lesson:
             lesson = s["lesson"]
-            listed.append(f"\nLesson: {s['name']}")
+            listed.append(f"\n{HEADS.get(s.get('kind'), 'Lesson')}: {s['name']}")
         said, *shown = s["body"]
+        if s.get("kind") == "document":
+            listed.append(f"[{s['n']}] {s['title']}\nText: {said}")
+            continue
+        if s.get("kind") == "recording":
+            listed.append(f"[{s['n']}] {clock(s['start'])} to {clock(s['end'])}\nSaid: {said}")
+            continue
         listed.append(f"[{s['n']}] {s['title']} ({clock(s['start'])} to {clock(s['end'])})\nSaid: {said}"
                       + "".join(f"\nShown: {v}" for v in shown))
     return (f"Course: {course}\n{place}\n\nCourse material, by lesson and section:\n" + "\n".join(listed)
@@ -406,13 +447,14 @@ def reply(engine, course, sources, question, *, here=None, place="", before=(), 
     nothing = lambda why: dict(mode="none", why=why, language="", parts=[], check="", sources=[])
     if engine is not None:
         given = nearest(question, sources, here, extra)
-        task = RULES.replace("{beyond}", BEYOND[bool(beyond)]) + ("\n" + PICTURES[kind] if image else "")
+        task = (RULES.replace("{beyond}", BEYOND[bool(beyond)]) + ("\n" + PICTURES[kind] if image else "")
+                + ("\n" + ARCHIVE if any("kind" in s for s in given) else ""))
         content = prompt(course, given, question, place)
         if image:
             content = [{"type": "text", "text": content},
                        {"type": "image_url", "image_url": {"url": "data:image/jpeg;base64," + base64.b64encode(image).decode()}}]
         output, receipt = engine.chat(task, content, SCHEMA, tokens=2400, earlier=before)
-        checked = accept(output, given, beyond)
+        checked = accept(output, given, beyond, roman=bool(extra) or roman_hindi(question))
         written = output.get("parts") if type(output) is dict and type(output.get("parts")) is list else []
         # How many parts the model said were the course's, to set beside how many passed the check.
         receipt = {**receipt, "claimed": sum(type(p) is dict and p.get("basis") == "course" for p in written)}

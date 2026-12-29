@@ -28,7 +28,7 @@ export function navbar(state, page) {
   const name = e(state.name || t('nav.learner'))
   return `<div class="shell nav-inner">
     <a class="wordmark" href="#today" aria-label="${t('nav.home')}"><img src="/assets/art/mark.svg" alt="" width="28" height="28"><span lang="en">Orbit</span></a>
-    <nav aria-label="${t('nav.main')}">${[['today','nav.dashboard'],['courses','nav.courses'],['explore','nav.explore']]
+    <nav aria-label="${t('nav.main')}">${[['today','nav.dashboard'],['courses','nav.courses'],['archive','archive.title'],['explore','nav.explore']]
       .map(([route,label])=>`<a href="#${route}" ${current===route?'aria-current="page"':''}>${t(label)}</a>`).join('')}</nav>
     <div class="actions">
       <button class="search" data-search aria-label="${t('search.title')}" aria-keyshortcuts="Meta+k Control+k">${icon('search',18)}<span>${t('nav.search')}</span><kbd lang="en">${/Mac|iPad|iPhone/.test(navigator.platform)?'⌘':'Ctrl '}K</kbd></button>
@@ -121,7 +121,10 @@ function feature(state, m) {
 const classTime = s => new Date(s.start).toLocaleString(locale(),{weekday:'short',day:'numeric',month:'short',hour:'2-digit',minute:'2-digit',
   year:new Date(s.start).getFullYear()===new Date().getFullYear()?undefined:'numeric'})
 const provider = s => `<span lang="en">${providers[s.provider]||e(s.provider)}</span>`
-// The server sends classes still to come first, then ended ones that have a recording.
+// What the trainer filed under a class in the archive: its recording first, then its documents by name.
+const material = s => (s.material??[]).map(m=>`<a class="text-link" href="#archive/${e(m.id)}" ${m.kind==='recording'?'data-recording':''}
+  >${icon(m.kind==='recording'?'play':'file',14)}${m.kind==='recording'?t('live.recording'):e(m.title)}</a>`).join('')
+// The server sends classes still to come first, then ended ones that have a recording or material.
 function liveClasses(state, alone) {
   if(!state.sessions.length)return ''
   const row=s=>{
@@ -131,10 +134,10 @@ function liveClasses(state, alone) {
     const joined=home?.enrolled
     return `<li><div><time datetime="${e(s.start)}">${e(classTime(s))} · ${t('unit.min',{n:s.minutes})}</time>
       <b>${e(s.title)}</b><small>${c?e(c.title)+' · ':''}${provider(s)}</small></div>
-      <div class="live-actions">${home
+      <div class="live-actions">${material(s)}${home
         ?joined?`<a class="text-link" href="#watch/${e(s.recordingLesson)}" data-play>${icon('play',14)}${t('live.recording')}</a>`
           :`<button class="text-link" data-start="${e(s.recordingLesson)}">${icon('play',14)}${t('live.recording')}</button>`
-        :`${s.simulated?chip('warn','info',t('live.simulated')):''}
+        :s.ended?'':`${s.simulated?chip('warn','info',t('live.simulated')):''}
           ${s.simulated?`<button class="text-link" data-join="${e(s.id)}" aria-haspopup="dialog" aria-label="${t('live.joinLabel',{title:e(s.title)})}">${t('live.join')}</button>`
           :`<a class="text-link" href="${e(s.joinUrl)}" target="_blank" rel="noopener">${t('live.join')} ${icon('arrowUp',14)}</a>`}`}
       </div></li>`
