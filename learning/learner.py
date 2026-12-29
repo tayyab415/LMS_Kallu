@@ -435,6 +435,9 @@ def set_preferences(data, body):
         data["activity"].clear()
         for a in data["attempts"]:
             a.pop("took", None)
+        # An open question forgets when it was served, so switching back on cannot time it.
+        for task in data["pending"].values():
+            task.pop("shown", None)
 
 
 def suggestion(data, course, hidden):

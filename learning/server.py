@@ -142,6 +142,10 @@ def create_app(storage=None, engine=None, *, clock=time.time, finder=None, teach
         shown = g.get("shown")
         require(shown is None or shown == marker(g.token, data), STALE, "persona_changed", 409)
 
+    def timed(data):
+        """When a question is served, kept only while the learner's activity switch is on."""
+        return dict(shown=clock()) if data["signals"] else {}
+
     def edit():
         """This request's own record, open for writing."""
         return records.edit(g.token, guard=same_student)
@@ -593,7 +597,7 @@ def create_app(storage=None, engine=None, *, clock=time.time, finder=None, teach
             require(PARENT[lid] in data["enrolled"])
             require(data["epoch"] == epoch, "Your profile changed. Start a new check.", "profile_changed")
             counts = not fresh and variant not in learner.variants_seen(data,lid,topic)
-            q=issue(data,lid,item,variant,counts,fallback=fresh and not live,shown=clock(),**served)
+            q=issue(data,lid,item,variant,counts,fallback=fresh and not live,**timed(data),**served)
         return jsonify(**common,**q,followUp=bool(variant),single=single)
 
     @app.post("/api/later")
@@ -619,7 +623,7 @@ def create_app(storage=None, engine=None, *, clock=time.time, finder=None, teach
                 # A lecture section's one approved question also serves as its review.
                 item,stamp=content.served("later" if lid in learner.LESSONS else "study",ref+".quiz",lang)
                 key=ref+(".review" if lid in learner.LESSONS else ".quiz")
-                q=issue(data,lid,item,2,True,due=list(due),key=key,stamp=stamp,shown=clock())
+                q=issue(data,lid,item,2,True,due=list(due),key=key,stamp=stamp,**timed(data))
                 return jsonify(**q,topic=i,title=chapter["title"],start=chapter["start"],
                                hint=chapter["text"] if data.get("hints",{}).get(ref) else None)
             data.setdefault("snooze",{})[ref]=now+reviews.DELAY

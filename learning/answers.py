@@ -313,12 +313,11 @@ def rows(data, reused=lambda lesson: False):
     as a whole number, second shown, second answered or None, milliseconds taken or None).
 
     The skill is the lesson. An answer saved without a date takes the date of the answer saved
-    before it, so only its result is read. A dismissed review was never answered.
+    before it, so only its result is read. A miss the learner moved on from is still a miss:
+    "dismissed" only takes it out of the review queue.
     """
     out, last = [], next((a["when"] for a in data["attempts"] if a.get("when") is not None), 0.0)
     for a in data["attempts"]:
-        if a.get("dismissed"):
-            continue
         dated = a.get("when") is not None
         last = when = a["when"] if dated else last
         took = a.get("took") if dated else None

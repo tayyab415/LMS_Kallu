@@ -104,9 +104,9 @@ class Records(unittest.TestCase):
         self.assertEqual([1, 0], [r[2] for r in answers.rows(dict(attempts=[
             attempt("winds", 0, True), attempt("winds", 1, False)]))])
 
-    def test_a_dismissed_review_is_not_an_answer(self):
+    def test_a_miss_the_learner_moved_on_from_is_still_read(self):
         data = dict(attempts=[attempt("winds", 0, False, when=1.0, dismissed=True), attempt("winds", 1, True, when=2.0)])
-        self.assertEqual([("winds", 1, 0)], [r[0] for r in answers.rows(data)])
+        self.assertEqual([(("winds", 0, 0), 0), (("winds", 1, 0), 1)], [(r[0], r[2]) for r in answers.rows(data)])
 
     def test_a_review_that_reuses_the_one_question_is_that_question(self):
         reused = lambda lid: lid == "lecture"
@@ -201,6 +201,19 @@ class App(unittest.TestCase):
         self.assertFalse([a for a in self.record()["attempts"] if "took" in a])
         self.answer(1, 10)
         self.assertNotIn("took", self.record()["attempts"][-1])
+
+    def test_a_question_open_while_activity_was_off_is_never_timed(self):
+        ask = lambda topic: self.post("study", lesson="winds", kind="quiz", topic=topic,
+                                      at=learner.LESSONS["winds"]["chapters"][topic]["end"])
+        before = ask(0)                      # served with activity on, then switched off
+        self.switch(False)
+        during = ask(1)                      # served with activity off
+        self.assertFalse([t for t in self.record()["pending"].values() if "shown" in t])
+        self.switch(True)
+        self.now += 9
+        for q, topic in ((before, 0), (during, 1)):
+            self.post("check", id=q["id"], choice=BANK[f"winds.{topic}.quiz"]["answer"])
+            self.assertNotIn("took", self.record()["attempts"][-1])
 
     def test_a_review_answer_is_timed_too(self):
         state = self.get("state")
