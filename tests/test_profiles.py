@@ -317,6 +317,7 @@ class Profiles(unittest.TestCase):
         self.assertRegex(state.pop("shown"),r"^[0-9a-f]{16}$")
         # And what the tutor can do on this server: with no service connected, the course's own words only.
         self.assertEqual(dict(ai=False,voice=False,beyond=True),state.pop("ask"))
+        self.assertEqual(0,state.pop("archive"))
         expected=dict(learner.dashboard(Records(self.home).get(self.token),self.now),sessions=[])
         for p in expected["personas"]:
             del p["sample"]

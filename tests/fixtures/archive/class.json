@@ -1,0 +1,243 @@
+{
+ "seconds": 136.07,
+ "characters": 2391,
+ "parts": [
+  {
+   "title": "Briefing class: the observatory visit",
+   "lang": "en",
+   "said": "Good evening, everyone. This is the briefing class before Friday's visit to the observatory. In the next few minutes I will cover four things: why we use red light, how to find a target by star hopping, how to work out magnification, and the mistakes that damage a telescope."
+  },
+  {
+   "title": "Why red light",
+   "lang": "en",
+   "said": "First, red light. In the dark, your eyes switch from the cone cells to the rod cells. The rods use a pigment called rhodopsin, and bright white light bleaches it. Full dark adaptation takes twenty to thirty minutes. One flash from a white torch or a phone screen undoes it, and you wait twenty minutes again. Dim red light barely affects the rods. That is why only red torches are allowed on the deck."
+  },
+  {
+   "title": "Star hopping",
+   "lang": "en",
+   "said": "Second, star hopping. You find a faint target by stepping from bright stars you already know. Start at Orion's Belt, the three stars in a row. Follow the line of the belt down and to the left, and you reach Sirius, the brightest star in the night sky. Follow the same line the other way, up and to the right, and you reach Aldebaran, the orange eye of Taurus. Always confirm the pattern in the finder scope before you look through the main eyepiece."
+  },
+  {
+   "title": "Magnification",
+   "lang": "en",
+   "said": "Third, magnification. Divide the focal length of the telescope by the focal length of the eyepiece. Our telescope has a focal length of twelve hundred millimetres. With the twenty five millimetre eyepiece, that is forty eight times. With the ten millimetre eyepiece, it is one hundred and twenty times. Start with the low power eyepiece, because it shows a wider patch of sky and the target is easier to find. Switch to high power only after the target is centred."
+  },
+  {
+   "title": "Three mistakes",
+   "lang": "en",
+   "said": "Fourth, three mistakes to avoid. Never touch the glass of an eyepiece or the mirror. Fingerprints scatter light, and the coating scratches. Never force the tube. If it does not move, a clamp is still tight. And never point any telescope at the Sun. Without a certified solar filter over the front of the tube, it can damage your eye for good in an instant."
+  },
+  {
+   "title": "संक्षेप में",
+   "lang": "hi",
+   "said": "अब संक्षेप में, हिंदी में। डेक पर केवल लाल टॉर्च का इस्तेमाल करें। आँखों को अँधेरे की आदत पड़ने में बीस से तीस मिनट लगते हैं, और सफ़ेद रोशनी की एक झलक इसे ख़त्म कर देती है। लक्ष्य ढूँढ़ने के लिए पहले कम आवर्धन वाला आईपीस लगाएँ। और दूरबीन को कभी भी सूरज की ओर न घुमाएँ।"
+  },
+  {
+   "title": "Before Friday",
+   "lang": "en",
+   "said": "That is all for today. Send your questions to the duty trainer before Thursday noon. Bring your log book on Friday. It carries thirty of the hundred marks. See you at Gate three."
+  }
+ ],
+ "lines": [
+  {
+   "start": 0.0,
+   "end": 1.18,
+   "text": "Good evening, everyone."
+  },
+  {
+   "start": 1.18,
+   "end": 4.69,
+   "text": "This is the briefing class before Friday's visit to the observatory."
+  },
+  {
+   "start": 4.69,
+   "end": 14.06,
+   "text": "In the next few minutes I will cover four things: why we use red light, how to find a target by star hopping, how to work out magnification, and the mistakes that damage a telescope."
+  },
+  {
+   "start": 14.8,
+   "end": 15.75,
+   "text": "First, red light."
+  },
+  {
+   "start": 15.75,
+   "end": 19.48,
+   "text": "In the dark, your eyes switch from the cone cells to the rod cells."
+  },
+  {
+   "start": 19.48,
+   "end": 23.71,
+   "text": "The rods use a pigment called rhodopsin, and bright white light bleaches it."
+  },
+  {
+   "start": 23.71,
+   "end": 26.61,
+   "text": "Full dark adaptation takes twenty to thirty minutes."
+  },
+  {
+   "start": 26.61,
+   "end": 31.74,
+   "text": "One flash from a white torch or a phone screen undoes it, and you wait twenty minutes again."
+  },
+  {
+   "start": 31.74,
+   "end": 33.86,
+   "text": "Dim red light barely affects the rods."
+  },
+  {
+   "start": 33.86,
+   "end": 36.81,
+   "text": "That is why only red torches are allowed on the deck."
+  },
+  {
+   "start": 37.6,
+   "end": 38.7,
+   "text": "Second, star hopping."
+  },
+  {
+   "start": 38.7,
+   "end": 42.42,
+   "text": "You find a faint target by stepping from bright stars you already know."
+  },
+  {
+   "start": 42.42,
+   "end": 44.94,
+   "text": "Start at Orion's Belt, the three stars in a row."
+  },
+  {
+   "start": 44.94,
+   "end": 50.6,
+   "text": "Follow the line of the belt down and to the left, and you reach Sirius, the brightest star in the night sky."
+  },
+  {
+   "start": 50.6,
+   "end": 56.21,
+   "text": "Follow the same line the other way, up and to the right, and you reach Aldebaran, the orange eye of Taurus."
+  },
+  {
+   "start": 56.21,
+   "end": 60.88,
+   "text": "Always confirm the pattern in the finder scope before you look through the main eyepiece."
+  },
+  {
+   "start": 61.6,
+   "end": 62.73,
+   "text": "Third, magnification."
+  },
+  {
+   "start": 62.73,
+   "end": 66.87,
+   "text": "Divide the focal length of the telescope by the focal length of the eyepiece."
+  },
+  {
+   "start": 66.87,
+   "end": 70.26,
+   "text": "Our telescope has a focal length of twelve hundred millimetres."
+  },
+  {
+   "start": 70.26,
+   "end": 73.92,
+   "text": "With the twenty five millimetre eyepiece, that is forty eight times."
+  },
+  {
+   "start": 73.92,
+   "end": 77.64,
+   "text": "With the ten millimetre eyepiece, it is one hundred and twenty times."
+  },
+  {
+   "start": 77.64,
+   "end": 83.34,
+   "text": "Start with the low power eyepiece, because it shows a wider patch of sky and the target is easier to find."
+  },
+  {
+   "start": 83.34,
+   "end": 86.25,
+   "text": "Switch to high power only after the target is centred."
+  },
+  {
+   "start": 87.0,
+   "end": 88.75,
+   "text": "Fourth, three mistakes to avoid."
+  },
+  {
+   "start": 88.75,
+   "end": 91.54,
+   "text": "Never touch the glass of an eyepiece or the mirror."
+  },
+  {
+   "start": 91.54,
+   "end": 94.49,
+   "text": "Fingerprints scatter light, and the coating scratches."
+  },
+  {
+   "start": 94.49,
+   "end": 95.63,
+   "text": "Never force the tube."
+  },
+  {
+   "start": 95.63,
+   "end": 98.04,
+   "text": "If it does not move, a clamp is still tight."
+  },
+  {
+   "start": 98.04,
+   "end": 100.28,
+   "text": "And never point any telescope at the Sun."
+  },
+  {
+   "start": 100.28,
+   "end": 106.13,
+   "text": "Without a certified solar filter over the front of the tube, it can damage your eye for good in an instant."
+  },
+  {
+   "start": 106.83,
+   "end": 108.65,
+   "text": "अब संक्षेप में, हिंदी में।"
+  },
+  {
+   "start": 108.65,
+   "end": 111.37,
+   "text": "डेक पर केवल लाल टॉर्च का इस्तेमाल करें।"
+  },
+  {
+   "start": 111.37,
+   "end": 118.71,
+   "text": "आँखों को अँधेरे की आदत पड़ने में बीस से तीस मिनट लगते हैं, और सफ़ेद रोशनी की एक झलक इसे ख़त्म कर देती है।"
+  },
+  {
+   "start": 118.71,
+   "end": 122.49,
+   "text": "लक्ष्य ढूँढ़ने के लिए पहले कम आवर्धन वाला आईपीस लगाएँ।"
+  },
+  {
+   "start": 122.49,
+   "end": 125.28,
+   "text": "और दूरबीन को कभी भी सूरज की ओर न घुमाएँ।"
+  },
+  {
+   "start": 126.03,
+   "end": 127.2,
+   "text": "That is all for today."
+  },
+  {
+   "start": 127.2,
+   "end": 130.45,
+   "text": "Send your questions to the duty trainer before Thursday noon."
+  },
+  {
+   "start": 130.45,
+   "end": 132.04,
+   "text": "Bring your log book on Friday."
+  },
+  {
+   "start": 132.04,
+   "end": 134.12,
+   "text": "It carries thirty of the hundred marks."
+  },
+  {
+   "start": 134.12,
+   "end": 135.29,
+   "text": "See you at Gate three."
+  }
+ ]
+}

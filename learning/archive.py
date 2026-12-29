@@ -1,0 +1,771 @@
+"""The class archive: recordings and study material a trainer uploads, read into passages.
+
+A passage keeps its place: a page of a document, a slide of a deck, a stretch of a recording.
+A trainee searches the passages, opens the item at that place, and the tutor quotes them the
+way it quotes a lesson. Nothing here talks to a browser. The routes are in learning/archive_routes.py.
+
+A recording gets its words from a captions file, or from the speech service a piece at a time.
+A document's words are its own text. A scanned page has none: the file is kept and opened,
+and it is not searched.
+"""
+from __future__ import annotations
+
+from collections import Counter
+from contextlib import closing
+import html
+import json
+import math
+import os
+from pathlib import Path
+import queue
+import re
+import secrets
+import shutil
+import sqlite3
+import subprocess
+import tempfile
+import threading
+import zipfile
+from xml.etree import ElementTree
+
+from . import ask
+
+RECORDINGS = {"mp4": "video/mp4", "webm": "video/webm", "m4a": "audio/mp4", "mp3": "audio/mpeg", "wav": "audio/wav"}
+DOCUMENTS = {"pdf": "application/pdf",
+             "docx": "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+             "pptx": "application/vnd.openxmlformats-officedocument.presentationml.presentation",
+             "txt": "text/plain; charset=utf-8", "md": "text/plain; charset=utf-8"}
+TYPES = {**RECORDINGS, **DOCUMENTS}
+# A browser shows these in the page. Anything else is handed over as a download.
+INLINE = {"pdf", "mp4", "webm", "m4a", "mp3", "wav"}
+TITLE = 120            # characters in an item's title
+PASSAGE = 800          # characters in one passage of a document
+SPAN = 30              # seconds of a recording in one passage
+PAGES = 1500           # pages, slides or parts read from one document
+TEXT = 4_000_000       # characters read from one item
+CAPTIONS = 2_000_000   # bytes of a captions file
+PIECE = 25             # seconds of sound sent to the speech service at once
+SHORTEST = 10          # a piece is cut at a silence, but not before this many seconds
+READY, KEPT, FAILED, EMPTY, ARRIVING, READING, HEARING = "ready", "kept", "failed", "empty", "arriving", "reading", "hearing"
+# States a trainee can open. A kept item has no words to search: it is opened and nothing more.
+OPEN = (READY, KEPT)
+FIELDS = "id,owner,course,kind,title,ext,bytes,created,session,state,note,size,words,lang"
+
+
+class Refused(ValueError):
+    """An upload or a request the archive will not take. code names the reason for the page."""
+
+    def __init__(self, text, code):
+        super().__init__(text)
+        self.code = code
+
+
+def kind(ext):
+    return "recording" if ext in RECORDINGS else "document"
+
+
+def extension(name):
+    """The file type by its name, or a refusal. The content is checked again once it has arrived."""
+    ext = name.rsplit(".", 1)[-1].lower() if type(name) is str and "." in name else ""
+    if ext not in TYPES:
+        raise Refused("Upload a recording (MP4, WebM, M4A, MP3, WAV) or a document (PDF, DOCX, PPTX, text).", "archive_type")
+    return ext
+
+
+def sniff(path, ext):
+    """True when the file's first bytes are what its name says. A renamed file of another kind is refused."""
+    with open(path, "rb") as f:
+        head = f.read(4096)
+    if ext == "pdf":
+        return head.startswith(b"%PDF-")
+    if ext in ("docx", "pptx"):
+        want = "word/document.xml" if ext == "docx" else "ppt/presentation.xml"
+        try:
+            with zipfile.ZipFile(path) as z:
+                return want in z.namelist()
+        except (zipfile.BadZipFile, OSError):
+            return False
+    if ext in ("mp4", "m4a"):
+        return head[4:8] == b"ftyp"
+    if ext == "webm":
+        return head.startswith(b"\x1a\x45\xdf\xa3")
+    if ext == "mp3":
+        return head.startswith(b"ID3") or len(head) > 1 and head[0] == 0xFF and head[1] & 0xE0 == 0xE0
+    if ext == "wav":
+        return head.startswith(b"RIFF") and head[8:12] == b"WAVE"
+    try:
+        head.decode("utf-8", "ignore" if len(head) == 4096 else "strict")
+    except UnicodeDecodeError:
+        return False
+    return b"\x00" not in head and bool(head.strip())
+
+
+# A typeset "fi" is one character in many PDFs. A reader, and a search, means the two letters.
+JOINED = str.maketrans({"\ufb00": "ff", "\ufb01": "fi", "\ufb02": "fl", "\ufb03": "ffi", "\ufb04": "ffl",
+                        "\ufb05": "st", "\ufb06": "st", "\u00ad": ""})
+
+
+def paragraphs(text):
+    """Text as paragraphs of plain sentences: one space between words, a blank line between paragraphs."""
+    text = text.translate(JOINED)
+    text = "".join(ch for ch in text.replace("\r", "\n") if ch == "\n" or ch.isprintable() or ch in "\t‌‍")
+    return [" ".join(p.split()) for p in re.split(r"\n[ \t]*\n+", text) if p.strip()]
+
+
+def pieces(text, limit=PASSAGE):
+    """A page cut into passages no longer than limit: at paragraph ends where it can, at sentence ends where it must.
+
+    A paragraph break inside a passage stays a line break, so the page reads as it was written.
+    """
+    out, held = [], ""
+    for paragraph in paragraphs(text):
+        chunks, run = [], ""
+        for sentence in re.split(r"(?<=[.!?।:;])\s+", paragraph) if len(paragraph) > limit else [paragraph]:
+            while len(sentence) > limit:
+                cut = sentence.rfind(" ", limit // 2, limit)
+                cut = cut if cut > 0 else limit
+                chunks += [run] if run else []
+                chunks.append(sentence[:cut].strip())
+                run, sentence = "", sentence[cut:].strip()
+            if run and len(run) + 1 + len(sentence) > limit:
+                chunks.append(run)
+                run = ""
+            run = f"{run} {sentence}".strip()
+        chunks += [run] if run else []
+        for chunk in chunks:
+            if held and len(held) + 1 + len(chunk) > limit:
+                out.append(held)
+                held = ""
+            held = f"{held}\n{chunk}" if held else chunk
+    return out + [held] if held else out
+
+
+def reflow(text):
+    """A PDF page's lines put back into paragraphs. The file keeps where each line ends, not why.
+
+    A line well short of the page's width, followed by one that starts like a sentence, ended a
+    paragraph or was a heading. So is a short line with no full stop after a finished sentence.
+    Any other line end is where the text wrapped.
+    """
+    lines = [line.strip() for line in text.translate(JOINED).split("\n")]
+    width = max(map(len, lines), default=0)
+    out = []
+    for line, after in zip(lines, lines[1:] + [""]):
+        out.append(line)
+        if not line or not after:
+            out.append("\n")
+        elif len(line) < .7 * width and (after[0].isupper() or after[0].isdigit() or not after[0].isalnum()):
+            out.append("\n\n")
+        elif line[-1] in ".!?।" and len(after) < .5 * width and after[-1] not in ".!?।,;:":
+            out.append("\n\n")  # a heading after a full line
+        else:
+            out.append(" ")
+    return "".join(out)
+
+
+def tongue(text):
+    """"hi" when most of the letters are Devanagari, otherwise "en"."""
+    letters = [ch for ch in text if ch.isalpha()]
+    return "hi" if letters and sum("\u0900" <= ch <= "\u097f" for ch in letters) * 2 > len(letters) else "en"
+
+
+def _xml(raw):
+    # A declared entity can be made to swell without end. Office files never need one.
+    if b"<!DOCTYPE" in raw or b"<!ENTITY" in raw:
+        raise Refused("That document could not be read.", "archive_unreadable")
+    return ElementTree.fromstring(raw)
+
+
+def _member(z, name, limit=30_000_000):
+    info = z.getinfo(name)
+    if info.file_size > limit:
+        raise Refused("That document is too large to read.", "archive_unreadable")
+    with z.open(info) as f:
+        return f.read(limit + 1)[:limit]
+
+
+def pdf(path):
+    """[(page number, text)] of a PDF. A locked PDF is refused. A scanned page comes back empty."""
+    try:
+        from pypdf import PdfReader
+        from pypdf.errors import PyPdfError
+    except ImportError:
+        raise Refused("PDF reading is not installed on this server.", "archive_pdf_off") from None
+    try:
+        reader = PdfReader(str(path))
+        if reader.is_encrypted and not reader.decrypt(""):
+            raise Refused("That PDF is locked with a password. Upload an unlocked copy.", "archive_locked")
+        out, seen = [], 0
+        for number, page in enumerate(reader.pages, 1):
+            if number > PAGES or seen > TEXT:
+                break
+            text = "\n\n".join(paragraphs(reflow(page.extract_text() or "")))
+            seen += len(text)
+            out.append((number, text))
+        return out
+    except Refused:
+        raise
+    except (PyPdfError, ValueError, KeyError, TypeError, AttributeError, IndexError, RecursionError, OSError):
+        raise Refused("That PDF could not be read.", "archive_unreadable") from None
+
+
+W = "{http://schemas.openxmlformats.org/wordprocessingml/2006/main}"
+A = "{http://schemas.openxmlformats.org/drawingml/2006/main}"
+
+
+def docx(path):
+    """[(part number, text)] of a Word file, which has no fixed pages: a part is about a page of text."""
+    try:
+        with zipfile.ZipFile(path) as z:
+            root = _xml(_member(z, "word/document.xml"))
+    except (zipfile.BadZipFile, KeyError, ElementTree.ParseError, OSError):
+        raise Refused("That document could not be read.", "archive_unreadable") from None
+    lines = ["".join(t.text or "" for t in p.iter(W + "t")) for p in root.iter(W + "p")]
+    out, held = [], []
+    for line in (l.strip() for l in lines):
+        if line:
+            held.append(line)
+        if sum(map(len, held)) > 2400:
+            out.append("\n\n".join(held))
+            held = []
+    if held:
+        out.append("\n\n".join(held))
+    return [(i, text) for i, text in enumerate(out[:PAGES], 1)]
+
+
+def pptx(path):
+    """[(slide number, text)] of a deck, in the order the slides are shown."""
+    try:
+        with zipfile.ZipFile(path) as z:
+            names = sorted((n for n in z.namelist() if re.fullmatch(r"ppt/slides/slide\d+\.xml", n)),
+                           key=lambda n: int(re.search(r"\d+", n.rsplit("/", 1)[1])[0]))
+            order = names
+            try:
+                # The deck's own order, which is not the order of the file names once slides have moved.
+                rels = {r.get("Id"): r.get("Target") for r in _xml(_member(z, "ppt/_rels/presentation.xml.rels"))}
+                shown = [rels.get(s.get("{http://schemas.openxmlformats.org/officeDocument/2006/relationships}id"))
+                         for s in _xml(_member(z, "ppt/presentation.xml")).iter(
+                             "{http://schemas.openxmlformats.org/presentationml/2006/main}sldId")]
+                listed = ["ppt/" + t.lstrip("/").removeprefix("ppt/") for t in shown if t]
+                if listed and set(listed) <= set(names):
+                    order = listed
+            except (KeyError, ElementTree.ParseError):
+                pass
+            out = []
+            for number, name in enumerate(order[:PAGES], 1):
+                slide = _xml(_member(z, name))
+                lines = ["".join(t.text or "" for t in p.iter(A + "t")).strip() for p in slide.iter(A + "p")]
+                out.append((number, "\n\n".join(l for l in lines if l)))
+            return out
+    except (zipfile.BadZipFile, KeyError, ElementTree.ParseError, OSError):
+        raise Refused("That deck could not be read.", "archive_unreadable") from None
+
+
+def plain(path):
+    try:
+        text = Path(path).read_bytes()[:TEXT * 4].decode("utf-8-sig")
+    except UnicodeDecodeError:
+        raise Refused("That text file is not UTF-8.", "archive_unreadable") from None
+    out, held = [], []
+    for p in paragraphs(text):
+        held.append(p)
+        if sum(map(len, held)) > 2400:
+            out.append("\n\n".join(held))
+            held = []
+    if held:
+        out.append("\n\n".join(held))
+    return [(i, t) for i, t in enumerate(out[:PAGES], 1)]
+
+
+READERS = {"pdf": pdf, "docx": docx, "pptx": pptx, "txt": plain, "md": plain}
+STAMP = r"(?:(\d+):)?(\d{1,2}):(\d{2})[.,](\d{1,3})"
+
+
+def _seconds(hours, minutes, seconds, fraction):
+    return int(hours or 0) * 3600 + int(minutes) * 60 + int(seconds) + int(fraction.ljust(3, "0")) / 1000
+
+
+def cues(text):
+    """[(start, end, words)] from a WebVTT or SubRip captions file, in order of time.
+
+    Cue numbers, settings, styles and notes are passed over. Markup inside a line is taken off.
+    """
+    text = text.lstrip("﻿").replace("\r\n", "\n").replace("\r", "\n")
+    out = []
+    for block in re.split(r"\n[ \t]*\n+", text.strip()):
+        lines = block.strip().split("\n")
+        at = next((i for i, line in enumerate(lines[:2]) if "-->" in line), None)
+        if at is None:
+            continue
+        found = re.match(rf"\s*{STAMP}\s*-->\s*{STAMP}", lines[at])
+        if not found:
+            raise Refused("That captions file has a time the archive cannot read.", "archive_captions")
+        start, end = _seconds(*found.groups()[:4]), _seconds(*found.groups()[4:])
+        words = " ".join(html.unescape(re.sub(r"<[^>\n]+>", "", " ".join(lines[at + 1:]))).split())
+        if words and 0 <= start < end:
+            out.append((start, end, words))
+        if len(out) > 40_000:
+            break
+    if not out:
+        raise Refused("That file has no time-coded lines. Use a WebVTT (.vtt) or SubRip (.srt) file.", "archive_captions")
+    return sorted(out)
+
+
+def spans(lines, seconds=SPAN, limit=PASSAGE, pause=.5):
+    """Caption lines joined into passages of about half a minute: [(start, end, words)].
+
+    A passage also ends where the speaker pauses, once it is ten seconds long, so it tends to hold one point.
+    """
+    out, held = [], None
+    for start, end, words in lines:
+        if held and (end - held[0] > seconds or len(held[2]) + 1 + len(words) > limit
+                     or start - held[1] >= pause and held[1] - held[0] >= 10):
+            out.append(tuple(held))
+            held = None
+        held = [start, end, words] if held is None else [held[0], max(held[1], end), held[2] + " " + words]
+    if held:
+        out.append(tuple(held))
+    return out
+
+
+def length(path):
+    """Seconds of sound or picture in a file, or None when it cannot be told."""
+    try:
+        shown = subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", str(path)],
+                               capture_output=True, text=True, timeout=30).stdout.strip()
+        seconds = float(shown)
+        return seconds if math.isfinite(seconds) and seconds > 0 else None
+    except (OSError, ValueError, subprocess.SubprocessError):
+        return None
+
+
+def cuts(path, seconds):
+    """[(start, end)] covering the recording, each short enough for the speech service.
+
+    A cut falls in the middle of a silence when one comes in time, so a word is not split.
+    """
+    quiet = []
+    try:
+        heard = subprocess.run(["ffmpeg", "-v", "info", "-nostdin", "-i", str(path), "-vn", "-af",
+                                "silencedetect=noise=-32dB:d=0.3", "-f", "null", "-"],
+                               capture_output=True, text=True, timeout=max(120, seconds)).stderr
+        starts = [float(x) for x in re.findall(r"silence_start: (-?[\d.]+)", heard)]
+        ends = [float(x) for x in re.findall(r"silence_end: (-?[\d.]+)", heard)]
+        quiet = [(a + b) / 2 for a, b in zip(starts, ends)]
+    except (OSError, ValueError, subprocess.SubprocessError):
+        pass
+    points = [0.0]
+    while seconds - points[-1] > PIECE:
+        low, high = points[-1] + SHORTEST, points[-1] + PIECE
+        points.append(max((q for q in quiet if low <= q <= high), default=high))
+    return [(a, b) for a, b in zip(points, points[1:] + [seconds]) if b - a > .2]
+
+
+def clip(path, start, end, folder):
+    """One piece of the recording's sound as a small mono MP3."""
+    out = Path(folder) / "piece.mp3"
+    subprocess.run(["ffmpeg", "-v", "error", "-nostdin", "-y", "-ss", f"{start:.3f}", "-t", f"{end - start:.3f}", "-i", str(path),
+                    "-vn", "-ac", "1", "-ar", "16000", "-b:a", "32k", str(out)], capture_output=True, check=True, timeout=120)
+    return out.read_bytes()
+
+
+# Plurals the rules below get wrong, in words these courses use.
+IRREGULAR = {"lens": "lens", "lenses": "lens", "axes": "axis", "matrices": "matrix", "indices": "index",
+             "formulae": "formula", "vertices": "vertex", "radii": "radius", "foci": "focus", "criteria": "criterion"}
+
+
+def stem(w):
+    """An English word without its ending, so "gates", "gate" and "gated" are one word to the search."""
+    if w in IRREGULAR:
+        w = IRREGULAR[w]
+    elif len(w) > 4 and w.endswith(("ies", "ied")):
+        w = w[:-3] + "y"
+    elif len(w) > 5 and w.endswith("ing") or len(w) > 3 and w.endswith("ed"):
+        w = w[:-3] if w.endswith("ing") else w[:-2]
+        if len(w) > 2 and w[-1] == w[-2] and w[-1] not in "lsz":
+            w = w[:-1]  # stopped, running
+    elif len(w) > 4 and w.endswith(("sses", "shes", "ches", "xes", "zes")):
+        w = w[:-2]
+    elif len(w) > 3 and w.endswith("s") and not w.endswith(("ss", "us", "is")):
+        w = w[:-1]
+    if len(w) > 2 and w.endswith("e") or len(w) > 4 and w.endswith("y"):
+        w = w[:-1]
+    return w
+
+
+def terms(text):
+    """The words a passage is found by: subject words without their English endings, and numbers."""
+    out = []
+    for w in re.findall(r"(?:[^\W_]|[\u0900-\u0963\u0966-\u097f])+", ask.flat(text)):
+        if w in ask.COMMON or len(w) < 2 and not w.isdigit():
+            continue
+        out.append(stem(w) if w.isascii() and w.isalpha() else w)
+    return out
+
+
+def rank(query, passages, k):
+    """Indexes of the passages that best match the query, best first, with scores. BM25 over terms()."""
+    asked = set(terms(query))
+    if not asked or not passages:
+        return []
+    count = len(passages)
+    average = sum(sum(p.values()) for p in passages) / count or 1
+    spread = Counter(t for p in passages for t in asked if t in p)
+    weight = {t: math.log(1 + (count - n + .5) / (n + .5)) for t, n in spread.items()}
+    scored = []
+    for i, p in enumerate(passages):
+        norm = 1.2 * (.25 + .75 * sum(p.values()) / average)
+        score = sum(weight[t] * p[t] * 2.2 / (p[t] + norm) for t in asked if t in p)
+        # A passage that shares one common word with a long question is not a match.
+        if score > 0 and (len(asked & set(p)) >= min(2, len(asked))):
+            scored.append((score, -i))
+    return [(-i, score) for score, i in sorted(scored, reverse=True)[:k]]
+
+
+class Store:
+    """The archive's rows, files and passages. One per server, used from request threads and one worker."""
+
+    def __init__(self, database, folder, *, file_mb=200, total_mb=2000, minutes=0, price=0.0):
+        self.database, self.folder = database, Path(folder)
+        self.file_bytes, self.total_bytes = int(file_mb * 1_000_000), int(total_mb * 1_000_000)
+        # Seconds of sound this process may still send to the speech service, and its price a minute.
+        self.sound, self.price = minutes * 60.0, price
+        self._lock = threading.Lock()
+        self._terms = {}
+        self._jobs = queue.Queue()
+        self._worker = None
+        self.run("CREATE TABLE IF NOT EXISTS archive (id TEXT PRIMARY KEY, owner TEXT NOT NULL, course TEXT NOT NULL, "
+                 "kind TEXT NOT NULL, title TEXT NOT NULL, ext TEXT NOT NULL, bytes INTEGER NOT NULL, created REAL NOT NULL, "
+                 "session TEXT, state TEXT NOT NULL, note TEXT NOT NULL, size REAL, words TEXT NOT NULL, lang TEXT NOT NULL)")
+        self.run("CREATE TABLE IF NOT EXISTS archive_parts (item TEXT NOT NULL, n INTEGER NOT NULL, place REAL NOT NULL, "
+                 "upto REAL NOT NULL, text TEXT NOT NULL, PRIMARY KEY(item,n)) WITHOUT ROWID")
+        # A stopped server leaves work half done. Hearing costs money, so the trainer starts it again
+        # and it carries on from the last piece saved. Reading costs nothing and is queued again.
+        self.run("UPDATE archive SET state=?, note=? WHERE state=?", (FAILED, "archive_interrupted", HEARING))
+        for (lost,) in self.run("SELECT id FROM archive WHERE state IN (?,?)", (EMPTY, ARRIVING)):
+            self.remove(lost)
+        for (waiting,) in self.run("SELECT id FROM archive WHERE state=?", (READING,)):
+            self._queue(self.read, waiting)
+
+    def run(self, sql, args=(), *, many=False):
+        with closing(sqlite3.connect(self.database, timeout=10)) as db, db:
+            return (db.executemany if many else db.execute)(sql, args).fetchall()
+
+    # Rows
+
+    def _row(self, row):
+        item = dict(zip(FIELDS.split(","), row))
+        item["kind"] = kind(item["ext"])
+        return item
+
+    def items(self, owner, courses=None, states=None):
+        rows = [self._row(r) for r in self.run(f"SELECT {FIELDS} FROM archive WHERE owner=? ORDER BY created DESC, id", (owner,))]
+        return [r for r in rows if (courses is None or r["course"] in courses) and (states is None or r["state"] in states)]
+
+    def item(self, owner, key):
+        if type(key) is not str or not re.fullmatch(r"[a-f0-9]{16}", key):
+            return None
+        rows = self.run(f"SELECT {FIELDS} FROM archive WHERE id=? AND owner=?", (key, owner))
+        return self._row(rows[0]) if rows else None
+
+    def used(self):
+        return self.run("SELECT COALESCE(SUM(bytes),0) FROM archive")[0][0]
+
+    def path(self, item):
+        return self.folder / item["id"] / ("original." + item["ext"])
+
+    def parts(self, key):
+        return [dict(n=n, place=place, upto=upto, text=text) for n, place, upto, text in
+                self.run("SELECT n,place,upto,text FROM archive_parts WHERE item=? ORDER BY n", (key,))]
+
+    def _set(self, key, **changes):
+        names = ",".join(f"{k}=?" for k in changes)
+        self.run(f"UPDATE archive SET {names} WHERE id=?", (*changes.values(), key))
+        self._terms.pop(key, None)
+
+    def _keep(self, key, rows):
+        """Replaces an item's passages in one transaction: [(place, upto, text)]."""
+        with closing(sqlite3.connect(self.database, timeout=10)) as db, db:
+            db.execute("DELETE FROM archive_parts WHERE item=?", (key,))
+            db.executemany("INSERT INTO archive_parts (item,n,place,upto,text) VALUES (?,?,?,?,?)",
+                           [(key, n, place, upto, text[:PASSAGE * 2]) for n, (place, upto, text) in enumerate(rows)])
+        self._terms.pop(key, None)
+
+    # Taking a file
+
+    def add(self, owner, course, title, name, size, session, now):
+        """A row for a file about to arrive. The declared size is checked now and the real size as it arrives."""
+        ext = extension(name)
+        title = " ".join(title.split()) if type(title) is str else ""
+        if not 0 < len(title) <= TITLE or not all(ch.isprintable() for ch in title):
+            raise Refused("Give the item a title.", "archive_title")
+        self._room(size)
+        key = secrets.token_hex(8)
+        self.run(f"INSERT INTO archive ({FIELDS}) VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?)",
+                 (key, owner, course, kind(ext), title, ext, 0, now, session, EMPTY, "", None, "", ""))
+        return key
+
+    def _room(self, size):
+        if type(size) is not int or size <= 0:
+            raise Refused("That file is empty.", "archive_empty")
+        if size > self.file_bytes:
+            raise Refused(f"One file can be {self.file_bytes // 1_000_000} MB at most.", "archive_large")
+        if self.used() + size > self.total_bytes:
+            raise Refused("The archive is full. Remove an item first.", "archive_full")
+
+    def take(self, item, stream):
+        """Writes an uploaded file beside its row, checks it is what its name says, and queues the reading.
+
+        One upload per item: a second one for the same row is refused and changes nothing. An upload
+        that fails takes its row with it, so the trainer starts again from the form.
+        """
+        key = item["id"]
+        with closing(sqlite3.connect(self.database, timeout=10)) as db, db:
+            claimed = db.execute("UPDATE archive SET state=? WHERE id=? AND state=?", (ARRIVING, key, EMPTY)).rowcount
+        if not claimed:
+            raise Refused("This item already has its file.", "archive_state")
+        folder = self.folder / key
+        try:
+            folder.mkdir(parents=True, exist_ok=True, mode=0o700)
+            dest, room, size = self.path(item), min(self.file_bytes, self.total_bytes - self.used()), 0
+            with open(dest, "wb") as f:
+                while chunk := stream.read(262144):
+                    size += len(chunk)
+                    if size > room:
+                        raise Refused(f"One file can be {self.file_bytes // 1_000_000} MB at most, and the archive "
+                                      f"holds {self.total_bytes // 1_000_000} MB in all.", "archive_large")
+                    f.write(chunk)
+            if not size:
+                raise Refused("That file is empty.", "archive_empty")
+            if not sniff(dest, item["ext"]):
+                raise Refused("That file is not what its name says. Upload the original file.", "archive_type")
+        except BaseException:
+            self.remove(key)
+            raise
+        self._set(key, bytes=size, state=READING, note="")
+        self._queue(self.read, key)
+
+    def sweep(self, now):
+        """Drops rows whose file never came: the trainer closed the page between the form and the upload."""
+        for (lost,) in self.run("SELECT id FROM archive WHERE state=? AND created<?", (EMPTY, now - 3600)):
+            self.remove(lost)
+
+    def reread(self, key):
+        self._set(key, state=READING, note="")
+        self._queue(self.read, key)
+
+    def material(self, owner, sessions):
+        """Each class's items a trainee can open: {class id: [dict(id, kind, title, course)]}, recordings first."""
+        out = {}
+        for item in reversed(self.items(owner, None, OPEN)):
+            if item["session"] in sessions:
+                out.setdefault(item["session"], []).append(
+                    dict(id=item["id"], kind=item["kind"], title=item["title"], course=item["course"]))
+        return {sid: sorted(items, key=lambda i: i["kind"] != "recording") for sid, items in out.items()}
+
+    def remove(self, key):
+        self.run("DELETE FROM archive_parts WHERE item=?", (key,))
+        self.run("DELETE FROM archive WHERE id=?", (key,))
+        self._terms.pop(key, None)
+        shutil.rmtree(self.folder / key, ignore_errors=True)
+
+    def edit(self, key, **changes):
+        self._set(key, **changes)
+
+    # Reading
+
+    def _queue(self, work, *args):
+        with self._lock:
+            self._jobs.put((work, args))
+            if self._worker is None or not self._worker.is_alive():
+                self._worker = threading.Thread(target=self._work, daemon=True)
+                self._worker.start()
+
+    def _work(self):
+        while True:
+            try:
+                work, args = self._jobs.get(timeout=.5)
+            except queue.Empty:
+                with self._lock:
+                    if self._jobs.empty():
+                        self._worker = None
+                        return
+                continue
+            try:
+                work(*args)
+            except Exception as err:  # the worker outlives any one item
+                key = args[0]
+                self._set(key, state=FAILED, note=getattr(err, "code", "archive_unreadable"))
+            finally:
+                self._jobs.task_done()
+
+    def wait(self):
+        """Returns when the queued reading and hearing is done. For tests and scripts."""
+        self._jobs.join()
+
+    def _one(self, key):
+        rows = self.run(f"SELECT {FIELDS} FROM archive WHERE id=?", (key,))
+        return self._row(rows[0]) if rows else None
+
+    def read(self, key):
+        """A document's text into passages. A recording's length, and its saved captions if it has them."""
+        item = self._one(key)
+        if not item:
+            return
+        path = self.path(item)
+        if item["kind"] == "recording":
+            seconds = length(path)
+            if not seconds:
+                raise Refused("That recording could not be read.", "archive_unreadable")
+            self.run("UPDATE archive SET size=? WHERE id=?", (seconds, key))
+            # Captions may have arrived while this waited its turn. Without them it is played and not searched.
+            self.run("UPDATE archive SET state=?, note='' WHERE id=? AND state=?", (KEPT, key, READING))
+            return
+        pages = READERS[item["ext"]](path)
+        rows = [(float(number), float(number), text) for number, page in pages for text in pieces(page)]
+        self._keep(key, rows)
+        self._set(key, size=float(len(pages)), state=READY if rows else KEPT, note="" if rows else "archive_no_text",
+                  words="text" if rows else "", lang=tongue(" ".join(r[2] for r in rows[:60])))
+
+    def caption(self, item, raw):
+        """Gives a recording its words from a captions file. The lines are kept to show under the picture."""
+        if (item["kind"] != "recording" or item["state"] not in (READING, KEPT, READY, FAILED)
+                or item["state"] == FAILED and not item["size"]):
+            raise Refused("Captions go with a recording that has uploaded.", "archive_state")
+        if len(raw) > CAPTIONS:
+            raise Refused("That captions file is too large.", "archive_captions")
+        try:
+            lines = cues(raw.decode("utf-8-sig"))
+        except UnicodeDecodeError:
+            raise Refused("That captions file is not UTF-8.", "archive_captions") from None
+        if item["size"] and lines[-1][0] > item["size"] + 5:
+            raise Refused("Those captions run longer than the recording. Check they belong to it.", "archive_captions")
+        (self.folder / item["id"] / "cues.json").write_text(json.dumps(lines, ensure_ascii=False))
+        self._words(item["id"], lines, "captions")
+
+    def track(self, item):
+        """The recording's own caption lines as a WebVTT file, or None when it was not given any."""
+        if item["words"] != "captions":
+            return None
+        try:
+            lines = json.loads((self.folder / item["id"] / "cues.json").read_text())
+        except (OSError, ValueError):
+            return None
+        stamp = lambda t: f"{int(t) // 3600:02d}:{int(t) % 3600 // 60:02d}:{t % 60:06.3f}"
+        return "WEBVTT\n\n" + "\n\n".join(
+            f"{stamp(a)} --> {stamp(b)}\n{words.replace('-->', '->')}" for a, b, words in lines) + "\n"
+
+    def _words(self, key, lines, source, lang=None):
+        rows = spans(lines)
+        self._keep(key, rows)
+        text = " ".join(r[2] for r in rows[:60])
+        self._set(key, state=READY, note="", words=source,
+                  lang=lang or ("hi" if tongue(text) == "hi" or ask.roman_hindi(text) else "en"))
+
+    # Hearing
+
+    def unheard(self, item):
+        """Seconds of a recording the speech service has not yet put into words."""
+        done = sum(b - a for a, b, _ in self._progress(item["id"]).get("done", []))
+        return max(0.0, (item["size"] or 0) - done)
+
+    def cost(self, item):
+        """(minutes, rupees) to transcribe what is left of a recording, or None when its length is unknown."""
+        if not item["size"]:
+            return None
+        minutes = self.unheard(item) / 60
+        return round(minutes, 1), round(minutes * self.price, 2)
+
+    def _progress(self, key):
+        try:
+            return json.loads((self.folder / key / "heard.json").read_text())
+        except (OSError, ValueError):
+            return {}
+
+    def transcribe(self, item, engine):
+        """Queues a recording to be put into words by the speech service."""
+        if item["kind"] != "recording" or item["state"] not in (KEPT, FAILED) or not item["size"] or engine is None:
+            raise Refused("This item cannot be transcribed.", "archive_state")
+        seconds = self.unheard(item)
+        with self._lock:
+            if seconds > self.sound:
+                raise Refused("This server's transcription allowance does not cover that recording.", "archive_allowance")
+            self.sound -= seconds
+        self._set(item["id"], state=HEARING, note="0")
+        self._queue(self.hear, item["id"], engine)
+
+    def hear(self, key, engine):
+        """Sends the recording's sound a piece at a time. What is heard is saved after every piece,
+        so a failure costs one piece and a second try starts where the first stopped."""
+        item = self._one(key)
+        if not item:
+            return
+        path, saved = self.path(item), self.folder / key / "heard.json"
+        progress = self._progress(key)
+        if progress.get("bytes") != item["bytes"] or "cuts" not in progress:
+            progress = dict(bytes=item["bytes"], cuts=cuts(path, item["size"]), done=[], langs=[])
+        done = {round(a, 3) for a, _, _ in progress["done"]}
+        try:
+            with tempfile.TemporaryDirectory(dir=self.folder / key) as folder:
+                for number, (start, end) in enumerate(progress["cuts"]):
+                    if round(start, 3) in done:
+                        continue
+                    if not self._one(key):
+                        self._refund(progress)
+                        return  # removed while it was being heard
+                    words, lang = engine.hear(clip(path, start, end, folder), "audio/mpeg")
+                    progress["done"].append([start, end, " ".join(words.split())])
+                    progress["langs"].append(lang)
+                    saved.write_text(json.dumps(progress, ensure_ascii=False))
+                    self._set(key, note=str(int(100 * (number + 1) / len(progress["cuts"]))))
+        except Exception as err:  # the service, the sound tools or the disk
+            self._refund(progress)
+            reason = getattr(err, "reason", None)
+            self._set(key, state=FAILED, note="archive_" + reason if reason in ("limit", "busy", "down") else "archive_sound")
+            return
+        lines = sorted((a, b, w) for a, b, w in progress["done"] if w)
+        if not lines:
+            self._set(key, state=KEPT, note="archive_no_speech")
+            return
+        common = Counter(l for l in progress["langs"] if l).most_common(1)
+        self._words(key, lines, "speech", common[0][0] if common else None)
+
+    def _refund(self, progress):
+        """Gives back the allowance for the pieces that were not sent."""
+        left = sum(b - a for a, b in progress["cuts"]) - sum(b - a for a, b, _ in progress["done"])
+        with self._lock:
+            self.sound += max(0.0, left)
+
+    # Finding
+
+    def _counted(self, key):
+        if key not in self._terms:
+            self._terms[key] = [Counter(terms(p["text"])) for p in self.parts(key)]
+        return self._terms[key]
+
+    def find(self, owner, courses, query, extra="", k=8, only=None):
+        """The passages that best match, best first: [dict(item, n, place, upto, text, score)].
+
+        extra holds other spellings of the query, such as Roman Hindi read as English.
+        """
+        items = [i for i in self.items(owner, courses, (READY,)) if only is None or i["id"] == only]
+        pool, counted = [], []
+        for item in items:
+            parts = self.parts(item["id"])
+            pool += [(item, p) for p in parts]
+            counted += self._counted(item["id"])
+        if len(counted) != len(pool):
+            # A passage table changed between the two reads. Count again from what was read.
+            counted = [Counter(terms(p["text"])) for _, p in pool]
+        asked = set(terms(f"{query} {extra}"))
+        return [dict(item=pool[i][0], **pool[i][1], score=score, terms=sorted(asked & set(counted[i])))
+                for i, score in rank(f"{query} {extra}", counted, k)]
+
+    def around(self, item, place, reach=1):
+        """The passages at a place and beside it: the page being read, or the minute being played."""
+        parts = self.parts(item["id"])
+        at = [i for i, p in enumerate(parts) if p["place"] <= place <= p["upto"]] or \
+             [i for i, p in enumerate(parts) if p["place"] <= place][-1:]
+        if not at:
+            return parts[:reach + 1]
+        return parts[max(0, at[0] - reach):at[-1] + reach + 1]

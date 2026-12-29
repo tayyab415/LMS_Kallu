@@ -49,7 +49,7 @@ class Live(unittest.TestCase):
         state = self.c.get("/api/state").json
         self.assertEqual(3, len(state["sessions"]))
         self.assertEqual({"id", "title", "course", "start", "minutes", "provider", "joinUrl", "simulated",
-                          "recordingLesson", "ended"}, set(state["sessions"][0]))
+                          "recordingLesson", "material", "ended"}, set(state["sessions"][0]))
         self.assertEqual(4, len(self.post("persona", id="ravi")["sessions"]))
         self.post("teacher/sessions/nope/recording", 400, lesson="contours")
         self.post(f"teacher/sessions/{s['id']}/recording", 400, lesson="not-a-lesson")

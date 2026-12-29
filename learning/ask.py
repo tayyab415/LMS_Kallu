@@ -108,6 +108,11 @@ PICTURES = {
            "If it shows working, check it line by line against the course and name the first line that "
            "goes wrong. If it has nothing to do with the course, set relation to \"outside\".",
 }
+# Added only when the class archive gave sections for this question.
+ARCHIVE = ("- Some sections come from the class archive: a page of a document the trainer uploaded (its words "
+           "follow \"Text:\"), or a stretch of a class recording. They are course material like any lesson. "
+           "A part that rests on one has the course basis, that section's number and a quote copied from it.")
+HEADS = {"document": "Document", "recording": "Class recording"}
 SPEECH = {"type": "object", "additionalProperties": False, "required": ["spoken"],
           "properties": {"spoken": {"type": "string"}}}
 ALOUD = """Rewrite the text so that it can be read aloud by a voice. Keep the same content, the same order
@@ -139,6 +144,15 @@ def source(n, lesson, name, topic, title, start, end, *body):
     """One quotable stretch of the course: a lesson's section, or a passage of a long lecture's captions."""
     return dict(n=n, lesson=lesson, name=name, topic=topic, title=title, start=start, end=end,
                 body=[b.strip() for b in body if b and b.strip()])
+
+
+def passage(n, item, name, part, label, place, upto, text, kind):
+    """One quotable passage of the class archive: a page of a document, or a stretch of a class recording.
+
+    kind is "document" or "recording". label is the place as the learner reads it: "Page 4", "Slide 3".
+    """
+    return dict(n=n, lesson="archive:" + item, name=name, topic=part, title=label, start=place, end=upto,
+                body=[text.strip()], kind=kind, item=item)
 
 
 def flat(text):
@@ -307,8 +321,10 @@ def nearest(question, sources, here, extra=""):
     """At most SOURCES sections for one question: the open lesson's own, then the best matches."""
     if len(sources) <= SOURCES:
         return sources
-    own = [s for s in sources if s["lesson"] == here][:SOURCES]
-    rest = [s for s in sources if s["lesson"] != here]
+    # Archive passages were already chosen for this question by the archive's own search.
+    held = lambda s: s["lesson"] == here or "kind" in s
+    own = [s for s in sources if held(s)][:SOURCES]
+    rest = [s for s in sources if not held(s)]
     close = [s for s, _ in match(question + " " + extra, rest, limit=SOURCES - len(own))]
     chosen = {s["n"] for s in own + close}
     return [s for s in sources if s["n"] in chosen]
@@ -320,8 +336,14 @@ def prompt(course, sources, question, place=""):
     for s in sources:
         if s["lesson"] != lesson:
             lesson = s["lesson"]
-            listed.append(f"\nLesson: {s['name']}")
+            listed.append(f"\n{HEADS.get(s.get('kind'), 'Lesson')}: {s['name']}")
         said, *shown = s["body"]
+        if s.get("kind") == "document":
+            listed.append(f"[{s['n']}] {s['title']}\nText: {said}")
+            continue
+        if s.get("kind") == "recording":
+            listed.append(f"[{s['n']}] {clock(s['start'])} to {clock(s['end'])}\nSaid: {said}")
+            continue
         listed.append(f"[{s['n']}] {s['title']} ({clock(s['start'])} to {clock(s['end'])})\nSaid: {said}"
                       + "".join(f"\nShown: {v}" for v in shown))
     return (f"Course: {course}\n{place}\n\nCourse material, by lesson and section:\n" + "\n".join(listed)
@@ -406,7 +428,8 @@ def reply(engine, course, sources, question, *, here=None, place="", before=(), 
     nothing = lambda why: dict(mode="none", why=why, language="", parts=[], check="", sources=[])
     if engine is not None:
         given = nearest(question, sources, here, extra)
-        task = RULES.replace("{beyond}", BEYOND[bool(beyond)]) + ("\n" + PICTURES[kind] if image else "")
+        task = (RULES.replace("{beyond}", BEYOND[bool(beyond)]) + ("\n" + PICTURES[kind] if image else "")
+                + ("\n" + ARCHIVE if any("kind" in s for s in given) else ""))
         content = prompt(course, given, question, place)
         if image:
             content = [{"type": "text", "text": content},

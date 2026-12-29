@@ -52,6 +52,7 @@ class Sarvam:
     HOST = "https://api.sarvam.ai"
     CHAT, HEAR, SAY = "gemma4", "saaras:v4", "bulbul:v4-flash"
     VOICES = {"en": ("en-IN", "simran_en_narration"), "hi": ("hi-IN", "roopa_hi_narration")}
+    HEAR_PRICE = 0.49  # rupees for a minute of speech put into words: sarvam.ai/api-pricing, read 29 Dec 2026
     REPLY = 2_000_000  # bytes read from one reply: a spoken answer is the largest
     SENT = 1_500_000   # bytes in one request: a question with a picture is the largest
 
