@@ -845,6 +845,7 @@ class Page(unittest.TestCase):
         # Everything that comes from the server, the model or the learner goes through escape().
         for raw in re.findall(r"\$\{((?:turn|r|s|p|q|heard|err|attached)\b[^}]*)\}", source):
             self.assertTrue(raw.startswith(("r.mode", "r.parts", "r.check ?", "r.hinted.length", "r.voice ?", "s.image ?", "s.here ?", "s.start",
+                                            "s.kind === 'recording' ? ' · '+range(s)",
                                             "s.topic", "p.basis", "turn.reply ?", "turn.picture?.thumb ?", "attached.thumb ?")), raw)
         self.assertNotIn("eval(", source)
 

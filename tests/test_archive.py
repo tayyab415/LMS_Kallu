@@ -402,6 +402,27 @@ class Shelf(unittest.TestCase):
         self.assertEqual(archive.cues(CAPTIONS.read_text()), archive.cues(track))
 
     @unittest.skipUnless(TOOLS, "needs ffmpeg and ffprobe")
+    def test_captions_that_come_before_the_recording_is_read_give_it_its_length(self):
+        gate, read = threading.Event(), self.store.read
+        self.store.read = lambda key: (gate.wait(10), read(key))
+        self.addCleanup(gate.set)
+        key = self.store.add("owner", "sky", "A class", "class.mp4", FILM.stat().st_size, None, 100.0)
+        self.store.take(self.store.item("owner", key), io.BytesIO(FILM.read_bytes()))
+        waiting = self.store.item("owner", key)
+        self.assertEqual((archive.READING, None), (waiting["state"], waiting["size"]))
+        with self.assertRaises(Refused) as refused:
+            self.store.caption(waiting, b"WEBVTT\n\n00:05:00.000 --> 00:05:05.000\nLong after the end")
+        self.assertEqual("archive_captions", refused.exception.code)
+        self.store.caption(waiting, CAPTIONS.read_bytes())
+        listed = self.store.item("owner", key)
+        self.assertEqual(archive.READY, listed["state"])
+        self.assertAlmostEqual(136.07, listed["size"], places=1)
+        gate.set()
+        self.store.wait()
+        after = self.store.item("owner", key)
+        self.assertEqual((archive.READY, "captions", listed["size"]), (after["state"], after["words"], after["size"]))
+
+    @unittest.skipUnless(TOOLS, "needs ffmpeg and ffprobe")
     def test_captions_must_belong_to_a_recording(self):
         film = self.put("tone.wav", sound(8))
         for raw, why in ((b"WEBVTT\n\n00:01:00.000 --> 00:01:05.000\nLong after the end", "longer"),

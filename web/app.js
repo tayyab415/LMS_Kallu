@@ -2,6 +2,7 @@ import { $, $$, api, busy, chip, dismiss, duration, escape as e, findLesson,
   icon, modal, modalTitle, option, owner, showing, toast } from './shared.js'
 import { courseView, interestChoices, joinDialog, library, navbar, profile, today } from './views.js'
 import { mountPlayer } from './player.js'
+import { mountArchiveItem, mountArchiveList } from './archive.js'
 import { openReview } from './review.js'
 import { openSearch } from './discovery.js'
 import { setLang, t, tn } from './i18n.js'
@@ -91,7 +92,8 @@ async function render() {
   showing(state.shown)
   $('.skip').textContent = t('app.skip')
   let [page,id,section] = location.hash.slice(1).split('/')
-  const titles = {today:t('nav.dashboard'),courses:t('nav.courses'),explore:t('nav.explore'),profile:t('profile.title')}
+  const titles = {today:t('nav.dashboard'),courses:t('nav.courses'),explore:t('nav.explore'),profile:t('profile.title'),
+    archive:t('archive.title')}
   if (page==='course' && course(id)) titles.course=course(id).title
   if (page==='watch') {
     const c = owner(state,id)
@@ -111,6 +113,8 @@ async function render() {
       player=mountPlayer(main,state,id,autoplay,updated=>{state=updated},
         /^\d+$/.test(section)?Number(section):null,start)
       break
+    // An archive page keeps a search or a recording going, so it is taken down like a player.
+    case 'archive': player=id?mountArchiveItem(main,state,id,section??null):mountArchiveList(main,state); break
     default: main.innerHTML=today(state)
   }
   window.scrollTo(0,0)

@@ -638,8 +638,12 @@ class Store:
             lines = cues(raw.decode("utf-8-sig"))
         except UnicodeDecodeError:
             raise Refused("That captions file is not UTF-8.", "archive_captions") from None
-        if item["size"] and lines[-1][0] > item["size"] + 5:
+        # Captions can arrive before the recording has had its turn to be read, so its length is measured here too.
+        seconds = item["size"] or length(self.path(item))
+        if seconds and lines[-1][0] > seconds + 5:
             raise Refused("Those captions run longer than the recording. Check they belong to it.", "archive_captions")
+        if seconds and not item["size"]:
+            self.run("UPDATE archive SET size=? WHERE id=?", (seconds, item["id"]))
         (self.folder / item["id"] / "cues.json").write_text(json.dumps(lines, ensure_ascii=False))
         self._words(item["id"], lines, "captions")
 
