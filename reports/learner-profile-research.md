@@ -24,8 +24,9 @@ What the behaviour signals are worth, measured as the same model with and withou
 
 | Signal | Gain | Reading |
 |---|---|---|
-| Answer time, hints and retries on earlier answers | +.0085 AUC [+.0080, +.0090] over right and wrong alone; 3,301 more correct calls of 551,527 | Real and small |
-| When each question was shown (gaps, sittings) | +.0026 [+.0023, +.0029] | Real and small |
+| When each question was shown (gaps, sittings) | +.0026 AUC [+.0023, +.0029] over right and wrong alone; 1,128 more correct calls of 551,527 | Real and small |
+| Answer time, hints and retries on earlier answers | +.0059 [+.0055, +.0064] over the model that already has the clock; 2,173 more correct calls | Real and small |
+| Both together | +.0085 [+.0080, +.0090] over right and wrong alone; 3,301 more correct calls | Real and small |
 | Pause, seek, stop and repeat-viewing counts | +0.05 points [+0.01, +0.08] on a learner's own log; -0.01 [-0.04, +0.02] once course context is in | Nothing measurable |
 | The same actions with their order and timing, read by a sequence model | +0.05 points [+0.004, +0.09]; among the 33,921 enrolments with 10 or more video events, +0.05 [-0.01, +0.10] | Barely measurable, and no larger than the counts |
 | That video was watched at all | +0.33 points [+0.25, +0.41] | Small |
@@ -194,8 +195,9 @@ Holds, as research results (the model is tested, not shipped):
   predicted whether the next answer would be right with an AUC of .79. The best method in the
   paper that set the benchmark scores .77. We reran that method on the same students: the gap is
   2.3 points, with a 95% interval of 2.2 to 2.4."
-- "Reading how a learner answered (time taken, hints, retries) improved the prediction over right
-  and wrong alone: 3,301 more correct calls in 551,527."
+- "Reading how a learner answered (time taken, hints, retries) improved the prediction over a
+  model that already knew what they got right and when: 2,173 more correct calls in 551,527."
+  With the timing of each question counted as well, the gain over right and wrong alone is 3,301.
 - "On a public dropout benchmark of 67,699 enrolments, our model of learner activity scored 89.1%
   AUC, against 86.7% published with the benchmark. It uses each learner's own clicks and nothing
   about who they are."
