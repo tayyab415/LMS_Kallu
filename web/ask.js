@@ -15,7 +15,7 @@ let followed = null
 
 // ctx: {id, lesson, course, external, signal, state, video, speaker, pausedAt(), at(), open()}
 // A tool beside the box: an icon, named for a screen reader and on hover.
-const tool = (name, glyph, label, toggles = false) => `<button type="button" class="tool" data-${name} aria-label="${label}" title="${label}"
+const tool = (name, glyph, label, toggles = false) => `<button type="button" class="ask-tool" data-${name} aria-label="${label}" title="${label}"
   ${toggles ? 'aria-pressed="false"' : ''}>${icon(glyph, 20)}</button>`
 
 export function mountAsk(pane, ctx) {
@@ -86,13 +86,13 @@ export function mountAsk(pane, ctx) {
     const tongue = r.lang === 'hi' ? 'hi' : r.lang === 'hi-Latn' ? 'hi-Latn' : 'en'
     return `${r.mode === 'ai'
         ? `<div class="ask-text" lang="${tongue}">${r.parts.map(p => p.basis === 'course'
-            ? `<p>${e(p.text)} <sup class="cite"><span class="visually-hidden">${t('ask.sourceN', {n:number(p.n)})}</span><span aria-hidden="true">${number(p.n)}</span></sup></p>`
-            : `<div class="beyond"><span class="chip">${t('ask.beyond')}</span><p>${e(p.text)}</p></div>`).join('')}
+            ? `<p>${e(p.text)} <sup class="ask-cite"><span class="visually-hidden">${t('ask.sourceN', {n:number(p.n)})}</span><span aria-hidden="true">${number(p.n)}</span></sup></p>`
+            : `<div class="ask-beyond"><span class="chip">${t('ask.beyond')}</span><p>${e(p.text)}</p></div>`).join('')}
           ${r.check ? `<div class="ask-check"><span class="ask-who">${t('ask.check')}</span><p>${e(r.check)}</p></div>` : ''}</div>`
         : `<p class="helper">${t(able.ai ? 'ask.matchUnchecked' : 'ask.match')}</p>`}
       ${sources.length ? `<details class="ask-sources" open><summary>${t('ask.sources')}</summary><ol>${sources.map(s => `<li>
         <div class="ask-source">${s.image ? `<img class="still" src="${e(s.image)}" width="1152" height="648" alt="${e(s.visual)}" loading="lazy">` : ''}
-          <p><b><span class="cite" aria-hidden="true">${number(s.n)}</span>${e(s.title)}</b>
+          <p><b><span class="ask-cite" aria-hidden="true">${number(s.n)}</span>${e(s.title)}</b>
             <span class="ask-where">${s.here ? '' : e(s.name)+' · '}${range(s)}</span></p></div>
         ${quotes(s.n).map(q => `<blockquote>${e(q)}</blockquote>`).join('')}
         ${replayLink(s)}</li>`).join('')}</ol></details>` : ''}
@@ -130,7 +130,7 @@ export function mountAsk(pane, ctx) {
     node.dataset.for = mark
     node.innerHTML = `<p class="helper">${t('ask.try')}</p>
       ${['ask.starter.key','ask.starter.example','ask.starter.mistake','ask.starter.test'].map(name =>
-        `<button type="button" class="starter" data-ask-starter>${e(t(name, {title:section.title}))}</button>`).join('')}`
+        `<button type="button" class="ask-starter" data-ask-starter>${e(t(name, {title:section.title}))}</button>`).join('')}`
   }
 
   async function send(question, picture) {

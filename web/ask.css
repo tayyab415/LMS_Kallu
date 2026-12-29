@@ -18,13 +18,13 @@
 .ask-none{font-size:var(--fs-read);line-height:var(--lh-read)}
 
 /* The number that ties a paragraph to the section it rests on. */
-.cite{display:inline-grid;place-items:center;min-width:18px;height:18px;padding:0 var(--sp-1);margin-inline:2px;border-radius:var(--r-chip);
+.ask-cite{display:inline-grid;place-items:center;min-width:18px;height:18px;padding:0 var(--sp-1);margin-inline:2px;border-radius:var(--r-chip);
   background:var(--c-text);color:var(--c-on-primary);font:var(--fw-medium) var(--fs-meta)/1 var(--font-text);font-variant-numeric:tabular-nums;vertical-align:2px}
-sup.cite{vertical-align:3px}
+sup.ask-cite{vertical-align:3px}
 
 /* A part that is not from the course: set apart and named, never mixed with the cited parts. */
-.beyond{display:grid;gap:var(--sp-2);padding:var(--sp-3) var(--sp-4);border:var(--bw) dashed var(--c-control);border-radius:var(--r-control)}
-.beyond .chip{background:var(--c-warning-bg);color:var(--c-warning-ink)}
+.ask-beyond{display:grid;gap:var(--sp-2);padding:var(--sp-3) var(--sp-4);border:var(--bw) dashed var(--c-control);border-radius:var(--r-control)}
+.ask-beyond .chip{background:var(--c-warning-bg);color:var(--c-warning-ink)}
 .ask-check{display:grid;gap:var(--sp-1);padding:var(--sp-3) var(--sp-4);background:var(--c-ground);border-left:3px solid var(--c-text);
   border-radius:0 var(--r-control) var(--r-control) 0}
 
@@ -49,9 +49,9 @@ sup.cite{vertical-align:3px}
 
 .ask-starters{display:grid;gap:var(--sp-2)}
 .ask-starters:empty{display:none}
-.starter{min-height:var(--control-h);padding:var(--sp-2) var(--sp-3);border:var(--bw) solid var(--c-control);border-radius:var(--r-control);
+.ask-starter{min-height:var(--control-h);padding:var(--sp-2) var(--sp-3);border:var(--bw) solid var(--c-control);border-radius:var(--r-control);
   background:var(--c-surface);text-align:start;font-size:var(--fs-ui);line-height:var(--lh-ui);cursor:pointer}
-.starter:hover{background:var(--c-raised)}
+.ask-starter:hover{background:var(--c-raised)}
 
 .ask-form{display:grid;gap:var(--sp-2)}
 .ask-form textarea{display:block;width:100%;min-height:calc(var(--lh-read)*2 + var(--sp-4) + 2px);resize:none;overflow:auto;padding:var(--sp-2) var(--sp-3);
@@ -60,11 +60,11 @@ sup.cite{vertical-align:3px}
 .ask-form textarea:disabled{background:var(--c-ground)}
 .ask-tools{display:flex;flex-wrap:wrap;align-items:center;gap:var(--sp-2)}
 .ask-tools [data-ask-send]{margin-inline-start:auto}
-.tool{display:inline-grid;place-items:center;width:var(--control-h);height:var(--control-h);border-radius:var(--r-control);
+.ask-tool{display:inline-grid;place-items:center;width:var(--control-h);height:var(--control-h);border-radius:var(--r-control);
   background:var(--c-raised);color:var(--c-text);cursor:pointer}
-.tool:hover{background:var(--c-border)}
-.tool[aria-pressed=true]{background:var(--c-primary);color:var(--c-on-primary)}
-.tool:disabled,.ask-tools .button:disabled{opacity:.55;cursor:default}
+.ask-tool:hover{background:var(--c-border)}
+.ask-tool[aria-pressed=true]{background:var(--c-primary);color:var(--c-on-primary)}
+.ask-tool:disabled,.ask-tools .button:disabled{opacity:.55;cursor:default}
 .ask-attached{display:flex;align-items:center;gap:var(--sp-3);padding:var(--sp-2);background:var(--c-ground);border-radius:var(--r-control)}
 .ask-attached[hidden]{display:none}
 .ask-attached img{width:72px;height:auto;border-radius:var(--r-chip);background:var(--c-stage)}
@@ -84,4 +84,4 @@ sup.cite{vertical-align:3px}
 }
 .theatre #pane-ask:not([hidden]){overflow:visible}
 .theatre .ask-body{overflow:visible;flex:none}
-.ask-source b .cite{margin-inline:0 var(--sp-2)}
+.ask-source b .ask-cite{margin-inline:0 var(--sp-2)}

@@ -52,3 +52,24 @@ stand-in's replies.
 | `20-live-classes-real-meeting.png` | Live classes with Zoom shown as connected: the new class carries "Real meeting" and a `zoom.us` link, the older one keeps "Simulated link". |
 | `21-attendance-fetched.png` | The same class after "Fetch attendance from Zoom": two names matched to students, one not on the class list. |
 | `22-real-meeting-phone.png` | The first screen at 390 px. |
+
+## Ask and voice, from the real service
+
+Captured on 29 Dec 2026 from `feature/chat-voice` by `python -m evals.ask.evidence`. One throwaway server
+with the chat and speech service connected, Chrome driven by a fixed script. Nothing was edited afterwards.
+The words of every answer are in `ask/answers.json`.
+
+| File | What it shows |
+| --- | --- |
+| `ask/ask-real-service.mp4` (46 s, no sound) | The session below from the first question to the declined one. A frame that sat still is held for at most 4 seconds. |
+| `ask/01-ask-open.png` | The Ask tab on a film lesson before any question, with four starters for the section being watched. |
+| `ask/02-film-answer.png` | A typed question. Two paragraphs, each citing a section, with the quote and a replay link. Answered in 3.3 s. |
+| `ask/03-listening.png`, `ask/listen-english.mp3` | Listen pressed. The button reads Stop. The clip is what the trainee heard. |
+| `ask/04-test-and-marking.png` | "Test me" set a question. The trainee answered that Earth's shadow causes the phases. The tutor marked it wrong and cited the eclipse lesson for where the shadow does apply. |
+| `ask/05-worked-derivation.png` | A lecture. L{e^(-3t) cos 2t} worked in steps, citing the shifting rule and the table result from another lesson. |
+| `ask/06-picture-of-working.png`, `ask/listen-formula.mp3` | A picture of handwritten working with a sign error. The tutor finds the wrong line and gives 4!/(s-3)^5. The clip is the first piece of that answer with its formulas spoken. |
+| `ask/07-roman-hindi.png` | A question in Roman Hindi, answered in Roman Hindi with the same citations. |
+| `ask/08-outside-the-course.png` | A cricket question. The tutor says it is outside the course and writes nothing else. |
+| `ask/09-hindi.png`, `ask/listen-hindi.mp3` | The Hindi page, a Hindi question, a Hindi answer and its voice. |
+| `ask/10-hindi-phone.png` | The same at 390 px. |
+

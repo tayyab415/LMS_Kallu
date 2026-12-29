@@ -112,6 +112,12 @@ SPEECH = {"type": "object", "additionalProperties": False, "required": ["spoken"
           "properties": {"spoken": {"type": "string"}}}
 ALOUD = """Rewrite the text so that it can be read aloud by a voice. Keep the same content, the same order
 and the same language. Say every symbol and formula in words, as a lecturer would say it at a board.
+A listener cannot see brackets, so make the grouping heard: "the quantity s minus two, squared, plus one",
+"s minus two, all over, the quantity s minus two, squared, plus one", with a comma where the lecturer
+would pause. Punctuation is a pause, never a word: do not say "colon", "bracket" or "parenthesis".
+Say L{f} as "the Laplace transform of f" and L^-1{F} as "the inverse Laplace transform of F" every
+time. Say d/ds as "d by d s", [3, 2] as "the vector three, two", (3, 2) as "the point three, two",
+and sin, cos, tan, ln, det in full. Keep every term: f/4 stays "f over four", it does not become "a quarter".
 Add nothing and leave nothing out. No symbols, no brackets, no markup."""
 # Words that carry no subject. A question made only of these matches nothing.
 COMMON = set("""a about after all also am an and any are as at be because been but by can could did do does
