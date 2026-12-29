@@ -1376,6 +1376,17 @@ async function personalised(browser,width){
     await p.reload()
     await wait(p,'.review-now')
     await screen(p,'next-day-'+width)
+    // Two reviews are due, so their order is Orbit's estimate, and the full list says so.
+    // The missed idea still comes first.
+    const queued=(await state(p)).review
+    assert.deepEqual([queued.estimated,queued.due.map(r=>r.topic)],[true,[0,1]])
+    await p.click('.avatar')
+    await wait(p,'.review-queue')
+    assert.ok((await p.textContent('.review-queue .small-note')).endsWith('First is the one Orbit estimates you are most likely to miss.'))
+    assert.equal(await p.locator('.review-queue .queued').count(),2)
+    await screen(p,'review-order-'+width)
+    await p.goBack()
+    await wait(p,'.review-now')
     await p.click('.review-now [data-later]')
     await wait(p,'.later-dialog [data-mark]')
     assert.equal(await p.isDisabled('[data-mark]'),true)
@@ -1398,6 +1409,9 @@ async function personalised(browser,width){
     clock(2*86401)
     await p.click('.avatar')
     await wait(p,'.review-queue')
+    // One review is due now. One needs no order, so nothing is said about an estimate.
+    assert.equal((await state(p)).review.estimated,false)
+    assert.ok(!(await p.textContent('.review-queue .small-note')).includes('estimates'))
     // A review answered after its hint had help. It is listed under With help, where the figure counts it.
     const halves=await p.locator('.pair .half').evaluateAll(all=>all.map(h=>[...h.querySelectorAll('.review-list a small')].map(s=>s.textContent)))
     const tally=(await state(p)).summary

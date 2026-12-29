@@ -164,7 +164,8 @@ thead .num { white-space:normal }
 .track i { background:var(--c-data); border-radius:inherit }
 .strip i,.bars div>span:nth-child(2) { background:var(--c-raised) }
 .strip .cited { background:var(--c-text) }
-.checks { grid-column:1/-1 }
+.checks,.estimate { grid-column:1/-1 }
+.estimate .small-note { max-width:72ch }
 .checks .moment { width:28% }
 .checks .moment a { display:block; min-height:var(--control-h) }
 .checks .moment a { text-decoration:none }
@@ -317,6 +318,7 @@ details button { align-self:flex-start }
   .topics .list tr>th { width:100%; flex-basis:100% }
   .topics .list tr>.moment a { max-width:100% }
   .checks .list tr>th { flex-basis:55% }
+  .estimate .list tr>th,.estimate .list tr>.chance { flex-basis:100% }
   .checks .list tr>.result { align-self:flex-start }
   .checks .list tr>td:first-child { flex-basis:100% }
   .checks .list tr>td:first-child:has(.muted) { display:none }

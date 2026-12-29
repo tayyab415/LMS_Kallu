@@ -275,4 +275,12 @@ export default {
   "staff.leaveError": "Couldn’t sign out. Your staff session is still open.",
   "staff.notes": "Section notes",
   "staff.notesHelp": "This lecture plays from YouTube. Orbit wrote these notes for the section.",
+  // The next-answer estimate on a student's page.
+  "staff.estimate": "Next answer, estimated",
+  "staff.estimateNote": "How likely {name} is to answer the next question on each topic correctly, from their earlier answers, when they answered and how long each answer took. An estimate from a model tested on public school data. It has not been checked on this class.",
+  "staff.estimateOff": "{name} has switched off use of their activity, so Orbit makes no estimate.",
+  "staff.estimateFrom.one": "It rests on {n} answer so far.",
+  "staff.estimateFrom.other": "It rests on {n} answers so far.",
+  "staff.estimateChance": "Estimated chance",
+  "staff.inTen": "About {n} in 10",
 }

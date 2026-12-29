@@ -29,3 +29,14 @@ YouTube does not play a lecture to a browser driven by a script. The stream neve
 same check fails the same way on the lectures branch before the merge, so it is not a change in
 this pull request. Screenshots 03 and 04 and the video were therefore recorded in a normal
 browser window against the same server setup, with the steps scripted in the page.
+
+## Next-answer estimate, 29 Dec 2026
+
+Written by the browser suites on the `feature/answer-model` branch (`tests/run_teacher_ui.py`,
+`tests/run_ui.py`), not by `scripts/evidence.py`.
+
+| File | What it shows |
+| --- | --- |
+| `16-teacher-next-answer-estimate.png` | A student's page with "Next answer, estimated": "About N in 10" per topic, the number of answers it rests on, and the line saying it has not been checked on this class. |
+| `17-teacher-estimate-phone.png`, `18-teacher-estimate-hindi.png` | The same page at 390 px, and in Hindi. |
+| `19-review-order.png` | A learner's profile with two reviews due: the missed topic first, the sentence about the estimate, and the reworded activity switch. |

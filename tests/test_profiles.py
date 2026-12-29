@@ -319,5 +319,12 @@ class Profiles(unittest.TestCase):
         for p in expected["personas"]:
             del p["sample"]
         self.assertEqual(state,expected)
+        # Switching activity off is not playback: it also clears how long each answer took,
+        # which is kept with the answer.
+        self.assertTrue(any("took" in a for a in old))
+        with sqlite3.connect(self.db.database) as db:
+            for event in ("INSERT","UPDATE","DELETE"):
+                db.execute(f"DROP TRIGGER guard{event}")
         self.post("profile",signals=False,name="",interests=[])
         self.assertEqual([],self.record()["activity"])
+        self.assertEqual([{k:v for k,v in a.items() if k!="took"} for a in old],self.record()["attempts"])

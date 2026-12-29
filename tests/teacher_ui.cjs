@@ -88,6 +88,15 @@ async function classScreens(p) {
   assert.match(await p.locator('h1').innerText(),/Ravi/)
   assert.equal(await p.locator('.pair>div').count(),2)
   assert.ok(await p.locator('.checks .correct-text').count()>=4)
+  // The estimate says what it is and is not, lists each topic Ravi has answered once, and never claims a certainty.
+  const hindi = await p.locator('html').getAttribute('lang')==='hi'
+  const estimate = p.locator('.estimate')
+  assert.match(await estimate.locator('.small-note').innerText(),
+    hindi ? /इस कक्षा पर इसकी जाँच अभी नहीं हुई है। यह अब तक के \d+ जवाबों पर टिका है।$/
+      : /^How likely Ravi is .* It has not been checked on this class\. It rests on \d+ answers so far\.$/)
+  const odds = await estimate.locator('tbody .chance').evaluateAll(cells=>cells.map(c=>c.lastChild.textContent.trim()))
+  assert.ok(odds.length>=2 && odds.every(text=>(hindi ? /^10 में से लगभग [1-9]$/ : /^About [1-9] in 10$/).test(text)),odds.join())
+  assert.equal(odds.length,new Set(await p.locator('.checks tbody th b').allTextContents()).size)
   await p.click('[href="#compare"]')
   await screen(p,'compare','.comparison')
   assert.equal(await p.locator('.comparison thead th').count(),2)

@@ -15,7 +15,7 @@ from types import SimpleNamespace
 
 from flask import g, jsonify, request, send_from_directory
 
-from . import learner, materials, mockclass, routing
+from . import answers, learner, materials, mockclass, routing
 from .learner import CATALOG, ROOT, SAMPLES, InputError, known_topic, require
 from .materials import BANK, FEEDBACK, LATER, RECHECKS
 
@@ -455,7 +455,19 @@ def register(app, records, code, clock, *, courses=(), drafts=None, classmates=0
                 choiceText=a.get("choiceText") or choice_text(key, a.get("choice"), saved), correct=a["correct"],
                 correctText=a.get("correctText") or item["choices"][item["answer"]], hint=a.get("hint", False),
                 when=iso(a.get("when"))))
-        return jsonify(**card, attempts=attempts, courses=[
+        # Timing is the learner's activity. A learner who switched it off gets no estimate.
+        estimate = None
+        if data["signals"]:
+            mine = {**data, "attempts": [a for a in data["attempts"] if here(a)]}
+            # From this student's own answers alone. The class here is two sample students and simulated
+            # classmates, and made-up answers are not evidence of how hard a question is.
+            odds = answers.estimates(mine, sorted({(a["lesson"], learner.topic_of(a)) for a in mine["attempts"]}),
+                                     clock(), reused=learner.reused)
+            # Shown to the nearest tenth, never as certain, with how many answers it rests on.
+            topics = [dict(lesson=lid, topic=i, title=lessons[lid]["chapters"][i]["title"],
+                           inTen=min(9, max(1, round(10 * p)))) for (lid, i), p in odds.items()]
+            estimate = dict(answers=len(answers.rows(mine)), topics=sorted(topics, key=lambda r: r["inTen"]))
+        return jsonify(**card, attempts=attempts, estimate=estimate, courses=[
             dict(id=c["id"], title=c["title"], viewed=c["viewed"], next=next_step(view, c),
                  # The sentence the learner is shown for this course, in the learner's voice.
                  learnerReason="" if c.get("kind") == "lecture" else

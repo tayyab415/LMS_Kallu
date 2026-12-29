@@ -348,7 +348,19 @@ function detail(s) {
     <section class="panel checks"><h2>${T('checks')}</h2>
       ${attempts.length?`<table class="list" aria-label="${T('checks')}">${headings(['when','topic','kind','answer','result','correct'])}
         <tbody>${attempts.reverse().map(checkRow).join('')}</tbody></table>`:T('noAnswers',{name:esc(s.name)})}</section>
-    </div>`
+    ${estimated(s)}</div>`
+}
+
+// A model's estimate, never a result: the note under the heading says what it is and is not.
+function estimated(s) {
+  const rows = (s.estimate?.topics||[]).filter(inCatalogue)
+  if (s.estimate && !rows.length) return ''
+  return `<section class="panel estimate"><h2>${T('estimate')}</h2>
+    <p class="small-note">${s.estimate?T('estimateNote',{name:esc(s.name)})+' '+N('estimateFrom',s.estimate.answers)
+      :T('estimateOff',{name:esc(s.name)})}</p>
+    ${rows.length?`<table class="list" aria-label="${T('estimate')}">${headings(['topic','lesson','estimateChance'])}
+      <tbody>${rows.map(r=>`<tr><th scope="row">${topicTitle(r)}</th><td>${lessonTitle(lessons.get(r.lesson))}</td>
+        <td class="chance">${small('estimateChance')}${T('inTen',{n:r.inTen})}</td></tr>`).join('')}</tbody></table>`:''}</section>`
 }
 
 function compare(students) {

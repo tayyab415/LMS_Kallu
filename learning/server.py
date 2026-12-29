@@ -592,7 +592,7 @@ def create_app(storage=None, engine=None, *, clock=time.time, finder=None, teach
             require(PARENT[lid] in data["enrolled"])
             require(data["epoch"] == epoch, "Your profile changed. Start a new check.", "profile_changed")
             counts = not fresh and variant not in learner.variants_seen(data,lid,topic)
-            q=issue(data,lid,item,variant,counts,fallback=fresh and not live,**served)
+            q=issue(data,lid,item,variant,counts,fallback=fresh and not live,shown=clock(),**served)
         return jsonify(**common,**q,followUp=bool(variant),single=single)
 
     @app.post("/api/later")
@@ -618,7 +618,7 @@ def create_app(storage=None, engine=None, *, clock=time.time, finder=None, teach
                 # A lecture section's one approved question also serves as its review.
                 item,stamp=content.served("later" if lid in learner.LESSONS else "study",ref+".quiz",lang)
                 key=ref+(".review" if lid in learner.LESSONS else ".quiz")
-                q=issue(data,lid,item,2,True,due=list(due),key=key,stamp=stamp)
+                q=issue(data,lid,item,2,True,due=list(due),key=key,stamp=stamp,shown=clock())
                 return jsonify(**q,topic=i,title=chapter["title"],start=chapter["start"],
                                hint=chapter["text"] if data.get("hints",{}).get(ref) else None)
             data.setdefault("snooze",{})[ref]=now+reviews.DELAY
@@ -674,6 +674,9 @@ def create_app(storage=None, engine=None, *, clock=time.time, finder=None, teach
                 ref=reviews.topic_id(lid,topic)
                 variant = task.get("variant")
                 seen=learner.variants_seen(data,lid,topic)
+                # How long the answer took, by this server's clock. Over an hour is a tab left open.
+                took = now-task["shown"] if type(task.get("shown")) in (int,float) else -1
+                took = round(took,1) if 0<=took<=3600 else None
                 counts = (task.get("counts") is True and type(variant) is int
                           and variant in (0,1) and variant not in seen)
                 feedback=None
@@ -687,11 +690,11 @@ def create_app(storage=None, engine=None, *, clock=time.time, finder=None, teach
                     counts=True
                     learner.record_answer(data,lesson,ok,"later",topic=topic,variant=2,when=now,
                                           choice=choice,hint=used_hint,item=wording,
-                                          asked=teacher.asked(wording))
+                                          asked=teacher.asked(wording),took=took)
                 elif counts:
                     learner.record_answer(data,lesson,ok,"practice",topic=topic,variant=variant,
                                           when=now,choice=choice,item=wording,
-                                          asked=teacher.asked(wording))
+                                          asked=teacher.asked(wording),took=took)
                     if not ok:
                         feedback=content.note(lid,topic,variant,choice,language(data))
                 elif task.get("fallback") and not seen:
