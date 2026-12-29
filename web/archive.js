@@ -116,6 +116,8 @@ function laid(lines, ext) {
 // One item, open. where is the page or the second the link named, if it named one.
 export function mountArchiveItem(main, state, id, where) {
   const control = new AbortController(), {signal} = control
+  // The page or the second that is open, once the item has loaded. A redraw in another language comes back to it.
+  let reached = () => null
   main.innerHTML = `<p class="loading" role="status">${t('archive.loading')}</p>`
   api('archive/'+encodeURIComponent(id), undefined, {signal}).then(found => { if (!signal.aborted) open(found) })
     .catch(err => {
@@ -135,6 +137,8 @@ export function mountArchiveItem(main, state, id, where) {
     const numbered = ['page', 'slide'].includes(item.unit) && item.searchable
     const places = recorded ? [] : numbered ? Array.from({length:Math.max(1, item.size || 1)}, (_, i) => i + 1) : [...new Set(parts.map(p => p.place))]
     const pages = places.map(n => ({n, parts:parts.filter(p => p.place === n), lost:item.lost.includes(n)}))
+    // A file nothing was read from (a scan, a picture) has no pages to turn here. It has its note and its original.
+    const turning = pages.length > 0
     const last = recorded ? item.size : Math.max(1, item.size || 1)
     const source = item.words === 'captions' ? 'archive.words.captions' : item.words === 'speech' ? 'archive.words.speech' : 'archive.words.none'
     const tabs = [recorded ? 'transcript' : 'pages', 'ask']
@@ -148,11 +152,12 @@ export function mountArchiveItem(main, state, id, where) {
                 ? `<track kind="captions" src="/archive/${encodeURIComponent(item.id)}/captions.vtt" srclang="${e(item.lang || 'en')}" label="${t('archive.captions')}" default>` : ''}</video>`
             : `<div class="archive-plate">${icon('volume', 40)}<b>${e(item.title)}</b></div><audio controls preload="metadata" src="${file}"></audio>`}</div>` : `
           <div class="archive-doc panel">
-            <div class="archive-bar"><button class="icon-button" data-turn="-1" aria-label="${t('archive.previous.'+item.unit)}">${icon('back', 18)}</button>
+            <div class="archive-bar">${turning ? `<button class="icon-button" data-turn="-1" aria-label="${t('archive.previous.'+item.unit)}">${icon('back', 18)}</button>
               <span class="archive-at" aria-live="polite"></span>
-              <button class="icon-button" data-turn="1" aria-label="${t('archive.next.'+item.unit)}">${icon('arrow', 18)}</button>
+              <button class="icon-button" data-turn="1" aria-label="${t('archive.next.'+item.unit)}">${icon('arrow', 18)}</button>` : ''}
               <a class="button soft" data-original href="${file}" ${item.inline ? 'target="_blank" rel="noopener"' : 'download'}>${icon(item.inline ? 'arrowUp' : 'download', 16)}${t(item.inline ? 'archive.original' : 'archive.download')}</a></div>
             ${item.searchable ? '' : `<p class="hint archive-plain">${t('archive.noText.text')}</p>`}
+            ${item.cut ? `<p class="hint archive-plain archive-cut">${t('archive.cut.'+item.unit, {n:item.size})}</p>` : ''}
             <div class="archive-pages" lang="${e(item.lang || 'en')}">${pages.map(page => `<section data-page="${page.n}" tabindex="-1">
               <h2>${e(place(item.unit, page.n))}</h2>${page.lost ? `<p class="archive-left" lang="${locale()}">${t('archive.page.lost')}</p>` : ''}${
                 page.parts.length ? laid(page.parts.flatMap(p => p.text.split('\n')), item.ext)
@@ -170,7 +175,8 @@ export function mountArchiveItem(main, state, id, where) {
                 <span class="visually-hidden">${t('archive.within.'+item.kind)}</span>
                 <input type="search" maxlength="200" placeholder="${t('archive.within.'+item.kind)}" autocomplete="off" enterkeyhint="search"></label></form>
               <p class="search-status" role="status"></p><ol class="transcript-lines archive-found" hidden></ol>` : ''}
-            <ol class="transcript-lines archive-lines" ${recorded ? `lang="${e(item.lang || 'en')}"` : ''}>${recorded
+            ${recorded || turning ? '' : `<p class="helper">${t('archive.page.none')}</p>`}
+            <ol class="transcript-lines archive-lines" ${recorded ? `lang="${e(item.lang || 'en')}"` : ''} ${recorded || turning ? '' : 'hidden'}>${recorded
               ? parts.map(p => `<li><button data-jump="${p.place}" data-part="${p.n}"><time>${time(p.place)}</time><span>${e(p.text)}</span></button></li>`).join('')
               : pages.map(page => `<li><button data-jump="${page.n}" data-part="${page.n}"><time>${e(place(item.unit, page.n))}</time>
                   <span ${page.parts.length ? '' : `class="muted" lang="${locale()}"`}>${page.parts.length ? e(page.parts[0].text.split('\n')[0].slice(0, 90)) : t('archive.page.none')}</span></button></li>`).join('')}</ol>
@@ -205,7 +211,7 @@ export function mountArchiveItem(main, state, id, where) {
           if (is && recorded && !$('#pane-transcript', main).hidden) b.scrollIntoView({block:'nearest'})
         }
       }
-      if (!recorded) {
+      if (!recorded && turning) {
         page = n
         $('.archive-at', main).textContent = t('archive.of.'+item.unit, {n:pages.findIndex(p => p.n === n) + 1, total:pages.length})
         $('[data-turn="-1"]', main).disabled = n === pages[0]?.n
@@ -294,6 +300,8 @@ export function mountArchiveItem(main, state, id, where) {
 
     // Ask, beside this item: the server gives the tutor the passages around the open place.
     const at = () => recorded ? Math.min(media.currentTime || 0, last) : page
+    // The start is 0, so a document still on its first page is not scrolled down to that page's heading.
+    reached = () => recorded || page !== pages[0]?.n ? at() : 0
     mountAsk($('#pane-ask', main), {
       id:null, item:item.id, course, external:!item.video, signal, state, video:media, speaker, at,
       pausedAt: () => { if (recorded) media.pause(); return at() },
@@ -306,11 +314,11 @@ export function mountArchiveItem(main, state, id, where) {
     // A link names a whole second. The passage that starts inside that second is the one it means.
     const named = Number(where)
     const wanted = recorded ? parts.find(p => p.place >= named && p.place < named + 1)?.place ?? named : named
-    if (where != null && Number.isFinite(wanted)) {
+    if (where != null && Number.isFinite(wanted) && wanted > 0) {
       if (recorded) media.addEventListener('loadedmetadata', () => jump(wanted), {signal, once:true})
       else requestAnimationFrame(() => jump(wanted))
       if (recorded && media.readyState >= 1) jump(wanted)
     }
   }
-  return {dispose: async () => control.abort()}
+  return {dispose: async () => control.abort(), time: () => reached()}
 }

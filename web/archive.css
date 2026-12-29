@@ -44,6 +44,8 @@
 .archive-bar .icon-button:disabled{opacity:.4;cursor:default}
 .archive-plain{margin:var(--card-pad) var(--card-pad) 0}
 .archive-pages{display:grid}
+/* Nothing was read from the file: its note is all the panel holds, and keeps the panel's own edge below it. */
+.archive-pages:empty{min-height:var(--card-pad)}
 .archive-pages section{display:grid;gap:var(--sp-3);padding:var(--sp-5) var(--card-pad);scroll-margin-top:calc(var(--header-h) + var(--control-h) + var(--sp-5))}
 .archive-pages section+section{border-top:var(--bw) solid var(--c-rule)}
 .archive-pages section:focus{outline:0}

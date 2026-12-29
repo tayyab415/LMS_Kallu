@@ -110,6 +110,8 @@ if __name__ == "__main__":
             [], [("Helvetica", None, [b"Every employee completes six hours of training each year."])]))
         (Path(d) / "renamed.docx").write_bytes((ROOT / "tests/fixtures/archive/handout.pdf").read_bytes())
         (Path(d) / "big.txt").write_bytes(b"word " * 1_100_000)
+        # The seven-slide deck is longer than this server reads, so the pages can show what a cut-short reading says.
+        archive.PAGES = 6
         try:
             env = dict(os.environ, ORBIT_TEST_CODE="246810", ORBIT_URL=f"http://127.0.0.1:{server.server_port}/",
                        ORBIT_FIXTURES=str(ROOT / "tests/fixtures/archive"), ORBIT_SCRATCH=d)

@@ -108,3 +108,11 @@ Across languages, search does not always put the right page first: see the measu
 
 The browser suite `python tests/run_archive_ui.py` also writes screenshots of every state, including the
 refusals and the phone layouts, to the ignored `.local/archive-ui/`. Those use stand-in services.
+
+Two of those screenshots are kept here, because they show states the review of pull request #9 found wrong.
+They come from the browser suite on the fixed code, with stand-in services.
+
+| File | What it shows |
+| --- | --- |
+| `archive/review/document-scan.png` | A scan opened by a trainee. It showed "Page 0 of 0" with two dead buttons. It now shows its note, the original file and "1 page", with no page turner. |
+| `archive/review/document-cut.png` | A deck longer than the server reads (the limit is set to six slides for this check). The page says Search and Ask cover it up to slide 6. |

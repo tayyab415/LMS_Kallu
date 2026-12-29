@@ -56,6 +56,8 @@ def register(app, staff, records, clock, store, scribe, gloss):
                    blank=max(0, int(item["size"] or 0) - passages.get(item["id"], (0, 0))[1])
                    if item["ext"] in ("pdf", "pptx") and item["state"] in archive.OPEN else 0,
                    lost=item["lost"],
+                   # The file is longer than the archive reads: size is how far the reading went.
+                   cut=item["cut"],
                    session=item["session"] if item["session"] in held else None,
                    sessionTitle=held.get(item["session"]), inline=item["ext"] in archive.INLINE,
                    video=item["ext"] in ("mp4", "webm"))

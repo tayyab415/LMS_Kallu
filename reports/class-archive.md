@@ -18,13 +18,13 @@ The tutor reads the archive too, from any lesson of the course and from an open 
 
 | Part | File | Note |
 | --- | --- | --- |
-| Storage, reading, passages, search, transcription | `learning/archive.py` | 1,100 lines. Tables `archive`, `archive_parts`, `archive_vectors` in the app's SQLite file. One background worker. |
+| Storage, reading, passages, search, transcription | `learning/archive.py` | 1,200 lines. Tables `archive`, `archive_parts`, `archive_vectors` in the app's SQLite file. One background worker. |
 | Routes for the trainer and the trainee | `learning/archive_routes.py` | Every route starts `archive_`. Uploads are streamed, sized and checked by content. |
 | Tutor sources from the archive | `learning/server.py`, `learning/ask.py` | `/api/ask` takes an archive item in place of a lesson. |
 | Trainee pages | `web/archive.js`, `web/archive.css` | List, search, document reader, recording player. |
 | Trainer page | `web/teacher-archive.js` | Upload form, states, what was read, rename, move, delete. |
 | Sample material | `scripts/archive_sample.py`, `tests/fixtures/archive/` | A handout (PDF), a Hindi circular (PDF), notes (DOCX), slides (PPTX), a narrated class of 2 min 16 s with captions. |
-| Tests | `tests/test_archive.py`, `tests/archive_ui.cjs` | 76 tests and a 19-step browser suite. |
+| Tests | `tests/test_archive.py`, `tests/archive_ui.cjs` | 87 tests and a 21-step browser suite. |
 | Evaluation | `evals/archive/` | Two question sets, the public documents list, results, evidence scripts. |
 
 Speech-to-text is Sarvam `saaras:v4` through `learning/speech.py`, at ₹0.49 a minute on 29 Dec 2026 prices. The tutor is the same `gemma4` chat model as Ask. The encoder for search by meaning is EmbeddingGemma-2 as a 4-bit ONNX file (166 MB), the same one the lesson search already loads. It runs on the server's own processor and sends nothing anywhere.
@@ -121,13 +121,34 @@ Two faults were found by reading answers, and fixed:
 - A short Roman Hindi answer ("Wapsi ki bus 22:15 baje chalegi.") was tagged as English, so the English voice would have read it. The tag now also uses the fact that the question was in Roman Hindi. In the final runs every answer written in Roman Hindi was tagged as such.
 - A correct paragraph was labelled "Beyond the course" because its quote skipped a sentence of the page. A quote may now be several sentences of one section with the gap marked, each one found word for word.
 
+## Found in review and fixed
+
+The review of pull request #9 (30 Dec) found six faults. Each now has a test that fails on the reviewed code.
+
+| Fault | What happened | Now |
+| --- | --- | --- |
+| Header on archive pages | Search, the language switch and "restore samples" threw an error on an archive page, because the header asked the page for things only a lesson player has. | The header asks only for what a page offers. A recording comes back at the same second after a language change. |
+| Two uploads at once | Each upload measured the free space before its bytes were counted, so two could together pass the archive's size. | Room is set aside when the page declares the file, and checked again as a file grows past what was declared. A file that fails, is removed or never arrives gives its room back. |
+| Two transcription requests | Two requests for one recording both took its minutes from the allowance. Only one transcript was made. | The recording's state is claimed first, so the second request is refused and takes nothing. |
+| Long files | A reader stopped at 1,500 pages, slides or parts (or 4 million characters) and the item looked complete. A long text file cut inside a letter was refused as "not UTF-8". | The item records that it was cut short. The trainer and the trainee are told how far Search and Ask reach. The text file is read up to the cut. |
+| Delete during reading | An item deleted while its file was still being read got its passages written back, with no item left to delete them through. | Passages are written only if the item still exists, checked in the same transaction. Deleting removes the row, passages and vectors together. |
+| Scans | A file with no readable text showed "Page 0 of 0" with two dead buttons. | The page shows its note, the original file and the page count, with no page turner. |
+
+Reading the same code again for the same kinds of fault found three more, also fixed and tested:
+
+- Minutes set aside for a transcript were lost if the recording was deleted before its turn came, or if its sound could not be cut into pieces. They now come back.
+- An item deleted while its file was still arriving left the upload with a server error. It now gets a plain refusal and leaves no folder behind.
+- Search kept each passage's word counts in memory. A search that overlapped a captions upload could keep counts for the old passages. The counts are now checked against the passages each time.
+
+None of this changes how search ranks or what the tutor is given. The free part of the evaluation was run again on the fixed code: reading is the same, and all 72 questions get the same rank as before, by words and by words and meaning. No paid run was repeated.
+
 ## Checks
 
 | Check | Result |
 | --- | --- |
-| Python suite | 857 passed, 483 subtests |
+| Python suite | 868 passed, 483 subtests |
 | Saved experiment checks (`evals.verify`) | 21 of 21 |
-| Archive browser suite | 19 steps, 19 accessibility scans clear, no browser errors, no request left the machine |
+| Archive browser suite | 21 steps, 21 accessibility scans clear, no browser errors, no request left the machine |
 | Ask, learner, teacher, lecture, lecture-library browser suites | passed (12, 55, 52 and 8 scans clear; lecture library clean) |
 | Lecture player and offline recovery | 15 checks passed; passed |
 
@@ -145,6 +166,8 @@ Two faults were found by reading answers, and fixed:
 - No trainer or trainee has used it. The material is a sample I wrote, plus public documents used only as other material in the search.
 - Speech-to-text ran on synthetic speech only. A real class recording has not been transcribed.
 - Scans and legacy-font Hindi are not read. That needs OCR and font conversion, which are roadmap items.
+- One item is read up to 1,500 pages, slides or parts, or 4 million characters. A longer file says where the reading stopped and has to be split to be covered in full.
+- Room for an upload and the transcription allowance are counted in the server's memory. That is right for one server process, which is how the app runs.
 - Across languages the right passage is seldom first in the list. The tutor is not affected, because it reads the top eight.
 - Search by meaning returns something for almost any question on the topic. It does not know when the archive has no answer.
 - Roman Hindi rests on a word list. "baje" (o'clock) and "nikalti" (leaves) are not in it, and one question missed for that reason.

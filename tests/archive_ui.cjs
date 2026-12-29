@@ -168,7 +168,13 @@ async function teacher(context){
   await item(page,'यात्रा निर्देश').locator('.archive-parts li').first().waitFor()
   assert.match(await item(page,'यात्रा निर्देश').locator('.archive-parts').textContent(),/अपना संस्थान पहचान पत्र साथ रखें। इसके बिना वेधशाला के द्वार पर प्रवेश नहीं मिलेगा।/)
   assert.equal(await item(page,'यात्रा निर्देश').locator('.archive-gap').count(),0)
-  step('A PDF that gives back only part of its text says which pages and why. A Hindi PDF is read letter for letter')
+  // A deck longer than the archive reads (six slides, in these checks) says how far the reading went.
+  await add(page,fixture('deck.pptx'),'Telescope deck',{course:'maps'})
+  await status(page,'Telescope deck').getByText(/Searchable · \d+ passages/).waitFor()
+  assert.match(await item(page,'Telescope deck').textContent(),/PPTX · 6 slides/)
+  assert.match(await item(page,'Telescope deck').locator('.archive-gap').textContent(),
+    /^This deck is longer than the archive reads\. It was read up to slide 6, and search and the tutor cover it only that far\./)
+  step('A PDF that gives back only part of its text says which pages and why. A Hindi PDF is read letter for letter. A deck too long to read in full says where the reading stopped')
 
   // Rename, move to another course and back, then delete with a second press.
   const scanned=item(page,'Scanned circular')
@@ -180,7 +186,7 @@ async function teacher(context){
   assert.match(await item(page,'Second recording').locator('[data-remove]').textContent(),/Delete for every student\?/)
   await item(page,'Second recording').locator('[data-remove]').click()
   await page.waitForFunction(()=>![...document.querySelectorAll('#items h3')].some(h=>h.textContent==='Second recording'))
-  assert.equal(await page.locator('#items article').count(),5)
+  assert.equal(await page.locator('#items article').count(),6)
   step('A scan is kept as unsearchable. An item is renamed, and deleted after a second press')
 
   await page.click('[data-language=hi]')
@@ -347,6 +353,13 @@ async function student(context){
   await page.locator('.archive-item',{hasText:'Circular (scan)'}).click()
   await page.locator('.archive-plain').waitFor()
   assert.match(await page.locator('.archive-plain').textContent(),/no text that can be read/)
+  // Nothing was read, so there are no pages to turn or to list: the note, the original, and its size.
+  assert.equal(await page.locator('.archive-doc .archive-at,.archive-doc [data-turn],.archive-pages section').count(),0)
+  assert.ok(await page.locator('.archive-lines').isHidden())
+  assert.match(await page.locator('#pane-pages').textContent(),/No text to read/)
+  assert.match(await page.locator('[data-original]').getAttribute('href'),/\/archive\/[a-f0-9]{16}\/file$/)
+  assert.match(await page.locator('.watch-stats').textContent(),/PDF · 1 page/)
+  await screen(page,'document-scan')
   provoked.add('404 /api/archive/:id')
   await page.goto(base+'#archive/0000000000000000')
   await page.locator('h1',{hasText:'This item can’t be opened'}).waitFor()
@@ -381,6 +394,62 @@ async function student(context){
   await screen(page,'document-hindi')
   step('A page read in part says so, a page with no text keeps its place, and a Hindi circular is found and shown as written')
 
+  // The header is the same on every page. On an archive page it searches the lessons, changes the language and
+  // offers to restore the samples as it does anywhere else, and the item stays open where it was.
+  const lessons=async()=>{
+    await page.locator('#dialog[open].search-dialog input[type=search]').waitFor()
+    await page.keyboard.press('Escape')
+    await page.waitForFunction(()=>!document.querySelector('#dialog').open)
+  }
+  await page.goto(base+'#archive')
+  await page.locator('.archive-course li').first().waitFor()
+  await page.click('[data-search]')
+  await lessons()
+  await page.click('[data-lang=hi]')
+  await page.locator('html[lang=hi] .archive-course li').first().waitFor()
+  assert.match(await page.locator('h1').textContent(),/संग्रह/)
+  await page.click('[data-lang=en]')
+  await page.locator('html[lang=en] .archive-course li').first().waitFor()
+  await page.locator('.archive-item',{hasText:'Visit handout'}).click()
+  await page.locator('.archive-pages section').first().waitFor()
+  await page.locator('.archive-lines button').nth(2).click()
+  await page.waitForFunction(()=>document.querySelector('.archive-at')?.textContent==='Page 3 of 4')
+  await page.keyboard.press('Control+k')
+  await lessons()
+  assert.equal(await page.locator('.archive-at').textContent(),'Page 3 of 4')
+  // The header of a document page is at its top, so the reader is back on page 1 by the time they reach it.
+  await page.evaluate(()=>scrollTo(0,0))
+  await page.waitForFunction(()=>document.querySelector('.archive-at')?.textContent==='Page 1 of 4')
+  await page.click('[data-lang=hi]')
+  await page.waitForFunction(()=>document.querySelector('html[lang=hi] .archive-at')?.textContent==='पृष्ठ 1 / 4')
+  assert.equal(await page.evaluate(()=>scrollY),0)
+  await page.click('[data-lang=en]')
+  await page.waitForFunction(()=>document.querySelector('html[lang=en] .archive-at')?.textContent==='Page 1 of 4')
+  await page.click('[data-personas]')
+  await page.click('[data-restore-samples]')
+  await page.locator('#dialog[open] [data-confirm]:not([disabled])').waitFor()
+  await page.locator('#dialog[open] .row-between [data-close]').click()
+  await page.waitForFunction(()=>!document.querySelector('#dialog').open)
+  assert.equal(await page.locator('.archive-pages section').count(),4)
+  // Pressed without scrolling up to it, as assistive software can press a control, the language changes
+  // and the page that was open stays open.
+  await page.locator('.archive-lines button').nth(2).click()
+  await page.waitForFunction(()=>document.querySelector('.archive-at')?.textContent==='Page 3 of 4')
+  await page.evaluate(()=>document.querySelector('[data-lang=hi]').click())
+  await page.waitForFunction(()=>document.querySelector('html[lang=hi] .archive-at')?.textContent==='पृष्ठ 3 / 4')
+  await page.evaluate(()=>document.querySelector('[data-lang=en]').click())
+  await page.waitForFunction(()=>document.querySelector('html[lang=en] .archive-at')?.textContent==='Page 3 of 4')
+  // A recording comes back at the second it had reached.
+  await page.goto(base+'#archive')
+  await page.locator('.archive-item',{hasText:'Briefing class recording'}).click()
+  await page.waitForFunction(()=>document.querySelector('.archive-stage video')?.readyState>=1)
+  await page.evaluate(()=>{const v=document.querySelector('.archive-stage video');v.pause();v.currentTime=61})
+  await page.click('[data-lang=hi]')
+  await page.waitForFunction(()=>{const v=document.querySelector('html[lang=hi] .archive-stage video');return v && v.currentTime>=60.9 && v.currentTime<=62.1})
+  await page.click('[data-lang=en]')
+  await page.waitForFunction(()=>{const v=document.querySelector('html[lang=en] .archive-stage video');return v && v.currentTime>=60.9 && v.currentTime<=63.1})
+  step('On an archive page the header still searches, changes language and offers the samples, and the item stays where it was')
+
   // Hindi, and a phone.
   await post(page,'language',{lang:'hi'})
   await page.goto(base+'#archive')
@@ -406,6 +475,20 @@ async function student(context){
   }
   await screen(page,'document-phone')
   step('The archive reads in Hindi, finds Hindi speech in the recording, and fits a phone')
+
+  // A deck that was read only in part says so to the trainee, who joins its course now.
+  await page.setViewportSize({width:1320,height:900})
+  await post(page,'path',{course:'maps'})
+  await page.goto(base+'#archive')
+  await page.reload()
+  await page.locator('.archive-item',{hasText:'Telescope deck'}).click()
+  await page.locator('.archive-cut').waitFor()
+  assert.match(await page.locator('.archive-cut').textContent(),
+    /^This deck is longer than the archive reads\. Search and Ask cover it up to slide 6\. Download the original for the rest\.$/)
+  assert.equal(await page.locator('.archive-pages section').count(),6)
+  assert.equal(await page.locator('.archive-at').textContent(),'Slide 1 of 6')
+  await screen(page,'document-cut')
+  step('A deck read only in part says how far Search and Ask reach')
   await page.close()
 }
 

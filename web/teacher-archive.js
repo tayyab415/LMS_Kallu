@@ -43,6 +43,7 @@ export async function archivePage(main, tools) {
       <p class="archive-status" aria-live="polite">${status(i)}</p>
       ${i.state === 'ready' && i.blank ? `<p class="archive-gap">${N('blank.'+i.unit, i.blank, {total:i.size})}</p>` : ''}
       ${i.lost.length ? `<p class="archive-gap">${N('lost', i.lost.length)}</p>` : ''}
+      ${i.cut ? `<p class="archive-gap">${T('cut.'+i.unit, {n:i.size})}</p>` : ''}
       ${i.sessionTitle ? `<p class="muted">${T('filedUnder', {title:esc(i.sessionTitle)})}</p>` : ''}
       <div class="actions">
         ${i.bytes ? `<a class="text-link" href="/api/teacher/archive/${esc(i.id)}/file" ${i.inline ? 'target="_blank" rel="noopener"' : 'download'}>${icon(i.inline ? 'arrowUp' : 'download', 16)}${T('open')}</a>` : ''}

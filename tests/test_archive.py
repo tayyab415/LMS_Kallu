@@ -1,4 +1,5 @@
 """The class archive: what a trainer may upload, what is read from it, who may open it and how the tutor quotes it."""
+from collections import Counter
 import copy
 import io
 import json
@@ -10,6 +11,7 @@ import struct
 import tempfile
 import threading
 import unittest
+from unittest import mock
 import wave
 import zipfile
 
@@ -257,6 +259,45 @@ class Reading(unittest.TestCase):
             with self.assertRaises(Refused):
                 archive.docx(Path(tmp) / "plain.docx")
 
+    def test_a_reader_that_stops_before_the_end_of_a_file_says_so(self):
+        word = lambda body: ('<w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"><w:body>'
+                             f"{body}</w:body></w:document>")
+        long = " ".join(["word"] * 500)  # more than one part of running text holds
+        with tempfile.TemporaryDirectory() as tmp:
+            notes, text = Path(tmp) / "long.docx", Path(tmp) / "long.txt"
+            notes.write_bytes(office("long", {"word/document.xml": word(
+                "".join(f"<w:p><w:r><w:t>Part {n}. {long}</w:t></w:r></w:p>" for n in range(1, 5)))}))
+            text.write_text("\n\n".join(f"Part {n}. {long}" for n in range(1, 5)))
+            for reader, path, whole in ((archive.pdf, HANDOUT, 4), (archive.pptx, DECK, 7), (archive.docx, notes, 4),
+                                        (archive.plain, text, 4)):
+                cut = []
+                self.assertEqual(whole, len(reader(path, cut=cut)), path.name)
+                self.assertEqual([], cut, path.name)
+                with mock.patch.object(archive, "PAGES", 2):
+                    pages = reader(path, cut=cut)
+                self.assertEqual(([1, 2], [3]), ([n for n, _ in pages], cut), path.name)
+            # A PDF also stops once it has given as much text as one item may hold.
+            cut = []
+            with mock.patch.object(archive, "TEXT", 100):
+                self.assertEqual(1, len(archive.pdf(HANDOUT, cut=cut)))
+            self.assertEqual([2], cut)
+
+    def test_a_long_text_file_cut_inside_a_letter_is_read_up_to_there(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "saar.txt"
+            path.write_text("अ" * 10)  # three bytes a letter
+            cut = []
+            with mock.patch.object(archive, "TEXT", 5):  # twenty bytes are read: six letters and part of a seventh
+                self.assertEqual([(1, "अ" * 6)], archive.plain(path, cut))
+            self.assertTrue(cut)
+            self.assertEqual([(1, "अ" * 10)], archive.plain(path))
+            # A file in another encoding is still refused, cut short or not.
+            path.write_bytes("café au lait".encode("latin-1"))
+            for limit in (2, 4_000_000):
+                with mock.patch.object(archive, "TEXT", limit), self.assertRaises(Refused) as refused:
+                    archive.plain(path)
+                self.assertEqual("archive_unreadable", refused.exception.code)
+
     def test_a_page_is_cut_into_passages_without_losing_a_word(self):
         page = ("Heading\n\nFirst point. It has two sentences.\n\n" + "A long sentence that carries a rule about torches. " * 60
                 + "\n\n" + "word " * 500 + "\n\nLast line.")
@@ -441,6 +482,100 @@ class Shelf(unittest.TestCase):
         self.assertEqual("archive_large", refused.exception.code)
         self.assertEqual(1, len(store.items("owner")))
 
+    def test_room_is_held_for_a_file_from_the_moment_it_is_declared(self):
+        store = self.open(file_mb=.05, total_mb=.08)
+        add = lambda size, now=1.0: store.add("owner", "sky", "An item", "a.txt", size, None, now)
+        first = add(45_000)
+        for size in (45_000, 36_000):  # its file has not come yet, and its room is already taken
+            with self.assertRaises(Refused) as refused:
+                add(size)
+            self.assertEqual("archive_full", refused.exception.code)
+        second = add(30_000)
+        with self.assertRaises(Refused) as refused:
+            add(6_000)
+        self.assertEqual("archive_full", refused.exception.code)
+        # The second file may not grow into the room held for the first.
+        with self.assertRaises(Refused) as refused:
+            store.take(store.item("owner", second), io.BytesIO(b"word " * 8_000))
+        self.assertEqual("archive_large", refused.exception.code)
+        # A file that is refused, removed or given up on gives its room back.
+        self.assertEqual(35_000, len(b"word " * 7_000))
+        third = add(35_000)
+        store.remove(third)
+        fourth = add(35_000, now=2.0)
+        store.sweep(2.0 + 3700)
+        self.assertEqual([], store.items("owner"))
+        self.assertEqual({}, store._claims)
+        # A file that comes in smaller than was declared holds only what it is.
+        key = add(45_000)
+        store.take(store.item("owner", key), io.BytesIO(b"word " * 4_000))
+        store.wait()
+        self.assertEqual((20_000, {}), (store.used(), store._claims))
+        add(50_000)
+        self.assertIsNone(store.item("owner", first) or store.item("owner", fourth))
+
+    def test_two_files_arriving_at_once_cannot_both_take_the_last_of_the_room(self):
+        store = self.open(file_mb=.05, total_mb=.08)
+        together, kept, refused = threading.Barrier(2), [], []
+
+        class Sent(io.BytesIO):
+            """A file whose first bytes arrive only when the other file's do."""
+            def read(self, n=-1):
+                if not self.tell():
+                    together.wait(10)
+                return super().read(n)
+
+        def send(key):
+            try:
+                store.take(store.item("owner", key), Sent(b"word " * 9_000))
+                kept.append(key)
+            except Refused as err:
+                refused.append(err.code)
+
+        # Each page declared a small file and sends 45 kB. Either fits alone. Both do not.
+        keys = [store.add("owner", "sky", f"File {n}", f"{n}.txt", 10, None, 1.0) for n in (1, 2)]
+        threads = [threading.Thread(target=send, args=(key,)) for key in keys]
+        for thread in threads:
+            thread.start()
+        for thread in threads:
+            thread.join(20)
+        store.wait()
+        self.assertEqual((1, ["archive_large"]), (len(kept), refused))
+        self.assertEqual((45_000, kept), (store.used(), [i["id"] for i in store.items("owner")]))
+        self.assertEqual({}, store._claims)
+
+    def test_an_item_removed_while_its_file_arrives_leaves_nothing(self):
+        store, key = self.store, self.store.add("owner", "sky", "An item", "a.txt", 20, None, 1.0)
+
+        class Sent(io.BytesIO):
+            """The trainer deletes the item from another tab as the last of the file arrives."""
+            def read(self, n=-1):
+                data = super().read(n)
+                if not data:
+                    store.remove(key)
+                return data
+
+        with self.assertRaises(Refused) as refused:
+            store.take(store.item("owner", key), Sent(b"The pass mark is 70."))
+        store.wait()
+        self.assertEqual("archive_missing", refused.exception.code)
+        self.assertEqual(([], {}), (store.items("owner"), store._claims))
+        self.assertFalse((self.home / "archive" / key).exists())
+
+    def test_a_file_longer_than_is_read_says_how_far_the_reading_went(self):
+        long = "\n\n".join(f"Part {n}. " + " ".join(["word"] * 500) for n in range(1, 7)).encode()
+        with mock.patch.object(archive, "PAGES", 4):
+            item = self.put("long.txt", long)
+            handout = self.put("handout.pdf", HANDOUT.read_bytes())
+        self.assertEqual((archive.READY, True, 4.0), (item["state"], item["cut"], item["size"]))
+        self.assertEqual([1, 2, 3, 4], sorted({int(p["place"]) for p in self.store.parts(item["id"])}))
+        self.assertEqual((archive.READY, False, 4.0), (handout["state"], handout["cut"], handout["size"]))
+        # Read again with room for all of it, it is whole.
+        self.store.reread(item["id"])
+        self.store.wait()
+        again = self.store.item("owner", item["id"])
+        self.assertEqual((archive.READY, False, 6.0), (again["state"], again["cut"], again["size"]))
+
     def test_a_title_is_needed_and_is_tidied(self):
         key = self.store.add("owner", "sky", "  Visit \n handout  ", "a.txt", 5, None, 1.0)
         self.assertEqual("Visit handout", self.store.item("owner", key)["title"])
@@ -582,6 +717,47 @@ class Shelf(unittest.TestCase):
         self.assertEqual("archive_state", refused.exception.code)
 
     @unittest.skipUnless(TOOLS, "needs ffmpeg and ffprobe")
+    def test_two_requests_for_one_transcript_take_its_minutes_once(self):
+        store = self.open(minutes=3)
+        film = self.put("class.wav", sound(30), store)
+        gate, hear = threading.Event(), store.hear
+        store.hear = lambda *job: (gate.wait(10), hear(*job))
+        self.addCleanup(gate.set)
+        heard = Listener()
+        store.transcribe(film, heard)
+        # The same press from a second tab: it read the recording before the first request claimed it.
+        with self.assertRaises(Refused) as refused:
+            store.transcribe(film, heard)
+        self.assertEqual("archive_state", refused.exception.code)
+        self.assertAlmostEqual(150, store.sound, places=0)
+        gate.set()
+        store.wait()
+        self.assertEqual(archive.READY, store.item("owner", film["id"])["state"])
+        self.assertAlmostEqual(150, store.sound, places=0)
+
+    @unittest.skipUnless(TOOLS, "needs ffmpeg and ffprobe")
+    def test_minutes_taken_for_a_transcript_that_is_never_made_come_back(self):
+        store = self.open(minutes=3)
+        gate, hear = threading.Event(), store.hear
+        store.hear = lambda *job: (gate.wait(10), hear(*job))
+        self.addCleanup(gate.set)
+        heard = Listener()
+        # Deleted while it waited its turn.
+        film = self.put("class.wav", sound(30), store)
+        store.transcribe(film, heard)
+        self.assertAlmostEqual(150, store.sound, places=0)
+        store.remove(film["id"])
+        gate.set()
+        store.wait()
+        self.assertEqual((180, []), (round(store.sound), heard.heard))
+        # Its sound could not be cut into pieces.
+        film = self.put("class.wav", sound(30), store)
+        with mock.patch.object(archive, "cuts", side_effect=OSError("no sound tools")):
+            store.transcribe(film, heard)
+            store.wait()
+        self.assertEqual((archive.FAILED, 180, []), (store.item("owner", film["id"])["state"], round(store.sound), heard.heard))
+
+    @unittest.skipUnless(TOOLS, "needs ffmpeg and ffprobe")
     def test_a_transcript_that_stops_carries_on_from_where_it_stopped(self):
         store = self.open(minutes=3)
         film = self.put("class.wav", sound(70, quiet=[(20, 21), (41, 42), (62, 63)]), store)
@@ -625,9 +801,9 @@ class Shelf(unittest.TestCase):
         waiting = self.store.add("owner", "sky", "Never sent", "b.txt", 5, None, 1.0)
         db = sqlite3.connect(self.home / "db.sqlite3")
         with db:
-            db.execute("INSERT INTO archive SELECT 'aaaaaaaaaaaaaaaa',owner,course,kind,title,ext,bytes,created,session,?,note,size,words,lang,lost "
+            db.execute("INSERT INTO archive SELECT 'aaaaaaaaaaaaaaaa',owner,course,kind,title,ext,bytes,created,session,?,note,size,words,lang,lost,cut "
                        "FROM archive WHERE id=?", (archive.HEARING, ready["id"]))
-            db.execute("INSERT INTO archive SELECT 'bbbbbbbbbbbbbbbb',owner,course,kind,title,ext,bytes,created,session,?,note,size,words,lang,lost "
+            db.execute("INSERT INTO archive SELECT 'bbbbbbbbbbbbbbbb',owner,course,kind,title,ext,bytes,created,session,?,note,size,words,lang,lost,cut "
                        "FROM archive WHERE id=?", (archive.READING, ready["id"]))
         db.close()
         shutil.copytree(self.home / "archive" / ready["id"], self.home / "archive" / "bbbbbbbbbbbbbbbb")
@@ -648,8 +824,10 @@ class Shelf(unittest.TestCase):
             db.execute("INSERT INTO archive VALUES ('cccccccccccccccc','owner','sky','document','Old','txt',5,1.0,NULL,'ready','',1.0,'text','en')")
         db.close()
         again = self.open()
-        self.assertEqual([], again.item("owner", "cccccccccccccccc")["lost"])
-        self.assertEqual([], self.put("a.txt", b"Some words here.", store=again)["lost"])
+        old = again.item("owner", "cccccccccccccccc")
+        self.assertEqual(([], False), (old["lost"], old["cut"]))
+        new = self.put("a.txt", b"Some words here.", store=again)
+        self.assertEqual(([], False), (new["lost"], new["cut"]))
 
     def test_the_pages_some_text_was_left_out_of_stay_with_the_item(self):
         raw = crafted([("Helvetica", None, [b"Sub: iGOT Karmayogi Platform"])],
@@ -666,6 +844,16 @@ class Shelf(unittest.TestCase):
             hits = self.store.find("owner", ["sky"], asked)
             self.assertTrue(hits and hits[0]["place"] == page, (asked, [(h["place"], h["terms"]) for h in hits]))
         self.assertEqual([], self.store.find("owner", ["sky"], "क्या यह नहीं है"))
+
+    def test_search_counts_the_passages_as_they_are_now(self):
+        item = self.put("a.txt", b"The pass mark is 70 percent.")
+        self.assertTrue(self.store.find("owner", ["sky"], "pass mark"))
+        # Its words are replaced while a search is part-way through: what that search kept is not used again.
+        self.store._keep(item["id"], [(1.0, 1.0, "The bus leaves at 18:30 sharp.")])
+        old = "The pass mark is 70 percent."
+        self.store._terms[item["id"]] = ([old], [Counter(archive.terms(old))])
+        self.assertEqual([], self.store.find("owner", ["sky"], "pass mark"))
+        self.assertEqual(["bus", "leaves"], self.store.find("owner", ["sky"], "when does the bus leave")[0]["marks"])
 
     def test_a_row_whose_file_never_came_is_swept_after_an_hour(self):
         key = self.store.add("owner", "sky", "Never sent", "b.txt", 5, None, 1000.0)
@@ -727,6 +915,28 @@ class ByMeaning(unittest.TestCase):
 
     def vectors(self, key=None):
         return self.store.run("SELECT COUNT(*) FROM archive_vectors" + (" WHERE item=?" if key else ""), (key,) if key else ())[0][0]
+
+    def test_an_item_removed_while_it_is_being_read_keeps_no_text(self):
+        read, removed, reader = threading.Event(), threading.Event(), archive.READERS["txt"]
+
+        def slow(path, cut=None):
+            pages = reader(path, cut)
+            read.set()
+            removed.wait(10)
+            return pages
+
+        with mock.patch.dict(archive.READERS, txt=slow):
+            key = self.store.add("owner", "sky", "Exam note", "note.txt", 20, None, 100.0)
+            self.store.take(self.store.item("owner", key), io.BytesIO(b"The pass mark is 70."))
+            self.assertTrue(read.wait(10))
+            self.store.remove(key)
+            removed.set()
+            self.store.wait()
+        self.assertIsNone(self.store.item("owner", key))
+        self.assertEqual([(0,)], self.store.run("SELECT COUNT(*) FROM archive_parts WHERE item=?", (key,)))
+        self.assertEqual((0, 0), (self.vectors(key), self.ideas.documents))
+        self.assertEqual([], self.store.find("owner", ["sky"], "pass mark"))
+        self.assertFalse((self.home / "archive" / key).exists())
 
     def test_the_same_thing_in_other_words_or_the_other_language_is_found(self):
         handout = self.put("handout.pdf", HANDOUT.read_bytes())
@@ -926,6 +1136,18 @@ class Routes(unittest.TestCase):
         opened = self.c.get(f"/api/archive/{key}").json
         self.assertEqual([1, 2, 3, 3, 4], [int(p["place"]) for p in opened["parts"]])
         self.assertFalse(opened["captions"])
+
+    def test_a_file_longer_than_is_read_tells_the_trainer_and_the_trainee(self):
+        with mock.patch.object(archive, "PAGES", 2):
+            key = self.upload(HANDOUT)
+        whole = self.upload(NOTES, title="Glossary")
+        mine = self.listed()
+        self.assertEqual(((True, 2.0, "ready"), (False, "ready")),
+                         (tuple(mine[key][k] for k in ("cut", "size", "state")), tuple(mine[whole][k] for k in ("cut", "state"))))
+        opened = self.c.get(f"/api/archive/{key}").json
+        self.assertEqual((True, 2.0, [1, 2]), (opened["item"]["cut"], opened["item"]["size"],
+                                               sorted({int(p["place"]) for p in opened["parts"]})))
+        self.assertFalse(self.c.get(f"/api/archive/{whole}").json["item"]["cut"])
 
     def test_the_original_file_is_served_as_itself_and_can_be_read_in_ranges(self):
         key = self.upload(HANDOUT)

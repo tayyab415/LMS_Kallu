@@ -10,6 +10,7 @@ and it is not searched.
 """
 from __future__ import annotations
 
+import codecs
 from collections import Counter
 from contextlib import closing
 import html
@@ -52,7 +53,7 @@ SHORTEST = 10          # a piece is cut at a silence, but not before this many s
 READY, KEPT, FAILED, EMPTY, ARRIVING, READING, HEARING = "ready", "kept", "failed", "empty", "arriving", "reading", "hearing"
 # States a trainee can open. A kept item has no words to search: it is opened and nothing more.
 OPEN = (READY, KEPT)
-FIELDS = "id,owner,course,kind,title,ext,bytes,created,session,state,note,size,words,lang,lost"
+FIELDS = "id,owner,course,kind,title,ext,bytes,created,session,state,note,size,words,lang,lost,cut"
 
 
 class Refused(ValueError):
@@ -317,10 +318,12 @@ def _page(page, reader):
     return text, scrambled or any(left)
 
 
-def pdf(path, lost=None):
+def pdf(path, lost=None, cut=None):
     """[(page number, text)] of a PDF. A locked PDF is refused. A scanned page comes back empty.
 
-    lost, when given, collects the numbers of the pages some text was left out of.
+    lost, when given, collects the numbers of the pages some text was left out of. cut, when given,
+    is added to when the file is longer than is read, here and in the other readers: the item then
+    says how far the reading went, so nobody takes a search of the first part for a search of it all.
     """
     try:
         from pypdf import PdfReader
@@ -334,6 +337,8 @@ def pdf(path, lost=None):
         out, seen = [], 0
         for number, page in enumerate(reader.pages, 1):
             if number > PAGES or seen > TEXT:
+                if cut is not None:
+                    cut.append(number)
                 break
             text, left = _page(page, reader)
             text = "\n\n".join(paragraphs(reflow(text)))
@@ -352,7 +357,7 @@ W = "{http://schemas.openxmlformats.org/wordprocessingml/2006/main}"
 A = "{http://schemas.openxmlformats.org/drawingml/2006/main}"
 
 
-def docx(path):
+def docx(path, cut=None):
     """[(part number, text)] of a Word file, which has no fixed pages: a part is about a page of text."""
     try:
         with zipfile.ZipFile(path) as z:
@@ -369,10 +374,12 @@ def docx(path):
             held = []
     if held:
         out.append("\n\n".join(held))
+    if cut is not None and len(out) > PAGES:
+        cut.append(PAGES + 1)
     return [(i, text) for i, text in enumerate(out[:PAGES], 1)]
 
 
-def pptx(path):
+def pptx(path, cut=None):
     """[(slide number, text)] of a deck, in the order the slides are shown."""
     try:
         with zipfile.ZipFile(path) as z:
@@ -390,6 +397,8 @@ def pptx(path):
                     order = listed
             except (KeyError, ElementTree.ParseError):
                 pass
+            if cut is not None and len(order) > PAGES:
+                cut.append(PAGES + 1)
             out = []
             for number, name in enumerate(order[:PAGES], 1):
                 slide = _xml(_member(z, name))
@@ -400,9 +409,13 @@ def pptx(path):
         raise Refused("That deck could not be read.", "archive_unreadable") from None
 
 
-def plain(path):
+def plain(path, cut=None):
+    with open(path, "rb") as f:
+        raw = f.read(TEXT * 4 + 1)
+    more = len(raw) > TEXT * 4
     try:
-        text = Path(path).read_bytes()[:TEXT * 4].decode("utf-8-sig")
+        # A long file is cut at a byte, which may fall inside a letter. That is not a fault in the file.
+        text = codecs.getincrementaldecoder("utf-8-sig")().decode(raw[:TEXT * 4], final=not more)
     except UnicodeDecodeError:
         raise Refused("That text file is not UTF-8.", "archive_unreadable") from None
     out, held = [], []
@@ -413,6 +426,8 @@ def plain(path):
             held = []
     if held:
         out.append("\n\n".join(held))
+    if cut is not None and (more or len(out) > PAGES):
+        cut.append(PAGES + 1)
     return [(i, t) for i, t in enumerate(out[:PAGES], 1)]
 
 
@@ -669,17 +684,21 @@ class Store:
         self.file_bytes, self.total_bytes = int(file_mb * 1_000_000), int(total_mb * 1_000_000)
         # Seconds of sound this process may still send to the speech service, and its price a minute.
         self.sound, self.price = minutes * 60.0, price
-        self._lock = threading.Lock()
+        self._lock, self._captions = threading.Lock(), threading.Lock()
         self._terms = {}
+        # Room set aside for files that are arriving: {item: bytes}. A row holds no bytes until its file is whole.
+        self._claims = {}
         # Reading and hearing go first. Making vectors waits its turn behind them.
         self._jobs, self._order = queue.PriorityQueue(), itertools.count()
         self._worker = None
         self.run("CREATE TABLE IF NOT EXISTS archive (id TEXT PRIMARY KEY, owner TEXT NOT NULL, course TEXT NOT NULL, "
                  "kind TEXT NOT NULL, title TEXT NOT NULL, ext TEXT NOT NULL, bytes INTEGER NOT NULL, created REAL NOT NULL, "
                  "session TEXT, state TEXT NOT NULL, note TEXT NOT NULL, size REAL, words TEXT NOT NULL, lang TEXT NOT NULL, "
-                 "lost TEXT NOT NULL DEFAULT '[]')")
-        if "lost" not in [column[1] for column in self.run("PRAGMA table_info(archive)")]:
-            self.run("ALTER TABLE archive ADD COLUMN lost TEXT NOT NULL DEFAULT '[]'")
+                 "lost TEXT NOT NULL DEFAULT '[]', cut INTEGER NOT NULL DEFAULT 0)")
+        have = [column[1] for column in self.run("PRAGMA table_info(archive)")]
+        for name, made in (("lost", "TEXT NOT NULL DEFAULT '[]'"), ("cut", "INTEGER NOT NULL DEFAULT 0")):
+            if name not in have:
+                self.run(f"ALTER TABLE archive ADD COLUMN {name} {made}")
         self.run("CREATE TABLE IF NOT EXISTS archive_vectors (item TEXT NOT NULL, n INTEGER NOT NULL, tag TEXT NOT NULL, "
                  "vector BLOB NOT NULL, PRIMARY KEY(item,n)) WITHOUT ROWID")
         self.run("CREATE TABLE IF NOT EXISTS archive_parts (item TEXT NOT NULL, n INTEGER NOT NULL, place REAL NOT NULL, "
@@ -702,12 +721,18 @@ class Store:
         with closing(sqlite3.connect(self.database, timeout=10)) as db, db:
             return (db.executemany if many else db.execute)(sql, args).fetchall()
 
+    def _moved(self, sql, args):
+        """Whether an UPDATE changed a row. A state is claimed this way: of two requests, one finds it already taken."""
+        with closing(sqlite3.connect(self.database, timeout=10)) as db, db:
+            return db.execute(sql, args).rowcount > 0
+
     # Rows
 
     def _row(self, row):
         item = dict(zip(FIELDS.split(","), row))
         item["kind"] = kind(item["ext"])
         item["lost"] = json.loads(item["lost"])  # the pages some text was left out of
+        item["cut"] = bool(item["cut"])          # the file is longer than was read
         return item
 
     def items(self, owner, courses=None, states=None):
@@ -736,16 +761,22 @@ class Store:
         self._terms.pop(key, None)
 
     def _keep(self, key, rows):
-        """Replaces an item's passages in one transaction: [(place, upto, text)]."""
+        """Replaces an item's passages in one transaction: [(place, upto, text)].
+
+        An item removed while it was being read or heard keeps nothing. The deletes take the
+        database's write lock, so the item cannot be removed between the check and the insert.
+        """
         with self._held:
             with closing(sqlite3.connect(self.database, timeout=10)) as db, db:
                 db.execute("DELETE FROM archive_parts WHERE item=?", (key,))
                 db.execute("DELETE FROM archive_vectors WHERE item=?", (key,))
-                db.executemany("INSERT INTO archive_parts (item,n,place,upto,text) VALUES (?,?,?,?,?)",
-                               [(key, n, place, upto, text[:PASSAGE * 2]) for n, (place, upto, text) in enumerate(rows)])
+                there = db.execute("SELECT 1 FROM archive WHERE id=?", (key,)).fetchone() is not None
+                if there:
+                    db.executemany("INSERT INTO archive_parts (item,n,place,upto,text) VALUES (?,?,?,?,?)",
+                                   [(key, n, place, upto, text[:PASSAGE * 2]) for n, (place, upto, text) in enumerate(rows)])
             self._vectors.pop(key, None)
         self._terms.pop(key, None)
-        if rows and self.meaning is not None:
+        if there and rows and self.meaning is not None:
             self._queue(self.embed, key, later=True)
 
     def embed(self, key):
@@ -804,24 +835,45 @@ class Store:
     # Taking a file
 
     def add(self, owner, course, title, name, size, session, now):
-        """A row for a file about to arrive. The declared size is checked now and the real size as it arrives."""
+        """A row for a file about to arrive, with room set aside for the size the page declared.
+
+        The room is held until the file is whole, fails, or is given up on. Files arriving at the
+        same time are each counted, so together they cannot fill the archive past its size.
+        """
         ext = extension(name)
         title = " ".join(title.split()) if type(title) is str else ""
         if not 0 < len(title) <= TITLE or not all(ch.isprintable() for ch in title):
             raise Refused("Give the item a title.", "archive_title")
-        self._room(size)
-        key = secrets.token_hex(8)
-        self.run(f"INSERT INTO archive ({FIELDS}) VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)",
-                 (key, owner, course, kind(ext), title, ext, 0, now, session, EMPTY, "", None, "", "", "[]"))
-        return key
-
-    def _room(self, size):
         if type(size) is not int or size <= 0:
             raise Refused("That file is empty.", "archive_empty")
         if size > self.file_bytes:
             raise Refused(f"One file can be {self.file_bytes // 1_000_000} MB at most.", "archive_large")
-        if self.used() + size > self.total_bytes:
+        key = secrets.token_hex(8)
+        if not self._claim(key, size):
             raise Refused("The archive is full. Remove an item first.", "archive_full")
+        try:
+            self.run(f"INSERT INTO archive ({FIELDS}) VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)",
+                     (key, owner, course, kind(ext), title, ext, 0, now, session, EMPTY, "", None, "", "", "[]", 0))
+        except BaseException:
+            self._release(key)
+            raise
+        return key
+
+    def _claim(self, key, size):
+        """Sets aside room for an arriving file, or more room for one that is longer than was declared.
+
+        The check and the claim are one step. Two files that each fit alone cannot both be given the last of the room.
+        """
+        with self._lock:
+            others = sum(held for other, held in self._claims.items() if other != key)
+            if self.used() + others + size > self.total_bytes:
+                return False
+            self._claims[key] = size
+            return True
+
+    def _release(self, key):
+        with self._lock:
+            self._claims.pop(key, None)
 
     def take(self, item, stream):
         """Writes an uploaded file beside its row, checks it is what its name says, and queues the reading.
@@ -830,29 +882,42 @@ class Store:
         that fails takes its row with it, so the trainer starts again from the form.
         """
         key = item["id"]
-        with closing(sqlite3.connect(self.database, timeout=10)) as db, db:
-            claimed = db.execute("UPDATE archive SET state=? WHERE id=? AND state=?", (ARRIVING, key, EMPTY)).rowcount
-        if not claimed:
+        if not self._moved("UPDATE archive SET state=? WHERE id=? AND state=?", (ARRIVING, key, EMPTY)):
             raise Refused("This item already has its file.", "archive_state")
         folder = self.folder / key
         try:
             folder.mkdir(parents=True, exist_ok=True, mode=0o700)
-            dest, room, size = self.path(item), min(self.file_bytes, self.total_bytes - self.used()), 0
+            with self._lock:
+                room = self._claims.get(key, 0)
+            dest, size = self.path(item), 0
             with open(dest, "wb") as f:
                 while chunk := stream.read(262144):
                     size += len(chunk)
-                    if size > room:
+                    # A file longer than the page declared is given more room only if the archive still has it.
+                    if size > self.file_bytes or size > room and not self._claim(key, size):
                         raise Refused(f"One file can be {self.file_bytes // 1_000_000} MB at most, and the archive "
                                       f"holds {self.total_bytes // 1_000_000} MB in all.", "archive_large")
+                    room = max(room, size)
                     f.write(chunk)
             if not size:
                 raise Refused("That file is empty.", "archive_empty")
             if not sniff(dest, item["ext"]):
                 raise Refused("That file is not what its name says. Upload the original file.", "archive_type")
-        except BaseException:
+            # The row takes over from the claim in one step, so the room is never counted twice or not at all.
+            with self._lock:
+                kept = self._moved("UPDATE archive SET bytes=?, state=?, note='' WHERE id=? AND state=?",
+                                   (size, READING, key, ARRIVING))
+                self._claims.pop(key, None)
+            if not kept:
+                raise Refused("That item was removed while its file was arriving.", "archive_missing")
+        except BaseException as err:
+            # Removed from another tab as it arrived: its folder went with it, which is not a fault in the file.
+            gone = isinstance(err, OSError) and self._one(key) is None
             self.remove(key)
+            if gone:
+                raise Refused("That item was removed while its file was arriving.", "archive_missing") from None
             raise
-        self._set(key, bytes=size, state=READING, note="")
+        self._terms.pop(key, None)
         self._queue(self.read, key)
 
     def sweep(self, now):
@@ -874,11 +939,17 @@ class Store:
         return {sid: sorted(items, key=lambda i: i["kind"] != "recording") for sid, items in out.items()}
 
     def remove(self, key):
-        self.run("DELETE FROM archive_parts WHERE item=?", (key,))
+        """Takes an item away: its row, passages and vectors in one transaction, then its room and its files.
+
+        Work still running on it finds the row gone and keeps nothing (see _keep).
+        """
         with self._held:
-            self.run("DELETE FROM archive_vectors WHERE item=?", (key,))
+            with closing(sqlite3.connect(self.database, timeout=10)) as db, db:
+                db.execute("DELETE FROM archive WHERE id=?", (key,))
+                db.execute("DELETE FROM archive_parts WHERE item=?", (key,))
+                db.execute("DELETE FROM archive_vectors WHERE item=?", (key,))
             self._vectors.pop(key, None)
-        self.run("DELETE FROM archive WHERE id=?", (key,))
+        self._release(key)
         self._terms.pop(key, None)
         shutil.rmtree(self.folder / key, ignore_errors=True)
 
@@ -934,12 +1005,12 @@ class Store:
             # Captions may have arrived while this waited its turn. Without them it is played and not searched.
             self.run("UPDATE archive SET state=?, note='' WHERE id=? AND state=?", (KEPT, key, READING))
             return
-        lost = []
-        pages = pdf(path, lost) if item["ext"] == "pdf" else READERS[item["ext"]](path)
+        lost, cut = [], []
+        pages = pdf(path, lost, cut) if item["ext"] == "pdf" else READERS[item["ext"]](path, cut)
         rows = [(float(number), float(number), text) for number, page in pages for text in pieces(page)]
         self._keep(key, rows)
         self._set(key, size=float(len(pages)), state=READY if rows else KEPT, note="" if rows else "archive_no_text",
-                  lost=json.dumps(lost),
+                  lost=json.dumps(lost), cut=int(bool(cut)),
                   words="text" if rows else "", lang=tongue(" ".join(r[2] for r in rows[:60])))
 
     def caption(self, item, raw):
@@ -959,8 +1030,10 @@ class Store:
             raise Refused("Those captions run longer than the recording. Check they belong to it.", "archive_captions")
         if seconds and not item["size"]:
             self.run("UPDATE archive SET size=? WHERE id=?", (seconds, item["id"]))
-        (self.folder / item["id"] / "cues.json").write_text(json.dumps(lines, ensure_ascii=False))
-        self._words(item["id"], lines, "captions")
+        with self._captions:
+            # Two files sent at once for one recording: the lines shown and the passages searched are the same file's.
+            (self.folder / item["id"] / "cues.json").write_text(json.dumps(lines, ensure_ascii=False))
+            self._words(item["id"], lines, "captions")
 
     def track(self, item):
         """The recording's own caption lines as a WebVTT file, or None when it was not given any."""
@@ -1009,20 +1082,33 @@ class Store:
         with self._lock:
             if seconds > self.sound:
                 raise Refused("This server's transcription allowance does not cover that recording.", "archive_allowance")
+            # The caller read the item a moment ago. Its state is claimed as it is now, so of two requests
+            # for one recording only the first takes minutes from the allowance.
+            if not self._moved("UPDATE archive SET state=?, note='0' WHERE id=? AND state IN (?,?)",
+                               (HEARING, item["id"], KEPT, FAILED)):
+                raise Refused("This item cannot be transcribed.", "archive_state")
             self.sound -= seconds
-        self._set(item["id"], state=HEARING, note="0")
-        self._queue(self.hear, item["id"], engine)
+        self._terms.pop(item["id"], None)
+        self._queue(self.hear, item["id"], engine, seconds)
 
-    def hear(self, key, engine):
+    def hear(self, key, engine, reserved=0.0):
         """Sends the recording's sound a piece at a time. What is heard is saved after every piece,
-        so a failure costs one piece and a second try starts where the first stopped."""
+        so a failure costs one piece and a second try starts where the first stopped.
+
+        reserved is the seconds transcribe() took from the allowance for this. Whatever is not sent goes back.
+        """
         item = self._one(key)
         if not item:
+            self._back(reserved)  # removed while it waited its turn
             return
         path, saved = self.path(item), self.folder / key / "heard.json"
-        progress = self._progress(key)
-        if progress.get("bytes") != item["bytes"] or "cuts" not in progress:
-            progress = dict(bytes=item["bytes"], cuts=cuts(path, item["size"]), done=[], langs=[])
+        try:
+            progress = self._progress(key)
+            if progress.get("bytes") != item["bytes"] or "cuts" not in progress:
+                progress = dict(bytes=item["bytes"], cuts=cuts(path, item["size"]), done=[], langs=[])
+        except Exception:
+            self._back(reserved)  # nothing was sent
+            raise
         done = {round(a, 3) for a, _, _ in progress["done"]}
         try:
             with tempfile.TemporaryDirectory(dir=self.folder / key) as folder:
@@ -1051,16 +1137,21 @@ class Store:
 
     def _refund(self, progress):
         """Gives back the allowance for the pieces that were not sent."""
-        left = sum(b - a for a, b in progress["cuts"]) - sum(b - a for a, b, _ in progress["done"])
+        self._back(sum(b - a for a, b in progress["cuts"]) - sum(b - a for a, b, _ in progress["done"]))
+
+    def _back(self, seconds):
         with self._lock:
-            self.sound += max(0.0, left)
+            self.sound += max(0.0, seconds)
 
     # Finding
 
-    def _counted(self, key):
-        if key not in self._terms:
-            self._terms[key] = [Counter(terms(p["text"])) for p in self.parts(key)]
-        return self._terms[key]
+    def _counted(self, key, parts):
+        """Each passage's terms, counted once and kept for as long as the passages are the ones that were counted."""
+        texts = [p["text"] for p in parts]
+        held = self._terms.get(key)
+        if held is None or held[0] != texts:
+            held = self._terms[key] = (texts, [Counter(terms(text)) for text in texts])
+        return held[1]
 
     def find(self, owner, courses, query, extra="", k=8, only=None):
         """The passages that best match, best first: [dict(item, n, place, upto, text, score, terms, marks, near)].
@@ -1074,10 +1165,7 @@ class Store:
         for item in items:
             parts = self.parts(item["id"])
             pool += [(item, p) for p in parts]
-            counted += self._counted(item["id"])
-        if len(counted) != len(pool):
-            # A passage table changed between the two reads. Count again from what was read.
-            counted = [Counter(terms(p["text"])) for _, p in pool]
+            counted += self._counted(item["id"], parts)
         asked = set(terms(f"{query} {extra}"))
         ranked = rank(f"{query} {extra}", counted, max(k, NEAR))
         scores = dict(ranked)

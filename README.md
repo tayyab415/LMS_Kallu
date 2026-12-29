@@ -80,6 +80,7 @@ A trainer adds class recordings and study material to a course from the *Archive
 - **Hindi.** A PDF printed from a browser is read letter for letter. Hindi set in a font from before Unicode, or given back scrambled by the file, is left out and the item says which pages. A scan with no text is kept and opened but not searched.
 - **Search.** By the words of a passage, with Hindi spellings and plurals folded together and Roman Hindi read as English. When the on-device encoder's files are in `.local/gemma` (see [Search ideas and pictures](#search-ideas-and-pictures)), also by meaning: the same thing asked in other words, or in the other language. Such a result is labelled "Close in meaning". The server prints which search is on when it starts.
 - **Ask.** The tutor reads the archive of the course from any lesson and from an open item. A paragraph from a handout cites its page, one from a recording cites its minute, and the link opens there. The quote is found in that page or minute before it is shown.
+- **How much is read.** Up to 1,500 pages, slides or parts of one file, or 4 million characters. A longer file is kept whole and opens whole, and the item tells the trainer and the trainee where the reading stopped. Split the file to have all of it searched.
 - **Who sees what.** A trainee reaches only the archive of a course they have joined. Only a signed-in trainer adds, renames, moves or deletes.
 
 | Option | Default | Meaning |
