@@ -290,6 +290,7 @@ export default {
   "staff.error.meeting_reply": "{provider} sent an answer Orbit could not use. Nothing was changed.",
   "staff.error.attendance_source": "This class has no real meeting to read attendance from. Import the report file instead.",
   "staff.error.attendance_none": "{provider} has no attendance for this class yet.",
+  "staff.error.attendance_plan": "{provider} gives attendance only to an account on a paid plan (Pro or higher). Nothing was changed.",
   "staff.error.attendance_large": "{provider} has more attendance records for this class than Orbit fetches at once. Import the report file instead.",
   // Audit fixes: a failed sign-out, and the source panel of a YouTube lecture.
   "staff.leaveError": "Couldn’t sign out. Your staff session is still open.",

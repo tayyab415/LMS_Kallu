@@ -290,6 +290,7 @@ export default {
   "staff.error.meeting_reply": "{provider} से ऐसा जवाब मिला जिसे Orbit इस्तेमाल नहीं कर सकता। कुछ नहीं बदला।",
   "staff.error.attendance_source": "इस कक्षा की कोई असली मीटिंग नहीं है जिससे हाज़िरी लाई जा सके। रिपोर्ट की फ़ाइल इंपोर्ट करें।",
   "staff.error.attendance_none": "{provider} पर इस कक्षा की हाज़िरी अभी नहीं है।",
+  "staff.error.attendance_plan": "{provider} हाज़िरी सिर्फ़ पेड प्लान (Pro या उससे ऊपर) वाले खाते को देता है। कुछ नहीं बदला।",
   "staff.error.attendance_large": "{provider} पर इस कक्षा की हाज़िरी के रिकॉर्ड इतने ज़्यादा हैं कि Orbit एक बार में नहीं ला सकता। रिपोर्ट की फ़ाइल इंपोर्ट करें।",
   // Audit fixes: a failed sign-out, and the source panel of a YouTube lecture.
   "staff.leaveError": "साइन आउट नहीं हो पाया। आपका सत्र अभी खुला है।",
