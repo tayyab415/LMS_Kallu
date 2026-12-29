@@ -1,0 +1,962 @@
+{
+ "google": {
+  "calls": {
+   "create": {
+    "flat": "v2/spaces",
+    "id": "spaces.create",
+    "method": "POST",
+    "parameters": {},
+    "path": "v2/spaces",
+    "returns": "Space",
+    "scopes": [
+     "https://www.googleapis.com/auth/meetings.space.created"
+    ],
+    "sends": "Space"
+   },
+   "participants": {
+    "flat": "v2/conferenceRecords/{conferenceRecordsId}/participants",
+    "id": "conferenceRecords.participants.list",
+    "method": "GET",
+    "parameters": {
+     "filter": {
+      "example": "latest_end_time IS NULL",
+      "filterable": [
+       "earliest_start_time",
+       "latest_end_time"
+      ],
+      "forms": [
+       "earliest_start_time",
+       "latest_end_time",
+       "latest_end_time IS NULL"
+      ],
+      "required": false,
+      "type": "string",
+      "where": "query"
+     },
+     "pageSize": {
+      "format": "int32",
+      "maximum": 250,
+      "required": false,
+      "type": "integer",
+      "where": "query"
+     },
+     "pageToken": {
+      "required": false,
+      "type": "string",
+      "where": "query"
+     },
+     "parent": {
+      "named": "conferenceRecords/{conference_record}",
+      "pattern": "^conferenceRecords/[^/]+$",
+      "required": true,
+      "type": "string",
+      "where": "path"
+     }
+    },
+    "path": "v2/{+parent}/participants",
+    "returns": "ListParticipantsResponse",
+    "scopes": [
+     "https://www.googleapis.com/auth/meetings.space.created",
+     "https://www.googleapis.com/auth/meetings.space.readonly"
+    ],
+    "sends": null
+   },
+   "records": {
+    "flat": "v2/conferenceRecords",
+    "id": "conferenceRecords.list",
+    "method": "GET",
+    "parameters": {
+     "filter": {
+      "filterable": [
+       "space.meeting_code",
+       "space.name",
+       "start_time",
+       "end_time"
+      ],
+      "forms": [
+       "space.name = \"spaces/NAME\"",
+       "space.meeting_code = \"abc-mnop-xyz\"",
+       "start_time>=\"2024-01-01T00:00:00.000Z\" AND start_time<=\"2024-01-02T00:00:00.000Z\"",
+       "end_time IS NULL"
+      ],
+      "required": false,
+      "type": "string",
+      "where": "query"
+     },
+     "pageSize": {
+      "format": "int32",
+      "maximum": 100,
+      "required": false,
+      "type": "integer",
+      "where": "query"
+     },
+     "pageToken": {
+      "required": false,
+      "type": "string",
+      "where": "query"
+     }
+    },
+    "path": "v2/conferenceRecords",
+    "returns": "ListConferenceRecordsResponse",
+    "scopes": [
+     "https://www.googleapis.com/auth/meetings.space.created",
+     "https://www.googleapis.com/auth/meetings.space.readonly"
+    ],
+    "sends": null
+   },
+   "sessions": {
+    "flat": "v2/conferenceRecords/{conferenceRecordsId}/participants/{participantsId}/participantSessions",
+    "id": "conferenceRecords.participants.participantSessions.list",
+    "method": "GET",
+    "parameters": {
+     "filter": {
+      "example": "end_time IS NULL",
+      "filterable": [
+       "start_time",
+       "end_time"
+      ],
+      "forms": [
+       "start_time",
+       "end_time",
+       "end_time IS NULL"
+      ],
+      "required": false,
+      "type": "string",
+      "where": "query"
+     },
+     "pageSize": {
+      "format": "int32",
+      "maximum": 250,
+      "required": false,
+      "type": "integer",
+      "where": "query"
+     },
+     "pageToken": {
+      "required": false,
+      "type": "string",
+      "where": "query"
+     },
+     "parent": {
+      "named": "conferenceRecords/{conference_record}/participants/{participant}",
+      "pattern": "^conferenceRecords/[^/]+/participants/[^/]+$",
+      "required": true,
+      "type": "string",
+      "where": "path"
+     }
+    },
+    "path": "v2/{+parent}/participantSessions",
+    "returns": "ListParticipantSessionsResponse",
+    "scopes": [
+     "https://www.googleapis.com/auth/meetings.space.created",
+     "https://www.googleapis.com/auth/meetings.space.readonly"
+    ],
+    "sends": null
+   }
+  },
+  "revision": "20261217",
+  "root": "https://meet.googleapis.com/",
+  "schemas": {
+   "ActiveConference": {
+    "conferenceRecord": {
+     "named": "conferenceRecords/{conference_record}",
+     "readOnly": true,
+     "type": "string"
+    }
+   },
+   "AnonymousUser": {
+    "displayName": {
+     "readOnly": true,
+     "type": "string"
+    }
+   },
+   "ArtifactConfig": {
+    "recordingConfig": {
+     "$ref": "RecordingConfig"
+    },
+    "smartNotesConfig": {
+     "$ref": "SmartNotesConfig"
+    },
+    "transcriptionConfig": {
+     "$ref": "TranscriptionConfig"
+    }
+   },
+   "ConferenceRecord": {
+    "endTime": {
+     "format": "google-datetime",
+     "readOnly": true,
+     "type": "string"
+    },
+    "expireTime": {
+     "format": "google-datetime",
+     "readOnly": true,
+     "type": "string"
+    },
+    "name": {
+     "named": "conferenceRecords/{conference_record}",
+     "type": "string"
+    },
+    "space": {
+     "readOnly": true,
+     "type": "string"
+    },
+    "startTime": {
+     "format": "google-datetime",
+     "readOnly": true,
+     "type": "string"
+    }
+   },
+   "GatewaySipAccess": {
+    "sipAccessCode": {
+     "type": "string"
+    },
+    "uri": {
+     "type": "string"
+    }
+   },
+   "ListConferenceRecordsResponse": {
+    "conferenceRecords": {
+     "items": {
+      "$ref": "ConferenceRecord"
+     },
+     "type": "array"
+    },
+    "nextPageToken": {
+     "type": "string"
+    }
+   },
+   "ListParticipantSessionsResponse": {
+    "nextPageToken": {
+     "type": "string"
+    },
+    "participantSessions": {
+     "items": {
+      "$ref": "ParticipantSession"
+     },
+     "type": "array"
+    }
+   },
+   "ListParticipantsResponse": {
+    "nextPageToken": {
+     "type": "string"
+    },
+    "participants": {
+     "items": {
+      "$ref": "Participant"
+     },
+     "type": "array"
+    },
+    "totalSize": {
+     "format": "int32",
+     "type": "integer"
+    }
+   },
+   "ModerationRestrictions": {
+    "chatRestriction": {
+     "enum": [
+      "RESTRICTION_TYPE_UNSPECIFIED",
+      "HOSTS_ONLY",
+      "NO_RESTRICTION"
+     ],
+     "type": "string"
+    },
+    "defaultJoinAsViewerType": {
+     "enum": [
+      "DEFAULT_JOIN_AS_VIEWER_TYPE_UNSPECIFIED",
+      "ON",
+      "OFF"
+     ],
+     "type": "string"
+    },
+    "presentRestriction": {
+     "enum": [
+      "RESTRICTION_TYPE_UNSPECIFIED",
+      "HOSTS_ONLY",
+      "NO_RESTRICTION"
+     ],
+     "type": "string"
+    },
+    "reactionRestriction": {
+     "enum": [
+      "RESTRICTION_TYPE_UNSPECIFIED",
+      "HOSTS_ONLY",
+      "NO_RESTRICTION"
+     ],
+     "type": "string"
+    }
+   },
+   "Participant": {
+    "anonymousUser": {
+     "$ref": "AnonymousUser"
+    },
+    "earliestStartTime": {
+     "format": "google-datetime",
+     "readOnly": true,
+     "type": "string"
+    },
+    "latestEndTime": {
+     "format": "google-datetime",
+     "readOnly": true,
+     "type": "string"
+    },
+    "name": {
+     "named": "conferenceRecords/{conference_record}/participants/{participant}",
+     "readOnly": true,
+     "type": "string"
+    },
+    "phoneUser": {
+     "$ref": "PhoneUser"
+    },
+    "signedinUser": {
+     "$ref": "SignedinUser"
+    }
+   },
+   "ParticipantSession": {
+    "endTime": {
+     "format": "google-datetime",
+     "readOnly": true,
+     "type": "string"
+    },
+    "name": {
+     "type": "string"
+    },
+    "startTime": {
+     "format": "google-datetime",
+     "readOnly": true,
+     "type": "string"
+    }
+   },
+   "PhoneAccess": {
+    "languageCode": {
+     "type": "string"
+    },
+    "phoneNumber": {
+     "type": "string"
+    },
+    "pin": {
+     "type": "string"
+    },
+    "regionCode": {
+     "type": "string"
+    }
+   },
+   "PhoneUser": {
+    "displayName": {
+     "readOnly": true,
+     "type": "string"
+    }
+   },
+   "RecordingConfig": {
+    "autoRecordingGeneration": {
+     "enum": [
+      "AUTO_GENERATION_TYPE_UNSPECIFIED",
+      "ON",
+      "OFF"
+     ],
+     "type": "string"
+    }
+   },
+   "SignedinUser": {
+    "displayName": {
+     "readOnly": true,
+     "type": "string"
+    },
+    "user": {
+     "named": "users/{user}",
+     "readOnly": true,
+     "type": "string"
+    }
+   },
+   "SmartNotesConfig": {
+    "autoSmartNotesGeneration": {
+     "enum": [
+      "AUTO_GENERATION_TYPE_UNSPECIFIED",
+      "ON",
+      "OFF"
+     ],
+     "type": "string"
+    }
+   },
+   "Space": {
+    "activeConference": {
+     "$ref": "ActiveConference"
+    },
+    "config": {
+     "$ref": "SpaceConfig"
+    },
+    "gatewaySipAccess": {
+     "items": {
+      "$ref": "GatewaySipAccess"
+     },
+     "readOnly": true,
+     "type": "array"
+    },
+    "meetingCode": {
+     "example": "abc-mnop-xyz",
+     "named": "[a-z]+-[a-z]+-[a-z]+",
+     "readOnly": true,
+     "type": "string"
+    },
+    "meetingUri": {
+     "example": "https://meet.google.com/abc-mnop-xyz",
+     "readOnly": true,
+     "type": "string"
+    },
+    "name": {
+     "example": "jQCFfuBOdN5z",
+     "named": "spaces/{space}",
+     "type": "string"
+    },
+    "phoneAccess": {
+     "items": {
+      "$ref": "PhoneAccess"
+     },
+     "readOnly": true,
+     "type": "array"
+    }
+   },
+   "SpaceConfig": {
+    "accessType": {
+     "enum": [
+      "ACCESS_TYPE_UNSPECIFIED",
+      "OPEN",
+      "TRUSTED",
+      "RESTRICTED"
+     ],
+     "type": "string"
+    },
+    "artifactConfig": {
+     "$ref": "ArtifactConfig"
+    },
+    "attendanceReportGenerationType": {
+     "enum": [
+      "ATTENDANCE_REPORT_GENERATION_TYPE_UNSPECIFIED",
+      "GENERATE_REPORT",
+      "DO_NOT_GENERATE"
+     ],
+     "type": "string"
+    },
+    "entryPointAccess": {
+     "enum": [
+      "ENTRY_POINT_ACCESS_UNSPECIFIED",
+      "ALL",
+      "CREATOR_APP_ONLY"
+     ],
+     "type": "string"
+    },
+    "moderation": {
+     "enum": [
+      "MODERATION_UNSPECIFIED",
+      "OFF",
+      "ON"
+     ],
+     "type": "string"
+    },
+    "moderationRestrictions": {
+     "$ref": "ModerationRestrictions"
+    }
+   },
+   "TranscriptionConfig": {
+    "autoTranscriptionGeneration": {
+     "enum": [
+      "AUTO_GENERATION_TYPE_UNSPECIFIED",
+      "ON",
+      "OFF"
+     ],
+     "type": "string"
+    }
+   }
+  },
+  "space_methods": [
+   "create",
+   "endActiveConference",
+   "get",
+   "patch"
+  ],
+  "token": {
+   "endpoint": "https://oauth2.googleapis.com/token",
+   "grants": [
+    "authorization_code",
+    "refresh_token",
+    "urn:ietf:params:oauth:grant-type:device_code",
+    "urn:ietf:params:oauth:grant-type:jwt-bearer"
+   ],
+   "methods": [
+    "client_secret_post",
+    "client_secret_basic"
+   ]
+  },
+  "version": "v2"
+ },
+ "read": "2026-12-30",
+ "sources": {
+  "google-meet.json": {
+   "bytes": 81064,
+   "sha256": "21f3d73e1257807c25eb5594a5d9570d3738ae60170e0de5ac1cb91be4b94e24",
+   "url": "https://meet.googleapis.com/$discovery/rest?version=v2"
+  },
+  "google-oauth.json": {
+   "bytes": 1399,
+   "sha256": "3034a531c69bd2cc9b8f8d930eb20e54fc701fc2d0e856f06f05ff7745886e88",
+   "url": "https://accounts.google.com/.well-known/openid-configuration"
+  },
+  "zoom-meetings.json": {
+   "bytes": 1174178,
+   "sha256": "16948b18c51c22a5b9bd125048472527a26bb61f5680596808032ef0d629af03",
+   "url": "https://developers.zoom.us/api/zoap/meetings/methods"
+  },
+  "zoom-oauth.json": {
+   "bytes": 486,
+   "sha256": "876e9e5c0992e73bd71e8dcd751617c042c8865652f53d5e392a0213baa35d51",
+   "url": "https://zoom.us/.well-known/oauth-authorization-server"
+  }
+ },
+ "zoom": {
+  "calls": {
+   "create": {
+    "id": "meetingCreate",
+    "method": "POST",
+    "parameters": {
+     "userId": {
+      "example": "30R7kT7bTIKSNUFEuH_Qlg",
+      "required": true,
+      "type": "string",
+      "where": "path"
+     }
+    },
+    "path": "/users/{userId}/meetings",
+    "replies": {
+     "201": [],
+     "400": [
+      300,
+      3000,
+      3161
+     ],
+     "404": [
+      1001
+     ],
+     "429": []
+    },
+    "returns": {
+     "agenda": {
+      "example": "My Meeting",
+      "type": "string"
+     },
+     "assistant_id": {
+      "example": "kFFvsJc-Q1OSxaJQLvaa_A",
+      "type": "string"
+     },
+     "chat_join_url": {
+      "example": "https://example.com/launch/jc/11111",
+      "type": "string"
+     },
+     "created_at": {
+      "example": "2022-03-25T07:29:29Z",
+      "format": "date-time",
+      "type": "string"
+     },
+     "creation_source": {
+      "enum": [
+       "other",
+       "open_api",
+       "web_portal",
+       "zoom_scheduler"
+      ],
+      "example": "open_api",
+      "type": "string"
+     },
+     "duration": {
+      "example": 60,
+      "type": "integer"
+     },
+     "dynamic_host_key": {
+      "example": "123456",
+      "type": "string"
+     },
+     "encrypted_password": {
+      "example": "8pEkRweVXPV3Ob2KJYgFTRlDtl1gSn.1",
+      "type": "string"
+     },
+     "h323_password": {
+      "example": "123456",
+      "type": "string"
+     },
+     "host_email": {
+      "example": "jchill@example.com",
+      "format": "email",
+      "type": "string"
+     },
+     "host_id": {
+      "example": "30R7kT7bTIKSNUFEuH_Qlg",
+      "type": "string"
+     },
+     "id": {
+      "example": 92674392836,
+      "format": "int64",
+      "type": "integer"
+     },
+     "join_url": {
+      "example": "https://example.com/j/11111",
+      "type": "string"
+     },
+     "occurrences": {
+      "type": "array"
+     },
+     "password": {
+      "example": "123456",
+      "type": "string"
+     },
+     "pmi": {
+      "example": "97891943927",
+      "type": "string"
+     },
+     "pre_schedule": {
+      "default": false,
+      "example": false,
+      "type": "boolean"
+     },
+     "pstn_password": {
+      "example": "123456",
+      "type": "string"
+     },
+     "recurrence": {
+      "type": "object"
+     },
+     "registration_url": {
+      "example": "https://example.com/meeting/register/7ksAkRCoEpt1Jm0wa-E6lICLur9e7Lde5oW6",
+      "type": "string"
+     },
+     "sensitivity_label_id": {
+      "example": "WAzVaIjFR1Cxd767i9jksw",
+      "type": "string"
+     },
+     "settings": {
+      "type": "object"
+     },
+     "start_time": {
+      "example": "2022-03-25T07:29:29Z",
+      "format": "date-time",
+      "type": "string"
+     },
+     "start_url": {
+      "example": "https://example.com/s/12345678901?zak=example_zak_token",
+      "type": "string"
+     },
+     "status": {
+      "enum": [
+       "waiting",
+       "started"
+      ],
+      "example": "waiting",
+      "type": "string"
+     },
+     "template_id": {
+      "example": "Dv4YdINdTk+Z5RToadh5ug==",
+      "type": "string"
+     },
+     "timezone": {
+      "example": "America/Los_Angeles",
+      "type": "string"
+     },
+     "topic": {
+      "example": "My Meeting",
+      "maxLength": 200,
+      "type": "string"
+     },
+     "tracking_fields": {
+      "type": "array"
+     },
+     "type": {
+      "default": 2,
+      "enum": [
+       1,
+       2,
+       3,
+       8,
+       10
+      ],
+      "example": 2,
+      "type": "integer"
+     },
+     "uuid": {
+      "example": "aDYlohsHRtCd4ii1uC2+hA==",
+      "type": "string"
+     }
+    },
+    "scopes": [
+     "meeting:write:meeting",
+     "meeting:write:meeting:admin"
+    ],
+    "sends": {
+     "fields": {
+      "agenda": {
+       "example": "My Meeting",
+       "maxLength": 2000,
+       "type": "string"
+      },
+      "default_password": {
+       "default": true,
+       "example": true,
+       "type": "boolean"
+      },
+      "duration": {
+       "default": 60,
+       "example": 60,
+       "maximum": 1440,
+       "minimum": 1,
+       "type": "integer"
+      },
+      "password": {
+       "example": "123456",
+       "maxLength": 10,
+       "type": "string"
+      },
+      "pre_schedule": {
+       "default": false,
+       "example": false,
+       "type": "boolean"
+      },
+      "recurrence": {
+       "type": "object"
+      },
+      "schedule_for": {
+       "example": "jchill@example.com",
+       "type": "string"
+      },
+      "sensitivity_label_id": {
+       "example": "WAzVaIjFR1Cxd767i9jksw",
+       "type": "string"
+      },
+      "settings": {
+       "type": "object"
+      },
+      "start_time": {
+       "example": "2022-03-25T07:32:55Z",
+       "format": "date-time",
+       "type": "string"
+      },
+      "template_id": {
+       "example": "Dv4YdINdTk+Z5RToadh5ug==",
+       "type": "string"
+      },
+      "timezone": {
+       "example": "America/Los_Angeles",
+       "type": "string"
+      },
+      "topic": {
+       "example": "My Meeting",
+       "maxLength": 200,
+       "type": "string"
+      },
+      "tracking_fields": {
+       "type": "array"
+      },
+      "type": {
+       "default": 2,
+       "enum": [
+        1,
+        2,
+        3,
+        8,
+        10
+       ],
+       "example": 2,
+       "type": "integer"
+      }
+     },
+     "required": [],
+     "types": [
+      "application/json"
+     ]
+    }
+   },
+   "participants": {
+    "id": "pastMeetingParticipants",
+    "method": "GET",
+    "parameters": {
+     "meetingId": {
+      "example": "ABCDE12345",
+      "required": true,
+      "type": "string",
+      "where": "path"
+     },
+     "next_page_token": {
+      "example": "IAfJX3jsOLW7w3dokmFl84zOa0MAVGyMEB2",
+      "required": false,
+      "type": "string",
+      "where": "query"
+     },
+     "page_size": {
+      "default": 30,
+      "example": 30,
+      "maximum": 300,
+      "required": false,
+      "type": "integer",
+      "where": "query"
+     }
+    },
+    "path": "/past_meetings/{meetingId}/participants",
+    "replies": {
+     "200": [],
+     "400": [
+      200,
+      12702
+     ],
+     "404": [
+      3001
+     ],
+     "429": []
+    },
+    "returns": {
+     "next_page_token": {
+      "example": "Tva2CuIdTgsv8wAnhyAdU3m06Y2HuLQtlh3",
+      "type": "string"
+     },
+     "page_count": {
+      "example": 1,
+      "type": "integer"
+     },
+     "page_size": {
+      "default": 30,
+      "example": 30,
+      "maximum": 300,
+      "type": "integer"
+     },
+     "participants": {
+      "type": "array"
+     },
+     "total_records": {
+      "example": 1,
+      "type": "integer"
+     }
+    },
+    "row": {
+     "duration": {
+      "example": 259,
+      "type": "integer"
+     },
+     "failover": {
+      "example": false,
+      "type": "boolean"
+     },
+     "id": {
+      "example": "30R7kT7bTIKSNUFEuH_Qlg",
+      "type": "string"
+     },
+     "internal_user": {
+      "default": false,
+      "example": false,
+      "type": "boolean"
+     },
+     "join_time": {
+      "example": "2022-03-23T06:58:09Z",
+      "format": "date-time",
+      "type": "string"
+     },
+     "leave_time": {
+      "example": "2022-03-23T07:02:28Z",
+      "format": "date-time",
+      "type": "string"
+     },
+     "name": {
+      "example": "Jill Chill",
+      "type": "string"
+     },
+     "registrant_id": {
+      "example": "_f08HhPJS82MIVLuuFaJPg",
+      "type": "string"
+     },
+     "status": {
+      "enum": [
+       "in_meeting",
+       "in_waiting_room"
+      ],
+      "example": "in_meeting",
+      "type": "string"
+     },
+     "user_email": {
+      "example": "jchill@example.com",
+      "type": "string"
+     },
+     "user_id": {
+      "example": "27423744",
+      "type": "string"
+     }
+    },
+    "scopes": [
+     "meeting:read:list_past_participants",
+     "meeting:read:list_past_participants:admin"
+    ]
+   },
+   "remove": {
+    "id": "meetingDelete",
+    "method": "DELETE",
+    "parameters": {
+     "cancel_meeting_reminder": {
+      "example": true,
+      "required": false,
+      "type": "boolean",
+      "where": "query"
+     },
+     "meetingId": {
+      "example": 85746065,
+      "format": "int64",
+      "required": true,
+      "type": "integer",
+      "where": "path"
+     },
+     "occurrence_id": {
+      "example": "1648194360000",
+      "required": false,
+      "type": "string",
+      "where": "query"
+     },
+     "schedule_for_reminder": {
+      "example": true,
+      "required": false,
+      "type": "boolean",
+      "where": "query"
+     }
+    },
+    "path": "/meetings/{meetingId}",
+    "replies": {
+     "204": [],
+     "400": [
+      300,
+      3000,
+      3018,
+      3037,
+      3161
+     ],
+     "404": [
+      3001
+     ],
+     "429": []
+    },
+    "scopes": [
+     "meeting:delete:meeting",
+     "meeting:delete:meeting:admin"
+    ]
+   }
+  },
+  "security": {
+   "openapi_authorization": {
+    "scheme": "bearer",
+    "type": "http"
+   }
+  },
+  "server": "https://api.zoom.us/v2",
+  "token": {
+   "endpoint": "https://zoom.us/oauth/token",
+   "grants": [
+    "authorization_code",
+    "refresh_token",
+    "client_credentials",
+    "urn:ietf:params:oauth:grant-type:jwt-bearer"
+   ],
+   "methods": [
+    "client_secret_basic"
+   ]
+  },
+  "version": "2"
+ }
+}

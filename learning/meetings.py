@@ -34,6 +34,7 @@ MESSAGES = dict(
     meeting_reply="{provider} sent an answer Orbit could not use. Nothing was changed.",
     meeting_zone="ORBIT_TIMEZONE is not a time zone this server knows. Nothing was changed.",
     attendance_none="{provider} has no attendance for this class yet.",
+    attendance_plan="{provider} gives attendance only to an account on a paid plan (Pro or higher). Nothing was changed.",
     attendance_large="{provider} has more attendance records for this class than Orbit fetches at once. "
                      "Import the report file instead.")
 
@@ -176,6 +177,7 @@ class Provider:
 
     id = label = host = ""
     keys = ()
+    refusals = {}  # refusals of an attendance read that the provider documents, by status and code
 
     def secrets(self):
         return [os.environ.get(k, "").strip() for k in self.keys]
@@ -238,7 +240,10 @@ class Provider:
     def get(self, url, budget):
         status, reply = self.call("GET", url, budget=budget)
         if status != 200:
-            self.fail("meeting_refused", detail(status, reply))
+            why = detail(status, reply)
+            if why in self.refusals:
+                self.fail(self.refusals[why], status=400)
+            self.fail("meeting_refused", why)
         return read(self.label, reply)
 
     def pages(self, url, field, budget, token="pageToken", following="nextPageToken"):
@@ -283,6 +288,10 @@ class Zoom(Provider):
 
     id, label, host = "zoom", "Zoom", "zoom.us"
     keys = ("ORBIT_ZOOM_ACCOUNT_ID", "ORBIT_ZOOM_CLIENT_ID", "ORBIT_ZOOM_CLIENT_SECRET", "ORBIT_ZOOM_USER")
+    # Zoom's own definition of this call: 400 with code 200 is "Only available for paid account",
+    # and 404 with code 3001 is a meeting Zoom has no record of, which one never held is.
+    refusals = {"HTTP 400, 200": "attendance_plan", "HTTP 404, 3001": "attendance_none"}
+    PAGE = 300  # rows a page, the most Zoom allows; its default is 30
 
     def api(self):
         return base(self.label, "ORBIT_ZOOM_API", "https://api.zoom.us/v2")
@@ -317,8 +326,8 @@ class Zoom(Provider):
     def participants(self, meeting):
         """One row per person from the latest time this meeting ran. Needs a paid Zoom plan."""
         budget, people = [CALLS], {}
-        rows = self.pages(f"{self.api()}/past_meetings/{parse.quote(meeting, safe='')}/participants",
-                          "participants", budget, "next_page_token", "next_page_token")
+        rows = self.pages(f"{self.api()}/past_meetings/{parse.quote(meeting, safe='')}/participants"
+                          f"?page_size={self.PAGE}", "participants", budget, "next_page_token", "next_page_token")
         for r in rows:
             name, seconds = r.get("name"), r.get("duration")
             if type(name) is not str or not name.strip() or r.get("status") == "in_waiting_room":
@@ -344,6 +353,10 @@ class Zoom(Provider):
             p["name"] = (f"{first} ({', '.join(later)})" if later else first)[:120]
             covered = present(p.pop("spans"))
             p["seconds"] = p["seconds"] if covered is None else min(p["seconds"], covered)
+        # Zoom: "If participant durations are returned as 0, the request may have been made before
+        # processing completed." A list where nobody has a second yet is not kept.
+        if people and not any(p["seconds"] for p in people.values()):
+            self.fail("attendance_none", status=400)
         return self.rows(people.values())
 
 

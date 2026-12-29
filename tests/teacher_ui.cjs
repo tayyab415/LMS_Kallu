@@ -296,6 +296,14 @@ async function realMeetings(p) {
   assert.match(await made.locator('.report').innerText(),/Zoom report · 3 names[\s\S]+39[\s\S]+30[\s\S]+Not on the class list · Priya Iyer/)
   assert.equal(await made.locator('.attendance summary small').innerText(),'2 of 3 names matched')
   await screen(p,'fetched-attendance','.report table')
+  // An account on Zoom's free plan: Zoom refuses attendance. The teacher reads why and the list already fetched stays.
+  const refused = made.locator('.fetch .errors [role=alert]')
+  await provider('free')
+  await made.locator('.fetch button').click()
+  await refused.waitFor()
+  assert.equal((await refused.innerText()).trim(),'Zoom gives attendance only to an account on a paid plan (Pro or higher). Nothing was changed.')
+  assert.deepEqual((await made.locator('.report tbody th').allInnerTexts()).map(t=>t.trim()),['Asha Verma','Ravi K'])
+  await screen(p,'attendance-plan','.fetch .errors [role=alert]')
   // The provider fails: the teacher reads why, the form keeps what was typed and no class appears.
   await provider('down')
   await schedule('Summits, live on Zoom')
@@ -315,6 +323,13 @@ async function realMeetings(p) {
   assert.deepEqual((await accounts())[0],'Zoom खाता जुड़ा है')
   assert.match(await made.locator('.provider').innerText(),/Zoom\s*असली मीटिंग/)
   await screen(p,'provider-error','#schedule .errors [role=alert]')
+  await provider('free')
+  await made.locator('.attendance summary').click()
+  await made.locator('.fetch button').click()
+  await refused.waitFor()
+  assert.equal((await refused.innerText()).trim(),'Zoom हाज़िरी सिर्फ़ पेड प्लान (Pro या उससे ऊपर) वाले खाते को देता है। कुछ नहीं बदला।')
+  await screen(p,'attendance-plan','.fetch .errors [role=alert]')
+  await provider('down')
   await language(p,'en')
   await ready(p,'#schedule')
   // Deleting still works while the provider is down. The teacher is told the meeting is still there.

@@ -56,11 +56,12 @@ class Fake:
 
 
 def browser_stand_in():
-    """A Zoom the browser suites can switch: POST /control/on, /control/down or /control/off.
+    """A Zoom the browser suites can switch: POST /control/on, /control/free, /control/down or /control/off.
 
     The app under test runs in this process and reads its credentials when it calls out, so
     the switch sets or clears them here. "down" keeps the account connected and fails every
-    new meeting and every cancellation.
+    new meeting and every cancellation. "free" is an account on Zoom's free plan: meetings
+    work and attendance is refused the way Zoom documents.
     """
     for key in [k for k in os.environ if k.startswith(("ORBIT_ZOOM", "ORBIT_GOOGLE"))]:
         del os.environ[key]  # a browser suite never reaches a real account
@@ -71,8 +72,9 @@ def browser_stand_in():
     person = lambda name, seconds: dict(name=name, duration=seconds, status="in_meeting", user_email="",
                                         join_time="2031-01-08T11:31:00Z", leave_time="2031-01-08T12:10:00Z")
     fake.on("POST", "/oauth/token", (200, dict(access_token="browser-token", token_type="bearer", expires_in=3599)))
-    fake.on("GET", f"/v2/past_meetings/{MEETING['id']}/participants", (200, dict(participants=[
-        person("Asha Verma", 2340), person("Ravi K", 1800), person("Priya Iyer", 600)])))
+    listed = (200, dict(participants=[person("Asha Verma", 2340), person("Ravi K", 1800), person("Priya Iyer", 600)]))
+    unpaid = (400, dict(code=200, message="Only available for paid account: browser-account"))
+    fake.on("GET", f"/v2/past_meetings/{MEETING['id']}/participants", listed)
 
     def switch(mode):
         def reply(handler):
@@ -80,12 +82,13 @@ def browser_stand_in():
                 os.environ.pop(key, None)
             if mode != "off":
                 os.environ.update(account)
-            working = mode == "on"
+            working = mode in ("on", "free")
+            fake.on("GET", f"/v2/past_meetings/{MEETING['id']}/participants", unpaid if mode == "free" else listed)
             fake.on("POST", "/v2/users/host%40school.example/meetings", (201, MEETING) if working else (500, b"down"))
             fake.on("DELETE", f"/v2/meetings/{MEETING['id']}", (204, b"") if working else (500, b"down"))
             handler.send_response(204)
             handler.end_headers()
         return reply
-    for mode in ("on", "down", "off"):
+    for mode in ("on", "free", "down", "off"):
         fake.on("POST", "/control/" + mode, switch(mode))
     return fake

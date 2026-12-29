@@ -53,6 +53,18 @@ stand-in's replies.
 | `21-attendance-fetched.png` | The same class after "Fetch attendance from Zoom": two names matched to students, one not on the class list. |
 | `22-real-meeting-phone.png` | The first screen at 390 px. |
 
+Added 30 Dec 2026, from the same suite and the same stand-in. The stand-in answers the way Zoom's own
+API definition says a free account is answered: HTTP 400 with code 200.
+
+| File | What it shows |
+| --- | --- |
+| `meetings/zoom-free-plan.png` | "Fetch attendance from Zoom" on a free Zoom account. The teacher reads that attendance needs a paid plan. The list fetched earlier stays. |
+| `meetings/zoom-free-plan-hindi.png` | The same message in Hindi. |
+
+The check of the real services without an account has no pictures. Its evidence is a saved result:
+[what the live servers answered](../../evals/meetings/results/2026-12-30.json), explained in
+[evals/meetings/README.md](../../evals/meetings/README.md).
+
 ## Ask and voice, from the real service
 
 Captured on 29 Dec 2026 from `feature/chat-voice` by `python -m evals.ask.evidence`. One throwaway server

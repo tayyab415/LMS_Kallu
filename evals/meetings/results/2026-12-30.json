@@ -1,0 +1,246 @@
+{
+ "run": "2026-12-30",
+ "credentials": "made-up words; no account",
+ "passed": 9,
+ "of": 9,
+ "requests": 25,
+ "rows": [
+  {
+   "provider": "Zoom",
+   "step": "token",
+   "sent": {
+    "method": "POST",
+    "address": "https://zoom.us/oauth/token",
+    "query": [],
+    "answer": "HTTP 400, invalid_client"
+   },
+   "expected": "HTTP 400, invalid_client",
+   "orbit": {
+    "code": "meeting_auth",
+    "says": "Zoom did not accept the saved credentials (HTTP 400, invalid_client). Nothing was changed."
+   },
+   "control": {
+    "what": "the same request with a grant type that does not exist",
+    "sent": {
+     "method": "POST",
+     "address": "https://zoom.us/oauth/token",
+     "query": [],
+     "answer": "HTTP 400, unsupported_grant_type"
+    },
+    "expected": "HTTP 400, unsupported_grant_type"
+   },
+   "passed": true
+  },
+  {
+   "provider": "Google Meet",
+   "step": "token",
+   "sent": {
+    "method": "POST",
+    "address": "https://oauth2.googleapis.com/token",
+    "query": [],
+    "answer": "HTTP 401, invalid_client"
+   },
+   "expected": "HTTP 401, invalid_client",
+   "orbit": {
+    "code": "meeting_auth",
+    "says": "Google Meet did not accept the saved credentials (HTTP 401, invalid_client). Nothing was changed."
+   },
+   "control": {
+    "what": "the same request with a grant type that does not exist",
+    "sent": {
+     "method": "POST",
+     "address": "https://oauth2.googleapis.com/token",
+     "query": [],
+     "answer": "HTTP 400, unsupported_grant_type"
+    },
+    "expected": "HTTP 400, unsupported_grant_type"
+   },
+   "passed": true
+  },
+  {
+   "provider": "Zoom",
+   "step": "new meeting",
+   "sent": {
+    "method": "POST",
+    "address": "https://api.zoom.us/v2/users/nobody%40example.com/meetings",
+    "query": [],
+    "answer": "HTTP 401, 124"
+   },
+   "expected": "HTTP 401, 124",
+   "orbit": {
+    "code": "meeting_auth",
+    "says": "Zoom did not accept the saved credentials (HTTP 401, 124). Nothing was changed."
+   },
+   "control": {
+    "what": "a neighbouring address that should not exist",
+    "sent": {
+     "method": "POST",
+     "address": "https://api.zoom.us/v2/users/nobody%40example.com/meetingz",
+     "answer": "HTTP 404, 2300"
+    },
+    "expected": "HTTP 404"
+   },
+   "passed": true
+  },
+  {
+   "provider": "Zoom",
+   "step": "cancel meeting",
+   "sent": {
+    "method": "DELETE",
+    "address": "https://api.zoom.us/v2/meetings/85746065432",
+    "query": [],
+    "answer": "HTTP 401, 124"
+   },
+   "expected": "HTTP 401, 124",
+   "orbit": {
+    "code": "meeting_auth",
+    "says": "Zoom did not accept the saved credentials (HTTP 401, 124). Nothing was changed."
+   },
+   "control": {
+    "what": "a neighbouring address that should not exist",
+    "sent": {
+     "method": "DELETE",
+     "address": "https://api.zoom.us/v2/meetingz/85746065432",
+     "answer": "HTTP 404, 2300"
+    },
+    "expected": "HTTP 404"
+   },
+   "passed": true
+  },
+  {
+   "provider": "Zoom",
+   "step": "attendance",
+   "sent": {
+    "method": "GET",
+    "address": "https://api.zoom.us/v2/past_meetings/85746065432/participants",
+    "query": [
+     "page_size"
+    ],
+    "answer": "HTTP 401, 124"
+   },
+   "expected": "HTTP 401, 124",
+   "orbit": {
+    "code": "meeting_auth",
+    "says": "Zoom did not accept the saved credentials (HTTP 401, 124). Nothing was changed."
+   },
+   "limit": "Zoom answers any GET under /past_meetings/{id}/ this way, whatever the last word is, and 404 to any other method there. So this shows the start of the address and the method. The last word, participants, rests on Zoom's published definition alone.",
+   "control": {
+    "what": "a neighbouring address that should not exist",
+    "sent": {
+     "method": "GET",
+     "address": "https://api.zoom.us/v2/past_meetingz/85746065432/participants",
+     "answer": "HTTP 404, 2300"
+    },
+    "expected": "HTTP 404"
+   },
+   "passed": true
+  },
+  {
+   "provider": "Google Meet",
+   "step": "new space",
+   "sent": {
+    "method": "POST",
+    "address": "https://meet.googleapis.com/v2/spaces",
+    "query": [],
+    "answer": "HTTP 401, UNAUTHENTICATED"
+   },
+   "expected": "HTTP 401, UNAUTHENTICATED",
+   "orbit": {
+    "code": "meeting_auth",
+    "says": "Google Meet did not accept the saved credentials (HTTP 401, UNAUTHENTICATED). Nothing was changed."
+   },
+   "control": {
+    "what": "a neighbouring address that should not exist",
+    "sent": {
+     "method": "POST",
+     "address": "https://meet.googleapis.com/v2/spacez",
+     "answer": "HTTP 404"
+    },
+    "expected": "HTTP 404"
+   },
+   "passed": true
+  },
+  {
+   "provider": "Google Meet",
+   "step": "attendance: calls held in the space",
+   "sent": {
+    "method": "GET",
+    "address": "https://meet.googleapis.com/v2/conferenceRecords",
+    "query": [
+     "filter",
+     "pageSize"
+    ],
+    "answer": "HTTP 401, UNAUTHENTICATED"
+   },
+   "expected": "HTTP 401, UNAUTHENTICATED",
+   "orbit": {
+    "code": "meeting_auth",
+    "says": "Google Meet did not accept the saved credentials (HTTP 401, UNAUTHENTICATED). Nothing was changed."
+   },
+   "control": {
+    "what": "a neighbouring address that should not exist",
+    "sent": {
+     "method": "GET",
+     "address": "https://meet.googleapis.com/v2/conferenceRecordz",
+     "answer": "HTTP 404"
+    },
+    "expected": "HTTP 404"
+   },
+   "passed": true
+  },
+  {
+   "provider": "Google Meet",
+   "step": "attendance: people in a call",
+   "sent": {
+    "method": "GET",
+    "address": "https://meet.googleapis.com/v2/conferenceRecords/probe-record/participants",
+    "query": [
+     "pageSize"
+    ],
+    "answer": "HTTP 401, UNAUTHENTICATED"
+   },
+   "expected": "HTTP 401, UNAUTHENTICATED",
+   "orbit": {
+    "code": "meeting_auth",
+    "says": "Google Meet did not accept the saved credentials (HTTP 401, UNAUTHENTICATED). Nothing was changed."
+   },
+   "control": {
+    "what": "a neighbouring address that should not exist",
+    "sent": {
+     "method": "GET",
+     "address": "https://meet.googleapis.com/v2/conferenceRecords/probe-record/participantz",
+     "answer": "HTTP 404"
+    },
+    "expected": "HTTP 404"
+   },
+   "passed": true
+  },
+  {
+   "provider": "Google Meet",
+   "step": "attendance: one person's visits",
+   "sent": {
+    "method": "GET",
+    "address": "https://meet.googleapis.com/v2/conferenceRecords/probe-record/participants/probe-person/participantSessions",
+    "query": [
+     "pageSize"
+    ],
+    "answer": "HTTP 401, UNAUTHENTICATED"
+   },
+   "expected": "HTTP 401, UNAUTHENTICATED",
+   "orbit": {
+    "code": "meeting_auth",
+    "says": "Google Meet did not accept the saved credentials (HTTP 401, UNAUTHENTICATED). Nothing was changed."
+   },
+   "control": {
+    "what": "a neighbouring address that should not exist",
+    "sent": {
+     "method": "GET",
+     "address": "https://meet.googleapis.com/v2/conferenceRecords/probe-record/participants/probe-person/participantSessionz",
+     "answer": "HTTP 404"
+    },
+    "expected": "HTTP 404"
+   },
+   "passed": true
+  }
+ ]
+}

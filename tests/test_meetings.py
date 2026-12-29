@@ -440,7 +440,8 @@ class ZoomMeetings(Case):
                          [tuple(m[k] for k in ("name", "student", "minutes", "joined", "left")) for m in got["matched"]])
         self.assertEqual(["Priya Iyer", "x" * 120], got["unmatched"])
         asked = self.fake.calls("GET", path)
-        self.assertEqual([{}, dict(next_page_token=["Tva2 CuId/+"])], [r["query"] for r in asked])
+        self.assertEqual([dict(page_size=["300"]), dict(page_size=["300"], next_page_token=["Tva2 CuId/+"])],
+                         [r["query"] for r in asked])
         self.assertEqual({"Bearer " + TOKENS[0]}, {r["headers"]["authorization"] for r in asked})
         summary = self.send("GET", "teacher/sessions")["sessions"][0]["attendance"]
         self.assertEqual((2, 2, 2), (summary["present"], summary["roster"], summary["unmatched"]))
@@ -450,9 +451,15 @@ class ZoomMeetings(Case):
         # A fetch that fails keeps the list already saved.
         before = self.send("GET", "teacher/sessions")
         for reply, status, code, detail in (
-                ((400, dict(code=200, message="Only available for paid account: abc")), 502, "meeting_refused", "HTTP 400, 200"),
-                ((404, dict(code=3001, message="Meeting does not exist: 85746065432.")), 502, "meeting_refused", "HTTP 404, 3001"),
+                # The two refusals Zoom documents for this call say what they mean. Others keep their code.
+                ((400, dict(code=200, message="Only available for paid account: abc")), 400, "attendance_plan", ""),
+                ((404, dict(code=3001, message="Meeting does not exist: 85746065432.")), 400, "attendance_none", ""),
+                ((400, dict(code=12702, message="Can not access a meeting a year ago.")), 502, "meeting_refused", "HTTP 400, 12702"),
+                ((404, dict(code=200, message="x")), 502, "meeting_refused", "HTTP 404, 200"),
                 ((200, dict(participants=[])), 400, "attendance_none", ""),
+                # Zoom returns durations of 0 until it has worked a large meeting out. Nobody is marked 0 minutes.
+                ((200, dict(participants=[person("Asha Verma", 0, "2026-12-21T11:31:03Z", "2026-12-21T11:56:03Z"),
+                                          person("Ravi Kumar", 0, None, None)])), 400, "attendance_none", ""),
                 ((200, dict(participants="everyone")), 502, "meeting_reply", ""),
                 ((200, dict(participants=[person("Asha", "long", None, None)])), 502, "meeting_reply", ""),
                 ((200, dict(participants=[person("Asha", -5, None, None)])), 502, "meeting_reply", ""),
@@ -637,6 +644,17 @@ class GoogleMeetings(Case):
 
 
 class Parts(unittest.TestCase):
+    def test_every_refusal_has_its_words_in_both_languages(self):
+        import re
+        for table in ("teacher.en.js", "teacher.hi.js"):
+            text = (Path(__file__).resolve().parents[1] / "web" / "strings" / table).read_text()
+            words = dict(re.findall(r'"staff\.error\.(\w+)": "(.*)",', text))
+            for code, english in meetings.MESSAGES.items():
+                with self.subTest(table=table, code=code):
+                    self.assertIn(code, words)
+                    # The page fills in the same blanks the server's own sentence has.
+                    self.assertEqual(set(re.findall(r"\{(\w+)\}", english)), set(re.findall(r"\{(\w+)\}", words[code])))
+
     def test_provider_timestamps(self):
         for text, expected in (("2022-03-23T06:58:09Z", (2022, 3, 23, 6, 58, 9)), ("2023-10-01T15:01:23.045123456Z", (2023, 10, 1, 15, 1, 23)),
                                ("2026-12-21T17:00:00+05:30", (2026, 12, 21, 11, 30, 0))):

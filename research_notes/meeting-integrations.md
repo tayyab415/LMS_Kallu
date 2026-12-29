@@ -2,7 +2,9 @@
 
 Internal note. Read from the providers' own pages on 29 Dec 2026. Every claim has its page beside it. "Unverified" marks what a page did not say or what I could not open.
 
-**Nothing in this note or in the code was run against Zoom or Google.** No account or credential exists on the build machine. The code follows the pages below, and `tests/test_meetings.py` checks it against a stand-in for each provider on the local machine.
+**No real meeting has been made.** No account or credential exists on the build machine. The code follows the pages below, and `tests/test_meetings.py` checks it against a stand-in for each provider on the local machine.
+
+On 30 Dec 2026 the code was checked against the providers as far as that goes without an account: against Zoom's and Google's machine-readable API definitions, and against the live servers with made-up credentials. See [Checked without an account](#checked-without-an-account).
 
 ## Short answer
 
@@ -50,9 +52,11 @@ The other app types need a person to click through a consent page for each Zoom 
 
 ### Past meeting participants
 
-`GET /past_meetings/{meetingId}/participants`. Prerequisite: "A paid account with a Pro plan or higher." Scope `meeting:read:list_past_participants:admin`. Each row has `name`, `user_email`, `join_time`, `leave_time`, `duration` in seconds and `status`. A person who leaves and returns gets a new row. Pages hold 30 rows by default and chain through `next_page_token`. A free account gets HTTP 400 with error code 200, "Only available for paid account". A meeting ID returns the latest time that meeting ran. [Meetings API](https://developers.zoom.us/docs/api/meetings/)
+`GET /past_meetings/{meetingId}/participants`. Prerequisite: "A paid account with a Pro plan or higher." Scope `meeting:read:list_past_participants:admin`. Each row has `name`, `user_email`, `join_time`, `leave_time`, `duration` in seconds and `status`. A person who leaves and returns gets a new row. Pages hold 30 rows by default, 300 at most, and chain through `next_page_token`. A free account gets HTTP 400 with error code 200, "Only available for paid account". A meeting ID returns the latest time that meeting ran. [Meetings API](https://developers.zoom.us/docs/api/meetings/)
 
-The page gives no maximum page size for this call, so Orbit keeps the default of 30.
+Correction, 30 Dec 2026: this note first said the page gave no maximum page size. Zoom's OpenAPI file gives `page_size` a maximum of 300, and Orbit now asks for 300.
+
+Three more points from the same definition. The `next_page_token` expires after 15 minutes. "By default, this endpoint does not return participant data for meetings with only one participant", so a trainer testing alone sees no attendance unless the account setting "Show one person meetings and webinars on Dashboard and Reports" is on. And "If participant durations are returned as `0`, the request may have been made before processing completed. Wait briefly and retry." Source: the `GET /past_meetings/{meetingId}/participants` operation in [Zoom's OpenAPI file](https://developers.zoom.us/api/zoap/meetings/methods).
 
 There is a second call, `GET /report/meetings/{meetingId}/participants`, with scope `report:read:list_meeting_participants:admin`. It also needs "A Pro or a higher plan" and carries Zoom's heaviest rate limit label. Orbit uses the first call. Same page.
 
@@ -165,9 +169,22 @@ Two limits. The browser decides "is this start in the future" with its own clock
 
 Google Meet takes no time at all. The space exists from the moment it is made.
 
+## Checked without an account
+
+Done on 30 Dec 2026. The method, the numbers and the limits are in [evals/meetings/README.md](../evals/meetings/README.md).
+
+- **Against the published definitions.** Zoom publishes its Meetings API as an [OpenAPI file](https://developers.zoom.us/api/zoap/meetings/methods). Google publishes the Meet API as a [discovery document](https://meet.googleapis.com/$discovery/rest?version=v2), revision 20261217. `tests/test_meetings_contract.py` holds every request Orbit sends against them: address, method, parameters, body fields, types, limits and scopes, for all seven calls and both token calls. It passes, and it failed on each of 17 deliberate breaks of the adapter.
+- **Against the live servers.** `python -m evals.meetings.probe` sends Orbit's own requests with made-up credentials. 9 of 9 rows passed: both token addresses know the grant type Orbit sends, and each call's address and method is known to the provider, while a misspelt neighbour is not. One row is weaker: Zoom treats any GET under `/past_meetings/{id}/` alike, so the last word of the attendance address rests on the definition.
+- **Still open.** A meeting actually created, a link actually opened, and what a given account's plan, scopes and consent allow.
+
+Reading the definitions changed three things in the code: pages of 300 rows on Zoom attendance; Zoom's paid-plan refusal (400, code 200) and its unknown-meeting refusal (404, code 3001) now reach the trainer in words; and a Zoom list in which every duration is 0 is not saved.
+
+Two things the definitions show that Orbit does not use. Google has `spaces.endActiveConference`, which ends a call in progress under the scope Orbit already holds; it does not delete the space. And a space has a `config.accessType` of `OPEN`, `TRUSTED` or `RESTRICTED`, which decides who joins without knocking. Orbit sends no `config`, so the space takes "the user's default access settings", which the definition says an admin controls for enterprise users. Under `TRUSTED`, a trainee outside the host's organisation has to knock and be let in. Asking for `OPEN` is a product choice Orbit has not made, and what a real account's default is stays unverified.
+
 ## Known gaps
 
-- Not run against either real service.
+- No real meeting has been made on either service. Requests are checked against the providers' definitions and the live servers' routing, as above.
+- Zoom attendance needs more than a paid plan to be useful in a test: a meeting with one participant returns nothing by default, and a large meeting can return durations of 0 for a while. Orbit says "no attendance yet" in both cases.
 - Zoom's page on Server-to-Server apps says "You wouldn't use the `me` keyword with this app type; you must provide a `userId` or email address." So `ORBIT_ZOOM_USER` is required, and Zoom without it counts as half set up. Source as under `{userId}` above.
 - Zoom Basic creating meetings by API rests on the reference page plus a 2022 forum answer.
 - Meet REST API on a personal Gmail account: unverified.
