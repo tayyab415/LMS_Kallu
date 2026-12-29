@@ -30,3 +30,6 @@ output/playwright/
 
 # Pull request evidence is small and kept with the report.
 !reports/evidence/*.mp4
+!reports/evidence/**/*.mp4
+# A test reads its class recording
+!tests/fixtures/**/*.mp4
