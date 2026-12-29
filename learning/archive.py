@@ -649,7 +649,7 @@ def joined(by_words, by_meaning, k):
     """One list from two, best first. A passage both ways found ranks above one found one way.
 
     The best match by words stays first: sharing the question's own words is the surer sign. On the
-    evaluation questions it was right 46 times in the 47 it existed.
+    evaluation questions it was right 45 times in the 46 it existed.
     """
     score = {}
     for found in (by_words, by_meaning):

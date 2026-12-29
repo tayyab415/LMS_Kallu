@@ -73,3 +73,38 @@ The words of every answer are in `ask/answers.json`.
 | `ask/09-hindi.png`, `ask/listen-hindi.mp3` | The Hindi page, a Hindi question, a Hindi answer and its voice. |
 | `ask/10-hindi-phone.png` | The same at 390 px. |
 
+
+## The class archive, from the real service
+
+Captured on 30 Dec 2026 from `feature/archive` by `python -m evals.archive.evidence`. One throwaway server
+with the speech and chat service connected and the on-device encoder loaded, Chrome driven by a fixed
+script. Nothing was edited afterwards. The search results and the words of every answer are in
+`archive/answers.json`. The material is the sample set in `tests/fixtures/archive/`.
+
+| File | What it shows |
+| --- | --- |
+| `archive/archive.mp4` (no sound) | The whole session: a trainer adds a handout, a recording, a Hindi circular, notes and slides, has the recording transcribed, then a trainee searches, opens a page and a minute, and asks six questions. A frame that sat still is held for at most 4 seconds. |
+| `archive/trainer-handout-read.png` | The handout after upload: "Searchable · 5 passages" and, under "What was read", the text of each page. |
+| `archive/trainer-transcript-offer.png` | A recording with no captions. The page states the minutes and the price before anything is spent. |
+| `archive/trainer-transcribed.png` | The same recording after the trainer pressed the button: "Words from speech recognition", six passages with their times. The 2 min 16 s class took about 6 seconds. |
+| `archive/trainer-archive.png` | The trainer's archive with five items. |
+| `archive/trainee-dashboard.png` | The trainee's dashboard. The class links to its recording and its handout. |
+| `archive/trainee-archive.png` | The trainee's archive, by course. |
+| `archive/search-by-words.png` | "pass mark": page 4 of the handout, with the matching words marked. |
+| `archive/search-by-meaning.png` | "What score do I need to clear the exam?" shares no word with the page. Page 4 is first, labelled "Close in meaning". |
+| `archive/search-hindi-question-english-page.png` | The same question in Hindi finds the English page first. |
+| `archive/search-english-question-hindi-page.png` | "Is dinner provided, and is it vegetarian?" finds page 1 of the Hindi circular first. |
+| `archive/document-at-page.png` | A result opened: the handout at page 4. |
+| `archive/ask-cites-the-page.png` | Asked beside the handout how the test is marked. Two paragraphs, each citing page 4 with its quote. |
+| `archive/ask-english-from-a-hindi-circular.png` | An English question answered in English from the Hindi circular, quoting the Hindi sentence it rests on. |
+| `archive/ask-not-in-the-material.png` | The Wi-Fi password is not in the material. The tutor says so and writes nothing else. |
+| `archive/recording-search-inside.png` | The recording beside its transcript, with "rhodopsin" searched inside it. |
+| `archive/ask-cites-the-minute.png` | Asked which star lies down and left of Orion's Belt. The answer cites 0:37 to 1:01 of the recording, and "Replay from 0:37" moved the player to 37 seconds. |
+| `archive/ask-hindi-from-the-recording.png` | A Hindi question answered in Hindi from the Hindi part of the recording, as the speech service heard it. |
+| `archive/ask-roman-hindi.png` | A Roman Hindi question answered in Roman Hindi with quotes from the recording. |
+
+Across languages, search does not always put the right page first: see the measured rates in
+[the report](../class-archive.md#measured). The two pictures above are cases where it did.
+
+The browser suite `python tests/run_archive_ui.py` also writes screenshots of every state, including the
+refusals and the phone layouts, to the ignored `.local/archive-ui/`. Those use stand-in services.

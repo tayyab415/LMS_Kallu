@@ -1,0 +1,159 @@
+[
+ {
+  "label": "transcription",
+  "seconds": 7.4,
+  "status": "Searchable · 6 passages\nWords from speech recognition"
+ },
+ {
+  "label": "transcript",
+  "passages": [
+   "0:00\nGood evening everyone. This is the briefing class before Friday's visit to the observatory. In the next few minutes I will cover 4 things. Why we use red light, how to find a target by star hopping, how to work out magnification and the mistakes that damage a telescope.",
+   "0:14\nFirst, red light. In the dark your eyes switch from the cone cells to the rod cells. The rods use a pigment called rhodopsin, and bright white light bleaches it. Full dark adaptation takes 20 to 30 minutes. One flash from a white torch or a phone screen undoes it, and you wait 20 minutes again. Dim red light barely affects the rods. That is why only red torches are allowed on the deck.",
+   "0:37\nSecond, star hopping. You find a faint target by stepping from bright stars you already know. Start at Orion's Belt, the 3 stars in a row. Follow the line of the belt down and to the left, and you reach Sirius, the brightest star in the night sky. Follow the same line the other way, up and to the right, and you reach Aldebaran, the orange eye of Taurus. Always confirm the pattern in the finder scope before you look through the main eyepiece.",
+   "1:01\nThird, magnification. Divide the focal length of the telescope by the focal length of the eyepiece. Our telescope has a focal length of 1200 millimeters with the 25 millimeter eyepiece, that is 48 times. With the 10 millimeter eyepiece, it is 120 times. Start with the low power eyepiece because it shows a wider patch of sky and the target is easier to find. Switch to high power only after the target is centered.",
+   "1:26\n4th, 3 mistakes to avoid. Never touch the glass of an eyepiece or the mirror. Fingerprints scatter light and the coating scratches. Never force the tube. If it does not move, a clamp is still tight. And never point any telescope at the sun. Without a certified solar filter over the front of the tube, it can damage your eye for good in an instant.",
+   "1:46\nअब संक्षेप में हिंदी में। डेक पर केवल लाल टॉर्च का इस्तेमाल करें। आँखों को अंधेरे की आदत पड़ने में 20 से 30 मिनट लगते हैं और सफेद रोशनी की एक झलक इसे खत्म कर देती है। लक्ष्य ढूंढने के लिए पहले कम आवर्धन वाला आईपीएस लगाएं और दूरबीन को कभी भी सूरज की ओर ना घुमाएं। That is all for today. Send your questions to the duty trainer before Thursday noon. Bring your logbook on Friday. It carries 30 of the 100 marks. See you at gate 3."
+  ]
+ },
+ {
+  "label": "search",
+  "question": "pass mark",
+  "hits": [
+   {
+    "where": "Visit handout · Page 4",
+    "note": "The night sky",
+    "marked": [
+     "marks",
+     "pass",
+     "mark",
+     "marks",
+     "marks",
+     "marks",
+     "pass"
+    ]
+   }
+  ]
+ },
+ {
+  "label": "search",
+  "question": "What score do I need to clear the exam?",
+  "hits": [
+   {
+    "where": "Visit handout · Page 4",
+    "note": "The night sky · Close in meaning",
+    "marked": []
+   },
+   {
+    "where": "Briefing slides · Slide 7",
+    "note": "The night sky · Close in meaning",
+    "marked": []
+   },
+   {
+    "where": "Briefing class recording · 1:46",
+    "note": "The night sky · Close in meaning",
+    "marked": []
+   }
+  ]
+ },
+ {
+  "label": "search",
+  "question": "पास होने के लिए कितने अंक चाहिए?",
+  "hits": [
+   {
+    "where": "Visit handout · Page 4",
+    "note": "The night sky · Close in meaning",
+    "marked": []
+   },
+   {
+    "where": "Briefing class recording · 1:46",
+    "note": "The night sky · Close in meaning",
+    "marked": []
+   },
+   {
+    "where": "Briefing slides · Slide 7",
+    "note": "The night sky · Close in meaning",
+    "marked": []
+   }
+  ]
+ },
+ {
+  "label": "search",
+  "question": "Is dinner provided, and is it vegetarian?",
+  "hits": [
+   {
+    "where": "यात्रा और सुरक्षा निर्देश · Page 1",
+    "note": "The night sky · Close in meaning",
+    "marked": []
+   },
+   {
+    "where": "Visit handout · Page 2",
+    "note": "The night sky · Close in meaning",
+    "marked": []
+   },
+   {
+    "where": "Visit handout · Page 1",
+    "note": "The night sky · Close in meaning",
+    "marked": []
+   }
+  ]
+ },
+ {
+  "label": "search",
+  "question": "pass mark",
+  "hits": [
+   {
+    "where": "Visit handout · Page 4",
+    "note": "The night sky",
+    "marked": [
+     "marks",
+     "pass",
+     "mark",
+     "marks",
+     "marks",
+     "marks",
+     "pass"
+    ]
+   }
+  ]
+ },
+ {
+  "label": "handout",
+  "question": "How is the practical test marked, and what happens if I fail?",
+  "seconds": 2.8,
+  "answer": "Tutor\n\nThe practical test is marked out of 100, with a pass mark of 70 percent. Marks are allocated as follows: 30 for setting up the telescope, 40 for finding a named target, and 30 for the log book. \nsource 1\n1\n\nA trainee who fails the test may take it again once, provided the retake occurs within 14 days of the visit. \nsource 1\n1\n\nSections cited\n\n1Visit handout · Page 4\nDocument in the archive\n\nThe practical test on telescope handling is out of 100 marks. The pass mark is 70 percent. Setting up the telescope carries 30 marks. Finding a named target carries 40 marks. The log book carries 30 marks.\nA trainee who does not pass may take the test again once, within 14 days of the visit.\nGo to Page 4\nListen\nGo deeper\nWorked example\nTest me\n\nWritten by AI. The quotes are checked against the course. The wording around them is not."
+ },
+ {
+  "label": "across languages",
+  "question": "How high is the observing deck, and what do we do if it rains?",
+  "seconds": 2.3,
+  "answer": "Tutor\n\nThe observing deck is 12 metres high. If it rains, you must cover the telescope immediately and only descend when instructed by the trainer. \nsource 1\n1\n\nSections cited\n\n1यात्रा और सुरक्षा निर्देश · Page 2\nDocument in the archive\n\nअवलोकन डेक ज़मीन से 12 मीटर ऊँचा है। रेलिंग पर न झुकें और सीढ़ियों पर दौड़ें नहीं। बारिश होने पर दूरबीन को तुरंत ढक दें और प्रशिक्षक के कहने पर ही नीचे उतरें।\nOpen यात्रा और सुरक्षा निर्देश at Page 2\nListen\nGo deeper\nWorked example\nTest me\n\nWritten by AI. The quotes are checked against the course. The wording around them is not."
+ },
+ {
+  "label": "not in the archive",
+  "question": "What is the Wi-Fi password at the observatory?",
+  "seconds": 1.6,
+  "answer": "From the course\n\nThat is outside this course, so the tutor has not answered it."
+ },
+ {
+  "label": "recording",
+  "question": "Which star do I reach by following Orion's Belt down and to the left?",
+  "seconds": 2.4,
+  "answer": "Tutor\n\nFollowing the line of Orion's Belt down and to the left leads to Sirius. \nsource 1\n1\n\nSections cited\n\n1Briefing class recording\nClass recording · 0:37 to 1:01\n\nFollow the line of the belt down and to the left, and you reach Sirius, the brightest star in the night sky.\nReplay from 0:37\nListen\nGo deeper\nWorked example\nTest me\n\nWritten by AI. The quotes are checked against the course. The wording around them is not."
+ },
+ {
+  "label": "jump",
+  "seconds_into_the_recording": 37.2
+ },
+ {
+  "label": "hindi",
+  "question": "दूरबीन को किस ओर कभी नहीं घुमाना चाहिए?",
+  "seconds": 2.4,
+  "answer": "Tutor\n\nदूरबीन को कभी भी सूरज की ओर नहीं घुमाना चाहिए। \nsource 1\n1\n\nSections cited\n\n1Briefing class recording\nClass recording · 1:46 to 2:16\n\nऔर दूरबीन को कभी भी सूरज की ओर ना घुमाएं।\nReplay from 1:46\nListen\nGo deeper\nWorked example\nTest me\n\nWritten by AI. The quotes are checked against the course. The wording around them is not."
+ },
+ {
+  "label": "roman hindi",
+  "question": "deck par red torch kyu use karte hain?",
+  "seconds": 2.4,
+  "answer": "Tutor\n\nDeck par red torch isliye use karte hain kyunki dim red light rod cells ko barely affect karti hai, jabki bright white light rhodopsin naam ke pigment ko bleach kar deti hai. \nsource 1\n1\n\nAndhere mein aankhon ke cone cells se rod cells switch ho jate hain. Full dark adaptation mein 20 se 30 minute lagte hain, aur white torch ya phone screen ki ek jhalak is process ko khatam kar deti hai. \nsource 1\n1\n\nSections cited\n\n1Briefing class recording\nClass recording · 0:14 to 0:37\n\nDim red light barely affects the rods.\nFull dark adaptation takes 20 to 30 minutes.\nReplay from 0:14\nListen\nGo deeper\nWorked example\nTest me\n\nWritten by AI. The quotes are checked against the course. The wording around them is not."
+ }
+]
